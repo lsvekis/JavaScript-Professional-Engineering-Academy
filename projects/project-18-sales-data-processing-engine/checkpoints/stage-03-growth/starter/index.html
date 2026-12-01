@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Data Processing Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Sales Data Processing Engine</h1>
+    <div class="field"><label for="csv">CSV export</label><textarea id="csv" rows="6" spellcheck="false"></textarea></div>
+    <div class="row"><div class="field"><label for="group">Group revenue by</label><select id="group"><option value="region">Region</option><option value="rep">Rep</option><option value="product">Product</option></select></div><button type="button" id="run">Process</button></div>
+    <p id="summary" role="status"></p>
+    <table><thead><tr><th id="group-head">Region</th><th class="num">Revenue</th></tr></thead><tbody id="groups"></tbody></table>
+    <h2>Month over month</h2>
+    <table><thead><tr><th>Month</th><th class="num">Revenue</th><th class="num">Change</th></tr></thead><tbody id="months"></tbody></table>
+  </main>
+  <script src="data.js"></script>
+  <script src="sales.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

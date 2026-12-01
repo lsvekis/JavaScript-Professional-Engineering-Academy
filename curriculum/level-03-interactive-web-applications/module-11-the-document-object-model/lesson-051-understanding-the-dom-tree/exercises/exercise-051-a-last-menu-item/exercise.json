@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Read the last menu item",
+  "objective": "Use the length of children instead of a fixed index.",
+  "env": "dom",
+  "html": "<ul id=\"menu\">\n  <li>Home</li>\n  <li>Shop</li>\n  <li>Contact</li>\n</ul>\n",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "It prints Contact",
+      "A TypeError: items[3] is undefined",
+      "It prints undefined",
+      "It prints Home"
+    ],
+    "answer": 1,
+    "explanation": "There are three items at indexes 0, 1 and 2, so items[3] is undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Print the last item's text without hard-coding its index, so it still works if items are added.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three menu items",
+  "expectedOutput": "Contact",
+  "hints": [
+    "Indexes start at 0.",
+    "The last index is length - 1, or use lastElementChild.",
+    "items[items.length - 1].textContent"
+  ],
+  "id": "exercise-051-a",
+  "dir": "exercises/exercise-051-a-last-menu-item"
+}

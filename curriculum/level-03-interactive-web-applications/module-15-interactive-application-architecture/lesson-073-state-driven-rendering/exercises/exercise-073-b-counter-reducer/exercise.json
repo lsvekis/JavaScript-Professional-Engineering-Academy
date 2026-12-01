@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "A counter reducer",
+  "objective": "Write a reducer with several actions.",
+  "env": "dom",
+  "html": "<p>Counter</p>\n",
+  "instructions": [
+    "Complete the `counter` reducer as described.",
+    "It must be pure: no DOM, no outside variables.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "inc, inc 5, dec, dec, reset, dec",
+  "expectedOutput": "1 6 5 4 0 0",
+  "hints": [
+    "switch (action.type) { ... }",
+    "case \"inc\": return state + (action.by ?? 1);",
+    "case \"dec\": return Math.max(0, state - 1);"
+  ],
+  "id": "exercise-073-b",
+  "dir": "exercises/exercise-073-b-counter-reducer"
+}

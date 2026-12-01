@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-010-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the values and types",
+      "kind": "output",
+      "expect": [
+        "Width 120, weight 2.5",
+        "number number"
+      ]
+    },
+    {
+      "name": "width and weight are numbers",
+      "kind": "value",
+      "expr": "[width, weight]",
+      "expect": [
+        120,
+        2.5
+      ]
+    }
+  ]
+}

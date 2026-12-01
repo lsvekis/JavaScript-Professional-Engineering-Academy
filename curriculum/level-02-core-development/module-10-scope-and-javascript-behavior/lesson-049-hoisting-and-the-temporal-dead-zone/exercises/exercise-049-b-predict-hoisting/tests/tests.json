@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-049-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the answers",
+      "kind": "output",
+      "expect": [
+        "declaration | undefined | ReferenceError"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "A field without a label",
+  "objective": "Connect a label to its field.",
+  "env": "dom",
+  "html": "<label>Postcode</label>\n<input id=\"postcode\" placeholder=\"M5V 2T6\">\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The label has no for attribute and does not wrap the input, so it is not connected."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Connect the label to the input from JavaScript by setting the label's `htmlFor` to the input's id.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "the label and input",
+  "expectedOutput": "1",
+  "hints": [
+    "A label is connected with for=\"id\".",
+    "In JavaScript the property is htmlFor.",
+    "document.querySelector(\"label\").htmlFor = \"postcode\";"
+  ],
+  "id": "exercise-065-a",
+  "dir": "exercises/exercise-065-a-label-the-field"
+}

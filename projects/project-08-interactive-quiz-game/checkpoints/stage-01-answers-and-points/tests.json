@@ -1,0 +1,45 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Correct and wrong choices",
+      "kind": "value",
+      "expr": "[isCorrect(1, 1), isCorrect(0, 1)]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Points with a streak bonus",
+      "kind": "value",
+      "expr": "[pointsFor(true, 0), pointsFor(true, 1), pointsFor(true, 4), pointsFor(false, 3)]",
+      "expect": [
+        10,
+        12,
+        18,
+        0
+      ]
+    },
+    {
+      "name": "The bonus is capped at 10",
+      "kind": "value",
+      "expr": "[pointsFor(true, 5), pointsFor(true, 9)]",
+      "expect": [
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Streaks grow and reset",
+      "kind": "value",
+      "expr": "[streakAfter(2, true), streakAfter(2, false)]",
+      "expect": [
+        3,
+        0
+      ]
+    }
+  ]
+}

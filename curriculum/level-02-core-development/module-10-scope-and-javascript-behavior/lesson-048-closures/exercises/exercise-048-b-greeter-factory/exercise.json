@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Greeter factory",
+  "objective": "Write a function that returns a configured function.",
+  "instructions": [
+    "`makeGreeter(greeting)` returns a function `(name) => \"GREETING, NAME!\"`.",
+    "Expected output: `Hi, Ada!`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Hi, Ada",
+  "expectedOutput": "Hi, Ada!",
+  "hints": [
+    "Return a function.",
+    "It can read greeting from the outer scope.",
+    "return (name) => `${greeting}, ${name}!`;"
+  ],
+  "id": "exercise-048-b",
+  "dir": "exercises/exercise-048-b-greeter-factory"
+}

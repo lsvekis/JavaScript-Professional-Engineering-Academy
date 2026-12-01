@@ -1,0 +1,340 @@
+{
+  "number": 74,
+  "openingQuestion": "A catalogue has 240 products. How do people find the six they care about?",
+  "objective": "Implement search, filters, sorting and pagination as pure functions over state, and render the visible page with counts and accessible controls.",
+  "prerequisites": [
+    "lesson-073",
+    "lesson-033"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "architecture",
+    "search-filter-pagination"
+  ],
+  "starter": {
+    "code": "const products = [\"Desk lamp\", \"Floor lamp\", \"Mug\", \"Lamp shade\", \"Desk\"];\nconst search = (list, q) => list.filter((p) => p.toLowerCase().includes(q.trim().toLowerCase()));\nconst page = (list, n, size) => list.slice((n - 1) * size, n * size);\nconst found = search(products, \"lamp\");\nconsole.log(found.length, page(found, 1, 2), page(found, 2, 2));\n",
+    "note": "Search and pagination are just array functions: filter the full list, then slice out one page."
+  },
+  "beginner": [
+    "**Search** keeps items whose text includes the query, usually ignoring case and surrounding spaces.",
+    "**Filters** keep items matching chosen options (category, price range). **Sorting** orders the result.",
+    "**Pagination** shows one slice at a time: page `n` of size `s` is `list.slice((n - 1) * s, n * s)`. The number of pages is `Math.ceil(total / s)`.",
+    "Keep the query, filters, sort and page number in **state**, and compute the visible items from the full list every time."
+  ],
+  "professional": [
+    "Apply steps in a fixed order: search → filter → sort → paginate. Always reset to page 1 when the query or filters change, or people land on an empty page.",
+    "Clamp the page number between 1 and the page count, and handle zero results with a helpful empty state.",
+    "Sort a copy (`[...list].sort(...)` or `toSorted`) so the source data is never reordered, and use `localeCompare` for text.",
+    "Announce result counts in a live region (\"12 results\"), mark the current page with `aria-current=\"page\"`, and keep state in the URL (`?q=lamp&page=2`) so results can be shared and survive reloads."
+  ],
+  "definitions": [
+    {
+      "term": "Search",
+      "definition": "Keeping only items whose text matches a query."
+    },
+    {
+      "term": "Filter",
+      "definition": "Keeping only items that match chosen criteria, such as a category."
+    },
+    {
+      "term": "Pagination",
+      "definition": "Splitting a long list into pages and showing one page at a time."
+    },
+    {
+      "term": "Page count",
+      "definition": "The number of pages, Math.ceil(total / pageSize)."
+    },
+    {
+      "term": "aria-current",
+      "definition": "An attribute marking the current item in a set, such as the current page link."
+    }
+  ],
+  "visual": {
+    "object": "object-051",
+    "title": "Search and filter interface",
+    "caption": "Type a query, pick filters and change pages on a sample catalogue, and see each step of the pipeline: all, searched, filtered, sorted, paged."
+  },
+  "prediction": {
+    "code": "const n = 23, size = 10;\nconsole.log(Math.ceil(n / size), Math.floor(n / size), n % size);\n",
+    "question": "What is printed?",
+    "options": [
+      "3 2 3",
+      "2 2 3",
+      "3 3 3",
+      "2 3 2"
+    ],
+    "answer": 0,
+    "explanation": "23 items need 3 pages of 10; 2 pages are full and the last page has 3 items."
+  },
+  "debugging": "debug-074",
+  "scenario": {
+    "title": "Catalogue search that can be shared",
+    "text": "An online store keeps the search box, category filter and page number in the URL (?q=lamp&cat=lighting&page=2). Reloading or sharing the link shows exactly the same results, because the page rebuilds its state from the URL and runs the same search, filter and pagination functions.",
+    "code": "const params = new URLSearchParams(\"q=lamp&cat=lighting&page=2\");\nconsole.log(params.get(\"q\"), params.get(\"cat\"), Number(params.get(\"page\")));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-074-1",
+      "typeLabel": "Concept",
+      "question": "Which expression gives page n (from 1) of size s?",
+      "options": [
+        "list.slice(n * s, n * s + s)",
+        "list.slice((n - 1) * s, n * s)",
+        "list.slice(n, s)",
+        "list.splice((n - 1) * s, s)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Off by one page.",
+        "Correct.",
+        "Not pages.",
+        "splice changes the list."
+      ]
+    },
+    {
+      "id": "q-074-2",
+      "typeLabel": "Predict the output",
+      "question": "How many pages do 21 items need at 5 per page?",
+      "options": [
+        "4",
+        "5",
+        "4.2",
+        "6"
+      ],
+      "answer": 1,
+      "explanations": [
+        "One item would be missing.",
+        "Correct: Math.ceil(21 / 5).",
+        "Pages are whole.",
+        "Too many."
+      ]
+    },
+    {
+      "id": "q-074-3",
+      "typeLabel": "Concept",
+      "question": "What should happen to the page number when the search query changes?",
+      "options": [
+        "Stay the same",
+        "Reset to 1",
+        "Go to the last page",
+        "Become 0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "May show an empty page.",
+        "Correct.",
+        "Confusing.",
+        "Pages start at 1."
+      ]
+    },
+    {
+      "id": "q-074-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the original product list reordered after sorting results?",
+      "options": [
+        "sort sorts the array in place",
+        "filter reorders",
+        "slice changes the original",
+        "map sorts"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: sort a copy.",
+        "It does not.",
+        "It does not.",
+        "It does not."
+      ],
+      "code": "const results = products.sort((a, b) => a.price - b.price);"
+    },
+    {
+      "id": "q-074-5",
+      "typeLabel": "Concept",
+      "question": "In what order should the steps run?",
+      "options": [
+        "page → sort → filter → search",
+        "search → filter → sort → page",
+        "sort → page → search",
+        "Any order"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Paging first loses results.",
+        "Correct.",
+        "Pages before searching.",
+        "Order matters."
+      ]
+    },
+    {
+      "id": "q-074-6",
+      "typeLabel": "Compare two solutions",
+      "question": "How should the result count be shown?",
+      "options": [
+        "Only in the page title",
+        "In a status live region near the results",
+        "In the console",
+        "Not at all"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to miss.",
+        "Correct: announced and visible.",
+        "Not for users.",
+        "People need feedback."
+      ]
+    }
+  ],
+  "summary": [
+    "Search, filter, sort and paginate with small pure functions.",
+    "Run them in order: search → filter → sort → page.",
+    "Reset to page 1 when the query changes and clamp the page.",
+    "Show counts and empty states, and mark the current page accessibly."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-075",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "filtering, searching and pagination",
+      "prompt": "Context: I am learning filtering, searching and pagination in JavaScript.\nTask: Explain a search, filter, sort and pagination pipeline with a product list.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "filtering, searching and pagination drill",
+      "prompt": "Context: I have practised filtering, searching and pagination.\nTask: Give me six pipeline questions with lists, queries and page sizes, and ask what is shown.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "filtering, searching and pagination bug",
+      "prompt": "Context: After searching, my list is empty although there are matches.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "filtering, searching and pagination practice",
+      "prompt": "Context: I finished the filtering, searching and pagination exercises.\nTask: Create three exercises that build search, filters and pagination with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "filtering, searching and pagination review",
+      "prompt": "Context: Here is my code that uses filtering, searching and pagination.\nTask: Review my list code for in-place sorting, missing page resets and empty states.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-074",
+  "title": "Filtering, searching and pagination",
+  "slug": "lesson-074-filtering-searching-and-pagination",
+  "module": "M15",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The search → filter → sort → page pipeline",
+      "explanation": "Each step is a small pure function; together they compute the view.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 2",
+        "Lamp shade, Desk lamp"
+      ],
+      "mistakes": [
+        "Paginating before filtering, so page 1 shows only the matches that happened to be in the first slice."
+      ],
+      "challenge": "Add a maximum price filter.",
+      "concepts": [
+        "filter",
+        "sort",
+        "slice"
+      ],
+      "difficulty": "intermediate",
+      "feature": "search and pagination",
+      "appType": "online store",
+      "env": "dom",
+      "id": "ex-074-01",
+      "files": {
+        "js": "examples/ex-074-01-pipeline.js",
+        "html": "examples/ex-074-01-pipeline.html"
+      }
+    },
+    {
+      "title": "Rendering live search results",
+      "explanation": "State holds the query; render shows the matches and a count.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 results TorontoTokyo",
+        "No results "
+      ],
+      "mistakes": [
+        "Showing an empty list with no message when nothing matches."
+      ],
+      "challenge": "Highlight the matching part of each city name with a mark element.",
+      "concepts": [
+        "live search",
+        "empty states"
+      ],
+      "difficulty": "intermediate",
+      "feature": "search and pagination",
+      "appType": "travel site",
+      "env": "dom",
+      "browserApi": "HTMLElement input event",
+      "id": "ex-074-02",
+      "files": {
+        "js": "examples/ex-074-02-live-search.js",
+        "html": "examples/ex-074-02-live-search.html"
+      }
+    },
+    {
+      "title": "A pager component",
+      "explanation": "Previous/Next buttons and page numbers, with the current page marked.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 true 3"
+      ],
+      "mistakes": [
+        "Letting Next go past the last page and rendering an empty list."
+      ],
+      "challenge": "Show at most five page numbers with ellipses.",
+      "concepts": [
+        "pagination",
+        "aria-current"
+      ],
+      "difficulty": "advanced",
+      "feature": "search and pagination",
+      "appType": "search results",
+      "env": "dom",
+      "browserApi": "aria-current",
+      "id": "ex-074-03",
+      "files": {
+        "js": "examples/ex-074-03-pager.js",
+        "html": "examples/ex-074-03-pager.html"
+      }
+    },
+    {
+      "title": "Reset to page 1 when filters change",
+      "explanation": "Changing the query keeps the page valid.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true 3",
+        "6 1 1 Item 2, Item 12, Item 20"
+      ],
+      "mistakes": [
+        "Keeping page 3 after a search that only has one page of results."
+      ],
+      "challenge": "Also clamp the page when items are deleted.",
+      "concepts": [
+        "state rules",
+        "clamping"
+      ],
+      "difficulty": "advanced",
+      "feature": "search and pagination",
+      "appType": "admin table",
+      "env": "dom",
+      "id": "ex-074-04",
+      "files": {
+        "js": "examples/ex-074-04-reset-page.js",
+        "html": "examples/ex-074-04-reset-page.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-074-a",
+    "exercise-074-b",
+    "exercise-074-c"
+  ]
+}

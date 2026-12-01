@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Persist a to-do list",
+  "objective": "Save and load an array with JSON.",
+  "env": "dom",
+  "html": "<ul id=\"list\"></ul>\n",
+  "instructions": [
+    "Complete `saveTodos` (store under `todos`) and `loadTodos` (return `[]` when nothing is stored).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two todos",
+  "expectedOutput": "0\n2 true",
+  "hints": [
+    "localStorage.setItem(\"todos\", JSON.stringify(todos));",
+    "const text = localStorage.getItem(\"todos\");",
+    "return text === null ? [] : JSON.parse(text);"
+  ],
+  "id": "exercise-069-b",
+  "dir": "exercises/exercise-069-b-persist-todos"
+}

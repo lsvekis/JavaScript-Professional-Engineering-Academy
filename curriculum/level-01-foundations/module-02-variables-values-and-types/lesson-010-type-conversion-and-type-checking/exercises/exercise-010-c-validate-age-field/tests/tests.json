@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-010-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints four validation results",
+      "kind": "output",
+      "expect": [
+        "age 34",
+        "empty",
+        "not a number",
+        "age 17"
+      ]
+    },
+    {
+      "name": "Uses Number.isNaN",
+      "kind": "check",
+      "code": "return /Number\\.isNaN\\(|isNaN\\(/.test(__jspa.source)",
+      "expectText": "a NaN check is present"
+    }
+  ]
+}

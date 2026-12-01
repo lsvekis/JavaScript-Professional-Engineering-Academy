@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-049-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 42",
+      "kind": "output",
+      "expect": [
+        "42"
+      ]
+    },
+    {
+      "name": "Still an arrow const",
+      "kind": "check",
+      "code": "return /const\\s+double\\s*=\\s*\\(?n\\)?\\s*=>/.test(__jspa.source)",
+      "expectText": "const double = (n) =>"
+    }
+  ]
+}

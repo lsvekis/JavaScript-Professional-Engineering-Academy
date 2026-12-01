@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The row also opens",
+  "objective": "Stop a click from reaching the row.",
+  "env": "dom",
+  "html": "<table>\n  <tr id=\"row\"><td>Invoice 17</td><td><button id=\"archive\" type=\"button\">Archive</button></td></tr>\n</table>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "archive",
+      "archive, open",
+      "open, archive",
+      "open"
+    ],
+    "answer": 1,
+    "explanation": "The button's listener runs first, then the click bubbles to the row, which opens the invoice too."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make clicking Archive archive without opening the row.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "click Archive",
+  "expectedOutput": "archive",
+  "hints": [
+    "The click bubbles from the button to the row.",
+    "The button's listener receives the event object.",
+    "Call event.stopPropagation() in the button's listener."
+  ],
+  "id": "exercise-058-a",
+  "dir": "exercises/exercise-058-a-row-and-button"
+}

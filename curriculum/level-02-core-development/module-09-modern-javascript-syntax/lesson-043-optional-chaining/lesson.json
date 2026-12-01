@@ -1,0 +1,325 @@
+{
+  "number": 43,
+  "openingQuestion": "Some customers have a delivery address and some do not. How do you read the city without the program crashing for the ones who don't?",
+  "objective": "Read nested properties, call methods and index arrays safely with optional chaining, and combine it with fallbacks.",
+  "prerequisites": [
+    "lesson-038"
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "optional-chaining"
+  ],
+  "starter": {
+    "code": "const withAddress = { name: \"Ada\", address: { city: \"London\" } };\nconst without = { name: \"Linus\" };\nconsole.log(withAddress.address?.city);\nconsole.log(without.address?.city);\n",
+    "note": "?. stops and gives undefined when the value on its left is null or undefined."
+  },
+  "beginner": [
+    "Reading a property of `undefined` throws: `user.address.city` crashes when there is no address.",
+    "**Optional chaining** `?.` checks the value on its left. If it is `null` or `undefined`, the whole expression returns `undefined` instead of throwing.",
+    "It works for properties (`user?.name`), brackets (`list?.[0]`) and calls (`user.greet?.()`).",
+    "Combine it with a fallback: `user.address?.city ?? \"Unknown\"`."
+  ],
+  "professional": [
+    "Optional chaining **short-circuits**: in `a?.b.c.d`, if `a` is nullish nothing to the right is evaluated.",
+    "Only put `?.` where a missing value is expected and valid. Scattering it everywhere hides real bugs, such as a misspelled property that should always exist.",
+    "`?.` cannot be used on the left of an assignment: `user?.name = \"x\"` is a SyntaxError.",
+    "It treats only `null` and `undefined` as missing: `\"\"?.length` is 0, and `0?.toFixed(1)` works."
+  ],
+  "definitions": [
+    {
+      "term": "Optional chaining",
+      "definition": "The ?. operator, which returns undefined instead of throwing when the left side is null or undefined."
+    },
+    {
+      "term": "Nullish",
+      "definition": "Either null or undefined."
+    },
+    {
+      "term": "Short-circuit",
+      "definition": "Stopping evaluation early once the result is known."
+    }
+  ],
+  "visual": {
+    "object": "object-030",
+    "title": "Optional chaining laboratory",
+    "caption": "Switch between objects with and without nested data and compare a plain chain with an optional chain."
+  },
+  "prediction": {
+    "code": "const a = null;\nconsole.log(a?.b.c.d);\n",
+    "question": "What is printed?",
+    "options": [
+      "undefined",
+      "A TypeError",
+      "null",
+      "An empty line"
+    ],
+    "answer": 0,
+    "explanation": "a is null, so ?. short-circuits the whole chain and gives undefined."
+  },
+  "debugging": "debug-043",
+  "scenario": {
+    "title": "Partial API data",
+    "text": "Profile data arrives from several services and optional sections are often missing. Optional chaining reads those sections safely, while required fields are read normally so their absence is still noticed.",
+    "code": "const profile = { id: 9, prefs: undefined };\nconst lang = profile.prefs?.language ?? \"en\";\nconsole.log(profile.id, lang);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-043-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "undefined",
+        "A TypeError",
+        "null",
+        "\"\""
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "?. prevents the error.",
+        "It gives undefined.",
+        "It gives undefined."
+      ],
+      "code": "const u = {};\nconsole.log(u.address?.city);"
+    },
+    {
+      "id": "q-043-2",
+      "typeLabel": "Predict the output",
+      "question": "What happens?",
+      "options": [
+        "undefined is printed",
+        "A TypeError is thrown",
+        "null is printed",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The ?. is in the wrong place.",
+        "Correct: u?.address is undefined, then .city throws.",
+        "Not printed.",
+        "It throws."
+      ],
+      "code": "const u = {};\nconsole.log(u?.address.city);"
+    },
+    {
+      "id": "q-043-3",
+      "typeLabel": "Concept",
+      "question": "Which values make ?. stop and return undefined?",
+      "options": [
+        "Any falsy value",
+        "null and undefined",
+        "Only undefined",
+        "Empty objects"
+      ],
+      "answer": 1,
+      "explanations": [
+        "0 and \"\" continue.",
+        "Correct.",
+        "null too.",
+        "Objects continue."
+      ]
+    },
+    {
+      "id": "q-043-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is this a SyntaxError?",
+      "options": [
+        "?. cannot be used when assigning",
+        "name is reserved",
+        "Missing semicolon",
+        "user is const"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is not.",
+        "Not the cause.",
+        "Not the cause."
+      ],
+      "code": "const user = {};\nuser?.name = \"Ada\";"
+    },
+    {
+      "id": "q-043-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "undefined",
+        "ok",
+        "An error",
+        "function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The method exists.",
+        "Correct.",
+        "The call is safe.",
+        "It is called."
+      ],
+      "code": "const api = { ping() { return \"ok\"; } };\nconsole.log(api.ping?.());"
+    },
+    {
+      "id": "q-043-6",
+      "typeLabel": "Compare two solutions",
+      "question": "An order must always have an id. Which read is better?",
+      "options": [
+        "order?.id?.toString()",
+        "order.id.toString()",
+        "order?.[\"id\"]",
+        "String(order?.id ?? \"\")"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides a bug if id is missing.",
+        "Correct: a missing required id should fail loudly.",
+        "Still hides it.",
+        "Silently produces \"\"."
+      ]
+    }
+  ],
+  "summary": [
+    "?. returns undefined instead of throwing when the left side is nullish.",
+    "Works for properties, brackets and calls.",
+    "Pair it with ?? for a fallback.",
+    "Use it only where data is genuinely optional."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-044",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "optional chaining",
+      "prompt": "Context: I am learning optional chaining in JavaScript.\nTask: Explain optional chaining with a customer address example, including short-circuiting.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "optional chaining drill",
+      "prompt": "Context: I have practised optional chaining.\nTask: Give me six snippets with ?. in different positions and ask which throw and which print undefined.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "optional chaining bug",
+      "prompt": "Context: I added ?. but my code still throws TypeError: Cannot read properties of undefined.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "optional chaining practice",
+      "prompt": "Context: I finished the optional chaining exercises.\nTask: Create three exercises that read partial API responses safely.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "optional chaining review",
+      "prompt": "Context: Here is my code that uses optional chaining.\nTask: Review my code for places where ?. hides bugs and places where it is genuinely needed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-043",
+  "title": "Optional chaining",
+  "slug": "lesson-043-optional-chaining",
+  "module": "M09",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Read nested data safely",
+      "explanation": "?. returns undefined instead of throwing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 Leeds",
+        "2 undefined"
+      ],
+      "mistakes": [
+        "Writing order?.delivery.city, which still throws when delivery is missing."
+      ],
+      "challenge": "Print \"Collect in store\" when there is no city.",
+      "concepts": [
+        "optional chaining"
+      ],
+      "difficulty": "beginner",
+      "feature": "safe property access",
+      "appType": "order tracking",
+      "id": "ex-043-01",
+      "files": {
+        "js": "examples/ex-043-01-safe-read.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Add a fallback",
+      "explanation": "?? supplies a value when the chain gives undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "(none)"
+      ],
+      "mistakes": [
+        "Using || when an empty string handle is valid."
+      ],
+      "challenge": "Give profile a social object with a handle.",
+      "concepts": [
+        "optional chaining",
+        "nullish coalescing"
+      ],
+      "difficulty": "beginner",
+      "feature": "fallbacks",
+      "appType": "profile page",
+      "id": "ex-043-02",
+      "files": {
+        "js": "examples/ex-043-02-with-fallback.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Optional method call",
+      "explanation": "?.() calls a function only if it exists.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "spellcheck spellcheck ready",
+        "theme no init"
+      ],
+      "mistakes": [
+        "Calling p.init() directly, which throws for plugins without init."
+      ],
+      "challenge": "Add a third plugin with an init function.",
+      "concepts": [
+        "optional call"
+      ],
+      "difficulty": "intermediate",
+      "feature": "optional calls",
+      "appType": "plugin loader",
+      "id": "ex-043-03",
+      "files": {
+        "js": "examples/ex-043-03-optional-call.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Optional indexing",
+      "explanation": "?.[ ] reads an index only when the array exists.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "a",
+        "undefined",
+        "undefined"
+      ],
+      "mistakes": [
+        "Expecting ?. to protect against an index that is out of range; that already gives undefined."
+      ],
+      "challenge": "Print the length of each items list, defaulting to 0.",
+      "concepts": [
+        "optional chaining",
+        "arrays"
+      ],
+      "difficulty": "intermediate",
+      "feature": "optional indexing",
+      "appType": "search results",
+      "id": "ex-043-04",
+      "files": {
+        "js": "examples/ex-043-04-optional-index.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-043-a",
+    "exercise-043-b",
+    "exercise-043-c"
+  ]
+}

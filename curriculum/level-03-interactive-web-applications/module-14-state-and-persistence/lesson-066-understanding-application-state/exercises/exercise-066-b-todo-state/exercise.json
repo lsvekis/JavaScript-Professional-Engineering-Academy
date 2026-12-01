@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "To-do state functions",
+  "objective": "Write update functions for a list.",
+  "env": "dom",
+  "html": "<p>To-do</p>\n",
+  "instructions": [
+    "Complete `addTodo(text)` and `toggleTodo(id)`.",
+    "Ids start at 1 and increase.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Read, Run, toggle 2",
+  "expectedOutput": "[{\"id\":1,\"text\":\"Read\",\"done\":false},{\"id\":2,\"text\":\"Run\",\"done\":true}]",
+  "hints": [
+    "state.todos.push({ id: state.nextId++, text, done: false });",
+    "Find the todo with find.",
+    "if (todo) todo.done = !todo.done;"
+  ],
+  "id": "exercise-066-b",
+  "dir": "exercises/exercise-066-b-todo-state"
+}

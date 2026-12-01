@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Format an address",
+  "objective": "Destructure nested parameters with defaults.",
+  "instructions": [
+    "`formatAddress` takes an object and returns `\"street, city, country\"`, with country defaulting to \"UK\".",
+    "If called with no argument it returns `\"Unknown address\"` instead of throwing (give the parameter a default and check for a missing street).",
+    "Print `formatAddress({ street: \"1 High St\", city: \"Leeds\" })` and `formatAddress()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two calls",
+  "expectedOutput": "1 High St, Leeds, UK\nUnknown address",
+  "hints": [
+    "Destructure in the parameter list.",
+    "Add = {} after the pattern so no argument still works.",
+    "if (!street) return \"Unknown address\";"
+  ],
+  "id": "exercise-041-c",
+  "dir": "exercises/exercise-041-c-format-address"
+}

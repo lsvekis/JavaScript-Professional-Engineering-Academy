@@ -1,0 +1,30 @@
+{
+  "stage": 7,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Adding products updates state.cart",
+      "kind": "check",
+      "code": "document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"B\"]').click(); return JSON.stringify(state.cart) === JSON.stringify([{ id: 'A', quantity: 2 }, { id: 'B', quantity: 1 }])",
+      "expectText": "state.cart is [{id: \"A\", quantity: 2}, {id: \"B\", quantity: 1}]"
+    },
+    {
+      "name": "Applying SAVE10 stores the code and shows the discount",
+      "kind": "check",
+      "code": "document.querySelector('#code').value = 'save10'; document.querySelector('#code-form').requestSubmit(); return state.discountCode === 'SAVE10' && document.querySelector('#discount').textContent === '$9.00' && document.querySelector('#total').textContent === '$89.10'",
+      "expectText": "state.discountCode SAVE10, #discount $9.00, #total $89.10"
+    },
+    {
+      "name": "Removing B changes state and the page together",
+      "kind": "check",
+      "code": "document.querySelector('[data-remove=\"B\"]').click(); return state.cart.length === 1 && document.querySelectorAll('#cart-lines tr').length === 1",
+      "expectText": "1 item in state and 1 row on the page"
+    },
+    {
+      "name": "Each update creates a new state object",
+      "kind": "check",
+      "code": "const before = state; document.querySelector('[data-add=\"B\"]').click(); return before !== state && before.cart.length === 1",
+      "expectText": "the previous state object is unchanged"
+    }
+  ]
+}

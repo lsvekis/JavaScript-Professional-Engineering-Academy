@@ -1,0 +1,6 @@
+let seconds = 3;
+while (seconds > 0) {
+  console.log(seconds);
+  seconds--;
+}
+console.log("Go!");

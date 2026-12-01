@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Delivery time estimator",
+  "objective": "Turn a requirements list into a tested decision program.",
+  "instructions": [
+    "Compute `days` following the requirements and print `Delivery in 1 day` or `Delivery in N days`, or the invalid message.",
+    "For 80 km express the output is `Delivery in 1 day`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "80 km, express",
+  "expectedOutput": "Delivery in 1 day",
+  "hints": [
+    "Validate the distance first.",
+    "Choose the base days with an else if chain, then apply express with Math.max(1, days - 1).",
+    "const label = days === 1 ? \"day\" : \"days\";"
+  ],
+  "id": "exercise-015-c",
+  "dir": "exercises/exercise-015-c-bmi-free-fitness-band"
+}

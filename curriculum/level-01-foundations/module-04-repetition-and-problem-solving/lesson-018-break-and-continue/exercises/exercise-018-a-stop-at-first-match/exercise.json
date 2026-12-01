@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Stop at the first match",
+  "objective": "Add break so a search reports the first match.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "First B name: Ben",
+      "First B name: Bea",
+      "First B name: Cal",
+      "First B name: "
+    ],
+    "answer": 1,
+    "explanation": "Without break the later match Bea overwrites Ben."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add `break` so the loop stops at the first match.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four names",
+  "expectedOutput": "First B name: Ben",
+  "hints": [
+    "The loop keeps going after Ben.",
+    "Leave the loop as soon as match is set.",
+    "Add break; after match = name;"
+  ],
+  "id": "exercise-018-a",
+  "dir": "exercises/exercise-018-a-stop-at-first-match"
+}

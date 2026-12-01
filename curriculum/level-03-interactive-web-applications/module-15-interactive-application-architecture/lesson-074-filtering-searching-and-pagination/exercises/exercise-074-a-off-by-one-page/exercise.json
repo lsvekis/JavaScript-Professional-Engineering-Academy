@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Page 1 skips the first items",
+  "objective": "Compute slice bounds correctly.",
+  "env": "dom",
+  "html": "<p>Pages</p>\n",
+  "prediction": {
+    "question": "What does the starter print for page 1?",
+    "options": [
+      "a,b",
+      "c,d",
+      "b,c",
+      "e"
+    ],
+    "answer": 1,
+    "explanation": "Pages are numbered from 1, but the code treats page 1 as the second slice: indexes 2 and 3."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix `getPage` so page 1 is the first page.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "page 1, size 2",
+  "expectedOutput": "a,b",
+  "hints": [
+    "Page 1 should start at index 0.",
+    "start = (page - 1) * size",
+    "list.slice((page - 1) * size, page * size)"
+  ],
+  "id": "exercise-074-a",
+  "dir": "exercises/exercise-074-a-off-by-one-page"
+}

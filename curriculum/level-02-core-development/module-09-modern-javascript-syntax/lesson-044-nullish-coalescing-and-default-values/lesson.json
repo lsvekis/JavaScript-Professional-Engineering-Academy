@@ -1,0 +1,333 @@
+{
+  "number": 44,
+  "openingQuestion": "A user sets their volume to 0. Your code writes volume || 50 and the music plays at 50. What went wrong?",
+  "objective": "Choose between ||, ?? and default parameters, and use ??= and ||= to fill in missing values without overwriting valid zeros and empty strings.",
+  "prerequisites": [
+    "lesson-012",
+    "lesson-043"
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "nullish-coalescing"
+  ],
+  "starter": {
+    "code": "const volume = 0;\nconsole.log(volume || 50);\nconsole.log(volume ?? 50);\n",
+    "note": "|| falls back for any falsy value; ?? falls back only for null and undefined."
+  },
+  "beginner": [
+    "`a || b` returns b whenever a is **falsy**: false, 0, \"\", null, undefined or NaN.",
+    "`a ?? b` (**nullish coalescing**) returns b only when a is `null` or `undefined`. Zero, empty strings and false are kept.",
+    "**Default parameters** give a parameter a value when the argument is missing or undefined: `function greet(name = \"friend\")`.",
+    "`x ??= value` assigns only if x is nullish; `x ||= value` assigns if x is falsy."
+  ],
+  "professional": [
+    "Choose by meaning: if 0 or \"\" is a valid value, use ??. If any falsy value should be replaced, use ||.",
+    "?? cannot be mixed directly with || or && without parentheses: `a || b ?? c` is a SyntaxError.",
+    "Default parameters are evaluated at call time, so `function f(list = [])` gets a fresh array on every call, and defaults can refer to earlier parameters.",
+    "Passing `null` does not trigger a default parameter; only `undefined` does."
+  ],
+  "definitions": [
+    {
+      "term": "Nullish coalescing",
+      "definition": "The ?? operator, which returns its right side only when the left side is null or undefined."
+    },
+    {
+      "term": "Falsy",
+      "definition": "A value treated as false in a condition: false, 0, -0, 0n, \"\", null, undefined and NaN."
+    },
+    {
+      "term": "Default parameter",
+      "definition": "A value used for a parameter when its argument is undefined."
+    },
+    {
+      "term": "Logical assignment",
+      "definition": "The ??=, ||= and &&= operators, which assign only under a condition."
+    }
+  ],
+  "visual": {
+    "object": "object-030",
+    "title": "Fallback laboratory",
+    "caption": "Try 0, \"\", false, null and undefined on the left of || and ?? and compare the results side by side."
+  },
+  "prediction": {
+    "code": "let a = 0;\nlet b = 0;\na ||= 5;\nb ??= 5;\nconsole.log(a, b);\n",
+    "question": "What is printed?",
+    "options": [
+      "5 5",
+      "0 0",
+      "5 0",
+      "0 5"
+    ],
+    "answer": 2,
+    "explanation": "0 is falsy, so ||= assigns 5; 0 is not nullish, so ??= leaves b alone."
+  },
+  "debugging": "debug-044",
+  "scenario": {
+    "title": "User preferences",
+    "text": "A media player stores volume, playback speed and captions. A volume of 0 and captions turned off are real choices, so the code uses ?? to fill only settings the user never chose.",
+    "code": "const saved = { volume: 0, captions: false };\nconst volume = saved.volume ?? 50;\nconst speed = saved.speed ?? 1;\nconsole.log(volume, speed, saved.captions ?? true);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-044-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "0",
+        "10",
+        "undefined",
+        "null"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 0 is not nullish.",
+        "?? keeps 0.",
+        "It is 0.",
+        "It is 0."
+      ],
+      "code": "console.log(0 ?? 10);"
+    },
+    {
+      "id": "q-044-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "\"\"",
+        "none",
+        "undefined",
+        "An empty line"
+      ],
+      "answer": 1,
+      "explanations": [
+        "|| replaces \"\".",
+        "Correct.",
+        "It gives none.",
+        "|| replaces it."
+      ],
+      "code": "console.log(\"\" || \"none\");"
+    },
+    {
+      "id": "q-044-3",
+      "typeLabel": "Concept",
+      "question": "Which argument makes a default parameter apply?",
+      "options": [
+        "null",
+        "0",
+        "undefined",
+        "false"
+      ],
+      "answer": 2,
+      "explanations": [
+        "null is passed through.",
+        "0 is a value.",
+        "Correct.",
+        "false is a value."
+      ]
+    },
+    {
+      "id": "q-044-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is this a SyntaxError?",
+      "options": [
+        "?? cannot be mixed with || without parentheses",
+        "a is undefined",
+        "c is reserved",
+        "?? needs a semicolon"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: write (a || b) ?? c.",
+        "Not the cause.",
+        "It is not.",
+        "Not the cause."
+      ],
+      "code": "const a = null, b = 0, c = 1;\nconsole.log(a || b ?? c);"
+    },
+    {
+      "id": "q-044-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "{n: 0}",
+        "{n: 1}",
+        "{}",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: ??= does not replace 0.",
+        "0 is not nullish.",
+        "n exists.",
+        "Valid."
+      ],
+      "code": "const o = { n: 0 };\no.n ??= 1;\nconsole.log(o);"
+    },
+    {
+      "id": "q-044-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A discount of 0% is valid. Which line is correct?",
+      "options": [
+        "const d = input.discount || 10;",
+        "const d = input.discount ?? 10;",
+        "const d = input.discount && 10;",
+        "const d = !input.discount ? 10 : 0;"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Replaces 0 with 10.",
+        "Correct.",
+        "Gives 0 or 10 for the wrong reasons.",
+        "Loses the real discount."
+      ]
+    }
+  ],
+  "summary": [
+    "|| replaces any falsy value.",
+    "?? replaces only null and undefined.",
+    "Default parameters apply for undefined arguments.",
+    "??= and ||= fill in values conditionally."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-045",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "nullish coalescing and default values",
+      "prompt": "Context: I am learning nullish coalescing and default values in JavaScript.\nTask: Explain || versus ?? and default parameters using a settings example with zeros and empty strings.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "nullish coalescing and default values drill",
+      "prompt": "Context: I have practised nullish coalescing and default values.\nTask: Give me six snippets mixing ||, ??, ??= and defaults and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "nullish coalescing and default values bug",
+      "prompt": "Context: My setting of 0 keeps being replaced by the default value.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "nullish coalescing and default values practice",
+      "prompt": "Context: I finished the nullish coalescing and default values exercises.\nTask: Create three exercises that normalise options objects.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "nullish coalescing and default values review",
+      "prompt": "Context: Here is my code that uses nullish coalescing and default values.\nTask: Review my code for || fallbacks that should be ?? and for defaults that miss null.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-044",
+  "title": "Nullish coalescing and default values",
+  "slug": "lesson-044-nullish-coalescing-and-default-values",
+  "module": "M09",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "|| versus ??",
+      "explanation": "Only ?? keeps valid falsy values.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "0 | fallback | 0",
+        " | fallback | ",
+        "false | fallback | false",
+        "null | fallback | fallback",
+        "undefined | fallback | fallback",
+        "7 | 7 | 7"
+      ],
+      "mistakes": [
+        "Using || for numbers where 0 is meaningful."
+      ],
+      "challenge": "Add NaN to the list and predict both columns.",
+      "concepts": [
+        "nullish coalescing",
+        "falsy"
+      ],
+      "difficulty": "beginner",
+      "feature": "choosing a fallback",
+      "appType": "settings form",
+      "id": "ex-044-01",
+      "files": {
+        "js": "examples/ex-044-01-or-vs-nullish.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Default parameters",
+      "explanation": "Defaults apply when the argument is missing or undefined, not null.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada [blue]",
+        "Grace [blue]",
+        "Alan [null]"
+      ],
+      "mistakes": [
+        "Expecting null to trigger the default."
+      ],
+      "challenge": "Make null fall back too by using color ?? \"blue\" inside.",
+      "concepts": [
+        "default parameters"
+      ],
+      "difficulty": "beginner",
+      "feature": "default parameters",
+      "appType": "badge maker",
+      "id": "ex-044-02",
+      "files": {
+        "js": "examples/ex-044-02-default-params.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fill in missing values",
+      "explanation": "??= assigns only when the value is nullish.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{retries: 0, timeout: 5000, label: \"default\"}"
+      ],
+      "mistakes": [
+        "Using ||= on retries, which would replace the intentional 0."
+      ],
+      "challenge": "Change retries to ||= and see what happens.",
+      "concepts": [
+        "logical assignment"
+      ],
+      "difficulty": "intermediate",
+      "feature": "filling defaults",
+      "appType": "network client",
+      "id": "ex-044-03",
+      "files": {
+        "js": "examples/ex-044-03-logical-assignment.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Defaults can use earlier parameters",
+      "explanation": "Each default is evaluated when the function is called.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[2, 3, 4]",
+        "[0, 4, 8]"
+      ],
+      "mistakes": [
+        "Referring to a later parameter in a default, which throws a ReferenceError."
+      ],
+      "challenge": "Call range(5, undefined, 2).",
+      "concepts": [
+        "default parameters"
+      ],
+      "difficulty": "advanced",
+      "feature": "computed defaults",
+      "appType": "chart axis",
+      "id": "ex-044-04",
+      "files": {
+        "js": "examples/ex-044-04-defaults-refer.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-044-a",
+    "exercise-044-b",
+    "exercise-044-c"
+  ]
+}

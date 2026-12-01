@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Build a product code",
+  "objective": "Use slice, toUpperCase and length to transform text.",
+  "instructions": [
+    "Complete TODO 1 with `trim()`.",
+    "Complete TODO 2 with `slice(0, 3)` and `toUpperCase()`.",
+    "The output must be `Code: WIR` and `Name length: 14`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"  wireless mouse \"",
+  "expectedOutput": "Code: WIR\nName length: 14",
+  "hints": [
+    "trim removes spaces at the start and end only.",
+    "Methods can be chained: the result of one is the input of the next.",
+    "const code = clean.slice(0, 3).toUpperCase();"
+  ],
+  "id": "exercise-007-b",
+  "dir": "exercises/exercise-007-b-product-code"
+}

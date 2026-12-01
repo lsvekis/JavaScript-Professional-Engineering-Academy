@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-066",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Unread: 1",
+      "kind": "output",
+      "expect": [
+        "Unread: 1"
+      ]
+    },
+    {
+      "name": "The count follows the messages",
+      "kind": "value",
+      "expr": "(markRead(2), unreadCount())",
+      "expect": 0
+    }
+  ]
+}

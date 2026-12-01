@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Student report cards",
+  "objective": "Map objects to new objects without mutating the source.",
+  "instructions": [
+    "Write `toCard(student)` returning `{ name, average, passed }`: average of the scores rounded to 1 decimal (a number), passed when average >= 75.",
+    "Create `cards = students.map(toCard)` and print each as `Ada: 90 (passed)` / `Linus: 71.7 (not passed)`.",
+    "`students` must keep its original objects unchanged.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two students",
+  "expectedOutput": "Ada: 90 (passed)\nLinus: 71.7 (not passed)",
+  "hints": [
+    "Sum the scores with a loop or reduce, then divide by length.",
+    "Math.round(avg * 10) / 10 keeps one decimal as a number.",
+    "return { name: s.name, average, passed: average >= 75 };"
+  ],
+  "id": "exercise-032-c",
+  "dir": "exercises/exercise-032-c-student-cards"
+}

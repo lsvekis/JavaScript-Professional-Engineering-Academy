@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Sort before slicing",
+  "objective": "Fix the order of steps in a pipeline.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "[\"Bo\", \"Di\"]",
+      "[\"Bo\", \"Ada\"]",
+      "[\"Ada\", \"Bo\"]",
+      "[\"Di\", \"Bo\"]"
+    ],
+    "answer": 1,
+    "explanation": "slice takes Ada and Bo first, then sorts just those two."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Reorder the steps so the two best reps are chosen: `[\"Bo\", \"Di\"]`.",
+    "`sales` must keep its original order (copy before sorting).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four reps",
+  "expectedOutput": "[\"Bo\", \"Di\"]",
+  "hints": [
+    "You want the best two of all, not the best of the first two.",
+    "Copy, sort, then slice.",
+    "sales.slice().sort(...).slice(0, 2).map(...)"
+  ],
+  "id": "exercise-035-a",
+  "dir": "exercises/exercise-035-a-sort-before-slice"
+}

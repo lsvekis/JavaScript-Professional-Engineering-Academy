@@ -1,0 +1,366 @@
+{
+  "number": 53,
+  "openingQuestion": "A cart badge shows \"3\". After a click it should show \"4\". How does JavaScript change what the page says, and how do you avoid showing a visitor's input as code?",
+  "objective": "Read and change element text with textContent, read input values, understand when innerHTML is appropriate, and avoid injecting untrusted HTML.",
+  "prerequisites": [
+    "lesson-052"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "dom",
+    "dom-content"
+  ],
+  "starter": {
+    "code": "const title = document.querySelector(\"#title\");\ntitle.textContent = \"Welcome back, Ada\";\nconsole.log(title.textContent);\n",
+    "note": "Assigning to textContent replaces an element's text, and the preview updates at once.",
+    "html": "<h1 id=\"title\">Welcome</h1>\n<p id=\"count\">0 items</p>\n",
+    "env": "dom"
+  },
+  "beginner": [
+    "`el.textContent` reads all the text inside an element. Assigning to it replaces the content with plain text.",
+    "Form fields store what the user typed in `.value`, which is always a **string**, even for numbers.",
+    "`el.innerHTML` reads or writes the HTML markup inside an element. Writing it makes the browser parse tags.",
+    "Never put untrusted text (anything a user typed or a server returned) into innerHTML. Use textContent, which shows it as plain text."
+  ],
+  "professional": [
+    "Writing untrusted strings with innerHTML enables cross-site scripting (XSS), for example through an `<img onerror>` attribute. textContent is safe by design.",
+    "`innerText` is layout-aware: it skips hidden elements and applies CSS text transforms, and reading it forces a layout. Prefer textContent unless you need what is visible.",
+    "Assigning innerHTML or textContent destroys the old child elements and any listeners attached to them.",
+    "Convert input values explicitly with Number() and check the result with Number.isNaN before calculating."
+  ],
+  "definitions": [
+    {
+      "term": "textContent",
+      "definition": "The text inside an element; assigning it replaces the content with plain text."
+    },
+    {
+      "term": "innerHTML",
+      "definition": "The HTML markup inside an element; assigning it parses the string as HTML."
+    },
+    {
+      "term": "value",
+      "definition": "The current text of a form field, always a string."
+    },
+    {
+      "term": "XSS",
+      "definition": "Cross-site scripting: running attacker-supplied code by inserting untrusted HTML into a page."
+    }
+  ],
+  "visual": {
+    "object": "object-039",
+    "title": "DOM update visualizer",
+    "caption": "Run updates on a live preview and compare what textContent and innerHTML do with the same string."
+  },
+  "prediction": {
+    "code": "// HTML: <input id=\"n\" value=\"7\">\nconst n = document.querySelector(\"#n\").value;\nconsole.log(n + 1, n * 2);\n",
+    "question": "What is printed?",
+    "options": [
+      "8 14",
+      "71 14",
+      "71 77",
+      "8 77"
+    ],
+    "answer": 1,
+    "explanation": "value is the string \"7\": + joins strings, but * converts to a number."
+  },
+  "debugging": "debug-053",
+  "scenario": {
+    "title": "Showing user-generated content",
+    "text": "A comments widget shows names and messages typed by visitors. Every value is written with textContent, so a message containing HTML tags or script attributes appears as harmless text instead of running in other visitors' browsers.",
+    "code": "// li.textContent = `${comment.author}: ${comment.message}`;\nconsole.log(\"Untrusted text goes into textContent\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-053-1",
+      "typeLabel": "Concept",
+      "question": "Which property safely writes text a visitor typed?",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "outerHTML",
+        "insertAdjacentHTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Parses HTML: unsafe for untrusted text.",
+        "Correct.",
+        "Parses HTML.",
+        "Parses HTML."
+      ]
+    },
+    {
+      "id": "q-053-2",
+      "typeLabel": "Predict the output",
+      "question": "With `<input id=\"q\" value=\"2\">`, what is printed?",
+      "options": [
+        "22",
+        "4",
+        "\"2\"2",
+        "NaN"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: value is a string.",
+        "It concatenates.",
+        "Values are printed without quotes.",
+        "Concatenation gives 22."
+      ],
+      "code": "console.log(document.querySelector(\"#q\").value + 2);"
+    },
+    {
+      "id": "q-053-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "0",
+        "<i>x</i>",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: innerHTML parsed an i element.",
+        "An element was created.",
+        "That is the markup, not the count.",
+        "Valid."
+      ],
+      "code": "const p = document.createElement(\"p\");\np.innerHTML = \"<i>x</i>\";\nconsole.log(p.children.length);"
+    },
+    {
+      "id": "q-053-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the page still show the old total?",
+      "options": [
+        "A paragraph has no value; use textContent",
+        "The total is wrong",
+        "innerHTML is required",
+        "Numbers cannot be shown"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The value is right; it is never shown.",
+        "textContent is the right tool.",
+        "They can."
+      ],
+      "code": "document.querySelector(\"p#total\").value = \"Total: 10\";"
+    },
+    {
+      "id": "q-053-5",
+      "typeLabel": "Concept",
+      "question": "What happens to elements inside a div when you assign div.textContent = \"Hi\"?",
+      "options": [
+        "They stay and Hi is added",
+        "They are removed and replaced by the text",
+        "Only text nodes change",
+        "Nothing happens"
+      ],
+      "answer": 1,
+      "explanations": [
+        "textContent replaces everything.",
+        "Correct.",
+        "Elements are removed too.",
+        "The content changes."
+      ]
+    },
+    {
+      "id": "q-053-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A server returns a product name. How should it be displayed?",
+      "options": [
+        "el.innerHTML = name",
+        "el.textContent = name",
+        "document.write(name)",
+        "eval(name)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unsafe if the data is untrusted.",
+        "Correct.",
+        "Outdated and unsafe.",
+        "Never."
+      ]
+    }
+  ],
+  "summary": [
+    "textContent reads and writes plain text.",
+    "Input value is always a string: convert it.",
+    "innerHTML parses markup; never use it with untrusted text.",
+    "innerText reflects only visible text."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-054",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "changing page content safely",
+      "prompt": "Context: I am learning changing page content safely in JavaScript.\nTask: Explain textContent, innerHTML and input value, including why innerHTML with user input is dangerous.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "changing page content safely drill",
+      "prompt": "Context: I have practised changing page content safely.\nTask: Give me six snippets that read and write content and ask what each prints or shows.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "changing page content safely bug",
+      "prompt": "Context: My page shows 32 instead of 5 when I add two input values.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "changing page content safely practice",
+      "prompt": "Context: I finished the changing page content safely exercises.\nTask: Create three exercises that read inputs and update text safely.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "changing page content safely review",
+      "prompt": "Context: Here is my code that uses changing page content safely.\nTask: Review my DOM output code for XSS risks and missing type conversion.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-053",
+  "title": "Reading and changing content",
+  "slug": "lesson-053-reading-and-changing-content",
+  "module": "M11",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Change text",
+      "explanation": "textContent reads and replaces an element's text.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Your cart | 3 items"
+      ],
+      "mistakes": [
+        "Assigning to el.text or el.value on a heading, which does nothing visible."
+      ],
+      "challenge": "Make the count say 1 item (singular) when the number is 1.",
+      "concepts": [
+        "textContent"
+      ],
+      "difficulty": "beginner",
+      "feature": "changing text",
+      "appType": "shopping cart",
+      "env": "dom",
+      "browserApi": "Node.textContent",
+      "expectedPreview": "The heading reads Your cart and the paragraph reads 3 items.",
+      "id": "ex-053-01",
+      "files": {
+        "js": "examples/ex-053-01-text.js",
+        "html": "examples/ex-053-01-text.html"
+      }
+    },
+    {
+      "title": "textContent versus innerHTML",
+      "explanation": "The same string becomes text or markup.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "<b>Ada</b>",
+        "Ada",
+        "1"
+      ],
+      "mistakes": [
+        "Using innerHTML for a name a visitor typed."
+      ],
+      "challenge": "Try the name <img src=x alt=\"x\"> in both and compare.",
+      "concepts": [
+        "innerHTML",
+        "XSS"
+      ],
+      "difficulty": "intermediate",
+      "feature": "safe output",
+      "appType": "profile page",
+      "env": "dom",
+      "browserApi": "Element.innerHTML",
+      "id": "ex-053-02",
+      "files": {
+        "js": "examples/ex-053-02-safe-vs-html.js",
+        "html": "examples/ex-053-02-safe-vs-html.html"
+      }
+    },
+    {
+      "title": "Read an input",
+      "explanation": "value is always a string; convert before calculating.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 string",
+        "32",
+        "5"
+      ],
+      "mistakes": [
+        "Adding to value directly and getting string concatenation."
+      ],
+      "challenge": "Set qty.value = \"10\" from code and log it.",
+      "concepts": [
+        "value",
+        "type conversion"
+      ],
+      "difficulty": "beginner",
+      "feature": "form values",
+      "appType": "order form",
+      "env": "dom",
+      "id": "ex-053-03",
+      "files": {
+        "js": "examples/ex-053-03-input-value.js",
+        "html": "examples/ex-053-03-input-value.html"
+      }
+    },
+    {
+      "title": "textContent versus innerText",
+      "explanation": "innerText only includes text that is rendered.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Saved (draft)",
+        "Saved"
+      ],
+      "mistakes": [
+        "Expecting textContent to hide text that CSS hides."
+      ],
+      "challenge": "Remove the hidden class from the CSS and compare again.",
+      "concepts": [
+        "innerText",
+        "textContent"
+      ],
+      "difficulty": "advanced",
+      "feature": "visible text",
+      "appType": "editor",
+      "env": "dom",
+      "id": "ex-053-04",
+      "files": {
+        "js": "examples/ex-053-04-visible-text.js",
+        "html": "examples/ex-053-04-visible-text.html",
+        "css": "examples/ex-053-04-visible-text.css"
+      }
+    },
+    {
+      "title": "Write a summary from data",
+      "explanation": "Build the text in JavaScript, then write it once.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 items: Tea, Cake"
+      ],
+      "mistakes": [
+        "Writing to the page inside a loop many times instead of once."
+      ],
+      "challenge": "Add a third product and run again.",
+      "concepts": [
+        "textContent",
+        "reduce"
+      ],
+      "difficulty": "intermediate",
+      "feature": "rendering text",
+      "appType": "cart summary",
+      "env": "dom",
+      "id": "ex-053-05",
+      "files": {
+        "js": "examples/ex-053-05-summary.js",
+        "html": "examples/ex-053-05-summary.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-053-a",
+    "exercise-053-b",
+    "exercise-053-c"
+  ]
+}

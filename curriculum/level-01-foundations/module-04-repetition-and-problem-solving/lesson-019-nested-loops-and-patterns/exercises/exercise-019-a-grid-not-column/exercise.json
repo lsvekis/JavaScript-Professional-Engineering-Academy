@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Rows, not a column",
+  "objective": "Move a console.log so a grid prints row by row.",
+  "prediction": {
+    "question": "How many lines does the starter print?",
+    "options": [
+      "2",
+      "3",
+      "6",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "console.log is inside the inner loop, so it runs 2 × 3 = 6 times."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Move the console.log so the program prints two lines of `###`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "2 rows, 3 columns",
+  "expectedOutput": "###\n###",
+  "hints": [
+    "How many times does the inner body run?",
+    "Print once per row, after the row is built.",
+    "Move console.log(line) below the inner loop's closing brace."
+  ],
+  "id": "exercise-019-a",
+  "dir": "exercises/exercise-019-a-grid-not-column"
+}

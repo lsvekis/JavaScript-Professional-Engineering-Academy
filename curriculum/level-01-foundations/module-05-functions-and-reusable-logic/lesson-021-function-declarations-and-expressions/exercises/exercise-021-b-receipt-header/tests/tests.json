@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-021-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Output unchanged",
+      "kind": "output",
+      "expect": [
+        "==========",
+        "CORNER CAFE",
+        "==========",
+        "Order 1: Latte",
+        "==========",
+        "CORNER CAFE",
+        "==========",
+        "Order 2: Mocha"
+      ]
+    },
+    {
+      "name": "printHeader is a function",
+      "kind": "value",
+      "expr": "typeof printHeader",
+      "expect": "function"
+    },
+    {
+      "name": "Header text written once",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/CORNER CAFE/g) || []).length === 1",
+      "expectText": "CORNER CAFE appears once in the code"
+    }
+  ]
+}

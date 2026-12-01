@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Return the accumulator",
+  "objective": "Fix a reducer that does not return.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 8",
+      "Total: undefined",
+      "Total: NaN",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The block body returns undefined, so the final accumulator is undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the reducer return the new sum.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[2.5, 4, 1.5]",
+  "expectedOutput": "Total: 8",
+  "hints": [
+    "Each call must return the next accumulator.",
+    "The braces need return.",
+    "return sum + price;"
+  ],
+  "id": "exercise-034-a",
+  "dir": "exercises/exercise-034-a-return-the-accumulator"
+}

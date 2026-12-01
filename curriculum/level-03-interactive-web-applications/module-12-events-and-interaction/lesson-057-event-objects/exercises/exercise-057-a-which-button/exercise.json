@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Which button was clicked?",
+  "objective": "Use currentTarget instead of a shared variable.",
+  "env": "dom",
+  "html": "<button class=\"size\" type=\"button\" data-size=\"S\">Small</button>\n<button class=\"size\" type=\"button\" data-size=\"M\">Medium</button>\n<button class=\"size\" type=\"button\" data-size=\"L\">Large</button>\n",
+  "prediction": {
+    "question": "What does the starter print after clicking Large?",
+    "options": [
+      "Size: L",
+      "Size: S",
+      "Size: ",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The handler always reads the first button, so every click picks S."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the handler read the size of the button that was actually clicked.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "click Large",
+  "expectedOutput": "Size: L",
+  "hints": [
+    "The listener receives an event object.",
+    "event.currentTarget is the button whose listener is running.",
+    "chosen = event.currentTarget.dataset.size;"
+  ],
+  "id": "exercise-057-a",
+  "dir": "exercises/exercise-057-a-which-button"
+}

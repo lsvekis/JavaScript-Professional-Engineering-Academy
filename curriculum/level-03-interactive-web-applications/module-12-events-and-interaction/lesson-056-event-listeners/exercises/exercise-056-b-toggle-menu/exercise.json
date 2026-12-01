@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Toggle a menu",
+  "objective": "Show and hide an element on click.",
+  "env": "dom",
+  "html": "<button id=\"menu-button\" type=\"button\" aria-expanded=\"false\">Menu</button>\n<ul id=\"menu\" hidden>\n  <li>Profile</li>\n  <li>Sign out</li>\n</ul>\n",
+  "instructions": [
+    "Add a click listener to the button.",
+    "Each click flips `menu.hidden` and sets `aria-expanded` to `\"true\"` when the menu is shown and `\"false\"` when hidden.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one click",
+  "expectedOutput": "false true",
+  "hints": [
+    "menu.hidden = !menu.hidden flips it.",
+    "The menu is expanded when it is not hidden.",
+    "button.setAttribute(\"aria-expanded\", String(!menu.hidden));"
+  ],
+  "id": "exercise-056-b",
+  "dir": "exercises/exercise-056-b-toggle-menu"
+}

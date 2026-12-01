@@ -1,0 +1,353 @@
+{
+  "number": 10,
+  "openingQuestion": "Everything a user types into a web form arrives as text. How does \"25\" become the number 25 you can calculate with?",
+  "objective": "Check types with typeof, convert explicitly with Number, String and Boolean, parse with parseInt and parseFloat, and predict implicit conversions.",
+  "prerequisites": [
+    "lesson-007",
+    "lesson-008",
+    "lesson-009"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "values",
+    "types"
+  ],
+  "starter": {
+    "code": "const typed = \"25\";\nconsole.log(typed + 5);\nconsole.log(Number(typed) + 5);\nconsole.log(typeof typed, typeof Number(typed));\n",
+    "note": "Text plus a number joins text. Convert first with Number() to calculate."
+  },
+  "beginner": [
+    "`typeof` tells you a value's type: \"number\", \"string\", \"boolean\", \"undefined\", \"object\" (also for null and arrays) or \"function\".",
+    "Convert on purpose: `Number(\"25\")` is 25, `String(25)` is \"25\", `Boolean(\"\")` is false. When text is not a valid number, Number gives `NaN`.",
+    "`parseInt(\"42px\")` reads digits from the start and stops at the first non-digit, giving 42. `parseFloat(\"3.5kg\")` gives 3.5. Number(\"42px\") would be NaN, because Number needs the whole text to be a number.",
+    "JavaScript also converts **implicitly**: `\"5\" * 2` is 10, but `\"5\" + 2` is \"52\" because + prefers joining text. Explicit conversion makes your intention clear and avoids surprises."
+  ],
+  "professional": [
+    "Implicit coercion follows the abstract operations ToNumber, ToString, ToPrimitive and ToBoolean. `+` performs string concatenation if either operand becomes a string after ToPrimitive; other arithmetic operators use ToNumber.",
+    "`Number(\"\")` and `Number(\" \")` are 0, `Number(null)` is 0 and `Number(undefined)` is NaN: empty form fields therefore need explicit checks before conversion.",
+    "Always pass a radix to parseInt (`parseInt(x, 10)`) in code that may see leading zeros or hex prefixes. Unary plus (`+x`) is a terse Number conversion, common in codebases but less readable to beginners.",
+    "For type checks use `typeof` for primitives, `Array.isArray` for arrays and `value === null` for null. Validation libraries and TypeScript move many of these checks to the boundary of the program."
+  ],
+  "definitions": [
+    {
+      "term": "typeof",
+      "definition": "An operator that returns the type name of a value as a string."
+    },
+    {
+      "term": "Type conversion",
+      "definition": "Changing a value from one type to another, such as text to number."
+    },
+    {
+      "term": "Implicit coercion",
+      "definition": "A conversion JavaScript performs automatically, such as \"5\" * 2 → 10."
+    },
+    {
+      "term": "parseInt / parseFloat",
+      "definition": "Read a whole number / decimal from the start of a string."
+    },
+    {
+      "term": "Number()",
+      "definition": "Converts a value to a number, or NaN if the whole value is not numeric."
+    }
+  ],
+  "visual": {
+    "object": "object-006",
+    "title": "Type conversion explorer",
+    "caption": "Type any value and compare Number, parseInt, parseFloat, String, Boolean and unary + side by side."
+  },
+  "prediction": {
+    "code": "console.log(\"10\" - 4);\nconsole.log(\"10\" + 4);\nconsole.log(Number(\"10px\"));\nconsole.log(parseInt(\"10px\", 10));\n",
+    "question": "What four lines are printed?",
+    "options": [
+      "6, 104, NaN, 10",
+      "6, 14, 10, 10",
+      "104, 104, NaN, 10",
+      "6, 104, 10, NaN"
+    ],
+    "answer": 0,
+    "explanation": "- converts to numbers; + joins text; Number needs the whole string to be numeric; parseInt stops at p."
+  },
+  "debugging": "debug-010",
+  "scenario": {
+    "title": "Form fields are text",
+    "text": "The Tip Calculator reads the bill, tip percentage and number of people from input fields. Their values are strings, so the project converts them with Number() and checks for NaN before any calculation.",
+    "code": "const billText = \"80\";\nconst bill = Number(billText);\nconsole.log(Number.isNaN(bill) ? \"invalid\" : bill * 1.15);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-010-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "8",
+        "53",
+        "NaN",
+        "\"53\""
+      ],
+      "answer": 1,
+      "explanations": [
+        "+ with a string joins.",
+        "Correct.",
+        "Joining does not give NaN.",
+        "The console shows strings without quotes."
+      ],
+      "code": "console.log(\"5\" + 3);"
+    },
+    {
+      "id": "q-010-2",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "NaN",
+        "0",
+        "undefined",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Surprisingly, empty text converts to 0.",
+        "Correct: Number(\"\") is 0.",
+        "Number always returns a number.",
+        "No error."
+      ],
+      "code": "console.log(Number(\"\"));"
+    },
+    {
+      "id": "q-010-3",
+      "typeLabel": "Concept",
+      "question": "Which converts \"19.99\" to a number without losing the cents?",
+      "options": [
+        "parseInt(\"19.99\", 10)",
+        "parseFloat(\"19.99\")",
+        "String(\"19.99\")",
+        "Boolean(\"19.99\")"
+      ],
+      "answer": 1,
+      "explanations": [
+        "parseInt stops at the dot: 19.",
+        "Correct.",
+        "That keeps it a string.",
+        "That gives true."
+      ]
+    },
+    {
+      "id": "q-010-4",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "array",
+        "object",
+        "list",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "There is no \"array\" type name.",
+        "Correct: use Array.isArray to detect arrays.",
+        "No such type.",
+        "Arrays are values."
+      ],
+      "code": "console.log(typeof [1, 2, 3]);"
+    },
+    {
+      "id": "q-010-5",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print 1050 instead of 60?",
+      "options": [
+        "The numbers are too big",
+        "price is a string, so + joins the text",
+        "Math is needed for addition",
+        "The variable names are wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Size is not the issue.",
+        "Correct: convert with Number(price).",
+        "+ adds numbers.",
+        "Names are fine."
+      ],
+      "code": "const price = \"10\";\nconsole.log(price + 50);"
+    },
+    {
+      "id": "q-010-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Both read a quantity from text. Which is clearer to a reader?",
+      "options": [
+        "const q = +text;",
+        "const q = Number(text);",
+        "Both are equally clear to beginners",
+        "Neither converts"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works, but the unary + is easy to miss.",
+        "Correct: the intent is explicit.",
+        "Number() states the intent.",
+        "Both convert."
+      ]
+    }
+  ],
+  "summary": [
+    "typeof names a value's type; arrays and null report \"object\".",
+    "Convert on purpose with Number, String and Boolean.",
+    "parseInt and parseFloat read numbers from the start of text.",
+    "+ joins text; other arithmetic converts to numbers. Check for NaN and empty input."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-011",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Explicit versus implicit conversion",
+      "prompt": "Context: I am learning type conversion.\nTask: Explain explicit and implicit conversion with six short examples.\nConstraints: Beginner level, no objects.\nExpected behaviour: I can predict + and - with mixed types.\nTesting: End with four snippets to predict."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Coercion puzzles",
+      "prompt": "Context: I know Number, parseInt and parseFloat.\nTask: Give me eight conversion expressions to evaluate.\nConstraints: Include empty strings and units like px. Wait for answers.\nExpected behaviour: Each has one answer.\nTesting: Explain any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Text instead of numbers",
+      "prompt": "Context: My form total prints 2050 instead of 70.\nTask: Help me trace which values are strings.\nConstraints: Ask me to log typeof for each value.\nExpected behaviour: I find and convert the strings myself.\nTesting: Suggest one test for empty input."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Input validation drills",
+      "prompt": "Context: I finished the age validation exercise.\nTask: Create two validation exercises for text inputs (price, quantity).\nConstraints: Exact expected output for each input.\nExpected behaviour: Each handles empty, invalid and valid input.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Conversion review",
+      "prompt": "Context: My script reads five form values and calculates a total.\nTask: Review where conversions happen and suggest converting once at input.\nConstraints: No rewrites; list issues.\nExpected behaviour: Each value is converted exactly once.\nTesting: Point out any missing NaN check."
+    }
+  ],
+  "id": "lesson-010",
+  "title": "Type conversion and type checking",
+  "slug": "lesson-010-type-conversion-and-type-checking",
+  "module": "M02",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "typeof every kind of value",
+      "explanation": "typeof returns a string naming the type. Note the two quirks: null and arrays are \"object\".",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "number",
+        "string",
+        "boolean",
+        "undefined",
+        "object",
+        "object",
+        "true"
+      ],
+      "mistakes": [
+        "Using typeof to detect arrays."
+      ],
+      "challenge": "Print typeof for a template literal and for NaN.",
+      "concepts": [
+        "typeof",
+        "Array.isArray"
+      ],
+      "difficulty": "beginner",
+      "feature": "typeof",
+      "appType": "console program",
+      "id": "ex-010-01",
+      "files": {
+        "js": "examples/ex-010-01-typeof-everything.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Explicit conversion",
+      "explanation": "Number, String and Boolean convert on purpose.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "30",
+        "12.5",
+        "NaN",
+        "0",
+        "99!",
+        "true false"
+      ],
+      "mistakes": [
+        "Forgetting that Number(\"\") is 0, so an empty field looks like a valid number."
+      ],
+      "challenge": "Convert \"  7 \" with Number. Are spaces allowed?",
+      "concepts": [
+        "Number",
+        "String",
+        "Boolean"
+      ],
+      "difficulty": "beginner",
+      "feature": "conversion",
+      "appType": "form input",
+      "id": "ex-010-02",
+      "files": {
+        "js": "examples/ex-010-02-explicit-conversion.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "parseInt and parseFloat",
+      "explanation": "The parse functions read a number from the start of text and stop at the first character that does not fit.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "42",
+        "3.75",
+        "3",
+        "NaN",
+        "NaN"
+      ],
+      "mistakes": [
+        "Using parseInt for prices and losing the cents."
+      ],
+      "challenge": "Read the number from \"Size: 10\". Why does parseInt fail?",
+      "concepts": [
+        "parseInt",
+        "parseFloat"
+      ],
+      "difficulty": "intermediate",
+      "feature": "parsing",
+      "appType": "measurements",
+      "id": "ex-010-03",
+      "files": {
+        "js": "examples/ex-010-03-parse-functions.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Implicit coercion",
+      "explanation": "Arithmetic operators other than + convert text to numbers; + joins if either side is text.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "12",
+        "4",
+        "62",
+        "2",
+        "NaN"
+      ],
+      "mistakes": [
+        "Relying on implicit conversion where a reader cannot tell what was intended."
+      ],
+      "challenge": "Rewrite line 3 so it prints 8.",
+      "concepts": [
+        "coercion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "coercion",
+      "appType": "console program",
+      "id": "ex-010-04",
+      "files": {
+        "js": "examples/ex-010-04-implicit-coercion.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-010-a",
+    "exercise-010-b",
+    "exercise-010-c"
+  ]
+}

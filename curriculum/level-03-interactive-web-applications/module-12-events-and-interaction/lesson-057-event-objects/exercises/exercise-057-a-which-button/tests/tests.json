@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-057-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Size: L",
+      "kind": "output",
+      "expect": [
+        "Size: L"
+      ]
+    },
+    {
+      "name": "Medium works too",
+      "kind": "value",
+      "expr": "(buttons[1].click(), chosen)",
+      "expect": "M"
+    }
+  ]
+}

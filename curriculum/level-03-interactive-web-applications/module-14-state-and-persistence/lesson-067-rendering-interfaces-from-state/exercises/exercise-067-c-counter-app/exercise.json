@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A small rendered app",
+  "objective": "Connect events, updates and render.",
+  "env": "dom",
+  "html": "<div id=\"app\">\n  <button type=\"button\" data-action=\"dec\">-</button>\n  <output id=\"value\"></output>\n  <button type=\"button\" data-action=\"inc\">+</button>\n  <button type=\"button\" data-action=\"reset\">Reset</button>\n  <p id=\"note\"></p>\n</div>\n",
+  "instructions": [
+    "Create `state = { value: 0 }`, an `update(action)` for `inc`, `dec` and `reset`, and a `render()` that sets `#value` and `#note` (`Negative!` when the value is below 0, otherwise empty).",
+    "Use one delegated listener on `#app`.",
+    "Click inc, inc, dec, dec, dec, log `#value` and `#note` text, then press **Run Tests**."
+  ],
+  "sampleInput": "+ + - - -",
+  "expectedOutput": "-1 Negative!",
+  "hints": [
+    "const action = event.target.closest(\"[data-action]\")?.dataset.action;",
+    "if (action === \"inc\") state.value++;",
+    "Call render() once at start so the page shows 0."
+  ],
+  "id": "exercise-067-c",
+  "dir": "exercises/exercise-067-c-counter-app"
+}

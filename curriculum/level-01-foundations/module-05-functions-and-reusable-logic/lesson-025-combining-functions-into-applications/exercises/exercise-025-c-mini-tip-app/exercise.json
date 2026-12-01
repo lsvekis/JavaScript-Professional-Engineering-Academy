@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Mini tip calculator",
+  "objective": "Assemble an application from validated, tested functions.",
+  "instructions": [
+    "Write `parseInputs(raw)` returning numbers for bill, percent and people.",
+    "Write `validate(values)` returning `{ ok: true }` or `{ ok: false, error }` with errors `Bill must be a number` and `People must be at least 1`.",
+    "Write `calculate(values)` returning `{ tip, total, each }` and `formatResult(result)` returning `Tip $15.12, total $99.12, each $24.78`.",
+    "Loop over `inputs` and print either the formatted result or `Error: <message>`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three sets of inputs",
+  "expectedOutput": "Tip $15.12, total $99.12, each $24.78\nError: Bill must be a number\nError: People must be at least 1",
+  "hints": [
+    "Keep each function to one job and return values; only the loop prints.",
+    "Use Number.isNaN(values.bill) and values.people < 1 in validate.",
+    "tip = bill * percent / 100; total = bill + tip; each = total / people; format each with toFixed(2)."
+  ],
+  "id": "exercise-025-c",
+  "dir": "exercises/exercise-025-c-mini-tip-app"
+}

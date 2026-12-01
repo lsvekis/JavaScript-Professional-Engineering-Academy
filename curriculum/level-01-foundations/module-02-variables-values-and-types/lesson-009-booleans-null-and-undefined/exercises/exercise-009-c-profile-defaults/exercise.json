@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Profile defaults",
+  "objective": "Use ?? to supply defaults without losing valid zero values.",
+  "instructions": [
+    "Create `theme` (default \"light\"), `fontSize` (default 16) and `language` (default \"en\") from the saved values using `??`.",
+    "Print `light 0 en`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "savedTheme null, savedFontSize 0, savedLanguage undefined",
+  "expectedOutput": "light 0 en",
+  "hints": [
+    "?? keeps the left value unless it is null or undefined.",
+    "|| would wrongly replace 0 with 16.",
+    "const fontSize = savedFontSize ?? 16;"
+  ],
+  "id": "exercise-009-c",
+  "dir": "exercises/exercise-009-c-profile-defaults"
+}

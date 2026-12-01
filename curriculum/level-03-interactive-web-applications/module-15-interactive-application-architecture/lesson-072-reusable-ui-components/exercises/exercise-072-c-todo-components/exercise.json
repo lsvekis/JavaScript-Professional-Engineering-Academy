@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A to-do list from components",
+  "objective": "Compose components with callbacks.",
+  "env": "dom",
+  "html": "<div id=\"app\"></div>\n",
+  "instructions": [
+    "Write `TodoItem`, `TodoList` and a small app as the starter describes.",
+    "Components get everything through parameters; only the app owns state.",
+    "Click the second checkbox, log `state.map((t) => t.done).join(\",\")`, then press **Run Tests**."
+  ],
+  "sampleInput": "click Cook",
+  "expectedOutput": "false,true",
+  "hints": [
+    "checkbox.addEventListener(\"change\", () => onToggle(todo.id));",
+    "document.querySelector(\"#app\").replaceChildren(TodoList(state, { onToggle }));",
+    "Query the checkboxes again after each render."
+  ],
+  "id": "exercise-072-c",
+  "dir": "exercises/exercise-072-c-todo-components"
+}

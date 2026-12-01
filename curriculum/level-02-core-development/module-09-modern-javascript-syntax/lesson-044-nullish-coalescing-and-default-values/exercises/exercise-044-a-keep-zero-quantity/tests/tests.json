@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-044-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Pen x0",
+      "kind": "output",
+      "expect": [
+        "Pen x0"
+      ]
+    },
+    {
+      "name": "Uses ??",
+      "kind": "check",
+      "code": "return /qty\\s*\\?\\?\\s*1/.test(__jspa.source)"
+    }
+  ]
+}

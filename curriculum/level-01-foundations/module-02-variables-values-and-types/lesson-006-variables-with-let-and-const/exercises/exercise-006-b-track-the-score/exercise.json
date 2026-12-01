@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Track the score",
+  "objective": "Reassign a let variable with compound assignment.",
+  "instructions": [
+    "Replace each TODO with an assignment that changes `score`.",
+    "Use `+=` and `-=`.",
+    "The program must print `Score: 15`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "Score: 15",
+  "hints": [
+    "Each TODO becomes one line that changes score.",
+    "`score += 10;` adds 10 to whatever score already holds.",
+    "score += 10;\nscore += 10;\nscore -= 5;"
+  ],
+  "id": "exercise-006-b",
+  "dir": "exercises/exercise-006-b-track-the-score"
+}

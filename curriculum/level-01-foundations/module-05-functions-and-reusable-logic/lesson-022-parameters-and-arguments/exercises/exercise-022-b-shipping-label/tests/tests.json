@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-022-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both labels",
+      "kind": "output",
+      "expect": [
+        "Ada Lovelace, UK",
+        "Grace Hopper, Canada"
+      ]
+    },
+    {
+      "name": "Uses a default parameter",
+      "kind": "check",
+      "code": "return /country\\s*=\\s*[\\\"']Canada[\\\"']/.test(__jspa.source)",
+      "expectText": "country = \"Canada\""
+    }
+  ]
+}

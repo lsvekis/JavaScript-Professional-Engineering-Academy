@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Move with the arrow keys",
+  "objective": "Branch on event.key.",
+  "env": "dom",
+  "html": "<p id=\"pos\">0</p>\n",
+  "instructions": [
+    "Inside the listener, add 1 to x for `ArrowRight` and subtract 1 for `ArrowLeft`.",
+    "Ignore every other key.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Right, Right, a, Left, Right",
+  "expectedOutput": "x = 2",
+  "hints": [
+    "Compare event.key with the exact key names.",
+    "Use if / else if.",
+    "if (event.key === \"ArrowRight\") x++;"
+  ],
+  "id": "exercise-057-b",
+  "dir": "exercises/exercise-057-b-arrow-keys"
+}

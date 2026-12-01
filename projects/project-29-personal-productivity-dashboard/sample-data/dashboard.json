@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "tasks": true,
+    "water": true,
+    "quote": true,
+    "hours": false
+  },
+  "order": [
+    "tasks",
+    "water",
+    "quote",
+    "hours"
+  ],
+  "water": 3
+}

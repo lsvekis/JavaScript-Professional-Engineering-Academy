@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-058-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the full path",
+      "kind": "output",
+      "expect": [
+        "a:down b:down c:down c:up b:up a:up"
+      ]
+    },
+    {
+      "name": "Six steps recorded",
+      "kind": "value",
+      "expr": "path.length",
+      "expect": 6
+    }
+  ]
+}

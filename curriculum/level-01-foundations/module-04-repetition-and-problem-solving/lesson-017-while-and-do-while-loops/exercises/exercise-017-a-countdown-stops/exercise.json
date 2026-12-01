@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Make the countdown stop",
+  "objective": "Change the state a while condition depends on.",
+  "prediction": {
+    "question": "What happens when the starter runs?",
+    "options": [
+      "3 2 1 Go!",
+      "It never stops and the academy halts it",
+      "It prints Go! only",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "seconds - 1 calculates a value but never stores it, so seconds stays 3."
+  },
+  "instructions": [
+    "Predict, then run. The academy stops the runaway loop.",
+    "Fix the line so seconds actually decreases.",
+    "Output: 3, 2, 1, Go!",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "seconds = 3",
+  "expectedOutput": "3\n2\n1\nGo!",
+  "hints": [
+    "Is seconds ever assigned a new value?",
+    "An expression on its own does not change a variable.",
+    "seconds--; or seconds = seconds - 1;"
+  ],
+  "id": "exercise-017-a",
+  "dir": "exercises/exercise-017-a-countdown-stops"
+}

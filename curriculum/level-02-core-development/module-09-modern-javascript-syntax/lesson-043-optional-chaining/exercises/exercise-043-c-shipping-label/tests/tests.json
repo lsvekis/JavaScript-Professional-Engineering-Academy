@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-043-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both labels",
+      "kind": "output",
+      "expect": [
+        "Ada, York",
+        "Alan, No address"
+      ]
+    },
+    {
+      "name": "No order",
+      "kind": "value",
+      "expr": "shippingLabel()",
+      "expect": "Guest, No address"
+    }
+  ]
+}

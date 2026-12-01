@@ -1,0 +1,23 @@
+{
+  "investigation": "debug-028",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Cheapest: $8",
+      "kind": "output",
+      "expect": [
+        "Cheapest: $8"
+      ]
+    },
+    {
+      "name": "sorted ascending",
+      "kind": "value",
+      "expr": "sorted",
+      "expect": [
+        8,
+        75,
+        120
+      ]
+    }
+  ]
+}

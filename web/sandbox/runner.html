@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Code runner</title>
+<!-- This page is always loaded inside <iframe sandbox="allow-scripts">, so it has an opaque origin:
+     it cannot read the academy page, its storage or cookies. Learner code runs in a Web Worker created
+     here, which is terminated when it runs past its time limit. -->
+<script src="../assets/vendor/acorn.min.js"></script>
+<script src="../assets/js/execution/instrument.js"></script>
+<script src="../assets/js/execution/core.js"></script>
+<script src="runner.js"></script>
+</head>
+<body></body>
+</html>

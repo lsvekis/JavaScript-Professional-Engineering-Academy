@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-059-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Opened: a2",
+      "kind": "output",
+      "expect": [
+        "Opened: a2"
+      ]
+    },
+    {
+      "name": "Clicking the li itself works",
+      "kind": "value",
+      "expr": "(document.querySelector(\"#inbox li\").click(), opened)",
+      "expect": "a1"
+    }
+  ]
+}

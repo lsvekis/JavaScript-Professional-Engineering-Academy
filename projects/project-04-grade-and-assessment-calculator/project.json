@@ -1,0 +1,217 @@
+{
+  "id": "project-04",
+  "title": "Grade and Assessment Calculator",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Turn assessment scores into percentages, a weighted course grade and a letter, and work out the mark needed on the final exam.",
+  "problem": "A learner has three assessments with different weights (assignments, a midterm, a final). They want to see their course percentage so far, the letter grade, and the score they need on the final exam to reach a target. Typos such as a score above the maximum must be caught.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Convert a score out of a maximum into a percentage with one decimal.",
+    "Weight each percentage and add the weights into a course grade.",
+    "Give a letter grade: A (90+), B (80+), C (70+), D (60+) or F, and its grade points.",
+    "Calculate the score needed on the remaining weight to reach a target, or say it is not possible.",
+    "Reject empty, non-numeric, negative scores and scores above the maximum."
+  ],
+  "userStories": [
+    "As a learner, I want my course grade so far from the work already marked.",
+    "As a learner, I want to know what I need on the final to get a B.",
+    "As a developer, I want the grade boundaries tested."
+  ],
+  "acceptance": [
+    "Scores 45/50 (30%) and 70/100 (30%) give 80% so far over 60% of the course, letter B.",
+    "To reach 80% overall, the final (40%) needs 80%; to reach 95% is not possible.",
+    "A score of 55 out of 50 shows 'The score cannot be more than the maximum.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Three assessment rows, a target and the results."
+      },
+      {
+        "name": "Logic",
+        "file": "grades.js",
+        "role": "Percentages, weights, letters, needed score and validation. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Reads the rows, validates them and shows the results. Provided."
+      }
+    ],
+    "flow": "Submit → parseScore per row → percentage → weightedPoints → courseSoFar → letterGrade / gradePoints → neededOnRemaining → display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "percentages-and-weights",
+      "title": "Percentages and weights",
+      "lessons": [
+        "lesson-008",
+        "lesson-022",
+        "lesson-023"
+      ],
+      "goal": "Turn scores into percentages and weighted points.",
+      "concepts": [
+        "arithmetic",
+        "parameters",
+        "rounding"
+      ],
+      "steps": [
+        "Discover the problem: different assessments count differently.",
+        "Implement percentage, weightedPoints and courseSoFar.",
+        "Run the tests; check courseSoFar with no completed weight."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "grades.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-percentages-and-weights",
+      "starterFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "letters-and-points",
+      "title": "Letters and grade points",
+      "lessons": [
+        "lesson-011",
+        "lesson-013",
+        "lesson-014"
+      ],
+      "goal": "Turn a percentage into a letter and grade points.",
+      "concepts": [
+        "comparisons",
+        "if/else chains",
+        "switch"
+      ],
+      "steps": [
+        "Implement letterGrade; test values just below each boundary.",
+        "Implement gradePoints with a switch and isPassing by reusing letterGrade.",
+        "Press Run App to see the letter on the page."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "grades.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-letters-and-points",
+      "starterFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "final-exam-and-validation",
+      "title": "Final exam and validation",
+      "lessons": [
+        "lesson-012",
+        "lesson-015",
+        "lesson-010"
+      ],
+      "goal": "Calculate the score needed on the final and reject impossible scores.",
+      "concepts": [
+        "decision rules",
+        "edge cases",
+        "validation",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement neededOnRemaining with its three outcomes.",
+        "Implement parseScore.",
+        "Run the logic tests and the acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "grades.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-final-exam-and-validation",
+      "starterFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "grades.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "grades.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "grades.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/grades.test.js"
+  },
+  "sampleData": [
+    "sample-data/grades.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The letter for 89.95% is A.",
+      "fix": "Round once, in percentage or courseSoFar, and compare the rounded value."
+    },
+    {
+      "problem": "Needed shows a number above 100.",
+      "fix": "Return -1 when the needed percentage is above 100."
+    },
+    {
+      "problem": "The course grade is NaN.",
+      "fix": "courseSoFar divided by 0; return 0 when no weight is completed."
+    }
+  ],
+  "extensions": [
+    "Add a third marked assessment row.",
+    "Show the letter needed for each target from 60 to 90 in a loop.",
+    "Use plus and minus letters (B+ at 87 and above) and test the new boundaries."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Grade and Assessment Calculator. Task: explain how weighted grades work with a worked example. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Grade and Assessment Calculator passes the visible tests. Task: check my letter boundaries and my needed-score rules. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Grade and Assessment Calculator. Task: help me plan this extension: add plus and minus letter grades. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#grade-form').requestSubmit();"
+}

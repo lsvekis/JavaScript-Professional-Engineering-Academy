@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-003-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the three pay lines",
+      "kind": "output",
+      "expect": [
+        "Weekly pay: 836",
+        "Overtime pay: 198",
+        "Total pay: 1034"
+      ]
+    },
+    {
+      "name": "Constants hold the given values",
+      "kind": "value",
+      "expr": "[hours, rate, overtimeHours]",
+      "expect": [
+        38,
+        22,
+        6
+      ]
+    },
+    {
+      "name": "Includes an explanatory comment",
+      "kind": "check",
+      "code": "return /\\/\\/|\\/\\*/.test(__jspa.source)",
+      "expectText": "At least one comment"
+    }
+  ]
+}

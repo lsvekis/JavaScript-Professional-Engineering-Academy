@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Shipping label",
+  "objective": "Build a safe formatter for partial data.",
+  "instructions": [
+    "`shippingLabel(order)` returns `\"NAME, CITY\"` using `order.customer.name` and `order.customer.address.city`.",
+    "Use `\"Guest\"` when the name is missing and `\"No address\"` when the city is missing. It must not throw even for `shippingLabel()`.",
+    "Print `shippingLabel({ customer: { name: \"Ada\", address: { city: \"York\" } } })` and `shippingLabel({ customer: { name: \"Alan\" } })`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two orders",
+  "expectedOutput": "Ada, York\nAlan, No address",
+  "hints": [
+    "Chain ?. at every level that can be missing.",
+    "order itself may be undefined: order?.customer.",
+    "Use ?? for each fallback."
+  ],
+  "id": "exercise-043-c",
+  "dir": "exercises/exercise-043-c-shipping-label"
+}

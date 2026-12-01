@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-016-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints five lines",
+      "kind": "output",
+      "expect": [
+        "7 x 1 = 7",
+        "7 x 2 = 14",
+        "7 x 3 = 21",
+        "7 x 4 = 28",
+        "7 x 5 = 35"
+      ]
+    },
+    {
+      "name": "Uses a for loop",
+      "kind": "check",
+      "code": "return /for\\s*\\(/.test(__jspa.source) && (__jspa.source.match(/console\\.log/g) || []).length === 1",
+      "expectText": "one console.log inside a for loop"
+    }
+  ]
+}

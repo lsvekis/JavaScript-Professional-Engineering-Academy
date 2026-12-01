@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Filter and sort books",
+  "objective": "Combine search, filter and sort without mutating.",
+  "env": "dom",
+  "html": "<p>Books</p>\n",
+  "instructions": [
+    "Complete `query(list, options)`.",
+    "Search titles ignoring case, filter by genre unless `all`, then sort a copy by title (A–Z) or year (oldest first).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two queries",
+  "expectedOutput": "Dune, Neuromancer\nDracula, Dune",
+  "hints": [
+    "list.filter((b) => b.title.toLowerCase().includes(q.toLowerCase()))",
+    "genre === \"all\" || b.genre === genre",
+    "[...result].sort((a, b) => sort === \"year\" ? a.year - b.year : a.title.localeCompare(b.title))"
+  ],
+  "id": "exercise-074-b",
+  "dir": "exercises/exercise-074-b-filter-sort"
+}

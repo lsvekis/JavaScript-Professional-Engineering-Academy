@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Fill the cart within budget",
+  "objective": "Combine continue and break in one loop.",
+  "instructions": [
+    "Loop over items in order. Skip items that are not in stock (`continue`).",
+    "Stop the whole loop (`break`) at the first item that would take the total over BUDGET.",
+    "Collect the names you add in an array `added` and print `Added: Lamp, Chair (total 70)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five items, budget 100",
+  "expectedOutput": "Added: Lamp, Chair (total 70)",
+  "hints": [
+    "Start with let total = 0 and const added = [].",
+    "Check stock first, then check total + price > BUDGET.",
+    "if (!item.inStock) continue; if (total + item.price > BUDGET) break; added.push(item.name); total += item.price;"
+  ],
+  "id": "exercise-018-c",
+  "dir": "exercises/exercise-018-c-budget-cart"
+}

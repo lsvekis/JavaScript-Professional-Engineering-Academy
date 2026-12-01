@@ -1,0 +1,27 @@
+{
+  "id": "debug-033",
+  "slug": "free-items-disappear",
+  "lesson": "lesson-033",
+  "level": 2,
+  "category": "Truthiness bug",
+  "title": "Free items disappear from the order",
+  "problem": "A promotion adds a free tote bag (price 0), but it vanishes from the order list.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log each price and what the predicate returns for it.",
+    "Think about which values are falsy."
+  ],
+  "expected": "Lines: Mug, Tote, Tea",
+  "actual": "Lines: Mug, Tea",
+  "hints": [
+    "Which line has a price that is falsy but valid?",
+    "0 is falsy, so (l) => l.price drops it.",
+    "Test the actual rule: the price must be a number."
+  ],
+  "rootCause": "The predicate relied on truthiness, and 0 is falsy, so a legitimate zero price was filtered out together with the missing one.",
+  "prevention": [
+    "Write the real rule (typeof, !== undefined, >= 0) instead of relying on truthiness.",
+    "Test filters with 0, empty strings and missing values.",
+    "Name predicates after the rule they check."
+  ]
+}

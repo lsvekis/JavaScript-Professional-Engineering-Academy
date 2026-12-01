@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-008-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Total: $0.30",
+      "kind": "output",
+      "expect": [
+        "Total: $0.30"
+      ]
+    },
+    {
+      "name": "Uses toFixed(2)",
+      "kind": "check",
+      "code": "return /toFixed\\(\\s*2\\s*\\)/.test(__jspa.source)",
+      "expectText": "toFixed(2) appears"
+    }
+  ]
+}

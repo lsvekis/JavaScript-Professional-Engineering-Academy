@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-009-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints light 0 en",
+      "kind": "output",
+      "expect": [
+        "light 0 en"
+      ]
+    },
+    {
+      "name": "fontSize keeps 0",
+      "kind": "value",
+      "expr": "fontSize",
+      "expect": 0
+    },
+    {
+      "name": "Uses ??",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/\\?\\?/g) || []).length >= 3",
+      "expectText": "three ?? defaults"
+    }
+  ]
+}

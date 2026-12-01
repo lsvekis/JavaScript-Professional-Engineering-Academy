@@ -1,0 +1,219 @@
+{
+  "id": "project-25",
+  "title": "Kanban Task Board",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A three-column Kanban board rendered from state: add cards, move them with keyboard-friendly buttons, respect a work-in-progress limit and save the board.",
+  "problem": "A small team tracks work on sticky notes. They want a digital board with To do, Doing and Done columns, cards that move with buttons (so it works with a keyboard and on phones), a limit on how many cards can be in Doing at once, and a board that is still there tomorrow.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Keep the board as { todo: [], doing: [], done: [] } of { id, title } cards.",
+    "Render each column with a count and its cards; each card has ◀ and ▶ buttons (hidden at the ends) and Delete.",
+    "Add a card to To do, rejecting empty titles.",
+    "Move a card left or right; refuse to move into Doing when it already has 3 cards.",
+    "Announce moves and refusals in a live region.",
+    "Save and load the board."
+  ],
+  "userStories": [
+    "As a team member, I want to move a card to Doing.",
+    "As a lead, I want no more than three things in progress.",
+    "As a keyboard user, I want every action to be a button."
+  ],
+  "acceptance": [
+    "The board starts with 3 / 2 / 1 cards.",
+    "Adding 'Write tests' gives To do 4 cards.",
+    "Moving a fourth card into Doing is refused with 'Doing already has 3 cards.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Add form, three columns, live region."
+      },
+      {
+        "name": "State",
+        "file": "board.js",
+        "role": "Add, find, move, remove, counts, WIP limit. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Columns, buttons, announcements, storage. Your work."
+      }
+    ],
+    "flow": "Click → moveCard / removeCard / addCard(board, …) → ok? board = result, save, render : announce error"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "render",
+      "title": "Render the board",
+      "lessons": [
+        "lesson-067",
+        "lesson-054",
+        "lesson-072"
+      ],
+      "goal": "Draw three columns and their cards from state.",
+      "concepts": [
+        "nested state",
+        "createElement",
+        "accessible labels"
+      ],
+      "steps": [
+        "Discover the problem: a board that works without a mouse.",
+        "Implement columnOf and counts.",
+        "Implement render: headings with counts, cards with labelled buttons.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "board.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-render",
+      "starterFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "move",
+      "title": "Add, move, delete",
+      "lessons": [
+        "lesson-059",
+        "lesson-073",
+        "lesson-065"
+      ],
+      "goal": "Change the board through buttons and announce every result.",
+      "concepts": [
+        "delegation",
+        "immutable updates with computed keys",
+        "live regions",
+        "business rules"
+      ],
+      "steps": [
+        "Implement addCard, moveCard (with the WIP limit) and removeCard.",
+        "Implement bindEvents with one listener on #board.",
+        "Press Run App and move cards with the keyboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "board.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-move",
+      "starterFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "save",
+      "title": "Save the board",
+      "lessons": [
+        "lesson-068",
+        "lesson-069",
+        "lesson-075"
+      ],
+      "goal": "Keep the board between visits.",
+      "concepts": [
+        "localStorage",
+        "validating saved data",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement saveBoard and loadBoard.",
+        "Run all the tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "board.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-save",
+      "starterFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "board.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "board.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "board.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/board.test.js"
+  },
+  "sampleData": [
+    "sample-data/board.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Moving a card duplicates it.",
+      "fix": "Remove it from the old column and add it to the new one in the same new board object."
+    },
+    {
+      "problem": "Keyboard focus disappears after a move.",
+      "fix": "render() rebuilds the buttons; the live region tells screen-reader users what happened. An extension moves focus to the moved card."
+    },
+    {
+      "problem": "The WIP limit lets a fourth card in.",
+      "fix": "Check the target column's length before moving."
+    }
+  ],
+  "extensions": [
+    "Move focus to the moved card's button after render.",
+    "Add drag and drop as well as the buttons.",
+    "Let the user change the WIP limit."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Kanban Task Board. Task: explain how computed property names like [from] help me build the new board. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Kanban Task Board passes the visible tests. Task: check my board for accessibility: labels, announcements and focus. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Kanban Task Board. Task: help me plan this extension: move focus to the moved card. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[aria-label=\"Move Plan the sprint to Doing\"]').click();"
+}

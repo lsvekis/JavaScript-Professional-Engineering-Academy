@@ -1,0 +1,338 @@
+{
+  "number": 71,
+  "openingQuestion": "Your app works, but every function reads the DOM, changes data and formats text at the same time. What happens when you need to change one of those?",
+  "objective": "Split a browser app into data, logic and presentation layers, so rules can be tested without a page and the UI can change without touching the rules.",
+  "prerequisites": [
+    "lesson-070",
+    "lesson-067"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "architecture",
+    "separation-of-concerns"
+  ],
+  "starter": {
+    "code": "// data\nconst products = [{ name: \"Lamp\", price: 30 }, { name: \"Mug\", price: 8 }];\n// logic (no DOM)\nconst cheap = (list, max) => list.filter((p) => p.price <= max);\n// presentation (no rules)\nconst label = (p) => `${p.name} ($${p.price})`;\nconsole.log(cheap(products, 10).map(label).join(\", \"));\n",
+    "note": "Three small pieces: data, a rule that knows nothing about the page, and formatting that knows nothing about the rules."
+  },
+  "beginner": [
+    "**Separation of concerns** means each part of the code has one job. A common split for browser apps is **data**, **logic** and **presentation**.",
+    "The **data** layer holds and saves information (state, storage, network). The **logic** layer holds the rules (totals, filters, validation) as plain functions.",
+    "The **presentation** layer reads from the DOM, writes to the DOM, and wires up events. It calls the logic; it does not contain the rules.",
+    "Logic functions that do not touch the page can be tested with a few `console.log` checks, or later with a test runner, without opening a browser."
+  ],
+  "professional": [
+    "Dependencies point one way: presentation → logic → data shapes. Logic never imports DOM code, which keeps it reusable in Node.js, workers and other UIs.",
+    "Pass data into functions instead of reading globals (`total(cart)` rather than `total()` reading `window.cart`). Explicit inputs make behaviour obvious and tests trivial.",
+    "A thin \"controller\" (event handlers) translates events into logic calls and state updates, then asks the view to render. Most bugs then fall clearly into one layer.",
+    "In larger codebases each layer becomes a module or folder (Lesson 91 covers ES modules), and frameworks follow the same split under names like services, stores and components."
+  ],
+  "definitions": [
+    {
+      "term": "Separation of concerns",
+      "definition": "Organising code so each part has one responsibility, such as data, rules or display."
+    },
+    {
+      "term": "Data layer",
+      "definition": "Code that holds, loads and saves the application's data."
+    },
+    {
+      "term": "Logic layer",
+      "definition": "Plain functions with the app's rules, such as calculations, filters and validation, without DOM access."
+    },
+    {
+      "term": "Presentation layer",
+      "definition": "Code that renders the interface and handles user events."
+    },
+    {
+      "term": "Pure function",
+      "definition": "A function whose result depends only on its inputs and that changes nothing outside itself."
+    }
+  ],
+  "visual": {
+    "object": "object-045",
+    "title": "Application state visualizer",
+    "caption": "Follow one click through the layers: the event handler calls a rule, the rule returns new state, and the view renders it."
+  },
+  "prediction": {
+    "code": "const applyDiscount = (price, pct) => price - price * pct / 100;\nconst prices = [100, 40];\nconsole.log(prices.map((p) => applyDiscount(p, 10)).join(\" \"), prices.join(\" \"));\n",
+    "question": "What is printed?",
+    "options": [
+      "90 36 90 36",
+      "90 36 100 40",
+      "10 4 100 40",
+      "90 36"
+    ],
+    "answer": 1,
+    "explanation": "The pure function returns new values; map builds a new array and the original prices are unchanged."
+  },
+  "debugging": "debug-071",
+  "scenario": {
+    "title": "Redesigns without rewrites",
+    "text": "A team redesigns its booking app's interface. Because pricing, availability and validation live in plain logic modules with tests, the new UI is built on top of the same functions, and the rules are untouched.",
+    "code": "const layers = { data: \"state + storage\", logic: \"rules (tested)\", presentation: \"new design\" };\nfor (const [k, v] of Object.entries(layers)) console.log(k + \": \" + v);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-071-1",
+      "typeLabel": "Concept",
+      "question": "Which layer should hold a rule like \"free shipping over $50\"?",
+      "options": [
+        "Presentation",
+        "Logic",
+        "CSS",
+        "HTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It only displays.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-071-2",
+      "typeLabel": "Concept",
+      "question": "Why keep logic functions free of DOM access?",
+      "options": [
+        "They run faster",
+        "They can be tested and reused without a page",
+        "The DOM is read-only",
+        "It is required by browsers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "It is not.",
+        "It is not."
+      ]
+    },
+    {
+      "id": "q-071-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does total() return 0 after the page was redesigned?",
+      "options": [
+        "It reads prices from elements whose class changed",
+        "reduce is broken",
+        "Number fails",
+        "The cart is empty"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: compute from data, not markup.",
+        "It works.",
+        "It works.",
+        "The data is fine."
+      ],
+      "code": "const total = () => [...document.querySelectorAll(\".price\")].reduce((s, el) => s + Number(el.textContent), 0);"
+    },
+    {
+      "id": "q-071-4",
+      "typeLabel": "Concept",
+      "question": "What should an event handler do in a layered app?",
+      "options": [
+        "Contain all the rules",
+        "Read input, call logic, update state, render",
+        "Store data in the DOM",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Rules go in logic.",
+        "Correct.",
+        "No.",
+        "It connects the layers."
+      ]
+    },
+    {
+      "id": "q-071-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "2",
+        "4",
+        "undefined",
+        "NaN"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Doubled.",
+        "Correct.",
+        "It returns.",
+        "Numbers."
+      ],
+      "code": "const double = (n) => n * 2;\nconsole.log(double(2));"
+    },
+    {
+      "id": "q-071-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Two views show the same filtered list. Which is better?",
+      "options": [
+        "Each view filters in its own way",
+        "Both views call one shared filter function",
+        "Store the filtered list in the HTML",
+        "Filter with CSS"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They drift apart.",
+        "Correct.",
+        "Fragile.",
+        "Hides but keeps data."
+      ]
+    }
+  ],
+  "summary": [
+    "Split apps into data, logic and presentation.",
+    "Logic is plain functions with no DOM access.",
+    "Handlers connect layers: input → logic → state → render.",
+    "Layered code is easier to test, change and reuse."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-072",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "separating data, logic and presentation",
+      "prompt": "Context: I am learning separating data, logic and presentation in JavaScript.\nTask: Explain data, logic and presentation layers with a small shopping cart.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "separating data, logic and presentation drill",
+      "prompt": "Context: I have practised separating data, logic and presentation.\nTask: Give me six small functions and ask which layer each belongs to and why.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "separating data, logic and presentation bug",
+      "prompt": "Context: My total calculation broke when a designer renamed a CSS class.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "separating data, logic and presentation practice",
+      "prompt": "Context: I finished the separating data, logic and presentation exercises.\nTask: Create three refactoring exercises that move rules out of event handlers.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "separating data, logic and presentation review",
+      "prompt": "Context: Here is my code that uses separating data, logic and presentation.\nTask: Review my app and point out where DOM code, rules and data are mixed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-071",
+  "title": "Separating data, logic and presentation",
+  "slug": "lesson-071-separating-data-logic-and-presentation",
+  "module": "M15",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Tangled versus separated",
+      "explanation": "The same feature written twice: once mixed, once in layers.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Total: 0 | Total: 42",
+        "6"
+      ],
+      "mistakes": [
+        "Reading numbers out of the page inside a calculation, which silently returns 0 when the markup changes."
+      ],
+      "challenge": "Add a discount rule to the logic layer only.",
+      "concepts": [
+        "layers",
+        "pure functions"
+      ],
+      "difficulty": "beginner",
+      "feature": "app architecture",
+      "appType": "checkout",
+      "env": "dom",
+      "id": "ex-071-01",
+      "files": {
+        "js": "examples/ex-071-01-tangled.js",
+        "html": "examples/ex-071-01-tangled.html"
+      }
+    },
+    {
+      "title": "A logic layer with no DOM",
+      "explanation": "Rules as pure functions are easy to check with quick tests.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pass cart total",
+        "pass no free shipping under 50",
+        "pass free shipping at 50"
+      ],
+      "mistakes": [
+        "Putting document.querySelector inside cartTotal, which makes it impossible to test without a page."
+      ],
+      "challenge": "Add a rule for a 10% discount over 100.",
+      "concepts": [
+        "logic layer",
+        "testing"
+      ],
+      "difficulty": "intermediate",
+      "feature": "app architecture",
+      "appType": "shop",
+      "env": "dom",
+      "id": "ex-071-02",
+      "files": {
+        "js": "examples/ex-071-02-logic-module.js",
+        "html": "examples/ex-071-02-logic-module.html"
+      }
+    },
+    {
+      "title": "Event handlers as a thin controller",
+      "explanation": "The handler reads input, calls logic, updates state and renders. Nothing else.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Spent: $40 1"
+      ],
+      "mistakes": [
+        "Validating, calculating and formatting all inside the submit handler."
+      ],
+      "challenge": "Add a Clear button that resets state through a logic function.",
+      "concepts": [
+        "controller",
+        "data flow"
+      ],
+      "difficulty": "intermediate",
+      "feature": "app architecture",
+      "appType": "budget tracker",
+      "env": "dom",
+      "id": "ex-071-03",
+      "files": {
+        "js": "examples/ex-071-03-controller.js",
+        "html": "examples/ex-071-03-controller.html"
+      }
+    },
+    {
+      "title": "Changing the view without touching rules",
+      "explanation": "Two different views render the same data with the same logic.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Slides | Slidespending"
+      ],
+      "mistakes": [
+        "Copying the filtering rule into each view, so the two views drift apart."
+      ],
+      "challenge": "Add a card view that uses the same pending rule.",
+      "concepts": [
+        "views",
+        "reuse"
+      ],
+      "difficulty": "advanced",
+      "feature": "app architecture",
+      "appType": "task manager",
+      "env": "dom",
+      "id": "ex-071-04",
+      "files": {
+        "js": "examples/ex-071-04-view-swap.js",
+        "html": "examples/ex-071-04-view-swap.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-071-a",
+    "exercise-071-b",
+    "exercise-071-c"
+  ]
+}

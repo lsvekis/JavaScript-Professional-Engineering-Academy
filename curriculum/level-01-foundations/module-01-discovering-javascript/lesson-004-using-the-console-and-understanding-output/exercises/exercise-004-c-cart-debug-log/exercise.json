@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "A debug log for a cart",
+  "objective": "Design readable diagnostic output for a calculation.",
+  "instructions": [
+    "Inside a `console.group(\"Cart\")`, print one line per product: `Product A: 50`, `Product B: 40`, `Product C: 45` (price × quantity).",
+    "End the group, then print `Total: 135`.",
+    "Every number must be calculated.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "A 25×2, B 40×1, C 15×3",
+  "expectedOutput": "Cart\n  Product A: 50\n  Product B: 40\n  Product C: 45\nTotal: 135",
+  "hints": [
+    "Store each price and quantity in a constant, then multiply.",
+    "Call console.group(\"Cart\") before the product lines and console.groupEnd() after them.",
+    "console.group(\"Cart\");\nconsole.log(\"Product A:\", priceA * qtyA);\n// ...\nconsole.groupEnd();"
+  ],
+  "id": "exercise-004-c",
+  "dir": "exercises/exercise-004-c-cart-debug-log"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Confirm external links",
+  "objective": "Cancel a default action conditionally.",
+  "env": "dom",
+  "html": "<a id=\"home\" href=\"/home\">Home</a>\n<a id=\"ext\" href=\"https://example.com\" data-external>Example</a>\n",
+  "instructions": [
+    "Write `guard(link)`, which adds a click listener to the link.",
+    "If the link has a `data-external` attribute, call `preventDefault()` and log `Blocked: ` followed by its href attribute.",
+    "Guard both links, click each from code with a cancelable MouseEvent, then press **Run Tests**."
+  ],
+  "sampleInput": "click Home, click Example",
+  "expectedOutput": "Blocked: https://example.com",
+  "hints": [
+    "link.hasAttribute(\"data-external\")",
+    "Create events with new MouseEvent(\"click\", { cancelable: true }).",
+    "Only call preventDefault inside the if."
+  ],
+  "id": "exercise-057-c",
+  "dir": "exercises/exercise-057-c-confirm-links"
+}

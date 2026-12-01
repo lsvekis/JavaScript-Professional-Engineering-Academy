@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Switch off the debug lines",
+  "objective": "Use comments to disable code without deleting it.",
+  "instructions": [
+    "Turn the two lines that start with `DEBUG` into comments. Do not delete them.",
+    "The output must be exactly `Order received` and `Order total: 75`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "Order received\nOrder total: 75",
+  "hints": [
+    "JavaScript skips anything after // on a line.",
+    "Put // at the very start of each DEBUG line.",
+    "console.log(\"Order received\");\n// console.log(\"DEBUG: raw quantity = 3\");"
+  ],
+  "id": "exercise-003-b",
+  "dir": "exercises/exercise-003-b-comment-out-debug-lines"
+}

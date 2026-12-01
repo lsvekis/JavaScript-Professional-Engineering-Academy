@@ -1,0 +1,60 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Products and the cart are rendered",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#products li').length === 4 && document.querySelector('#products li').textContent.includes('$4.50') && document.querySelectorAll('#cart-body tr').length === 2 && document.querySelector('#subtotal').textContent === '$10.99' && document.querySelector('#cart-empty').hidden",
+      "expectText": "4 products, 2 lines, $10.99"
+    },
+    {
+      "name": "An empty cart shows a message",
+      "kind": "check",
+      "code": "cart = []; renderCart(); const ok = !document.querySelector('#cart-empty').hidden && document.querySelector('#cart-table').hidden && document.querySelector('#subtotal').textContent === '$0.00'; cart = loadCart(); renderCart(); return ok",
+      "expectText": "message shown, table hidden"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Formatting money",
+      "kind": "value",
+      "expr": "[formatMoney(450), formatMoney(0), formatMoney(123456)]",
+      "expect": [
+        "$4.50",
+        "$0.00",
+        "$1234.56"
+      ]
+    },
+    {
+      "name": "Cart lines",
+      "kind": "value",
+      "expr": "cartLines(SAMPLE_CART, PRODUCTS)",
+      "expect": [
+        {
+          "id": "p1",
+          "name": "Notebook",
+          "price": 450,
+          "qty": 2,
+          "total": 900
+        },
+        {
+          "id": "p4",
+          "name": "Sticky notes",
+          "price": 199,
+          "qty": 1,
+          "total": 199
+        }
+      ]
+    },
+    {
+      "name": "Unknown products are skipped; subtotal",
+      "kind": "value",
+      "expr": "[cartLines([{ id: 'zz', qty: 1 }], PRODUCTS), subtotal(cartLines(SAMPLE_CART, PRODUCTS))]",
+      "expect": [
+        [],
+        1099
+      ]
+    }
+  ]
+}

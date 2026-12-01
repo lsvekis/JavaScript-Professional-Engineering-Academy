@@ -1,0 +1,128 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: with secret 42, guessing 50 says Too high and narrows the range",
+      "kind": "check",
+      "code": "startGame(42); document.querySelector('#guess').value = '50'; document.querySelector('#guess-form').requestSubmit(); return document.querySelector('#feedback').textContent === 'Too high · Close' && document.querySelector('#high').textContent === '49' && document.querySelector('#attempts').textContent === '6'",
+      "expectText": "'Too high · Close', range up to 49, 6 attempts left"
+    },
+    {
+      "name": "Acceptance: an invalid guess does not use an attempt",
+      "kind": "check",
+      "code": "document.querySelector('#guess').value = '101'; document.querySelector('#guess-form').requestSubmit(); return document.querySelector('#guess-error').textContent === 'Guess a number from 1 to 100.' && document.querySelector('#attempts').textContent === '6'",
+      "expectText": "error shown, still 6 attempts"
+    },
+    {
+      "name": "Acceptance: guessing 42 wins with a score",
+      "kind": "check",
+      "code": "document.querySelector('#guess').value = '42'; document.querySelector('#guess-form').requestSubmit(); return document.querySelector('#feedback').textContent === 'Correct!' && document.querySelector('#score').textContent === '60'",
+      "expectText": "'Correct!' and score 60"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Guess comparisons",
+      "kind": "value",
+      "expr": "[checkGuess(30, 42), checkGuess(50, 42), checkGuess(42, 42)]",
+      "expect": [
+        "Too low",
+        "Too high",
+        "Correct!"
+      ]
+    },
+    {
+      "name": "Valid guesses",
+      "kind": "value",
+      "expr": "parseGuess(' 7 ', 1, 100)",
+      "expect": {
+        "ok": true,
+        "value": 7
+      }
+    },
+    {
+      "name": "Invalid guesses",
+      "kind": "value",
+      "expr": "[parseGuess('abc', 1, 100).error, parseGuess('4.5', 1, 100).error, parseGuess('101', 1, 100).error, parseGuess('', 1, 100).ok]",
+      "expect": [
+        "Enter a whole number.",
+        "Enter a whole number.",
+        "Guess a number from 1 to 100.",
+        false
+      ]
+    },
+    {
+      "name": "The range limits are allowed",
+      "kind": "value",
+      "expr": "[parseGuess('1', 1, 100).ok, parseGuess('100', 1, 100).ok]",
+      "expect": [
+        true,
+        true
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Hints by distance",
+      "kind": "value",
+      "expr": "[hint(45, 42), hint(39, 42), hint(52, 42), hint(53, 42), hint(42, 42)]",
+      "expect": [
+        "Very close",
+        "Very close",
+        "Close",
+        "Far",
+        ""
+      ]
+    },
+    {
+      "name": "The range narrows",
+      "kind": "value",
+      "expr": "[narrowLow(1, 30, 'Too low'), narrowHigh(100, 50, 'Too high'), narrowLow(31, 50, 'Too high'), narrowHigh(49, 30, 'Too low')]",
+      "expect": [
+        31,
+        49,
+        31,
+        49
+      ]
+    },
+    {
+      "name": "A careless guess outside the range does not widen it",
+      "kind": "value",
+      "expr": "[narrowLow(40, 10, 'Too low'), narrowHigh(45, 90, 'Too high')]",
+      "expect": [
+        40,
+        45
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Game status",
+      "kind": "value",
+      "expr": "[gameStatus('Correct!', 7, 7), gameStatus('Too low', 7, 7), gameStatus('Too low', 3, 7)]",
+      "expect": [
+        "won",
+        "lost",
+        "playing"
+      ]
+    },
+    {
+      "name": "Scores reward fewer attempts",
+      "kind": "value",
+      "expr": "[score('won', 1, 7), score('won', 7, 7), score('lost', 7, 7)]",
+      "expect": [
+        70,
+        10,
+        0
+      ]
+    },
+    {
+      "name": "randomInt stays in range at its extremes",
+      "kind": "value",
+      "expr": "[randomInt(1, 100, () => 0), randomInt(1, 100, () => 0.9999)]",
+      "expect": [
+        1,
+        100
+      ]
+    }
+  ]
+}

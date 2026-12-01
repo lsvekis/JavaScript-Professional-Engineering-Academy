@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-046-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both",
+      "kind": "output",
+      "expect": [
+        "3 scores, best 92, average 82.3",
+        "No scores"
+      ]
+    },
+    {
+      "name": "No var",
+      "kind": "check",
+      "code": "return !/\\bvar\\s/.test(__jspa.source)",
+      "expectText": "no var declarations"
+    },
+    {
+      "name": "No leaked sum",
+      "kind": "value",
+      "expr": "typeof sum",
+      "expect": "undefined"
+    }
+  ]
+}

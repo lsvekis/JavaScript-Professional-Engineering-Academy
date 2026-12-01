@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-006-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Score: 15",
+      "kind": "output",
+      "expect": [
+        "Score: 15"
+      ]
+    },
+    {
+      "name": "score holds 15",
+      "kind": "value",
+      "expr": "score",
+      "expect": 15
+    },
+    {
+      "name": "Uses += and -=",
+      "kind": "check",
+      "code": "return /\\+=/.test(__jspa.source) && /-=/.test(__jspa.source)",
+      "expectText": "both shorthand operators appear"
+    }
+  ]
+}

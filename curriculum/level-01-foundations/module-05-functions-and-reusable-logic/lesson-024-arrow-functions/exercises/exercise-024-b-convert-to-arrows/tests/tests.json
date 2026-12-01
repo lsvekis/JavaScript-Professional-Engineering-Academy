@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-024-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints $12.50",
+      "kind": "output",
+      "expect": [
+        "$12.50"
+      ]
+    },
+    {
+      "name": "No function keyword",
+      "kind": "check",
+      "code": "return !/\\bfunction\\b/.test(__jspa.source) && (__jspa.source.match(/=>/g) || []).length >= 2",
+      "expectText": "two arrow functions and no function keyword"
+    }
+  ]
+}

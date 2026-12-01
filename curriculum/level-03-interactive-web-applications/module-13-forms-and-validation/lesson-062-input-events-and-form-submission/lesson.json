@@ -1,0 +1,343 @@
+{
+  "number": 62,
+  "openingQuestion": "Should a search box react to every key press, or only when you press Enter? And what stops a form from reloading the page?",
+  "objective": "Choose between input, change and submit events, handle form submission with preventDefault, and reset forms safely.",
+  "prerequisites": [
+    "lesson-061",
+    "lesson-057"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "forms",
+    "form-events"
+  ],
+  "starter": {
+    "code": "const form = document.querySelector(\"#search\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  console.log(\"Searching for\", form.elements.q.value);\n});\nform.elements.q.value = \"lamps\";\nform.requestSubmit();\n",
+    "html": "<form id=\"search\">\n  <input name=\"q\" placeholder=\"Search\">\n  <button>Search</button>\n</form>\n",
+    "note": "Listen for submit on the form, not click on the button, and call preventDefault so the browser does not reload the page.",
+    "env": "dom"
+  },
+  "beginner": [
+    "The **input** event fires on every change to a field's value: each key typed, each paste. Use it for live feedback such as character counts or instant search.",
+    "The **change** event fires when the person commits a change: leaving a text box, picking a select option, ticking a checkbox.",
+    "The **submit** event fires on the `<form>` when the person presses Enter in a field or clicks the submit button. Listen on the form so both ways are handled.",
+    "Without `event.preventDefault()`, submitting a form sends it and loads a new page. In JavaScript apps you cancel that and handle the data yourself."
+  ],
+  "professional": [
+    "`form.requestSubmit()` behaves like a real submission: it runs validation and fires `submit`. `form.submit()` skips both, so listeners never run.",
+    "A `<button>` inside a form defaults to `type=\"submit\"`. Give non-submit buttons `type=\"button\"` or they will submit the form.",
+    "`event.submitter` tells you which button submitted the form, useful for Save versus Save as draft.",
+    "For expensive work on `input` (network search), debounce: wait until typing pauses (Lesson 77 covers timers) instead of running on every key."
+  ],
+  "definitions": [
+    {
+      "term": "input event",
+      "definition": "Fires every time a field's value changes."
+    },
+    {
+      "term": "change event",
+      "definition": "Fires when a change is committed, such as leaving a field or choosing an option."
+    },
+    {
+      "term": "submit event",
+      "definition": "Fires on a form when it is submitted with Enter or a submit button."
+    },
+    {
+      "term": "requestSubmit",
+      "definition": "A form method that submits the form the way a user would, including validation and the submit event."
+    },
+    {
+      "term": "form.reset",
+      "definition": "A method that puts every control back to its initial value."
+    }
+  ],
+  "visual": {
+    "object": "object-043",
+    "title": "Form data inspector",
+    "caption": "Type, change and submit a live form and watch the timeline of input, change and submit events next to the form data."
+  },
+  "prediction": {
+    "code": "// HTML: <form id=\"f\"><input name=\"x\"><button type=\"button\" id=\"b\">Go</button></form>\nconst f = document.getElementById(\"f\");\nf.addEventListener(\"submit\", (e) => { e.preventDefault(); console.log(\"submit\"); });\ndocument.getElementById(\"b\").click();\nconsole.log(\"done\");\n",
+    "question": "What is printed?",
+    "options": [
+      "submit, done",
+      "done",
+      "submit",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "type=\"button\" makes the button an ordinary button, so clicking it does not submit the form."
+  },
+  "debugging": "debug-062",
+  "scenario": {
+    "title": "Search as you type",
+    "text": "Product search shows suggestions while you type (input, debounced), saves filters when a drop-down changes (change), and runs the full search when you press Enter (submit with preventDefault). Each event matches a different moment in the interaction.",
+    "code": "const events = [\"input\", \"input\", \"input\", \"change\", \"submit\"];\nconsole.log(events.map((e) => e === \"input\" ? \"suggest\" : e === \"change\" ? \"save filter\" : \"search\").join(\" -> \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-062-1",
+      "typeLabel": "Concept",
+      "question": "Which event fires on every keystroke in a text field?",
+      "options": [
+        "change",
+        "input",
+        "submit",
+        "blur"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only when committed.",
+        "Correct.",
+        "Only on the form.",
+        "When focus leaves."
+      ]
+    },
+    {
+      "id": "q-062-2",
+      "typeLabel": "Concept",
+      "question": "Where should you listen for a form being submitted?",
+      "options": [
+        "click on the submit button",
+        "submit on the form",
+        "keydown on every input",
+        "change on the form"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Misses Enter key submissions.",
+        "Correct.",
+        "Fragile.",
+        "Not submission."
+      ]
+    },
+    {
+      "id": "q-062-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does clicking Clear submit the form?",
+      "options": [
+        "Buttons in forms default to type=\"submit\"",
+        "Clear is a reserved word",
+        "click always submits",
+        "reset() submits"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: add type=\"button\".",
+        "No.",
+        "Only submit buttons.",
+        "It does not."
+      ],
+      "code": "<form>\n  <input name=\"q\">\n  <button id=\"clear\">Clear</button>\n</form>"
+    },
+    {
+      "id": "q-062-4",
+      "typeLabel": "Concept",
+      "question": "What does form.submit() skip that form.requestSubmit() does not?",
+      "options": [
+        "Nothing",
+        "Validation and the submit event",
+        "Sending data",
+        "Resetting"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It skips both.",
+        "Correct.",
+        "It sends.",
+        "Neither resets."
+      ]
+    },
+    {
+      "id": "q-062-5",
+      "typeLabel": "Predict the output",
+      "question": "A field has input and change listeners that log their names. The code sets value and dispatches input twice, then change once. What is logged?",
+      "options": [
+        "input input change",
+        "change",
+        "input change",
+        "change input input"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Input listeners ran too.",
+        "Two inputs were dispatched.",
+        "Wrong order."
+      ]
+    },
+    {
+      "id": "q-062-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A search box calls a slow server. Which is better?",
+      "options": [
+        "Call the server on every input event",
+        "Debounce input events, and search immediately on submit",
+        "Only search on page load",
+        "Poll the field every 10 ms"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Floods the server.",
+        "Correct.",
+        "Ignores typing.",
+        "Wasteful."
+      ]
+    }
+  ],
+  "summary": [
+    "input fires on every edit; change fires when the edit is committed.",
+    "Listen for submit on the form and call preventDefault.",
+    "requestSubmit simulates a real submission; buttons default to submit.",
+    "reset returns a form to its initial values."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-063",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "form events",
+      "prompt": "Context: I am learning form events in JavaScript.\nTask: Explain input, change and submit events and preventDefault with a small form.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "form events drill",
+      "prompt": "Context: I have practised form events.\nTask: Give me six form-event programs and ask what each logs and in which order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "form events bug",
+      "prompt": "Context: My form reloads the page whenever I press Enter.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "form events practice",
+      "prompt": "Context: I finished the form events exercises.\nTask: Create three exercises that use input, change and submit with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "form events review",
+      "prompt": "Context: Here is my code that uses form events.\nTask: Review my form handling code for click-instead-of-submit and missing preventDefault.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-062",
+  "title": "Input events and form submission",
+  "slug": "lesson-062-input-events-and-form-submission",
+  "module": "M13",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Live character count",
+      "explanation": "input fires on every edit, so the counter stays current.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "35 left"
+      ],
+      "mistakes": [
+        "Using change, which only updates after the person leaves the field."
+      ],
+      "challenge": "Turn the text red when fewer than 10 characters are left.",
+      "concepts": [
+        "input event",
+        "live feedback"
+      ],
+      "difficulty": "beginner",
+      "feature": "form events",
+      "appType": "profile editor",
+      "env": "dom",
+      "browserApi": "HTMLElement input event",
+      "id": "ex-062-01",
+      "files": {
+        "js": "examples/ex-062-01-char-count.js",
+        "html": "examples/ex-062-01-char-count.html"
+      }
+    },
+    {
+      "title": "input versus change",
+      "explanation": "Typing fires input many times; change fires once when committed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "input:P input:Pa input:Par change:Par"
+      ],
+      "mistakes": [
+        "Running an expensive search on input without debouncing."
+      ],
+      "challenge": "Add a keydown listener and see where it fits.",
+      "concepts": [
+        "input",
+        "change"
+      ],
+      "difficulty": "intermediate",
+      "feature": "form events",
+      "appType": "address form",
+      "env": "dom",
+      "browserApi": "HTMLElement change event",
+      "id": "ex-062-02",
+      "files": {
+        "js": "examples/ex-062-02-input-vs-change.js",
+        "html": "examples/ex-062-02-input-vs-change.html"
+      }
+    },
+    {
+      "title": "Handling submit",
+      "explanation": "One submit listener handles Enter and the button; preventDefault keeps the page.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Water plants \"\""
+      ],
+      "mistakes": [
+        "Listening for click on the button and missing submissions made with Enter."
+      ],
+      "challenge": "Ignore empty tasks.",
+      "concepts": [
+        "submit",
+        "preventDefault",
+        "reset"
+      ],
+      "difficulty": "beginner",
+      "feature": "form events",
+      "appType": "to-do app",
+      "env": "dom",
+      "browserApi": "HTMLFormElement.requestSubmit",
+      "expectedPreview": "An empty field and a list with Water plants",
+      "id": "ex-062-03",
+      "files": {
+        "js": "examples/ex-062-03-submit.js",
+        "html": "examples/ex-062-03-submit.html"
+      }
+    },
+    {
+      "title": "Which button submitted?",
+      "explanation": "event.submitter tells two submit buttons apart.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "publish -> Spring sale",
+        "draft -> Spring sale"
+      ],
+      "mistakes": [
+        "Adding click listeners to both buttons and duplicating the submit logic."
+      ],
+      "challenge": "Disable both buttons while saving.",
+      "concepts": [
+        "submitter",
+        "requestSubmit"
+      ],
+      "difficulty": "advanced",
+      "feature": "form events",
+      "appType": "blog editor",
+      "env": "dom",
+      "browserApi": "SubmitEvent.submitter",
+      "id": "ex-062-04",
+      "files": {
+        "js": "examples/ex-062-04-submitter.js",
+        "html": "examples/ex-062-04-submitter.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-062-a",
+    "exercise-062-b",
+    "exercise-062-c"
+  ]
+}

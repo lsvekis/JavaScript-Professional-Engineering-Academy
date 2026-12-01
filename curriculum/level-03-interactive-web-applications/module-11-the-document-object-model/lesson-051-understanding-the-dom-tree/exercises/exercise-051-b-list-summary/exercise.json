@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "List summary",
+  "objective": "Read a heading and count list items.",
+  "env": "dom",
+  "html": "<h2 id=\"title\">Groceries</h2>\n<ul id=\"list\">\n  <li>Milk</li>\n  <li>Bread</li>\n  <li>Eggs</li>\n  <li>Apples</li>\n</ul>\n",
+  "instructions": [
+    "Print `Groceries: 4 items` by reading the heading text and counting the list's children.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a heading and four items",
+  "expectedOutput": "Groceries: 4 items",
+  "hints": [
+    "textContent gives the heading text.",
+    "children.length counts the items.",
+    "console.log(`${title.textContent}: ${list.children.length} items`);"
+  ],
+  "id": "exercise-051-b",
+  "dir": "exercises/exercise-051-b-list-summary"
+}

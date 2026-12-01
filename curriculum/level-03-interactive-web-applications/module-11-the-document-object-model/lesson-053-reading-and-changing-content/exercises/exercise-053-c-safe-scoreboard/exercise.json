@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "Safe scoreboard",
+  "objective": "Write untrusted text safely.",
+  "env": "dom",
+  "html": "<ol id=\"board\"></ol>\n",
+  "instructions": [
+    "`renderScore(el, name, score)` sets el's text to `\"NAME: SCORE pts\"` and returns el.",
+    "The name may contain HTML typed by a visitor: it must appear as plain text and never create elements.",
+    "Create two li elements inside `#board` with `document.createElement(\"li\")` and `append`, render `(\"Ada\", 90)` and `(\"<b>Eve</b>\", 75)`, and print each li's textContent.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two players",
+  "expectedOutput": "Ada: 90 pts\n<b>Eve</b>: 75 pts",
+  "hints": [
+    "Use textContent, not innerHTML.",
+    "Return the element so calls can be chained.",
+    "const li = document.createElement(\"li\"); board.append(li); renderScore(li, name, score);"
+  ],
+  "id": "exercise-053-c",
+  "dir": "exercises/exercise-053-c-safe-scoreboard"
+}

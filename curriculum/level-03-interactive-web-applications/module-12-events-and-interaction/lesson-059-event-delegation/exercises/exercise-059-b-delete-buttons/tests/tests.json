@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-059-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2 html",
+      "kind": "output",
+      "expect": [
+        "2 html"
+      ]
+    },
+    {
+      "name": "Clicking text removes nothing",
+      "kind": "value",
+      "expr": "(tags.firstElementChild.click(), tags.children.length)",
+      "expect": 2
+    },
+    {
+      "name": "Only one listener",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/addEventListener/g) || []).length === 1",
+      "expectText": "exactly one addEventListener"
+    }
+  ]
+}

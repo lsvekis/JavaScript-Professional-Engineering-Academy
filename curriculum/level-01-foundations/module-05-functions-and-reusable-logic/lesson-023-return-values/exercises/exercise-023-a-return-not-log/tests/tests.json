@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-023-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints only the total",
+      "kind": "output",
+      "expect": [
+        "Total area: 22"
+      ]
+    },
+    {
+      "name": "areaOf returns",
+      "kind": "value",
+      "expr": "areaOf(5, 5)",
+      "expect": 25
+    }
+  ]
+}

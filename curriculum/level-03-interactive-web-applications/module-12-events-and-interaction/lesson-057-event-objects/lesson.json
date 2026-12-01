@@ -1,0 +1,343 @@
+{
+  "number": 57,
+  "openingQuestion": "A listener knows that a click happened. How does it find out where, on what, and with which keys held down?",
+  "objective": "Read the event object (type, target, currentTarget, key, modifier keys) and stop default browser behaviour with preventDefault.",
+  "prerequisites": [
+    "lesson-056"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "events",
+    "event-object"
+  ],
+  "starter": {
+    "code": "const link = document.querySelector(\"#docs\");\nlink.addEventListener(\"click\", (event) => {\n  event.preventDefault();\n  console.log(event.type, event.target.id, event.defaultPrevented);\n});\nlink.click();\n",
+    "html": "<a id=\"docs\" href=\"#help\">Read the docs</a>\n",
+    "note": "Every listener receives an event object describing what happened. preventDefault stops the browser's own action, here following the link.",
+    "env": "dom"
+  },
+  "beginner": [
+    "The browser passes an **event object** as the first argument to every listener. Name it `event` (or `e`) and read its properties.",
+    "`event.type` is the event name, `event.target` is the element where the event started, and `event.key` tells you which key was pressed.",
+    "`event.shiftKey`, `event.ctrlKey`, `event.altKey` and `event.metaKey` are `true` while those keys are held, so you can build shortcuts such as Ctrl+S.",
+    "`event.preventDefault()` cancels the browser's normal action: following a link, submitting a form, or typing a character."
+  ],
+  "professional": [
+    "`event.target` is the innermost element that was clicked; `event.currentTarget` is the element whose listener is running. They differ when you click a child inside the listening element.",
+    "`currentTarget` is only set while the event is being dispatched. Logging the event later shows `currentTarget: null`, which surprises people reading it in DevTools.",
+    "`defaultPrevented` reports whether some listener cancelled the default action; `cancelable` says whether it can be cancelled at all (for example, scroll events cannot).",
+    "Use `event.key` for the character or key name (\"a\", \"Enter\", \"ArrowUp\") and `event.code` for the physical key (\"KeyA\"), which matters for games on different keyboard layouts."
+  ],
+  "definitions": [
+    {
+      "term": "Event object",
+      "definition": "The object passed to a listener describing the event: its type, target and details."
+    },
+    {
+      "term": "event.target",
+      "definition": "The element where the event started, such as the exact element that was clicked."
+    },
+    {
+      "term": "event.currentTarget",
+      "definition": "The element whose listener is currently running."
+    },
+    {
+      "term": "preventDefault",
+      "definition": "A method that cancels the browser's default action for the event."
+    },
+    {
+      "term": "Modifier key",
+      "definition": "Shift, Ctrl, Alt or Meta, reported by shiftKey, ctrlKey, altKey and metaKey."
+    }
+  ],
+  "visual": {
+    "object": "object-040",
+    "title": "Event listener laboratory",
+    "caption": "Trigger clicks and key presses on a live preview and read the properties of each event object."
+  },
+  "prediction": {
+    "code": "// HTML: <ul id=\"list\"><li id=\"a\">A</li></ul>\nconst list = document.getElementById(\"list\");\nlist.addEventListener(\"click\", (e) => {\n  console.log(e.target.id, e.currentTarget.id);\n});\ndocument.getElementById(\"a\").click();\n",
+    "question": "What is printed?",
+    "options": [
+      "list list",
+      "a a",
+      "a list",
+      "list a"
+    ],
+    "answer": 2,
+    "explanation": "The click started on the li (target a) and the listener running belongs to the ul (currentTarget list)."
+  },
+  "debugging": "debug-057",
+  "scenario": {
+    "title": "Keyboard-friendly editors",
+    "text": "A code editor in the browser cancels Tab's default focus change and inserts spaces instead, and uses Ctrl or Cmd plus S to save without opening the browser's own dialog. Both read the event object and call preventDefault only for those keys.",
+    "code": "const handled = (e) => e.key === \"Tab\" || ((e.ctrlKey || e.metaKey) && e.key === \"s\");\nconsole.log(handled({ key: \"Tab\" }), handled({ key: \"s\", metaKey: true }), handled({ key: \"s\" }));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-057-1",
+      "typeLabel": "Concept",
+      "question": "What is event.target?",
+      "options": [
+        "The element whose listener is running",
+        "The element where the event started",
+        "The document",
+        "The previous element"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is currentTarget.",
+        "Correct.",
+        "Only for document events.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-057-2",
+      "typeLabel": "Predict the output",
+      "question": "A listener on a ul logs event.currentTarget.tagName. An li inside it is clicked. What is printed?",
+      "options": [
+        "LI",
+        "UL",
+        "BODY",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is target.",
+        "Correct.",
+        "The listener is on the ul.",
+        "It is set during dispatch."
+      ]
+    },
+    {
+      "id": "q-057-3",
+      "typeLabel": "Concept",
+      "question": "What does event.preventDefault() do?",
+      "options": [
+        "Stops other listeners",
+        "Cancels the browser's default action",
+        "Removes the listener",
+        "Stops the event from bubbling"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is stopImmediatePropagation.",
+        "Correct.",
+        "Not related.",
+        "That is stopPropagation."
+      ]
+    },
+    {
+      "id": "q-057-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this shortcut never fire for Ctrl+S?",
+      "options": [
+        "The key name is \"s\", not \"S\", when Shift is not held",
+        "ctrlKey does not exist",
+        "keydown has no key",
+        "The handler must return true"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It exists.",
+        "It does.",
+        "Return values do not matter."
+      ],
+      "code": "if (e.ctrlKey && e.key === \"S\") save();"
+    },
+    {
+      "id": "q-057-5",
+      "typeLabel": "Concept",
+      "question": "Which property tells you whether Shift is held?",
+      "options": [
+        "event.shift",
+        "event.shiftKey",
+        "event.modifiers",
+        "event.key === \"Shift\" always"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not a property.",
+        "Correct.",
+        "Not a property.",
+        "Only on the Shift key's own event."
+      ]
+    },
+    {
+      "id": "q-057-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Three buttons share one handler. Which way of reading the clicked button's data-id is most reliable?",
+      "options": [
+        "A loop variable captured with var",
+        "event.currentTarget.dataset.id",
+        "document.querySelector(\"button\").dataset.id",
+        "this inside an arrow function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "var is shared by every handler.",
+        "Correct.",
+        "Always the first button.",
+        "Arrow functions do not get their own this."
+      ]
+    }
+  ],
+  "summary": [
+    "Listeners receive an event object.",
+    "target is where the event started; currentTarget is where the listener is.",
+    "key and the modifier flags describe keyboard input.",
+    "preventDefault cancels the browser's default action."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-058",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "event objects",
+      "prompt": "Context: I am learning event objects in JavaScript.\nTask: Explain event.target, event.currentTarget, event.key and preventDefault with small HTML examples.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "event objects drill",
+      "prompt": "Context: I have practised event objects.\nTask: Give me six event-object puzzles about target and currentTarget and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "event objects bug",
+      "prompt": "Context: My shared click handler always reads the first button instead of the one that was clicked.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "event objects practice",
+      "prompt": "Context: I finished the event objects exercises.\nTask: Create three exercises that use event.key, modifier keys and preventDefault.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "event objects review",
+      "prompt": "Context: Here is my code that uses event objects.\nTask: Review my event handlers for confusion between target and currentTarget.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-057",
+  "title": "Event objects",
+  "slug": "lesson-057-event-objects",
+  "module": "M12",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "target and currentTarget",
+      "explanation": "Clicking a child inside the listening element makes the two differ.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "target: BUTTON current: card",
+        "target: DIV current: card"
+      ],
+      "mistakes": [
+        "Using event.target when you meant the element that has the listener."
+      ],
+      "challenge": "Click the h3 from code and predict the output.",
+      "concepts": [
+        "event.target",
+        "currentTarget"
+      ],
+      "difficulty": "beginner",
+      "feature": "event objects",
+      "appType": "product card",
+      "env": "dom",
+      "browserApi": "Event.currentTarget",
+      "id": "ex-057-01",
+      "files": {
+        "js": "examples/ex-057-01-target-vs-current.js",
+        "html": "examples/ex-057-01-target-vs-current.html"
+      }
+    },
+    {
+      "title": "A Ctrl+S shortcut",
+      "explanation": "Modifier flags combine with event.key to make shortcuts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Saved: Draft"
+      ],
+      "mistakes": [
+        "Forgetting preventDefault, so the browser's own Save dialog opens too."
+      ],
+      "challenge": "Also accept metaKey for Mac users.",
+      "concepts": [
+        "modifier keys",
+        "preventDefault"
+      ],
+      "difficulty": "intermediate",
+      "feature": "keyboard shortcuts",
+      "appType": "notes app",
+      "env": "dom",
+      "browserApi": "KeyboardEvent.ctrlKey",
+      "id": "ex-057-02",
+      "files": {
+        "js": "examples/ex-057-02-shortcut.js",
+        "html": "examples/ex-057-02-shortcut.html"
+      }
+    },
+    {
+      "title": "Cancelling a link",
+      "explanation": "preventDefault keeps the page where it is and lets JavaScript decide.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ask before deleting /delete?id=7",
+        "false true"
+      ],
+      "mistakes": [
+        "Returning false from an addEventListener handler and expecting it to cancel the action; only preventDefault does."
+      ],
+      "challenge": "Only cancel when a checkbox named confirm is unchecked.",
+      "concepts": [
+        "preventDefault",
+        "defaultPrevented"
+      ],
+      "difficulty": "intermediate",
+      "feature": "default actions",
+      "appType": "admin panel",
+      "env": "dom",
+      "browserApi": "Event.preventDefault",
+      "id": "ex-057-03",
+      "files": {
+        "js": "examples/ex-057-03-prevent-link.js",
+        "html": "examples/ex-057-03-prevent-link.html"
+      }
+    },
+    {
+      "title": "Reading event details",
+      "explanation": "A single handler can serve several event types by checking event.type.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "focus Ada",
+        "input Ada L",
+        "blur Ada L"
+      ],
+      "mistakes": [
+        "Writing three nearly identical handlers instead of one that reads event.type."
+      ],
+      "challenge": "Count how many input events happen.",
+      "concepts": [
+        "event.type",
+        "shared handlers"
+      ],
+      "difficulty": "beginner",
+      "feature": "event objects",
+      "appType": "profile form",
+      "env": "dom",
+      "browserApi": "Event.type",
+      "id": "ex-057-04",
+      "files": {
+        "js": "examples/ex-057-04-event-log.js",
+        "html": "examples/ex-057-04-event-log.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-057-a",
+    "exercise-057-b",
+    "exercise-057-c"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "debug-066",
+  "slug": "count-drifts",
+  "lesson": "lesson-066",
+  "level": 3,
+  "category": "Duplicated state",
+  "title": "The unread count goes negative",
+  "env": "dom",
+  "html": "<p>Unread: <span id=\"unread\"></span></p>\n",
+  "problem": "Marking the same message as read twice makes the unread count go below the number of unread messages, eventually negative.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare state.unread with the messages that are actually unread.",
+    "Ask why the two can disagree."
+  ],
+  "expected": "Unread: 1",
+  "actual": "Unread: 0",
+  "hints": [
+    "Is unread a source of truth or something that can be computed?",
+    "Marking an already-read message still decreases the counter.",
+    "Remove the stored counter and compute it from messages."
+  ],
+  "rootCause": "The unread count was stored separately from the messages and changed by hand, so repeating an action made the two disagree.",
+  "prevention": [
+    "Derive counts and totals from the source data.",
+    "If you must cache a value, recompute it from the source after every update.",
+    "Test repeated and out-of-order actions."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-051-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Contact",
+      "kind": "output",
+      "expect": [
+        "Contact"
+      ]
+    },
+    {
+      "name": "No fixed index 2 or 3",
+      "kind": "check",
+      "code": "return !/items\\[\\s*[23]\\s*\\]/.test(__jspa.source)",
+      "expectText": "no hard-coded last index"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "First repeated ticket",
+  "objective": "Plan and write a search with nested loops and an early exit.",
+  "instructions": [
+    "Find the first ticket that appears again later in the list (the earliest second occurrence).",
+    "Store it in `repeated` (or \"none\") and print `First repeat: T9`.",
+    "Stop searching as soon as the answer is known.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five tickets",
+  "expectedOutput": "First repeat: T9",
+  "hints": [
+    "For each position j, check whether the same ticket appeared at an earlier position i.",
+    "Outer loop j from 1, inner loop i from 0 to j - 1. The first j with a match is the answer.",
+    "When tickets[i] === tickets[j], set repeated and leave both loops (a flag or a label)."
+  ],
+  "id": "exercise-020-c",
+  "dir": "exercises/exercise-020-c-first-repeat"
+}

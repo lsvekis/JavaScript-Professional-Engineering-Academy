@@ -1,0 +1,140 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: value and reorder list",
+      "kind": "check",
+      "code": "return document.querySelector('#value').textContent === '$352.00' && document.querySelectorAll('#reorder li').length === 2",
+      "expectText": "$352.00 and two reorder lines"
+    },
+    {
+      "name": "Acceptance: selling 3 mugs",
+      "kind": "check",
+      "code": "document.querySelector('#adjust-form').requestSubmit(); return document.querySelector('#adjust-msg').textContent === 'Updated MUG-01.' && document.querySelector('#rows tr:nth-child(3) td:nth-child(3)').textContent === '12'",
+      "expectText": "mugs 15 → 12"
+    },
+    {
+      "name": "Acceptance: selling too many teapots is refused",
+      "kind": "check",
+      "code": "document.querySelector('#sku').value = 'pot-01'; document.querySelector('#delta').value = '-5'; document.querySelector('#adjust-form').requestSubmit(); return document.querySelector('#adjust-msg').textContent === 'Only 2 in stock.'",
+      "expectText": "'Only 2 in stock.'"
+    },
+    {
+      "name": "Acceptance: receiving the shipment clears the reorder list",
+      "kind": "check",
+      "code": "document.querySelector('#receive').click(); return document.querySelector('#reorder').textContent === 'Nothing to reorder.' && document.querySelector('#receive').disabled",
+      "expectText": "'Nothing to reorder.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Find by SKU, ignoring capitals",
+      "kind": "value",
+      "expr": "[findItem(ITEMS, 'mug-01').name, findItem(ITEMS, 'XYZ') === undefined]",
+      "expect": [
+        "Ceramic mug",
+        true
+      ]
+    },
+    {
+      "name": "A sale reduces stock in a new snapshot",
+      "kind": "value",
+      "expr": "(() => { const r = adjustStock(ITEMS, 'MUG-01', -3); return [r.ok, findItem(r.items, 'MUG-01').qty, ITEMS[2].qty, r.items === ITEMS]; })()",
+      "expect": [
+        true,
+        12,
+        15,
+        false
+      ]
+    },
+    {
+      "name": "Unchanged items are reused, the changed one is new",
+      "kind": "value",
+      "expr": "(() => { const r = adjustStock(ITEMS, 'MUG-01', -3); return [r.items[0] === ITEMS[0], r.items[2] === ITEMS[2]]; })()",
+      "expect": [
+        true,
+        false
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Refusals",
+      "kind": "value",
+      "expr": "[adjustStock(ITEMS, 'POT-01', -5).error, adjustStock(ITEMS, 'NOPE', 1).error, adjustStock(ITEMS, 'POT-01', -2).ok]",
+      "expect": [
+        "Only 2 in stock.",
+        "Unknown SKU.",
+        true
+      ]
+    },
+    {
+      "name": "Stock value",
+      "kind": "value",
+      "expr": "stockValue(ITEMS)",
+      "expect": 352
+    },
+    {
+      "name": "Low stock includes the reorder level itself",
+      "kind": "value",
+      "expr": "[lowStock(ITEMS).map((i) => i.sku), lowStock([{ qty: 5, reorderLevel: 5 }]).length]",
+      "expect": [
+        [
+          "TEA-02",
+          "POT-01"
+        ],
+        1
+      ]
+    },
+    {
+      "name": "Reorder list",
+      "kind": "value",
+      "expr": "reorderList(ITEMS)",
+      "expect": [
+        {
+          "sku": "TEA-02",
+          "name": "Black tea (100 g)",
+          "order": 30
+        },
+        {
+          "sku": "POT-01",
+          "name": "Glass teapot",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "Receiving a shipment",
+      "kind": "value",
+      "expr": "(() => { const r = receiveShipment(ITEMS, [{ sku: 'TEA-02', qty: 30 }, { sku: 'POT-01', qty: 6 }]); return [r.ok, reorderList(r.items).length, findItem(r.items, 'TEA-02').qty]; })()",
+      "expect": [
+        true,
+        0,
+        38
+      ]
+    },
+    {
+      "name": "A bad line cancels the whole shipment",
+      "kind": "value",
+      "expr": "[receiveShipment(ITEMS, [{ sku: 'TEA-02', qty: 30 }, { sku: 'BAD', qty: 1 }]).error, receiveShipment(ITEMS, [{ sku: 'TEA-02', qty: 0 }]).error]",
+      "expect": [
+        "BAD: Unknown SKU.",
+        "Quantities must be greater than 0."
+      ]
+    },
+    {
+      "name": "Parsing the change",
+      "kind": "value",
+      "expr": "[parseDelta('-3'), parseDelta('0').ok, parseDelta('1.5').ok, parseDelta('').ok]",
+      "expect": [
+        {
+          "ok": true,
+          "value": -3
+        },
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

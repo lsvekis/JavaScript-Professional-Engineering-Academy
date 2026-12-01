@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Fix the discount rule",
+  "objective": "Use parentheses to make a mixed rule correct.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Discount: true",
+      "Discount: false",
+      "An error",
+      "Discount: undefined"
+    ],
+    "answer": 1,
+    "explanation": "&& runs first: isSenior && isWeekday is false; false || false is false. It happens to be right here, but for the wrong reason."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add parentheses so the code matches the rule: `(isStudent || isSenior) && isWeekday`.",
+    "Then set `isStudent = true` and keep `isWeekday = false`: the output must still be `Discount: false`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "student true, senior true, weekday false",
+  "expectedOutput": "Discount: false",
+  "hints": [
+    "Without parentheses, && is applied before ||.",
+    "A student on a weekend must not get the discount.",
+    "const discount = (isStudent || isSenior) && isWeekday;"
+  ],
+  "id": "exercise-012-a",
+  "dir": "exercises/exercise-012-a-fix-the-discount-rule"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-020",
+  "slug": "average-is-nan",
+  "lesson": "lesson-020",
+  "level": 1,
+  "category": "Edge case",
+  "title": "The average shows NaN for a new user",
+  "problem": "A new user with no workouts sees `Average: NaN minutes` on their dashboard.",
+  "reproduce": [
+    "Press **Run Code** with an empty list.",
+    "Log sum and the length.",
+    "Work out what 0 / 0 is."
+  ],
+  "expected": "Average: 0 minutes",
+  "actual": "Average: NaN minutes",
+  "hints": [
+    "How many workouts are there?",
+    "0 / 0 is NaN in JavaScript.",
+    "Only divide when the list has items; otherwise use 0."
+  ],
+  "rootCause": "The average divided by the list length without handling the empty list, and 0 / 0 is NaN.",
+  "prevention": [
+    "Decide what an empty input should return.",
+    "Test every summary with an empty list.",
+    "Guard divisions by a length or count."
+  ]
+}

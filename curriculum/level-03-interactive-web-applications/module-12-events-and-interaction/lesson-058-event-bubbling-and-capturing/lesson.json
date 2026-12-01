@@ -1,0 +1,347 @@
+{
+  "number": 58,
+  "openingQuestion": "You click a button inside a card inside a page. Did you click the button, the card or the page?",
+  "objective": "Trace how an event travels through capture, target and bubble phases, and control it with stopPropagation and the capture option.",
+  "prerequisites": [
+    "lesson-057"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "events",
+    "event-propagation"
+  ],
+  "starter": {
+    "code": "for (const id of [\"outer\", \"inner\"]) {\n  document.getElementById(id).addEventListener(\"click\", () => console.log(\"click on\", id));\n}\ndocument.getElementById(\"inner\").click();\n",
+    "html": "<div id=\"outer\">\n  <button id=\"inner\" type=\"button\">Click me</button>\n</div>\n",
+    "note": "One click on the button runs the button's listener and then the div's listener: the event bubbles up through its ancestors.",
+    "env": "dom"
+  },
+  "beginner": [
+    "When you click an element, the event does not stay there. It **bubbles** up to the parent, then the grandparent, all the way to `document` and `window`.",
+    "So a listener on a container also hears clicks on everything inside it. That is useful, but it can also trigger handlers you did not expect.",
+    "`event.stopPropagation()` stops the event from travelling any further up. Use it sparingly, because other code may rely on hearing the event.",
+    "Before bubbling there is a **capture** phase that travels down from the window to the target. Listeners added with `{ capture: true }` run during that trip down."
+  ],
+  "professional": [
+    "The full order is: capture listeners from window down to the target's parent, then listeners on the target itself, then bubble listeners from the parent back up. `event.eventPhase` reports 1 (capture), 2 (at target) or 3 (bubble).",
+    "`stopPropagation` stops travel to other elements but lets remaining listeners on the current element run; `stopImmediatePropagation` stops those too.",
+    "Not every event bubbles: `focus`, `blur`, `mouseenter` and `mouseleave` do not; use `focusin`/`focusout` or `mouseover`/`mouseout` when you need bubbling versions. `event.bubbles` tells you.",
+    "Events created with `new Event(type)` do not bubble unless you pass `{ bubbles: true }`. Forgetting this is a common reason a test's dispatched event never reaches a delegated listener."
+  ],
+  "definitions": [
+    {
+      "term": "Event propagation",
+      "definition": "The path an event travels through the DOM: down in the capture phase and up in the bubble phase."
+    },
+    {
+      "term": "Bubbling",
+      "definition": "The phase in which an event travels from the target up through its ancestors."
+    },
+    {
+      "term": "Capturing",
+      "definition": "The phase in which an event travels from the window down to the target, before bubbling."
+    },
+    {
+      "term": "stopPropagation",
+      "definition": "A method that stops an event from reaching any further elements."
+    },
+    {
+      "term": "eventPhase",
+      "definition": "A number showing the current phase: 1 capture, 2 at target, 3 bubble."
+    }
+  ],
+  "visual": {
+    "object": "object-041",
+    "title": "Event propagation visualizer",
+    "caption": "Click nested boxes and watch the event travel down in capture, reach the target and bubble back up."
+  },
+  "prediction": {
+    "code": "// HTML: <div id=\"o\"><p id=\"i\">Hi</p></div>\nconst o = document.getElementById(\"o\");\nconst i = document.getElementById(\"i\");\ni.addEventListener(\"click\", (e) => { e.stopPropagation(); console.log(\"p\"); });\no.addEventListener(\"click\", () => console.log(\"div\"), { capture: true });\ni.click();\n",
+    "question": "What is printed?",
+    "options": [
+      "p",
+      "div, p",
+      "p, div",
+      "div"
+    ],
+    "answer": 1,
+    "explanation": "The div's capture listener runs on the way down, before the p. stopPropagation on the p only prevents bubbling afterwards."
+  },
+  "debugging": "debug-058",
+  "scenario": {
+    "title": "Dropdowns that close when you click elsewhere",
+    "text": "Most design systems close an open dropdown when you click anywhere else. They listen for clicks on the document and check whether event.target is inside the dropdown with contains(). That works because every click bubbles up to the document.",
+    "code": "const inside = (path, menu) => path.includes(menu);\nconsole.log(inside([\"item\", \"menu\", \"body\"], \"menu\"), inside([\"heading\", \"body\"], \"menu\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-058-1",
+      "typeLabel": "Concept",
+      "question": "What is bubbling?",
+      "options": [
+        "The event travelling from the target up through its ancestors",
+        "The event travelling down to the target",
+        "An event repeating",
+        "Events queued for later"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "That is capture.",
+        "Not related.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-058-2",
+      "typeLabel": "Predict the output",
+      "question": "Listeners on a section, an article inside it and a button inside that log their tag. The button is clicked. What is the order?",
+      "options": [
+        "SECTION ARTICLE BUTTON",
+        "BUTTON ARTICLE SECTION",
+        "BUTTON only",
+        "ARTICLE BUTTON SECTION"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That would be capture.",
+        "Correct.",
+        "It bubbles.",
+        "Not a valid order."
+      ]
+    },
+    {
+      "id": "q-058-3",
+      "typeLabel": "Concept",
+      "question": "How do you make a listener run during the capture phase?",
+      "options": [
+        "Call event.capture()",
+        "Pass { capture: true } to addEventListener",
+        "Use onclickcapture",
+        "Add it to window"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not a method.",
+        "Correct.",
+        "Not a property.",
+        "Window listeners still bubble by default."
+      ]
+    },
+    {
+      "id": "q-058-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the form's listener never run in this test?",
+      "options": [
+        "The event was created without bubbles: true",
+        "forms cannot hear input",
+        "dispatchEvent needs a second argument",
+        "input must be lower case"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "They can.",
+        "It does not.",
+        "It is."
+      ],
+      "code": "form.addEventListener(\"input\", log);\nfield.dispatchEvent(new Event(\"input\"));"
+    },
+    {
+      "id": "q-058-5",
+      "typeLabel": "Concept",
+      "question": "What does stopPropagation do?",
+      "options": [
+        "Cancels the default action",
+        "Stops the event from reaching further elements",
+        "Removes all listeners",
+        "Stops the page from scrolling"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is preventDefault.",
+        "Correct.",
+        "Not related.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-058-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To close a modal when its backdrop is clicked, which is more robust?",
+      "options": [
+        "stopPropagation in every element inside the modal",
+        "Check event.target === event.currentTarget in the backdrop listener",
+        "Add listeners to every child",
+        "Use a timer"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Fragile and breaks other listeners.",
+        "Correct.",
+        "Hard to maintain.",
+        "Not related."
+      ]
+    }
+  ],
+  "summary": [
+    "Events travel down (capture), reach the target, then travel up (bubble).",
+    "Ancestors hear events from their descendants.",
+    "{ capture: true } runs a listener on the way down.",
+    "stopPropagation stops the journey; prefer target checks where you can."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-059",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "event bubbling and capturing",
+      "prompt": "Context: I am learning event bubbling and capturing in JavaScript.\nTask: Explain capture, target and bubble phases with nested elements and logged listeners.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "event bubbling and capturing drill",
+      "prompt": "Context: I have practised event bubbling and capturing.\nTask: Give me six nested-element programs and ask which listeners run and in what order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "event bubbling and capturing bug",
+      "prompt": "Context: A click on a button inside a table row also opens the row.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "event bubbling and capturing practice",
+      "prompt": "Context: I finished the event bubbling and capturing exercises.\nTask: Create three propagation exercises with exact expected orders.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "event bubbling and capturing review",
+      "prompt": "Context: Here is my code that uses event bubbling and capturing.\nTask: Review my code for stopPropagation calls that might break other features.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-058",
+  "title": "Event bubbling and capturing",
+  "slug": "lesson-058-event-bubbling-and-capturing",
+  "module": "M12",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Bubbling order",
+      "explanation": "A click on the innermost element is heard by every ancestor, inside out.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "like",
+        "card",
+        "page"
+      ],
+      "mistakes": [
+        "Expecting the order to follow when the listeners were added; bubbling order follows the tree."
+      ],
+      "challenge": "Click the card instead and predict the output.",
+      "concepts": [
+        "bubbling",
+        "event path"
+      ],
+      "difficulty": "beginner",
+      "feature": "event propagation",
+      "appType": "social feed",
+      "env": "dom",
+      "browserApi": "Event.bubbles",
+      "id": "ex-058-01",
+      "files": {
+        "js": "examples/ex-058-01-bubble-order.js",
+        "html": "examples/ex-058-01-bubble-order.html"
+      }
+    },
+    {
+      "title": "Capture runs first",
+      "explanation": "{ capture: true } listeners run on the way down, before bubble listeners.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "outer capture 1",
+        "button 2",
+        "outer bubble 3"
+      ],
+      "mistakes": [
+        "Thinking capture: true changes the order on the target itself; it only matters for ancestors."
+      ],
+      "challenge": "Add a capture listener on document and predict where it appears.",
+      "concepts": [
+        "capture",
+        "eventPhase"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event propagation",
+      "appType": "analytics",
+      "env": "dom",
+      "browserApi": "EventTarget.addEventListener",
+      "id": "ex-058-02",
+      "files": {
+        "js": "examples/ex-058-02-capture-first.js",
+        "html": "examples/ex-058-02-capture-first.html"
+      }
+    },
+    {
+      "title": "stopPropagation",
+      "explanation": "Stopping propagation keeps a click inside a dialog from reaching the backdrop.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "dialog: keep open",
+        "open: true",
+        "backdrop: close dialog",
+        "open: false"
+      ],
+      "mistakes": [
+        "Calling stopPropagation in a global handler and breaking other features that listen on document."
+      ],
+      "challenge": "Instead of stopPropagation, check e.target === e.currentTarget on the backdrop.",
+      "concepts": [
+        "stopPropagation",
+        "modals"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event propagation",
+      "appType": "modal dialog",
+      "env": "dom",
+      "browserApi": "Event.stopPropagation",
+      "id": "ex-058-03",
+      "files": {
+        "js": "examples/ex-058-03-stop.js",
+        "html": "examples/ex-058-03-stop.html"
+      }
+    },
+    {
+      "title": "Events that do not bubble",
+      "explanation": "focus does not bubble; focusin does. Synthetic events need bubbles: true.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "form heard focusin",
+        "form heard change"
+      ],
+      "mistakes": [
+        "Dispatching new Event(\"change\") in a test and wondering why the form's listener never runs."
+      ],
+      "challenge": "Log event.bubbles for each event.",
+      "concepts": [
+        "bubbles",
+        "focusin"
+      ],
+      "difficulty": "advanced",
+      "feature": "event propagation",
+      "appType": "sign-up form",
+      "env": "dom",
+      "browserApi": "Event.bubbles",
+      "id": "ex-058-04",
+      "files": {
+        "js": "examples/ex-058-04-non-bubbling.js",
+        "html": "examples/ex-058-04-non-bubbling.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-058-a",
+    "exercise-058-b",
+    "exercise-058-c"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-047-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Hello, Grace",
+      "kind": "output",
+      "expect": [
+        "Hello, Grace"
+      ]
+    },
+    {
+      "name": "greet works alone",
+      "kind": "value",
+      "expr": "greet(\"Ada\")",
+      "expect": "Hello, Ada"
+    }
+  ]
+}

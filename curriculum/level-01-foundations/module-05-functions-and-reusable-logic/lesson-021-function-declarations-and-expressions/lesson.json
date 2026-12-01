@@ -1,0 +1,334 @@
+{
+  "number": 21,
+  "openingQuestion": "The same tax calculation appears in five places in a shop's code. The tax rate changes. How many places must you edit?",
+  "objective": "Declare and call functions, write function expressions, explain hoisting of declarations, and name functions for what they do.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-020"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functions",
+    "declarations"
+  ],
+  "starter": {
+    "code": "function greet() {\n  console.log(\"Welcome to the shop!\");\n}\n\ngreet();\ngreet();\n",
+    "note": "Defining a function does not run it. Each greet() call runs the body once."
+  },
+  "beginner": [
+    "A **function** is a named block of code you can run whenever you need it. Write it once, **call** it many times.",
+    "A **function declaration** starts with `function`, a name, brackets and a body: `function showMenu() { ... }`. Defining it does nothing visible; calling it with `showMenu()` runs the body.",
+    "A **function expression** stores a function in a variable: `const showMenu = function () { ... };`. You call it the same way.",
+    "Name functions with verbs that say what they do: `printReceipt`, `calculateTax`, `isValidEmail`. Good names let the code read like a list of steps."
+  ],
+  "professional": [
+    "Function declarations are hoisted with their body, so they can be called before the line where they appear. Function expressions assigned to `const`/`let` are in the temporal dead zone until that line runs.",
+    "Functions are values (first-class): they can be stored, passed as arguments and returned. This is the foundation of callbacks, array methods and event handlers.",
+    "A named function expression (`const f = function inner() {}`) gives better stack traces and allows recursion through the inner name.",
+    "Keep functions small and focused on one task. If you need \"and\" to describe a function, it may be two functions."
+  ],
+  "definitions": [
+    {
+      "term": "Function",
+      "definition": "A reusable block of code that runs when it is called."
+    },
+    {
+      "term": "Function declaration",
+      "definition": "A statement that defines a named function: function name() {}."
+    },
+    {
+      "term": "Function expression",
+      "definition": "A function created as a value, often stored in a variable."
+    },
+    {
+      "term": "Call (invoke)",
+      "definition": "Running a function by writing its name followed by brackets."
+    },
+    {
+      "term": "Hoisting",
+      "definition": "Function declarations are available before their line in the code."
+    }
+  ],
+  "visual": {
+    "object": "object-015",
+    "title": "Function call stack and return-value tracer",
+    "caption": "Step into and out of function calls and watch the call stack grow and shrink."
+  },
+  "prediction": {
+    "code": "function ping() {\n  console.log(\"ping\");\n}\nconsole.log(\"start\");\nping();\nping();\n",
+    "question": "What is printed, in order?",
+    "options": [
+      "start, ping, ping",
+      "ping, start, ping",
+      "ping, ping, start",
+      "start"
+    ],
+    "answer": 0,
+    "explanation": "Defining ping prints nothing. The lines run top to bottom, and each call prints ping."
+  },
+  "debugging": "debug-021",
+  "scenario": {
+    "title": "One place to change",
+    "text": "A shop prints the same footer on receipts, emails and invoices. Moving it into one function means a new phone number is changed once and appears everywhere.",
+    "code": "function printFooter() {\n  console.log(\"Thanks for shopping!\");\n}\nprintFooter();\n"
+  },
+  "quiz": [
+    {
+      "id": "q-021-1",
+      "typeLabel": "Predict the output",
+      "question": "How many times is Hi printed?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The function is called.",
+        "There are two calls.",
+        "Correct.",
+        "Defining does not print."
+      ],
+      "code": "function hi() { console.log(\"Hi\"); }\nhi();\nhi();"
+    },
+    {
+      "id": "q-021-2",
+      "typeLabel": "Concept",
+      "question": "What does defining a function do?",
+      "options": [
+        "Runs it immediately",
+        "Stores it so it can be called later",
+        "Prints it",
+        "Deletes old code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only a call runs it.",
+        "Correct.",
+        "Nothing is printed.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-021-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is nothing printed?",
+      "options": [
+        "The function has no name",
+        "It is never called",
+        "console.log is wrong",
+        "Functions cannot print"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It has a name.",
+        "Correct: add show().",
+        "It is fine.",
+        "They can."
+      ],
+      "code": "function show() {\n  console.log(\"Shown\");\n}"
+    },
+    {
+      "id": "q-021-4",
+      "typeLabel": "Concept",
+      "question": "Which can be called before its line in the code?",
+      "options": [
+        "A function declaration",
+        "A const function expression",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: declarations are hoisted.",
+        "That throws a ReferenceError.",
+        "Only declarations.",
+        "Declarations can."
+      ]
+    },
+    {
+      "id": "q-021-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "function",
+        "string",
+        "undefined",
+        "object"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is a function.",
+        "It is defined.",
+        "Functions report function."
+      ],
+      "code": "const f = function () {};\nconsole.log(typeof f);"
+    },
+    {
+      "id": "q-021-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which function name is best?",
+      "options": [
+        "doStuff",
+        "calculateTax",
+        "x",
+        "function1"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too vague.",
+        "Correct: a verb and a clear task.",
+        "Meaningless.",
+        "Says nothing."
+      ]
+    }
+  ],
+  "summary": [
+    "A function is defined once and called many times.",
+    "Declarations: function name() {}. Expressions: const name = function () {}.",
+    "Calling needs brackets.",
+    "Declarations are hoisted; const expressions are not."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-022",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Functions",
+      "prompt": "Context: I am new to functions.\nTask: Explain defining versus calling with a receipt example.\nConstraints: Beginner level.\nExpected behaviour: I can explain why functions reduce repetition.\nTesting: Give me three programs to refactor."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Call order",
+      "prompt": "Context: I know how to declare and call functions.\nTask: Give me five programs and ask the order of their output lines.\nConstraints: Wait for answers.\nExpected behaviour: Include hoisting.\nTesting: Explain any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Function does nothing",
+      "prompt": "Context: My function prints nothing.\nTask: Ask questions that lead me to the problem.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: List the three most common causes."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Refactoring practice",
+      "prompt": "Context: I finished the receipt header exercise.\nTask: Create two programs with repeated code for me to turn into functions.\nConstraints: Exact output must stay the same.\nExpected behaviour: Each has at least two repeated blocks.\nTesting: Include the expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Function names",
+      "prompt": "Context: Here are my function names.\nTask: Review them and suggest clearer verb-based names.\nConstraints: Explain each suggestion.\nExpected behaviour: Every name says what the function does.\nTesting: Give me a naming checklist."
+    }
+  ],
+  "id": "lesson-021",
+  "title": "Function declarations and expressions",
+  "slug": "lesson-021-function-declarations-and-expressions",
+  "module": "M05",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Declare once, call many times",
+      "explanation": "The body runs each time the function is called.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Receipt",
+        "----------",
+        "Tea  $3",
+        "----------"
+      ],
+      "mistakes": [
+        "Writing printDivider without brackets, which does not call it."
+      ],
+      "challenge": "Change the divider to 20 = signs and see every place update.",
+      "concepts": [
+        "function declaration",
+        "call"
+      ],
+      "difficulty": "beginner",
+      "feature": "functions",
+      "appType": "receipt",
+      "id": "ex-021-01",
+      "files": {
+        "js": "examples/ex-021-01-declare-and-call.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A function expression",
+      "explanation": "A function can be stored in a const like any other value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Store open",
+        "function"
+      ],
+      "mistakes": [
+        "Forgetting the semicolon is usually fine, but forgetting () means the function never runs."
+      ],
+      "challenge": "Store a second function and call both.",
+      "concepts": [
+        "function expression"
+      ],
+      "difficulty": "beginner",
+      "feature": "function expression",
+      "appType": "status page",
+      "id": "ex-021-02",
+      "files": {
+        "js": "examples/ex-021-02-function-expression.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Declarations are hoisted",
+      "explanation": "A declaration can be called before the line that defines it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Hello from a hoisted function"
+      ],
+      "mistakes": [
+        "Expecting the same with a const function expression, which throws a ReferenceError."
+      ],
+      "challenge": "Change it to a const expression and read the error.",
+      "concepts": [
+        "hoisting"
+      ],
+      "difficulty": "intermediate",
+      "feature": "hoisting",
+      "appType": "console program",
+      "id": "ex-021-03",
+      "files": {
+        "js": "examples/ex-021-03-hoisting.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Functions are values",
+      "explanation": "Printing a function shows the function, not its result.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[Function today]",
+        "Monday"
+      ],
+      "mistakes": [
+        "Logging the function instead of calling it."
+      ],
+      "challenge": "Store today in another variable and call that.",
+      "concepts": [
+        "first-class functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "function values",
+      "appType": "calendar",
+      "id": "ex-021-04",
+      "files": {
+        "js": "examples/ex-021-04-function-as-value.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-021-a",
+    "exercise-021-b",
+    "exercise-021-c"
+  ]
+}

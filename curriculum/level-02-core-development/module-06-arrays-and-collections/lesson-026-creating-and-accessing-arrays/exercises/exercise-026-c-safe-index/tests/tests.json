@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-026-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three results",
+      "kind": "output",
+      "expect": [
+        "Rug",
+        "No item",
+        "No item"
+      ]
+    },
+    {
+      "name": "Rejects 1.5",
+      "kind": "value",
+      "expr": "itemAt(products, 1.5)",
+      "expect": "No item"
+    },
+    {
+      "name": "Reads index 0",
+      "kind": "value",
+      "expr": "itemAt(products, 0)",
+      "expect": "Lamp"
+    }
+  ]
+}

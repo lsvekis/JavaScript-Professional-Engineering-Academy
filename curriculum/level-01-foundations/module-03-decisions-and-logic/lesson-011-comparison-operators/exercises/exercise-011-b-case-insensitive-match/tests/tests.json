@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-011-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Same email: true",
+      "kind": "output",
+      "expect": [
+        "Same email: true"
+      ]
+    },
+    {
+      "name": "Normalises both sides",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/toLowerCase\\(\\)/g) || []).length >= 2 && /trim\\(\\)/.test(__jspa.source)",
+      "expectText": "toLowerCase on both values and trim"
+    }
+  ]
+}

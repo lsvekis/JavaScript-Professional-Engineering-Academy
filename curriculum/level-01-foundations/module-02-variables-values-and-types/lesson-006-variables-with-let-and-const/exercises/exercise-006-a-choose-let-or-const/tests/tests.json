@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-006-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the visitor count",
+      "kind": "output",
+      "expect": [
+        "Corner Shop visitors: 2"
+      ]
+    },
+    {
+      "name": "storeName is declared with const",
+      "kind": "check",
+      "code": "return /const\\s+storeName\\s*=/.test(__jspa.source)",
+      "expectText": "const storeName = ..."
+    },
+    {
+      "name": "visitors is still a let",
+      "kind": "check",
+      "code": "return /let\\s+visitors\\s*=/.test(__jspa.source)",
+      "expectText": "let visitors = ..."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-073-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the sequence",
+      "kind": "output",
+      "expect": [
+        "1 6 5 4 0 0"
+      ]
+    },
+    {
+      "name": "Unknown action",
+      "kind": "value",
+      "expr": "counter(7, { type: \"other\" })",
+      "expect": 7
+    }
+  ]
+}

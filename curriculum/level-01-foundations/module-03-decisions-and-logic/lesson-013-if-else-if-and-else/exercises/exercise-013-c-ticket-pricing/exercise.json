@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Cinema ticket pricing",
+  "objective": "Design a decision chain from a pricing table.",
+  "instructions": [
+    "Compute `price` with an if / else if / else chain, then apply the Tuesday reduction with a separate if.",
+    "Print `Ticket: 5` for the given values.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "age 67, Tuesday",
+  "expectedOutput": "Ticket: 5",
+  "hints": [
+    "First choose the base price by age, then adjust it.",
+    "Use let price so the Tuesday rule can change it.",
+    "if (isTuesday) {\n  price -= 2;\n}"
+  ],
+  "id": "exercise-013-c",
+  "dir": "exercises/exercise-013-c-ticket-pricing"
+}

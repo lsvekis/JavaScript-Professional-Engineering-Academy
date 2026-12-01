@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Show the greeting",
+  "objective": "Use textContent to change a paragraph.",
+  "env": "dom",
+  "html": "<p id=\"greeting\">Hello</p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Hello, Ada",
+      "Hello",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "A paragraph has no value; assigning it adds an unused property and the text is unchanged."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the paragraph show `Hello, Ada`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one paragraph",
+  "expectedOutput": "Hello, Ada",
+  "hints": [
+    "value is for form fields.",
+    "Text inside an element is textContent.",
+    "greeting.textContent = \"Hello, Ada\";"
+  ],
+  "id": "exercise-053-a",
+  "dir": "exercises/exercise-053-a-show-greeting"
+}

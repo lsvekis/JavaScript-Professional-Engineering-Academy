@@ -1,0 +1,345 @@
+{
+  "number": 68,
+  "openingQuestion": "Refresh the page and your variables are gone. How do apps remember your theme, your draft or your cart?",
+  "objective": "Save and load data with localStorage and sessionStorage, handle missing and invalid values, and know the limits of browser storage.",
+  "prerequisites": [
+    "lesson-067"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "storage",
+    "web-storage"
+  ],
+  "starter": {
+    "code": "localStorage.setItem(\"theme\", \"dark\");\nconsole.log(localStorage.getItem(\"theme\"));\nconsole.log(localStorage.getItem(\"missing\"));\nlocalStorage.setItem(\"visits\", 3);\nconsole.log(typeof localStorage.getItem(\"visits\"));\n",
+    "html": "<p>Storage demo</p>\n",
+    "note": "localStorage keeps strings by key. Missing keys give null and numbers come back as strings. In this sandbox storage is kept in memory for the run; in your own page it survives reloads.",
+    "env": "dom"
+  },
+  "beginner": [
+    "`localStorage` stores small pieces of text in the browser. Data stays after the page reloads and after the browser restarts.",
+    "`setItem(key, value)` saves, `getItem(key)` loads (or returns `null` if the key does not exist), `removeItem(key)` deletes one key and `clear()` deletes all.",
+    "Everything is stored as a **string**. A number goes in as `\"3\"` and comes back as `\"3\"`; convert it when you read it.",
+    "`sessionStorage` has the same methods but only lasts for one browser tab: closing the tab clears it."
+  ],
+  "professional": [
+    "Storage is per **origin** (scheme, host and port). Other sites cannot read it, but any script on your own pages can, so never store secrets or tokens there.",
+    "Quotas are small (about 5 MB per origin) and writes can throw a `QuotaExceededError`; private browsing may also block storage. Wrap reads and writes in try/catch and keep the app working without it.",
+    "Storage calls are synchronous and block the page. Save small things only, and debounce frequent writes such as drafts.",
+    "Version your keys (`app:v2:settings`) so a new release can ignore or migrate data saved by an old one. The `storage` event tells other tabs of the same site that a value changed."
+  ],
+  "definitions": [
+    {
+      "term": "localStorage",
+      "definition": "Browser storage for string key/value pairs that persists across reloads and restarts."
+    },
+    {
+      "term": "sessionStorage",
+      "definition": "Browser storage with the same API that lasts only for one tab's session."
+    },
+    {
+      "term": "Origin",
+      "definition": "The combination of scheme, host and port that storage and security rules are scoped to."
+    },
+    {
+      "term": "Quota",
+      "definition": "The maximum amount of data the browser lets a site store."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Keeping data after the page or program that created it has stopped."
+    }
+  ],
+  "visual": {
+    "object": "object-047",
+    "title": "Local storage inspector",
+    "caption": "Run code that saves and loads settings, see every key and value, then simulate a page reload and watch what survives."
+  },
+  "prediction": {
+    "code": "localStorage.setItem(\"ok\", false);\nconst ok = localStorage.getItem(\"ok\");\nconsole.log(ok, typeof ok, Boolean(ok));\n",
+    "question": "What is printed?",
+    "options": [
+      "false boolean false",
+      "false string true",
+      "false string false",
+      "null object false"
+    ],
+    "answer": 1,
+    "explanation": "The boolean is stored as the string \"false\", which is non-empty and therefore truthy."
+  },
+  "debugging": "debug-068",
+  "scenario": {
+    "title": "Drafts that survive a crash",
+    "text": "Email and blog editors save your draft to local storage a moment after you stop typing. If the tab crashes or you close it by mistake, the draft is restored when you come back. Server sync happens separately, because local storage lives on only one device.",
+    "code": "const saves = [\"D\", \"De\", \"Dea\", \"Dear\"];\nconsole.log(\"writes without debounce:\", saves.length);\nconsole.log(\"writes with debounce:\", 1);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-068-1",
+      "typeLabel": "Concept",
+      "question": "What does localStorage.getItem return for a key that was never set?",
+      "options": [
+        "undefined",
+        "null",
+        "\"\"",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It returns null.",
+        "Correct.",
+        "Not empty string.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-068-2",
+      "typeLabel": "Predict the output",
+      "question": "localStorage.setItem(\"n\", 5); typeof localStorage.getItem(\"n\")?",
+      "options": [
+        "number",
+        "string",
+        "object",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Stored values are strings.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-068-3",
+      "typeLabel": "Concept",
+      "question": "How long does sessionStorage data last?",
+      "options": [
+        "Forever",
+        "Until the tab is closed",
+        "One minute",
+        "Until the next request"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is closer to localStorage.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-068-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the sound always muted after reload?",
+      "options": [
+        "\"false\" is a truthy string",
+        "getItem is async",
+        "muted cannot be stored",
+        "setItem failed"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: compare with \"true\".",
+        "It is synchronous.",
+        "It can.",
+        "It worked."
+      ],
+      "code": "localStorage.setItem(\"muted\", false);\nif (localStorage.getItem(\"muted\")) mute();"
+    },
+    {
+      "id": "q-068-5",
+      "typeLabel": "Concept",
+      "question": "Should you store an access token in localStorage?",
+      "options": [
+        "Yes, it is private",
+        "No, any script on your pages can read it",
+        "Only on mobile",
+        "Only if it is short"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Scripts on the page can read it.",
+        "Correct.",
+        "No.",
+        "Length is not the issue."
+      ]
+    },
+    {
+      "id": "q-068-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is more robust?",
+      "options": [
+        "Call localStorage directly everywhere",
+        "A small wrapper with defaults, conversion and try/catch",
+        "Store everything under one key with string concatenation",
+        "Never use storage"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Repeats the same risks.",
+        "Correct.",
+        "Hard to parse.",
+        "Loses useful features."
+      ]
+    }
+  ],
+  "summary": [
+    "localStorage keeps strings across reloads; sessionStorage lasts for one tab.",
+    "getItem returns null for missing keys.",
+    "Convert values on read; booleans and numbers come back as strings.",
+    "Storage can fail and is readable by your scripts: handle errors and never store secrets."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-069",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "local and session storage",
+      "prompt": "Context: I am learning local and session storage in JavaScript.\nTask: Explain localStorage and sessionStorage, string values and defaults with small examples.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "local and session storage drill",
+      "prompt": "Context: I have practised local and session storage.\nTask: Give me six storage programs and ask what each prints, including booleans and numbers.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "local and session storage bug",
+      "prompt": "Context: My dark mode setting turns on by itself after a reload.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "local and session storage practice",
+      "prompt": "Context: I finished the local and session storage exercises.\nTask: Create three exercises that save and restore settings with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "local and session storage review",
+      "prompt": "Context: Here is my code that uses local and session storage.\nTask: Review my storage code for missing defaults, string conversion bugs and secrets in storage.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-068",
+  "title": "Local storage and session storage",
+  "slug": "lesson-068-local-storage-and-session-storage",
+  "module": "M14",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Remembering a setting",
+      "explanation": "Load with a default, save on change.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "start: light",
+        "stored: dark dark"
+      ],
+      "mistakes": [
+        "Reading getItem without a default and rendering null."
+      ],
+      "challenge": "Clear the setting with a Reset button.",
+      "concepts": [
+        "localStorage",
+        "defaults"
+      ],
+      "difficulty": "beginner",
+      "feature": "web storage",
+      "appType": "theme switcher",
+      "env": "dom",
+      "browserApi": "Window.localStorage",
+      "id": "ex-068-01",
+      "files": {
+        "js": "examples/ex-068-01-save-theme.js",
+        "html": "examples/ex-068-01-save-theme.html",
+        "css": "examples/ex-068-01-save-theme.css"
+      }
+    },
+    {
+      "title": "Everything is a string",
+      "explanation": "Numbers and booleans come back as strings; convert on read.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "11",
+        "2",
+        "truthy"
+      ],
+      "mistakes": [
+        "Saving false and then testing the loaded value in an if: \"false\" is a non-empty, truthy string."
+      ],
+      "challenge": "Store muted as \"1\" or \"0\" and read it back correctly.",
+      "concepts": [
+        "strings",
+        "type conversion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "web storage",
+      "appType": "visit counter",
+      "env": "dom",
+      "browserApi": "Storage.getItem",
+      "id": "ex-068-02",
+      "files": {
+        "js": "examples/ex-068-02-strings-only.js",
+        "html": "examples/ex-068-02-strings-only.html"
+      }
+    },
+    {
+      "title": "Storage can fail",
+      "explanation": "Wrap storage in try/catch so the app still works when it is blocked or full.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true fr UTC"
+      ],
+      "mistakes": [
+        "Assuming storage is always available; some browsers block it in private windows."
+      ],
+      "challenge": "Make safeSet report the error name.",
+      "concepts": [
+        "try/catch",
+        "resilience"
+      ],
+      "difficulty": "intermediate",
+      "feature": "web storage",
+      "appType": "language picker",
+      "env": "dom",
+      "browserApi": "Storage.setItem",
+      "id": "ex-068-03",
+      "files": {
+        "js": "examples/ex-068-03-safe-access.js",
+        "html": "examples/ex-068-03-safe-access.html"
+      }
+    },
+    {
+      "title": "sessionStorage versus localStorage",
+      "explanation": "Same API, different lifetime.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 kim@example.com",
+        "1 1",
+        "null"
+      ],
+      "mistakes": [
+        "Using localStorage for a multi-step form's progress, so stale progress reappears next week."
+      ],
+      "challenge": "List every key in localStorage with a for loop and key(i).",
+      "concepts": [
+        "sessionStorage",
+        "removeItem"
+      ],
+      "difficulty": "beginner",
+      "feature": "web storage",
+      "appType": "checkout steps",
+      "env": "dom",
+      "browserApi": "Window.sessionStorage",
+      "id": "ex-068-04",
+      "files": {
+        "js": "examples/ex-068-04-session-vs-local.js",
+        "html": "examples/ex-068-04-session-vs-local.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-068-a",
+    "exercise-068-b",
+    "exercise-068-c"
+  ]
+}

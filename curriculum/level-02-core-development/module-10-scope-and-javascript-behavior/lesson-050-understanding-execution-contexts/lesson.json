@@ -1,0 +1,356 @@
+{
+  "number": 50,
+  "openingQuestion": "When an error says \"at total (line 3) at checkout (line 8)\", what is that list, and why is it in that order?",
+  "objective": "Describe execution contexts and the call stack, read a stack trace, trace nested calls, and explain how `this` is set for regular and arrow functions.",
+  "prerequisites": [
+    "lesson-047",
+    "lesson-049",
+    "lesson-037"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "execution-context"
+  ],
+  "starter": {
+    "code": "function inner() {\n  console.log(\"3. inner runs\");\n}\nfunction outer() {\n  console.log(\"2. outer starts\");\n  inner();\n  console.log(\"4. outer ends\");\n}\nconsole.log(\"1. start\");\nouter();\nconsole.log(\"5. done\");\n",
+    "note": "Each call pauses the caller until the called function returns."
+  },
+  "beginner": [
+    "An **execution context** is the environment for running one piece of code: the global code, or one function call. It holds that call's variables, its link to outer scopes and its value of `this`.",
+    "The **call stack** keeps track of running contexts. Calling a function pushes a new context on top; returning pops it off and the caller continues.",
+    "Only the context at the top of the stack runs. That is why the outer function waits while the inner one runs.",
+    "A **stack trace** in an error message lists the contexts on the stack when the error happened, newest first."
+  ],
+  "professional": [
+    "Creating a context has two phases: first declarations are registered (hoisting), then code runs line by line.",
+    "Recursion without a stopping case keeps pushing contexts until the engine throws `RangeError: Maximum call stack size exceeded`.",
+    "`this` is part of the context: for `obj.method()` it is obj; for a plain call in strict mode it is undefined. Arrow functions do not get their own `this`; they use the surrounding one.",
+    "Asynchronous callbacks (timers, events, promises) run later, in a new context, after the current stack has emptied; Level 4 covers the event loop."
+  ],
+  "definitions": [
+    {
+      "term": "Execution context",
+      "definition": "The environment in which one piece of code runs: its variables, scope link and this."
+    },
+    {
+      "term": "Call stack",
+      "definition": "The stack of execution contexts for functions that are currently running."
+    },
+    {
+      "term": "Stack trace",
+      "definition": "The list of calls active when an error occurred, newest first."
+    },
+    {
+      "term": "Stack overflow",
+      "definition": "A RangeError when too many nested calls fill the call stack."
+    },
+    {
+      "term": "this",
+      "definition": "A value set per call: the object before the dot for methods, undefined for plain strict calls, inherited by arrow functions."
+    }
+  ],
+  "visual": {
+    "object": "object-033",
+    "title": "Call stack and scope explorer",
+    "caption": "Step through nested calls and watch contexts push onto and pop off the stack."
+  },
+  "prediction": {
+    "code": "function a() { return b() + 1; }\nfunction b() { return c() * 2; }\nfunction c() { return 3; }\nconsole.log(a());\n",
+    "question": "What is printed?",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "c returns 3, b returns 6, a returns 7: the innermost call finishes first."
+  },
+  "debugging": "debug-050",
+  "scenario": {
+    "title": "Reading a stack trace",
+    "text": "A bug report includes an error with a stack trace: the top line is where the error happened, and each line below is the function that called it. Reading it from top to bottom walks back through the call stack to the user action that started it.",
+    "code": "function parsePrice(text) {\n  if (Number.isNaN(Number(text))) throw new Error(`Bad price: ${text}`);\n  return Number(text);\n}\nfunction addItem(text) { return parsePrice(text); }\ntry { addItem(\"ten\"); } catch (e) { console.log(e.message); }\n"
+  },
+  "quiz": [
+    {
+      "id": "q-050-1",
+      "typeLabel": "Concept",
+      "question": "What happens to the call stack when a function returns?",
+      "options": [
+        "A context is pushed",
+        "Its context is popped and the caller continues",
+        "The stack is cleared",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Calling pushes.",
+        "Correct.",
+        "Only that context is removed.",
+        "It changes."
+      ]
+    },
+    {
+      "id": "q-050-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1 2 3",
+        "1 3 2",
+        "2 1 3",
+        "3 2 1"
+      ],
+      "answer": 1,
+      "explanations": [
+        "g runs before f returns.",
+        "Correct: g runs inside f before f's last log.",
+        "f starts first.",
+        "Not reversed."
+      ],
+      "code": "function g() { console.log(3); }\nfunction f() { console.log(1); g(); }\nf();\nconsole.log(2);"
+    },
+    {
+      "id": "q-050-3",
+      "typeLabel": "Concept",
+      "question": "In a stack trace, which line shows where the error happened?",
+      "options": [
+        "The bottom line",
+        "The top line",
+        "The middle",
+        "It is not shown"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The bottom is the oldest caller.",
+        "Correct.",
+        "No.",
+        "It is the first line."
+      ]
+    },
+    {
+      "id": "q-050-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw RangeError: Maximum call stack size exceeded?",
+      "options": [
+        "There is no stopping case",
+        "n is const",
+        "Recursion is not allowed",
+        "The return is missing a semicolon"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Not the cause.",
+        "It is allowed.",
+        "Not the cause."
+      ],
+      "code": "function down(n) { return down(n - 1); }\ndown(5);"
+    },
+    {
+      "id": "q-050-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Box",
+        "undefined",
+        "An error",
+        "label"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: arrow uses the method's this.",
+        "The arrow inherits this.",
+        "Valid.",
+        "The value is printed."
+      ],
+      "code": "const o = { label: \"Box\", show() { const f = () => this.label; return f(); } };\nconsole.log(o.show());"
+    },
+    {
+      "id": "q-050-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A deeply nested category tree has unknown depth. Which is safer for very deep trees?",
+      "options": [
+        "Recursion with no limit",
+        "A loop with an explicit stack array",
+        "Copying the tree with JSON",
+        "Using var"
+      ],
+      "answer": 1,
+      "explanations": [
+        "May overflow on deep data.",
+        "Correct: no call stack limit.",
+        "Does not process it.",
+        "Not relevant."
+      ]
+    }
+  ],
+  "summary": [
+    "An execution context holds one call's variables, scope link and this.",
+    "The call stack pushes on call and pops on return.",
+    "Stack traces list active calls, newest first.",
+    "Recursion needs a stopping case; arrows inherit this."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-051",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "execution contexts and the call stack",
+      "prompt": "Context: I am learning execution contexts and the call stack in JavaScript.\nTask: Explain execution contexts, the call stack and stack traces with a three-function example, and how this is set.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "execution contexts and the call stack drill",
+      "prompt": "Context: I have practised execution contexts and the call stack.\nTask: Give me six snippets with nested calls, recursion and this, and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "execution contexts and the call stack bug",
+      "prompt": "Context: My recursive function throws Maximum call stack size exceeded.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "execution contexts and the call stack practice",
+      "prompt": "Context: I finished the execution contexts and the call stack exercises.\nTask: Create three exercises that trace call order and fix recursion.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "execution contexts and the call stack review",
+      "prompt": "Context: Here is my code that uses execution contexts and the call stack.\nTask: Review my recursive and method-heavy code for stack and this problems.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-050",
+  "title": "Understanding execution contexts",
+  "slug": "lesson-050-understanding-execution-contexts",
+  "module": "M10",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Call stack order",
+      "explanation": "The caller waits until the called function returns.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "a start > b start > c > b end > a end"
+      ],
+      "mistakes": [
+        "Expecting a end to happen before b finishes."
+      ],
+      "challenge": "Add a function d called from c and predict the new order.",
+      "concepts": [
+        "call stack"
+      ],
+      "difficulty": "beginner",
+      "feature": "call order",
+      "appType": "workflow engine",
+      "id": "ex-050-01",
+      "files": {
+        "js": "examples/ex-050-01-stack-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Measure the stack depth",
+      "explanation": "Each nested call adds one context.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "5 0"
+      ],
+      "mistakes": [
+        "Forgetting the stopping case, which overflows the stack."
+      ],
+      "challenge": "Call enter(10) and predict maxDepth.",
+      "concepts": [
+        "call stack",
+        "recursion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "stack depth",
+      "appType": "folder browser",
+      "id": "ex-050-02",
+      "files": {
+        "js": "examples/ex-050-02-depth.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Stack overflow",
+      "explanation": "Calls without a stopping case fill the stack.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "RangeError"
+      ],
+      "mistakes": [
+        "Writing recursion without a base case."
+      ],
+      "challenge": "Add a stopping case at n === 100 and return n.",
+      "concepts": [
+        "stack overflow"
+      ],
+      "difficulty": "intermediate",
+      "feature": "stack overflow",
+      "appType": "menu builder",
+      "id": "ex-050-03",
+      "files": {
+        "js": "examples/ex-050-03-stack-overflow.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "How this is set",
+      "explanation": "The call decides this for regular functions; arrows inherit it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Tea",
+        "Tea",
+        "TypeError"
+      ],
+      "mistakes": [
+        "Taking a method off its object and expecting this to stay attached."
+      ],
+      "challenge": "Use loose.call(timer) and predict the output.",
+      "concepts": [
+        "this",
+        "execution context"
+      ],
+      "difficulty": "advanced",
+      "feature": "this binding",
+      "appType": "kitchen timer",
+      "id": "ex-050-04",
+      "files": {
+        "js": "examples/ex-050-04-this-binding.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Each context has its own variables",
+      "explanation": "Recursive calls do not share locals.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"T-3\", \"T-2\", \"T-1\", \"T-0\"]"
+      ],
+      "mistakes": [
+        "Expecting label to be overwritten by the deeper calls."
+      ],
+      "challenge": "Return the labels in increasing order.",
+      "concepts": [
+        "execution context",
+        "recursion"
+      ],
+      "difficulty": "advanced",
+      "feature": "per-call locals",
+      "appType": "launch timer",
+      "id": "ex-050-05",
+      "files": {
+        "js": "examples/ex-050-05-context-variables.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-050-a",
+    "exercise-050-b",
+    "exercise-050-c"
+  ]
+}

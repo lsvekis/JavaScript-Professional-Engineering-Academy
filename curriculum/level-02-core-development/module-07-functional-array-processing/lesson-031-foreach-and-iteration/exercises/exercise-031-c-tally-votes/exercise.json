@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Tally the votes",
+  "objective": "Count values into an object with forEach.",
+  "instructions": [
+    "Create `const tally = {}`.",
+    "Use forEach to add 1 to `tally[vote]` for each vote, starting from 0 when the key is missing.",
+    "Print `tea: 3, coffee: 2, juice: 1` (in that order of first appearance).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six votes",
+  "expectedOutput": "tea: 3, coffee: 2, juice: 1",
+  "hints": [
+    "tally[vote] is undefined the first time.",
+    "tally[vote] = (tally[vote] || 0) + 1;",
+    "Object.entries(tally).map(([k, v]) => `${k}: ${v}`).join(\", \")"
+  ],
+  "id": "exercise-031-c",
+  "dir": "exercises/exercise-031-c-tally-votes"
+}

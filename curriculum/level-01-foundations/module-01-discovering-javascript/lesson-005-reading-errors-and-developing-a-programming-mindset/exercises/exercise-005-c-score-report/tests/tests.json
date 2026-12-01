@@ -1,0 +1,34 @@
+{
+  "exercise": "exercise-005-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints average and highest",
+      "kind": "output",
+      "expect": [
+        "Average: 84",
+        "Highest: 89"
+      ]
+    },
+    {
+      "name": "Scores are stored in constants",
+      "kind": "value",
+      "expr": "[score1, score2, score3]",
+      "expect": [
+        78,
+        85,
+        89
+      ]
+    },
+    {
+      "name": "Uses Math.max",
+      "kind": "check",
+      "code": "return /Math\\.max\\(/.test(__jspa.source)",
+      "expectText": "Math.max is used"
+    },
+    {
+      "name": "Runs without errors",
+      "kind": "noError"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-013",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Tier: Gold",
+      "kind": "output",
+      "expect": [
+        "Tier: Gold"
+      ]
+    },
+    {
+      "name": "tier is Gold",
+      "kind": "value",
+      "expr": "tier",
+      "expect": "Gold"
+    }
+  ]
+}

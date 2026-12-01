@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Weekly pay calculator",
+  "objective": "Combine several expressions to solve a practical calculation.",
+  "instructions": [
+    "Create constants `hours` (38), `rate` (22) and `overtimeHours` (6).",
+    "Print `Weekly pay: 836`, `Overtime pay: 198` and `Total pay: 1034`, each calculated from the constants.",
+    "Add at least one comment that explains the overtime rule.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "hours 38, rate 22, overtimeHours 6",
+  "expectedOutput": "Weekly pay: 836\nOvertime pay: 198\nTotal pay: 1034",
+  "hints": [
+    "Weekly pay is hours times rate. Overtime pay is overtime hours times rate times 1.5.",
+    "Store each result in its own constant so you can add them for the total.",
+    "const weekly = hours * rate;\nconst overtime = overtimeHours * rate * 1.5;\nconsole.log(\"Total pay:\", weekly + ...);"
+  ],
+  "id": "exercise-003-c",
+  "dir": "exercises/exercise-003-c-weekly-pay"
+}

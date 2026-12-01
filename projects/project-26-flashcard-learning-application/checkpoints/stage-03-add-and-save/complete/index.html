@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcard Learning Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Flashcards</h1>
+    <section id="study" aria-label="Study">
+      <p id="progress" class="muted"></p>
+      <p id="card-face" class="card-face" aria-live="polite"></p>
+      <div class="row">
+        <button type="button" id="flip" aria-pressed="false">Flip card</button>
+        <span id="answers" class="row" hidden>
+          <button type="button" id="right">I knew it (Y)</button>
+          <button type="button" id="wrong" class="secondary">Not yet (N)</button>
+        </span>
+        <button type="button" id="restart" class="secondary">Restart</button>
+      </div>
+      <p class="small muted">Keys: F flips, Y marks right, N marks wrong.</p>
+    </section>
+    <h2>Progress</h2>
+    <p id="boxes"></p>
+    <p id="score" role="status"></p>
+    <h2>Add a card</h2>
+    <form id="add-form" novalidate>
+      <div class="field"><label for="front">Front (question)</label><input id="front" autocomplete="off"></div>
+      <div class="field"><label for="back">Back (answer)</label><input id="back" autocomplete="off"></div>
+      <p id="add-error" class="error" role="alert"></p>
+      <button type="submit">Add card</button>
+    </form>
+  </main>
+  <script src="flashcards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

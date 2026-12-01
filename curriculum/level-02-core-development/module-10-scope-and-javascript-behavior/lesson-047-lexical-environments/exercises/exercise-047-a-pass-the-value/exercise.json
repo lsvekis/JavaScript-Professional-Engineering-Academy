@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Pass the value in",
+  "objective": "Use a parameter instead of relying on the caller's scope.",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "Hello, Grace",
+      "Hello, undefined",
+      "A ReferenceError",
+      "Hello, name"
+    ],
+    "answer": 2,
+    "explanation": "greet looks up name where it was written; there is no name there, so it throws."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Give `greet` a `name` parameter and pass it from `welcome`, so it prints `Hello, Grace`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Grace",
+  "expectedOutput": "Hello, Grace",
+  "hints": [
+    "greet cannot see welcome's variables.",
+    "Parameters carry values into a function.",
+    "function greet(name) ... return greet(name);"
+  ],
+  "id": "exercise-047-a",
+  "dir": "exercises/exercise-047-a-pass-the-value"
+}

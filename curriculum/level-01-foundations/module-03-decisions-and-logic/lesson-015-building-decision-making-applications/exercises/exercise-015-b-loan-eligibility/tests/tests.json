@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-015-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Pay fines first",
+      "kind": "output",
+      "expect": [
+        "Pay fines first"
+      ]
+    },
+    {
+      "name": "Named booleans are correct",
+      "kind": "value",
+      "expr": "[underLimit, noFines]",
+      "expect": [
+        true,
+        false
+      ]
+    }
+  ]
+}

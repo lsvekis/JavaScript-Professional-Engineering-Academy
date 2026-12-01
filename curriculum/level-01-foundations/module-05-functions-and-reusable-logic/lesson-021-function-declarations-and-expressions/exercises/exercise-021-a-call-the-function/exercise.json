@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Call the function",
+  "objective": "Recognise the difference between referencing and calling a function.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Doors open",
+      "Nothing",
+      "[Function openStore]",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "openStore without () only refers to the function; it never runs."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the last line so the function runs.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "none",
+  "expectedOutput": "Doors open",
+  "hints": [
+    "A function runs only when it is called.",
+    "Calling needs brackets.",
+    "openStore();"
+  ],
+  "id": "exercise-021-a",
+  "dir": "exercises/exercise-021-a-call-the-function"
+}

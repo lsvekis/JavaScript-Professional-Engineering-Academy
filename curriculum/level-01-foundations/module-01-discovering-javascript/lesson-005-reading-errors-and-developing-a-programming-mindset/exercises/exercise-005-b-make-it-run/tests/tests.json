@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-005-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints items and total",
+      "kind": "output",
+      "expect": [
+        "Items: 4",
+        "Total: 60"
+      ]
+    },
+    {
+      "name": "Runs without errors",
+      "kind": "noError"
+    },
+    {
+      "name": "total is still calculated",
+      "kind": "value",
+      "expr": "total",
+      "expect": 60
+    }
+  ]
+}

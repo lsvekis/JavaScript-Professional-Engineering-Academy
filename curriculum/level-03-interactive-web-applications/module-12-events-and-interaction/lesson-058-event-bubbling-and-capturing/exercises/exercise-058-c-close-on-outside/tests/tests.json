@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-058-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints false then true",
+      "kind": "output",
+      "expect": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "No stopPropagation",
+      "kind": "check",
+      "code": "return !/stopPropagation/.test(__jspa.source) && /currentTarget/.test(__jspa.source)",
+      "expectText": "target check, no stopPropagation"
+    }
+  ]
+}

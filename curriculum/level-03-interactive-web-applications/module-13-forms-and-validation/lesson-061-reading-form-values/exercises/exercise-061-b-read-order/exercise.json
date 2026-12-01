@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Read an order form",
+  "objective": "Build an object from different controls.",
+  "env": "dom",
+  "html": "<form id=\"order\">\n  <input name=\"product\" value=\" Desk lamp \">\n  <input name=\"qty\" type=\"number\" value=\"3\">\n  <label><input type=\"radio\" name=\"ship\" value=\"standard\"> Standard</label>\n  <label><input type=\"radio\" name=\"ship\" value=\"express\" checked> Express</label>\n  <label><input type=\"checkbox\" name=\"gift\" checked> Gift</label>\n</form>\n",
+  "instructions": [
+    "Complete `readOrder(form)` so it returns `{ product, qty, ship, gift }`.",
+    "`product` is trimmed, `qty` is a number, `ship` is the chosen radio value and `gift` is a boolean.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "the order form",
+  "expectedOutput": "{\"product\":\"Desk lamp\",\"qty\":3,\"ship\":\"express\",\"gift\":true}",
+  "hints": [
+    "form.elements.product.value.trim()",
+    "Number(form.elements.qty.value)",
+    "form.elements.gift.checked"
+  ],
+  "id": "exercise-061-b",
+  "dir": "exercises/exercise-061-b-read-order"
+}

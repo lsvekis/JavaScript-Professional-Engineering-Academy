@@ -1,0 +1,339 @@
+{
+  "number": 4,
+  "openingQuestion": "When a program gives the wrong answer, how can you see what it is thinking?",
+  "objective": "Use console.log, console.warn, console.error, console.table and console.group to inspect values, and read output accurately (strings, numbers, arrays and objects).",
+  "prerequisites": [
+    "lesson-003"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "console-output",
+    "debugging"
+  ],
+  "starter": {
+    "code": "const price = 25;\nconst quantity = 3;\nconsole.log(\"price:\", price, \"quantity:\", quantity);\nconsole.log(\"line total:\", price * quantity);\n",
+    "note": "Labels make output readable: each value is printed next to a word that says what it is."
+  },
+  "beginner": [
+    "The console is your window into a running program. `console.log` can print several values at once: separate them with commas and they appear on one line with spaces between.",
+    "Add a **label** to every value you print, such as `console.log(\"total:\", total)`. Without labels, a column of numbers quickly becomes impossible to read.",
+    "`console.warn` and `console.error` print in yellow and red. Use them for messages that need attention. `console.table` shows a list of records as a table, and `console.group` indents related lines.",
+    "Strings and numbers can look identical when printed on their own (`5` and `\"5\"`). Inside a list, strings are shown with quotes, so `[\"5\", 5]` reveals the difference."
+  ],
+  "professional": [
+    "The Console API is defined by the WHATWG Console Standard and implemented by browsers and Node.js. Output formatting is implementation-specific; the academy's console uses its own deterministic format so that tests can compare output reliably.",
+    "In browser developer tools, logged objects are live references that can show their *current* state when expanded, not the state at logging time. Log `JSON.stringify(obj)` or a copy when you need a snapshot.",
+    "Log levels matter in production: errors and warnings are usually collected by monitoring tools, while debug logging is stripped or disabled. Logging is a diagnostic aid, not a substitute for tests or a debugger.",
+    "Use labels, `console.table` for collections, `console.group` for nested steps, and remove temporary logs before committing, or guard them behind a debug flag."
+  ],
+  "definitions": [
+    {
+      "term": "console.log",
+      "definition": "Prints values to the console, separated by spaces."
+    },
+    {
+      "term": "console.warn / console.error",
+      "definition": "Print a warning or an error message, shown in a different colour."
+    },
+    {
+      "term": "console.table",
+      "definition": "Prints a list of records as a table of rows and columns."
+    },
+    {
+      "term": "Label",
+      "definition": "A short piece of text printed next to a value so you know what the value is."
+    },
+    {
+      "term": "Log level",
+      "definition": "The importance of a console message: log, info, warn or error."
+    }
+  ],
+  "visual": {
+    "object": "object-004",
+    "title": "Template literal builder",
+    "caption": "Build a labelled output line from values and see the exact text JavaScript produces."
+  },
+  "prediction": {
+    "code": "console.log(\"1\" + 1);\nconsole.log(1 + 1);\nconsole.log(\"Total:\", 1 + 1);\nconsole.log([\"1\", 1]);\n",
+    "question": "What are the four lines of output?",
+    "options": [
+      "2, 2, Total: 2, [1, 1]",
+      "11, 2, Total: 2, [\"1\", 1]",
+      "11, 11, Total: 11, [\"1\", 1]",
+      "2, 2, Total: 1 + 1, [1, 1]"
+    ],
+    "answer": 1,
+    "explanation": "A string plus a number joins text (11). The comma version prints the label and the calculated 2. Inside a list, strings keep their quotes, which reveals that \"1\" is text."
+  },
+  "debugging": "debug-004",
+  "scenario": {
+    "title": "Diagnosing a wrong cart total",
+    "text": "When a cart total is wrong, professional developers do not guess. They log each intermediate value with a label (line totals, subtotal, discount, tax) and find the first value that is wrong. Stage 2 of the Shopping Cart project asks you to do this when one of its functions returns the wrong amount.",
+    "code": "const subtotal = 90;\nconst discount = subtotal * 0.1;\nconsole.log(\"subtotal:\", subtotal, \"discount:\", discount);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-004-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "code": "console.log(\"Total:\", 4 * 5);",
+      "options": [
+        "Total: 4 * 5",
+        "Total:20",
+        "Total: 20",
+        "\"Total:\" 20"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The expression is calculated before printing.",
+        "console.log adds a space between values.",
+        "Correct: label, space, calculated value.",
+        "Top-level strings are printed without quotes."
+      ]
+    },
+    {
+      "id": "q-004-2",
+      "typeLabel": "Select the correct implementation",
+      "question": "Which line shows a warning in the console's warning style?",
+      "options": [
+        "console.log(\"warning: low\")",
+        "console.warn(\"Low stock\")",
+        "console.alert(\"Low stock\")",
+        "warn(\"Low stock\")"
+      ],
+      "answer": 1,
+      "explanations": [
+        "This is an ordinary log line that happens to contain the word warning.",
+        "Correct.",
+        "console.alert does not exist.",
+        "warn is not defined on its own."
+      ]
+    },
+    {
+      "id": "q-004-3",
+      "typeLabel": "Interpret output",
+      "question": "A log shows `[\"5\", 5]`. What does it tell you?",
+      "options": [
+        "Both values are numbers",
+        "The first value is a string, the second a number",
+        "Both are strings",
+        "The list is broken"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Numbers are shown without quotes.",
+        "Correct: inside a list, strings keep their quotes.",
+        "Only the first has quotes.",
+        "It is a normal two-item list."
+      ]
+    },
+    {
+      "id": "q-004-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print `Cart: [object Object]`?",
+      "code": "const cart = { items: 2 };\nconsole.log(\"Cart: \" + cart);",
+      "options": [
+        "The object is empty",
+        "+ converts the object to the text [object Object]",
+        "console.log cannot print objects",
+        "items must be a string"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It has one property.",
+        "Correct: pass it as a separate argument instead: console.log(\"Cart:\", cart).",
+        "console.log prints objects well when they are separate arguments.",
+        "The value type of items is not the cause."
+      ]
+    },
+    {
+      "id": "q-004-5",
+      "typeLabel": "Choose a tool",
+      "question": "You want to see 20 product records as rows and columns. Which is the best choice?",
+      "options": [
+        "console.error",
+        "console.table",
+        "console.group",
+        "console.count"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Errors are for problems.",
+        "Correct.",
+        "Groups indent lines; they do not make tables.",
+        "count counts calls."
+      ]
+    },
+    {
+      "id": "q-004-6",
+      "typeLabel": "Explain the code",
+      "question": "What does console.groupEnd() do?",
+      "options": [
+        "Deletes the grouped lines",
+        "Stops the indentation started by console.group",
+        "Ends the program",
+        "Prints the word end"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Nothing is deleted.",
+        "Correct.",
+        "The program continues.",
+        "It prints nothing by itself."
+      ]
+    }
+  ],
+  "summary": [
+    "Label every value you log.",
+    "Use warn and error for messages that need attention.",
+    "console.table shows records; console.group organises a trace.",
+    "Pass objects as separate arguments; joining them to strings with + hides their contents."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-005",
+  "prompts": [
+    {
+      "category": "Debugging",
+      "title": "Plan my logging",
+      "prompt": "Context: My shopping-cart total is wrong and I do not know which step fails.\nTask: Suggest where to place labelled console.log lines to find the first wrong value.\nConstraints: Do not fix the code; suggest at most five log lines with labels.\nExpected behaviour: After running, I can point to the first incorrect value.\nTesting: Ask me to paste the output and help me interpret it."
+    },
+    {
+      "category": "Concept explanation",
+      "title": "Log levels in real teams",
+      "prompt": "Context: I know console.log, warn and error.\nTask: Explain how professional teams use log levels in production applications.\nConstraints: Under 200 words, no specific vendor products.\nExpected behaviour: I can decide which level fits a message.\nTesting: Give me five messages to classify."
+    },
+    {
+      "category": "Code review",
+      "title": "Review my debug output",
+      "prompt": "Context: I wrote a 15-line debug log for a calculation.\nTask: Review whether the labels and grouping make it easy to read.\nConstraints: Suggest improvements without changing the calculation.\nExpected behaviour: The output reads as a clear trace.\nTesting: Show the improved output, not only the code."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Strings or numbers?",
+      "prompt": "Context: I am learning to read console output.\nTask: Give me six console.log lines mixing strings, numbers and small lists, and ask me what each prints.\nConstraints: Wait for my answers before revealing.\nExpected behaviour: I can tell a string from a number in a list.\nTesting: Explain each answer in one sentence."
+    },
+    {
+      "category": "Testing",
+      "title": "Check log levels",
+      "prompt": "Context: An exercise checks both the text and the level of my console messages.\nTask: Explain why a test might check the log level as well as the text.\nConstraints: Two short paragraphs.\nExpected behaviour: I understand why level matters for monitoring.\nTesting: Give one example of a production problem caused by the wrong level."
+    }
+  ],
+  "id": "lesson-004",
+  "title": "Using the console and understanding output",
+  "slug": "lesson-004-using-the-console-and-understanding-output",
+  "module": "M01",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Several values in one log",
+      "explanation": "Commas separate values; console.log prints them with a space between.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Notebook 4.5 3",
+        "Subtotal: 13.5"
+      ],
+      "mistakes": [
+        "Printing values without labels, which makes long output hard to read."
+      ],
+      "challenge": "Add a label to the first line so it reads: Item: Notebook Price: 4.5 Quantity: 3",
+      "concepts": [
+        "console.log",
+        "labels"
+      ],
+      "difficulty": "beginner",
+      "feature": "console.log",
+      "appType": "shopping",
+      "id": "ex-004-01",
+      "files": {
+        "js": "examples/ex-004-01-several-values.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Log levels",
+      "explanation": "warn and error stand out from ordinary log lines. The academy console colours them, as browser tools do.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Checkout started",
+        "Only 2 items left in stock",
+        "Payment failed: card declined",
+        "Checkout will retry when the card is updated"
+      ],
+      "mistakes": [
+        "Using console.error for ordinary messages, which hides real problems among noise."
+      ],
+      "challenge": "Add a console.warn for a coupon that expires tomorrow.",
+      "concepts": [
+        "log levels"
+      ],
+      "difficulty": "beginner",
+      "feature": "console.warn",
+      "appType": "checkout",
+      "id": "ex-004-02",
+      "files": {
+        "js": "examples/ex-004-02-log-levels.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Tables for collections",
+      "explanation": "console.table lays out a list of records as rows and columns. console.log shows the same data on one line. You will learn about lists (arrays) and records (objects) in Level 2.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "│ (index) │ product     │ price │ quantity │\n├─────────┼─────────────┼───────┼──────────┤\n│ 0       │ \"Product A\" │ 25    │ 2        │\n│ 1       │ \"Product B\" │ 40    │ 1        │",
+        "[{product: \"Product A\", price: 25, quantity: 2}, {product: \"Product B\", price: 40, quantity: 1}]"
+      ],
+      "mistakes": [
+        "Expecting console.table to sort or total the data. It only displays it."
+      ],
+      "challenge": "Add Product C (price 15, quantity 3) to the list and run again.",
+      "concepts": [
+        "console.table",
+        "arrays preview"
+      ],
+      "difficulty": "beginner",
+      "feature": "console.table",
+      "appType": "shopping",
+      "id": "ex-004-03",
+      "files": {
+        "js": "examples/ex-004-03-console-table.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Trace a calculation with groups",
+      "explanation": "console.group indents the lines that follow until console.groupEnd, which keeps a step-by-step trace tidy.",
+      "sampleInput": "price 25, quantity 3, discount 10",
+      "expectedOutput": [
+        "Price check",
+        "  price: 25",
+        "  quantity: 3",
+        "  subtotal: 75",
+        "  after discount: 65",
+        "Done"
+      ],
+      "mistakes": [
+        "Forgetting console.groupEnd(), so every later line stays indented."
+      ],
+      "challenge": "Change quantity to 4 and predict all four indented values before running.",
+      "concepts": [
+        "console.group",
+        "tracing"
+      ],
+      "difficulty": "beginner",
+      "feature": "console.group",
+      "appType": "shopping",
+      "id": "ex-004-04",
+      "files": {
+        "js": "examples/ex-004-04-groups-trace-a-calculation.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-004-a",
+    "exercise-004-b",
+    "exercise-004-c"
+  ]
+}

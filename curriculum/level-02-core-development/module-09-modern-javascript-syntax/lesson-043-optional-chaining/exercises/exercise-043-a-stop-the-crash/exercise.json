@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Stop the crash",
+  "objective": "Use optional chaining where data may be missing.",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "Both lines print",
+      "The first line prints, then a TypeError",
+      "Nothing prints",
+      "It prints undefined twice"
+    ],
+    "answer": 1,
+    "explanation": "Alan has no manager, so reading .name of undefined throws."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make it print `Ada reports to Grace` and `Alan reports to nobody`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two users",
+  "expectedOutput": "Ada reports to Grace\nAlan reports to nobody",
+  "hints": [
+    "Which user has no manager?",
+    "Use ?. before name.",
+    "u.manager?.name ?? \"nobody\""
+  ],
+  "id": "exercise-043-a",
+  "dir": "exercises/exercise-043-a-stop-the-crash"
+}

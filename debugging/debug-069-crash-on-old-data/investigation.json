@@ -1,0 +1,29 @@
+{
+  "id": "debug-069",
+  "slug": "crash-on-old-data",
+  "lesson": "lesson-069",
+  "level": 3,
+  "category": "Parsing",
+  "title": "The app crashes after an update",
+  "env": "dom",
+  "html": "<p id=\"count\"></p>\n",
+  "problem": "After a new release, some people's app shows nothing. Their browsers still hold data saved by an old version, which stored the count as plain text.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error in the console.",
+    "Look at what is stored under the key."
+  ],
+  "expected": "Items: 0",
+  "actual": "Uncaught SyntaxError",
+  "hints": [
+    "Is \"3 items\" valid JSON?",
+    "JSON.parse throws a SyntaxError, which stops the whole script.",
+    "Catch the error and check that the result is an array."
+  ],
+  "rootCause": "The loader assumed stored text was always valid JSON with the current shape. Data from an older version made JSON.parse throw and stopped the app.",
+  "prevention": [
+    "Wrap JSON.parse in try/catch with a fallback.",
+    "Check the parsed value's shape before using it.",
+    "Version stored data and migrate old formats."
+  ]
+}

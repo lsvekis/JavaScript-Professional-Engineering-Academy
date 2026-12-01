@@ -1,0 +1,324 @@
+{
+  "number": 47,
+  "openingQuestion": "A function is defined in one place and called from somewhere else. When it reads a variable, does it look where it was written or where it was called?",
+  "objective": "Describe lexical scope and the scope chain, and predict variable lookup by reading where functions are defined, not where they are called.",
+  "prerequisites": [
+    "lesson-046"
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "lexical-scope"
+  ],
+  "starter": {
+    "code": "const label = \"outer\";\nfunction show() {\n  console.log(label);\n}\nfunction run() {\n  const label = \"inside run\";\n  show();\n}\nrun();\n",
+    "note": "show prints \"outer\": it looks up label where show was written, not where it was called."
+  },
+  "beginner": [
+    "JavaScript uses **lexical scope**: what a name refers to is decided by where the code is written.",
+    "Every scope has a link to the scope around it. Looking up a name walks outward along these links: this path is the **scope chain**.",
+    "The lookup stops at the first scope that has the name. If no scope has it, you get a ReferenceError.",
+    "Inner functions can read outer variables, but outer code cannot read variables inside inner functions."
+  ],
+  "professional": [
+    "The engine records scopes as **lexical environments**: a record of the names declared in a scope plus a reference to the outer environment.",
+    "Each function call creates a new environment for that call, linked to the environment where the function was defined.",
+    "Because lookup depends only on the code's structure, tools (and you) can tell which variable a name refers to without running the program.",
+    "Dynamic lookup does exist for `this`, which depends on how a function is called; arrow functions take `this` lexically instead."
+  ],
+  "definitions": [
+    {
+      "term": "Lexical scope",
+      "definition": "Scope decided by where code is written in the source."
+    },
+    {
+      "term": "Scope chain",
+      "definition": "The sequence of outer scopes searched when a name is looked up."
+    },
+    {
+      "term": "Lexical environment",
+      "definition": "The engine's record of a scope's names plus a link to its outer environment."
+    },
+    {
+      "term": "Outer environment",
+      "definition": "The scope that surrounds the current one in the source code."
+    }
+  ],
+  "visual": {
+    "object": "object-033",
+    "title": "Scope chain explorer",
+    "caption": "Step through a lookup and watch the search move outward one environment at a time."
+  },
+  "prediction": {
+    "code": "const x = \"global\";\nfunction outer() {\n  const x = \"outer\";\n  return function () { return x; };\n}\nconst fn = outer();\nconsole.log(fn());\n",
+    "question": "What is printed?",
+    "options": [
+      "global",
+      "outer",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The inner function was written inside outer, so it finds outer's x first."
+  },
+  "debugging": "debug-047",
+  "scenario": {
+    "title": "Reading code without running it",
+    "text": "Code reviewers and editors resolve every name by reading the nesting of functions and blocks. Because JavaScript scope is lexical, \"go to definition\" in an editor always finds the same variable the program will use.",
+    "code": "const taxRate = 0.2;\nfunction invoice(amount) {\n  const fee = 1;\n  return amount * (1 + taxRate) + fee;\n}\nconsole.log(invoice(10));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-047-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "outer",
+        "local",
+        "undefined",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: show was written at the top level.",
+        "show cannot see run's variable.",
+        "label is found.",
+        "Valid."
+      ],
+      "code": "const label = \"outer\";\nfunction show() { return label; }\nfunction run() { const label = \"local\"; return show(); }\nconsole.log(run());"
+    },
+    {
+      "id": "q-047-2",
+      "typeLabel": "Concept",
+      "question": "What decides which variable a name refers to?",
+      "options": [
+        "Where the function is called",
+        "Where the code is written",
+        "The order functions run in",
+        "The variable's type"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That would be dynamic scope.",
+        "Correct: lexical scope.",
+        "Not for lookup.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-047-3",
+      "typeLabel": "Concept",
+      "question": "Which way does the scope chain search?",
+      "options": [
+        "Inward to inner functions",
+        "Outward to enclosing scopes",
+        "Both ways",
+        "Only the global scope"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Never inward.",
+        "Correct.",
+        "Only outward.",
+        "It starts locally."
+      ]
+    },
+    {
+      "id": "q-047-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does helper throw a ReferenceError?",
+      "options": [
+        "rate is declared inside main, which helper cannot see",
+        "helper is called too early",
+        "rate is const",
+        "Missing return"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: pass it as a parameter.",
+        "It is defined before the call.",
+        "const is fine.",
+        "There is a return."
+      ],
+      "code": "function helper() { return rate * 2; }\nfunction main() { const rate = 3; return helper(); }\nmain();"
+    },
+    {
+      "id": "q-047-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1 2",
+        "2 2",
+        "1 1",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: each call gets its own environment.",
+        "count is local to each call.",
+        "Each call returns its own argument.",
+        "Valid."
+      ],
+      "code": "function tick(n) { const count = n; return count; }\nconsole.log(tick(1), tick(2));"
+    },
+    {
+      "id": "q-047-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A helper needs the current user's name. Which is clearer?",
+      "options": [
+        "Read a global currentUser",
+        "Accept the name as a parameter",
+        "Read it from the caller's local variable",
+        "Use var so it leaks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hidden dependency.",
+        "Correct: explicit input.",
+        "Not possible lexically.",
+        "Leaks state."
+      ]
+    }
+  ],
+  "summary": [
+    "Scope is lexical: decided by where code is written.",
+    "Lookup walks outward along the scope chain.",
+    "Each call creates a new environment linked to its definition's scope.",
+    "Pass values in as parameters rather than relying on the caller."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-048",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "lexical scope and the scope chain",
+      "prompt": "Context: I am learning lexical scope and the scope chain in JavaScript.\nTask: Explain lexical scope and the scope chain with nested functions, and how the engine looks up a name.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "lexical scope and the scope chain drill",
+      "prompt": "Context: I have practised lexical scope and the scope chain.\nTask: Give me six snippets where a function is defined in one place and called in another, and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "lexical scope and the scope chain bug",
+      "prompt": "Context: My function cannot see a variable that exists where I call it.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "lexical scope and the scope chain practice",
+      "prompt": "Context: I finished the lexical scope and the scope chain exercises.\nTask: Create three exercises that trace scope chain lookups.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "lexical scope and the scope chain review",
+      "prompt": "Context: Here is my code that uses lexical scope and the scope chain.\nTask: Review my code for functions that depend on hidden outer variables instead of parameters.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-047",
+  "title": "Lexical environments",
+  "slug": "lesson-047-lexical-environments",
+  "module": "M10",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Walking the chain",
+      "explanation": "Each lookup starts in the current scope and moves outward.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada / Web / Acme"
+      ],
+      "mistakes": [
+        "Thinking member needs teamName passed in as an argument."
+      ],
+      "challenge": "Add a shadowing company inside team and predict the output.",
+      "concepts": [
+        "scope chain"
+      ],
+      "difficulty": "beginner",
+      "feature": "scope chain",
+      "appType": "org chart",
+      "id": "ex-047-01",
+      "files": {
+        "js": "examples/ex-047-01-chain.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Where it was written",
+      "explanation": "A function sees the variables around its definition.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "20 USD"
+      ],
+      "mistakes": [
+        "Expecting format to see the caller's currency."
+      ],
+      "challenge": "Pass currency as a parameter so the caller controls it.",
+      "concepts": [
+        "lexical scope"
+      ],
+      "difficulty": "beginner",
+      "feature": "lexical lookup",
+      "appType": "checkout",
+      "id": "ex-047-02",
+      "files": {
+        "js": "examples/ex-047-02-defined-not-called.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Outer cannot see inner",
+      "explanation": "Lookup only moves outward, never inward.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "42",
+        "undefined"
+      ],
+      "mistakes": [
+        "Trying to read a helper's variable from the caller instead of returning it."
+      ],
+      "challenge": "Return the secret from outer as well.",
+      "concepts": [
+        "scope chain"
+      ],
+      "difficulty": "intermediate",
+      "feature": "scope direction",
+      "appType": "vault",
+      "id": "ex-047-03",
+      "files": {
+        "js": "examples/ex-047-03-outer-cannot-see.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A new environment per call",
+      "explanation": "Every call gets fresh local variables linked to the same outer scope.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "user-1 order-2",
+        "2"
+      ],
+      "mistakes": [
+        "Assuming id keeps its value between calls."
+      ],
+      "challenge": "Add a third call and predict all values.",
+      "concepts": [
+        "lexical environment"
+      ],
+      "difficulty": "intermediate",
+      "feature": "per-call environments",
+      "appType": "id generator",
+      "id": "ex-047-04",
+      "files": {
+        "js": "examples/ex-047-04-each-call.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-047-a",
+    "exercise-047-b",
+    "exercise-047-c"
+  ]
+}

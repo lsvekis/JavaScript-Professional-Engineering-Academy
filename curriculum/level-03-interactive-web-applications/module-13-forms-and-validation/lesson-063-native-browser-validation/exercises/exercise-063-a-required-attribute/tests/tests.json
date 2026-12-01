@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-063-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints false",
+      "kind": "output",
+      "expect": [
+        "false"
+      ]
+    },
+    {
+      "name": "Valid once filled",
+      "kind": "value",
+      "expr": "(name.value = \"Ada\", form.checkValidity())",
+      "expect": true
+    }
+  ]
+}

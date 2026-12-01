@@ -1,0 +1,27 @@
+{
+  "id": "debug-021",
+  "slug": "footer-printed-too-early",
+  "lesson": "lesson-021",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The footer appears before the items",
+  "problem": "Receipts show the thank-you footer at the top instead of after the items.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Find where printFooter is called.",
+    "Compare with the order the lines should appear."
+  ],
+  "expected": "Tea / Cake / Thank you!",
+  "actual": "Thank you! / Tea / Cake",
+  "hints": [
+    "Defining printFooter first is fine. When is it called?",
+    "printItems calls printFooter before printing any item.",
+    "Remove the call from printItems and call printFooter after printItems()."
+  ],
+  "rootCause": "Output order follows the order of calls, not the order of definitions. printItems called printFooter first, and it also mixed two responsibilities.",
+  "prevention": [
+    "Keep each function to one job.",
+    "Call functions in the order the output needs.",
+    "Read the top-level calls as the program's outline."
+  ]
+}

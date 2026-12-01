@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Dot or brackets?",
+  "objective": "Use bracket notation for a key held in a variable.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "merci",
+      "undefined",
+      "thanks",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "translations.word looks for a key named word, which does not exist."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Read the key stored in `word`. Expected: `merci`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "word = \"thanks\"",
+  "expectedOutput": "merci",
+  "hints": [
+    "Dot notation uses the literal name after the dot.",
+    "Brackets evaluate a variable.",
+    "translations[word]"
+  ],
+  "id": "exercise-037-a",
+  "dir": "exercises/exercise-037-a-dot-to-bracket"
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-039-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 1 3 true",
+      "kind": "output",
+      "expect": [
+        "1 3 true"
+      ]
+    },
+    {
+      "name": "Fresh draft has no changes",
+      "kind": "value",
+      "expr": "hasChanges(saved, startDraft(saved))",
+      "expect": false
+    },
+    {
+      "name": "Draft is a deep copy",
+      "kind": "value",
+      "expr": "startDraft(saved).lines[0] !== saved.lines[0]",
+      "expect": true
+    }
+  ]
+}

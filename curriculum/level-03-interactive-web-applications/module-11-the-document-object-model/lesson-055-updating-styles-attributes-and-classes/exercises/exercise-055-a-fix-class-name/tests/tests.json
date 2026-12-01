@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-055-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints true",
+      "kind": "output",
+      "expect": [
+        "true"
+      ]
+    },
+    {
+      "name": "Class is exactly highlight",
+      "kind": "value",
+      "expr": "document.querySelector(\"#row\").className",
+      "expect": "highlight"
+    }
+  ]
+}

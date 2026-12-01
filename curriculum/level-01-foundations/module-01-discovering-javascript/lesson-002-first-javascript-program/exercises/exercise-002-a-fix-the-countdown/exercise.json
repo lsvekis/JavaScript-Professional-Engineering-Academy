@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the countdown order",
+  "objective": "See that output follows the order of statements, then reorder them.",
+  "prediction": {
+    "question": "What is the first line of output?",
+    "options": [
+      "3",
+      "1",
+      "Liftoff!",
+      "All four lines appear at once in a random order"
+    ],
+    "answer": 2,
+    "explanation": "Statements run top to bottom, so the first console.log prints first."
+  },
+  "instructions": [
+    "Predict the first line, then press **Run Code**.",
+    "Reorder the lines (do not change their text) so the output is 3, 2, 1, Liftoff!",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "3\n2\n1\nLiftoff!",
+  "hints": [
+    "The program runs from the top line to the bottom line.",
+    "Move the Liftoff! line so it becomes the last line.",
+    "console.log(\"3\");\nconsole.log(\"2\");\n// ... then the remaining two lines"
+  ],
+  "id": "exercise-002-a",
+  "dir": "exercises/exercise-002-a-fix-the-countdown"
+}

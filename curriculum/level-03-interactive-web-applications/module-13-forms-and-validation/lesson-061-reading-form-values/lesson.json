@@ -1,0 +1,345 @@
+{
+  "number": 61,
+  "openingQuestion": "A sign-up form has text boxes, a drop-down, checkboxes and radio buttons. How does JavaScript read what the person chose?",
+  "objective": "Read text, number, select, checkbox and radio values, convert them to the right types, and collect a whole form with FormData.",
+  "prerequisites": [
+    "lesson-060",
+    "lesson-014"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "forms",
+    "form-values"
+  ],
+  "starter": {
+    "code": "const form = document.querySelector(\"#signup\");\nconsole.log(form.elements.name.value);\nconsole.log(form.elements.plan.value);\nconsole.log(form.elements.terms.checked);\n",
+    "html": "<form id=\"signup\">\n  <input name=\"name\" value=\"Ada\">\n  <select name=\"plan\">\n    <option value=\"free\">Free</option>\n    <option value=\"pro\" selected>Pro</option>\n  </select>\n  <label><input type=\"checkbox\" name=\"terms\" checked> I agree</label>\n</form>\n",
+    "note": "form.elements gives every named control. Text inputs and selects have value; checkboxes have checked.",
+    "env": "dom"
+  },
+  "beginner": [
+    "Every form control has a **value**: `input.value` for text boxes, `select.value` for drop-downs. Values are always **strings**, even in `type=\"number\"` inputs.",
+    "Checkboxes and radio buttons are on or off: read `checkbox.checked` (`true`/`false`). Their `value` is the label you gave them, not whether they are ticked.",
+    "`form.elements.name` finds a control by its `name` attribute, which is what the browser uses when the form is sent. For a group of radio buttons with the same name, `form.elements.plan.value` is the chosen one.",
+    "`new FormData(form)` collects every named, enabled, successful control at once. `Object.fromEntries(new FormData(form))` turns it into a plain object."
+  ],
+  "professional": [
+    "Convert on read: `Number(input.value)` or `input.valueAsNumber` (which gives `NaN` for an empty field) for numbers, `input.valueAsDate` for date inputs. Validate before trusting the result.",
+    "FormData skips unchecked checkboxes and disabled fields entirely. If the absence of a key matters, read `.checked` directly or use `formData.has(\"terms\")`.",
+    "Several checkboxes can share a name; `formData.getAll(\"topics\")` returns every checked value as an array, while `Object.fromEntries` would keep only the last.",
+    "Trim text values (`value.trim()`) before checking or storing them; people paste trailing spaces and line breaks."
+  ],
+  "definitions": [
+    {
+      "term": "Form control",
+      "definition": "An element that collects input, such as input, select, textarea or a button."
+    },
+    {
+      "term": "value",
+      "definition": "The current string value of a form control."
+    },
+    {
+      "term": "checked",
+      "definition": "A boolean property telling whether a checkbox or radio button is selected."
+    },
+    {
+      "term": "form.elements",
+      "definition": "A collection of a form's controls, accessible by name or index."
+    },
+    {
+      "term": "FormData",
+      "definition": "An object that collects a form's named values as key/value pairs."
+    }
+  ],
+  "visual": {
+    "object": "object-043",
+    "title": "Form data inspector",
+    "caption": "Fill in a live form and see each control's value, checked state and the resulting FormData and object, updated as you type."
+  },
+  "prediction": {
+    "code": "// HTML: <input type=\"checkbox\" id=\"c\" value=\"on-sale\">\nconst c = document.getElementById(\"c\");\nconsole.log(c.value, c.checked);\n",
+    "question": "What is printed?",
+    "options": [
+      "on-sale true",
+      "on-sale false",
+      "false false",
+      "\"\" false"
+    ],
+    "answer": 1,
+    "explanation": "value is the text from the value attribute whether or not the box is ticked. It is not ticked, so checked is false."
+  },
+  "debugging": "debug-061",
+  "scenario": {
+    "title": "Order forms",
+    "text": "An online shop reads quantity, size and gift-wrap choices from the product form, converts quantity to a number, and builds an order object before sending it. Unchecked boxes are handled explicitly so the server always gets true or false.",
+    "code": "const raw = { qty: \"2\", size: \"M\" };\nconst order = { qty: Number(raw.qty), size: raw.size, gift: \"gift\" in raw };\nconsole.log(JSON.stringify(order));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-061-1",
+      "typeLabel": "Concept",
+      "question": "What type is input.value for <input type=\"number\">?",
+      "options": [
+        "number",
+        "string",
+        "bigint",
+        "It depends on the content"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Always a string.",
+        "Correct.",
+        "No.",
+        "It is always a string."
+      ]
+    },
+    {
+      "id": "q-061-2",
+      "typeLabel": "Predict the output",
+      "question": "Two number inputs hold 4 and 5. What does a.value + b.value give?",
+      "options": [
+        "9",
+        "\"45\"",
+        "NaN",
+        "20"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Strings join.",
+        "Correct.",
+        "Not here.",
+        "No multiplication."
+      ]
+    },
+    {
+      "id": "q-061-3",
+      "typeLabel": "Concept",
+      "question": "How do you tell whether a checkbox is ticked?",
+      "options": [
+        "checkbox.value",
+        "checkbox.checked",
+        "checkbox.selected",
+        "checkbox.on"
+      ],
+      "answer": 1,
+      "explanations": [
+        "value is the label value.",
+        "Correct.",
+        "That is for options.",
+        "Not a property."
+      ]
+    },
+    {
+      "id": "q-061-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is newsletter missing from the object?",
+      "options": [
+        "Unchecked checkboxes are not included in FormData",
+        "FormData ignores checkboxes",
+        "fromEntries skips booleans",
+        "The name must be in quotes"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It includes checked ones.",
+        "No booleans are involved.",
+        "Not related."
+      ],
+      "code": "const obj = Object.fromEntries(new FormData(form));\nconsole.log(obj.newsletter); // undefined"
+    },
+    {
+      "id": "q-061-5",
+      "typeLabel": "Concept",
+      "question": "How do you read the selected radio in a group named plan?",
+      "options": [
+        "form.elements.plan.value",
+        "form.plan.checked",
+        "document.querySelector(\"[name=plan]\").value",
+        "form.elements.plan[0].value"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Not for a group.",
+        "Gives the first radio, not the chosen one.",
+        "Always the first radio."
+      ]
+    },
+    {
+      "id": "q-061-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Several checkboxes share name=\"tag\". Which reads all checked values?",
+      "options": [
+        "Object.fromEntries(new FormData(form)).tag",
+        "new FormData(form).getAll(\"tag\")",
+        "form.elements.tag.value",
+        "form.tag.checked"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Keeps only the last.",
+        "Correct.",
+        "For radios; checkboxes give an empty string.",
+        "Not a single value."
+      ]
+    }
+  ],
+  "summary": [
+    "Form values are strings; convert numbers on read.",
+    "Checkboxes and radios report checked; value is their label.",
+    "form.elements finds controls by name.",
+    "FormData collects a whole form; unchecked and disabled fields are left out."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-062",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "reading form values",
+      "prompt": "Context: I am learning reading form values in JavaScript.\nTask: Explain how to read text, number, select, checkbox and radio values, and FormData.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "reading form values drill",
+      "prompt": "Context: I have practised reading form values.\nTask: Give me six short form-reading programs and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "reading form values bug",
+      "prompt": "Context: My total of two input fields shows 1020 instead of 30.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "reading form values practice",
+      "prompt": "Context: I finished the reading form values exercises.\nTask: Create three exercises that read forms into objects with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "reading form values review",
+      "prompt": "Context: Here is my code that uses reading form values.\nTask: Review my form-reading code for string/number mistakes and missing checkbox handling.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-061",
+  "title": "Reading form values",
+  "slug": "lesson-061-reading-form-values",
+  "module": "M13",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Values are strings",
+      "explanation": "Even a number input gives a string; convert before calculating.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "string 215",
+        "30",
+        "17"
+      ],
+      "mistakes": [
+        "Adding two input values and getting \"215\" instead of 17."
+      ],
+      "challenge": "Clear the qty value and log valueAsNumber.",
+      "concepts": [
+        "value",
+        "type conversion"
+      ],
+      "difficulty": "beginner",
+      "feature": "form values",
+      "appType": "order form",
+      "env": "dom",
+      "browserApi": "HTMLInputElement.valueAsNumber",
+      "id": "ex-061-01",
+      "files": {
+        "js": "examples/ex-061-01-strings-not-numbers.js",
+        "html": "examples/ex-061-01-strings-not-numbers.html"
+      }
+    },
+    {
+      "title": "Checkboxes, radios and selects",
+      "explanation": "checked tells you about ticks; value tells you which option.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "M false yes Blue",
+        "true"
+      ],
+      "mistakes": [
+        "Reading checkbox.value to decide whether it is ticked; value stays \"yes\" either way."
+      ],
+      "challenge": "Select Small from code and print size.value.",
+      "concepts": [
+        "checked",
+        "radio groups"
+      ],
+      "difficulty": "beginner",
+      "feature": "form values",
+      "appType": "checkout",
+      "env": "dom",
+      "browserApi": "RadioNodeList.value",
+      "id": "ex-061-02",
+      "files": {
+        "js": "examples/ex-061-02-choices.js",
+        "html": "examples/ex-061-02-choices.html"
+      }
+    },
+    {
+      "title": "Collecting a form with FormData",
+      "explanation": "FormData reads every named control; unchecked boxes are left out.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "name,email",
+        "\"Sam Lee\" false"
+      ],
+      "mistakes": [
+        "Expecting newsletter: false in the object; unchecked boxes and disabled fields are simply missing."
+      ],
+      "challenge": "Tick the checkbox in the HTML and run again.",
+      "concepts": [
+        "FormData",
+        "Object.fromEntries"
+      ],
+      "difficulty": "intermediate",
+      "feature": "form values",
+      "appType": "contact form",
+      "env": "dom",
+      "browserApi": "FormData",
+      "id": "ex-061-03",
+      "files": {
+        "js": "examples/ex-061-03-formdata.js",
+        "html": "examples/ex-061-03-formdata.html"
+      }
+    },
+    {
+      "title": "Several checkboxes with one name",
+      "explanation": "getAll returns every checked value; fromEntries keeps only the last.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"css\", \"js\"]",
+        "js"
+      ],
+      "mistakes": [
+        "Using Object.fromEntries on a form with repeated names and losing all but the last value."
+      ],
+      "challenge": "Build an object where topic is the full array.",
+      "concepts": [
+        "getAll",
+        "multi-select"
+      ],
+      "difficulty": "advanced",
+      "feature": "form values",
+      "appType": "survey",
+      "env": "dom",
+      "browserApi": "FormData.getAll",
+      "id": "ex-061-04",
+      "files": {
+        "js": "examples/ex-061-04-getall.js",
+        "html": "examples/ex-061-04-getall.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-061-a",
+    "exercise-061-b",
+    "exercise-061-c"
+  ]
+}

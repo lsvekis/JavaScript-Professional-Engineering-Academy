@@ -1,0 +1,344 @@
+{
+  "number": 59,
+  "openingQuestion": "A list has 500 rows and new rows arrive every minute. Do you really need 500 listeners?",
+  "objective": "Handle events for many (and future) child elements with one listener on a parent, using event.target.closest and data attributes.",
+  "prerequisites": [
+    "lesson-058",
+    "lesson-055"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "events",
+    "event-delegation"
+  ],
+  "starter": {
+    "code": "const list = document.querySelector(\"#list\");\nlist.addEventListener(\"click\", (event) => {\n  const item = event.target.closest(\"li\");\n  if (item) console.log(\"Picked\", item.textContent);\n});\nlist.children[1].click();\n",
+    "html": "<ul id=\"list\">\n  <li>Red</li>\n  <li>Green</li>\n  <li>Blue</li>\n</ul>\n",
+    "note": "One listener on the list handles clicks on every item because clicks bubble up. This is event delegation.",
+    "env": "dom"
+  },
+  "beginner": [
+    "**Event delegation** means putting one listener on a parent instead of one on every child. Clicks on the children bubble up to the parent.",
+    "Inside the listener, `event.target` tells you which child was clicked. `event.target.closest(\"li\")` finds the nearest matching ancestor (or the element itself).",
+    "Delegation also works for elements added **later**, because the listener lives on the parent, which is already there.",
+    "Store what each child represents in a `data-` attribute (`data-id=\"7\"`) and read it with `dataset` in the shared handler."
+  ],
+  "professional": [
+    "`closest` can climb past your container, so check `container.contains(match)` when containers can be nested or when the selector is generic.",
+    "Use `data-action` attributes to route different buttons in one handler: `const action = event.target.closest(\"[data-action]\")?.dataset.action`.",
+    "Delegation needs events that bubble. For focus use `focusin`/`focusout`; `mouseenter`/`mouseleave` cannot be delegated, but `mouseover`/`mouseout` can.",
+    "Delegation reduces setup work and avoids re-attaching listeners after re-rendering a list with innerHTML, which is why many frameworks delegate at the root internally."
+  ],
+  "definitions": [
+    {
+      "term": "Event delegation",
+      "definition": "Handling events for many child elements with one listener on a common ancestor."
+    },
+    {
+      "term": "closest",
+      "definition": "A method that returns the element itself or its nearest ancestor matching a selector, or null."
+    },
+    {
+      "term": "dataset",
+      "definition": "An object with an element's data- attributes, such as data-id read as dataset.id."
+    },
+    {
+      "term": "Action attribute",
+      "definition": "A data- attribute such as data-action=\"delete\" used to route clicks in a delegated handler."
+    },
+    {
+      "term": "contains",
+      "definition": "A method that reports whether a node is inside another node (or is that node)."
+    }
+  ],
+  "visual": {
+    "object": "object-042",
+    "title": "Event delegation explorer",
+    "caption": "Click items, nested icons and newly added rows, and see how one parent listener resolves each click with closest."
+  },
+  "prediction": {
+    "code": "// HTML: <ul id=\"l\"></ul>\nconst l = document.getElementById(\"l\");\nl.addEventListener(\"click\", (e) => console.log(\"got\", e.target.textContent));\nl.innerHTML = \"<li>A</li><li>B</li>\";\nl.lastElementChild.click();\n",
+    "question": "What is printed?",
+    "options": [
+      "Nothing, the items were added after the listener",
+      "got B",
+      "got A",
+      "got AB"
+    ],
+    "answer": 1,
+    "explanation": "The listener is on the ul, which existed already. The click on the new li bubbles up to it."
+  },
+  "debugging": "debug-059",
+  "scenario": {
+    "title": "Tables with thousands of rows",
+    "text": "An admin dashboard lists thousands of orders with Edit and Refund buttons. Instead of thousands of listeners, the table body has one click listener that reads data-action and the row's data-id, so re-rendering after a filter needs no listener setup at all.",
+    "code": "const rows = 5000;\nconsole.log(\"listeners without delegation:\", rows * 2);\nconsole.log(\"listeners with delegation:\", 1);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-059-1",
+      "typeLabel": "Concept",
+      "question": "What is event delegation?",
+      "options": [
+        "Adding a listener to every child",
+        "Handling children's events with one listener on an ancestor",
+        "Delaying events",
+        "Passing events to a worker"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the opposite.",
+        "Correct.",
+        "Not related.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-059-2",
+      "typeLabel": "Concept",
+      "question": "Why does delegation work for elements added later?",
+      "options": [
+        "The browser copies listeners to new elements",
+        "The listener is on the parent, which receives the bubbled event",
+        "New elements inherit onclick",
+        "It does not work for them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not copy.",
+        "Correct.",
+        "No inheritance.",
+        "It does."
+      ]
+    },
+    {
+      "id": "q-059-3",
+      "typeLabel": "Predict the output",
+      "question": "What does closest return when no ancestor matches?",
+      "options": [
+        "undefined",
+        "null",
+        "The document",
+        "An empty list"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It returns null.",
+        "Correct.",
+        "No.",
+        "It returns one element or null."
+      ]
+    },
+    {
+      "id": "q-059-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is id sometimes undefined?",
+      "options": [
+        "The click can land on an element inside the li",
+        "dataset is not supported",
+        "id must be a number",
+        "The listener must be on document"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use event.target.closest(\"li\").",
+        "It is.",
+        "dataset values are strings.",
+        "Not required."
+      ],
+      "code": "list.addEventListener(\"click\", (e) => {\n  const id = e.target.dataset.id;\n});"
+    },
+    {
+      "id": "q-059-5",
+      "typeLabel": "Concept",
+      "question": "Which event cannot be delegated because it does not bubble?",
+      "options": [
+        "click",
+        "input",
+        "mouseenter",
+        "keydown"
+      ],
+      "answer": 2,
+      "explanations": [
+        "It bubbles.",
+        "It bubbles.",
+        "Correct: use mouseover instead.",
+        "It bubbles."
+      ]
+    },
+    {
+      "id": "q-059-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A list is re-rendered with innerHTML after every filter. Which listener setup is simpler?",
+      "options": [
+        "Re-add listeners to each new li after rendering",
+        "One delegated listener on the list, added once",
+        "onclick attributes in the HTML strings",
+        "A timer that checks for clicks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works but easy to forget and duplicate.",
+        "Correct.",
+        "Mixes code into strings and needs globals.",
+        "Not how events work."
+      ]
+    }
+  ],
+  "summary": [
+    "Delegation puts one listener on a parent for many children.",
+    "closest finds the relevant element from event.target.",
+    "It works for children added later.",
+    "data- attributes carry ids and actions to the shared handler."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-060",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "event delegation",
+      "prompt": "Context: I am learning event delegation in JavaScript.\nTask: Explain event delegation with a list, closest and data attributes.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "event delegation drill",
+      "prompt": "Context: I have practised event delegation.\nTask: Give me six delegation programs with nested elements and ask what each logs.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "event delegation bug",
+      "prompt": "Context: My delegated handler gets undefined when I click the icon inside a button.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "event delegation practice",
+      "prompt": "Context: I finished the event delegation exercises.\nTask: Create three delegation exercises, including one with rows added later.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "event delegation review",
+      "prompt": "Context: Here is my code that uses event delegation.\nTask: Review my list code and show where one delegated listener could replace many.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-059",
+  "title": "Event delegation",
+  "slug": "lesson-059-event-delegation",
+  "module": "M12",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "One listener for a list",
+      "explanation": "closest finds the li even when an inner element is clicked.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Clicked item 1",
+        "Clicked item 2"
+      ],
+      "mistakes": [
+        "Using event.target.dataset.id and getting undefined when the b element is clicked."
+      ],
+      "challenge": "Add a third li from code and click it.",
+      "concepts": [
+        "delegation",
+        "closest"
+      ],
+      "difficulty": "beginner",
+      "feature": "event delegation",
+      "appType": "to-do list",
+      "env": "dom",
+      "browserApi": "Element.closest",
+      "id": "ex-059-01",
+      "files": {
+        "js": "examples/ex-059-01-delegated-list.js",
+        "html": "examples/ex-059-01-delegated-list.html"
+      }
+    },
+    {
+      "title": "Works for new elements",
+      "explanation": "Rows added after the listener still work, because the listener is on the parent.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Open post 11"
+      ],
+      "mistakes": [
+        "Adding listeners in a loop before the elements exist."
+      ],
+      "challenge": "Re-render the list with innerHTML and click again.",
+      "concepts": [
+        "delegation",
+        "dynamic content"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event delegation",
+      "appType": "news feed",
+      "env": "dom",
+      "browserApi": "Element.closest",
+      "id": "ex-059-02",
+      "files": {
+        "js": "examples/ex-059-02-future-items.js",
+        "html": "examples/ex-059-02-future-items.html"
+      }
+    },
+    {
+      "title": "Routing with data-action",
+      "explanation": "One handler can run different actions based on a data attribute.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "qty 2",
+        "removed 7",
+        "{}"
+      ],
+      "mistakes": [
+        "Writing a long if/else chain over button text instead of using data-action."
+      ],
+      "challenge": "Add a dec action that never goes below 1.",
+      "concepts": [
+        "data-action",
+        "dispatch table"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event delegation",
+      "appType": "shopping cart",
+      "env": "dom",
+      "browserApi": "HTMLElement.dataset",
+      "id": "ex-059-03",
+      "files": {
+        "js": "examples/ex-059-03-actions.js",
+        "html": "examples/ex-059-03-actions.html"
+      }
+    },
+    {
+      "title": "Staying inside the container",
+      "explanation": "closest can match outside your list, so check contains.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "outside false",
+        "safe: null"
+      ],
+      "mistakes": [
+        "Trusting closest without checking that the match belongs to the list."
+      ],
+      "challenge": "Change the selector to .x and predict both lines.",
+      "concepts": [
+        "contains",
+        "closest"
+      ],
+      "difficulty": "advanced",
+      "feature": "event delegation",
+      "appType": "nested menus",
+      "env": "dom",
+      "browserApi": "Node.contains",
+      "id": "ex-059-04",
+      "files": {
+        "js": "examples/ex-059-04-contains-check.js",
+        "html": "examples/ex-059-04-contains-check.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-059-a",
+    "exercise-059-b",
+    "exercise-059-c"
+  ]
+}

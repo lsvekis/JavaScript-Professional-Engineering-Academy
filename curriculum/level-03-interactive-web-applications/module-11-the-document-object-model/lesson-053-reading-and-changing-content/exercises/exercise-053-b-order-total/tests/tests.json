@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-053-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "#total shows the total",
+      "kind": "value",
+      "expr": "document.querySelector(\"#total\").textContent",
+      "expect": "Total: $13.50"
+    },
+    {
+      "name": "Uses the inputs",
+      "kind": "check",
+      "code": "const p = document.querySelector(\"#price\"); return /\\.value/.test(__jspa.source) && !/13\\.5/.test(__jspa.source);",
+      "expectText": "reads .value, no typed total"
+    }
+  ]
+}

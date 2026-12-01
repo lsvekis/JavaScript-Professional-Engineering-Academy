@@ -1,0 +1,340 @@
+{
+  "number": 72,
+  "openingQuestion": "You built a great card for one product. Now you need fifty, each with different data. Copy and paste?",
+  "objective": "Write reusable UI components as functions that take data and options and return elements, with events reported through callbacks.",
+  "prerequisites": [
+    "lesson-071",
+    "lesson-060"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "architecture",
+    "ui-components"
+  ],
+  "starter": {
+    "code": "function Badge(text, tone = \"info\") {\n  const span = document.createElement(\"span\");\n  span.className = \"badge \" + tone;\n  span.textContent = text;\n  return span;\n}\ndocument.querySelector(\"#host\").append(Badge(\"New\"), Badge(\"Sold out\", \"danger\"));\nconsole.log(document.querySelector(\"#host\").innerHTML);\n",
+    "html": "<div id=\"host\"></div>\n",
+    "note": "A component function takes data (and options) and returns an element. Call it as often as you like with different data.",
+    "env": "dom"
+  },
+  "beginner": [
+    "A **reusable component** is a function that builds one piece of interface from the data you give it: `ProductCard(product)` returns a card element.",
+    "Options with defaults (`tone = \"info\"`) let the same component cover small variations without copies.",
+    "Components can contain other components: a `ProductList` calls `ProductCard` for each product.",
+    "To report clicks, accept a **callback** such as `onSelect`. The component calls it; the page decides what selection means."
+  ],
+  "professional": [
+    "Return elements rather than HTML strings: callers can append them anywhere, listeners can be attached safely, and user text never becomes markup.",
+    "Keep components free of global state: everything they need comes in through parameters (\"props\"). That is what makes them reusable and testable.",
+    "Accessibility belongs inside the component (labels, roles, keyboard support), so every use is accessible by default.",
+    "Web Components (`customElements.define`) package the same idea as a native HTML tag with lifecycle callbacks; the function approach here is the simplest form and maps directly onto frameworks' components."
+  ],
+  "definitions": [
+    {
+      "term": "Reusable component",
+      "definition": "A function or class that builds a piece of interface from data and options so it can be used many times."
+    },
+    {
+      "term": "Props",
+      "definition": "The data and options passed into a component."
+    },
+    {
+      "term": "Callback prop",
+      "definition": "A function passed into a component that it calls to report events, such as onSelect."
+    },
+    {
+      "term": "Composition",
+      "definition": "Building larger components from smaller ones."
+    },
+    {
+      "term": "Web Component",
+      "definition": "A custom HTML element defined with customElements.define."
+    }
+  ],
+  "visual": {
+    "object": "object-053",
+    "title": "Component lifecycle model",
+    "caption": "Create, update and remove component instances and watch props flow in, callbacks flow out and listeners being cleaned up."
+  },
+  "prediction": {
+    "code": "function Tag(text, { upper = false } = {}) {\n  return upper ? text.toUpperCase() : text;\n}\nconsole.log(Tag(\"new\"), Tag(\"sale\", { upper: true }));\n",
+    "question": "What is printed?",
+    "options": [
+      "new SALE",
+      "NEW SALE",
+      "new sale",
+      "It throws"
+    ],
+    "answer": 0,
+    "explanation": "The default options object gives upper = false for the first call; the second passes upper: true."
+  },
+  "debugging": "debug-072",
+  "scenario": {
+    "title": "Component libraries",
+    "text": "A company's design system publishes Button, Alert, Card and Modal components. Product teams pass data and callbacks in and never copy markup, so a fix to Modal's focus handling reaches every page at once.",
+    "code": "const uses = { Button: 140, Card: 85, Modal: 23 };\nconsole.log(\"Fix Modal once, update\", uses.Modal, \"screens\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-072-1",
+      "typeLabel": "Concept",
+      "question": "What makes a component reusable?",
+      "options": [
+        "It reads global variables",
+        "Everything it needs comes in through parameters",
+        "It is long",
+        "It uses innerHTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Globals tie it to one page.",
+        "Correct.",
+        "No.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-072-2",
+      "typeLabel": "Concept",
+      "question": "Why accept an onSelect callback instead of changing the page inside the component?",
+      "options": [
+        "Callbacks are faster",
+        "The page decides what selection means, so the component works anywhere",
+        "It is required by the DOM",
+        "To avoid events"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "No.",
+        "It uses events."
+      ]
+    },
+    {
+      "id": "q-072-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why do all cards show the same title?",
+      "options": [
+        "The component ignores its parameter and reads a global",
+        "map is broken",
+        "append copies",
+        "h3 cannot change"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It works.",
+        "It does not copy.",
+        "It can."
+      ],
+      "code": "const current = { title: \"Lamp\" };\nfunction Card(item) {\n  return Object.assign(document.createElement(\"h3\"), { textContent: current.title });\n}"
+    },
+    {
+      "id": "q-072-4",
+      "typeLabel": "Predict the output",
+      "question": "Badge(\"Hi\") with default tone \"info\" gives className?",
+      "options": [
+        "badge",
+        "badge info",
+        "info",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The tone is added.",
+        "Correct.",
+        "Both classes.",
+        "It has a default."
+      ],
+      "code": "function Badge(text, tone = \"info\") { const s = document.createElement(\"span\"); s.className = \"badge \" + tone; return s; }"
+    },
+    {
+      "id": "q-072-5",
+      "typeLabel": "Concept",
+      "question": "Why return elements instead of HTML strings?",
+      "options": [
+        "Strings are not allowed",
+        "Elements can carry listeners and user text stays text",
+        "Elements are smaller",
+        "Strings cannot be appended"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They are allowed.",
+        "Correct.",
+        "Not the point.",
+        "They can, with innerHTML."
+      ]
+    },
+    {
+      "id": "q-072-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Where should keyboard support for a dropdown live?",
+      "options": [
+        "In every page that uses it",
+        "Inside the dropdown component",
+        "In CSS",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easily forgotten.",
+        "Correct: every use gets it.",
+        "CSS cannot handle keys.",
+        "Excludes keyboard users."
+      ]
+    }
+  ],
+  "summary": [
+    "Components are functions from data and options to elements.",
+    "Defaults cover variations; composition builds bigger pieces.",
+    "Callbacks report events without tying the component to a page.",
+    "Keep components free of globals and accessible by default."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-073",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "reusable UI components",
+      "prompt": "Context: I am learning reusable UI components in JavaScript.\nTask: Explain function components with props, defaults, callbacks and composition.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "reusable UI components drill",
+      "prompt": "Context: I have practised reusable UI components.\nTask: Give me six component functions and calls and ask what each renders.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "reusable UI components bug",
+      "prompt": "Context: My card component shows the same product everywhere.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "reusable UI components practice",
+      "prompt": "Context: I finished the reusable UI components exercises.\nTask: Create three exercises that build components and compose them.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "reusable UI components review",
+      "prompt": "Context: Here is my code that uses reusable UI components.\nTask: Review my components for globals, HTML strings with user data and missing accessibility.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-072",
+  "title": "Reusable UI components",
+  "slug": "lesson-072-reusable-ui-components",
+  "module": "M15",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A product card component",
+      "explanation": "One function, many cards, each built from its own data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 Lamp$30Mug$8 (sale)"
+      ],
+      "mistakes": [
+        "Copying the card markup for each product and fixing a bug in only one copy."
+      ],
+      "challenge": "Add an optional image URL prop.",
+      "concepts": [
+        "components",
+        "props"
+      ],
+      "difficulty": "beginner",
+      "feature": "reusable components",
+      "appType": "online shop",
+      "env": "dom",
+      "id": "ex-072-01",
+      "files": {
+        "js": "examples/ex-072-01-card.js",
+        "html": "examples/ex-072-01-card.html",
+        "css": "examples/ex-072-01-card.css"
+      }
+    },
+    {
+      "title": "Reporting events with callbacks",
+      "explanation": "The component calls onSelect; the page decides what happens.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Chosen: l"
+      ],
+      "mistakes": [
+        "Making the component write to #chosen itself, so it only works on one page."
+      ],
+      "challenge": "Mark the chosen button with aria-pressed.",
+      "concepts": [
+        "callbacks",
+        "inversion of control"
+      ],
+      "difficulty": "intermediate",
+      "feature": "reusable components",
+      "appType": "size picker",
+      "env": "dom",
+      "id": "ex-072-02",
+      "files": {
+        "js": "examples/ex-072-02-callback.js",
+        "html": "examples/ex-072-02-callback.html"
+      }
+    },
+    {
+      "title": "Composing components",
+      "explanation": "Small components combine into bigger ones.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 A AdaL Lin"
+      ],
+      "mistakes": [
+        "Writing one giant function that builds the whole page."
+      ],
+      "challenge": "Add a Badge component for admins.",
+      "concepts": [
+        "composition",
+        "helper functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "reusable components",
+      "appType": "team directory",
+      "env": "dom",
+      "id": "ex-072-03",
+      "files": {
+        "js": "examples/ex-072-03-composition.js",
+        "html": "examples/ex-072-03-composition.html"
+      }
+    },
+    {
+      "title": "A native custom element",
+      "explanation": "customElements.define turns a class into a real HTML tag.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$12.50",
+        "$3.00"
+      ],
+      "mistakes": [
+        "Forgetting that custom element names must contain a hyphen."
+      ],
+      "challenge": "Re-render when the amount attribute changes with attributeChangedCallback.",
+      "concepts": [
+        "Web Components",
+        "custom elements"
+      ],
+      "difficulty": "advanced",
+      "feature": "reusable components",
+      "appType": "pricing page",
+      "env": "dom",
+      "browserApi": "CustomElementRegistry.define",
+      "id": "ex-072-04",
+      "files": {
+        "js": "examples/ex-072-04-custom-element.js",
+        "html": "examples/ex-072-04-custom-element.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-072-a",
+    "exercise-072-b",
+    "exercise-072-c"
+  ]
+}

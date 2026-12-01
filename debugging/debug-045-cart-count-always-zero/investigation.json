@@ -1,0 +1,27 @@
+{
+  "id": "debug-045",
+  "slug": "cart-count-always-zero",
+  "lesson": "lesson-045",
+  "level": 2,
+  "category": "Map API",
+  "title": "Cart quantities are always undefined",
+  "problem": "The cart stores quantities in a Map, but the summary shows \"Mug: undefined\" after adding two mugs.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the cart Map itself.",
+    "Compare how values are written and how they are read."
+  ],
+  "expected": "Mug: 2",
+  "actual": "Mug: undefined",
+  "hints": [
+    "Log cart.size after adding.",
+    "cart[name] = ... sets an ordinary property on the Map object, not an entry.",
+    "Use cart.set(name, value)."
+  ],
+  "rootCause": "Bracket assignment created a property on the Map object instead of a Map entry, so cart.get never saw it and each add started from 0.",
+  "prevention": [
+    "Always use set and get with Maps.",
+    "Check map.size while debugging.",
+    "Wrap the Map in small functions so the API is used in one place."
+  ]
+}

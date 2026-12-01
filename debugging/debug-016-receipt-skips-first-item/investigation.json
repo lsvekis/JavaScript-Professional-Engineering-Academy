@@ -1,0 +1,27 @@
+{
+  "id": "debug-016",
+  "slug": "receipt-skips-first-item",
+  "lesson": "lesson-016",
+  "level": 1,
+  "category": "Off-by-one error",
+  "title": "The receipt skips the first item",
+  "problem": "A three-item receipt only shows two items and the total is too low.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the item lines.",
+    "Log i at the start of each iteration."
+  ],
+  "expected": "Total: $9",
+  "actual": "Total: $7",
+  "hints": [
+    "Which index holds the first price?",
+    "The loop starts at 1.",
+    "Start the counter at 0."
+  ],
+  "rootCause": "Array indexes start at 0. Starting the counter at 1 skips the first element.",
+  "prevention": [
+    "Start index loops at 0 unless there is a reason not to.",
+    "Prefer for...of when you need every value.",
+    "Test with a list where the first item is distinctive."
+  ]
+}

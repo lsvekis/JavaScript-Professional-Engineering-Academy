@@ -1,0 +1,336 @@
+{
+  "number": 36,
+  "openingQuestion": "A customer has a name, an email, a city and a loyalty level. Should that be four separate variables, or one thing?",
+  "objective": "Create objects with literal syntax, read and update properties with dot notation, add and delete properties, and print objects clearly.",
+  "prerequisites": [
+    "lesson-026",
+    "lesson-030"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "objects"
+  ],
+  "starter": {
+    "code": "const customer = {\n  name: \"Ada\",\n  city: \"London\",\n  points: 120\n};\nconsole.log(customer.name);\ncustomer.points += 30;\nconsole.log(customer);\n",
+    "note": "An object groups related values under names called properties."
+  },
+  "beginner": [
+    "An **object** groups related values under names: `{ name: \"Ada\", points: 120 }`. Each name-value pair is a **property**; the name is the **key**.",
+    "Read a property with dot notation: `customer.name`. Change it by assigning: `customer.points = 150;`.",
+    "Add a new property just by assigning to it: `customer.email = \"ada@example.com\";`. Remove one with `delete customer.email;`.",
+    "Reading a property that does not exist gives `undefined`, not an error. Reading a property of undefined is an error: `customer.address.city` fails if there is no address."
+  ],
+  "professional": [
+    "Object keys are strings or symbols; `{ 1: \"a\" }` has the key \"1\". Property order follows insertion order for string keys, with integer-like keys first in ascending order.",
+    "Shorthand properties (`{ name, city }`) and computed keys (`{ [field]: value }`) keep object literals concise.",
+    "`const` objects can still be mutated. `Object.freeze(obj)` prevents changes (shallowly); in strict mode, writes to a frozen object throw.",
+    "Prefer a consistent shape: create objects with all their properties up front (even with null values) instead of adding properties later. Engines optimise stable shapes and code is easier to reason about."
+  ],
+  "definitions": [
+    {
+      "term": "Object",
+      "definition": "A collection of named values (properties)."
+    },
+    {
+      "term": "Property",
+      "definition": "A key and its value inside an object."
+    },
+    {
+      "term": "Key",
+      "definition": "The name of a property."
+    },
+    {
+      "term": "Dot notation",
+      "definition": "Reading or writing a property with object.key."
+    },
+    {
+      "term": "Object literal",
+      "definition": "Creating an object directly with curly braces."
+    }
+  ],
+  "visual": {
+    "object": "object-024",
+    "title": "Object property inspector",
+    "caption": "Type an object and see every key, value and type, plus what Object.keys, values and entries return."
+  },
+  "prediction": {
+    "code": "const a = { x: 1 };\na.y = a.x + 1;\ndelete a.x;\nconsole.log(a, a.x);\n",
+    "question": "What is printed?",
+    "options": [
+      "{y: 2} undefined",
+      "{x: 1, y: 2} 1",
+      "{y: 2} 1",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "y is set to 2 before x is deleted; reading the deleted x gives undefined."
+  },
+  "debugging": "debug-036",
+  "scenario": {
+    "title": "Customer records",
+    "text": "A loyalty app stores each customer as an object with the same properties. Screens read properties by name, and updates change one property without touching the rest.",
+    "code": "const c = { name: \"Ada\", tier: \"silver\", points: 820 };\nif (c.points >= 800) c.tier = \"gold\";\nconsole.log(`${c.name} is ${c.tier}`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-036-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Ada",
+        "name",
+        "undefined",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The value is printed, not the key.",
+        "The property exists.",
+        "Valid code."
+      ],
+      "code": "const u = { name: \"Ada\" };\nconsole.log(u.name);"
+    },
+    {
+      "id": "q-036-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "null",
+        "undefined",
+        "An error",
+        "\"\""
+      ],
+      "answer": 1,
+      "explanations": [
+        "Missing properties are undefined.",
+        "Correct.",
+        "Reading a missing property is not an error.",
+        "It is undefined."
+      ],
+      "code": "const u = { name: \"Ada\" };\nconsole.log(u.age);"
+    },
+    {
+      "id": "q-036-3",
+      "typeLabel": "Concept",
+      "question": "Can you add a property to an object declared with const?",
+      "options": [
+        "No",
+        "Yes: const prevents reassigning the variable, not changing the object",
+        "Only with delete",
+        "Only numbers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "You can.",
+        "Correct.",
+        "delete removes.",
+        "Any value."
+      ]
+    },
+    {
+      "id": "q-036-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw TypeError: Cannot read properties of undefined?",
+      "options": [
+        "order is undefined",
+        "order.customer is undefined",
+        "name is a reserved word",
+        "Dot notation is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "order exists.",
+        "Correct: there is no customer property.",
+        "It is not reserved.",
+        "It is fine."
+      ],
+      "code": "const order = { id: 1 };\nconsole.log(order.customer.name);"
+    },
+    {
+      "id": "q-036-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "{x: 1, y: 2}",
+        "{x: x, y: y}",
+        "An error",
+        "[1, 2]"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: shorthand properties.",
+        "Shorthand uses the values.",
+        "Valid.",
+        "It is an object."
+      ],
+      "code": "const x = 1, y = 2;\nconsole.log({ x, y });"
+    },
+    {
+      "id": "q-036-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is the better way to keep a customer's details?",
+      "options": [
+        "Four variables: name, email, city, points",
+        "One object with four properties",
+        "An array of four strings",
+        "A single string"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to pass around together.",
+        "Correct.",
+        "Positions have no meaning.",
+        "Hard to read and change."
+      ]
+    }
+  ],
+  "summary": [
+    "Objects group related values under keys.",
+    "Read and write with dot notation.",
+    "Assign to add, delete to remove.",
+    "Missing properties are undefined; going deeper throws."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-037",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "JavaScript objects",
+      "prompt": "Context: I am learning JavaScript objects in JavaScript.\nTask: Explain objects, keys and dot notation with a customer record example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "JavaScript objects drill",
+      "prompt": "Context: I have practised JavaScript objects.\nTask: Give me six snippets that read, add, change and delete properties and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "JavaScript objects bug",
+      "prompt": "Context: My code prints undefined for a property I am sure I set.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "JavaScript objects practice",
+      "prompt": "Context: I finished the JavaScript objects exercises.\nTask: Create three exercises that build and update objects for a shop.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "JavaScript objects review",
+      "prompt": "Context: Here is my code that uses JavaScript objects.\nTask: Review how my code creates objects and suggest a consistent shape.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-036",
+  "title": "Creating JavaScript objects",
+  "slug": "lesson-036-creating-javascript-objects",
+  "module": "M08",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Create and read",
+      "explanation": "Dot notation reads a property; console.log shows the whole object.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Dune",
+        "true",
+        "{title: \"Dune\", author: \"Frank Herbert\", pages: 412}"
+      ],
+      "mistakes": [
+        "Putting quotes around the property in dot notation: book.\"title\"."
+      ],
+      "challenge": "Add a year property and print it.",
+      "concepts": [
+        "object literal",
+        "dot notation"
+      ],
+      "difficulty": "beginner",
+      "feature": "objects",
+      "appType": "library",
+      "id": "ex-036-01",
+      "files": {
+        "js": "examples/ex-036-01-create-read.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Update, add and delete",
+      "explanation": "Objects change in place, even with const.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{name: \"Grace\", role: \"editor\"}",
+        "undefined"
+      ],
+      "mistakes": [
+        "Expecting const to prevent property changes."
+      ],
+      "challenge": "Add a lastLogin property with a date string.",
+      "concepts": [
+        "mutation",
+        "delete"
+      ],
+      "difficulty": "beginner",
+      "feature": "changing objects",
+      "appType": "user admin",
+      "id": "ex-036-02",
+      "files": {
+        "js": "examples/ex-036-02-update-add-delete.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Shorthand properties",
+      "explanation": "When a variable has the same name as the key, write it once.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{name: \"Lamp\", price: 30, inStock: true}"
+      ],
+      "mistakes": [
+        "Writing { name: name } everywhere; shorthand is equivalent."
+      ],
+      "challenge": "Create a product from three variables with shorthand.",
+      "concepts": [
+        "shorthand properties"
+      ],
+      "difficulty": "intermediate",
+      "feature": "object shorthand",
+      "appType": "product form",
+      "id": "ex-036-03",
+      "files": {
+        "js": "examples/ex-036-03-shorthand.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Missing properties",
+      "explanation": "A missing property is undefined; going deeper throws.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "undefined",
+        "true",
+        "true false"
+      ],
+      "mistakes": [
+        "Reading order.customer.name when there is no customer, which throws a TypeError."
+      ],
+      "challenge": "Add a discount and run again.",
+      "concepts": [
+        "undefined",
+        "in operator"
+      ],
+      "difficulty": "intermediate",
+      "feature": "missing properties",
+      "appType": "checkout",
+      "id": "ex-036-04",
+      "files": {
+        "js": "examples/ex-036-04-missing-property.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-036-a",
+    "exercise-036-b",
+    "exercise-036-c"
+  ]
+}

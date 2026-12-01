@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The error never clears",
+  "objective": "Reset setCustomValidity on success.",
+  "env": "dom",
+  "html": "<input id=\"nick\">\n",
+  "prediction": {
+    "question": "What does the starter print after the value becomes Jojo?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The custom error from the first call is never cleared, so the field stays invalid."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make validate clear the error when the value is long enough.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Jo, then Jojo",
+  "expectedOutput": "true",
+  "hints": [
+    "setCustomValidity keeps its message until you change it.",
+    "An empty string means valid.",
+    "nick.setCustomValidity(nick.value.length < 3 ? \"Too short\" : \"\");"
+  ],
+  "id": "exercise-064-a",
+  "dir": "exercises/exercise-064-a-clear-the-error"
+}

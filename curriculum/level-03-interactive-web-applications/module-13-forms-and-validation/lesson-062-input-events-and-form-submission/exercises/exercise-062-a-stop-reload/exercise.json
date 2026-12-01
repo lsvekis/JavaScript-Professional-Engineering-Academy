@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The form reloads the page",
+  "objective": "Cancel the default submission.",
+  "env": "dom",
+  "html": "<form id=\"login\">\n  <input name=\"user\" value=\"ada\">\n  <button>Sign in</button>\n</form>\n",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "Nothing else: the page stays as it is",
+      "The browser also performs its default action: sending the form and loading a new page",
+      "The submit listener never runs",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Without preventDefault the browser sends the form and loads a new page, throwing away the app's state. (The preview stops the navigation and prints a note instead, and the tests check whether the default was cancelled.)"
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Cancel the browser's default submission inside the listener.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "submit",
+  "expectedOutput": "Signed in as ada",
+  "hints": [
+    "The listener receives an event object.",
+    "Which method cancels a default action?",
+    "event.preventDefault();"
+  ],
+  "id": "exercise-062-a",
+  "dir": "exercises/exercise-062-a-stop-reload"
+}

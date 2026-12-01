@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-063-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints each problem",
+      "kind": "output",
+      "expect": [
+        "Required",
+        "Too small",
+        "Too big",
+        "OK"
+      ]
+    },
+    {
+      "name": "Uses validity",
+      "kind": "check",
+      "code": "return /validity/.test(__jspa.source)",
+      "expectText": "reads field.validity"
+    }
+  ]
+}

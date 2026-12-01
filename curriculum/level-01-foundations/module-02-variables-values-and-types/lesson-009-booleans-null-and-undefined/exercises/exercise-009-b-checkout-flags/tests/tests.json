@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-009-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the two flags",
+      "kind": "output",
+      "expect": [
+        "Empty: false Free shipping: true"
+      ]
+    },
+    {
+      "name": "Flags come from comparisons",
+      "kind": "check",
+      "code": "return /isEmpty\\s*=\\s*itemsInCart\\s*===?\\s*0/.test(__jspa.source) && /hasFreeShipping\\s*=\\s*cartTotal\\s*>=\\s*50/.test(__jspa.source)",
+      "expectText": "isEmpty = itemsInCart === 0; hasFreeShipping = cartTotal >= 50"
+    }
+  ]
+}

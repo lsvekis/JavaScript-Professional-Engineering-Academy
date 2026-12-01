@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Close when clicking outside",
+  "objective": "Use target checks instead of stopPropagation.",
+  "env": "dom",
+  "html": "<div id=\"overlay\">\n  <div id=\"panel\"><p>Settings</p><button id=\"inside\" type=\"button\">Toggle</button></div>\n</div>\n",
+  "instructions": [
+    "Keep `let closed = false;`.",
+    "Add a click listener to `#overlay` that sets `closed = true` only when `event.target === event.currentTarget`.",
+    "Do not use stopPropagation. Click `#inside`, log `closed`, click the overlay, log `closed` again, then press **Run Tests**."
+  ],
+  "sampleInput": "click inside, then outside",
+  "expectedOutput": "false\ntrue",
+  "hints": [
+    "Clicks inside the panel bubble to the overlay with a different target.",
+    "Compare target with currentTarget.",
+    "if (event.target === event.currentTarget) closed = true;"
+  ],
+  "id": "exercise-058-c",
+  "dir": "exercises/exercise-058-c-close-on-outside"
+}

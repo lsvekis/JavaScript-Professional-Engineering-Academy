@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-015-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Delivery in 1 day",
+      "kind": "output",
+      "expect": [
+        "Delivery in 1 day"
+      ]
+    },
+    {
+      "name": "days is 1",
+      "kind": "value",
+      "expr": "days",
+      "expect": 1
+    },
+    {
+      "name": "Applies the minimum of 1 day",
+      "kind": "check",
+      "code": "return /Math\\.max\\(\\s*1/.test(__jspa.source) || /days\\s*<\\s*1/.test(__jspa.source) || /days\\s*>\\s*1/.test(__jspa.source)",
+      "expectText": "express never goes below 1 day"
+    }
+  ]
+}

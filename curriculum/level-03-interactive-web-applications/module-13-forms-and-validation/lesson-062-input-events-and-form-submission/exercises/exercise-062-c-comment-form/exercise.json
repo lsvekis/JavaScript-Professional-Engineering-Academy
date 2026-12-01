@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A comment form",
+  "objective": "Handle submit, validate emptiness and reset.",
+  "env": "dom",
+  "html": "<form id=\"comment\">\n  <textarea name=\"text\"></textarea>\n  <button>Post</button>\n</form>\n<ol id=\"comments\"></ol>\n",
+  "instructions": [
+    "Handle the form's `submit` event and call preventDefault.",
+    "Ignore comments that are empty after trimming; otherwise add an li with the trimmed text and reset the form.",
+    "Submit `  Nice post! ` and then an empty comment, log the number of comments, then press **Run Tests**."
+  ],
+  "sampleInput": "\"  Nice post! \", then \"\"",
+  "expectedOutput": "1",
+  "hints": [
+    "const text = form.elements.text.value.trim();",
+    "if (!text) return;",
+    "form.reset() clears the textarea."
+  ],
+  "id": "exercise-062-c",
+  "dir": "exercises/exercise-062-c-comment-form"
+}

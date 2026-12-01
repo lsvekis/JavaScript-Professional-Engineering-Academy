@@ -1,0 +1,27 @@
+{
+  "id": "debug-009",
+  "slug": "free-items-become-one",
+  "lesson": "lesson-009",
+  "level": 1,
+  "category": "Logic error",
+  "title": "Free samples turn into one item",
+  "problem": "A sample order has a quantity of 0 (the customer removed it). The packing list should say `Quantity: 0`, but it shows `Quantity: 1`.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log `quantity` before the default is applied.",
+    "Ask which values the default operator replaces."
+  ],
+  "expected": "Quantity: 0",
+  "actual": "Quantity: 1",
+  "hints": [
+    "quantity really is 0; the change happens on line 2.",
+    "|| uses the right side whenever the left side is falsy. Is 0 falsy?",
+    "Use ?? which only replaces null and undefined."
+  ],
+  "rootCause": "The logical OR operator returns its right operand when the left is falsy. 0 is falsy, so a valid quantity was replaced by the default.",
+  "prevention": [
+    "Use ?? for defaults when 0, \"\" or false are valid.",
+    "Test default logic with 0 and the empty string.",
+    "Name the rule: \"default only when missing\"."
+  ]
+}

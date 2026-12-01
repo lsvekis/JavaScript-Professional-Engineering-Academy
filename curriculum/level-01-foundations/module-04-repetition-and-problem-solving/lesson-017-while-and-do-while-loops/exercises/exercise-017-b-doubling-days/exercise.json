@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Doubling followers",
+  "objective": "Count iterations until a condition is met.",
+  "instructions": [
+    "Write a `while` loop that doubles `followers` and adds 1 to `days` each pass.",
+    "Stop when followers is at least 1000.",
+    "Expected: `5 days, 1600 followers`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "50 followers",
+  "expectedOutput": "5 days, 1600 followers",
+  "hints": [
+    "Loop while followers < 1000.",
+    "Two changes per pass: followers and days.",
+    "followers *= 2; days++;"
+  ],
+  "id": "exercise-017-b",
+  "dir": "exercises/exercise-017-b-doubling-days"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Add the missing item",
+  "objective": "Insert a created element into the page.",
+  "env": "dom",
+  "html": "<ul id=\"list\"><li>Milk</li><li>Bread</li></ul>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The new li is created but never inserted into the list."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Put the new item at the end of the list so it prints `3`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two items",
+  "expectedOutput": "3",
+  "hints": [
+    "Creating an element does not place it.",
+    "Which method adds at the end?",
+    "list.append(li);"
+  ],
+  "id": "exercise-054-a",
+  "dir": "exercises/exercise-054-a-add-the-item"
+}

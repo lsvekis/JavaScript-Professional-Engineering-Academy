@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-062-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 1",
+      "kind": "output",
+      "expect": [
+        "1"
+      ]
+    },
+    {
+      "name": "Text is trimmed",
+      "kind": "value",
+      "expr": "document.querySelector(\"#comments li\").textContent",
+      "expect": "Nice post!"
+    },
+    {
+      "name": "The form was reset",
+      "kind": "value",
+      "expr": "document.querySelector(\"#comment textarea\").value",
+      "expect": ""
+    }
+  ]
+}

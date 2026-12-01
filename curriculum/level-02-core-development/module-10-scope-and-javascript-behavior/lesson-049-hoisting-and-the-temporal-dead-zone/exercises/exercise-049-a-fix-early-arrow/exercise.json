@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the early call",
+  "objective": "Order code so a const function is defined before use.",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "42",
+      "undefined",
+      "ReferenceError (TDZ)",
+      "TypeError: double is not a function"
+    ],
+    "answer": 2,
+    "explanation": "double is a const, so it is in the temporal dead zone until its line runs."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Keep `double` as a const arrow function and reorder the lines so it prints `42`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "21",
+  "expectedOutput": "42",
+  "hints": [
+    "Which line runs first?",
+    "const values cannot be used before their line.",
+    "Put the const line first."
+  ],
+  "id": "exercise-049-a",
+  "dir": "exercises/exercise-049-a-fix-early-arrow"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Reading list application",
+  "objective": "Build add, finish, remove and summary operations on one collection.",
+  "instructions": [
+    "`addBook` adds `{ id, title, pages, finished: false }` and returns the id.",
+    "`finishBook(id)` marks a book finished; `removeBook(id)` removes it. Both return true, or false for an unknown id.",
+    "Add \"Dune\" (412 pages), \"Emma\" (320) and \"Ulysses\" (730); finish Dune and Emma; remove Ulysses.",
+    "Print `2 books, 2 finished, 732 pages read`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three books",
+  "expectedOutput": "2 books, 2 finished, 732 pages read",
+  "hints": [
+    "finishBook uses find; removeBook uses findIndex and splice.",
+    "stats loops over books and adds pages only when finished.",
+    "const s = stats(); console.log(`${s.count} books, ${s.finished} finished, ${s.pagesRead} pages read`);"
+  ],
+  "id": "exercise-030-c",
+  "dir": "exercises/exercise-030-c-reading-list"
+}

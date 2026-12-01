@@ -1,0 +1,333 @@
+{
+  "number": 35,
+  "openingQuestion": "\"Show the names of the three best-selling in-stock products, in capitals.\" Can one readable chain of array methods answer that?",
+  "objective": "Chain filter, map, sort, slice and reduce into a processing pipeline, order the steps for correctness and efficiency, and debug a pipeline one step at a time.",
+  "prerequisites": [
+    "lesson-032",
+    "lesson-033",
+    "lesson-034"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "functional",
+    "pipelines"
+  ],
+  "starter": {
+    "code": "const products = [\n  { name: \"lamp\", sold: 40, inStock: true },\n  { name: \"rug\", sold: 75, inStock: false },\n  { name: \"desk\", sold: 60, inStock: true }\n];\nconst top = products\n  .filter((p) => p.inStock)\n  .sort((a, b) => b.sold - a.sold)\n  .map((p) => p.name.toUpperCase());\nconsole.log(top);\n",
+    "note": "Each method returns a new array, so the next method can be called on it."
+  },
+  "beginner": [
+    "Because filter, map and slice return arrays, you can **chain** them: `list.filter(...).map(...)`. The output of one step is the input of the next.",
+    "Write one step per line, starting each line with the dot. The chain then reads like a recipe: keep these, sort them, take three, turn them into names.",
+    "Order matters. Filter first so later steps process fewer items; sort before slice when you want the top items; map to display values last.",
+    "reduce usually ends a chain because it returns a single value, not an array."
+  ],
+  "professional": [
+    "`sort` mutates: in a pipeline that starts from shared data, sort after a filter/map/slice (which already produced a new array) or use `toSorted`.",
+    "Each step allocates a new array. For typical UI data this is irrelevant; for very large data, combine steps in one reduce or loop, measured first.",
+    "Debug a pipeline by breaking it into named intermediate variables, or by inserting a temporary `.map((x) => (console.log(x), x))` tap step.",
+    "Extract steps into named functions (`isActive`, `byRevenueDesc`, `toRow`) so the pipeline reads as domain language and each step is unit-testable."
+  ],
+  "definitions": [
+    {
+      "term": "Method chaining",
+      "definition": "Calling a method on the result of the previous method call."
+    },
+    {
+      "term": "Pipeline",
+      "definition": "A sequence of steps where each step's output is the next step's input."
+    },
+    {
+      "term": "Intermediate result",
+      "definition": "The value produced partway through a pipeline."
+    },
+    {
+      "term": "Tap",
+      "definition": "A temporary step that logs a value without changing it, used for debugging."
+    },
+    {
+      "term": "Declarative code",
+      "definition": "Code that says what result you want rather than how to loop for it."
+    }
+  ],
+  "visual": {
+    "object": "object-023",
+    "title": "Data pipeline builder",
+    "caption": "Step through a pipeline and see the intermediate array after each method."
+  },
+  "prediction": {
+    "code": "const r = [5, 1, 4, 2]\n  .filter((n) => n > 1)\n  .map((n) => n * 10)\n  .reduce((a, b) => a + b, 0);\nconsole.log(r);\n",
+    "question": "What is printed?",
+    "options": [
+      "110",
+      "120",
+      "11",
+      "[50, 40, 20]"
+    ],
+    "answer": 0,
+    "explanation": "filter keeps 5, 4, 2; map makes 50, 40, 20; reduce adds them: 110."
+  },
+  "debugging": "debug-035",
+  "scenario": {
+    "title": "Dashboard widgets from one dataset",
+    "text": "An analytics dashboard builds every widget (top products, revenue by region, count of refunds) as a short pipeline over the same raw sales array. Each widget is one readable chain, and none of them changes the data the others use.",
+    "code": "const s = [{ p: \"A\", r: 50 }, { p: \"B\", r: 80 }, { p: \"C\", r: 20 }];\nconsole.log(s.slice().sort((a, b) => b.r - a.r).slice(0, 2).map((x) => x.p));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-035-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[4, 16]",
+        "[1, 4, 9, 16]",
+        "[2, 4]",
+        "20"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: keep 2 and 4, then square.",
+        "filter removes odd numbers.",
+        "map squares them.",
+        "No reduce."
+      ],
+      "code": "console.log([1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * n));"
+    },
+    {
+      "id": "q-035-2",
+      "typeLabel": "Concept",
+      "question": "Why filter before map when possible?",
+      "options": [
+        "It is required",
+        "Later steps then process fewer items, and the filter can still read the original properties",
+        "map cannot follow filter",
+        "It sorts the data"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not required.",
+        "Correct.",
+        "It can.",
+        "It does not sort."
+      ]
+    },
+    {
+      "id": "q-035-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the original list change order?",
+      "options": [
+        "filter mutates",
+        "sort is called on the original array",
+        "map mutates",
+        "slice mutates"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not.",
+        "Correct: copy first or sort after a step that creates a new array.",
+        "It does not.",
+        "It does not."
+      ],
+      "code": "const top = list.sort(byScore).slice(0, 3);"
+    },
+    {
+      "id": "q-035-4",
+      "typeLabel": "Concept",
+      "question": "Which method normally ends a chain with one value?",
+      "options": [
+        "map",
+        "filter",
+        "reduce",
+        "slice"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Returns an array.",
+        "Returns an array.",
+        "Correct.",
+        "Returns an array."
+      ]
+    },
+    {
+      "id": "q-035-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[\"B\"]",
+        "[\"A\", \"B\"]",
+        "[]",
+        "[\"A\"]"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "A has 1 item.",
+        "B passes.",
+        "A fails the filter."
+      ],
+      "code": "const r = [{ n: \"A\", q: 1 }, { n: \"B\", q: 5 }].filter((x) => x.q > 2).map((x) => x.n);\nconsole.log(r);"
+    },
+    {
+      "id": "q-035-6",
+      "typeLabel": "Compare two solutions",
+      "question": "How would you debug a five-step chain that returns the wrong result?",
+      "options": [
+        "Rewrite it as one reduce",
+        "Split it into named intermediate variables and log each",
+        "Remove steps until it works",
+        "Add more steps"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Harder to inspect.",
+        "Correct.",
+        "Loses the requirement.",
+        "Makes it worse."
+      ]
+    }
+  ],
+  "summary": [
+    "Chain array methods: each returns the input of the next.",
+    "Filter early, sort before slice, map for display, reduce to finish.",
+    "Copy before sorting shared data.",
+    "Name steps and inspect intermediate results to debug."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-036",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "array method pipelines",
+      "prompt": "Context: I am learning array method pipelines in JavaScript.\nTask: Explain method chaining with filter, sort, slice, map and reduce using a sales dashboard example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "array method pipelines drill",
+      "prompt": "Context: I have practised array method pipelines.\nTask: Show me five pipelines and ask what each returns, with one where step order changes the result.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "array method pipelines bug",
+      "prompt": "Context: My pipeline returns the wrong items or changes my original array.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "array method pipelines practice",
+      "prompt": "Context: I finished the array method pipelines exercises.\nTask: Create three pipeline exercises over sales and student data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "array method pipelines review",
+      "prompt": "Context: Here is my code that uses array method pipelines.\nTask: Review my pipelines for step order, mutation and readability, and suggest named steps.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-035",
+  "title": "Combining array methods into processing pipelines",
+  "slug": "lesson-035-combining-array-methods-into-processing-pipelines",
+  "module": "M07",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Filter, then map",
+      "explanation": "Keep the paid orders, then turn them into labels.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"#1: $20\", \"#3: $35\"]"
+      ],
+      "mistakes": [
+        "Putting map first, then filtering strings that no longer have a paid property."
+      ],
+      "challenge": "Add a step that keeps totals above 25.",
+      "concepts": [
+        "chaining",
+        "filter",
+        "map"
+      ],
+      "difficulty": "beginner",
+      "feature": "pipelines",
+      "appType": "order admin",
+      "id": "ex-035-01",
+      "files": {
+        "js": "examples/ex-035-01-filter-map.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Top three",
+      "explanation": "Sort, slice, then map.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1. Cy 2. Ada 3. Di"
+      ],
+      "mistakes": [
+        "Slicing before sorting, which takes the first three players instead of the best three."
+      ],
+      "challenge": "Show the points next to each name.",
+      "concepts": [
+        "sort",
+        "slice"
+      ],
+      "difficulty": "intermediate",
+      "feature": "ranking",
+      "appType": "leaderboard",
+      "id": "ex-035-02",
+      "files": {
+        "js": "examples/ex-035-02-top-n.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Ending with reduce",
+      "explanation": "A pipeline can end with one summary value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "22"
+      ],
+      "mistakes": [
+        "Forgetting the 0 initial value at the end of the chain."
+      ],
+      "challenge": "Calculate the tax at 10% on that total.",
+      "concepts": [
+        "reduce",
+        "chaining"
+      ],
+      "difficulty": "intermediate",
+      "feature": "aggregation",
+      "appType": "invoice",
+      "id": "ex-035-03",
+      "files": {
+        "js": "examples/ex-035-03-end-with-reduce.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Named steps",
+      "explanation": "Small named functions make the pipeline read like requirements.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Cy\", \"Ada\"]"
+      ],
+      "mistakes": [
+        "Writing all the logic inline until the chain is unreadable."
+      ],
+      "challenge": "Add a step that keeps users who joined after 2022.",
+      "concepts": [
+        "named functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "readable pipelines",
+      "appType": "admin panel",
+      "id": "ex-035-04",
+      "files": {
+        "js": "examples/ex-035-04-named-steps.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-035-a",
+    "exercise-035-b",
+    "exercise-035-c"
+  ]
+}

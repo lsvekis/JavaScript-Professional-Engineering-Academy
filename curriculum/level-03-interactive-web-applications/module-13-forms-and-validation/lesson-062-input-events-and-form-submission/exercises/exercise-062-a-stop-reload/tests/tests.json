@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-062-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Signed in as ada",
+      "kind": "output",
+      "expect": [
+        "Signed in as ada"
+      ]
+    },
+    {
+      "name": "signedIn is set",
+      "kind": "value",
+      "expr": "signedIn",
+      "expect": "ada"
+    },
+    {
+      "name": "The default submission is cancelled",
+      "kind": "value",
+      "expr": "(() => { const e = new SubmitEvent(\"submit\", { cancelable: true }); form.dispatchEvent(e); return e.defaultPrevented; })()",
+      "expect": true
+    }
+  ]
+}

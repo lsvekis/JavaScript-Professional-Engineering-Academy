@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-054-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2",
+      "kind": "output",
+      "expect": [
+        "2"
+      ]
+    },
+    {
+      "name": "Done item text and class",
+      "kind": "value",
+      "expr": "[document.querySelector(\"#todos li\").textContent, document.querySelector(\"#todos li\").className]",
+      "expect": [
+        "\u2713 Pay rent",
+        "done"
+      ]
+    },
+    {
+      "name": "Empty list clears",
+      "kind": "value",
+      "expr": "renderTodos(document.querySelector(\"#todos\"), []) + document.querySelectorAll(\"#todos li\").length",
+      "expect": 0
+    }
+  ]
+}

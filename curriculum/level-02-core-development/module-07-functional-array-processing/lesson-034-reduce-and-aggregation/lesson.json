@@ -1,0 +1,333 @@
+{
+  "number": 34,
+  "openingQuestion": "Total revenue, the most expensive item, a count per category: each turns a whole list into one answer. Is there one method for all of them?",
+  "objective": "Use reduce to combine a list into one value, always provide an initial value, build totals, maximums, counts and grouped objects, and read a reduce call step by step.",
+  "prerequisites": [
+    "lesson-032",
+    "lesson-033"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "functional",
+    "reduce"
+  ],
+  "starter": {
+    "code": "const prices = [4, 10, 6];\nconst total = prices.reduce((sum, p) => sum + p, 0);\nconsole.log(total);\n",
+    "note": "reduce carries an accumulator (sum) from one call to the next. 0 is its starting value."
+  },
+  "beginner": [
+    "`list.reduce((acc, item) => newAcc, initial)` walks through the list carrying an **accumulator**. Each call returns the next accumulator; the last one is the result.",
+    "Always pass the **initial value** (the second argument), such as 0 for a sum, \"\" for text or {} for an object.",
+    "Trace it: for `[4, 10, 6]` with initial 0, the calls are 0+4=4, 4+10=14, 14+6=20. The result is 20.",
+    "The callback must return the accumulator every time, even when nothing changes. Forgetting to return makes the next accumulator undefined."
+  ],
+  "professional": [
+    "Without an initial value reduce uses the first element as the accumulator and starts at the second, and an empty array throws TypeError: Reduce of empty array with no initial value.",
+    "Grouping with reduce (`acc[key] ??= []; acc[key].push(x); return acc;`) is idiomatic; `Object.groupBy(list, fn)` (ES2024) now does this directly where supported.",
+    "Mutating the accumulator object you created as the initial value is fine and fast; spreading a new object each step (`{ ...acc, [k]: v }`) is O(n²) for large inputs.",
+    "If a reduce becomes hard to read, a named reducer function or a plain loop is often clearer. Clarity beats cleverness."
+  ],
+  "definitions": [
+    {
+      "term": "reduce",
+      "definition": "Combines all elements into one value by repeatedly calling a function."
+    },
+    {
+      "term": "Accumulator",
+      "definition": "The running result passed from one reduce call to the next."
+    },
+    {
+      "term": "Initial value",
+      "definition": "The accumulator's starting value, passed as reduce's second argument."
+    },
+    {
+      "term": "Reducer",
+      "definition": "The function that takes the accumulator and one element and returns the new accumulator."
+    },
+    {
+      "term": "Aggregation",
+      "definition": "Combining many values into a summary such as a total, count or average."
+    }
+  ],
+  "visual": {
+    "object": "object-022",
+    "title": "Reduce accumulator explorer",
+    "caption": "Step through a reduce call and watch the accumulator change after every element."
+  },
+  "prediction": {
+    "code": "const r = [1, 2, 3].reduce((acc, n) => acc + n, \"\");\nconsole.log(r, typeof r);\n",
+    "question": "What is printed?",
+    "options": [
+      "123 string",
+      "6 number",
+      "6 string",
+      "123 number"
+    ],
+    "answer": 0,
+    "explanation": "The initial value is \"\", so + joins text: \"\" + 1 + 2 + 3 = \"123\"."
+  },
+  "debugging": "debug-034",
+  "scenario": {
+    "title": "Monthly spending dashboard",
+    "text": "A budgeting app reduces a month of transactions into totals per category for a chart, plus one grand total, in a single pass over the data.",
+    "code": "const tx = [{ c: \"food\", a: 40 }, { c: \"rent\", a: 900 }, { c: \"food\", a: 25 }];\nconst sums = tx.reduce((acc, t) => { acc[t.c] = (acc[t.c] || 0) + t.a; return acc; }, {});\nconsole.log(sums);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-034-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "10",
+        "1234",
+        "4",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The initial value is a number.",
+        "That is the count.",
+        "It returns."
+      ],
+      "code": "console.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));"
+    },
+    {
+      "id": "q-034-2",
+      "typeLabel": "Concept",
+      "question": "What is the second argument of reduce?",
+      "options": [
+        "The index",
+        "The initial value of the accumulator",
+        "The array",
+        "A compare function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a callback parameter.",
+        "Correct.",
+        "That is a callback parameter.",
+        "That is sort."
+      ]
+    },
+    {
+      "id": "q-034-3",
+      "typeLabel": "Predict the output",
+      "question": "What happens?",
+      "options": [
+        "Prints 0",
+        "Prints undefined",
+        "TypeError: Reduce of empty array with no initial value",
+        "Prints []"
+      ],
+      "answer": 2,
+      "explanations": [
+        "There is no initial value.",
+        "It throws.",
+        "Correct.",
+        "It throws."
+      ],
+      "code": "console.log([].reduce((a, b) => a + b));"
+    },
+    {
+      "id": "q-034-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is counts undefined after the second element?",
+      "options": [
+        "{} is wrong",
+        "The reducer does not return acc",
+        "+= cannot be used",
+        "reduce cannot build objects"
+      ],
+      "answer": 1,
+      "explanations": [
+        "{} is right.",
+        "Correct.",
+        "It can.",
+        "It can."
+      ],
+      "code": "const counts = list.reduce((acc, x) => { acc[x] = (acc[x] || 0) + 1; }, {});"
+    },
+    {
+      "id": "q-034-5",
+      "typeLabel": "Concept",
+      "question": "In reduce((acc, x) => acc + x, 10) over [1, 2], what is acc in the second call?",
+      "options": [
+        "10",
+        "11",
+        "13",
+        "2"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the first call.",
+        "Correct: 10 + 1.",
+        "That is the result.",
+        "That is x."
+      ]
+    },
+    {
+      "id": "q-034-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A reduce callback has grown to 15 lines. What is a good next step?",
+      "options": [
+        "Make it one line",
+        "Extract a named reducer or use a plain loop",
+        "Remove the initial value",
+        "Use map instead"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Harder to read.",
+        "Correct.",
+        "Makes it riskier.",
+        "map cannot aggregate."
+      ]
+    }
+  ],
+  "summary": [
+    "reduce combines a list into one value with an accumulator.",
+    "Always pass an initial value.",
+    "The reducer must return the accumulator every time.",
+    "Use reduce for totals, maximums, counts and groups."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-035",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "reduce",
+      "prompt": "Context: I am learning reduce in JavaScript.\nTask: Explain reduce with a step-by-step table of the accumulator for a sum, a maximum and a count.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "reduce drill",
+      "prompt": "Context: I have practised reduce.\nTask: Give me six reduce calls and ask for their results, including different initial values.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "reduce bug",
+      "prompt": "Context: My reduce result is undefined or NaN.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "reduce practice",
+      "prompt": "Context: I finished the reduce exercises.\nTask: Create three reduce exercises: a total, a group-by and a count.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "reduce review",
+      "prompt": "Context: Here is my code that uses reduce.\nTask: Review my reduce calls for missing initial values, missing returns and readability.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-034",
+  "title": "reduce and aggregation",
+  "slug": "lesson-034-reduce-and-aggregation",
+  "module": "M07",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Summing with reduce",
+      "explanation": "The accumulator starts at 0 and grows.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Total: 550",
+        "Average: 183.33333333333334"
+      ],
+      "mistakes": [
+        "Leaving out the 0 initial value."
+      ],
+      "challenge": "Round the average to 2 decimals.",
+      "concepts": [
+        "reduce",
+        "accumulator"
+      ],
+      "difficulty": "beginner",
+      "feature": "totals",
+      "appType": "sales report",
+      "id": "ex-034-01",
+      "files": {
+        "js": "examples/ex-034-01-sum.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Finding the maximum",
+      "explanation": "The accumulator keeps the best value seen so far.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "95",
+        "95"
+      ],
+      "mistakes": [
+        "Starting the maximum at 0 when values can be negative."
+      ],
+      "challenge": "Find the lowest score.",
+      "concepts": [
+        "reduce",
+        "maximum"
+      ],
+      "difficulty": "intermediate",
+      "feature": "maximum",
+      "appType": "leaderboard",
+      "id": "ex-034-02",
+      "files": {
+        "js": "examples/ex-034-02-max.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Counting per category",
+      "explanation": "The accumulator is an object of counts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{tea: 3, coffee: 1}"
+      ],
+      "mistakes": [
+        "Forgetting return acc, which makes acc undefined on the next call."
+      ],
+      "challenge": "Count the letters in \"banana\".",
+      "concepts": [
+        "reduce",
+        "objects"
+      ],
+      "difficulty": "intermediate",
+      "feature": "counting",
+      "appType": "café analytics",
+      "id": "ex-034-03",
+      "files": {
+        "js": "examples/ex-034-03-count-by.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Totals per group",
+      "explanation": "Grouping and summing in one pass.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "20 30"
+      ],
+      "mistakes": [
+        "Using an array as the initial value when you need keys."
+      ],
+      "challenge": "Add an \"other\" category.",
+      "concepts": [
+        "grouping"
+      ],
+      "difficulty": "intermediate",
+      "feature": "grouping",
+      "appType": "budget tracker",
+      "id": "ex-034-04",
+      "files": {
+        "js": "examples/ex-034-04-group-total.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-034-a",
+    "exercise-034-b",
+    "exercise-034-c"
+  ]
+}

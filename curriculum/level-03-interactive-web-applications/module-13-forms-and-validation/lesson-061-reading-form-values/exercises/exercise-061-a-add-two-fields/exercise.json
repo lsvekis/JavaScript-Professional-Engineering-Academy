@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The total is 1020",
+  "objective": "Convert input values before adding.",
+  "env": "dom",
+  "html": "<input id=\"a\" type=\"number\" value=\"10\">\n<input id=\"b\" type=\"number\" value=\"20\">\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 30",
+      "Total: 1020",
+      "Total: NaN",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "value is always a string, so + joins \"10\" and \"20\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make total the number 30.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "10 and 20",
+  "expectedOutput": "Total: 30",
+  "hints": [
+    "Input values are strings.",
+    "Convert each with Number().",
+    "const total = Number(a) + Number(b);"
+  ],
+  "id": "exercise-061-a",
+  "dir": "exercises/exercise-061-a-add-two-fields"
+}

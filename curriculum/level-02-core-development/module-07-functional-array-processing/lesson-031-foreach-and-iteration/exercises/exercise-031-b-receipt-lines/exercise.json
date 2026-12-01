@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Receipt lines",
+  "objective": "Use forEach with the index to print and total.",
+  "instructions": [
+    "Call `lines.forEach((line, i) => { ... })`.",
+    "Print each line with its number and a 2-decimal price, and add the price to `total`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two lines",
+  "expectedOutput": "1. Soup $6.00\n2. Bread $2.50\nTotal $8.50",
+  "hints": [
+    "i starts at 0.",
+    "Use line.price.toFixed(2).",
+    "console.log(`${i + 1}. ${line.name} $${line.price.toFixed(2)}`); total += line.price;"
+  ],
+  "id": "exercise-031-b",
+  "dir": "exercises/exercise-031-b-receipt-lines"
+}

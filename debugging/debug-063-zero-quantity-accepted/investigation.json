@@ -1,0 +1,29 @@
+{
+  "id": "debug-063",
+  "slug": "zero-quantity-accepted",
+  "lesson": "lesson-063",
+  "level": 3,
+  "category": "Constraints",
+  "title": "A quantity of 0 is accepted",
+  "env": "dom",
+  "html": "<form id=\"f\">\n  <input name=\"qty\" type=\"number\" min=\"1\" value=\"0\" required>\n  <button>Order</button>\n</form>\n",
+  "problem": "The order form should refuse a quantity of 0, but the order is placed.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log form.noValidate and form.checkValidity().",
+    "Ask what turned validation off."
+  ],
+  "expected": "blocked",
+  "actual": "ordered 0",
+  "hints": [
+    "noValidate turns off automatic checking on submit.",
+    "With noValidate the code must check validity itself.",
+    "Return early when form.checkValidity() is false."
+  ],
+  "rootCause": "The form used noValidate to replace the browser's pop-ups with custom messages, but the submit handler never checked validity, so invalid data went through.",
+  "prevention": [
+    "When you set novalidate, call checkValidity in the submit handler.",
+    "Test the invalid path, not only the happy path.",
+    "Keep server-side validation as the final check."
+  ]
+}

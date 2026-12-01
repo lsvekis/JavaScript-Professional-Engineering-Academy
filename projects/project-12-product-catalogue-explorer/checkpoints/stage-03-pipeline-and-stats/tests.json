@@ -1,0 +1,163 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the summary for all products",
+      "kind": "check",
+      "code": "return document.querySelector('#summary').textContent === '8 products from $12 to $249, average $64.88'",
+      "expectText": "'8 products from $12 to $249, average $64.88'"
+    },
+    {
+      "name": "Acceptance: outdoor, up to $50, in stock",
+      "kind": "check",
+      "code": "document.querySelector('#category').value = 'outdoor'; document.querySelector('#max').value = '50'; document.querySelector('#in-stock').checked = true; document.querySelector('#filters').dispatchEvent(new Event('change')); return [...document.querySelectorAll('#grid strong')].map((e) => e.textContent).join() === 'Water Bottle'",
+      "expectText": "only Water Bottle"
+    },
+    {
+      "name": "Acceptance: sort by rating",
+      "kind": "check",
+      "code": "document.querySelector('#category').value = 'all'; document.querySelector('#max').value = ''; document.querySelector('#in-stock').checked = false; document.querySelector('#sort').value = 'rating'; document.querySelector('#filters').dispatchEvent(new Event('change')); return document.querySelector('#grid strong').textContent === 'Wool Blanket'",
+      "expectText": "Wool Blanket first"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "By category; all keeps everything",
+      "kind": "value",
+      "expr": "[byCategory(PRODUCTS, 'office').map((p) => p.id), byCategory(PRODUCTS, 'all').length]",
+      "expect": [
+        [
+          "p6",
+          "p7"
+        ],
+        8
+      ]
+    },
+    {
+      "name": "Up to a price, including the limit",
+      "kind": "value",
+      "expr": "upToPrice(PRODUCTS, 18).map((p) => p.id)",
+      "expect": [
+        "p5",
+        "p6",
+        "p8"
+      ]
+    },
+    {
+      "name": "No price limit",
+      "kind": "value",
+      "expr": "[upToPrice(PRODUCTS, null).length, upToPrice(PRODUCTS, undefined).length, upToPrice(PRODUCTS, 0).length]",
+      "expect": [
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "name": "In stock",
+      "kind": "value",
+      "expr": "inStock(PRODUCTS).map((p) => p.id)",
+      "expect": [
+        "p1",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ]
+    },
+    {
+      "name": "Search by name",
+      "kind": "value",
+      "expr": "[searchByName(PRODUCTS, 'LAMP').map((p) => p.id), searchByName(PRODUCTS, '').length]",
+      "expect": [
+        [
+          "p3"
+        ],
+        8
+      ]
+    },
+    {
+      "name": "Sort by price both ways",
+      "kind": "value",
+      "expr": "[sortProducts(PRODUCTS, 'price-asc')[0].id, sortProducts(PRODUCTS, 'price-desc')[0].id]",
+      "expect": [
+        "p6",
+        "p7"
+      ]
+    },
+    {
+      "name": "Sort by rating and name",
+      "kind": "value",
+      "expr": "[sortProducts(PRODUCTS, 'rating')[0].name, sortProducts(PRODUCTS, 'name')[0].name]",
+      "expect": [
+        "Wool Blanket",
+        "Camping Stove"
+      ]
+    },
+    {
+      "name": "Sorting does not change the data",
+      "kind": "value",
+      "expr": "(sortProducts(PRODUCTS, 'price-desc'), PRODUCTS[0].id)",
+      "expect": "p1"
+    },
+    {
+      "name": "The full pipeline",
+      "kind": "value",
+      "expr": "applyFilters(PRODUCTS, { category: 'outdoor', maxPrice: 50, inStockOnly: true }).map((p) => p.name)",
+      "expect": [
+        "Water Bottle"
+      ]
+    },
+    {
+      "name": "Defaults when options are missing",
+      "kind": "value",
+      "expr": "[applyFilters(PRODUCTS).length, applyFilters(PRODUCTS, { query: 'e', sort: 'price-asc' }).map((p) => p.id)]",
+      "expect": [
+        8,
+        [
+          "p6",
+          "p5",
+          "p3",
+          "p2",
+          "p4",
+          "p7"
+        ]
+      ]
+    },
+    {
+      "name": "Category counts",
+      "kind": "value",
+      "expr": "categoryCounts(PRODUCTS)",
+      "expect": {
+        "outdoor": 3,
+        "home": 3,
+        "office": 2
+      }
+    },
+    {
+      "name": "Price statistics",
+      "kind": "value",
+      "expr": "priceStats(PRODUCTS)",
+      "expect": {
+        "count": 8,
+        "min": 12,
+        "max": 249,
+        "average": 64.88
+      }
+    },
+    {
+      "name": "Statistics for nothing",
+      "kind": "value",
+      "expr": "priceStats([])",
+      "expect": {
+        "count": 0,
+        "min": 0,
+        "max": 0,
+        "average": 0
+      },
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-030",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Nothing deleted",
+      "kind": "output",
+      "expect": [
+        "Contacts: Ada, Grace, Linus"
+      ]
+    },
+    {
+      "name": "Reports failure",
+      "kind": "value",
+      "expr": "removeContact(42)",
+      "expect": false
+    }
+  ]
+}

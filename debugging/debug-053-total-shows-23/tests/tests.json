@@ -1,0 +1,12 @@
+{
+  "investigation": "debug-053",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Shows Sum: 5",
+      "kind": "value",
+      "expr": "document.querySelector(\"#sum\").textContent",
+      "expect": "Sum: 5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "responses": 8,
+  "satisfaction": 3.5,
+  "nps": 13,
+  "features": {
+    "reports": 5,
+    "search": 4,
+    "export": 2
+  }
+}

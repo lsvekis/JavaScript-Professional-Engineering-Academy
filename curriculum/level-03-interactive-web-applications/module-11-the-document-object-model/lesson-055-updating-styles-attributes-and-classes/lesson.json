@@ -1,0 +1,367 @@
+{
+  "number": 55,
+  "openingQuestion": "A tab looks selected, a button looks disabled, a row is highlighted. How does JavaScript change how elements look and behave without rewriting the CSS?",
+  "objective": "Add, remove and toggle classes, read and set attributes and data-* values, set inline styles sparingly, and keep ARIA attributes in sync with the visual state.",
+  "prerequisites": [
+    "lesson-054"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "dom",
+    "attributes-classes"
+  ],
+  "starter": {
+    "code": "const tab = document.querySelector(\"#tab-2\");\ntab.classList.add(\"active\");\ntab.setAttribute(\"aria-selected\", \"true\");\nconsole.log(tab.className, tab.getAttribute(\"aria-selected\"));\n",
+    "html": "<div role=\"tablist\">\n  <button id=\"tab-1\" class=\"tab\" role=\"tab\" aria-selected=\"false\">Overview</button>\n  <button id=\"tab-2\" class=\"tab\" role=\"tab\" aria-selected=\"false\">Details</button>\n</div>\n",
+    "note": "Classes carry the styling; attributes describe state for the browser and assistive technology.",
+    "env": "dom"
+  },
+  "beginner": [
+    "`el.classList.add(\"active\")`, `.remove(...)`, `.toggle(...)` and `.contains(...)` manage CSS classes. Let CSS decide what a class looks like.",
+    "`el.getAttribute(\"href\")` and `el.setAttribute(\"href\", \"/shop\")` read and write HTML attributes; `removeAttribute` deletes one.",
+    "`data-*` attributes store small values on elements: `data-id=\"7\"` is read with `el.dataset.id` (always a string).",
+    "`el.style.color = \"red\"` sets an inline style. Use it for values computed in JavaScript (positions, sizes); prefer classes for everything else."
+  ],
+  "professional": [
+    "Boolean attributes such as disabled, hidden and checked are on when present, whatever their value: `setAttribute(\"disabled\", \"false\")` still disables. Use the property (`btn.disabled = false`) or removeAttribute.",
+    "Keep ARIA state in sync with visuals: `aria-selected`, `aria-expanded` and `aria-pressed` tell screen readers what the classes show.",
+    "`getComputedStyle(el)` returns the final styles after CSS is applied; `el.style` shows only inline styles.",
+    "dataset converts names: `data-product-id` becomes `dataset.productId`."
+  ],
+  "definitions": [
+    {
+      "term": "classList",
+      "definition": "An element's list of CSS classes with add, remove, toggle and contains."
+    },
+    {
+      "term": "Attribute",
+      "definition": "A name-value pair written on an HTML tag, such as href or alt."
+    },
+    {
+      "term": "dataset",
+      "definition": "Access to an element's data-* attributes as properties."
+    },
+    {
+      "term": "Boolean attribute",
+      "definition": "An attribute such as disabled or hidden that is on whenever it is present."
+    },
+    {
+      "term": "ARIA attribute",
+      "definition": "An aria-* attribute that communicates role and state to assistive technology."
+    }
+  ],
+  "visual": {
+    "object": "object-039",
+    "title": "DOM update visualizer",
+    "caption": "Toggle classes, attributes and styles on a live preview and see the element's markup change."
+  },
+  "prediction": {
+    "code": "// HTML: <button id=\"b\">Save</button>\nconst b = document.querySelector(\"#b\");\nb.setAttribute(\"disabled\", \"false\");\nconsole.log(b.disabled);\n",
+    "question": "What is printed?",
+    "options": [
+      "false",
+      "true",
+      "\"false\"",
+      "undefined"
+    ],
+    "answer": 1,
+    "explanation": "disabled is a boolean attribute: any value, even \"false\", turns it on."
+  },
+  "debugging": "debug-055",
+  "scenario": {
+    "title": "Visual state from classes",
+    "text": "A design system defines .is-selected, .is-loading and .has-error in CSS. Scripts only add and remove these classes (plus the matching ARIA attributes), so designers can restyle states without touching JavaScript.",
+    "code": "// button.classList.add(\"is-loading\");\n// button.setAttribute(\"aria-busy\", \"true\");\nconsole.log(\"Scripts switch classes; CSS decides the look\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-055-1",
+      "typeLabel": "Predict the output",
+      "question": "With `<p id=\"p\" class=\"a\">`, what is printed?",
+      "options": [
+        "a b",
+        "b",
+        "a",
+        ".a .b"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "add keeps existing classes.",
+        "b was added.",
+        "No dots in class names."
+      ],
+      "code": "const p = document.querySelector(\"#p\");\np.classList.add(\"b\");\nconsole.log(p.className);"
+    },
+    {
+      "id": "q-055-2",
+      "typeLabel": "Concept",
+      "question": "How do you read data-user-id=\"42\"?",
+      "options": [
+        "el.dataset.userId",
+        "el.dataset[\"user-id\"]",
+        "el.data.userId",
+        "el.userId"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: dashes become camelCase.",
+        "dataset uses camelCase names.",
+        "No data property.",
+        "Not a property."
+      ]
+    },
+    {
+      "id": "q-055-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the button still disabled?",
+      "options": [
+        "setAttribute(\"disabled\", false) still sets the boolean attribute",
+        "The button is hidden",
+        "false must be a string",
+        "disabled cannot be changed"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use btn.disabled = false or removeAttribute.",
+        "Not related.",
+        "Any value enables the attribute.",
+        "It can."
+      ],
+      "code": "btn.setAttribute(\"disabled\", false);"
+    },
+    {
+      "id": "q-055-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "toggle twice returns to the start.",
+        "Correct.",
+        "contains returns a boolean.",
+        "Valid."
+      ],
+      "code": "const d = document.createElement(\"div\");\nd.classList.toggle(\"x\");\nd.classList.toggle(\"x\");\nconsole.log(d.classList.contains(\"x\"));"
+    },
+    {
+      "id": "q-055-5",
+      "typeLabel": "Concept",
+      "question": "Why update aria-expanded when a panel opens?",
+      "options": [
+        "It changes the colour",
+        "Screen readers announce the new state",
+        "It is required for clicks to work",
+        "It makes the panel faster"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not style anything.",
+        "Correct.",
+        "Clicks work without it.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-055-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To show an error state on a field, which is easier to maintain?",
+      "options": [
+        "el.style.border = \"2px solid red\"; el.style.background = \"#fee\";",
+        "el.classList.add(\"has-error\") with the styles in CSS",
+        "el.setAttribute(\"style\", \"...\") with every property",
+        "Replace the element with a new red one"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Styles are scattered in JavaScript.",
+        "Correct.",
+        "Overwrites other inline styles.",
+        "Loses state and listeners."
+      ]
+    }
+  ],
+  "summary": [
+    "classList manages classes; CSS decides the look.",
+    "getAttribute/setAttribute work with any attribute; dataset reads data-*.",
+    "Boolean attributes are on whenever present.",
+    "Keep ARIA state in sync with visual state."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-056",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "classes, attributes and styles",
+      "prompt": "Context: I am learning classes, attributes and styles in JavaScript.\nTask: Explain classList, attributes, dataset and inline styles, and when to use each.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "classes, attributes and styles drill",
+      "prompt": "Context: I have practised classes, attributes and styles.\nTask: Give me six snippets that change classes and attributes and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "classes, attributes and styles bug",
+      "prompt": "Context: My button stays disabled even though I set disabled to false.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "classes, attributes and styles practice",
+      "prompt": "Context: I finished the classes, attributes and styles exercises.\nTask: Create three exercises that switch visual state with classes and ARIA.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "classes, attributes and styles review",
+      "prompt": "Context: Here is my code that uses classes, attributes and styles.\nTask: Review my DOM code for inline styles that should be classes and missing ARIA updates.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-055",
+  "title": "Updating styles, attributes and classes",
+  "slug": "lesson-055-updating-styles-attributes-and-classes",
+  "module": "M11",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Classes",
+      "explanation": "classList adds, removes, toggles and checks classes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "btn active",
+        "false btn"
+      ],
+      "mistakes": [
+        "Assigning className = \"active\" and losing the btn class."
+      ],
+      "challenge": "Toggle twice and predict the result.",
+      "concepts": [
+        "classList"
+      ],
+      "difficulty": "beginner",
+      "feature": "classes",
+      "appType": "favourites",
+      "env": "dom",
+      "browserApi": "Element.classList",
+      "id": "ex-055-01",
+      "files": {
+        "js": "examples/ex-055-01-classlist.js",
+        "html": "examples/ex-055-01-classlist.html",
+        "css": "examples/ex-055-01-classlist.css"
+      }
+    },
+    {
+      "title": "Attributes",
+      "explanation": "getAttribute and setAttribute work with any attribute.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "/home",
+        "/shop Shop logo"
+      ],
+      "mistakes": [
+        "Reading link.href and getting the full absolute URL instead of the attribute text."
+      ],
+      "challenge": "Remove the alt attribute and log hasAttribute(\"alt\").",
+      "concepts": [
+        "attributes"
+      ],
+      "difficulty": "beginner",
+      "feature": "attributes",
+      "appType": "site header",
+      "env": "dom",
+      "id": "ex-055-02",
+      "files": {
+        "js": "examples/ex-055-02-attributes.js",
+        "html": "examples/ex-055-02-attributes.html"
+      }
+    },
+    {
+      "title": "data-* attributes",
+      "explanation": "dataset reads data-* attributes as strings.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "7 string",
+        "9",
+        "yes"
+      ],
+      "mistakes": [
+        "Forgetting that dataset values are strings."
+      ],
+      "challenge": "Add data-stock=\"0\" and print Sold out when it is 0.",
+      "concepts": [
+        "dataset"
+      ],
+      "difficulty": "intermediate",
+      "feature": "data attributes",
+      "appType": "product list",
+      "env": "dom",
+      "id": "ex-055-03",
+      "files": {
+        "js": "examples/ex-055-03-dataset.js",
+        "html": "examples/ex-055-03-dataset.html"
+      }
+    },
+    {
+      "title": "Inline style and computed style",
+      "explanation": "style sets inline values; getComputedStyle reads the final result.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "none",
+        "block green"
+      ],
+      "mistakes": [
+        "Reading el.style.display and getting an empty string because the value comes from a stylesheet."
+      ],
+      "challenge": "Set msg.style.display = \"none\" and compare.",
+      "concepts": [
+        "style",
+        "getComputedStyle"
+      ],
+      "difficulty": "intermediate",
+      "feature": "styles",
+      "appType": "notifications",
+      "env": "dom",
+      "id": "ex-055-04",
+      "files": {
+        "js": "examples/ex-055-04-computed.js",
+        "html": "examples/ex-055-04-computed.html",
+        "css": "examples/ex-055-04-computed.css"
+      }
+    },
+    {
+      "title": "Keep ARIA in sync",
+      "explanation": "The same click updates the class, aria-expanded and hidden.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false Hide answer"
+      ],
+      "mistakes": [
+        "Changing only the visual style so screen readers never hear the new state."
+      ],
+      "challenge": "Call setOpen(false) and log the same values.",
+      "concepts": [
+        "ARIA",
+        "hidden"
+      ],
+      "difficulty": "advanced",
+      "feature": "accessible state",
+      "appType": "FAQ",
+      "env": "dom",
+      "id": "ex-055-05",
+      "files": {
+        "js": "examples/ex-055-05-aria.js",
+        "html": "examples/ex-055-05-aria.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-055-a",
+    "exercise-055-b",
+    "exercise-055-c"
+  ]
+}

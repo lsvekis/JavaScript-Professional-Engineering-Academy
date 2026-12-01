@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-050-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 10",
+      "kind": "output",
+      "expect": [
+        "10"
+      ]
+    },
+    {
+      "name": "sumTo(100)",
+      "kind": "value",
+      "expr": "sumTo(100)",
+      "expect": 5050
+    }
+  ]
+}

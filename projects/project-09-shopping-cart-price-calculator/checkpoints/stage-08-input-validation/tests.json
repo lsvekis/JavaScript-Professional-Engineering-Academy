@@ -1,0 +1,56 @@
+{
+  "stage": 8,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "parseQuantity accepts 3",
+      "kind": "value",
+      "expr": "parseQuantity('3')",
+      "expect": {
+        "ok": true,
+        "value": 3
+      }
+    },
+    {
+      "name": "parseQuantity rejects 2.5",
+      "kind": "value",
+      "expr": "parseQuantity('2.5').ok",
+      "expect": false
+    },
+    {
+      "name": "parseQuantity rejects an empty field",
+      "kind": "value",
+      "expr": "parseQuantity('  ').ok",
+      "expect": false,
+      "hidden": true
+    },
+    {
+      "name": "parseQuantity rejects 100 (boundary)",
+      "kind": "value",
+      "expr": "parseQuantity('100').ok",
+      "expect": false
+    },
+    {
+      "name": "parseQuantity accepts 99 and 0 (boundaries)",
+      "kind": "value",
+      "expr": "[parseQuantity('99').ok, parseQuantity('0').ok]",
+      "expect": [
+        true,
+        true
+      ],
+      "hidden": true
+    },
+    {
+      "name": "An unknown code shows an error and keeps the total",
+      "kind": "check",
+      "code": "document.querySelector('[data-add=\"A\"]').click(); document.querySelector('#code').value = 'FREE'; document.querySelector('#code-form').requestSubmit(); return document.querySelector('#message').textContent === 'Unknown discount code: FREE' && state.discountCode === ''",
+      "expectText": "#message shows the error, state.discountCode stays empty"
+    },
+    {
+      "name": "An invalid quantity is rejected without changing state",
+      "kind": "check",
+      "code": "const i = document.querySelector('[data-qty=\"A\"]'); i.value = '-4'; i.dispatchEvent(new Event('change', { bubbles: true })); return state.cart[0].quantity === 1 && document.querySelector('#message').className === 'error'",
+      "expectText": "quantity stays 1, error message shown"
+    }
+  ]
+}

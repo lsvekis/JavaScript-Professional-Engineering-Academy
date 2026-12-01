@@ -1,0 +1,232 @@
+{
+  "id": "project-14",
+  "title": "Expense Categorization Engine",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Turn raw bank transactions into categories with keyword rules, then total them by category and month and find what is still uncategorised.",
+  "problem": "Exported bank statements only have a description and an amount. A user wants every transaction tagged with a category using simple keyword rules they can add to, totals per category and per month, and a list of transactions no rule matched yet.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Categorise a description with the first rule whose keyword it contains (ignoring capitals), or 'Uncategorised'.",
+    "Tag every transaction with a category without changing the originals.",
+    "Total amounts per category and per month (YYYY-MM), rounded to cents.",
+    "Sort categories by total and take the top N.",
+    "List uncategorised transactions.",
+    "Add a rule, refusing empty or duplicate keywords."
+  ],
+  "userStories": [
+    "As a user, I want to see how much I spent on groceries.",
+    "As a user, I want to add a rule for 'streamly' and see it categorised straight away.",
+    "As a developer, I want the rules to be data, not if statements."
+  ],
+  "acceptance": [
+    "Groceries total $105.50.",
+    "September totals $223.24 and October $98.95.",
+    "Adding the rule 'streamly' → 'Subscriptions' leaves only 'Bookshop on Elm' uncategorised."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional transactions and the starting rules. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "engine.js",
+        "role": "Categorise, totals, ranking, uncategorised and rules. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Keeps the rules, renders the tables and the rule form. Provided."
+      }
+    ],
+    "flow": "TRANSACTIONS + rules → categorizeAll → totalsByCategory → topCategories; monthlyTotals; uncategorized; rule form → addRule → re-render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "categorize",
+      "title": "Categorise",
+      "lessons": [
+        "lesson-028",
+        "lesson-032",
+        "lesson-042"
+      ],
+      "goal": "Tag transactions with keyword rules.",
+      "concepts": [
+        "find",
+        "includes",
+        "map with spread"
+      ],
+      "steps": [
+        "Discover the problem: raw statements have no categories.",
+        "Look at RULES in data.js: rules are data.",
+        "Implement categorize and categorizeAll.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "engine.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-categorize",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "totals",
+      "title": "Totals",
+      "lessons": [
+        "lesson-034",
+        "lesson-037",
+        "lesson-041"
+      ],
+      "goal": "Total by category and by month, and rank categories.",
+      "concepts": [
+        "reduce into objects",
+        "dynamic keys",
+        "Object.entries",
+        "destructuring in loops"
+      ],
+      "steps": [
+        "Implement totalsByCategory and round each total.",
+        "Implement monthlyTotals with date.slice(0, 7).",
+        "Implement topCategories.",
+        "Press Run App."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "engine.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-totals",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "rules",
+      "title": "Uncategorised and new rules",
+      "lessons": [
+        "lesson-033",
+        "lesson-045",
+        "lesson-039"
+      ],
+      "goal": "Find what is left and add rules safely.",
+      "concepts": [
+        "filter",
+        "Set for duplicates",
+        "returning new arrays",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement uncategorized.",
+        "Implement addRule with a Set of existing keywords.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "engine.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-rules",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "engine.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "engine.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "engine.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/engine.test.js"
+  },
+  "sampleData": [
+    "sample-data/rules.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Totals show 105.49999999999999.",
+      "fix": "Round each total to cents after adding."
+    },
+    {
+      "problem": "Adding a rule changes RULES in data.js.",
+      "fix": "Return [...rules, newRule]; never push onto the original."
+    },
+    {
+      "problem": "'Cafe' and 'cafe' both become rules.",
+      "fix": "Compare keywords in lower case."
+    }
+  ],
+  "extensions": [
+    "Let a rule match an amount range as well as a keyword.",
+    "Show a percentage of the total next to each category.",
+    "Import transactions pasted as CSV text."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Expense Categorization Engine. Task: explain why keeping rules as data is better than a long if/else chain. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Expense Categorization Engine passes the visible tests. Task: check my totals and rule handling for duplicates and rounding. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Expense Categorization Engine. Task: help me plan this extension: rules that also match an amount range. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#keyword').value = 'streamly'; document.querySelector('#category').value = 'Subscriptions'; document.querySelector('#rule-form').requestSubmit();"
+}

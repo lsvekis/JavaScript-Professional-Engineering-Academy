@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-011",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Accepts the code",
+      "kind": "output",
+      "expect": [
+        "Code accepted"
+      ]
+    },
+    {
+      "name": "accepted is true",
+      "kind": "value",
+      "expr": "accepted",
+      "expect": true
+    }
+  ]
+}

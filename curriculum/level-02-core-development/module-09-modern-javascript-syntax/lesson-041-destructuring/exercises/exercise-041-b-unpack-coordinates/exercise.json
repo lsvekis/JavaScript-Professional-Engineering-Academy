@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Unpack coordinates",
+  "objective": "Use array destructuring with skipping and defaults.",
+  "instructions": [
+    "Destructure `x`, `y` and `z` from `point`, with `z` defaulting to 0.",
+    "Expected output: `12 40 0`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[12, 40]",
+  "expectedOutput": "12 40 0",
+  "hints": [
+    "Use square brackets on the left.",
+    "Defaults use =.",
+    "const [x, y, z = 0] = point;"
+  ],
+  "id": "exercise-041-b",
+  "dir": "exercises/exercise-041-b-unpack-coordinates"
+}

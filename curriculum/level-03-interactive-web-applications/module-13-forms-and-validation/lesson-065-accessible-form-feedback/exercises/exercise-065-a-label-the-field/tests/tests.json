@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-065-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 1",
+      "kind": "output",
+      "expect": [
+        "1"
+      ]
+    },
+    {
+      "name": "The label is connected",
+      "kind": "value",
+      "expr": "document.querySelector(\"#postcode\").labels[0].textContent",
+      "expect": "Postcode"
+    }
+  ]
+}

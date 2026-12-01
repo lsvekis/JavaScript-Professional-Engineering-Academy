@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A complete mini app",
+  "objective": "Assemble config, logic, store, components and persistence.",
+  "env": "dom",
+  "html": "<div id=\"app\"></div>\n",
+  "instructions": [
+    "Write `startApp(root, storage)` following the structure in the starter.",
+    "All rules are pure functions; the view only renders and forwards clicks; state is saved after every change.",
+    "Start it on `#app` with `localStorage`, click Walk and Water, then log the progress text and the number of saved habits. Press **Run Tests**."
+  ],
+  "sampleInput": "click Walk and Water",
+  "expectedOutput": "2/3 done 3",
+  "hints": [
+    "const toggle = (habits, id) => habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h));",
+    "button.dataset.id = h.id; later Number(button.dataset.id)",
+    "root.replaceChildren(ul, p) in render; delegate clicks on root."
+  ],
+  "id": "exercise-075-c",
+  "dir": "exercises/exercise-075-c-mini-app"
+}

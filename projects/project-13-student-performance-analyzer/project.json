@@ -1,0 +1,231 @@
+{
+  "id": "project-13",
+  "title": "Student Performance Analyzer",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Analyse a class's results: averages per student and per subject, rankings, a grade distribution and students who need support.",
+  "problem": "A teacher has every student's scores in three subjects and wants answers quickly: each student's average and letter, a ranking, the average for each subject, how many As, Bs and Cs there are, and which students are below a support threshold.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Average a list of numbers (rounded to one decimal; 0 for none).",
+    "Give each student an average and a letter (A 90+, B 80+, C 70+, D 60+, F).",
+    "Rank students by average and take the top N.",
+    "Average each subject across the class.",
+    "Count students per letter.",
+    "List students below a threshold, with their weakest subject."
+  ],
+  "userStories": [
+    "As a teacher, I want the class ranking.",
+    "As a teacher, I want to know which subject is weakest overall.",
+    "As a teacher, I want a support list with each student's weakest subject."
+  ],
+  "acceptance": [
+    "Femi is ranked first with 94.3 (A).",
+    "Subject averages are math 79, science 79.5, english 81.7.",
+    "With a threshold of 70, the support list is Dara (weakest: math)."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional students with nested scores. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "analyzer.js",
+        "role": "Averages, letters, ranking, subject averages, distribution and support list. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Renders the tables and the threshold control. Provided."
+      }
+    ],
+    "flow": "STUDENTS → studentSummaries → rankStudents / gradeDistribution; STUDENTS → subjectAverages; needsSupport(threshold) → render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "averages",
+      "title": "Averages and letters",
+      "lessons": [
+        "lesson-034",
+        "lesson-032",
+        "lesson-038"
+      ],
+      "goal": "Average each student's scores and give a letter.",
+      "concepts": [
+        "reduce",
+        "map",
+        "Object.values",
+        "destructuring"
+      ],
+      "steps": [
+        "Discover the problem: answers for a teacher.",
+        "Look at data.js: each student has a nested scores object.",
+        "Implement average, letterFor and studentSummaries.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analyzer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-averages",
+      "starterFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "ranking-and-distribution",
+      "title": "Ranking and distribution",
+      "lessons": [
+        "lesson-028",
+        "lesson-034",
+        "lesson-039"
+      ],
+      "goal": "Rank students and count letters.",
+      "concepts": [
+        "sorting copies",
+        "slice",
+        "reduce into counts",
+        "default parameters"
+      ],
+      "steps": [
+        "Implement rankStudents with a default n.",
+        "Implement gradeDistribution starting from all five letters at 0.",
+        "Press Run App and check the ranking table."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analyzer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-ranking-and-distribution",
+      "starterFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "subjects-and-support",
+      "title": "Subjects and support",
+      "lessons": [
+        "lesson-038",
+        "lesson-035",
+        "lesson-037"
+      ],
+      "goal": "Average each subject and find students who need support.",
+      "concepts": [
+        "Object.keys and entries",
+        "nested data",
+        "pipelines",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement subjectAverages.",
+        "Implement weakestSubject with Object.entries and reduce.",
+        "Implement needsSupport as a map-then-filter pipeline.",
+        "Run the logic and acceptance tests, then try an extension."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analyzer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-subjects-and-support",
+      "starterFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analyzer.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "analyzer.js",
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "analyzer.js",
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/analyzer.test.js"
+  },
+  "sampleData": [
+    "sample-data/summaries.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Every letter count is NaN.",
+      "fix": "Start reduce with { A: 0, B: 0, C: 0, D: 0, F: 0 }."
+    },
+    {
+      "problem": "The ranking changes the order of other tables.",
+      "fix": "Sort a copy of the summaries."
+    },
+    {
+      "problem": "weakestSubject returns an array.",
+      "fix": "reduce returns the [subject, score] entry; take [0]."
+    }
+  ],
+  "extensions": [
+    "Add a fourth subject to data.js and check nothing else needs to change.",
+    "Show each student's strongest subject too.",
+    "Highlight students whose score dropped below the class average in any subject."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Student Performance Analyzer. Task: explain how Object.values and Object.entries help me work with the nested scores object. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Student Performance Analyzer passes the visible tests. Task: check my averages and rounding for edge cases. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Student Performance Analyzer. Task: help me plan this extension: add a fourth subject. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ]
+}

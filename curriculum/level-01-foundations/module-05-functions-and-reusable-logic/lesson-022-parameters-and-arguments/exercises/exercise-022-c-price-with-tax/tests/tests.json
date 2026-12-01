@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-022-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both lines",
+      "kind": "output",
+      "expect": [
+        "Mug: 2 x $8.00 + tax = $17.60",
+        "Book: 1 x $20.00 + tax = $20.00"
+      ]
+    },
+    {
+      "name": "taxRate has a default",
+      "kind": "check",
+      "code": "return /taxRate\\s*=\\s*0?\\.1/.test(__jspa.source)",
+      "expectText": "taxRate = 0.1"
+    }
+  ]
+}

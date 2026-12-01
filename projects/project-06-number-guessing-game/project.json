@@ -1,0 +1,218 @@
+{
+  "id": "project-06",
+  "title": "Number Guessing Game",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A guessing game with hints, a shrinking range, limited attempts and a score, built from small tested rule functions.",
+  "problem": "A teacher wants a quick number game for a class: the computer picks a number from 1 to 100, players get seven attempts, each guess says higher or lower and how close it was, and a faster win earns more points. Invalid guesses must not cost an attempt.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Pick a secret whole number in a range (provided).",
+    "Say whether a guess is too low, too high or correct.",
+    "Give a closeness hint: Very close (within 3), Close (within 10) or Far.",
+    "Narrow the shown range after each guess.",
+    "Allow seven attempts; report won, lost or playing.",
+    "Score (attempts left + 1) × 10 for a win.",
+    "Reject guesses that are not whole numbers in the range without using an attempt."
+  ],
+  "userStories": [
+    "As a player, I want hints so I can find the number with strategy.",
+    "As a player, I want my score to reward fewer guesses.",
+    "As a developer, I want the rules tested with a known secret."
+  ],
+  "acceptance": [
+    "With secret 42, guessing 50 says 'Too high' and the range becomes 1–49.",
+    "Guessing 42 says 'Correct!' and the game is won.",
+    "Guessing 'abc' or 101 shows an error and does not use an attempt."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Guess form, feedback, range, attempts and score."
+      },
+      {
+        "name": "Logic",
+        "file": "game.js",
+        "role": "Guess checks, hints, range, status and score. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Holds the game state and updates the page. Provided."
+      }
+    ],
+    "flow": "Submit → parseGuess → error? show it : checkGuess → hint → narrowLow/narrowHigh → gameStatus → score → display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "check-guesses",
+      "title": "Check guesses",
+      "lessons": [
+        "lesson-011",
+        "lesson-013",
+        "lesson-010"
+      ],
+      "goal": "Compare a guess with the secret and reject invalid guesses.",
+      "concepts": [
+        "comparisons",
+        "if/else",
+        "Number.isInteger"
+      ],
+      "steps": [
+        "Discover the problem: a fair game needs clear rules.",
+        "Implement checkGuess.",
+        "Implement parseGuess: whole numbers in the range only.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-check-guesses",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "hints-and-range",
+      "title": "Hints and range",
+      "lessons": [
+        "lesson-012",
+        "lesson-015",
+        "lesson-022"
+      ],
+      "goal": "Give closeness hints and narrow the possible range.",
+      "concepts": [
+        "Math.abs",
+        "decision rules",
+        "parameters"
+      ],
+      "steps": [
+        "Implement hint with Math.abs.",
+        "Implement narrowLow and narrowHigh; never widen the range.",
+        "Press Run App and play a round."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-hints-and-range",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "status-and-score",
+      "title": "Status and score",
+      "lessons": [
+        "lesson-014",
+        "lesson-023",
+        "lesson-025"
+      ],
+      "goal": "Decide when the game ends and score a win.",
+      "concepts": [
+        "state",
+        "return values",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement gameStatus and score.",
+        "Run the logic tests, then the acceptance tests (they start a game with secret 42).",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-status-and-score",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "game.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "game.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/game.test.js"
+  },
+  "sampleData": [
+    "sample-data/games.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "An invalid guess used an attempt.",
+      "fix": "app.js only counts a guess after parseGuess returns ok; check that parseGuess rejects it."
+    },
+    {
+      "problem": "The range shows 1 to 101.",
+      "fix": "narrowHigh must use guess − 1 and Math.min so the range never grows."
+    },
+    {
+      "problem": "Every game is won with a score of 0.",
+      "fix": "score needs the status string 'won' from gameStatus."
+    }
+  ],
+  "extensions": [
+    "Add difficulty levels with ranges of 1–50, 1–100 and 1–1000.",
+    "Keep the best score for the session.",
+    "Warn when a guess is outside the narrowed range and do not count it."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Number Guessing Game. Task: explain how passing a known secret makes a random game testable. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Number Guessing Game passes the visible tests. Task: check my parseGuess and narrowing rules for edge cases. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Number Guessing Game. Task: help me plan this extension: add difficulty levels. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "for (const g of ['50', '25']) { document.querySelector('#guess').value = g; document.querySelector('#guess-form').requestSubmit(); }"
+}

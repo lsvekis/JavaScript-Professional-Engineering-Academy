@@ -1,0 +1,94 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Adding gives the next id and a new array",
+      "kind": "value",
+      "expr": "(() => { const a = [{ id: 1, name: 'A' }, { id: 4, name: 'B' }]; const b = addContact(a, { name: 'C' }); return [b.length, b[2].id, a.length, a === b]; })()",
+      "expect": [
+        3,
+        5,
+        2,
+        false
+      ]
+    },
+    {
+      "name": "The first contact gets id 1",
+      "kind": "value",
+      "expr": "addContact([], { name: 'A' })[0].id",
+      "expect": 1
+    },
+    {
+      "name": "Find by email ignores capitals",
+      "kind": "value",
+      "expr": "findByEmail(CONTACTS, 'BEN.LIU@contoso.example').name",
+      "expect": "Ben Liu"
+    },
+    {
+      "name": "No match is undefined",
+      "kind": "value",
+      "expr": "findByEmail(CONTACTS, 'nobody@example.com') === undefined",
+      "expect": true
+    },
+    {
+      "name": "Remove by id does not change the original",
+      "kind": "value",
+      "expr": "[removeById(CONTACTS, 2).map((c) => c.id), CONTACTS.length]",
+      "expect": [
+        [
+          1,
+          3,
+          4,
+          5
+        ],
+        5
+      ]
+    },
+    {
+      "name": "Search by company, ignoring capitals",
+      "kind": "value",
+      "expr": "searchContacts(CONTACTS, 'CONTOSO').map((c) => c.name)",
+      "expect": [
+        "Ben Liu",
+        "Elena Rossi"
+      ]
+    },
+    {
+      "name": "Search by part of a name or email; empty keeps all",
+      "kind": "value",
+      "expr": "[searchContacts(CONTACTS, 'pat').length, searchContacts(CONTACTS, '@northwind').length, searchContacts(CONTACTS, '  ').length]",
+      "expect": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "name": "Sort by company then name, without mutating",
+      "kind": "value",
+      "expr": "[sortContacts(CONTACTS, 'company').map((c) => c.id), CONTACTS[0].id]",
+      "expect": [
+        [
+          2,
+          5,
+          4,
+          1,
+          3
+        ],
+        1
+      ]
+    },
+    {
+      "name": "Company counts",
+      "kind": "value",
+      "expr": "companyCounts(CONTACTS)",
+      "expect": {
+        "Northwind": 2,
+        "Contoso": 2,
+        "Fabrikam": 1
+      }
+    }
+  ]
+}

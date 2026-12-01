@@ -1,0 +1,333 @@
+{
+  "number": 40,
+  "openingQuestion": "Before writing any code for a library app, someone has to decide what a book, a member and a loan look like. How do you model real-world information well?",
+  "objective": "Model real-world entities as objects and collections, choose property names and types, link records by id, write factory and validation functions, and derive values instead of storing duplicates.",
+  "prerequisites": [
+    "lesson-036",
+    "lesson-037",
+    "lesson-038",
+    "lesson-039"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "objects",
+    "data-modeling"
+  ],
+  "starter": {
+    "code": "const members = [{ id: \"m1\", name: \"Ada\" }];\nconst books = [{ id: \"b1\", title: \"Dune\" }];\nconst loans = [{ bookId: \"b1\", memberId: \"m1\", due: \"2026-12-10\" }];\nconst loan = loans[0];\nconst who = members.find((m) => m.id === loan.memberId);\nconsole.log(`${who.name} has book ${loan.bookId}`);\n",
+    "note": "Records are linked by id, like rows in a database."
+  },
+  "beginner": [
+    "Start by listing the **entities** (things) in the problem, such as Book, Member and Loan, and the **properties** each one needs.",
+    "Pick clear names and consistent types: `price` is always a number, `dueDate` always an ISO date string, `tags` always an array.",
+    "Link records by **id** instead of copying data: a loan stores `memberId`, not the member's name, so a name change is made in one place.",
+    "Do not store what you can calculate: store `quantity` and `unitPrice`, and **derive** `lineTotal` with a function."
+  ],
+  "professional": [
+    "Factory functions (`createBook(input)`) centralise defaults and validation, so every object of a kind has the same shape. Classes (Lesson 61+) offer the same with methods attached.",
+    "Normalise data that is shared: an `byId` object or Map of records plus arrays of ids avoids duplicated nested copies that drift out of sync.",
+    "Model states explicitly: `status: \"active\" | \"returned\" | \"overdue\"` is clearer and safer than several booleans that can contradict each other.",
+    "Store money in integer cents and dates as ISO strings or timestamps in data; format them only for display."
+  ],
+  "definitions": [
+    {
+      "term": "Entity",
+      "definition": "A kind of thing in the problem, such as a book or a customer."
+    },
+    {
+      "term": "Data model",
+      "definition": "The set of entities, their properties and how they are linked."
+    },
+    {
+      "term": "Foreign key",
+      "definition": "A property that stores another record's id to link them."
+    },
+    {
+      "term": "Factory function",
+      "definition": "A function that creates objects with a consistent shape."
+    },
+    {
+      "term": "Derived value",
+      "definition": "A value calculated from stored data instead of stored itself."
+    }
+  ],
+  "visual": {
+    "object": "object-025",
+    "title": "Nested object explorer",
+    "caption": "Explore a modelled dataset path by path and see how records link through ids."
+  },
+  "prediction": {
+    "code": "const items = [{ qty: 2, price: 3, total: 6 }];\nitems[0].qty = 4;\nconsole.log(items[0].total, items[0].qty * items[0].price);\n",
+    "question": "What is printed?",
+    "options": [
+      "6 12",
+      "12 12",
+      "6 6",
+      "12 6"
+    ],
+    "answer": 0,
+    "explanation": "The stored total went stale; the derived value is correct. This is why totals should be calculated."
+  },
+  "debugging": "debug-040",
+  "scenario": {
+    "title": "Designing a clinic booking system",
+    "text": "Before building screens, a team models patients, practitioners and appointments as linked records with ids, decides that an appointment has one status field, and agrees that durations and totals are derived. Every later feature builds on this model.",
+    "code": "const appt = { id: \"a1\", patientId: \"p1\", status: \"booked\", start: \"2026-12-02T09:00\", mins: 30 };\nconsole.log(appt.status, appt.mins);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-040-1",
+      "typeLabel": "Concept",
+      "question": "Why does a loan store memberId instead of the member's name?",
+      "options": [
+        "Ids are shorter",
+        "So the member's details live in one place and stay correct",
+        "Names are not allowed",
+        "It is faster to print"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the main reason.",
+        "Correct.",
+        "They are.",
+        "Not the reason."
+      ]
+    },
+    {
+      "id": "q-040-2",
+      "typeLabel": "Concept",
+      "question": "Which value should be derived rather than stored?",
+      "options": [
+        "A product's name",
+        "An order's total",
+        "A customer's email",
+        "A book's title"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Stored.",
+        "Correct: it is calculated from the lines.",
+        "Stored.",
+        "Stored."
+      ]
+    },
+    {
+      "id": "q-040-3",
+      "typeLabel": "Identify the problem",
+      "question": "What is risky about this model?",
+      "options": [
+        "Nothing",
+        "The booleans can contradict each other",
+        "Too few properties",
+        "Ids are missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It can hold impossible states.",
+        "Correct: use one status field.",
+        "Not the issue.",
+        "Not the issue."
+      ],
+      "code": "{ isPaid: true, isRefunded: true, isPending: true }"
+    },
+    {
+      "id": "q-040-4",
+      "typeLabel": "Concept",
+      "question": "What does a factory function guarantee?",
+      "options": [
+        "Faster code",
+        "Every created object has the same shape, defaults and validation",
+        "Objects cannot change",
+        "Unique emails"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the goal.",
+        "Correct.",
+        "Not by itself.",
+        "Not by itself."
+      ]
+    },
+    {
+      "id": "q-040-5",
+      "typeLabel": "Concept",
+      "question": "How should money be stored to avoid rounding errors?",
+      "options": [
+        "As strings like \"$4.50\"",
+        "As integer cents",
+        "As floats only",
+        "As booleans"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Strings cannot be calculated with.",
+        "Correct.",
+        "Floats can drift.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-040-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which property name and type is best for when a loan is due?",
+      "options": [
+        "due: \"next Tuesday\"",
+        "dueDate: \"2026-12-10\"",
+        "d: 12",
+        "dueDateText: \"10/12\""
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not machine-readable.",
+        "Correct: clear name, sortable ISO format.",
+        "Unclear.",
+        "Ambiguous format."
+      ]
+    }
+  ],
+  "summary": [
+    "List entities and their properties first.",
+    "Link records by id; do not copy shared data.",
+    "Use factories for consistent shapes and validation.",
+    "Derive totals and statuses from stored facts."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-041",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "data modelling",
+      "prompt": "Context: I am learning data modelling in JavaScript.\nTask: Help me model a small library or booking system as entities, properties and id links, explaining each choice.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "data modelling drill",
+      "prompt": "Context: I have practised data modelling.\nTask: Show me five data models and ask me to spot duplicated or contradictory data.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "data modelling bug",
+      "prompt": "Context: My stored totals and statuses keep going out of date.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "data modelling practice",
+      "prompt": "Context: I finished the data modelling exercises.\nTask: Specify two small domains for me to model, with the queries the model must support.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "data modelling review",
+      "prompt": "Context: Here is my code that uses data modelling.\nTask: Review my data model for duplicated data, unclear names and values that should be derived.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-040",
+  "title": "Modeling real-world information",
+  "slug": "lesson-040-modeling-real-world-information",
+  "module": "M08",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Entities and links",
+      "explanation": "Loans link a member and a book by id.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada borrowed Emma"
+      ],
+      "mistakes": [
+        "Copying the member's name into every loan."
+      ],
+      "challenge": "Add a loan for Linus.",
+      "concepts": [
+        "data modeling",
+        "ids"
+      ],
+      "difficulty": "beginner",
+      "feature": "linking records",
+      "appType": "library",
+      "id": "ex-040-01",
+      "files": {
+        "js": "examples/ex-040-01-entities.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A factory with defaults and validation",
+      "explanation": "Every created object has the same shape.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Dune null [\"sci-fi\"]",
+        "id,title,author,year,tags"
+      ],
+      "mistakes": [
+        "Creating objects by hand with slightly different keys each time."
+      ],
+      "challenge": "Reject a year in the future.",
+      "concepts": [
+        "factory functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "factories",
+      "appType": "book catalogue",
+      "id": "ex-040-02",
+      "files": {
+        "js": "examples/ex-040-02-factory.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Derive, do not duplicate",
+      "explanation": "Line totals and the order total are calculated, never stored.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2100",
+        "25.50"
+      ],
+      "mistakes": [
+        "Storing a total that goes stale when a quantity changes."
+      ],
+      "challenge": "Add a 10% tax function.",
+      "concepts": [
+        "derived values",
+        "cents"
+      ],
+      "difficulty": "intermediate",
+      "feature": "derived data",
+      "appType": "invoicing",
+      "id": "ex-040-03",
+      "files": {
+        "js": "examples/ex-040-03-derived.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "One status instead of many booleans",
+      "explanation": "A single status cannot contradict itself.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[3]"
+      ],
+      "mistakes": [
+        "Using isActive, isReturned and isOverdue booleans that can all be true at once."
+      ],
+      "challenge": "Count active loans.",
+      "concepts": [
+        "status",
+        "ISO dates"
+      ],
+      "difficulty": "intermediate",
+      "feature": "modelling state",
+      "appType": "library loans",
+      "id": "ex-040-04",
+      "files": {
+        "js": "examples/ex-040-04-status-field.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-040-a",
+    "exercise-040-b",
+    "exercise-040-c"
+  ]
+}

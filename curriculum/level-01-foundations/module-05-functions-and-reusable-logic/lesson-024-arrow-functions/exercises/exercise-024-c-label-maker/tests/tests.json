@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-024-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the labels",
+      "kind": "output",
+      "expect": [
+        "Tea: $3.50 | Coffee: $4.00 | Juice: $2.75"
+      ]
+    },
+    {
+      "name": "toLabel works alone",
+      "kind": "value",
+      "expr": "toLabel({ name: \"Cake\", price: 5 })",
+      "expect": "Cake: $5.00"
+    },
+    {
+      "name": "Uses map",
+      "kind": "check",
+      "code": "return /\\.map\\(\\s*toLabel\\s*\\)/.test(__jspa.source)",
+      "expectText": "products.map(toLabel)"
+    }
+  ]
+}

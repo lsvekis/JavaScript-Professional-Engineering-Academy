@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-060-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Opens on click",
+      "kind": "output",
+      "expect": [
+        "false true Hide details"
+      ]
+    },
+    {
+      "name": "Closes again",
+      "kind": "value",
+      "expr": "(button.click(), [details.hidden, button.getAttribute(\"aria-expanded\"), button.textContent])",
+      "expect": [
+        true,
+        "false",
+        "Show details"
+      ]
+    }
+  ]
+}

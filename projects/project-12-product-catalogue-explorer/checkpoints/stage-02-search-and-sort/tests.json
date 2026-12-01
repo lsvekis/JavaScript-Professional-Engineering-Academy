@@ -1,0 +1,87 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "By category; all keeps everything",
+      "kind": "value",
+      "expr": "[byCategory(PRODUCTS, 'office').map((p) => p.id), byCategory(PRODUCTS, 'all').length]",
+      "expect": [
+        [
+          "p6",
+          "p7"
+        ],
+        8
+      ]
+    },
+    {
+      "name": "Up to a price, including the limit",
+      "kind": "value",
+      "expr": "upToPrice(PRODUCTS, 18).map((p) => p.id)",
+      "expect": [
+        "p5",
+        "p6",
+        "p8"
+      ]
+    },
+    {
+      "name": "No price limit",
+      "kind": "value",
+      "expr": "[upToPrice(PRODUCTS, null).length, upToPrice(PRODUCTS, undefined).length, upToPrice(PRODUCTS, 0).length]",
+      "expect": [
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "name": "In stock",
+      "kind": "value",
+      "expr": "inStock(PRODUCTS).map((p) => p.id)",
+      "expect": [
+        "p1",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ]
+    },
+    {
+      "name": "Search by name",
+      "kind": "value",
+      "expr": "[searchByName(PRODUCTS, 'LAMP').map((p) => p.id), searchByName(PRODUCTS, '').length]",
+      "expect": [
+        [
+          "p3"
+        ],
+        8
+      ]
+    },
+    {
+      "name": "Sort by price both ways",
+      "kind": "value",
+      "expr": "[sortProducts(PRODUCTS, 'price-asc')[0].id, sortProducts(PRODUCTS, 'price-desc')[0].id]",
+      "expect": [
+        "p6",
+        "p7"
+      ]
+    },
+    {
+      "name": "Sort by rating and name",
+      "kind": "value",
+      "expr": "[sortProducts(PRODUCTS, 'rating')[0].name, sortProducts(PRODUCTS, 'name')[0].name]",
+      "expect": [
+        "Wool Blanket",
+        "Camping Stove"
+      ]
+    },
+    {
+      "name": "Sorting does not change the data",
+      "kind": "value",
+      "expr": "(sortProducts(PRODUCTS, 'price-desc'), PRODUCTS[0].id)",
+      "expect": "p1"
+    }
+  ]
+}

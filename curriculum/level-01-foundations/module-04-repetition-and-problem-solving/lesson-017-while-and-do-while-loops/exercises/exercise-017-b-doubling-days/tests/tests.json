@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-017-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the result",
+      "kind": "output",
+      "expect": [
+        "5 days, 1600 followers"
+      ]
+    },
+    {
+      "name": "days is 5",
+      "kind": "value",
+      "expr": "days",
+      "expect": 5
+    },
+    {
+      "name": "Uses while",
+      "kind": "check",
+      "code": "return /while\\s*\\(/.test(__jspa.source)",
+      "expectText": "a while loop"
+    }
+  ]
+}

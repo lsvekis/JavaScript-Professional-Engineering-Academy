@@ -1,0 +1,85 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "100 °C is 212 °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(100)",
+      "expect": 212
+    },
+    {
+      "name": "32 °F is 0 °C",
+      "kind": "value",
+      "expr": "fahrenheitToCelsius(32)",
+      "expect": 0
+    },
+    {
+      "name": "0 °C is 273.15 K",
+      "kind": "value",
+      "expr": "celsiusToKelvin(0)",
+      "expect": 273.15
+    },
+    {
+      "name": "0 K is −273.15 °C",
+      "kind": "value",
+      "expr": "kelvinToCelsius(0)",
+      "expect": -273.15
+    },
+    {
+      "name": "−40 is the same in °C and °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(-40)",
+      "expect": -40,
+      "hidden": true
+    },
+    {
+      "name": "convert(100, 'C', 'F') is 212",
+      "kind": "value",
+      "expr": "convert(100, 'C', 'F')",
+      "expect": 212
+    },
+    {
+      "name": "convert(98.6, 'F', 'C') is 37",
+      "kind": "value",
+      "expr": "convert(98.6, 'F', 'C')",
+      "expect": 37
+    },
+    {
+      "name": "convert(300, 'K', 'F') rounds to 2 places",
+      "kind": "value",
+      "expr": "convert(300, 'K', 'F')",
+      "expect": 80.33
+    },
+    {
+      "name": "Converting to the same unit changes nothing",
+      "kind": "value",
+      "expr": "convert(12.5, 'C', 'C')",
+      "expect": 12.5
+    },
+    {
+      "name": "Unit symbols",
+      "kind": "value",
+      "expr": "[unitSymbol('C'), unitSymbol('F'), unitSymbol('K')]",
+      "expect": [
+        "°C",
+        "°F",
+        "K"
+      ]
+    },
+    {
+      "name": "Descriptions at the boundaries",
+      "kind": "value",
+      "expr": "[0, 9.9, 10, 19, 20, 30].map(describeTemperature)",
+      "expect": [
+        "Freezing",
+        "Cold",
+        "Mild",
+        "Mild",
+        "Warm",
+        "Hot"
+      ]
+    }
+  ]
+}

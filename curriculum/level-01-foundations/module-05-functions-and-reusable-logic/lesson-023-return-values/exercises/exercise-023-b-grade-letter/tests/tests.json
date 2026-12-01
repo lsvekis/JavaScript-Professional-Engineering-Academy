@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-023-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints A B C F",
+      "kind": "output",
+      "expect": [
+        "A B C F"
+      ]
+    },
+    {
+      "name": "Boundaries",
+      "kind": "value",
+      "expr": "[gradeFor(90), gradeFor(89), gradeFor(80), gradeFor(69)]",
+      "expect": [
+        "A",
+        "B",
+        "B",
+        "F"
+      ]
+    }
+  ]
+}

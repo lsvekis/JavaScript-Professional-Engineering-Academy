@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Shipping label",
+  "objective": "Combine values into a multi-line label with a template literal.",
+  "instructions": [
+    "Build one template literal called `label` that spans three lines.",
+    "Line 1: the customer name in capitals. Line 2: `12 Harbour Road, Port Elm`. Line 3: `Parcels: 2`.",
+    "Print label with one console.log.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Given constants",
+  "expectedOutput": "LEE WONG\n12 Harbour Road, Port Elm\nParcels: 2",
+  "hints": [
+    "A template literal can contain real line breaks.",
+    "You can call methods inside ${ }: ${customer.toUpperCase()}.",
+    "const label = `${customer.toUpperCase()}\n${street}, ${city}\nParcels: ${parcels}`;"
+  ],
+  "id": "exercise-007-c",
+  "dir": "exercises/exercise-007-c-shipping-label"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The total is out of date",
+  "objective": "Derive instead of storing a copy.",
+  "env": "dom",
+  "html": "<p id=\"total\"></p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 35",
+      "Total: 15",
+      "Total: undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "total was stored once and never updated when a price was added."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Remove the stored total and write `getTotal()` that computes it from `state.prices`; print `Total:` with its result.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "5, 10, then 20",
+  "expectedOutput": "Total: 35",
+  "hints": [
+    "The total can always be computed.",
+    "reduce adds up an array.",
+    "const getTotal = () => state.prices.reduce((a, b) => a + b, 0);"
+  ],
+  "id": "exercise-066-a",
+  "dir": "exercises/exercise-066-a-stale-total"
+}

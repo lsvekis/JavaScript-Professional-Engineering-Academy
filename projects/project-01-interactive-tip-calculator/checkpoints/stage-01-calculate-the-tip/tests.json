@@ -1,0 +1,25 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "calculateTip(80, 15) is 12",
+      "kind": "value",
+      "expr": "calculateTip(80, 15)",
+      "expect": 12
+    },
+    {
+      "name": "calculateTip rounds to cents",
+      "kind": "value",
+      "expr": "calculateTip(33.33, 18)",
+      "expect": 6
+    },
+    {
+      "name": "A 0% tip is 0",
+      "kind": "value",
+      "expr": "calculateTip(50, 0)",
+      "expect": 0,
+      "hidden": true
+    }
+  ]
+}

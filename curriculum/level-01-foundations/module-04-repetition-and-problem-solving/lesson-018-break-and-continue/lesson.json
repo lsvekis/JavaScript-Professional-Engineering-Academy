@@ -1,0 +1,330 @@
+{
+  "number": 18,
+  "openingQuestion": "You are searching 10,000 orders for one order number. Once you find it, should the loop keep checking the rest?",
+  "objective": "Use break to leave a loop early and continue to skip one iteration, and decide when a flag or condition is clearer.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-017"
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "loops",
+    "control-flow"
+  ],
+  "starter": {
+    "code": "const orders = [\"A10\", \"B22\", \"C31\", \"D45\"];\nfor (const id of orders) {\n  console.log(\"Checking\", id);\n  if (id === \"B22\") {\n    console.log(\"Found it\");\n    break;\n  }\n}\n",
+    "note": "Remove break and run again. Count how many orders are checked."
+  },
+  "beginner": [
+    "`break` stops the loop immediately. The program continues with the first line after the loop.",
+    "`continue` skips the rest of the current iteration and jumps to the next one. In a `for` loop the update still runs.",
+    "Use `break` when you have found what you need (a search) or when continuing would be wrong (an error). Use `continue` to skip items that do not apply, such as empty lines or cancelled orders.",
+    "Both only affect the innermost loop they are in."
+  ],
+  "professional": [
+    "Labels (`outer: for (...)`) let `break outer` or `continue outer` target an enclosing loop. They are legal but rare; extracting a function and using `return` is usually clearer.",
+    "With `while`, a `continue` placed before the counter update creates an infinite loop. Update the counter first, or use `for`.",
+    "Array methods such as `find`, `some` and `findIndex` stop early on their own and often replace a loop with break. `forEach` cannot be stopped with break.",
+    "Too many break/continue statements make control flow hard to follow. A guard-clause `continue` at the top of the body is a readable pattern; scattered breaks are not."
+  ],
+  "definitions": [
+    {
+      "term": "break",
+      "definition": "Leaves the current loop immediately."
+    },
+    {
+      "term": "continue",
+      "definition": "Skips the rest of the current iteration and moves to the next."
+    },
+    {
+      "term": "Early exit",
+      "definition": "Stopping a loop as soon as the answer is known."
+    },
+    {
+      "term": "Flag",
+      "definition": "A boolean variable that records whether something happened."
+    },
+    {
+      "term": "Guard clause",
+      "definition": "A check at the start of a block that skips or exits when the input does not apply."
+    }
+  ],
+  "visual": {
+    "object": "object-012",
+    "title": "Loop control tracker",
+    "caption": "Step through break and continue and see which lines are skipped."
+  },
+  "prediction": {
+    "code": "let s = \"\";\nfor (let i = 1; i <= 6; i++) {\n  if (i === 2) continue;\n  if (i === 5) break;\n  s += i;\n}\nconsole.log(s);\n",
+    "question": "What is printed?",
+    "options": [
+      "134",
+      "1346",
+      "13456",
+      "12345"
+    ],
+    "answer": 0,
+    "explanation": "2 is skipped, the loop stops at 5, so only 1, 3 and 4 are added."
+  },
+  "debugging": "debug-018",
+  "scenario": {
+    "title": "Finding a booking",
+    "text": "A help-desk tool searches today's bookings for a reference number. It stops at the match instead of scanning thousands of rows, and it skips cancelled bookings.",
+    "code": "const bookings = [\"R1\", \"R2\", \"R3\"];\nfor (const ref of bookings) {\n  if (ref === \"R2\") {\n    console.log(\"Found\", ref);\n    break;\n  }\n}\n"
+  },
+  "quiz": [
+    {
+      "id": "q-018-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "0 1 2",
+        "0 1",
+        "0 1 2 3",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The loop stops when i is 2.",
+        "Correct: break happens before 2 is printed.",
+        "break stops at 2.",
+        "0 and 1 print first."
+      ],
+      "code": "for (let i = 0; i < 4; i++) {\n  if (i === 2) break;\n  console.log(i);\n}"
+    },
+    {
+      "id": "q-018-2",
+      "typeLabel": "Concept",
+      "question": "What does continue do?",
+      "options": [
+        "Ends the loop",
+        "Skips to the next iteration",
+        "Restarts from the first iteration",
+        "Ends the program"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is break.",
+        "Correct.",
+        "The counter is not reset.",
+        "Only the iteration is skipped."
+      ]
+    },
+    {
+      "id": "q-018-3",
+      "typeLabel": "Predict the output",
+      "question": "How many lines are printed?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Odd numbers are skipped.",
+        "Correct: 0 and 2.",
+        "Only even numbers print.",
+        "Evens print."
+      ],
+      "code": "for (let i = 0; i < 4; i++) {\n  if (i % 2 === 1) continue;\n  console.log(i);\n}"
+    },
+    {
+      "id": "q-018-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this while loop never end?",
+      "options": [
+        "continue is not allowed in while",
+        "continue skips i++",
+        "The array is empty",
+        "while needs break"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is allowed.",
+        "Correct: i never increases after the skip.",
+        "The array has values.",
+        "A correct update is enough."
+      ],
+      "code": "let i = 0;\nwhile (i < 3) {\n  if (i === 1) continue;\n  i++;\n}"
+    },
+    {
+      "id": "q-018-5",
+      "typeLabel": "Concept",
+      "question": "Which loop does break leave when loops are nested?",
+      "options": [
+        "All loops",
+        "The innermost loop",
+        "The outermost loop",
+        "None"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only one loop.",
+        "Correct.",
+        "Only with a label.",
+        "It leaves one loop."
+      ]
+    },
+    {
+      "id": "q-018-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To skip invalid items, which is most readable?",
+      "options": [
+        "Wrap the whole body in a big if",
+        "A continue guard clause at the top",
+        "Use break",
+        "Copy the loop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Possible, but deeper nesting.",
+        "Correct.",
+        "break stops everything.",
+        "Duplication is worse."
+      ]
+    }
+  ],
+  "summary": [
+    "break leaves the loop.",
+    "continue skips to the next iteration.",
+    "Use break when the answer is found; continue for items that do not apply.",
+    "Make sure a while loop still updates its counter before a continue."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-019",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "break and continue",
+      "prompt": "Context: I am learning loop control.\nTask: Explain break and continue with a search and a filter example.\nConstraints: Beginner level.\nExpected behaviour: I can say which to use.\nTesting: Give me three situations to choose for."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Loop control drill",
+      "prompt": "Context: I know break and continue.\nTask: Ask me to predict five loops that use them.\nConstraints: Wait for answers.\nExpected behaviour: Include one nested loop.\nTesting: Explain any I miss with a trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Wrong match reported",
+      "prompt": "Context: My search loop reports the last match instead of the first.\nTask: Help me see why with questions.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest a log that shows each check."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Budget loops",
+      "prompt": "Context: I finished the budget cart exercise.\nTask: Create two exercises that need both continue and break.\nConstraints: Fictional data, exact output.\nExpected behaviour: Real shopping or booking contexts.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Control flow",
+      "prompt": "Context: My loop has four break statements.\nTask: Suggest a clearer structure.\nConstraints: Keep behaviour identical.\nExpected behaviour: At most one exit point.\nTesting: Explain the trade-offs."
+    }
+  ],
+  "id": "lesson-018",
+  "title": "Break and continue",
+  "slug": "lesson-018-break-and-continue",
+  "module": "M04",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "break ends a search",
+      "explanation": "Once the item is found there is no need to look further.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "First empty shelf: 1"
+      ],
+      "mistakes": [
+        "Forgetting break, which reports the last empty shelf (3) instead."
+      ],
+      "challenge": "Find the first shelf with fewer than 5 items.",
+      "concepts": [
+        "break"
+      ],
+      "difficulty": "beginner",
+      "feature": "break",
+      "appType": "inventory",
+      "id": "ex-018-01",
+      "files": {
+        "js": "examples/ex-018-01-break-search.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "continue skips items",
+      "explanation": "Cancelled orders are skipped without nesting the rest of the body.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Revenue: 35"
+      ],
+      "mistakes": [
+        "Using break instead of continue and stopping at the first cancelled order."
+      ],
+      "challenge": "Also skip orders with a total under 16.",
+      "concepts": [
+        "continue",
+        "guard clause"
+      ],
+      "difficulty": "intermediate",
+      "feature": "continue",
+      "appType": "sales report",
+      "id": "ex-018-02",
+      "files": {
+        "js": "examples/ex-018-02-continue-skip.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "continue in a counting loop",
+      "explanation": "The update i++ still runs after continue.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 3 5 7 9"
+      ],
+      "mistakes": [
+        "Thinking continue restarts the loop from the beginning."
+      ],
+      "challenge": "Skip multiples of 3 instead.",
+      "concepts": [
+        "continue",
+        "%"
+      ],
+      "difficulty": "beginner",
+      "feature": "loop control",
+      "appType": "console program",
+      "id": "ex-018-03",
+      "files": {
+        "js": "examples/ex-018-03-odd-numbers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A flag instead of break",
+      "explanation": "A condition in the loop header can replace break.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true at index 2"
+      ],
+      "mistakes": [
+        "Forgetting that i was incremented after the match."
+      ],
+      "challenge": "Rewrite with a for loop and break, then compare readability.",
+      "concepts": [
+        "flag"
+      ],
+      "difficulty": "intermediate",
+      "feature": "flag",
+      "appType": "weather",
+      "id": "ex-018-04",
+      "files": {
+        "js": "examples/ex-018-04-flag-alternative.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-018-a",
+    "exercise-018-b",
+    "exercise-018-c"
+  ]
+}

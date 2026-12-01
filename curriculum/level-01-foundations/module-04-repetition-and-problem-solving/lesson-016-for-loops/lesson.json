@@ -1,0 +1,346 @@
+{
+  "number": 16,
+  "openingQuestion": "A receipt prints one line for each of 40 items. Would you write console.log 40 times?",
+  "objective": "Write for loops with a start, condition and update, count up and down, step by more than one, and loop over the indexes of a string or array.",
+  "prerequisites": [
+    "lesson-013",
+    "lesson-015"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "loops",
+    "for-loop"
+  ],
+  "starter": {
+    "code": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Item\", i);\n}\nconsole.log(\"Done\");\n",
+    "note": "Change 3 to 5 and run again. The loop body is written once and runs as many times as the condition allows."
+  },
+  "beginner": [
+    "A **loop** repeats a block of code. A `for` loop has three parts inside its brackets, separated by semicolons: a **start** (`let i = 1`), a **condition** (`i <= 3`) and an **update** (`i++`).",
+    "Before every pass JavaScript checks the condition. If it is true the body runs, then the update runs. When the condition becomes false the loop ends and the program continues after the closing brace.",
+    "`i` is the **loop counter**. It is a normal variable, so the body can use it: print it, multiply it, or use it as an index such as `items[i]`.",
+    "Arrays and strings start at index 0, so a loop over them usually reads `for (let i = 0; i < items.length; i++)`. Use `<`, not `<=`, or you will read one position past the end."
+  ],
+  "professional": [
+    "Each pass of a `for` loop with `let` gets a fresh binding of the counter, which is why closures created inside the loop capture the value of that pass. With `var` all closures share one variable.",
+    "The three clauses are all optional: `for (;;)` is an infinite loop. Keep the counter's update in the header rather than the body so the loop's shape is visible at a glance.",
+    "For reading every element, `for...of` (`for (const item of items)`) is clearer and avoids index errors. Use an index loop when you need the position, a custom step, or to walk backwards.",
+    "Cache nothing manually for performance: modern engines optimise `i < arr.length`. Readability and correct boundaries matter far more than micro-optimisation."
+  ],
+  "definitions": [
+    {
+      "term": "Loop",
+      "definition": "Code that repeats a block while a condition stays true."
+    },
+    {
+      "term": "Iteration",
+      "definition": "One pass through the body of a loop."
+    },
+    {
+      "term": "Loop counter",
+      "definition": "The variable, often i, that changes each iteration and controls when the loop stops."
+    },
+    {
+      "term": "Increment (i++)",
+      "definition": "Adds one to a variable."
+    },
+    {
+      "term": "for...of",
+      "definition": "A loop that gives each element of an array or string in turn."
+    }
+  ],
+  "visual": {
+    "object": "object-011",
+    "title": "For-loop explorer",
+    "caption": "Set the start, condition and step, then watch each check of the condition and each value of the counter."
+  },
+  "prediction": {
+    "code": "let out = \"\";\nfor (let i = 0; i < 4; i += 2) {\n  out += i;\n}\nconsole.log(out);\n",
+    "question": "What is printed?",
+    "options": [
+      "02",
+      "0246",
+      "024",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "i is 0, then 2; at 4 the condition is false. out is a string, so the digits join: \"02\"."
+  },
+  "debugging": "debug-016",
+  "scenario": {
+    "title": "Printing a receipt",
+    "text": "A point-of-sale screen prints one line per cart item and a total. The number of items changes with every customer, so the code must loop over the array instead of printing fixed lines.",
+    "code": "const cart = [\"Tea\", \"Scone\"];\nfor (let i = 0; i < cart.length; i++) {\n  console.log(`${i + 1}. ${cart[i]}`);\n}\n"
+  },
+  "quiz": [
+    {
+      "id": "q-016-1",
+      "typeLabel": "Predict the output",
+      "question": "How many lines are printed?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "i takes three values.",
+        "Correct: 0, 1 and 2.",
+        "The condition is < 3.",
+        "The condition starts true."
+      ],
+      "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}"
+    },
+    {
+      "id": "q-016-2",
+      "typeLabel": "Concept",
+      "question": "Which part of a for loop runs after every iteration?",
+      "options": [
+        "The start",
+        "The condition",
+        "The update",
+        "None of them"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The start runs once.",
+        "The condition runs before each iteration.",
+        "Correct.",
+        "The update runs after each pass."
+      ]
+    },
+    {
+      "id": "q-016-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print undefined at the end?",
+      "options": [
+        "for loops cannot read arrays",
+        "<= reads one index past the end",
+        "i should start at 1",
+        "The array is empty"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They can.",
+        "Correct.",
+        "Starting at 1 would skip the first item.",
+        "It has two items."
+      ],
+      "code": "const a = [\"x\", \"y\"];\nfor (let i = 0; i <= a.length; i++) console.log(a[i]);"
+    },
+    {
+      "id": "q-016-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed last?",
+      "options": [
+        "10",
+        "8",
+        "6",
+        "12"
+      ],
+      "answer": 1,
+      "explanations": [
+        "10 is not < 10.",
+        "Correct: 0, 2, 4, 6, 8.",
+        "The loop continues past 6.",
+        "The loop stops before 10."
+      ],
+      "code": "for (let i = 0; i < 10; i += 2) console.log(i);"
+    },
+    {
+      "id": "q-016-5",
+      "typeLabel": "Concept",
+      "question": "Which loop gives each value of an array directly?",
+      "options": [
+        "for...in",
+        "for...of",
+        "do...while",
+        "if"
+      ],
+      "answer": 1,
+      "explanations": [
+        "for...in gives keys.",
+        "Correct.",
+        "That is a different loop.",
+        "if is not a loop."
+      ]
+    },
+    {
+      "id": "q-016-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To print five items, which is better?",
+      "options": [
+        "Five console.log lines",
+        "One console.log inside a loop",
+        "They are identical in every way",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That breaks when the list changes.",
+        "Correct: it adapts to any length.",
+        "The loop adapts to the data.",
+        "The loop is the right tool."
+      ]
+    }
+  ],
+  "summary": [
+    "A for loop has start; condition; update.",
+    "The condition is checked before every iteration.",
+    "Arrays run from index 0 to length - 1, so use <.",
+    "for...of gives each value when the index is not needed."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-017",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "for loops",
+      "prompt": "Context: I am learning for loops.\nTask: Explain start, condition and update with a step-by-step trace of a loop from 1 to 3.\nConstraints: Beginner level.\nExpected behaviour: I can trace a loop on paper.\nTesting: Give me three loops to trace."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Loop tracing drill",
+      "prompt": "Context: I know the three parts of a for loop.\nTask: Show me six short loops and ask how many times each runs and what it prints.\nConstraints: Wait for my answers.\nExpected behaviour: Include counting down and steps of 2 or 5.\nTesting: Explain any I miss with a trace table."
+    },
+    {
+      "category": "Debugging",
+      "title": "Undefined at the end",
+      "prompt": "Context: My loop prints undefined after the last item.\nTask: Help me find the boundary mistake with questions.\nConstraints: No direct answer at first.\nExpected behaviour: I fix it myself.\nTesting: Suggest a console.log that reveals the index."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Loop practice",
+      "prompt": "Context: I finished the order total exercise.\nTask: Create three loop exercises with shopping data.\nConstraints: Fictional data, exact output.\nExpected behaviour: One counts down, one steps by 5, one totals an array.\nTesting: Include solutions in a hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Repeated lines",
+      "prompt": "Context: My program repeats console.log ten times with small changes.\nTask: Show me how to replace them with a loop.\nConstraints: Keep output identical.\nExpected behaviour: Only one console.log remains.\nTesting: Explain the counter values."
+    }
+  ],
+  "id": "lesson-016",
+  "title": "For loops",
+  "slug": "lesson-016-for-loops",
+  "module": "M04",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Counting up",
+      "explanation": "The counter starts at 1 and increases until the condition is false.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "mistakes": [
+        "Writing commas instead of semicolons between the three parts."
+      ],
+      "challenge": "Print the numbers 1 to 10.",
+      "concepts": [
+        "for loop"
+      ],
+      "difficulty": "beginner",
+      "feature": "for loop",
+      "appType": "console program",
+      "id": "ex-016-01",
+      "files": {
+        "js": "examples/ex-016-01-count-up.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Counting down and stepping",
+      "explanation": "The update can subtract, or add more than one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "T-minus 3",
+        "T-minus 2",
+        "T-minus 1",
+        "0",
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "mistakes": [
+        "Counting down with i++, which never makes i >= 1 false."
+      ],
+      "challenge": "Print the even numbers from 10 down to 0.",
+      "concepts": [
+        "for loop",
+        "step"
+      ],
+      "difficulty": "beginner",
+      "feature": "loop update",
+      "appType": "timer",
+      "id": "ex-016-02",
+      "files": {
+        "js": "examples/ex-016-02-count-down-step.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Looping over an array by index",
+      "explanation": "Indexes run from 0 to length - 1.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1. Pen",
+        "2. Notebook",
+        "3. Bag"
+      ],
+      "mistakes": [
+        "Using i <= items.length, which reads items[3] as undefined."
+      ],
+      "challenge": "Add a fourth item and check that the loop still works without changes.",
+      "concepts": [
+        "arrays",
+        "index"
+      ],
+      "difficulty": "beginner",
+      "feature": "array iteration",
+      "appType": "shopping list",
+      "id": "ex-016-03",
+      "files": {
+        "js": "examples/ex-016-03-loop-array.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "for...of for each value",
+      "explanation": "When you need values rather than positions, for...of is shorter.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Total: 19.75",
+        "J",
+        "S"
+      ],
+      "mistakes": [
+        "Using for...in on arrays, which gives index strings, not values."
+      ],
+      "challenge": "Count how many prices are above 4.",
+      "concepts": [
+        "for...of",
+        "accumulator"
+      ],
+      "difficulty": "intermediate",
+      "feature": "for...of",
+      "appType": "checkout",
+      "id": "ex-016-04",
+      "files": {
+        "js": "examples/ex-016-04-for-of.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-016-a",
+    "exercise-016-b",
+    "exercise-016-c"
+  ]
+}

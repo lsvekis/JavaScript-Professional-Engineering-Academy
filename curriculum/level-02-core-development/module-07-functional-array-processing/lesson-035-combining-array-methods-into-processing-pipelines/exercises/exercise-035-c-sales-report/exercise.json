@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Regional sales report",
+  "objective": "Combine several pipelines into a small report.",
+  "instructions": [
+    "Ignore rows with 0 units.",
+    "Write `revenueByRegion(rows)` returning `{ North: 270, South: 240, East: 240 }` (filter + reduce).",
+    "Write `bestRegion(rows)` returning the region with the highest revenue (`North`).",
+    "Print `North 270 | South 240 | East 240` and `Best: North`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five rows",
+  "expectedOutput": "North 270 | South 240 | East 240\nBest: North",
+  "hints": [
+    "Revenue of a row is units × price.",
+    "Use Object.entries on the totals object, then map to \"Region value\" strings.",
+    "bestRegion: sort the entries by value descending and take [0][0]."
+  ],
+  "id": "exercise-035-c",
+  "dir": "exercises/exercise-035-c-sales-report"
+}

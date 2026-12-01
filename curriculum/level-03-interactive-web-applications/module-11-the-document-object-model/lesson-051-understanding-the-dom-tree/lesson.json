@@ -1,0 +1,347 @@
+{
+  "number": 51,
+  "openingQuestion": "A web page looks like text and boxes, but JavaScript sees something else. What does a page look like to your code?",
+  "objective": "Describe the DOM as a tree of nodes, move between parents, children and siblings, and tell element nodes from text nodes.",
+  "prerequisites": [
+    "lesson-038",
+    "lesson-001"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "dom",
+    "dom-tree"
+  ],
+  "starter": {
+    "code": "const menu = document.getElementById(\"menu\");\nconsole.log(menu.tagName, menu.children.length);\nconsole.log(menu.firstElementChild.textContent);\n",
+    "note": "The HTML panel holds a list. JavaScript reads it as objects: the list element, its children and their text.",
+    "html": "<ul id=\"menu\">\n  <li>Home</li>\n  <li>Shop</li>\n  <li>Contact</li>\n</ul>\n",
+    "env": "dom"
+  },
+  "beginner": [
+    "When a browser loads HTML it builds the **DOM** (Document Object Model): one JavaScript object for every element and piece of text, arranged as a **tree**.",
+    "`document` is the root object. `document.body` is the `<body>` element, and every tag inside it is a **node** in the tree.",
+    "An element's **children** are the elements directly inside it. Its **parent** is the element that contains it, and elements side by side are **siblings**.",
+    "Text inside a tag is a separate **text node**. Properties like `children` and `firstElementChild` skip text nodes; `childNodes` includes them."
+  ],
+  "professional": [
+    "Nodes have a `nodeType`: 1 for elements, 3 for text, 8 for comments. `Element` extends `Node`, so elements get extra APIs such as `classList` and `querySelector`.",
+    "Whitespace between tags becomes text nodes. That is why `firstChild` is often an empty-looking text node while `firstElementChild` is the tag you expect.",
+    "`children` is a live `HTMLCollection` that updates as the DOM changes; `querySelectorAll` (next lesson) returns a static `NodeList` snapshot.",
+    "The DOM is not the HTML source: the browser fixes invalid markup, and scripts change the tree after loading. DevTools' Elements panel shows the live DOM, not the original file."
+  ],
+  "definitions": [
+    {
+      "term": "DOM",
+      "definition": "The Document Object Model: the browser's tree of objects representing a page."
+    },
+    {
+      "term": "Node",
+      "definition": "Any item in the DOM tree: an element, a text node or a comment."
+    },
+    {
+      "term": "Element",
+      "definition": "A node created from an HTML tag, such as a p or li element."
+    },
+    {
+      "term": "Text node",
+      "definition": "A node holding the text between tags, including whitespace."
+    },
+    {
+      "term": "Parent, child and sibling",
+      "definition": "Relationships in the DOM tree: the container, the elements directly inside, and elements at the same level."
+    }
+  ],
+  "visual": {
+    "object": "object-036",
+    "title": "DOM tree inspector",
+    "caption": "Type HTML and see the tree the browser builds: elements, text nodes and attributes, level by level."
+  },
+  "prediction": {
+    "code": "// HTML: <ul id=\"u\">\n//   <li>A</li>\n// </ul>\nconst u = document.getElementById(\"u\");\nconsole.log(u.childNodes.length, u.children.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1",
+      "3 1",
+      "2 1",
+      "3 3"
+    ],
+    "answer": 1,
+    "explanation": "The whitespace before and after the li becomes two text nodes, so childNodes has 3 nodes but children has 1 element."
+  },
+  "debugging": "debug-051",
+  "scenario": {
+    "title": "Reading a page before changing it",
+    "text": "A help widget needs the page's headings to build a table of contents. It walks the DOM tree from the main element and collects every h2, without the page author adding anything special.",
+    "code": "// In a page: [...document.querySelector(\"main\").children]\n//   .filter((el) => el.tagName === \"H2\")\n//   .map((h) => h.textContent)\nconsole.log(\"Collect the h2 elements inside main\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-051-1",
+      "typeLabel": "Concept",
+      "question": "What is the DOM?",
+      "options": [
+        "The HTML file on disk",
+        "The browser's tree of objects representing the page",
+        "A CSS framework",
+        "The JavaScript console"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The DOM is built from it and can differ.",
+        "Correct.",
+        "Not related.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-051-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed for `<ul id=\"m\"><li>A</li><li>B</li></ul>`?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "There are two li elements.",
+        "There are children.",
+        "No whitespace between tags here, and children skips text anyway."
+      ],
+      "code": "console.log(document.getElementById(\"m\").children.length);"
+    },
+    {
+      "id": "q-051-3",
+      "typeLabel": "Concept",
+      "question": "Which property skips text nodes?",
+      "options": [
+        "childNodes",
+        "firstChild",
+        "children",
+        "nodeValue"
+      ],
+      "answer": 2,
+      "explanations": [
+        "It includes text nodes.",
+        "It can be a text node.",
+        "Correct.",
+        "That is a node's text value."
+      ]
+    },
+    {
+      "id": "q-051-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the label empty for `<ul>\\n  <li>Milk</li>\\n</ul>`?",
+      "options": [
+        "firstChild is the whitespace text node",
+        "li elements have no text",
+        "trim removes the text",
+        "ul has no children"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use firstElementChild.",
+        "It has text.",
+        "trim keeps Milk.",
+        "It has one."
+      ],
+      "code": "const label = document.querySelector(\"ul\").firstChild.textContent.trim();"
+    },
+    {
+      "id": "q-051-5",
+      "typeLabel": "Predict the output",
+      "question": "What does the tagName of a paragraph element print?",
+      "options": [
+        "p",
+        "P",
+        "<p>",
+        "paragraph"
+      ],
+      "answer": 1,
+      "explanations": [
+        "HTML tag names are upper case in tagName.",
+        "Correct.",
+        "Only the name.",
+        "It is the tag name."
+      ]
+    },
+    {
+      "id": "q-051-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To get the last item of a list element `list`, which is more robust?",
+      "options": [
+        "list.children[2]",
+        "list.lastElementChild",
+        "list.childNodes[2]",
+        "list.lastChild"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Breaks when the list changes length.",
+        "Correct.",
+        "May be a text node and fixed index.",
+        "May be a text node."
+      ]
+    }
+  ],
+  "summary": [
+    "The DOM is a tree of objects built from the page.",
+    "Elements have parents, children and siblings.",
+    "Text is stored in separate text nodes.",
+    "children and the *ElementChild properties skip text nodes."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-052",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "the DOM tree",
+      "prompt": "Context: I am learning the DOM tree in JavaScript.\nTask: Explain the DOM tree with a small HTML page, showing parents, children, siblings and text nodes.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "the DOM tree drill",
+      "prompt": "Context: I have practised the DOM tree.\nTask: Give me six small HTML snippets with DOM navigation code and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "the DOM tree bug",
+      "prompt": "Context: My code reads firstChild and gets an empty value instead of the element.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "the DOM tree practice",
+      "prompt": "Context: I finished the the DOM tree exercises.\nTask: Create three exercises that walk and summarise a DOM tree.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "the DOM tree review",
+      "prompt": "Context: Here is my code that uses the DOM tree.\nTask: Review my DOM navigation code and suggest more robust properties.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-051",
+  "title": "Understanding the DOM tree",
+  "slug": "lesson-051-understanding-the-dom-tree",
+  "module": "M11",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Children of an element",
+      "explanation": "children lists the elements directly inside another element.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "UL 3",
+        "Home Contact"
+      ],
+      "mistakes": [
+        "Expecting tagName in lower case; HTML element names are reported in upper case."
+      ],
+      "challenge": "Add a fourth item to the HTML and run again.",
+      "concepts": [
+        "DOM tree",
+        "children"
+      ],
+      "difficulty": "beginner",
+      "feature": "DOM navigation",
+      "appType": "site menu",
+      "env": "dom",
+      "browserApi": "Element.children",
+      "id": "ex-051-01",
+      "files": {
+        "js": "examples/ex-051-01-children.js",
+        "html": "examples/ex-051-01-children.html"
+      }
+    },
+    {
+      "title": "Parents and siblings",
+      "explanation": "Every element knows its parent and its neighbours.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ARTICLE",
+        "Release notes",
+        "null"
+      ],
+      "mistakes": [
+        "Expecting nextElementSibling to be an empty element; it is null when there is none."
+      ],
+      "challenge": "Log the article's parent tag too.",
+      "concepts": [
+        "parentElement",
+        "siblings"
+      ],
+      "difficulty": "beginner",
+      "feature": "DOM navigation",
+      "appType": "blog",
+      "env": "dom",
+      "browserApi": "Element.parentElement",
+      "id": "ex-051-02",
+      "files": {
+        "js": "examples/ex-051-02-relatives.js",
+        "html": "examples/ex-051-02-relatives.html"
+      }
+    },
+    {
+      "title": "Elements and text nodes",
+      "explanation": "childNodes includes text; children includes only elements.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 1",
+        "#text B #text"
+      ],
+      "mistakes": [
+        "Using childNodes[0] and getting a text node instead of the element you wanted."
+      ],
+      "challenge": "Remove the exclamation mark and predict both numbers.",
+      "concepts": [
+        "text nodes",
+        "nodeType"
+      ],
+      "difficulty": "intermediate",
+      "feature": "node types",
+      "appType": "rich text",
+      "env": "dom",
+      "browserApi": "Node.childNodes",
+      "id": "ex-051-03",
+      "files": {
+        "js": "examples/ex-051-03-text-nodes.js",
+        "html": "examples/ex-051-03-text-nodes.html"
+      }
+    },
+    {
+      "title": "How deep is an element?",
+      "explanation": "Walking up with parentElement until there is none measures depth.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "HTML",
+        "2",
+        "4"
+      ],
+      "mistakes": [
+        "Forgetting that html and body are part of the tree too."
+      ],
+      "challenge": "Return the list of tag names on the way up instead of a number.",
+      "concepts": [
+        "tree",
+        "loops"
+      ],
+      "difficulty": "intermediate",
+      "feature": "tree walking",
+      "appType": "page outline",
+      "env": "dom",
+      "browserApi": "Element.parentElement",
+      "id": "ex-051-04",
+      "files": {
+        "js": "examples/ex-051-04-depth.js",
+        "html": "examples/ex-051-04-depth.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-051-a",
+    "exercise-051-b",
+    "exercise-051-c"
+  ]
+}

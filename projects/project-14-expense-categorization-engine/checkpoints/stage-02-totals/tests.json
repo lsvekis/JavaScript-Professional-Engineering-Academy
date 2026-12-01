@@ -1,0 +1,72 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Keyword rules ignore capitals",
+      "kind": "value",
+      "expr": "[categorize('FRESHMART GROCERY 112', RULES), categorize('Cafe Lumen', RULES), categorize('Bookshop on Elm', RULES)]",
+      "expect": [
+        "Groceries",
+        "Eating out",
+        "Uncategorised"
+      ]
+    },
+    {
+      "name": "The first matching rule wins",
+      "kind": "value",
+      "expr": "categorize('grocery cafe', [{ keyword: 'cafe', category: 'A' }, { keyword: 'grocery', category: 'B' }])",
+      "expect": "A"
+    },
+    {
+      "name": "categorizeAll adds categories without changing the originals",
+      "kind": "value",
+      "expr": "[categorizeAll(TRANSACTIONS, RULES).map((t) => t.category).slice(0, 3), 'category' in TRANSACTIONS[0]]",
+      "expect": [
+        [
+          "Groceries",
+          "Transport",
+          "Eating out"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "Totals by category",
+      "kind": "value",
+      "expr": "totalsByCategory(categorizeAll(TRANSACTIONS, RULES))",
+      "expect": {
+        "Groceries": 105.5,
+        "Transport": 98,
+        "Eating out": 11.25,
+        "Uncategorised": 35.99,
+        "Bills": 71.45
+      }
+    },
+    {
+      "name": "Monthly totals",
+      "kind": "value",
+      "expr": "monthlyTotals(TRANSACTIONS)",
+      "expect": {
+        "2026-09": 223.24,
+        "2026-10": 98.95
+      }
+    },
+    {
+      "name": "Top categories",
+      "kind": "value",
+      "expr": "topCategories({ a: 5, b: 20, c: 12 }, 2)",
+      "expect": [
+        {
+          "category": "b",
+          "total": 20
+        },
+        {
+          "category": "c",
+          "total": 12
+        }
+      ]
+    }
+  ]
+}

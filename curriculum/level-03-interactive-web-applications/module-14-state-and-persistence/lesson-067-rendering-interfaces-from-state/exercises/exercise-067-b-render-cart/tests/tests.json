@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-067-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2 Total: $75",
+      "kind": "output",
+      "expect": [
+        "2 Total: $75"
+      ]
+    },
+    {
+      "name": "Line totals",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\"#rows tr td:last-child\")].map((td) => td.textContent)",
+      "expect": [
+        "60",
+        "15"
+      ]
+    },
+    {
+      "name": "No innerHTML",
+      "kind": "check",
+      "code": "return !/innerHTML/.test(__jspa.source)",
+      "expectText": "no innerHTML"
+    }
+  ]
+}

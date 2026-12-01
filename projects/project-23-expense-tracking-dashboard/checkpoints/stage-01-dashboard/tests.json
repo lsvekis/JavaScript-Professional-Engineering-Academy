@@ -1,0 +1,54 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The table and dashboard render from state",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#rows tr').length === 4 && document.querySelector('#rows td').textContent === '2026-11-20' && document.querySelector('#total').textContent === '$187.50 spent' && document.querySelector('#bars li .bar').style.width === '100%'",
+      "expectText": "4 rows newest first, $187.50, Groceries bar 100%"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Total",
+      "kind": "value",
+      "expr": "[totalOf(SAMPLE_EXPENSES), totalOf([])]",
+      "expect": [
+        187.5,
+        0
+      ]
+    },
+    {
+      "name": "Category bars",
+      "kind": "value",
+      "expr": "categoryBars(SAMPLE_EXPENSES, BUDGETS).map((b) => [b.category, b.total, b.percent, b.over])",
+      "expect": [
+        [
+          "Groceries",
+          112.5,
+          100,
+          false
+        ],
+        [
+          "Transport",
+          45,
+          40,
+          false
+        ],
+        [
+          "Fun",
+          0,
+          0,
+          false
+        ],
+        [
+          "Bills",
+          30,
+          27,
+          false
+        ]
+      ]
+    }
+  ]
+}

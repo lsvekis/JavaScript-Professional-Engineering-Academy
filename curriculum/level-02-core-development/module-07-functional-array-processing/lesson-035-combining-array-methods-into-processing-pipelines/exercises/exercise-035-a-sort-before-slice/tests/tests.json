@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-035-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Bo and Di",
+      "kind": "output",
+      "expect": [
+        "[\"Bo\", \"Di\"]"
+      ]
+    },
+    {
+      "name": "sales keeps its order",
+      "kind": "value",
+      "expr": "sales[0].rep",
+      "expect": "Ada"
+    }
+  ]
+}

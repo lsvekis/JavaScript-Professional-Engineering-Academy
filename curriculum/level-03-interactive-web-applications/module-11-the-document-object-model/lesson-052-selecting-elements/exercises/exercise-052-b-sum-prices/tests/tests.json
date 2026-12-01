@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-052-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Sum: 35",
+      "kind": "output",
+      "expect": [
+        "Sum: 35"
+      ]
+    },
+    {
+      "name": "Uses querySelectorAll",
+      "kind": "check",
+      "code": "return /querySelectorAll\\(/.test(__jspa.source) && !/\\b35\\b/.test(__jspa.source)",
+      "expectText": "querySelectorAll, no typed total"
+    }
+  ]
+}

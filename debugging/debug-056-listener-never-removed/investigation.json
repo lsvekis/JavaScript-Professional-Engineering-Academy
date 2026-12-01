@@ -1,0 +1,29 @@
+{
+  "id": "debug-056",
+  "slug": "listener-never-removed",
+  "lesson": "lesson-056",
+  "level": 3,
+  "category": "Listener cleanup",
+  "title": "Pausing the game does not stop the keys",
+  "env": "dom",
+  "html": "<button id=\"pause\" type=\"button\">Pause</button>\n<p id=\"score\">0</p>\n",
+  "problem": "Pressing Space should add a point until Pause is clicked. After pausing, Space still adds points.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at the score after the pause.",
+    "Compare the function passed to addEventListener with the one passed to removeEventListener."
+  ],
+  "expected": "Score: 1",
+  "actual": "Score: 2",
+  "hints": [
+    "Are the two arrow functions the same function?",
+    "Two functions with identical code are still different objects.",
+    "Give the listener a name and pass that name to both calls."
+  ],
+  "rootCause": "removeEventListener received a new arrow function. It looks the same but is a different object, so nothing was removed.",
+  "prevention": [
+    "Keep a named reference to any listener you will remove.",
+    "Use { once: true } for one-shot handlers.",
+    "Use an AbortController signal to remove a group of listeners."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-046-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 35 5",
+      "kind": "output",
+      "expect": [
+        "35 5"
+      ]
+    },
+    {
+      "name": "price(100)",
+      "kind": "value",
+      "expr": "price(100)",
+      "expect": 85
+    }
+  ]
+}

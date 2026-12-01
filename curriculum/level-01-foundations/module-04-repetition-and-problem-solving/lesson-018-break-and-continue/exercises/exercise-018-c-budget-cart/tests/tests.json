@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-018-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the cart",
+      "kind": "output",
+      "expect": [
+        "Added: Lamp, Chair (total 70)"
+      ]
+    },
+    {
+      "name": "total is 70",
+      "kind": "value",
+      "expr": "total",
+      "expect": 70
+    },
+    {
+      "name": "Uses continue and break",
+      "kind": "check",
+      "code": "return /\\bcontinue\\b/.test(__jspa.source) && /\\bbreak\\b/.test(__jspa.source)",
+      "expectText": "continue and break"
+    }
+  ]
+}

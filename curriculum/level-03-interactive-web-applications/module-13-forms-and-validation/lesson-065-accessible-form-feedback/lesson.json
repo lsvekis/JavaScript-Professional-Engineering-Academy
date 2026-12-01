@@ -1,0 +1,342 @@
+{
+  "number": 65,
+  "openingQuestion": "A red border says \"something is wrong\" to some people. What about people who cannot see colour, or who use a screen reader?",
+  "objective": "Show validation feedback that everyone can perceive: visible text messages linked with aria-describedby, aria-invalid, focus management and live regions.",
+  "prerequisites": [
+    "lesson-064"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "forms",
+    "accessibility"
+  ],
+  "starter": {
+    "code": "const email = document.querySelector(\"#email\");\nconst error = document.querySelector(\"#email-error\");\nemail.setAttribute(\"aria-invalid\", \"true\");\nerror.textContent = \"Enter an email like name@example.com\";\nconsole.log(email.getAttribute(\"aria-describedby\"), error.textContent);\n",
+    "html": "<label for=\"email\">Email</label>\n<input id=\"email\" type=\"email\" aria-describedby=\"email-error\">\n<p id=\"email-error\" class=\"error\"></p>\n",
+    "note": "The message is real text, linked to the field with aria-describedby, and the field is marked aria-invalid. Screen readers read the message when the field is focused.",
+    "env": "dom"
+  },
+  "beginner": [
+    "Every field needs a visible **label** (`<label for=\"id\">`). Placeholders disappear when you type and are not labels.",
+    "Error messages must be **text**, not only colour. Put the message in an element near the field.",
+    "Link the message to the field with `aria-describedby=\"message-id\"` and set `aria-invalid=\"true\"` on the field, so screen readers announce both.",
+    "After a failed submit, move **focus** to the first invalid field (`field.focus()`) so keyboard and screen reader users land where the problem is."
+  ],
+  "professional": [
+    "Use a **live region** (`role=\"status\"` or `aria-live=\"polite\"`) for messages that appear without a page change, such as \"Saved\" or an error count. `role=\"alert\"` interrupts, so reserve it for urgent errors.",
+    "Live regions should exist in the page before their text changes; inserting a new region with text already inside is often not announced.",
+    "An error summary at the top of a long form, with links to each field, helps everyone; set focus on the summary after submission.",
+    "Remove `aria-invalid` and clear messages as soon as the value becomes valid, and avoid announcing errors on every keystroke while someone is still typing."
+  ],
+  "definitions": [
+    {
+      "term": "aria-describedby",
+      "definition": "An attribute that links an element to the ids of elements that describe it, such as an error message."
+    },
+    {
+      "term": "aria-invalid",
+      "definition": "An attribute telling assistive technology that a field's value is invalid."
+    },
+    {
+      "term": "Live region",
+      "definition": "An area marked with aria-live or role=\"status\" whose text changes are announced by screen readers."
+    },
+    {
+      "term": "Focus management",
+      "definition": "Moving keyboard focus deliberately, for example to the first invalid field."
+    },
+    {
+      "term": "Error summary",
+      "definition": "A list of all errors at the top of a form, usually with links to each field."
+    }
+  ],
+  "visual": {
+    "object": "object-054",
+    "title": "Accessible interaction laboratory",
+    "caption": "Submit a form with errors and see which attributes, messages, live announcements and focus changes a screen reader user would get."
+  },
+  "prediction": {
+    "code": "// HTML: <label for=\"q\">Search</label><input id=\"q\" aria-describedby=\"hint\"><p id=\"hint\">Try a city</p>\nconst q = document.getElementById(\"q\");\nconsole.log(q.labels[0].textContent, document.getElementById(q.getAttribute(\"aria-describedby\")).textContent);\n",
+    "question": "What is printed?",
+    "options": [
+      "Search Try a city",
+      "q hint",
+      "undefined Try a city",
+      "Search hint"
+    ],
+    "answer": 0,
+    "explanation": "labels holds the connected label and aria-describedby names the id of the hint element."
+  },
+  "debugging": "debug-065",
+  "scenario": {
+    "title": "Public service forms",
+    "text": "Government services are required to meet accessibility standards. Their forms show an error summary with links, inline messages connected by aria-describedby, and move focus to the summary after submission, so every visitor can complete them with a keyboard or screen reader.",
+    "code": "const checks = [\"labels\", \"text errors\", \"aria-describedby\", \"aria-invalid\", \"focus\", \"live status\"];\nconsole.log(checks.length + \" checks:\", checks.join(\", \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-065-1",
+      "typeLabel": "Concept",
+      "question": "Why is a red border alone not enough to show an error?",
+      "options": [
+        "Borders are slow",
+        "Some people cannot perceive colour and screen readers do not announce it",
+        "Red is not allowed",
+        "Browsers remove borders"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not related.",
+        "Correct.",
+        "It is allowed.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-065-2",
+      "typeLabel": "Concept",
+      "question": "What does aria-describedby do?",
+      "options": [
+        "Hides an element",
+        "Links a field to the element(s) that describe it",
+        "Validates a field",
+        "Sets a placeholder"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not related.",
+        "Correct.",
+        "It does not validate.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-065-3",
+      "typeLabel": "Concept",
+      "question": "Where should focus go after a failed submit?",
+      "options": [
+        "Stay on the button",
+        "The first invalid field or an error summary",
+        "The page title",
+        "The browser address bar"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaves people searching.",
+        "Correct.",
+        "Not helpful.",
+        "Not reachable."
+      ]
+    },
+    {
+      "id": "q-065-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the Saved message not announced by screen readers?",
+      "options": [
+        "The live region is created at the same moment as its text",
+        "textContent is wrong",
+        "status must be a div",
+        "Messages cannot be announced"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: create the region empty first, then change its text.",
+        "It is fine.",
+        "Any element can have the role.",
+        "They can."
+      ],
+      "code": "const p = document.createElement(\"p\");\np.setAttribute(\"role\", \"status\");\np.textContent = \"Saved\";\ndocument.body.append(p);"
+    },
+    {
+      "id": "q-065-5",
+      "typeLabel": "Concept",
+      "question": "Is a placeholder a substitute for a label?",
+      "options": [
+        "Yes",
+        "No, it disappears when typing and is not reliably announced",
+        "Only for emails",
+        "Only on mobile"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is not.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-065-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is better for announcing an urgent payment failure?",
+      "options": [
+        "role=\"alert\"",
+        "A console.log",
+        "A colour change",
+        "A title change"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: alert is announced immediately.",
+        "Not visible to users.",
+        "Not perceivable by everyone.",
+        "Easy to miss."
+      ]
+    }
+  ],
+  "summary": [
+    "Errors must be text, not only colour.",
+    "Link messages with aria-describedby and mark fields with aria-invalid.",
+    "Move focus to the first problem or an error summary.",
+    "Use live regions that already exist for dynamic messages."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-066",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "accessible form feedback",
+      "prompt": "Context: I am learning accessible form feedback in JavaScript.\nTask: Explain labels, aria-describedby, aria-invalid, focus management and live regions for form errors.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "accessible form feedback drill",
+      "prompt": "Context: I have practised accessible form feedback.\nTask: Give me six small form snippets and ask what a screen reader user would hear or where focus ends up.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "accessible form feedback bug",
+      "prompt": "Context: Screen reader users say they cannot tell which field is wrong.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "accessible form feedback practice",
+      "prompt": "Context: I finished the accessible form feedback exercises.\nTask: Create three exercises that add accessible feedback to a form.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "accessible form feedback review",
+      "prompt": "Context: Here is my code that uses accessible form feedback.\nTask: Review my form for missing labels, colour-only errors and lost focus.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-065",
+  "title": "Accessible form feedback",
+  "slug": "lesson-065-accessible-form-feedback",
+  "module": "M13",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A linked error message",
+      "explanation": "One function sets the text, aria-invalid and the link together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true Enter your name",
+        "null \"\""
+      ],
+      "mistakes": [
+        "Showing a red border without any text."
+      ],
+      "challenge": "Add a class to the field for styling as well.",
+      "concepts": [
+        "aria-describedby",
+        "aria-invalid"
+      ],
+      "difficulty": "beginner",
+      "feature": "accessible feedback",
+      "appType": "sign-up form",
+      "env": "dom",
+      "browserApi": "aria-invalid",
+      "id": "ex-065-01",
+      "files": {
+        "js": "examples/ex-065-01-show-error.js",
+        "html": "examples/ex-065-01-show-error.html",
+        "css": "examples/ex-065-01-show-error.css"
+      }
+    },
+    {
+      "title": "Focus the first problem",
+      "explanation": "After a failed submit, focus moves to the first invalid field.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 problem(s); focus on phone"
+      ],
+      "mistakes": [
+        "Leaving focus on the submit button so keyboard users must hunt for the error."
+      ],
+      "challenge": "Also focus the field when its error message is clicked.",
+      "concepts": [
+        "focus",
+        "activeElement"
+      ],
+      "difficulty": "intermediate",
+      "feature": "accessible feedback",
+      "appType": "contact form",
+      "env": "dom",
+      "browserApi": "HTMLElement.focus",
+      "id": "ex-065-02",
+      "files": {
+        "js": "examples/ex-065-02-focus-first.js",
+        "html": "examples/ex-065-02-focus-first.html"
+      }
+    },
+    {
+      "title": "Announcing results",
+      "explanation": "A status region that already exists announces new text politely.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "status Saved “lamp”"
+      ],
+      "mistakes": [
+        "Creating the live region at the same moment as its message, so it is not announced."
+      ],
+      "challenge": "Clear the status message after 3 seconds.",
+      "concepts": [
+        "live regions",
+        "role=status"
+      ],
+      "difficulty": "intermediate",
+      "feature": "accessible feedback",
+      "appType": "settings page",
+      "env": "dom",
+      "browserApi": "ARIA role=status",
+      "id": "ex-065-03",
+      "files": {
+        "js": "examples/ex-065-03-live-status.js",
+        "html": "examples/ex-065-03-live-status.html"
+      }
+    },
+    {
+      "title": "An error summary",
+      "explanation": "A summary lists every error and links to each field.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false summary",
+        "#u #e"
+      ],
+      "mistakes": [
+        "Listing errors without links, so people must find each field themselves."
+      ],
+      "challenge": "Build the errors list from the form's validity instead of by hand.",
+      "concepts": [
+        "error summary",
+        "focus"
+      ],
+      "difficulty": "advanced",
+      "feature": "accessible feedback",
+      "appType": "long application form",
+      "env": "dom",
+      "browserApi": "HTMLElement.focus",
+      "id": "ex-065-04",
+      "files": {
+        "js": "examples/ex-065-04-summary.js",
+        "html": "examples/ex-065-04-summary.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-065-a",
+    "exercise-065-b",
+    "exercise-065-c"
+  ]
+}

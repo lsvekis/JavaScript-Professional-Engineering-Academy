@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-062-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Shows matching fruit",
+      "kind": "output",
+      "expect": [
+        "Apple, Apricot"
+      ]
+    },
+    {
+      "name": "Empty filter shows all",
+      "kind": "value",
+      "expr": "(filter.value = \"\", filter.dispatchEvent(new Event(\"input\")), items.filter((li) => !li.hidden).length)",
+      "expect": 4
+    }
+  ]
+}

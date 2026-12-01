@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Kanban Task Board</h1>
+    <form id="card-form" class="row" novalidate>
+      <div class="field" style="flex:1"><label for="card-title">New card</label><input id="card-title" autocomplete="off"></div>
+      <button type="submit">Add to To do</button>
+    </form>
+    <p id="announce" role="status" class="small"></p>
+    <div id="board" class="board"></div>
+  </main>
+  <script src="board.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "debug-048",
+  "slug": "all-buttons-same-index",
+  "lesson": "lesson-048",
+  "level": 2,
+  "category": "Closures",
+  "title": "Every tab opens the last panel",
+  "problem": "Three tab handlers are created in a loop. Clicking the first tab should open panel 0, but every handler opens panel 3, which does not exist.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Run each handler and compare the panel numbers.",
+    "Check how the loop variable is declared."
+  ],
+  "expected": "open 0, open 1, open 2",
+  "actual": "open 3, open 3, open 3",
+  "hints": [
+    "How many i variables exist with var?",
+    "All three closures capture the same i, which ends at 3.",
+    "Use let so each iteration has its own i."
+  ],
+  "rootCause": "var created a single function-scoped i shared by every closure; by the time the handlers ran, the loop had set it to 3.",
+  "prevention": [
+    "Use let in for loops.",
+    "Prefer forEach or map, which pass each value as a parameter.",
+    "Test handlers individually, not just the first."
+  ]
+}

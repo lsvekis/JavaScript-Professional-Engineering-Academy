@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The reducer changes the old state",
+  "objective": "Return new state instead of mutating.",
+  "env": "dom",
+  "html": "<p>Reducer</p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "1 2 false",
+      "2 2 true",
+      "1 1 true",
+      "2 1 false"
+    ],
+    "answer": 1,
+    "explanation": "push changes the original array and the same array is returned, so before and after are one object."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the reducer return a new array and leave the old one unchanged.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[\"tea\"] + mug",
+  "expectedOutput": "1 2 false",
+  "hints": [
+    "Do not call push on state.",
+    "Spread into a new array.",
+    "return [...state, action.item];"
+  ],
+  "id": "exercise-073-a",
+  "dir": "exercises/exercise-073-a-mutating-reducer"
+}

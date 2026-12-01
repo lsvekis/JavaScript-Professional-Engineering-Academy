@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-061-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the object",
+      "kind": "output",
+      "expect": [
+        "{\"user\":\"ada\",\"lang\":[\"js\",\"py\"]}"
+      ]
+    },
+    {
+      "name": "One checked value stays a string",
+      "kind": "value",
+      "expr": "(document.querySelectorAll('[name=\"lang\"]')[1].checked = false, formToObject(document.querySelector(\"#profile\")).lang)",
+      "expect": "js"
+    }
+  ]
+}

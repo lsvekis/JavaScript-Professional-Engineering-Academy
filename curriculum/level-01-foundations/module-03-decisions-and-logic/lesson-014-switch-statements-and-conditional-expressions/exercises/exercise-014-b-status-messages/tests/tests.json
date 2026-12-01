@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-014-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the delivered message",
+      "kind": "output",
+      "expect": [
+        "Delivered. Enjoy!"
+      ]
+    },
+    {
+      "name": "Uses switch with default",
+      "kind": "check",
+      "code": "return /switch\\s*\\(\\s*status\\s*\\)/.test(__jspa.source) && /default\\s*:/.test(__jspa.source)",
+      "expectText": "switch (status) with a default"
+    }
+  ]
+}

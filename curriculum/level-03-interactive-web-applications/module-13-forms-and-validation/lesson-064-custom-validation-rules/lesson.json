@@ -1,0 +1,342 @@
+{
+  "number": 64,
+  "openingQuestion": "The browser can check that a field is an email address. Can it check that two passwords match, or that a date is in the future?",
+  "objective": "Write custom validation as pure functions, connect them to fields with setCustomValidity, and validate rules that involve several fields.",
+  "prerequisites": [
+    "lesson-063",
+    "lesson-021"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "forms",
+    "custom-validation"
+  ],
+  "starter": {
+    "code": "function checkUsername(value) {\n  if (value.length < 3) return \"At least 3 characters\";\n  if (!/^[a-z0-9_]+$/.test(value)) return \"Only lower case letters, digits and _\";\n  return \"\";\n}\nfor (const v of [\"al\", \"Ada!\", \"ada_99\"]) console.log(JSON.stringify(v), \"->\", checkUsername(v) || \"OK\");\n",
+    "note": "A validator is an ordinary function: it takes a value and returns an error message, or an empty string when the value is fine. It is easy to test without any page."
+  },
+  "beginner": [
+    "Some rules are specific to your app: usernames must be lower case, passwords must match, the end date must be after the start date. You write those yourself.",
+    "Write each rule as a **validator function** that takes a value and returns an error message, or `\"\"` when it is valid.",
+    "`field.setCustomValidity(message)` tells the browser the field is invalid with that message. Passing `\"\"` marks it valid again.",
+    "Run validators on `input` (for live feedback) and again on `submit` (to block bad data)."
+  ],
+  "professional": [
+    "Keep validators pure (no DOM access) so you can unit test them, and reuse them on the server in Node.js.",
+    "`setCustomValidity` sticks until you clear it. Always call it on every check, with `\"\"` for success, or the field stays invalid forever.",
+    "Cross-field rules (confirm password, date ranges) belong to the form, not one field. Re-check the dependent field whenever either value changes.",
+    "Never trust client validation alone: requests can be made without your form. The server must apply the same rules."
+  ],
+  "definitions": [
+    {
+      "term": "Validator function",
+      "definition": "A function that takes a value and returns an error message, or an empty string when the value is valid."
+    },
+    {
+      "term": "setCustomValidity",
+      "definition": "A method that marks a field invalid with a custom message, or valid again with an empty string."
+    },
+    {
+      "term": "customError",
+      "definition": "The validity flag that is true while a custom message is set."
+    },
+    {
+      "term": "Cross-field validation",
+      "definition": "Rules that compare two or more fields, such as matching passwords."
+    },
+    {
+      "term": "Server-side validation",
+      "definition": "Checking data again on the server, because client checks can be bypassed."
+    }
+  ],
+  "visual": {
+    "object": "object-044",
+    "title": "Input validation laboratory",
+    "caption": "Write a validator, type values and watch the custom message, customError and the form's overall validity."
+  },
+  "prediction": {
+    "code": "// HTML: <input id=\"x\">\nconst x = document.getElementById(\"x\");\nx.setCustomValidity(\"Nope\");\nx.value = \"anything\";\nconsole.log(x.checkValidity());\nx.setCustomValidity(\"\");\nconsole.log(x.checkValidity());\n",
+    "question": "What is printed?",
+    "options": [
+      "true, true",
+      "false, true",
+      "false, false",
+      "true, false"
+    ],
+    "answer": 1,
+    "explanation": "A custom error stays until it is cleared with an empty string, whatever the value."
+  },
+  "debugging": "debug-064",
+  "scenario": {
+    "title": "Shared validation rules",
+    "text": "A booking company writes its validators once as pure functions in a shared module. The browser uses them for instant feedback; the Node.js server imports the same functions to reject bad requests, so the rules can never drift apart.",
+    "code": "const validateGuests = (n) => (n >= 1 && n <= 6 ? \"\" : \"1 to 6 guests\");\nconsole.log(\"browser:\", validateGuests(3) || \"OK\");\nconsole.log(\"server:\", validateGuests(9) || \"OK\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-064-1",
+      "typeLabel": "Concept",
+      "question": "What should a validator function return when the value is valid?",
+      "options": [
+        "true",
+        "An empty string",
+        "null always",
+        "The value"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The convention here is a message or empty string.",
+        "Correct.",
+        "Use \"\" to match setCustomValidity.",
+        "Not useful."
+      ]
+    },
+    {
+      "id": "q-064-2",
+      "typeLabel": "Concept",
+      "question": "What does setCustomValidity(\"\") do?",
+      "options": [
+        "Marks the field invalid",
+        "Clears the custom error so the field can be valid",
+        "Empties the field",
+        "Removes the field"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The opposite.",
+        "Correct.",
+        "It does not change value.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-064-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the field stay invalid after the person fixes it?",
+      "options": [
+        "The custom error is never cleared",
+        "length is wrong",
+        "setCustomValidity needs two arguments",
+        "input events do not fire"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "length is fine.",
+        "One argument.",
+        "They fire."
+      ],
+      "code": "if (v.length < 3) field.setCustomValidity(\"Too short\");"
+    },
+    {
+      "id": "q-064-4",
+      "typeLabel": "Concept",
+      "question": "Why re-check \"confirm password\" when the first password changes?",
+      "options": [
+        "It is required by HTML",
+        "The match depends on both fields",
+        "To clear the first field",
+        "It is not needed"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No such rule.",
+        "Correct.",
+        "No.",
+        "Otherwise the result goes stale."
+      ]
+    },
+    {
+      "id": "q-064-5",
+      "typeLabel": "Predict the output",
+      "question": "A validator returns \"\" for valid. What does checkName(\"Ada\") || \"OK\" give when Ada is valid?",
+      "options": [
+        "\"\"",
+        "\"OK\"",
+        "true",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "\"\" is falsy, so || picks OK.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-064-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Where should validation run for a payment form?",
+      "options": [
+        "Only in the browser",
+        "In the browser for feedback and on the server for safety",
+        "Only on the server",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Can be bypassed.",
+        "Correct.",
+        "Slow feedback.",
+        "Unsafe."
+      ]
+    }
+  ],
+  "summary": [
+    "Write app-specific rules as pure validator functions.",
+    "setCustomValidity connects a message to a field; clear it with \"\".",
+    "Re-check cross-field rules when any related field changes.",
+    "Validate again on the server."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-065",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "custom form validation",
+      "prompt": "Context: I am learning custom form validation in JavaScript.\nTask: Explain validator functions, setCustomValidity and cross-field rules with a small form.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "custom form validation drill",
+      "prompt": "Context: I have practised custom form validation.\nTask: Give me six validator functions with inputs and ask what each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "custom form validation bug",
+      "prompt": "Context: My field stays invalid even after I correct the value.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "custom form validation practice",
+      "prompt": "Context: I finished the custom form validation exercises.\nTask: Create three custom validation exercises, including one cross-field rule.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "custom form validation review",
+      "prompt": "Context: Here is my code that uses custom form validation.\nTask: Review my validation code for impure validators and errors that never clear.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-064",
+  "title": "Custom validation rules",
+  "slug": "lesson-064-custom-validation-rules",
+  "module": "M13",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Connecting a validator to a field",
+      "explanation": "setCustomValidity turns a message into the field's validity.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true Use 3+ lower case letters",
+        "false true"
+      ],
+      "mistakes": [
+        "Forgetting to call setCustomValidity(\"\") once the value is fixed."
+      ],
+      "challenge": "Also reject names that are already taken: [\"admin\", \"root\"].",
+      "concepts": [
+        "setCustomValidity",
+        "customError"
+      ],
+      "difficulty": "beginner",
+      "feature": "custom validation",
+      "appType": "sign-up form",
+      "env": "dom",
+      "browserApi": "HTMLInputElement.setCustomValidity",
+      "id": "ex-064-01",
+      "files": {
+        "js": "examples/ex-064-01-set-custom.js",
+        "html": "examples/ex-064-01-set-custom.html"
+      }
+    },
+    {
+      "title": "Matching passwords",
+      "explanation": "Re-check the confirmation when either field changes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "false Passwords do not match"
+      ],
+      "mistakes": [
+        "Only checking when the confirm field changes, so editing the first password leaves a stale result."
+      ],
+      "challenge": "Show the message in a paragraph under the field.",
+      "concepts": [
+        "cross-field",
+        "setCustomValidity"
+      ],
+      "difficulty": "intermediate",
+      "feature": "custom validation",
+      "appType": "account settings",
+      "env": "dom",
+      "browserApi": "HTMLInputElement.setCustomValidity",
+      "id": "ex-064-02",
+      "files": {
+        "js": "examples/ex-064-02-passwords.js",
+        "html": "examples/ex-064-02-passwords.html"
+      }
+    },
+    {
+      "title": "A table of rules",
+      "explanation": "Validators in an object make a form's rules easy to read and extend.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"end\":\"End must be on or after the start\"}",
+        "false"
+      ],
+      "mistakes": [
+        "Comparing dates as Date objects created from mismatched formats; ISO yyyy-mm-dd strings compare correctly as text."
+      ],
+      "challenge": "Add a rule that the start date must be in 2027.",
+      "concepts": [
+        "validation rules",
+        "FormData"
+      ],
+      "difficulty": "advanced",
+      "feature": "custom validation",
+      "appType": "event planner",
+      "env": "dom",
+      "browserApi": "FormData",
+      "id": "ex-064-03",
+      "files": {
+        "js": "examples/ex-064-03-rule-table.js",
+        "html": "examples/ex-064-03-rule-table.html"
+      }
+    },
+    {
+      "title": "Validators are easy to test",
+      "explanation": "Pure validators need no page to test.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "M5V 2T6 pass",
+        "m5v2t6 pass",
+        "12345 pass"
+      ],
+      "mistakes": [
+        "Mixing validation logic with DOM updates, which makes it hard to test."
+      ],
+      "challenge": "Add a case with a trailing space and decide what it should return.",
+      "concepts": [
+        "pure functions",
+        "testing"
+      ],
+      "difficulty": "intermediate",
+      "feature": "custom validation",
+      "appType": "address form",
+      "env": "dom",
+      "id": "ex-064-04",
+      "files": {
+        "js": "examples/ex-064-04-pure-tests.js",
+        "html": "examples/ex-064-04-pure-tests.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-064-a",
+    "exercise-064-b",
+    "exercise-064-c"
+  ]
+}

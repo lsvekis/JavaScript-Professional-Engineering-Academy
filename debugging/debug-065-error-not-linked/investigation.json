@@ -1,0 +1,29 @@
+{
+  "id": "debug-065",
+  "slug": "error-not-linked",
+  "lesson": "lesson-065",
+  "level": 3,
+  "category": "Accessibility",
+  "title": "The error is invisible to screen readers",
+  "env": "dom",
+  "html": "<label for=\"phone\">Phone</label>\n<input id=\"phone\">\n<p id=\"phone-msg\"></p>\n",
+  "problem": "Sighted users see \"Use digits only\", but screen reader users hear nothing about the error when they return to the field.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the field's aria-describedby and aria-invalid.",
+    "Ask how assistive technology finds the message."
+  ],
+  "expected": "phone-msg true Use digits only",
+  "actual": "null null Use digits only",
+  "hints": [
+    "The message is near the field visually, but is it connected?",
+    "Nothing links the paragraph to the input or marks the input invalid.",
+    "Add aria-describedby and aria-invalid."
+  ],
+  "rootCause": "The error was shown only visually (text placed nearby and a red border). Nothing connected it to the field, so assistive technology could not announce it.",
+  "prevention": [
+    "Link every message with aria-describedby.",
+    "Set aria-invalid while a field is invalid.",
+    "Test forms with a screen reader or an accessibility checker."
+  ]
+}

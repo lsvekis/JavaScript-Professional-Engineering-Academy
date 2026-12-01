@@ -1,0 +1,43 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The list is sorted, newest first",
+      "kind": "check",
+      "code": "return [...document.querySelectorAll('#note-list strong')].map((s) => s.textContent).join() === 'Shopping,Meeting,Ideas'",
+      "expectText": "Shopping, Meeting, Ideas"
+    },
+    {
+      "name": "The newest note is in the editor",
+      "kind": "check",
+      "code": "return document.querySelector('#title').value === 'Shopping' && document.querySelector('#words').textContent === '4 words'",
+      "expectText": "Shopping, 4 words"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Newest first, without changing the original",
+      "kind": "value",
+      "expr": "[sortNotes(SAMPLE_NOTES).map((n) => n.id), SAMPLE_NOTES[0].id]",
+      "expect": [
+        [
+          1,
+          3,
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "name": "Word counts",
+      "kind": "value",
+      "expr": "[wordCount('Milk, eggs and coffee'), wordCount('  one   two '), wordCount('   ')]",
+      "expect": [
+        4,
+        2,
+        0
+      ]
+    }
+  ]
+}

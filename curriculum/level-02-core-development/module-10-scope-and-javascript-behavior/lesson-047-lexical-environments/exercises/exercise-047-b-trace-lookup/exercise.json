@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Trace the lookup",
+  "objective": "Predict which variable each name refers to.",
+  "instructions": [
+    "Without changing a or b, set `result` to the value `a()` returns by calling it.",
+    "Before running, write down what you expect. Expected output: `global`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "global",
+  "hints": [
+    "Where is b written?",
+    "b's outer scope is the global scope.",
+    "const result = a();"
+  ],
+  "id": "exercise-047-b",
+  "dir": "exercises/exercise-047-b-trace-lookup"
+}

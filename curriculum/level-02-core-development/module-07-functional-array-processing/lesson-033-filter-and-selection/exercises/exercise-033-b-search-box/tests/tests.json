@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-033-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the matches",
+      "kind": "output",
+      "expect": [
+        "Emma, Middlemarch, Moby Dick"
+      ]
+    },
+    {
+      "name": "Uses filter",
+      "kind": "check",
+      "code": "return /\\.filter\\(/.test(__jspa.source)",
+      "expectText": "filter"
+    }
+  ]
+}

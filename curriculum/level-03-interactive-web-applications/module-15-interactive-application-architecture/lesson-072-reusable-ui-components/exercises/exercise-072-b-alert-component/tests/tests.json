@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-072-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 1 alert info",
+      "kind": "output",
+      "expect": [
+        "1 alert info"
+      ]
+    },
+    {
+      "name": "Has role status",
+      "kind": "value",
+      "expr": "Alert(\"x\").getAttribute(\"role\")",
+      "expect": "status"
+    },
+    {
+      "name": "No button unless dismissible",
+      "kind": "value",
+      "expr": "Alert(\"x\").querySelector(\"button\")",
+      "expect": null
+    }
+  ]
+}

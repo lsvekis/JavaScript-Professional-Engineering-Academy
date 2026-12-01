@@ -1,0 +1,29 @@
+{
+  "id": "debug-058",
+  "slug": "menu-closes-immediately",
+  "lesson": "lesson-058",
+  "level": 3,
+  "category": "Propagation",
+  "title": "The menu closes as soon as it opens",
+  "env": "dom",
+  "html": "<button id=\"open\" type=\"button\">Options</button>\n<ul id=\"menu\" hidden><li>Rename</li></ul>\n",
+  "problem": "Clicking Options should open the menu, and clicking anywhere else should close it. The menu never appears.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log inside both listeners.",
+    "Ask which element the Options click reaches after the button."
+  ],
+  "expected": "menu open: true",
+  "actual": "menu open: false",
+  "hints": [
+    "Does the click on Options stop at the button?",
+    "It bubbles up to document, whose listener hides the menu again.",
+    "Only close when the click target is outside the menu and the button."
+  ],
+  "rootCause": "The click that opened the menu bubbled to the document, where the \"click outside\" listener closed it again in the same event.",
+  "prevention": [
+    "In document-level listeners, check where the click came from with contains or closest.",
+    "Trace the full bubble path when two listeners disagree.",
+    "Avoid stopPropagation as a fix: other features may need the click."
+  ]
+}

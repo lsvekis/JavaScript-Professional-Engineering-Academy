@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "First tag or none",
+  "objective": "Combine optional indexing and a fallback.",
+  "instructions": [
+    "Return `post.tags[0]` safely, or `\"untagged\"` when there are no tags.",
+    "Expected output: `news` then `untagged`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two posts",
+  "expectedOutput": "news\nuntagged",
+  "hints": [
+    "tags may be missing.",
+    "Use ?.[0].",
+    "return post.tags?.[0] ?? \"untagged\";"
+  ],
+  "id": "exercise-043-b",
+  "dir": "exercises/exercise-043-b-first-tag"
+}

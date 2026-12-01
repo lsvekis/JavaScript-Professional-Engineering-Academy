@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-026-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Ship",
+      "kind": "output",
+      "expect": [
+        "Last task: Ship"
+      ]
+    },
+    {
+      "name": "Not hard-coded",
+      "kind": "check",
+      "code": "return /length\\s*-\\s*1|at\\(\\s*-1\\s*\\)/.test(__jspa.source)",
+      "expectText": "length - 1 or at(-1)"
+    }
+  ]
+}

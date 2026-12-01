@@ -1,0 +1,74 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "45 out of 50 is 90%",
+      "kind": "value",
+      "expr": "percentage(45, 50)",
+      "expect": 90
+    },
+    {
+      "name": "Percentages round to one decimal",
+      "kind": "value",
+      "expr": "percentage(2, 3)",
+      "expect": 66.7
+    },
+    {
+      "name": "90% worth 30% earns 27 points",
+      "kind": "value",
+      "expr": "weightedPoints(90, 30)",
+      "expect": 27
+    },
+    {
+      "name": "Course so far from points and completed weight",
+      "kind": "value",
+      "expr": "courseSoFar(27 + 21, 60)",
+      "expect": 80
+    },
+    {
+      "name": "No completed weight gives 0, not NaN",
+      "kind": "value",
+      "expr": "courseSoFar(0, 0)",
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "name": "Letter boundaries",
+      "kind": "value",
+      "expr": "[90, 89.9, 80, 79.9, 70, 60, 59.9].map(letterGrade)",
+      "expect": [
+        "A",
+        "B",
+        "B",
+        "C",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "Grade points",
+      "kind": "value",
+      "expr": "['A', 'B', 'C', 'D', 'F', '?'].map(gradePoints)",
+      "expect": [
+        4,
+        3,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Passing means any letter but F",
+      "kind": "value",
+      "expr": "[isPassing(60), isPassing(59.9)]",
+      "expect": [
+        true,
+        false
+      ]
+    }
+  ]
+}

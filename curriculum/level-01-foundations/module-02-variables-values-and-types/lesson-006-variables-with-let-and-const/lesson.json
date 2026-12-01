@@ -1,0 +1,343 @@
+{
+  "number": 6,
+  "openingQuestion": "A shopping cart remembers how many items you chose while you keep browsing. Where does a program keep a value it needs later?",
+  "objective": "Declare variables with `let` and `const`, choose between them, reassign `let` variables safely and name variables so code explains itself.",
+  "prerequisites": [
+    "lesson-005"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "values",
+    "variables"
+  ],
+  "starter": {
+    "code": "const productName = \"Desk lamp\";\nlet quantity = 1;\nquantity = quantity + 2;\nconsole.log(productName, quantity);\n",
+    "note": "Run it. `productName` never changes, so it is a const. `quantity` changes from 1 to 3, so it is a let."
+  },
+  "beginner": [
+    "A **variable** is a named place that stores a value so you can use it later. You create one with a **declaration**: `let score = 10;` creates a variable called score and puts 10 in it.",
+    "Use `const` for values that will not be replaced, such as a price or a product name. Use `let` for values that change, such as a running total or a counter. Start with const and switch to let only when you need to reassign.",
+    "To change a let variable, **assign** a new value without the keyword: `score = score + 5;`. Writing `let score` a second time in the same place is an error, and assigning to a const is an error too.",
+    "Good names say what the value means: `itemCount` is better than `x`. JavaScript names are case-sensitive (`total` and `Total` are different), cannot start with a digit and cannot contain spaces. The usual style is camelCase."
+  ],
+  "professional": [
+    "`let` and `const` create block-scoped bindings. They are hoisted to the top of their block but stay uninitialised until the declaration runs (the temporal dead zone), so reading them earlier throws a ReferenceError.",
+    "`const` makes the *binding* immutable, not the value: a const that holds an object or array can still have its contents changed. Immutability of data needs other techniques (copying, `Object.freeze`).",
+    "`var` is the legacy declaration: function-scoped, hoisted with the value `undefined`, and allowed to be redeclared. Modern code uses const by default and let where reassignment is required; linters commonly enforce `prefer-const` and `no-var`.",
+    "Names are identifiers: Unicode letters, `$`, `_` and digits (not first). Reserved words such as `class` or `return` cannot be used. Clear names reduce the need for comments and make reviews faster."
+  ],
+  "definitions": [
+    {
+      "term": "Variable",
+      "definition": "A named storage place for a value."
+    },
+    {
+      "term": "Declaration",
+      "definition": "The statement that creates a variable, such as `let count = 0;`."
+    },
+    {
+      "term": "Assignment",
+      "definition": "Putting a new value into an existing variable with `=`."
+    },
+    {
+      "term": "let",
+      "definition": "Declares a variable that can be reassigned."
+    },
+    {
+      "term": "const",
+      "definition": "Declares a variable that cannot be reassigned."
+    },
+    {
+      "term": "camelCase",
+      "definition": "A naming style that joins words and capitalises each word after the first: `cartTotal`."
+    }
+  ],
+  "visual": {
+    "object": "object-001",
+    "title": "Variable value explorer",
+    "caption": "Step through declarations and assignments and watch each variable's box change."
+  },
+  "prediction": {
+    "code": "let level = 1;\nconst bonus = 2;\nlevel = level + bonus;\nlevel = level * bonus;\nconsole.log(level);\n",
+    "question": "What does this print?",
+    "options": [
+      "3",
+      "6",
+      "4",
+      "An error, because level changes"
+    ],
+    "answer": 1,
+    "explanation": "level becomes 1 + 2 = 3, then 3 * 2 = 6. let allows reassignment."
+  },
+  "debugging": "debug-006",
+  "scenario": {
+    "title": "A cart that remembers",
+    "text": "The Shopping Cart keeps product prices in constants and the quantities in variables that change as the shopper clicks. Stage 1 of the project uses exactly this split.",
+    "code": "const priceA = 25;\nlet qtyA = 0;\nqtyA += 2;\nconsole.log(\"A:\", qtyA, \"line total:\", priceA * qtyA);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-006-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "5",
+        "8",
+        "3",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The second line adds 3.",
+        "Correct: 5 + 3 is stored back in x.",
+        "That is only the added amount.",
+        "let allows reassignment."
+      ],
+      "code": "let x = 5;\nx = x + 3;\nconsole.log(x);"
+    },
+    {
+      "id": "q-006-2",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this stop with an error?",
+      "options": [
+        "const values cannot be printed",
+        "A const cannot be reassigned",
+        "rate must be a string",
+        "The semicolon is missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "const values can be printed.",
+        "Correct: TypeError: Assignment to constant variable.",
+        "Numbers are fine.",
+        "Semicolons are optional here."
+      ],
+      "code": "const rate = 3;\nrate = 4;"
+    },
+    {
+      "id": "q-006-3",
+      "typeLabel": "Concept",
+      "question": "Which declaration fits a counter that goes up each time a button is clicked?",
+      "options": [
+        "const clicks = 0;",
+        "let clicks = 0;",
+        "clicks = 0;",
+        "var const clicks = 0;"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A const cannot be increased.",
+        "Correct: the value changes, so use let.",
+        "Assigning without a declaration is a mistake (an error in strict mode).",
+        "Not valid syntax."
+      ]
+    },
+    {
+      "id": "q-006-4",
+      "typeLabel": "Concept",
+      "question": "Which is a valid variable name?",
+      "options": [
+        "2ndPlace",
+        "cart total",
+        "cartTotal",
+        "let"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Names cannot start with a digit.",
+        "Names cannot contain spaces.",
+        "Correct: camelCase, letters only.",
+        "let is a reserved word."
+      ]
+    },
+    {
+      "id": "q-006-5",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "10",
+        "12",
+        "2",
+        "NaN"
+      ],
+      "answer": 1,
+      "explanations": [
+        "total was increased by 2.",
+        "Correct: total += 2 makes 12.",
+        "That is the increase only.",
+        "Both values are numbers."
+      ],
+      "code": "let total = 10;\ntotal += 2;\nconsole.log(total);"
+    },
+    {
+      "id": "q-006-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Both versions print 30. Which is easier to maintain?",
+      "options": [
+        "A: const a = 10; const b = 3; console.log(a * b);",
+        "B: const unitPrice = 10; const units = 3; console.log(unitPrice * units);",
+        "They are equally clear",
+        "Neither works"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Short names hide meaning.",
+        "Correct: the names explain the calculation.",
+        "B explains what the numbers mean.",
+        "Both print 30."
+      ]
+    }
+  ],
+  "summary": [
+    "A variable stores a value under a name.",
+    "Use const by default and let when the value must change.",
+    "Reassign with = (or +=, -=) and without the keyword.",
+    "Choose names that explain the value; JavaScript is case-sensitive."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-007",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "let versus const",
+      "prompt": "Context: I am learning let and const in JavaScript.\nTask: Explain when to use each with three examples from a shopping cart.\nConstraints: Beginner level, no var, no objects.\nExpected behaviour: I can choose the right keyword for any simple variable.\nTesting: End with four declarations for me to classify, answers hidden at the bottom."
+    },
+    {
+      "category": "Code review",
+      "title": "Review my variable names",
+      "prompt": "Context: I wrote a 10-line parking cost program.\nTask: Suggest clearer names for my variables and explain why each is better.\nConstraints: Do not change the logic. Keep camelCase.\nExpected behaviour: Every name says what its value means.\nTesting: List old name → new name so I can rename and rerun."
+    },
+    {
+      "category": "Debugging",
+      "title": "Assignment to constant",
+      "prompt": "Context: My program stops with TypeError: Assignment to constant variable.\nTask: Help me find which line causes it by asking questions.\nConstraints: Do not rewrite the program.\nExpected behaviour: I can explain why the error happens and fix it myself.\nTesting: Ask me to run it again after each change."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Variable drills",
+      "prompt": "Context: I finished the parking meter exercise.\nTask: Create two more small calculation exercises that need both let and const.\nConstraints: Give exact expected output for each.\nExpected behaviour: Each exercise has one value that changes.\nTesting: Include the expected output to compare with mine."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Reassignment chain",
+      "prompt": "Context: I can follow simple assignments.\nTask: Give me five short programs that reassign let variables and ask what they print.\nConstraints: Integers only, at most four lines each.\nExpected behaviour: Each has one exact answer.\nTesting: Reveal the answers only after I reply."
+    }
+  ],
+  "id": "lesson-006",
+  "title": "Variables with let and const",
+  "slug": "lesson-006-variables-with-let-and-const",
+  "module": "M02",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "let changes, const stays",
+      "explanation": "The price is fixed, so it is a const. The quantity changes, so it is a let and is reassigned without the keyword.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Quantity: 2 Total: 24",
+        "Quantity: 5 Total: 60"
+      ],
+      "mistakes": [
+        "Writing `let quantity = 5;` again instead of `quantity = 5;`."
+      ],
+      "challenge": "Add a third change that sets quantity to 10 and prints the new total.",
+      "concepts": [
+        "let",
+        "const",
+        "assignment"
+      ],
+      "difficulty": "beginner",
+      "feature": "variables",
+      "appType": "shopping",
+      "id": "ex-006-01",
+      "files": {
+        "js": "examples/ex-006-01-let-and-const.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A running total",
+      "explanation": "A let variable can grow step by step. Each assignment reads the old value and stores a new one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Cart total: 80"
+      ],
+      "mistakes": [
+        "Forgetting to start total at 0, which gives NaN (undefined + 25)."
+      ],
+      "challenge": "Add a line that removes 25 with -=.",
+      "concepts": [
+        "let",
+        "compound assignment"
+      ],
+      "difficulty": "beginner",
+      "feature": "compound assignment",
+      "appType": "running total",
+      "id": "ex-006-02",
+      "files": {
+        "js": "examples/ex-006-02-running-total.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Assigning to a const",
+      "explanation": "Assigning to a const stops the program with a TypeError. Everything before that line has already run.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Tax rate: 0.1",
+        "Uncaught TypeError: Assignment to constant variable."
+      ],
+      "mistakes": [
+        "Using const for a value that must change. Choose let instead."
+      ],
+      "challenge": "Change the declaration so the program runs to the end.",
+      "concepts": [
+        "const",
+        "TypeError"
+      ],
+      "difficulty": "beginner",
+      "feature": "const",
+      "appType": "configuration",
+      "expectedError": {
+        "name": "TypeError",
+        "line": 3
+      },
+      "id": "ex-006-03",
+      "files": {
+        "js": "examples/ex-006-03-const-cannot-change.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Names that explain themselves",
+      "explanation": "Both programs compute the same thing. The second one can be read without any comments.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "13.5",
+        "Notebook total: 13.5"
+      ],
+      "mistakes": [
+        "Using one-letter names everywhere, which makes later changes risky."
+      ],
+      "challenge": "Rename the first two variables to meaningful names.",
+      "concepts": [
+        "naming",
+        "camelCase"
+      ],
+      "difficulty": "beginner",
+      "feature": "naming",
+      "appType": "console program",
+      "id": "ex-006-04",
+      "files": {
+        "js": "examples/ex-006-04-good-names.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-006-a",
+    "exercise-006-b",
+    "exercise-006-c"
+  ]
+}

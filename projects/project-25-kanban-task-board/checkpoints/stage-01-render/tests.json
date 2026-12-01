@@ -1,0 +1,34 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Columns render with counts and buttons",
+      "kind": "check",
+      "code": "const hs = [...document.querySelectorAll('.column h2')].map((h) => h.textContent).join(); return hs === 'To do (3),Doing (2),Done (1)' && !document.querySelector('[aria-label=\"Move Plan the sprint to Done\"]') && document.querySelector('[aria-label=\"Move Plan the sprint to Doing\"]') && !document.querySelector('.column:last-child [data-action=\"right\"]')",
+      "expectText": "To do (3), Doing (2), Done (1); no ▶ in Done"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Which column holds a card",
+      "kind": "value",
+      "expr": "[columnOf(SAMPLE_BOARD, 2), columnOf(SAMPLE_BOARD, 6), columnOf(SAMPLE_BOARD, 99)]",
+      "expect": [
+        "todo",
+        "done",
+        null
+      ]
+    },
+    {
+      "name": "Counts",
+      "kind": "value",
+      "expr": "counts(SAMPLE_BOARD)",
+      "expect": {
+        "todo": 3,
+        "doing": 2,
+        "done": 1
+      }
+    }
+  ]
+}

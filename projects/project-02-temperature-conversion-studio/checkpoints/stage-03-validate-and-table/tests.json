@@ -1,0 +1,157 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: 100 °C → 212 °F with a description",
+      "kind": "check",
+      "code": "document.querySelector('#convert-form').requestSubmit(); return document.querySelector('#result').textContent === '100 °C = 212 °F' && document.querySelector('#feel').textContent === 'It feels: Hot'",
+      "expectText": "#result '100 °C = 212 °F', #feel 'It feels: Hot'"
+    },
+    {
+      "name": "Acceptance: −40 °F → −40 °C",
+      "kind": "check",
+      "code": "const f = document.querySelector('#convert-form'); f.value.value = '-40'; f.from.value = 'F'; f.to.value = 'C'; f.requestSubmit(); return document.querySelector('#result').textContent === '-40 °F = -40 °C'",
+      "expectText": "#result '-40 °F = -40 °C'"
+    },
+    {
+      "name": "Acceptance: an invalid value shows an error next to the field",
+      "kind": "check",
+      "code": "const f = document.querySelector('#convert-form'); f.value.value = '-300'; f.from.value = 'C'; f.requestSubmit(); return document.querySelector('#value-error').textContent === 'That is below absolute zero.' && f.value.getAttribute('aria-invalid') === 'true'",
+      "expectText": "#value-error message and aria-invalid=true"
+    },
+    {
+      "name": "Acceptance: the table form prints the table",
+      "kind": "check",
+      "code": "const f = document.querySelector('#table-form'); f.start.value = '0'; f.end.value = '20'; f.step.value = '10'; f.requestSubmit(); return document.querySelector('#table').textContent.split('\\n').length === 3",
+      "expectText": "three table lines"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "100 °C is 212 °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(100)",
+      "expect": 212
+    },
+    {
+      "name": "32 °F is 0 °C",
+      "kind": "value",
+      "expr": "fahrenheitToCelsius(32)",
+      "expect": 0
+    },
+    {
+      "name": "0 °C is 273.15 K",
+      "kind": "value",
+      "expr": "celsiusToKelvin(0)",
+      "expect": 273.15
+    },
+    {
+      "name": "0 K is −273.15 °C",
+      "kind": "value",
+      "expr": "kelvinToCelsius(0)",
+      "expect": -273.15
+    },
+    {
+      "name": "−40 is the same in °C and °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(-40)",
+      "expect": -40,
+      "hidden": true
+    },
+    {
+      "name": "convert(100, 'C', 'F') is 212",
+      "kind": "value",
+      "expr": "convert(100, 'C', 'F')",
+      "expect": 212
+    },
+    {
+      "name": "convert(98.6, 'F', 'C') is 37",
+      "kind": "value",
+      "expr": "convert(98.6, 'F', 'C')",
+      "expect": 37
+    },
+    {
+      "name": "convert(300, 'K', 'F') rounds to 2 places",
+      "kind": "value",
+      "expr": "convert(300, 'K', 'F')",
+      "expect": 80.33
+    },
+    {
+      "name": "Converting to the same unit changes nothing",
+      "kind": "value",
+      "expr": "convert(12.5, 'C', 'C')",
+      "expect": 12.5
+    },
+    {
+      "name": "Unit symbols",
+      "kind": "value",
+      "expr": "[unitSymbol('C'), unitSymbol('F'), unitSymbol('K')]",
+      "expect": [
+        "°C",
+        "°F",
+        "K"
+      ]
+    },
+    {
+      "name": "Descriptions at the boundaries",
+      "kind": "value",
+      "expr": "[0, 9.9, 10, 19, 20, 30].map(describeTemperature)",
+      "expect": [
+        "Freezing",
+        "Cold",
+        "Mild",
+        "Mild",
+        "Warm",
+        "Hot"
+      ]
+    },
+    {
+      "name": "Valid text becomes a number",
+      "kind": "value",
+      "expr": "parseTemperature('21.5', 'C')",
+      "expect": {
+        "ok": true,
+        "value": 21.5
+      }
+    },
+    {
+      "name": "Text that is not a number is rejected",
+      "kind": "value",
+      "expr": "parseTemperature('warm', 'C')",
+      "expect": {
+        "ok": false,
+        "error": "Enter a number."
+      }
+    },
+    {
+      "name": "Empty text is rejected",
+      "kind": "value",
+      "expr": "parseTemperature('  ', 'F').ok",
+      "expect": false
+    },
+    {
+      "name": "Below absolute zero is rejected in every unit",
+      "kind": "value",
+      "expr": "[parseTemperature('-300', 'C').error, parseTemperature('-1', 'K').ok, parseTemperature('-459.67', 'F').ok]",
+      "expect": [
+        "That is below absolute zero.",
+        false,
+        true
+      ]
+    },
+    {
+      "name": "Table from 0 to 20 in steps of 10",
+      "kind": "value",
+      "expr": "conversionTable(0, 20, 10)",
+      "expect": "0 °C = 32 °F\n10 °C = 50 °F\n20 °C = 68 °F"
+    },
+    {
+      "name": "A step of 0 gives an empty table (no endless loop)",
+      "kind": "value",
+      "expr": "conversionTable(0, 10, 0)",
+      "expect": "",
+      "hidden": true
+    }
+  ]
+}

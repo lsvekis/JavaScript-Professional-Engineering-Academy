@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-042-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints unique tags",
+      "kind": "output",
+      "expect": [
+        "[\"js\", \"web\", \"css\"]"
+      ]
+    },
+    {
+      "name": "No lists gives []",
+      "kind": "value",
+      "expr": "mergeTags()",
+      "expect": []
+    },
+    {
+      "name": "Inputs unchanged",
+      "kind": "value",
+      "expr": "(() => { const a = [\"x\"]; mergeTags(a, [\"y\"]); return a; })()",
+      "expect": [
+        "x"
+      ]
+    }
+  ]
+}

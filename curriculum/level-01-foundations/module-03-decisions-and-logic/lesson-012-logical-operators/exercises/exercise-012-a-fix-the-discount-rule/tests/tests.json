@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-012-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Discount: false",
+      "kind": "output",
+      "expect": [
+        "Discount: false"
+      ]
+    },
+    {
+      "name": "isStudent is true",
+      "kind": "value",
+      "expr": "isStudent",
+      "expect": true
+    },
+    {
+      "name": "The OR is grouped",
+      "kind": "check",
+      "code": "return /\\(\\s*isStudent\\s*\\|\\|\\s*isSenior\\s*\\)\\s*&&\\s*isWeekday/.test(__jspa.source)",
+      "expectText": "(isStudent || isSenior) && isWeekday"
+    }
+  ]
+}

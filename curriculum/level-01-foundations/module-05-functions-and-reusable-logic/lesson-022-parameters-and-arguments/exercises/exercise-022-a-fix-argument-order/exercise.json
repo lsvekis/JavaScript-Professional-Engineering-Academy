@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the argument order",
+  "objective": "Match arguments to parameters by position.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Scarf costs $25",
+      "25 costs $Scarf",
+      "An error",
+      "undefined costs $undefined"
+    ],
+    "answer": 1,
+    "explanation": "25 goes to product and \"Scarf\" goes to price."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the call so it prints `Scarf costs $25`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Scarf, 25",
+  "expectedOutput": "Scarf costs $25",
+  "hints": [
+    "Which parameter comes first?",
+    "The first argument becomes product.",
+    "describe(\"Scarf\", 25);"
+  ],
+  "id": "exercise-022-a",
+  "dir": "exercises/exercise-022-a-fix-argument-order"
+}

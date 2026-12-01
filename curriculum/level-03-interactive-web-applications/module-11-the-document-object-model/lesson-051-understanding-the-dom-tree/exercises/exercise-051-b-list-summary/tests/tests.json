@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-051-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "Groceries: 4 items"
+      ]
+    },
+    {
+      "name": "Counts with children",
+      "kind": "check",
+      "code": "return /children\\.length/.test(__jspa.source) && !/\\b4 items/.test(__jspa.source)",
+      "expectText": "children.length, no typed 4"
+    }
+  ]
+}

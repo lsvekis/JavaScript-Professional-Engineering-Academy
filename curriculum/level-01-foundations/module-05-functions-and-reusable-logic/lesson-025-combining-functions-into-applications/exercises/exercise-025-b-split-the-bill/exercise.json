@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Split the bill",
+  "objective": "Write and connect two helpers.",
+  "instructions": [
+    "Write `tipAmount(bill, percent)` returning bill × percent / 100.",
+    "Write `perPerson(bill, percent, people)` that calls tipAmount and returns (bill + tip) / people.",
+    "Expected: `23.00`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "bill 60, 15%, 3 people",
+  "expectedOutput": "23.00",
+  "hints": [
+    "tipAmount(60, 15) is 9.",
+    "perPerson adds the tip to the bill and divides.",
+    "const perPerson = (bill, percent, people) => (bill + tipAmount(bill, percent)) / people;"
+  ],
+  "id": "exercise-025-b",
+  "dir": "exercises/exercise-025-b-split-the-bill"
+}

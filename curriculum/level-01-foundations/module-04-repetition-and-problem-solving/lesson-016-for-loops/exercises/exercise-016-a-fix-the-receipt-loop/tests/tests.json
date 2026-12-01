@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-016-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three items",
+      "kind": "output",
+      "expect": [
+        "- Apples",
+        "- Bread",
+        "- Milk"
+      ]
+    },
+    {
+      "name": "Uses < length",
+      "kind": "check",
+      "code": "return /i\\s*<\\s*items\\.length/.test(__jspa.source)",
+      "expectText": "i < items.length"
+    }
+  ]
+}

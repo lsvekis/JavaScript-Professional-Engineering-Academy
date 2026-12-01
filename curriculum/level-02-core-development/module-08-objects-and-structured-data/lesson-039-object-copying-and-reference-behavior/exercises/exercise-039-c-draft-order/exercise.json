@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Draft order editor",
+  "objective": "Edit a deep copy and compare by content.",
+  "instructions": [
+    "Write `startDraft(order)` returning a deep copy.",
+    "Write `setQty(draft, sku, qty)` that changes the matching line in the draft.",
+    "Write `hasChanges(a, b)` comparing the lines' sku and qty by content.",
+    "Create a draft, set M1 to 3, then print `1 3 true`: saved qty, draft qty, hasChanges.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one saved order",
+  "expectedOutput": "1 3 true",
+  "hints": [
+    "structuredClone makes the deep copy.",
+    "Use find on draft.lines.",
+    "JSON.stringify(a.lines) !== JSON.stringify(b.lines) works for plain data in the same order."
+  ],
+  "id": "exercise-039-c",
+  "dir": "exercises/exercise-039-c-draft-order"
+}

@@ -1,0 +1,127 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The list is sorted, newest first",
+      "kind": "check",
+      "code": "return [...document.querySelectorAll('#note-list strong')].map((s) => s.textContent).join() === 'Shopping,Meeting,Ideas'",
+      "expectText": "Shopping, Meeting, Ideas"
+    },
+    {
+      "name": "The newest note is in the editor",
+      "kind": "check",
+      "code": "return document.querySelector('#title').value === 'Shopping' && document.querySelector('#words').textContent === '4 words'",
+      "expectText": "Shopping, 4 words"
+    },
+    {
+      "name": "Selecting a note",
+      "kind": "check",
+      "code": "document.querySelector('#note-list button[data-id=\"2\"]').click(); return document.querySelector('#title').value === 'Ideas' && document.querySelector('#note-list button[data-id=\"2\"]').getAttribute('aria-current') === 'true'",
+      "expectText": "Ideas in the editor, aria-current"
+    },
+    {
+      "name": "Typing moves the note to the top",
+      "kind": "check",
+      "code": "const b = document.querySelector('#body'); b.value = 'A plant-watering reminder app with alerts'; b.dispatchEvent(new Event('input')); return document.querySelector('#note-list strong').textContent === 'Ideas' && document.querySelector('#words').textContent === '6 words'",
+      "expectText": "Ideas first, 6 words"
+    },
+    {
+      "name": "New note is created, selected and focused",
+      "kind": "check",
+      "code": "document.querySelector('#new-note').click(); return document.querySelectorAll('#note-list li').length === 4 && document.querySelector('#title').value === 'Untitled' && document.activeElement === document.querySelector('#title')",
+      "expectText": "4 notes, Untitled selected, title focused"
+    },
+    {
+      "name": "Deleting the selected note",
+      "kind": "check",
+      "code": "document.querySelector('#delete').click(); return document.querySelectorAll('#note-list li').length === 3 && document.querySelector('#title').disabled",
+      "expectText": "3 notes, editor disabled"
+    },
+    {
+      "name": "Search filters the list",
+      "kind": "check",
+      "code": "const s = document.querySelector('#search'); s.value = 'milk'; s.dispatchEvent(new Event('input')); const r = [...document.querySelectorAll('#note-list strong')].map((x) => x.textContent).join(); s.value = ''; s.dispatchEvent(new Event('input')); return r === 'Shopping'",
+      "expectText": "only Shopping"
+    },
+    {
+      "name": "Notes are saved",
+      "kind": "check",
+      "code": "const saved = JSON.parse(localStorage.getItem('jspa-notes') || 'null'); return Array.isArray(saved) && saved.length === 3 && saved.some((n) => n.body.endsWith('with alerts'))",
+      "expectText": "3 notes saved, including the edit"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Newest first, without changing the original",
+      "kind": "value",
+      "expr": "[sortNotes(SAMPLE_NOTES).map((n) => n.id), SAMPLE_NOTES[0].id]",
+      "expect": [
+        [
+          1,
+          3,
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "name": "Word counts",
+      "kind": "value",
+      "expr": "[wordCount('Milk, eggs and coffee'), wordCount('  one   two '), wordCount('   ')]",
+      "expect": [
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "Creating a note",
+      "kind": "value",
+      "expr": "(() => { const r = createNote(SAMPLE_NOTES, 5000); return [r.notes.length, r.note]; })()",
+      "expect": [
+        4,
+        {
+          "id": 4,
+          "title": "Untitled",
+          "body": "",
+          "updated": 5000
+        }
+      ]
+    },
+    {
+      "name": "Updating a note",
+      "kind": "value",
+      "expr": "updateNote(SAMPLE_NOTES, 2, { body: 'Changed' }, 9000)[1]",
+      "expect": {
+        "id": 2,
+        "title": "Ideas",
+        "body": "Changed",
+        "updated": 9000
+      }
+    },
+    {
+      "name": "Deleting a note",
+      "kind": "value",
+      "expr": "deleteNote(SAMPLE_NOTES, 1).map((n) => n.id)",
+      "expect": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Search titles and bodies",
+      "kind": "value",
+      "expr": "[searchNotes(SAMPLE_NOTES, 'MILK').map((n) => n.title), searchNotes(SAMPLE_NOTES, 'meet').map((n) => n.id), searchNotes(SAMPLE_NOTES, '').length]",
+      "expect": [
+        [
+          "Shopping"
+        ],
+        [
+          3
+        ],
+        3
+      ]
+    }
+  ]
+}

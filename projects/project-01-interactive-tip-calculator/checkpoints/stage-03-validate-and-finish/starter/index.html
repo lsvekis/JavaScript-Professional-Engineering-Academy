@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tip-app">
+    <h1>Tip Calculator</h1>
+    <form id="tip-form" novalidate>
+      <div class="field">
+        <label for="bill">Bill amount ($)</label>
+        <input id="bill" name="bill" inputmode="decimal" autocomplete="off" aria-describedby="bill-error" value="80">
+        <p id="bill-error" class="error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="percent">Tip (%)</label>
+        <input id="percent" name="percent" inputmode="decimal" autocomplete="off" aria-describedby="percent-error" value="15">
+        <p id="percent-error" class="error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="people">Number of people</label>
+        <input id="people" name="people" inputmode="numeric" autocomplete="off" aria-describedby="people-error" value="2">
+        <p id="people-error" class="error" aria-live="polite"></p>
+      </div>
+      <button type="submit">Calculate</button>
+    </form>
+    <section aria-labelledby="result-h">
+      <h2 id="result-h">Result</h2>
+      <dl class="result">
+        <dt>Tip</dt><dd id="tip">–</dd>
+        <dt>Total</dt><dd id="total">–</dd>
+        <dt>Per person</dt><dd id="per-person">–</dd>
+      </dl>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script src="tip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

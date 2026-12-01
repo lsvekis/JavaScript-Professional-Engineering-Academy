@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Receipt header function",
+  "objective": "Move repeated code into a function.",
+  "instructions": [
+    "Create a function declaration `printHeader` that prints the three header lines.",
+    "Call it before each order line. The output must stay the same.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two orders",
+  "expectedOutput": "header, Order 1, header, Order 2",
+  "hints": [
+    "Which three lines repeat?",
+    "Put them in function printHeader() { ... }.",
+    "printHeader(); console.log(\"Order 1: Latte\"); printHeader(); console.log(\"Order 2: Mocha\");"
+  ],
+  "id": "exercise-021-b",
+  "dir": "exercises/exercise-021-b-receipt-header"
+}

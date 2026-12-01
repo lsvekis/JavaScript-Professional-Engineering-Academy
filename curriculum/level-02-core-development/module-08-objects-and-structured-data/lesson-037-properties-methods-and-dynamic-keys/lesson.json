@@ -1,0 +1,338 @@
+{
+  "number": 37,
+  "openingQuestion": "A form has fields called name, email and phone. How can one line of code read whichever field the user just changed?",
+  "objective": "Use bracket notation and computed keys for dynamic property names, iterate with Object.keys, values and entries, and add methods that use this.",
+  "prerequisites": [
+    "lesson-036"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "objects",
+    "methods"
+  ],
+  "starter": {
+    "code": "const form = { name: \"Ada\", email: \"ada@example.com\" };\nconst field = \"email\";\nconsole.log(form[field]);\nfor (const [key, value] of Object.entries(form)) console.log(key, \"=\", value);\n",
+    "note": "Brackets take an expression: the variable field holds the key to read."
+  },
+  "beginner": [
+    "**Bracket notation** `obj[key]` reads a property whose name is in a variable or has spaces: `form[field]`, `scores[\"team a\"]`.",
+    "A **computed key** in a literal uses brackets too: `{ [field]: value }` creates a property named by the variable's value.",
+    "`Object.keys(obj)` gives an array of keys, `Object.values(obj)` the values and `Object.entries(obj)` [key, value] pairs, ready for loops and array methods.",
+    "A **method** is a function stored in a property. Inside a regular method, `this` is the object the method was called on: `cart.total()`."
+  ],
+  "professional": [
+    "`this` is decided by how a function is called, not where it is defined. `const f = cart.total; f();` loses `this`. Arrow functions do not have their own `this`, so do not use them as methods that need it.",
+    "Using objects as dictionaries with user-supplied keys can collide with inherited names such as \"constructor\" or \"__proto__\". Use `Object.hasOwn(obj, key)`, `Object.create(null)` or a Map for arbitrary keys.",
+    "`Object.fromEntries(entries)` turns pairs back into an object, so `Object.fromEntries(Object.entries(o).map(...))` transforms an object's values.",
+    "Method shorthand (`total() { ... }`) is preferred in literals; getters (`get total() { ... }`) expose computed values as properties."
+  ],
+  "definitions": [
+    {
+      "term": "Bracket notation",
+      "definition": "Reading or writing a property with obj[expression]."
+    },
+    {
+      "term": "Computed key",
+      "definition": "A property name calculated from an expression in [ ] inside an object literal."
+    },
+    {
+      "term": "Object.entries",
+      "definition": "Returns an array of [key, value] pairs for an object."
+    },
+    {
+      "term": "Method",
+      "definition": "A function stored as a property of an object."
+    },
+    {
+      "term": "this",
+      "definition": "Inside a regular method, the object the method was called on."
+    }
+  ],
+  "visual": {
+    "object": "object-024",
+    "title": "Object property inspector",
+    "caption": "Inspect an object's keys, values and entries and read a property by a key held in a variable."
+  },
+  "prediction": {
+    "code": "const key = \"b\";\nconst o = { a: 1, [key]: 2, key: 3 };\nconsole.log(Object.keys(o).join(\",\"), o[key], o.key);\n",
+    "question": "What is printed?",
+    "options": [
+      "a,b,key 2 3",
+      "a,key 3 3",
+      "a,b 2 undefined",
+      "a,key,key 2 3"
+    ],
+    "answer": 0,
+    "explanation": "[key] creates property b; key: creates a property literally named key."
+  },
+  "debugging": "debug-037",
+  "scenario": {
+    "title": "Generic form handler",
+    "text": "One input handler updates any form field: it reads the field's name from the input and writes `state[name] = value`. Adding a new field to the form needs no new JavaScript.",
+    "code": "const state = { name: \"\", email: \"\" };\nfunction onInput(name, value) { state[name] = value; }\nonInput(\"email\", \"ada@example.com\");\nconsole.log(state);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-037-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "2",
+        "undefined",
+        "k",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: brackets read the key in k.",
+        "Brackets evaluate k.",
+        "The value is printed.",
+        "Valid."
+      ],
+      "code": "const o = { x: 2 };\nconst k = \"x\";\nconsole.log(o[k]);"
+    },
+    {
+      "id": "q-037-2",
+      "typeLabel": "Concept",
+      "question": "What does Object.entries({ a: 1 }) return?",
+      "options": [
+        "[\"a\"]",
+        "[1]",
+        "[[\"a\", 1]]",
+        "{a: 1}"
+      ],
+      "answer": 2,
+      "explanations": [
+        "That is keys.",
+        "That is values.",
+        "Correct.",
+        "It returns an array."
+      ]
+    },
+    {
+      "id": "q-037-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Ada",
+        "undefined",
+        "An error",
+        "name"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Arrow functions do not get the object as this.",
+        "Correct: this is not the user here.",
+        "It runs without an error in this sandbox.",
+        "No."
+      ],
+      "code": "const user = { name: \"Ada\", hi: () => this?.name };\nconsole.log(user.hi());"
+    },
+    {
+      "id": "q-037-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the object get a key called \"field\"?",
+      "options": [
+        "Brackets are missing around field in the literal",
+        "field is undefined",
+        "Spread is wrong",
+        "Objects cannot be updated"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: write { [field]: value }.",
+        "It has a value.",
+        "Spread is fine.",
+        "They can."
+      ],
+      "code": "const field = \"email\";\nconst next = { ...form, field: value };"
+    },
+    {
+      "id": "q-037-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "[1, 2]",
+        "12",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "reduce adds the values.",
+        "Numbers are added.",
+        "It returns."
+      ],
+      "code": "console.log(Object.values({ a: 1, b: 2 }).reduce((s, v) => s + v, 0));"
+    },
+    {
+      "id": "q-037-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Keys come from user input (any string). Which is safest?",
+      "options": [
+        "A plain object {}",
+        "A Map",
+        "An array",
+        "A string"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Can collide with inherited names like constructor.",
+        "Correct.",
+        "Indexes are numbers.",
+        "Not a dictionary."
+      ]
+    }
+  ],
+  "summary": [
+    "obj[key] reads a property whose name is in a variable.",
+    "{ [key]: value } builds a computed key.",
+    "Object.keys, values and entries turn objects into arrays.",
+    "Methods use this to reach their object; avoid arrow functions as methods."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-038",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "dynamic keys and methods",
+      "prompt": "Context: I am learning dynamic keys and methods in JavaScript.\nTask: Explain bracket notation, computed keys, Object.entries and methods with this, using a settings object.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "dynamic keys and methods drill",
+      "prompt": "Context: I have practised dynamic keys and methods.\nTask: Give me six snippets with dynamic keys and this and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "dynamic keys and methods bug",
+      "prompt": "Context: My object gets a property literally called field instead of the field's name.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "dynamic keys and methods practice",
+      "prompt": "Context: I finished the dynamic keys and methods exercises.\nTask: Create three exercises that loop over objects and use dynamic keys.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "dynamic keys and methods review",
+      "prompt": "Context: Here is my code that uses dynamic keys and methods.\nTask: Review my object code for dot-vs-bracket mistakes and for methods written as arrow functions.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-037",
+  "title": "Properties, methods and dynamic keys",
+  "slug": "lesson-037-properties-methods-and-dynamic-keys",
+  "module": "M08",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Reading a key from a variable",
+      "explanation": "Brackets evaluate the expression inside them.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "4",
+        "undefined",
+        "5"
+      ],
+      "mistakes": [
+        "Writing prices.size, which looks for a key literally named size."
+      ],
+      "challenge": "Read the small price using a variable.",
+      "concepts": [
+        "bracket notation"
+      ],
+      "difficulty": "beginner",
+      "feature": "dynamic keys",
+      "appType": "coffee sizes",
+      "id": "ex-037-01",
+      "files": {
+        "js": "examples/ex-037-01-bracket.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Computed keys",
+      "explanation": "The key name comes from a variable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{name: \"\", email: \"ada@example.com\"}",
+        "true"
+      ],
+      "mistakes": [
+        "Writing { field: value }, which creates a key called field."
+      ],
+      "challenge": "Update the name too.",
+      "concepts": [
+        "computed keys",
+        "spread"
+      ],
+      "difficulty": "intermediate",
+      "feature": "form state",
+      "appType": "sign-up form",
+      "id": "ex-037-02",
+      "files": {
+        "js": "examples/ex-037-02-computed-key.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Looping over an object",
+      "explanation": "Object.entries gives pairs for a for...of loop.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pens: 40",
+        "paper: 5",
+        "tape: out",
+        "Units: 45"
+      ],
+      "mistakes": [
+        "Trying stock.forEach, which objects do not have."
+      ],
+      "challenge": "Print only items with fewer than 10 units.",
+      "concepts": [
+        "Object.entries",
+        "Object.values"
+      ],
+      "difficulty": "intermediate",
+      "feature": "object iteration",
+      "appType": "stock room",
+      "id": "ex-037-03",
+      "files": {
+        "js": "examples/ex-037-03-entries-loop.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Methods and this",
+      "explanation": "A method reads the object's own data through this.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "18",
+        "27"
+      ],
+      "mistakes": [
+        "Writing total: () => ... as an arrow function, where this is not the cart."
+      ],
+      "challenge": "Add an itemCount() method.",
+      "concepts": [
+        "methods",
+        "this"
+      ],
+      "difficulty": "intermediate",
+      "feature": "methods",
+      "appType": "shopping cart",
+      "id": "ex-037-04",
+      "files": {
+        "js": "examples/ex-037-04-methods-this.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-037-a",
+    "exercise-037-b",
+    "exercise-037-c"
+  ]
+}

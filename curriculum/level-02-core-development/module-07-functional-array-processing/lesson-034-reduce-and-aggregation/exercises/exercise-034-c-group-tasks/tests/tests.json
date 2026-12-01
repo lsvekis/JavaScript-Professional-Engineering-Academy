@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-034-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the groups",
+      "kind": "output",
+      "expect": [
+        "Ada: Design, Test",
+        "Linus: Build",
+        "Grace: Ship"
+      ]
+    },
+    {
+      "name": "groupBy returns arrays",
+      "kind": "value",
+      "expr": "groupBy([{ title: \"x\", k: \"a\" }], \"k\")",
+      "expect": {
+        "a": [
+          "x"
+        ]
+      }
+    },
+    {
+      "name": "Uses reduce",
+      "kind": "check",
+      "code": "return /\\.reduce\\(/.test(__jspa.source)",
+      "expectText": "reduce"
+    }
+  ]
+}

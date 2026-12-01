@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-006-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints hours and cost",
+      "kind": "output",
+      "expect": [
+        "Hours: 5",
+        "Cost: 12.5"
+      ]
+    },
+    {
+      "name": "ratePerHour is a const of 2.5",
+      "kind": "check",
+      "code": "return /const\\s+ratePerHour\\s*=\\s*2\\.5/.test(__jspa.source)",
+      "expectText": "const ratePerHour = 2.5"
+    },
+    {
+      "name": "hours ends at 5",
+      "kind": "value",
+      "expr": "hours",
+      "expect": 5
+    },
+    {
+      "name": "The cost is calculated",
+      "kind": "check",
+      "code": "return !/12\\.5/.test(__jspa.source)",
+      "expectText": "12.5 is not typed directly"
+    }
+  ]
+}

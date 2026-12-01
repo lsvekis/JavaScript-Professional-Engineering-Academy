@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-040-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 10 then 13",
+      "kind": "output",
+      "expect": [
+        "10",
+        "13"
+      ]
+    },
+    {
+      "name": "No stored total",
+      "kind": "check",
+      "code": "return !/total\\s*:/.test(__jspa.source)",
+      "expectText": "no total property in the data"
+    }
+  ]
+}

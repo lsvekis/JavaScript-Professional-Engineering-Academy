@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-020-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "Total 1660, 3 days over target, best 510"
+      ]
+    },
+    {
+      "name": "Values are correct",
+      "kind": "value",
+      "expr": "[total, daysOverTarget, bestDay]",
+      "expect": [
+        1660,
+        3,
+        510
+      ]
+    },
+    {
+      "name": "One loop only",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/\\b(for|while)\\s*\\(/g) || []).length === 1",
+      "expectText": "exactly one loop"
+    }
+  ]
+}

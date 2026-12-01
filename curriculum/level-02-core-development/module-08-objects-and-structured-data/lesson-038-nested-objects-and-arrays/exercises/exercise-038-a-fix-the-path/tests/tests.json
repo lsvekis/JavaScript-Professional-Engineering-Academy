@@ -1,0 +1,17 @@
+{
+  "exercise": "exercise-038-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Pear",
+      "kind": "output",
+      "expect": [
+        "Pear"
+      ]
+    },
+    {
+      "name": "No error",
+      "kind": "noError"
+    }
+  ]
+}

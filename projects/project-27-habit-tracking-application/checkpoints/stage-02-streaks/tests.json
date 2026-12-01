@@ -1,0 +1,110 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The grid shows 7 days per habit",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#grid thead th').length === 11 && document.querySelectorAll('#grid tbody tr').length === 3 && document.querySelector('[aria-label=\"Drink water on 2026-03-10\"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[aria-label=\"Stretch on 2026-03-10\"]').getAttribute('aria-pressed') === 'false'",
+      "expectText": "11 headers, 3 rows, pressed states"
+    },
+    {
+      "name": "Streak, rate and summary",
+      "kind": "check",
+      "code": "const rows = document.querySelectorAll('#grid tbody tr'); return rows[0].querySelector('.streak').textContent === '4 days' && rows[0].querySelector('.rate').textContent === '57%' && rows[1].querySelector('.streak').textContent === '2 days' && document.querySelector('#summary').textContent === '1 of 3 habits done today'",
+      "expectText": "4 days, 57%, 2 days, '1 of 3'"
+    },
+    {
+      "name": "Ticking today",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Read 20 pages on 2026-03-10\"]').click(); const row = document.querySelectorAll('#grid tbody tr')[1]; return document.querySelector('[aria-label=\"Read 20 pages on 2026-03-10\"]').getAttribute('aria-pressed') === 'true' && row.querySelector('.streak').textContent === '3 days' && row.querySelector('.rate').textContent === '57%' && document.querySelector('#summary').textContent === '2 of 3 habits done today'",
+      "expectText": "3 days, 57%, '2 of 3'"
+    },
+    {
+      "name": "A missed day breaks the streak",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Drink water on 2026-03-09\"]').click(); const row = document.querySelectorAll('#grid tbody tr')[0]; return row.querySelector('.streak').textContent === '1 day' && row.querySelector('.rate').textContent === '43%'",
+      "expectText": "1 day, 43%"
+    },
+    {
+      "name": "Deleting a habit",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Delete Stretch\"]').click(); return document.querySelectorAll('#grid tbody tr').length === 2 && document.querySelector('#summary').textContent === '2 of 2 habits done today'",
+      "expectText": "2 rows, '2 of 2'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The last 7 days",
+      "kind": "value",
+      "expr": "[lastDays(TODAY, 7)[0], lastDays(TODAY, 7).at(-1), lastDays(TODAY, 7).length]",
+      "expect": [
+        "2026-03-04",
+        "2026-03-10",
+        7
+      ]
+    },
+    {
+      "name": "Across a month end",
+      "kind": "value",
+      "expr": "lastDays('2026-03-02', 3)",
+      "expect": [
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02"
+      ]
+    },
+    {
+      "name": "Done on a day",
+      "kind": "value",
+      "expr": "[isDone(SAMPLE_HABITS[0], TODAY), isDone(SAMPLE_HABITS[2], TODAY)]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Toggling a day on and off",
+      "kind": "value",
+      "expr": "[toggleDay(SAMPLE_HABITS, 3, '2026-03-10')[2].days, toggleDay(SAMPLE_HABITS, 1, '2026-03-09')[0].days, SAMPLE_HABITS[0].days.length]",
+      "expect": [
+        [
+          "2026-03-05",
+          "2026-03-10"
+        ],
+        [
+          "2026-03-07",
+          "2026-03-08",
+          "2026-03-10"
+        ],
+        4
+      ]
+    },
+    {
+      "name": "Streaks (a streak survives until today ends)",
+      "kind": "value",
+      "expr": "SAMPLE_HABITS.map((h) => streak(h, TODAY))",
+      "expect": [
+        4,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "Completion rates",
+      "kind": "value",
+      "expr": "SAMPLE_HABITS.map((h) => completionRate(h, TODAY, 7))",
+      "expect": [
+        57,
+        43,
+        14
+      ]
+    },
+    {
+      "name": "Done today",
+      "kind": "value",
+      "expr": "doneToday(SAMPLE_HABITS, TODAY)",
+      "expect": 1
+    }
+  ]
+}

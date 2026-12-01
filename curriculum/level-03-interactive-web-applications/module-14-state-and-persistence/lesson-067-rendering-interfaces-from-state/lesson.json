@@ -1,0 +1,340 @@
+{
+  "number": 67,
+  "openingQuestion": "After the state changes, which parts of the page need updating? What if you just redrew all of it?",
+  "objective": "Write render functions that build the interface from state, re-render after every change, and escape user content safely.",
+  "prerequisites": [
+    "lesson-066",
+    "lesson-054"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "state",
+    "rendering"
+  ],
+  "starter": {
+    "code": "const state = { items: [\"Tea\", \"Mug\"] };\nfunction render() {\n  const list = document.querySelector(\"#list\");\n  list.replaceChildren(...state.items.map((name) => {\n    const li = document.createElement(\"li\");\n    li.textContent = name;\n    return li;\n  }));\n}\nrender();\nstate.items.push(\"Spoon\");\nrender();\nconsole.log(document.querySelector(\"#list\").children.length);\n",
+    "html": "<ul id=\"list\"></ul>\n",
+    "note": "render reads the state and rebuilds the list. Call it after every change and the page always matches the data.",
+    "env": "dom"
+  },
+  "beginner": [
+    "A **render function** takes the current state and makes the page match it. It does not decide what changed; it simply redraws its part.",
+    "The pattern is: an event happens, an update function changes state, then `render()` runs.",
+    "`list.replaceChildren(...nodes)` swaps all the old children for new ones in one step, so items are never duplicated.",
+    "Build elements with `createElement` and `textContent`. Never put user text into `innerHTML`, because it can contain HTML or scripts."
+  ],
+  "professional": [
+    "Redrawing a small list from scratch is fast and simple. For large lists, keyed updates (reuse elements by id) preserve focus and scroll position; frameworks do this with a virtual DOM or fine-grained signals.",
+    "Keep render free of side effects other than the DOM: no fetches, no state changes. Then calling it twice gives the same page, which makes bugs easy to reproduce.",
+    "Re-rendering destroys and recreates elements, so listeners attached to them are lost. Delegate events to a container that render does not replace (Lesson 59).",
+    "If you do use templates with `innerHTML`, escape every interpolated value (`&`, `<`, `>`, `\"`, `'`). Forgetting one is a cross-site scripting (XSS) hole."
+  ],
+  "definitions": [
+    {
+      "term": "Render",
+      "definition": "To update the page so it shows the current state."
+    },
+    {
+      "term": "Re-render",
+      "definition": "To run the render function again after the state changes."
+    },
+    {
+      "term": "replaceChildren",
+      "definition": "A DOM method that removes an element's children and inserts the given nodes."
+    },
+    {
+      "term": "XSS (cross-site scripting)",
+      "definition": "An attack where untrusted text is inserted as HTML and runs as code in the page."
+    },
+    {
+      "term": "Escaping",
+      "definition": "Converting special characters such as < and & so text is shown, not interpreted as HTML."
+    }
+  ],
+  "visual": {
+    "object": "object-046",
+    "title": "State-to-interface rendering explorer",
+    "caption": "Edit a state object and see the render function rebuild the interface, with the old and new markup side by side."
+  },
+  "prediction": {
+    "code": "// HTML: <ul id=\"l\"><li>old</li></ul>\nconst l = document.getElementById(\"l\");\nl.replaceChildren(...[\"a\", \"b\"].map((t) => Object.assign(document.createElement(\"li\"), { textContent: t })));\nconsole.log(l.children.length, l.textContent);\n",
+    "question": "What is printed?",
+    "options": [
+      "3 oldab",
+      "2 ab",
+      "2 old",
+      "1 a"
+    ],
+    "answer": 1,
+    "explanation": "replaceChildren removes the old li and inserts the two new ones."
+  },
+  "debugging": "debug-067",
+  "scenario": {
+    "title": "Frameworks under the hood",
+    "text": "React, Vue and Svelte all follow the same idea: you describe the interface as a function of state, and the framework re-renders when state changes. Writing a few render functions by hand shows exactly what they automate.",
+    "code": "const view = (state) => state.items.map((i) => \"<li>\" + i + \"</li>\").join(\"\");\nconsole.log(view({ items: [\"a\", \"b\"] }));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-067-1",
+      "typeLabel": "Concept",
+      "question": "What does a render function do?",
+      "options": [
+        "Change state",
+        "Make the page match the current state",
+        "Fetch data",
+        "Add listeners"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It reads state.",
+        "Correct.",
+        "Not its job.",
+        "Done separately."
+      ]
+    },
+    {
+      "id": "q-067-2",
+      "typeLabel": "Identify the bug",
+      "question": "Why do items appear twice after every update?",
+      "options": [
+        "render appends without removing old items",
+        "map runs twice",
+        "createElement copies",
+        "The list is read-only"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use replaceChildren.",
+        "It runs once.",
+        "It does not.",
+        "No."
+      ],
+      "code": "function render() {\n  for (const t of state.items) list.append(make(t));\n}"
+    },
+    {
+      "id": "q-067-3",
+      "typeLabel": "Concept",
+      "question": "Why avoid innerHTML with user text?",
+      "options": [
+        "It is slower",
+        "The text can be interpreted as HTML and run scripts (XSS)",
+        "It cannot show text",
+        "It removes listeners only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the main reason.",
+        "Correct.",
+        "It can.",
+        "That is another issue."
+      ]
+    },
+    {
+      "id": "q-067-4",
+      "typeLabel": "Predict the output",
+      "question": "render() is called three times with the same state of 2 items, using replaceChildren. How many li are there?",
+      "options": [
+        "6",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It replaces.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-067-5",
+      "typeLabel": "Concept",
+      "question": "What happens to listeners attached directly to elements that render replaces?",
+      "options": [
+        "They move to the new elements",
+        "They are lost with the old elements",
+        "They double",
+        "They become global"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They do not move.",
+        "Correct: delegate to a container instead.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-067-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which keeps the page correct more easily?",
+      "options": [
+        "Patch individual elements in each event handler",
+        "Update state, then call one render function",
+        "Store the HTML string in state",
+        "Reload the page after each change"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to miss a spot.",
+        "Correct.",
+        "Hard to update.",
+        "Loses state."
+      ]
+    }
+  ],
+  "summary": [
+    "Render functions build the interface from state.",
+    "Event → update state → render.",
+    "replaceChildren avoids duplicates.",
+    "Use textContent for user data, or escape every value."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-068",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "rendering from state",
+      "prompt": "Context: I am learning rendering from state in JavaScript.\nTask: Explain the event, update, render cycle with a small list app.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "rendering from state drill",
+      "prompt": "Context: I have practised rendering from state.\nTask: Give me six render functions and states and ask what the page shows.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "rendering from state bug",
+      "prompt": "Context: Every time I add a task, all the tasks appear again underneath.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "rendering from state practice",
+      "prompt": "Context: I finished the rendering from state exercises.\nTask: Create three exercises that render lists and totals from state.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "rendering from state review",
+      "prompt": "Context: Here is my code that uses rendering from state.\nTask: Review my rendering code for duplicates, innerHTML with user data and lost listeners.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-067",
+  "title": "Rendering interfaces from state",
+  "slug": "lesson-067-rendering-interfaces-from-state",
+  "module": "M14",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Event → update → render",
+      "explanation": "The listener changes state and calls render; render never changes state.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Plan | Task 2 | Task 3"
+      ],
+      "mistakes": [
+        "Appending a new li in the click handler and also calling render, which duplicates items."
+      ],
+      "challenge": "Add a Clear button that empties the state.",
+      "concepts": [
+        "render",
+        "event loop of an app"
+      ],
+      "difficulty": "beginner",
+      "feature": "rendering from state",
+      "appType": "task list",
+      "env": "dom",
+      "expectedPreview": "A list: Plan, Task 2, Task 3",
+      "id": "ex-067-01",
+      "files": {
+        "js": "examples/ex-067-01-render-loop.js",
+        "html": "examples/ex-067-01-render-loop.html"
+      }
+    },
+    {
+      "title": "Safe rendering of user text",
+      "explanation": "textContent shows text; innerHTML would run it as markup.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "0 28"
+      ],
+      "mistakes": [
+        "Building rows with innerHTML and template strings that include user comments."
+      ],
+      "challenge": "Write an escapeHTML function and compare.",
+      "concepts": [
+        "XSS",
+        "textContent"
+      ],
+      "difficulty": "intermediate",
+      "feature": "rendering from state",
+      "appType": "comments section",
+      "env": "dom",
+      "browserApi": "Node.textContent",
+      "id": "ex-067-02",
+      "files": {
+        "js": "examples/ex-067-02-escape.js",
+        "html": "examples/ex-067-02-escape.html"
+      }
+    },
+    {
+      "title": "Rendering derived values",
+      "explanation": "render can compute what to show: counts, empty states and filtered items.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 shown Cook",
+        "2 shown ReadCook"
+      ],
+      "mistakes": [
+        "Storing the filtered list in state as well as the full list."
+      ],
+      "challenge": "Show \"Nothing to show\" when every todo is done and hidden.",
+      "concepts": [
+        "derived values",
+        "empty states"
+      ],
+      "difficulty": "intermediate",
+      "feature": "rendering from state",
+      "appType": "to-do app",
+      "env": "dom",
+      "id": "ex-067-03",
+      "files": {
+        "js": "examples/ex-067-03-derived-view.js",
+        "html": "examples/ex-067-03-derived-view.html"
+      }
+    },
+    {
+      "title": "Keeping elements by key",
+      "explanation": "Reusing elements by id keeps focus and typed text across renders.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true BA*"
+      ],
+      "mistakes": [
+        "Rebuilding a list of inputs from scratch while someone is typing in one."
+      ],
+      "challenge": "Remove map entries for ids that disappear.",
+      "concepts": [
+        "keyed rendering",
+        "Map"
+      ],
+      "difficulty": "advanced",
+      "feature": "rendering from state",
+      "appType": "editable table",
+      "env": "dom",
+      "browserApi": "Element.replaceChildren",
+      "id": "ex-067-04",
+      "files": {
+        "js": "examples/ex-067-04-keyed.js",
+        "html": "examples/ex-067-04-keyed.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-067-a",
+    "exercise-067-b",
+    "exercise-067-c"
+  ]
+}

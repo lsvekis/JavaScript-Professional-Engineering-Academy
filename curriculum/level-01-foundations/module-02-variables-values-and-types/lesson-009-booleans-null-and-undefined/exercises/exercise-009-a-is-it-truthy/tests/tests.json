@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-009-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Six truthiness results",
+      "kind": "output",
+      "expect": [
+        "false",
+        "true",
+        "false",
+        "true",
+        "false",
+        "true"
+      ]
+    }
+  ]
+}

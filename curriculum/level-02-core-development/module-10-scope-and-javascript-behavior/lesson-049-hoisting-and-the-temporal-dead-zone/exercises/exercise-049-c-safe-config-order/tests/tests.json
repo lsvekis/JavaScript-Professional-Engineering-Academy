@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-049-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both",
+      "kind": "output",
+      "expect": [
+        "12.50 GBP",
+        "3 JPY"
+      ]
+    },
+    {
+      "name": "Uses DEFAULTS",
+      "kind": "value",
+      "expr": "formatMoney(1)",
+      "expect": "1.00 GBP"
+    },
+    {
+      "name": "Function declaration",
+      "kind": "check",
+      "code": "return /function\\s+formatMoney\\s*\\(/.test(__jspa.source)",
+      "expectText": "function formatMoney("
+    }
+  ]
+}

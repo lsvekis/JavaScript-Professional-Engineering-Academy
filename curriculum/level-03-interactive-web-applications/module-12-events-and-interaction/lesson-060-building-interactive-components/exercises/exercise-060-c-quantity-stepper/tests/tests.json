@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-060-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Stops at the maximum",
+      "kind": "output",
+      "expect": [
+        "3"
+      ]
+    },
+    {
+      "name": "Stops at the minimum",
+      "kind": "value",
+      "expr": "(() => { const m = document.querySelector('[data-step=\"-1\"]'); for (let i = 0; i < 5; i++) m.click(); return [stepper.value, document.querySelector(\".stepper output\").textContent]; })()",
+      "expect": [
+        1,
+        "1"
+      ]
+    }
+  ]
+}

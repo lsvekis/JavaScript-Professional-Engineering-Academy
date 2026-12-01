@@ -1,0 +1,146 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the default scores",
+      "kind": "check",
+      "code": "document.querySelector('#grade-form').requestSubmit(); const t = (s) => document.querySelector(s).textContent; return t('#percents') === '90% · 70%' && t('#so-far') === '80% over 60% of the course' && t('#letter') === 'B (3)' && t('#needed') === '80%'",
+      "expectText": "90% · 70%, 80%, B (3), needed 80%"
+    },
+    {
+      "name": "Acceptance: an impossible target says Not possible",
+      "kind": "check",
+      "code": "document.querySelector('#target').value = '95'; document.querySelector('#grade-form').requestSubmit(); return document.querySelector('#needed').textContent === 'Not possible'",
+      "expectText": "#needed 'Not possible'"
+    },
+    {
+      "name": "Acceptance: a score above the maximum is reported",
+      "kind": "check",
+      "code": "document.querySelector('#s1').value = '55'; document.querySelector('#grade-form').requestSubmit(); return document.querySelector('#form-error').textContent === 'Row 1: The score cannot be more than the maximum.' && document.querySelector('#s1').getAttribute('aria-invalid') === 'true'",
+      "expectText": "#form-error 'Row 1: …'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "45 out of 50 is 90%",
+      "kind": "value",
+      "expr": "percentage(45, 50)",
+      "expect": 90
+    },
+    {
+      "name": "Percentages round to one decimal",
+      "kind": "value",
+      "expr": "percentage(2, 3)",
+      "expect": 66.7
+    },
+    {
+      "name": "90% worth 30% earns 27 points",
+      "kind": "value",
+      "expr": "weightedPoints(90, 30)",
+      "expect": 27
+    },
+    {
+      "name": "Course so far from points and completed weight",
+      "kind": "value",
+      "expr": "courseSoFar(27 + 21, 60)",
+      "expect": 80
+    },
+    {
+      "name": "No completed weight gives 0, not NaN",
+      "kind": "value",
+      "expr": "courseSoFar(0, 0)",
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "name": "Letter boundaries",
+      "kind": "value",
+      "expr": "[90, 89.9, 80, 79.9, 70, 60, 59.9].map(letterGrade)",
+      "expect": [
+        "A",
+        "B",
+        "B",
+        "C",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "Grade points",
+      "kind": "value",
+      "expr": "['A', 'B', 'C', 'D', 'F', '?'].map(gradePoints)",
+      "expect": [
+        4,
+        3,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Passing means any letter but F",
+      "kind": "value",
+      "expr": "[isPassing(60), isPassing(59.9)]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Needed on the final for 80%",
+      "kind": "value",
+      "expr": "neededOnRemaining(27 + 21, 60, 80)",
+      "expect": 80
+    },
+    {
+      "name": "Needed rounds to one decimal",
+      "kind": "value",
+      "expr": "neededOnRemaining(47.4, 60, 80)",
+      "expect": 81.5
+    },
+    {
+      "name": "An impossible target is -1",
+      "kind": "value",
+      "expr": "neededOnRemaining(30, 60, 90)",
+      "expect": -1
+    },
+    {
+      "name": "A reached target needs 0",
+      "kind": "value",
+      "expr": "neededOnRemaining(85, 90, 80)",
+      "expect": 0
+    },
+    {
+      "name": "Nothing left to take is -1 unless reached",
+      "kind": "value",
+      "expr": "[neededOnRemaining(70, 100, 80), neededOnRemaining(85, 100, 80)]",
+      "expect": [
+        -1,
+        0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Valid scores",
+      "kind": "value",
+      "expr": "parseScore('50', 50)",
+      "expect": {
+        "ok": true,
+        "value": 50
+      }
+    },
+    {
+      "name": "Invalid scores",
+      "kind": "value",
+      "expr": "[parseScore('', 50).error, parseScore('-1', 50).error, parseScore('55', 50).error]",
+      "expect": [
+        "Enter a number.",
+        "The score cannot be negative.",
+        "The score cannot be more than the maximum."
+      ]
+    }
+  ]
+}

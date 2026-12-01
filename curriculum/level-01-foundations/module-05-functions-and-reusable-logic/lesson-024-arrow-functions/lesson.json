@@ -1,0 +1,328 @@
+{
+  "number": 24,
+  "openingQuestion": "Modern code is full of lines like `prices.map(p => p * 1.2)`. What is that arrow, and when is it the right tool?",
+  "objective": "Write arrow functions with block and concise bodies, return object literals correctly, pass arrow functions as callbacks, and know when a regular function is better.",
+  "prerequisites": [
+    "lesson-021",
+    "lesson-023"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functions",
+    "arrow-functions"
+  ],
+  "starter": {
+    "code": "const addTax = (amount) => amount * 1.2;\nconst greet = name => `Hi, ${name}`;\nconsole.log(addTax(10));\nconsole.log(greet(\"Ada\"));\n",
+    "note": "An arrow function with no braces returns its expression automatically."
+  },
+  "beginner": [
+    "An **arrow function** is a shorter way to write a function expression: `const square = (n) => n * n;`.",
+    "With a **concise body** (no braces) the expression after `=>` is returned automatically. With a **block body** (`=> { ... }`) you must write `return` yourself.",
+    "Brackets around a single parameter are optional (`n => n * 2`). With zero or several parameters they are required: `() => 42`, `(a, b) => a + b`.",
+    "Arrow functions shine as short **callbacks**, functions you pass to other functions: `[1, 2, 3].map(n => n * 10)`."
+  ],
+  "professional": [
+    "Arrow functions do not have their own `this`, `arguments`, `super` or `new.target`; they use the surrounding ones. This makes them ideal inside methods for callbacks, and wrong as object methods that need `this`.",
+    "Arrow functions cannot be used as constructors (`new` throws) and are not hoisted, because they are expressions.",
+    "To return an object literal from a concise body, wrap it in parentheses: `id => ({ id })`. Without them the braces are read as a block.",
+    "Prefer concise bodies for one-expression transformations and named functions (declarations or named consts) for anything that needs several steps or clear stack traces."
+  ],
+  "definitions": [
+    {
+      "term": "Arrow function",
+      "definition": "A compact function expression written with =>."
+    },
+    {
+      "term": "Concise body",
+      "definition": "An arrow function body without braces; its expression is returned."
+    },
+    {
+      "term": "Block body",
+      "definition": "An arrow function body in braces; it needs an explicit return."
+    },
+    {
+      "term": "Callback",
+      "definition": "A function passed to another function to be called later."
+    },
+    {
+      "term": "Lexical this",
+      "definition": "Arrow functions use the this of the code around them."
+    }
+  ],
+  "visual": {
+    "object": "object-014",
+    "title": "Argument and parameter explorer",
+    "caption": "Compare a regular function and its arrow form with the same arguments."
+  },
+  "prediction": {
+    "code": "const a = () => 1;\nconst b = () => { 1; };\nconst c = () => ({ v: 1 });\nconsole.log(a(), b(), c().v);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 undefined 1",
+      "1 1 1",
+      "1 undefined undefined",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "a returns 1, b's block has no return, c returns an object whose v is 1."
+  },
+  "debugging": "debug-024",
+  "scenario": {
+    "title": "Formatting a price list",
+    "text": "A menu screen turns raw prices into labels. Short arrow callbacks keep the transformation on one readable line.",
+    "code": "const prices = [2, 3.5];\nconsole.log(prices.map(p => `$${p.toFixed(2)}`).join(\" \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-024-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "9",
+        "undefined",
+        "An error",
+        "3"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: concise bodies return.",
+        "The body has no braces.",
+        "Valid syntax.",
+        "It squares."
+      ],
+      "code": "const sq = n => n * n;\nconsole.log(sq(3));"
+    },
+    {
+      "id": "q-024-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "9",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Braces need return.",
+        "Correct."
+      ],
+      "code": "const sq = n => { n * n; };\nconsole.log(sq(3));"
+    },
+    {
+      "id": "q-024-3",
+      "typeLabel": "Concept",
+      "question": "When are brackets around arrow parameters required?",
+      "options": [
+        "Always",
+        "With zero or two or more parameters",
+        "Never",
+        "Only with strings"
+      ],
+      "answer": 1,
+      "explanations": [
+        "One parameter can skip them.",
+        "Correct.",
+        "Sometimes they are required.",
+        "Types do not matter."
+      ]
+    },
+    {
+      "id": "q-024-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does make() return undefined?",
+      "options": [
+        "Arrows cannot return objects",
+        "The braces are read as a block",
+        "id is not defined",
+        "It should use function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They can, with parentheses.",
+        "Correct: write => ({ id }).",
+        "It is a parameter.",
+        "Not required."
+      ],
+      "code": "const make = (id) => { id };\nconsole.log(make(1));"
+    },
+    {
+      "id": "q-024-5",
+      "typeLabel": "Concept",
+      "question": "What is a callback?",
+      "options": [
+        "A function that calls itself",
+        "A function passed to another function",
+        "A loop",
+        "A return value"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is recursion.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-024-6",
+      "typeLabel": "Compare two solutions",
+      "question": "An object method uses this.name. Which form fits?",
+      "options": [
+        "An arrow function",
+        "A regular method",
+        "Either",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Arrows do not get their own this.",
+        "Correct.",
+        "They behave differently.",
+        "A method works."
+      ]
+    }
+  ],
+  "summary": [
+    "Arrows are compact function expressions.",
+    "Concise bodies return automatically; block bodies need return.",
+    "Wrap returned object literals in parentheses.",
+    "Use arrows for short callbacks, regular functions for methods that need this."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-025",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Arrow functions",
+      "prompt": "Context: I know function expressions.\nTask: Explain arrow syntax, concise and block bodies with five examples.\nConstraints: Beginner level.\nExpected behaviour: I can convert a function to an arrow.\nTesting: Give me four to convert."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Arrow drill",
+      "prompt": "Context: I know arrow functions.\nTask: Give me six arrows, some returning undefined by mistake, and ask what each returns.\nConstraints: Wait for answers.\nExpected behaviour: Include an object return.\nTesting: Explain any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Undefined from an arrow",
+      "prompt": "Context: My arrow function returns undefined.\nTask: Help me find why with questions.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: List the two common causes."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Callbacks",
+      "prompt": "Context: I finished the label maker.\nTask: Create three exercises using arrow callbacks with map and filter.\nConstraints: Fictional data, exact output.\nExpected behaviour: Each needs a named arrow function.\nTesting: Include expected outputs."
+    },
+    {
+      "category": "Code review",
+      "title": "Arrow style",
+      "prompt": "Context: My code mixes arrows and declarations randomly.\nTask: Suggest a consistent style and explain it.\nConstraints: Keep behaviour identical.\nExpected behaviour: Each choice has a reason.\nTesting: Give me a short style guide."
+    }
+  ],
+  "id": "lesson-024",
+  "title": "Arrow functions",
+  "slug": "lesson-024-arrow-functions",
+  "module": "M05",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Three ways to write one function",
+      "explanation": "Declaration, expression and arrow give the same result.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "6 6 6"
+      ],
+      "mistakes": [
+        "Forgetting brackets around two parameters: w, h => w * h."
+      ],
+      "challenge": "Write a fourth version with a block body.",
+      "concepts": [
+        "arrow function"
+      ],
+      "difficulty": "beginner",
+      "feature": "arrow functions",
+      "appType": "geometry",
+      "id": "ex-024-01",
+      "files": {
+        "js": "examples/ex-024-01-three-forms.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Block bodies need return",
+      "explanation": "Braces turn off the automatic return.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "undefined 10"
+      ],
+      "mistakes": [
+        "Adding braces to an arrow and forgetting return."
+      ],
+      "challenge": "Fix withBraces by adding return.",
+      "concepts": [
+        "concise body",
+        "block body"
+      ],
+      "difficulty": "intermediate",
+      "feature": "implicit return",
+      "appType": "calculator",
+      "id": "ex-024-02",
+      "files": {
+        "js": "examples/ex-024-02-block-needs-return.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Arrows as callbacks",
+      "explanation": "Short arrows are passed straight into array methods.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "11.00, 27.50, 4.40",
+        "2"
+      ],
+      "mistakes": [
+        "Writing p > 5 in map, which gives true/false instead of filtering."
+      ],
+      "challenge": "Use map to make labels like \"$10\".",
+      "concepts": [
+        "callbacks",
+        "map",
+        "filter"
+      ],
+      "difficulty": "intermediate",
+      "feature": "callbacks",
+      "appType": "price list",
+      "id": "ex-024-03",
+      "files": {
+        "js": "examples/ex-024-03-callbacks.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Returning an object",
+      "explanation": "Wrap an object literal in parentheses after =>.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Pen 3"
+      ],
+      "mistakes": [
+        "Writing => { name, qty }, which is a block and returns undefined."
+      ],
+      "challenge": "Add a price property with a default of 1.",
+      "concepts": [
+        "object literal"
+      ],
+      "difficulty": "intermediate",
+      "feature": "returning objects",
+      "appType": "inventory",
+      "id": "ex-024-04",
+      "files": {
+        "js": "examples/ex-024-04-return-object.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-024-a",
+    "exercise-024-b",
+    "exercise-024-c"
+  ]
+}

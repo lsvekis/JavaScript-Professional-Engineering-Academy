@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Shipping cost bands",
+  "objective": "Complete an else if chain in the right order.",
+  "instructions": [
+    "Write an if / else if / else chain that sets `shipping`.",
+    "Start with the highest threshold.",
+    "For a total of 65 the output must be `Shipping: 4.99`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "total 65",
+  "expectedOutput": "Shipping: 4.99",
+  "hints": [
+    "Three bands means if, else if, else.",
+    "Check >= 100 first, then >= 50.",
+    "if (total >= 100) {\n  shipping = 0;\n} else if (total >= 50) {\n  shipping = 4.99;\n} else { ... }"
+  ],
+  "id": "exercise-013-b",
+  "dir": "exercises/exercise-013-b-shipping-bands"
+}

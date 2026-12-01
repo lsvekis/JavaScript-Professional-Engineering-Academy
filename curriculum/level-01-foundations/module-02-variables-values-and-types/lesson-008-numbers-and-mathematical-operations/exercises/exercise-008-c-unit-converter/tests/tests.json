@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-008-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both conversions",
+      "kind": "output",
+      "expect": [
+        "86 \u00b0F",
+        "6.2 miles"
+      ]
+    },
+    {
+      "name": "Inputs are the given values",
+      "kind": "value",
+      "expr": "[celsius, km]",
+      "expect": [
+        30,
+        10
+      ]
+    },
+    {
+      "name": "Results are calculated",
+      "kind": "check",
+      "code": "return !/\\b86\\b/.test(__jspa.source) && !/6\\.2\\b/.test(__jspa.source)",
+      "expectText": "86 and 6.2 are not typed directly"
+    }
+  ]
+}

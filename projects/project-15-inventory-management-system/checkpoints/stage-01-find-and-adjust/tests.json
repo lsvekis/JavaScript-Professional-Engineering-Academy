@@ -1,0 +1,47 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Find by SKU, ignoring capitals",
+      "kind": "value",
+      "expr": "[findItem(ITEMS, 'mug-01').name, findItem(ITEMS, 'XYZ') === undefined]",
+      "expect": [
+        "Ceramic mug",
+        true
+      ]
+    },
+    {
+      "name": "A sale reduces stock in a new snapshot",
+      "kind": "value",
+      "expr": "(() => { const r = adjustStock(ITEMS, 'MUG-01', -3); return [r.ok, findItem(r.items, 'MUG-01').qty, ITEMS[2].qty, r.items === ITEMS]; })()",
+      "expect": [
+        true,
+        12,
+        15,
+        false
+      ]
+    },
+    {
+      "name": "Unchanged items are reused, the changed one is new",
+      "kind": "value",
+      "expr": "(() => { const r = adjustStock(ITEMS, 'MUG-01', -3); return [r.items[0] === ITEMS[0], r.items[2] === ITEMS[2]]; })()",
+      "expect": [
+        true,
+        false
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Refusals",
+      "kind": "value",
+      "expr": "[adjustStock(ITEMS, 'POT-01', -5).error, adjustStock(ITEMS, 'NOPE', 1).error, adjustStock(ITEMS, 'POT-01', -2).ok]",
+      "expect": [
+        "Only 2 in stock.",
+        "Unknown SKU.",
+        true
+      ]
+    }
+  ]
+}

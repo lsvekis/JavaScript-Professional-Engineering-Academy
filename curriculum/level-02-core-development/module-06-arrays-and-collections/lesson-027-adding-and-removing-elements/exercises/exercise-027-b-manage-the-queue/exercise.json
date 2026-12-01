@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Manage the queue",
+  "objective": "Combine push and shift.",
+  "instructions": [
+    "Add \"T3\" and \"T4\" with push.",
+    "Create `const served = []` and move the first two tickets into it with shift and push.",
+    "Expected: `Served: T1, T2` and `Waiting: T3, T4`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two tickets",
+  "expectedOutput": "Served: T1, T2\nWaiting: T3, T4",
+  "hints": [
+    "push can take several values.",
+    "shift returns the removed ticket.",
+    "served.push(queue.shift());"
+  ],
+  "id": "exercise-027-b",
+  "dir": "exercises/exercise-027-b-manage-the-queue"
+}

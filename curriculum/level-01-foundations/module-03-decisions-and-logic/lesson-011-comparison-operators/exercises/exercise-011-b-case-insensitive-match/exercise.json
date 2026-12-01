@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Case-insensitive match",
+  "objective": "Normalise strings before comparing them.",
+  "instructions": [
+    "Use `trim()` and `toLowerCase()` on both sides.",
+    "The program must print `Same email: true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two spellings of one email",
+  "expectedOutput": "Same email: true",
+  "hints": [
+    "The emails differ only in capitals and spaces.",
+    "Clean both values the same way before ===.",
+    "saved.trim().toLowerCase() === typed.trim().toLowerCase()"
+  ],
+  "id": "exercise-011-b",
+  "dir": "exercises/exercise-011-b-case-insensitive-match"
+}

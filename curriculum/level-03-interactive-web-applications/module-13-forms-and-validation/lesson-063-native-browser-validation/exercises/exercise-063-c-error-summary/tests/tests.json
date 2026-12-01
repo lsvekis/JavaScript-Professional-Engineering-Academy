@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-063-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints age",
+      "kind": "output",
+      "expect": [
+        "age"
+      ]
+    },
+    {
+      "name": "Finds several",
+      "kind": "value",
+      "expr": "(form.elements.user.value = \"\", form.elements.email.value = \"x\", invalidNames(form))",
+      "expect": [
+        "user",
+        "email",
+        "age"
+      ]
+    }
+  ]
+}

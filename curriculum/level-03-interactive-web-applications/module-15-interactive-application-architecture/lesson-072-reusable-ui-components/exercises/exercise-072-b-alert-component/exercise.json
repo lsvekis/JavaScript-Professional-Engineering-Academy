@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "An alert component",
+  "objective": "Build a component with options and defaults.",
+  "env": "dom",
+  "html": "<div id=\"host\"></div>\n",
+  "instructions": [
+    "Complete `Alert(message, options)`.",
+    "It returns a div with class `alert <tone>`, `role=\"status\"`, the message text, and a Dismiss button (when dismissible) that removes the alert.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two alerts, dismiss one",
+  "expectedOutput": "1 alert info",
+  "hints": [
+    "div.className = \"alert \" + tone;",
+    "div.setAttribute(\"role\", \"status\");",
+    "button.addEventListener(\"click\", () => div.remove());"
+  ],
+  "id": "exercise-072-b",
+  "dir": "exercises/exercise-072-b-alert-component"
+}

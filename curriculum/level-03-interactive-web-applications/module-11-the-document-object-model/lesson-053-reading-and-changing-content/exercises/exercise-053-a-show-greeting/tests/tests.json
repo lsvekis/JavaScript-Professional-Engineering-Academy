@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-053-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The page shows the greeting",
+      "kind": "value",
+      "expr": "document.querySelector(\"#greeting\").textContent",
+      "expect": "Hello, Ada"
+    },
+    {
+      "name": "Prints it",
+      "kind": "output",
+      "expect": [
+        "Hello, Ada"
+      ]
+    }
+  ]
+}

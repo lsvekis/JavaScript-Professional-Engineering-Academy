@@ -1,0 +1,359 @@
+{
+  "number": 45,
+  "openingQuestion": "You need to know whether a username is already taken, and how many times each word appears in a review. Is an array the best tool for either?",
+  "objective": "Use Set for unique values and fast membership checks, Map for key-value data with any key type, and convert between them and arrays.",
+  "prerequisites": [
+    "lesson-030",
+    "lesson-042"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "sets-maps"
+  ],
+  "starter": {
+    "code": "const tags = new Set([\"js\", \"css\", \"js\"]);\nconsole.log(tags.size, tags.has(\"css\"));\nconst stock = new Map();\nstock.set(\"apple\", 12);\nstock.set(\"pear\", 0);\nconsole.log(stock.get(\"apple\"), stock);\n",
+    "note": "A Set stores each value once; a Map stores values under keys."
+  },
+  "beginner": [
+    "A **Set** holds unique values. `add` ignores duplicates, `has` checks membership, `delete` removes a value and `size` counts them.",
+    "`[...new Set(list)]` is the standard way to remove duplicates from an array.",
+    "A **Map** stores key-value pairs: `map.set(key, value)`, `map.get(key)`, `map.has(key)`, `map.delete(key)` and `map.size`.",
+    "Loop over either with `for...of`. A Map gives `[key, value]` pairs: `for (const [word, count] of counts)`."
+  ],
+  "professional": [
+    "Map keys can be any value (objects, numbers) and keep insertion order; plain object keys are always strings or symbols and can collide with inherited names like `constructor`.",
+    "Set and Map compare keys with SameValueZero: `NaN` matches `NaN`, but two different objects with the same contents are different keys.",
+    "`set.has(x)` is typically constant time, while `array.includes(x)` scans the array. For repeated lookups in large lists, build a Set once.",
+    "Maps and Sets do not convert to JSON directly: `JSON.stringify(new Map())` gives `{}`. Convert with `Object.fromEntries(map)` or `[...set]` first."
+  ],
+  "definitions": [
+    {
+      "term": "Set",
+      "definition": "A collection of unique values."
+    },
+    {
+      "term": "Map",
+      "definition": "A collection of key-value pairs where keys can be any type."
+    },
+    {
+      "term": "Membership check",
+      "definition": "Testing whether a value is in a collection, e.g. set.has(value)."
+    },
+    {
+      "term": "Entries",
+      "definition": "The [key, value] pairs of a Map or object."
+    }
+  ],
+  "visual": {
+    "object": "object-031",
+    "title": "Set operations explorer",
+    "caption": "Edit two sets and see their union, intersection and difference, and watch duplicates disappear."
+  },
+  "prediction": {
+    "code": "const s = new Set([1, \"1\", 1, NaN, NaN]);\nconsole.log(s.size);\n",
+    "question": "What is printed?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "1 and \"1\" are different values; repeated 1 and NaN are stored once each, giving 1, \"1\" and NaN."
+  },
+  "debugging": "debug-045",
+  "scenario": {
+    "title": "Tracking unique visitors",
+    "text": "An analytics page counts unique visitors with a Set and page views per path with a Map. Both update in constant time per event, and are converted to arrays or objects only when the report is saved as JSON.",
+    "code": "const visitors = new Set();\nconst views = new Map();\nfor (const [user, path] of [[\"u1\", \"/\"], [\"u2\", \"/\"], [\"u1\", \"/shop\"]]) {\n  visitors.add(user);\n  views.set(path, (views.get(path) ?? 0) + 1);\n}\nconsole.log(visitors.size, Object.fromEntries(views));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-045-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Duplicates are dropped.",
+        "Correct.",
+        "There are two distinct values.",
+        "Values were added."
+      ],
+      "code": "const s = new Set([\"a\", \"b\", \"a\"]);\nconsole.log(s.size);"
+    },
+    {
+      "id": "q-045-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Different objects are different keys.",
+        "Correct.",
+        "has returns a boolean.",
+        "Valid."
+      ],
+      "code": "const s = new Set([{ id: 1 }]);\nconsole.log(s.has({ id: 1 }));"
+    },
+    {
+      "id": "q-045-3",
+      "typeLabel": "Concept",
+      "question": "Which is a reason to choose a Map over a plain object?",
+      "options": [
+        "Maps are always faster to print",
+        "Keys can be any type and size is built in",
+        "Maps convert to JSON automatically",
+        "Objects cannot hold numbers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not a reason.",
+        "Correct.",
+        "They do not.",
+        "They can."
+      ]
+    },
+    {
+      "id": "q-045-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print undefined?",
+      "options": [
+        "Maps use get, not brackets",
+        "The key is misspelled",
+        "Maps cannot store numbers",
+        "set returns undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use m.get(\"a\").",
+        "It is spelled correctly.",
+        "They can.",
+        "Not the cause."
+      ],
+      "code": "const m = new Map([[\"a\", 1]]);\nconsole.log(m[\"a\"]);"
+    },
+    {
+      "id": "q-045-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[\"x\", \"y\"]",
+        "[\"y\", \"x\"]",
+        "{x, y}",
+        "2"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: insertion order is kept.",
+        "Order is insertion order.",
+        "Spread gives an array.",
+        "That is size."
+      ],
+      "code": "const s = new Set();\ns.add(\"x\").add(\"y\").add(\"x\");\nconsole.log([...s]);"
+    },
+    {
+      "id": "q-045-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You check 10,000 order ids against a list of 5,000 refunded ids. Which is better?",
+      "options": [
+        "refunded.includes(id) for each order",
+        "Build refundedSet = new Set(refunded), then refundedSet.has(id)",
+        "Sort both and compare strings",
+        "JSON.stringify both"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Scans the whole list each time.",
+        "Correct: one build, then fast lookups.",
+        "More complex and slower to write.",
+        "Not a membership check."
+      ]
+    }
+  ],
+  "summary": [
+    "Set stores unique values; has, add, delete and size.",
+    "Map stores key-value pairs with any key type.",
+    "Spread a Set or Map to get an array.",
+    "Convert Maps with Object.fromEntries before JSON."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-046",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Sets and Maps",
+      "prompt": "Context: I am learning Sets and Maps in JavaScript.\nTask: Explain Set and Map with examples of unique visitors and word counts, and when to choose them over arrays and objects.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Sets and Maps drill",
+      "prompt": "Context: I have practised Sets and Maps.\nTask: Give me six snippets with Set and Map, including object keys and NaN, and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Sets and Maps bug",
+      "prompt": "Context: My Map lookups return undefined even though I added the data.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Sets and Maps practice",
+      "prompt": "Context: I finished the Sets and Maps exercises.\nTask: Create three exercises that count, group and de-duplicate data with Set and Map.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Sets and Maps review",
+      "prompt": "Context: Here is my code that uses Sets and Maps.\nTask: Review my code for arrays and objects that would be clearer or faster as a Set or Map.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-045",
+  "title": "Sets, Maps and modern collection patterns",
+  "slug": "lesson-045-sets-maps-and-modern-collection-patterns",
+  "module": "M09",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Remove duplicates",
+      "explanation": "A Set keeps only the first copy of each value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3",
+        "[\"home\", \"shop\", \"cart\"]"
+      ],
+      "mistakes": [
+        "Expecting a Set to keep duplicates or to sort the values."
+      ],
+      "challenge": "Count how many visits were repeats.",
+      "concepts": [
+        "Set",
+        "unique values"
+      ],
+      "difficulty": "beginner",
+      "feature": "removing duplicates",
+      "appType": "analytics",
+      "id": "ex-045-01",
+      "files": {
+        "js": "examples/ex-045-01-unique.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fast membership checks",
+      "explanation": "has answers 'is this in the collection?'.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "alan available",
+        "grace taken",
+        "4"
+      ],
+      "mistakes": [
+        "Using taken[name], which reads a property, not a member."
+      ],
+      "challenge": "Delete linus and print the size.",
+      "concepts": [
+        "Set",
+        "has"
+      ],
+      "difficulty": "beginner",
+      "feature": "membership",
+      "appType": "sign-up form",
+      "id": "ex-045-02",
+      "files": {
+        "js": "examples/ex-045-02-membership.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Count with a Map",
+      "explanation": "get with a fallback plus set is the counting pattern.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 undefined",
+        "Map(5) {\"the\" => 3, \"cat\" => 1, \"and\" => 2, \"hat\" => 1, \"bat\" => 1}"
+      ],
+      "mistakes": [
+        "Writing counts[w]++, which sets object properties on the Map instead of entries."
+      ],
+      "challenge": "Print only words that appear more than once.",
+      "concepts": [
+        "Map",
+        "counting"
+      ],
+      "difficulty": "intermediate",
+      "feature": "counting with Map",
+      "appType": "review analysis",
+      "id": "ex-045-03",
+      "files": {
+        "js": "examples/ex-045-03-word-count.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Objects as keys",
+      "explanation": "A Map can use objects as keys; a plain object cannot.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Mon",
+        "undefined"
+      ],
+      "mistakes": [
+        "Expecting a new object with the same contents to find the entry."
+      ],
+      "challenge": "Loop over lastSeen and print each name and day.",
+      "concepts": [
+        "Map",
+        "references"
+      ],
+      "difficulty": "advanced",
+      "feature": "object keys",
+      "appType": "presence tracker",
+      "id": "ex-045-04",
+      "files": {
+        "js": "examples/ex-045-04-object-keys.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Convert to and from objects",
+      "explanation": "Object.entries and Object.fromEntries bridge Maps and plain objects.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3",
+        "{tea: 3, cake: 4, scone: 2.5}",
+        "{}"
+      ],
+      "mistakes": [
+        "Sending a Map through JSON.stringify and losing all its data."
+      ],
+      "challenge": "Sort the entries by price before converting back.",
+      "concepts": [
+        "Map",
+        "Object.entries"
+      ],
+      "difficulty": "advanced",
+      "feature": "conversion",
+      "appType": "menu editor",
+      "id": "ex-045-05",
+      "files": {
+        "js": "examples/ex-045-05-convert.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-045-a",
+    "exercise-045-b",
+    "exercise-045-c"
+  ]
+}

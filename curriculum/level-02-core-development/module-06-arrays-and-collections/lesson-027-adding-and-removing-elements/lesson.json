@@ -1,0 +1,336 @@
+{
+  "number": 27,
+  "openingQuestion": "When you add a product to a cart or remove one, the list changes size. Which tools change an array, and which ones leave it alone?",
+  "objective": "Add and remove elements with push, pop, unshift, shift and splice, copy parts with slice and concat, and tell mutating methods from non-mutating ones.",
+  "prerequisites": [
+    "lesson-026"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "arrays",
+    "array-methods"
+  ],
+  "starter": {
+    "code": "const cart = [\"Pen\"];\ncart.push(\"Notebook\");\ncart.unshift(\"Bag\");\nconsole.log(cart);\nconst removed = cart.pop();\nconsole.log(removed, cart);\n",
+    "note": "push and pop work at the end; unshift and shift work at the start."
+  },
+  "beginner": [
+    "`push(x)` adds to the end and `pop()` removes the last element and returns it. `unshift(x)` adds to the start and `shift()` removes the first element.",
+    "`splice(start, deleteCount, ...items)` removes or inserts elements anywhere: `list.splice(1, 1)` removes one element at index 1.",
+    "These five methods **mutate** (change) the original array. `slice(start, end)` and `concat()` do not: they return a new array and leave the original as it was.",
+    "Read a method's return value: `push` returns the new length, `pop` and `shift` return the removed element, `splice` returns an array of removed elements."
+  ],
+  "professional": [
+    "Mutation is visible through every reference to the same array. Shared state mutated in one function causes bugs elsewhere; return new arrays when data is shared, and mutate only local arrays you own.",
+    "ES2023 added non-mutating counterparts: `toSpliced`, `toSorted`, `toReversed` and `with(index, value)`. Spread (`[...a, x]`) is the common way to append without mutating.",
+    "`shift` and `unshift` move every element, so they are O(n); `push` and `pop` are amortised O(1). For large queues, track a start index or use a different structure.",
+    "`slice()` with no arguments makes a shallow copy: the new array holds the same object references as the original."
+  ],
+  "definitions": [
+    {
+      "term": "push / pop",
+      "definition": "Add to or remove from the end of an array."
+    },
+    {
+      "term": "unshift / shift",
+      "definition": "Add to or remove from the start of an array."
+    },
+    {
+      "term": "splice",
+      "definition": "Removes or inserts elements at any index, changing the array."
+    },
+    {
+      "term": "slice",
+      "definition": "Returns a copy of part of an array without changing it."
+    },
+    {
+      "term": "Mutation",
+      "definition": "Changing an existing value in place instead of creating a new one."
+    }
+  ],
+  "visual": {
+    "object": "object-016",
+    "title": "Array operation explorer",
+    "caption": "Apply push, pop, splice, slice and more to an array and compare the original afterwards with the value returned."
+  },
+  "prediction": {
+    "code": "const a = [1, 2, 3];\nconst b = a.slice(1);\nconst c = a.splice(1, 1);\nconsole.log(a, b, c);\n",
+    "question": "What is printed?",
+    "options": [
+      "[1, 3] [2, 3] [2]",
+      "[1, 2, 3] [2, 3] [2]",
+      "[1, 3] [2] [2, 3]",
+      "[2, 3] [2, 3] [2]"
+    ],
+    "answer": 0,
+    "explanation": "slice copies [2, 3] without changing a; splice then removes 2 from a and returns [2]."
+  },
+  "debugging": "debug-027",
+  "scenario": {
+    "title": "Shopping cart actions",
+    "text": "A cart adds items with push, removes a chosen line with splice, and shows a preview of the first three items with slice so the cart itself never changes while it is displayed.",
+    "code": "const cart = [\"Tea\", \"Mug\", \"Cake\", \"Jam\"];\ncart.splice(1, 1);\nconsole.log(cart.slice(0, 2));\nconsole.log(cart.length);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-027-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "[1, 2, 3]",
+        "undefined",
+        "2"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: push returns the new length.",
+        "push does not return the array.",
+        "It returns a number.",
+        "One element was added to two."
+      ],
+      "code": "const a = [1, 2];\nconsole.log(a.push(3));"
+    },
+    {
+      "id": "q-027-2",
+      "typeLabel": "Concept",
+      "question": "Which method does NOT change the original array?",
+      "options": [
+        "push",
+        "splice",
+        "slice",
+        "shift"
+      ],
+      "answer": 2,
+      "explanations": [
+        "push mutates.",
+        "splice mutates.",
+        "Correct.",
+        "shift mutates."
+      ]
+    },
+    {
+      "id": "q-027-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[\"b\", \"c\"]",
+        "[\"a\", \"b\"]",
+        "[\"b\"]",
+        "[\"a\"]"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: from index 1 up to, not including, 3.",
+        "Starts at index 1.",
+        "The end index 3 is excluded, but index 2 is included.",
+        "Index 0 is not included."
+      ],
+      "code": "console.log([\"a\", \"b\", \"c\", \"d\"].slice(1, 3));"
+    },
+    {
+      "id": "q-027-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the wrong item removed?",
+      "options": [
+        "splice needs a count",
+        "indexOf is used correctly but splice(i) removes to the end",
+        "pop should be used",
+        "Arrays cannot remove from the middle"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Close: it is the missing count.",
+        "Correct: add 1 as the count.",
+        "pop removes the last.",
+        "splice can."
+      ],
+      "code": "const i = list.indexOf(\"Rug\");\nlist.splice(i);"
+    },
+    {
+      "id": "q-027-5",
+      "typeLabel": "Concept",
+      "question": "What does shift return?",
+      "options": [
+        "The new length",
+        "The removed first element",
+        "A new array",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "unshift returns the length.",
+        "Correct.",
+        "It returns the element.",
+        "It returns the element."
+      ]
+    },
+    {
+      "id": "q-027-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A function receives a shared list and must add an item without affecting other code. Which is safer?",
+      "options": [
+        "list.push(item); return list;",
+        "return [...list, item];",
+        "Both are the same",
+        "list.unshift(item)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That mutates the shared list.",
+        "Correct: a new array.",
+        "One mutates.",
+        "Also mutates."
+      ]
+    }
+  ],
+  "summary": [
+    "push/pop work at the end, unshift/shift at the start.",
+    "splice removes or inserts anywhere and mutates.",
+    "slice and concat return new arrays.",
+    "Check what each method returns."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-028",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "array mutation methods",
+      "prompt": "Context: I am learning array mutation methods in JavaScript.\nTask: Explain push, pop, shift, unshift, splice and slice with a cart example, marking which ones change the array.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "array mutation methods drill",
+      "prompt": "Context: I have practised array mutation methods.\nTask: Give me eight short programs using these methods and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "array mutation methods bug",
+      "prompt": "Context: My splice call removes more items than I wanted.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "array mutation methods practice",
+      "prompt": "Context: I finished the array mutation methods exercises.\nTask: Create three exercises using push, splice and slice with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "array mutation methods review",
+      "prompt": "Context: Here is my code that uses array mutation methods.\nTask: Review where my code mutates shared arrays and suggest non-mutating alternatives.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-027",
+  "title": "Adding and removing elements",
+  "slug": "lesson-027-adding-and-removing-elements",
+  "module": "M06",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Working at the end",
+      "explanation": "push adds, pop removes and returns the removed element.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"A\", \"B\", \"C\"] 3",
+        "C [\"A\", \"B\"]"
+      ],
+      "mistakes": [
+        "Expecting push to return the array."
+      ],
+      "challenge": "Push two items in one call: push(\"D\", \"E\").",
+      "concepts": [
+        "push",
+        "pop"
+      ],
+      "difficulty": "beginner",
+      "feature": "push and pop",
+      "appType": "undo history",
+      "id": "ex-027-01",
+      "files": {
+        "js": "examples/ex-027-01-end-operations.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Working at the start",
+      "explanation": "unshift adds to the front; shift serves the front of a queue.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Linus\", \"Ada\", \"Grace\"]",
+        "Serving Linus next: Ada"
+      ],
+      "mistakes": [
+        "Mixing up shift (remove) and unshift (add)."
+      ],
+      "challenge": "Add a VIP to the front, then serve two people.",
+      "concepts": [
+        "shift",
+        "unshift"
+      ],
+      "difficulty": "beginner",
+      "feature": "queues",
+      "appType": "help desk",
+      "id": "ex-027-02",
+      "files": {
+        "js": "examples/ex-027-02-start-operations.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Removing from the middle",
+      "explanation": "splice changes the array and returns what it removed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Rug\", \"Chair\"]",
+        "[\"Lamp\", \"Desk\"]",
+        "[\"Lamp\", \"Plant\", \"Desk\"]"
+      ],
+      "mistakes": [
+        "Reading the second number as an end index; it is a count."
+      ],
+      "challenge": "Replace Desk with Sofa using one splice call.",
+      "concepts": [
+        "splice"
+      ],
+      "difficulty": "intermediate",
+      "feature": "splice",
+      "appType": "inventory",
+      "id": "ex-027-03",
+      "files": {
+        "js": "examples/ex-027-03-splice-middle.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "slice and concat do not mutate",
+      "explanation": "The original stays the same; a new array is returned.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Tue\", \"Wed\", \"Thu\"]",
+        "5 7"
+      ],
+      "mistakes": [
+        "Expecting slice's end index to be included."
+      ],
+      "challenge": "Use slice(-2) to get the last two days.",
+      "concepts": [
+        "slice",
+        "concat",
+        "immutability"
+      ],
+      "difficulty": "intermediate",
+      "feature": "copying arrays",
+      "appType": "calendar",
+      "id": "ex-027-04",
+      "files": {
+        "js": "examples/ex-027-04-slice-copies.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-027-a",
+    "exercise-027-b",
+    "exercise-027-c"
+  ]
+}

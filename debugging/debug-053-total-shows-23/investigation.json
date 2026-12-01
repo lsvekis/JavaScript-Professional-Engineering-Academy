@@ -1,0 +1,29 @@
+{
+  "id": "debug-053",
+  "slug": "total-shows-23",
+  "lesson": "lesson-053",
+  "level": 3,
+  "category": "Type conversion",
+  "title": "The calculator shows 23 instead of 5",
+  "env": "dom",
+  "html": "<input id=\"a\" value=\"2\">\n<input id=\"b\" value=\"3\">\n<p id=\"sum\"></p>\n",
+  "problem": "Adding 2 and 3 in the quick calculator shows 23.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log `typeof a.value`.",
+    "Check what + does with two strings."
+  ],
+  "expected": "Sum: 5",
+  "actual": "Sum: 23",
+  "hints": [
+    "What type is an input's value?",
+    "\"2\" + \"3\" joins strings.",
+    "Convert each value with Number() before adding."
+  ],
+  "rootCause": "Input values are strings, so + concatenated \"2\" and \"3\" instead of adding numbers.",
+  "prevention": [
+    "Convert input values with Number() as soon as you read them.",
+    "Check Number.isNaN for invalid input.",
+    "Use input type=\"number\" and valueAsNumber where appropriate."
+  ]
+}

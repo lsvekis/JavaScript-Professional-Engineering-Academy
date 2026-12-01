@@ -1,0 +1,231 @@
+{
+  "id": "project-17",
+  "title": "Subscription Cost Analyzer",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Compare subscriptions billed weekly, monthly and yearly on one monthly basis, find the expensive and unused ones and see what cancelling would save.",
+  "problem": "Subscriptions are billed on different cycles, so it is hard to see what they really cost. A user wants every subscription converted to a monthly cost, totals per category, the most expensive ones, the ones not used for a month or more, and the yearly saving if they cancel those.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Convert weekly (× 52 ÷ 12), monthly and yearly (÷ 12) prices to a monthly cost, rounded to cents.",
+    "Total the monthly and yearly cost.",
+    "Total monthly cost per category.",
+    "List the N most expensive subscriptions.",
+    "List subscriptions not used for more than a number of days.",
+    "Calculate the monthly and yearly saving for a set of cancelled names.",
+    "Validate a new subscription (name, positive price, known cycle)."
+  ],
+  "userStories": [
+    "As a subscriber, I want to know what I really spend each month.",
+    "As a subscriber, I want to see what I have not used in 30 days.",
+    "As a subscriber, I want to know how much cancelling those would save in a year."
+  ],
+  "acceptance": [
+    "The total is $67.13 a month ($805.56 a year).",
+    "Unused for more than 30 days: TuneBox, NewsDaily, FitTrack.",
+    "Cancelling those saves $26.81 a month and $321.72 a year."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional subscriptions. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "subs.js",
+        "role": "Monthly costs, totals, ranking, unused list, savings and validation. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Table with cancel checkboxes, threshold and add form. Provided."
+      }
+    ],
+    "flow": "SUBSCRIPTIONS → monthlyCost each → totalMonthly / byCategory / mostExpensive; threshold → unused; ticked names (Set) → savings"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "monthly-costs",
+      "title": "Monthly costs",
+      "lessons": [
+        "lesson-041",
+        "lesson-034",
+        "lesson-014"
+      ],
+      "goal": "Put every subscription on a monthly basis and total them.",
+      "concepts": [
+        "destructuring parameters",
+        "conditional expressions",
+        "reduce"
+      ],
+      "steps": [
+        "Discover the problem: different billing cycles hide the real cost.",
+        "Implement monthlyCost with a destructured parameter.",
+        "Implement totalMonthly and totalYearly.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "subs.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-monthly-costs",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "categories-and-ranking",
+      "title": "Categories and ranking",
+      "lessons": [
+        "lesson-037",
+        "lesson-028",
+        "lesson-032"
+      ],
+      "goal": "Total by category and rank by cost.",
+      "concepts": [
+        "dynamic keys",
+        "sort copies",
+        "slice and map"
+      ],
+      "steps": [
+        "Implement byCategory.",
+        "Implement mostExpensive on a copy.",
+        "Press Run App."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "subs.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-categories-and-ranking",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "unused-and-savings",
+      "title": "Unused and savings",
+      "lessons": [
+        "lesson-045",
+        "lesson-033",
+        "lesson-040"
+      ],
+      "goal": "Find unused subscriptions and price the saving.",
+      "concepts": [
+        "Set",
+        "filter",
+        "validation objects",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement unused.",
+        "Implement savings with a Set of cancelled names.",
+        "Implement validateSubscription.",
+        "Run the logic and acceptance tests, then try an extension."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "subs.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-unused-and-savings",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "subs.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css",
+      "subs.js"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css",
+      "subs.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/subs.test.js"
+  },
+  "sampleData": [
+    "sample-data/subscriptions.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "NewsDaily shows $2.50 a month.",
+      "fix": "Weekly prices are multiplied by 52 and divided by 12."
+    },
+    {
+      "problem": "The yearly total is off by a few cents.",
+      "fix": "Multiply the rounded monthly total by 12, as the requirements say, and round again."
+    },
+    {
+      "problem": "Ticking a box does nothing.",
+      "fix": "savings needs a Set; check you call cancelled.has(name)."
+    }
+  ],
+  "extensions": [
+    "Add a 'last price increase' date and flag recent increases.",
+    "Show each subscription's share of the total as a bar.",
+    "Suggest switching monthly plans to yearly when the yearly price is cheaper."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Subscription Cost Analyzer. Task: explain why comparing on a monthly basis needs rounding rules. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Subscription Cost Analyzer passes the visible tests. Task: check monthlyCost and savings for rounding and cycle mistakes. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Subscription Cost Analyzer. Task: help me plan this extension: suggest cheaper yearly plans. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#tick-unused').click();"
+}

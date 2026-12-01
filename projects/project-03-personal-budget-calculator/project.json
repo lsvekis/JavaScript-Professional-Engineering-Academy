@@ -1,0 +1,222 @@
+{
+  "id": "project-03",
+  "title": "Personal Budget Calculator",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Turn an hourly wage and monthly expenses into a budget: what is left, a status, the 50/30/20 split and how long a savings goal will take.",
+  "problem": "A student with a part-time job wants to know whether their wage covers rent, food and transport, how much they could save, and how many months it would take to reach a goal such as a new laptop. Mistyped amounts must be caught.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Estimate monthly income from an hourly rate and weekly hours (52 weeks ÷ 12 months), rounded to cents.",
+    "Add the four expense amounts and show what remains.",
+    "Show a status: Over budget, Tight (less than 10% of income left) or Healthy.",
+    "Show the 50/30/20 amounts for needs, wants and savings.",
+    "Count the months needed to reach a savings goal, or say it is not reachable.",
+    "Reject empty, non-numeric and negative amounts with a message next to the field."
+  ],
+  "userStories": [
+    "As a student, I want to see what is left each month after my bills.",
+    "As a saver, I want to know how many months until I can afford my goal.",
+    "As a developer, I want each calculation tested on its own."
+  ],
+  "acceptance": [
+    "$18/hour for 20 hours a week gives $1,560.00 of monthly income.",
+    "Expenses of 700 + 300 + 100 + 150 leave $310.00 and the status Healthy.",
+    "Saving $310 a month reaches a $1,000 goal in 4 months.",
+    "An expense of '-5' shows 'Enter an amount of 0 or more.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Income, expense and goal fields with the summary."
+      },
+      {
+        "name": "Logic",
+        "file": "budget.js",
+        "role": "Income, totals, status, 50/30/20, months to goal and validation. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Reads the form, validates every field and shows the summary. Provided."
+      }
+    ],
+    "flow": "Submit → parseAmount for each field → errors? show them : monthlyIncome → totalExpenses → remaining → budgetStatus / ruleAmount / monthsToGoal → display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "income-and-expenses",
+      "title": "Income and expenses",
+      "lessons": [
+        "lesson-006",
+        "lesson-008",
+        "lesson-023"
+      ],
+      "goal": "Calculate monthly income, total expenses and what remains.",
+      "concepts": [
+        "variables",
+        "arithmetic",
+        "rounding money",
+        "return values"
+      ],
+      "steps": [
+        "Discover the problem: does the wage cover the bills?",
+        "Explore the finished app, then load the starter.",
+        "Implement monthlyIncome, totalExpenses and remaining with roundMoney.",
+        "Run the tests, including the hidden 0.1 + 0.2 case."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "budget.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-income-and-expenses",
+      "starterFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "status-and-rules",
+      "title": "Status and the 50/30/20 rule",
+      "lessons": [
+        "lesson-013",
+        "lesson-014",
+        "lesson-015"
+      ],
+      "goal": "Classify the budget and split income with the 50/30/20 rule.",
+      "concepts": [
+        "if/else chains",
+        "switch",
+        "boundaries"
+      ],
+      "steps": [
+        "Implement budgetStatus with the three outcomes; test the 10% boundary.",
+        "Implement ruleAmount with a switch.",
+        "Implement savingsRate and guard against dividing by 0.",
+        "Press Run App and check the summary."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "budget.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-status-and-rules",
+      "starterFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "goal-and-validation",
+      "title": "Savings goal and validation",
+      "lessons": [
+        "lesson-017",
+        "lesson-020",
+        "lesson-010"
+      ],
+      "goal": "Count the months to a goal with a loop and reject impossible amounts.",
+      "concepts": [
+        "while loops",
+        "guarding loops",
+        "type conversion",
+        "validation"
+      ],
+      "steps": [
+        "Implement monthsToGoal with a while loop; return -1 before the loop when nothing is saved.",
+        "Implement parseAmount.",
+        "Run the logic tests, then the acceptance tests.",
+        "Extend the app with one extension challenge."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "budget.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-goal-and-validation",
+      "starterFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "budget.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "budget.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "budget.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/budget.test.js"
+  },
+  "sampleData": [
+    "sample-data/budgets.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The page freezes after Calculate.",
+      "fix": "monthsToGoal loops forever when the monthly saving is 0 or negative. Return -1 before the loop."
+    },
+    {
+      "problem": "Totals show 0.30000000000000004.",
+      "fix": "Round with roundMoney before returning."
+    },
+    {
+      "problem": "Everything shows $NaN.",
+      "fix": "A function returned undefined. Check every function has a return statement."
+    }
+  ],
+  "extensions": [
+    "Add a second income source (a monthly allowance) to the income.",
+    "Show what share of income each expense uses.",
+    "Let the user choose another rule, such as 70/20/10, and test it."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Budget Calculator. Task: explain how to count months with a while loop without risking an endless loop. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Budget Calculator passes the visible tests. Task: check budgetStatus and parseAmount at every boundary. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Budget Calculator. Task: help me plan this extension: add a second income source. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#budget-form').requestSubmit();"
+}

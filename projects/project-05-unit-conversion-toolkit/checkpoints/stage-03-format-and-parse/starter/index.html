@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Conversion Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Unit Conversion Toolkit</h1>
+    <form id="unit-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="amount">Value</label><input id="amount" value="1" size="8" inputmode="decimal"></div>
+        <div class="field"><label for="from">From</label><select id="from"><option value="mm">millimetres</option><option value="cm">centimetres</option><option value="m">metres</option><option value="km">kilometres</option><option value="in">inches</option><option value="ft">feet</option><option value="mi" selected>miles</option><option value="g">grams</option><option value="kg">kilograms</option><option value="oz">ounces</option><option value="lb">pounds</option></select></div>
+        <div class="field"><label for="to">To</label><select id="to"><option value="mm">millimetres</option><option value="cm">centimetres</option><option value="m">metres</option><option value="km" selected>kilometres</option><option value="in">inches</option><option value="ft">feet</option><option value="mi">miles</option><option value="g">grams</option><option value="kg">kilograms</option><option value="oz">ounces</option><option value="lb">pounds</option></select></div>
+        <button type="submit">Convert</button>
+      </div>
+    </form>
+    <form id="quick-form" class="row" novalidate>
+      <div class="field"><label for="quick">Quick: type a quantity (for example 5 km)</label><input id="quick" value="5 km"></div>
+      <div class="field"><label for="quick-to">To</label><select id="quick-to"><option value="mm">millimetres</option><option value="cm">centimetres</option><option value="m">metres</option><option value="km">kilometres</option><option value="in">inches</option><option value="ft">feet</option><option value="mi" selected>miles</option><option value="g">grams</option><option value="kg">kilograms</option><option value="oz">ounces</option><option value="lb">pounds</option></select></div>
+      <button type="submit" class="secondary">Convert text</button>
+    </form>
+    <p class="big" id="result" role="status">–</p>
+  </main>
+  <script src="units.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

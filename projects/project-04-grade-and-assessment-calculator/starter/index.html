@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade and Assessment Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Grade and Assessment Calculator</h1>
+    <form id="grade-form" novalidate>
+      <table>
+        <thead><tr><th>Assessment</th><th>Score</th><th>Out of</th><th>Weight %</th></tr></thead>
+        <tbody>
+          <tr><td>Assignments</td><td><input id="s1" aria-label="Assignments score" value="45" size="5"></td><td><input id="m1" aria-label="Assignments maximum" value="50" size="5"></td><td><input id="w1" aria-label="Assignments weight" value="30" size="4"></td></tr>
+          <tr><td>Midterm</td><td><input id="s2" aria-label="Midterm score" value="70" size="5"></td><td><input id="m2" aria-label="Midterm maximum" value="100" size="5"></td><td><input id="w2" aria-label="Midterm weight" value="30" size="4"></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">The final exam is worth the remaining weight.</p>
+      <div class="row"><div class="field"><label for="target">Target course grade %</label><input id="target" value="80" size="5"></div><button type="submit">Calculate</button></div>
+      <p id="form-error" class="error" aria-live="polite"></p>
+    </form>
+    <dl class="result">
+      <dt>Percentages</dt><dd id="percents">–</dd>
+      <dt>Course grade so far</dt><dd id="so-far">–</dd>
+      <dt>Letter (grade points)</dt><dd id="letter">–</dd>
+      <dt>Needed on the final</dt><dd id="needed">–</dd>
+    </dl>
+  </main>
+  <script src="grades.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

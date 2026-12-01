@@ -1,0 +1,27 @@
+{
+  "id": "debug-040",
+  "slug": "renamed-product-old-in-orders",
+  "lesson": "lesson-040",
+  "level": 2,
+  "category": "Duplicated data",
+  "title": "Renamed products still show old names in orders",
+  "problem": "The \"Mug\" product was renamed \"Travel Mug\", but order history still shows \"Mug\".",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the product's name with the name inside the order line.",
+    "Check where each screen reads the name from."
+  ],
+  "expected": "Travel Mug x2",
+  "actual": "Mug x2",
+  "hints": [
+    "How many places store the product name?",
+    "The order line kept its own copy of the name.",
+    "Look the name up by productId and stop storing it in the line."
+  ],
+  "rootCause": "The product name was duplicated into every order line, so updating the product did not update the copies.",
+  "prevention": [
+    "Store a foreign key and look shared data up.",
+    "If a historical snapshot is intended (the name at purchase time), name it explicitly, e.g. nameAtPurchase.",
+    "Keep one source of truth for each fact."
+  ]
+}

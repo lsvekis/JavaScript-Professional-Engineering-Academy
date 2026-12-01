@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-020-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints T9",
+      "kind": "output",
+      "expect": [
+        "First repeat: T9"
+      ]
+    },
+    {
+      "name": "repeated is T9",
+      "kind": "value",
+      "expr": "repeated",
+      "expect": "T9"
+    }
+  ]
+}

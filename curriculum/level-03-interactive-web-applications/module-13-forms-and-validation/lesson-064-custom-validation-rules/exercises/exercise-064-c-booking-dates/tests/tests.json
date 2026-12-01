@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-064-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Reports checkout",
+      "kind": "output",
+      "expect": [
+        "checkout"
+      ]
+    },
+    {
+      "name": "Pure validator: valid booking",
+      "kind": "value",
+      "expr": "validateBooking({ guests: \"2\", checkin: \"2027-01-01\", checkout: \"2027-01-03\" })",
+      "expect": {}
+    },
+    {
+      "name": "Pure validator: too many guests",
+      "kind": "value",
+      "expr": "Object.keys(validateBooking({ guests: \"9\", checkin: \"2027-01-01\", checkout: \"2027-01-03\" }))",
+      "expect": [
+        "guests"
+      ]
+    }
+  ]
+}

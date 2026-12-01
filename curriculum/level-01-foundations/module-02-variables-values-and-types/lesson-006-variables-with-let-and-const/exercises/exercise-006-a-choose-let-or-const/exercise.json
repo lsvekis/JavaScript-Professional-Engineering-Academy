@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Choose let or const",
+  "objective": "Decide which variables must be let and which can be const.",
+  "prediction": {
+    "question": "What does the program print?",
+    "options": [
+      "Corner Shop visitors: 0",
+      "Corner Shop visitors: 2",
+      "Corner Shop visitors: 1",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "visitors starts at 0 and is increased twice."
+  },
+  "instructions": [
+    "Predict, then press **Run Code**.",
+    "Change the declaration of `storeName` to `const`, because it never changes.",
+    "Keep `visitors` as `let`: it is reassigned.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "Corner Shop visitors: 2",
+  "hints": [
+    "A value that is never reassigned should be a const.",
+    "Only the first line needs to change.",
+    "const storeName = \"Corner Shop\";"
+  ],
+  "id": "exercise-006-a",
+  "dir": "exercises/exercise-006-a-choose-let-or-const"
+}

@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-013-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Shipping: 4.99",
+      "kind": "output",
+      "expect": [
+        "Shipping: 4.99"
+      ]
+    },
+    {
+      "name": "Uses else if",
+      "kind": "check",
+      "code": "return /else\\s+if/.test(__jspa.source)",
+      "expectText": "an else if branch"
+    },
+    {
+      "name": "Checks the 100 band before the 50 band",
+      "kind": "check",
+      "hidden": true,
+      "code": "return /total\\s*>=?\\s*100[\\s\\S]*total\\s*>=?\\s*50/.test(__jspa.source)",
+      "expectText": "test total >= 100 first, then total >= 50"
+    }
+  ]
+}

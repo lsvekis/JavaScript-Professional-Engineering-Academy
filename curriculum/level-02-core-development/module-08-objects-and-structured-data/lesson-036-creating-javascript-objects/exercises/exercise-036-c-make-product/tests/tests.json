@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-036-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both products",
+      "kind": "output",
+      "expect": [
+        "{name: \"Mug\", price: 8, stock: 4, inStock: true}",
+        "{name: \"Jar\", price: 5, stock: 0, inStock: false}"
+      ]
+    },
+    {
+      "name": "Rejects a bad price",
+      "kind": "throws",
+      "expr": "createProduct(\"X\", -1)"
+    },
+    {
+      "name": "Same keys every time",
+      "kind": "value",
+      "expr": "Object.keys(createProduct(\"A\", 1))",
+      "expect": [
+        "name",
+        "price",
+        "stock",
+        "inStock"
+      ]
+    }
+  ]
+}

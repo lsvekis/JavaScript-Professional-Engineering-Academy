@@ -1,0 +1,575 @@
+{
+  "javascript-basics": {
+    "title": "JavaScript basics",
+    "lessons": [
+      "lesson-001",
+      "lesson-002",
+      "lesson-003",
+      "lesson-005"
+    ]
+  },
+  "console-output": {
+    "title": "Console output",
+    "lessons": [
+      "lesson-001",
+      "lesson-004"
+    ]
+  },
+  "values": {
+    "title": "Values and variables",
+    "lessons": [
+      "lesson-002",
+      "lesson-006",
+      "lesson-007",
+      "lesson-008",
+      "lesson-009",
+      "lesson-010"
+    ]
+  },
+  "expressions": {
+    "title": "Expressions and operators",
+    "lessons": [
+      "lesson-003"
+    ]
+  },
+  "debugging": {
+    "title": "Debugging",
+    "lessons": [
+      "lesson-004",
+      "lesson-005"
+    ]
+  },
+  "variables": {
+    "title": "Variables and constants",
+    "lessons": [
+      "lesson-006"
+    ]
+  },
+  "strings": {
+    "title": "Strings",
+    "lessons": [
+      "lesson-007"
+    ]
+  },
+  "numbers": {
+    "title": "Numbers and Math",
+    "lessons": [
+      "lesson-008"
+    ]
+  },
+  "booleans": {
+    "title": "Booleans, null and undefined",
+    "lessons": [
+      "lesson-009"
+    ]
+  },
+  "types": {
+    "title": "Type conversion",
+    "lessons": [
+      "lesson-010"
+    ]
+  },
+  "logic": {
+    "title": "Logic",
+    "lessons": [
+      "lesson-011",
+      "lesson-012",
+      "lesson-013",
+      "lesson-014",
+      "lesson-015"
+    ]
+  },
+  "comparison": {
+    "title": "Comparison operators",
+    "lessons": [
+      "lesson-011"
+    ]
+  },
+  "logical-operators": {
+    "title": "Logical operators",
+    "lessons": [
+      "lesson-012"
+    ]
+  },
+  "conditionals": {
+    "title": "Conditional statements",
+    "lessons": [
+      "lesson-013",
+      "lesson-014"
+    ]
+  },
+  "problem-solving": {
+    "title": "Problem solving",
+    "lessons": [
+      "lesson-015",
+      "lesson-020"
+    ]
+  },
+  "loops": {
+    "title": "Loops",
+    "lessons": [
+      "lesson-016",
+      "lesson-017",
+      "lesson-018",
+      "lesson-019",
+      "lesson-020"
+    ]
+  },
+  "for-loop": {
+    "title": "for loops",
+    "lessons": [
+      "lesson-016"
+    ]
+  },
+  "while-loop": {
+    "title": "while and do...while loops",
+    "lessons": [
+      "lesson-017"
+    ]
+  },
+  "control-flow": {
+    "title": "break and continue",
+    "lessons": [
+      "lesson-018"
+    ]
+  },
+  "nested-loops": {
+    "title": "Nested loops",
+    "lessons": [
+      "lesson-019"
+    ]
+  },
+  "algorithms": {
+    "title": "Loop algorithms",
+    "lessons": [
+      "lesson-020"
+    ]
+  },
+  "functions": {
+    "title": "Functions",
+    "lessons": [
+      "lesson-021",
+      "lesson-022",
+      "lesson-023",
+      "lesson-024",
+      "lesson-025"
+    ]
+  },
+  "declarations": {
+    "title": "Function declarations and expressions",
+    "lessons": [
+      "lesson-021"
+    ]
+  },
+  "parameters": {
+    "title": "Parameters and arguments",
+    "lessons": [
+      "lesson-022"
+    ]
+  },
+  "return-values": {
+    "title": "Return values",
+    "lessons": [
+      "lesson-023"
+    ]
+  },
+  "arrow-functions": {
+    "title": "Arrow functions",
+    "lessons": [
+      "lesson-024"
+    ]
+  },
+  "decomposition": {
+    "title": "Decomposition and composition",
+    "lessons": [
+      "lesson-025"
+    ]
+  },
+  "application-design": {
+    "title": "Application design",
+    "lessons": [
+      "lesson-025",
+      "lesson-030"
+    ]
+  },
+  "arrays": {
+    "title": "Arrays",
+    "lessons": [
+      "lesson-026",
+      "lesson-027",
+      "lesson-028",
+      "lesson-029",
+      "lesson-030"
+    ]
+  },
+  "collections": {
+    "title": "Working with collections",
+    "lessons": [
+      "lesson-026",
+      "lesson-030"
+    ]
+  },
+  "array-methods": {
+    "title": "Array methods",
+    "lessons": [
+      "lesson-027"
+    ]
+  },
+  "searching": {
+    "title": "Searching arrays",
+    "lessons": [
+      "lesson-028"
+    ]
+  },
+  "sorting": {
+    "title": "Sorting arrays",
+    "lessons": [
+      "lesson-028"
+    ]
+  },
+  "iteration": {
+    "title": "Iterating over collections",
+    "lessons": [
+      "lesson-029"
+    ]
+  },
+  "functional": {
+    "title": "Functional array processing",
+    "lessons": [
+      "lesson-031",
+      "lesson-032",
+      "lesson-033",
+      "lesson-034",
+      "lesson-035"
+    ]
+  },
+  "callbacks": {
+    "title": "Callbacks",
+    "lessons": [
+      "lesson-031"
+    ]
+  },
+  "map": {
+    "title": "Transforming with map",
+    "lessons": [
+      "lesson-032"
+    ]
+  },
+  "filter": {
+    "title": "Selecting with filter",
+    "lessons": [
+      "lesson-033"
+    ]
+  },
+  "reduce": {
+    "title": "Aggregating with reduce",
+    "lessons": [
+      "lesson-034"
+    ]
+  },
+  "pipelines": {
+    "title": "Data pipelines",
+    "lessons": [
+      "lesson-035"
+    ]
+  },
+  "objects": {
+    "title": "Objects",
+    "lessons": [
+      "lesson-036",
+      "lesson-037",
+      "lesson-038",
+      "lesson-039",
+      "lesson-040"
+    ]
+  },
+  "methods": {
+    "title": "Methods and dynamic keys",
+    "lessons": [
+      "lesson-037"
+    ]
+  },
+  "nested-data": {
+    "title": "Nested data",
+    "lessons": [
+      "lesson-038"
+    ]
+  },
+  "references": {
+    "title": "References and copying",
+    "lessons": [
+      "lesson-039"
+    ]
+  },
+  "data-modeling": {
+    "title": "Data modeling",
+    "lessons": [
+      "lesson-040"
+    ]
+  },
+  "destructuring": {
+    "title": "Destructuring",
+    "lessons": [
+      "lesson-041"
+    ]
+  },
+  "spread-rest": {
+    "title": "Spread and rest syntax",
+    "lessons": [
+      "lesson-042"
+    ]
+  },
+  "optional-chaining": {
+    "title": "Optional chaining",
+    "lessons": [
+      "lesson-043"
+    ]
+  },
+  "nullish-coalescing": {
+    "title": "Nullish coalescing and defaults",
+    "lessons": [
+      "lesson-044"
+    ]
+  },
+  "sets-maps": {
+    "title": "Sets and Maps",
+    "lessons": [
+      "lesson-045"
+    ]
+  },
+  "scope": {
+    "title": "Scope",
+    "lessons": [
+      "lesson-046"
+    ]
+  },
+  "lexical-scope": {
+    "title": "Lexical scope",
+    "lessons": [
+      "lesson-047"
+    ]
+  },
+  "closures": {
+    "title": "Closures",
+    "lessons": [
+      "lesson-048"
+    ]
+  },
+  "hoisting": {
+    "title": "Hoisting and the TDZ",
+    "lessons": [
+      "lesson-049"
+    ]
+  },
+  "execution-context": {
+    "title": "Execution contexts and the call stack",
+    "lessons": [
+      "lesson-050"
+    ]
+  },
+  "dom": {
+    "title": "The DOM",
+    "lessons": [
+      "lesson-051",
+      "lesson-052",
+      "lesson-053",
+      "lesson-054",
+      "lesson-055"
+    ]
+  },
+  "dom-tree": {
+    "title": "The DOM tree",
+    "lessons": [
+      "lesson-051"
+    ]
+  },
+  "selectors": {
+    "title": "Selecting elements",
+    "lessons": [
+      "lesson-052"
+    ]
+  },
+  "dom-content": {
+    "title": "Changing content",
+    "lessons": [
+      "lesson-053"
+    ]
+  },
+  "dom-creation": {
+    "title": "Creating and removing elements",
+    "lessons": [
+      "lesson-054"
+    ]
+  },
+  "attributes-classes": {
+    "title": "Attributes, classes and styles",
+    "lessons": [
+      "lesson-055"
+    ]
+  },
+  "events": {
+    "title": "Events",
+    "lessons": [
+      "lesson-056",
+      "lesson-057",
+      "lesson-058",
+      "lesson-059",
+      "lesson-060"
+    ]
+  },
+  "event-listeners": {
+    "title": "Event listeners",
+    "lessons": [
+      "lesson-056"
+    ]
+  },
+  "event-object": {
+    "title": "Event objects",
+    "lessons": [
+      "lesson-057"
+    ]
+  },
+  "event-propagation": {
+    "title": "Bubbling and capturing",
+    "lessons": [
+      "lesson-058"
+    ]
+  },
+  "event-delegation": {
+    "title": "Event delegation",
+    "lessons": [
+      "lesson-059"
+    ]
+  },
+  "components": {
+    "title": "Interactive components",
+    "lessons": [
+      "lesson-060"
+    ]
+  },
+  "forms": {
+    "title": "Forms",
+    "lessons": [
+      "lesson-061",
+      "lesson-062",
+      "lesson-063",
+      "lesson-064",
+      "lesson-065"
+    ]
+  },
+  "form-values": {
+    "title": "Reading form values",
+    "lessons": [
+      "lesson-061"
+    ]
+  },
+  "form-events": {
+    "title": "Form events and submission",
+    "lessons": [
+      "lesson-062"
+    ]
+  },
+  "validation": {
+    "title": "Native validation",
+    "lessons": [
+      "lesson-063"
+    ]
+  },
+  "custom-validation": {
+    "title": "Custom validation",
+    "lessons": [
+      "lesson-064"
+    ]
+  },
+  "accessibility": {
+    "title": "Accessible feedback",
+    "lessons": [
+      "lesson-065"
+    ]
+  },
+  "state": {
+    "title": "Application state",
+    "lessons": [
+      "lesson-066",
+      "lesson-067"
+    ]
+  },
+  "app-state": {
+    "title": "State objects and updates",
+    "lessons": [
+      "lesson-066"
+    ]
+  },
+  "rendering": {
+    "title": "Rendering from state",
+    "lessons": [
+      "lesson-067"
+    ]
+  },
+  "storage": {
+    "title": "Browser storage",
+    "lessons": [
+      "lesson-068",
+      "lesson-069",
+      "lesson-070"
+    ]
+  },
+  "web-storage": {
+    "title": "localStorage and sessionStorage",
+    "lessons": [
+      "lesson-068"
+    ]
+  },
+  "json": {
+    "title": "JSON serialization",
+    "lessons": [
+      "lesson-069"
+    ]
+  },
+  "indexeddb": {
+    "title": "IndexedDB",
+    "lessons": [
+      "lesson-070"
+    ]
+  },
+  "architecture": {
+    "title": "Browser application architecture",
+    "lessons": [
+      "lesson-071",
+      "lesson-072",
+      "lesson-073",
+      "lesson-074",
+      "lesson-075"
+    ]
+  },
+  "separation-of-concerns": {
+    "title": "Separating data, logic and presentation",
+    "lessons": [
+      "lesson-071"
+    ]
+  },
+  "ui-components": {
+    "title": "Reusable UI components",
+    "lessons": [
+      "lesson-072"
+    ]
+  },
+  "state-driven-ui": {
+    "title": "State-driven rendering",
+    "lessons": [
+      "lesson-073"
+    ]
+  },
+  "search-filter-pagination": {
+    "title": "Search, filter and pagination",
+    "lessons": [
+      "lesson-074"
+    ]
+  },
+  "maintainable-apps": {
+    "title": "Maintainable applications",
+    "lessons": [
+      "lesson-075"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Quiz Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Interactive Quiz Game</h1>
+    <p id="progress" class="muted">–</p>
+    <section id="question-box" aria-live="polite">
+      <h2 id="question">–</h2>
+      <div id="options" class="options" role="group" aria-labelledby="question"></div>
+    </section>
+    <p id="feedback" role="status"></p>
+    <p>Score: <strong id="score">0</strong> · Streak: <strong id="streak">0</strong> · Best streak: <strong id="best">0</strong></p>
+    <div class="row"><button type="button" id="next" hidden>Next question</button><button type="button" id="restart" class="secondary" hidden>Play again</button></div>
+    <section id="results" hidden><h2>Results</h2><p class="big" id="final"></p><p id="message"></p></section>
+  </main>
+  <script src="questions.js"></script>
+  <script src="quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

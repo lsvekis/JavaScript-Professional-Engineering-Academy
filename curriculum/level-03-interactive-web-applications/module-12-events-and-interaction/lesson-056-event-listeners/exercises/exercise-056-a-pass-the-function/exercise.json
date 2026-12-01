@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Pass the function, do not call it",
+  "objective": "Register a handler correctly.",
+  "env": "dom",
+  "html": "<button id=\"like\" type=\"button\">Like</button>\n<span id=\"likes\">0</span>\n",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "It prints 2",
+      "addLike runs once immediately, then the clicks do nothing, so it prints 1",
+      "It prints 0",
+      "It throws a SyntaxError"
+    ],
+    "answer": 1,
+    "explanation": "addLike() runs while registering and returns undefined, so no listener is registered and the clicks change nothing."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the registration so each click adds a like and the program prints 2.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two clicks",
+  "expectedOutput": "2",
+  "hints": [
+    "Look at the parentheses after addLike.",
+    "addEventListener needs the function itself.",
+    "addEventListener(\"click\", addLike)"
+  ],
+  "id": "exercise-056-a",
+  "dir": "exercises/exercise-056-a-pass-the-function"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A quantity stepper component",
+  "objective": "Build a reusable component with limits and an API.",
+  "env": "dom",
+  "html": "<div class=\"stepper\" data-min=\"1\" data-max=\"3\">\n  <button type=\"button\" data-step=\"-1\">-</button>\n  <output>1</output>\n  <button type=\"button\" data-step=\"1\">+</button>\n</div>\n",
+  "instructions": [
+    "Write `createStepper(root)`. The value starts at `data-min`.",
+    "One delegated listener reads `data-step` and changes the value, clamped between `data-min` and `data-max`. Update the output and return an object with a `value` getter.",
+    "Create `const stepper = createStepper(document.querySelector(\".stepper\"))`, click + four times, log `stepper.value`, then press **Run Tests**."
+  ],
+  "sampleInput": "+ four times",
+  "expectedOutput": "3",
+  "hints": [
+    "Number(root.dataset.min)",
+    "Math.min(max, Math.max(min, value + step))",
+    "return { get value() { return value; } };"
+  ],
+  "id": "exercise-060-c",
+  "dir": "exercises/exercise-060-c-quantity-stepper"
+}

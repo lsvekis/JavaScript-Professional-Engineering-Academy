@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Low-stock report",
+  "objective": "Iterate an array of objects and build a report.",
+  "instructions": [
+    "Loop over `stock` and collect the names of items below their `min` into `low`.",
+    "Stop early if more than 5 low items are found (use for...of so break works).",
+    "Print `Reorder: Paper, Tape`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four items",
+  "expectedOutput": "Reorder: Paper, Tape",
+  "hints": [
+    "Compare s.qty with s.min.",
+    "push the item name into low.",
+    "if (s.qty < s.min) low.push(s.item); if (low.length > 5) break;"
+  ],
+  "id": "exercise-029-c",
+  "dir": "exercises/exercise-029-c-stock-report"
+}

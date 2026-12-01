@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-023-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "Subtotal 70.00, tax 7.00, total 77.00"
+      ]
+    },
+    {
+      "name": "Returns the totals",
+      "kind": "value",
+      "expr": "summarise([{ qty: 1, price: 10 }], 0.5).total",
+      "expect": 15
+    },
+    {
+      "name": "No console.log inside summarise",
+      "kind": "check",
+      "code": "const m = __jspa.source.match(/function summarise[\\s\\S]*?\\n\\}/); return !!m && !/console\\.log/.test(m[0])",
+      "expectText": "summarise does not print"
+    }
+  ]
+}

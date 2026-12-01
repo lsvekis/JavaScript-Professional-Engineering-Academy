@@ -1,0 +1,59 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tabs follow the tabs pattern",
+      "kind": "check",
+      "code": "const t = (k) => document.querySelector('#tab-' + k); return t('notes').getAttribute('aria-selected') === 'true' && t('notes').tabIndex === 0 && t('tasks').tabIndex === -1 && t('tasks').getAttribute('aria-selected') === 'false' && !document.querySelector('#panel-notes').hidden && document.querySelector('#panel-tasks').hidden",
+      "expectText": "Notes selected, others tabindex -1 and hidden"
+    },
+    {
+      "name": "Clicking a tab",
+      "kind": "check",
+      "code": "document.querySelector('#tab-tasks').click(); return document.querySelector('#tab-tasks').getAttribute('aria-selected') === 'true' && !document.querySelector('#panel-tasks').hidden && document.querySelector('#panel-notes').hidden",
+      "expectText": "Tasks selected and shown"
+    },
+    {
+      "name": "Arrow keys, Home and End",
+      "kind": "check",
+      "code": "const key = (el, k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); key(document.querySelector('#tab-tasks'), 'ArrowRight'); const right = document.querySelector('#tab-links').getAttribute('aria-selected') === 'true' && document.activeElement === document.querySelector('#tab-links'); key(document.querySelector('#tab-links'), 'Home'); return right && document.querySelector('#tab-notes').getAttribute('aria-selected') === 'true' && document.activeElement === document.querySelector('#tab-notes')",
+      "expectText": "Links, then Notes, focused"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The store notifies subscribers",
+      "kind": "value",
+      "expr": "(() => { const s = createStore({ n: 1 }); const seen = []; const off = s.subscribe((st) => seen.push(st.n)); s.setState({ n: 2 }); s.setState(s.getState()); off(); s.setState({ n: 3 }); return [seen, s.getState().n]; })()",
+      "expect": [
+        [
+          2
+        ],
+        3
+      ]
+    },
+    {
+      "name": "Selecting tabs",
+      "kind": "value",
+      "expr": "[selectTab(SAMPLE_STATE, 'tasks').tab, selectTab(SAMPLE_STATE, 'zzz') === SAMPLE_STATE, SAMPLE_STATE.tab]",
+      "expect": [
+        "tasks",
+        true,
+        "notes"
+      ]
+    },
+    {
+      "name": "Keyboard movement between tabs",
+      "kind": "value",
+      "expr": "[nextTab('links', 'ArrowRight'), nextTab('notes', 'ArrowLeft'), nextTab('tasks', 'Home'), nextTab('notes', 'End'), nextTab('notes', 'a')]",
+      "expect": [
+        "notes",
+        "links",
+        "notes",
+        "links",
+        "notes"
+      ]
+    }
+  ]
+}

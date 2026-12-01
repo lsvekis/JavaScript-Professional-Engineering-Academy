@@ -1,0 +1,149 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the default budget",
+      "kind": "check",
+      "code": "document.querySelector('#budget-form').requestSubmit(); const t = (s) => document.querySelector(s).textContent; return t('#income') === '$1,560.00' && t('#left') === '$310.00' && t('#status') === 'Healthy' && t('#goal-result').startsWith('4 months')",
+      "expectText": "$1,560.00 income, $310.00 left, Healthy, 4 months"
+    },
+    {
+      "name": "Acceptance: overspending shows Over budget and a negative amount",
+      "kind": "check",
+      "code": "const f = document.querySelector('#budget-form'); f.rent.value = '1500'; f.requestSubmit(); return document.querySelector('#status').textContent === 'Over budget' && document.querySelector('#left').textContent === '$-490.00' && document.querySelector('#goal-result').textContent.startsWith('Not reachable')",
+      "expectText": "Over budget, $-490.00, Not reachable"
+    },
+    {
+      "name": "Acceptance: a negative expense shows an error next to the field",
+      "kind": "check",
+      "code": "const f = document.querySelector('#budget-form'); f.rent.value = '700'; f.food.value = '-5'; f.requestSubmit(); return document.querySelector('#food-error').textContent === 'Enter an amount of 0 or more.' && f.food.getAttribute('aria-invalid') === 'true'",
+      "expectText": "#food-error message"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "$18/hour for 20 hours a week is $1,560 a month",
+      "kind": "value",
+      "expr": "monthlyIncome(18, 20)",
+      "expect": 1560
+    },
+    {
+      "name": "Monthly income is rounded to cents",
+      "kind": "value",
+      "expr": "monthlyIncome(15.5, 13)",
+      "expect": 873.17
+    },
+    {
+      "name": "Expenses are added",
+      "kind": "value",
+      "expr": "totalExpenses(700, 300, 100, 150)",
+      "expect": 1250
+    },
+    {
+      "name": "Expenses with cents do not show floating-point noise",
+      "kind": "value",
+      "expr": "totalExpenses(0.1, 0.2, 0, 0)",
+      "expect": 0.3,
+      "hidden": true
+    },
+    {
+      "name": "Remaining can be negative",
+      "kind": "value",
+      "expr": "[remaining(1560, 1250), remaining(1000, 1200.5)]",
+      "expect": [
+        310,
+        -200.5
+      ]
+    },
+    {
+      "name": "Status at the boundaries",
+      "kind": "value",
+      "expr": "[budgetStatus(1000, 1001), budgetStatus(1000, 901), budgetStatus(1000, 900), budgetStatus(1000, 0)]",
+      "expect": [
+        "Over budget",
+        "Tight",
+        "Healthy",
+        "Healthy"
+      ]
+    },
+    {
+      "name": "50/30/20 amounts",
+      "kind": "value",
+      "expr": "[ruleAmount(1560, 'needs'), ruleAmount(1560, 'wants'), ruleAmount(1560, 'savings')]",
+      "expect": [
+        780,
+        468,
+        312
+      ]
+    },
+    {
+      "name": "An unknown rule category is 0",
+      "kind": "value",
+      "expr": "ruleAmount(1560, 'fun')",
+      "expect": 0
+    },
+    {
+      "name": "Savings rate to one decimal; 0 with no income",
+      "kind": "value",
+      "expr": "[savingsRate(1560, 310), savingsRate(0, 50)]",
+      "expect": [
+        19.9,
+        0
+      ]
+    },
+    {
+      "name": "Saving $310 a month reaches $1,000 in 4 months",
+      "kind": "value",
+      "expr": "monthsToGoal(1000, 310)",
+      "expect": 4
+    },
+    {
+      "name": "An exact multiple takes exactly that many months",
+      "kind": "value",
+      "expr": "monthsToGoal(900, 300)",
+      "expect": 3
+    },
+    {
+      "name": "Nothing saved means not reachable (no endless loop)",
+      "kind": "value",
+      "expr": "[monthsToGoal(500, 0), monthsToGoal(500, -20)]",
+      "expect": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "name": "A goal of 0 is already reached",
+      "kind": "value",
+      "expr": "monthsToGoal(0, 100)",
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "name": "Valid amounts become numbers",
+      "kind": "value",
+      "expr": "parseAmount(' 12.50 ')",
+      "expect": {
+        "ok": true,
+        "value": 12.5
+      }
+    },
+    {
+      "name": "Empty, text and negative amounts are rejected",
+      "kind": "value",
+      "expr": "[parseAmount('').error, parseAmount('ten').error, parseAmount('-5').error]",
+      "expect": [
+        "Enter a number.",
+        "Enter a number.",
+        "Enter an amount of 0 or more."
+      ]
+    },
+    {
+      "name": "Zero is allowed",
+      "kind": "value",
+      "expr": "parseAmount('0').ok",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the typo",
+  "objective": "Read a ReferenceError and use it to locate a typo.",
+  "prediction": {
+    "question": "What happens when this runs?",
+    "options": [
+      "It prints Errors are clues",
+      "It prints mesage",
+      "ReferenceError: mesage is not defined",
+      "SyntaxError"
+    ],
+    "answer": 2,
+    "explanation": "The code is grammatically fine, so it runs, but `mesage` was never declared, so JavaScript cannot find it."
+  },
+  "instructions": [
+    "Predict, then press **Run Code** and read the error's name, message and line.",
+    "Fix the problem so the program prints `Errors are clues`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "Errors are clues",
+  "hints": [
+    "The message names the exact word JavaScript could not find.",
+    "Compare that word, letter by letter, with the name declared on line 1.",
+    "console.log(mess...);"
+  ],
+  "id": "exercise-005-a",
+  "dir": "exercises/exercise-005-a-fix-the-typo"
+}

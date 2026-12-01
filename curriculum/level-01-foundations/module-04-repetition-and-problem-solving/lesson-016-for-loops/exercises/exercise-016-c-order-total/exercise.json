@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Order total",
+  "objective": "Accumulate a total with a loop.",
+  "instructions": [
+    "Loop over the indexes and add `quantities[i] * unitPrices[i]` to a variable `total`.",
+    "Print `Order total: $25.50` using toFixed(2).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three lines",
+  "expectedOutput": "Order total: $25.50",
+  "hints": [
+    "Start total at 0 with let.",
+    "Both arrays share the same index i.",
+    "total += quantities[i] * unitPrices[i];"
+  ],
+  "id": "exercise-016-c",
+  "dir": "exercises/exercise-016-c-order-total"
+}

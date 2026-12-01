@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-066-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Logs 1, 2, then 3",
+      "kind": "output",
+      "expect": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "A fresh store works",
+      "kind": "value",
+      "expr": "(() => { const s = createStore({ a: 1 }); const seen = []; s.subscribe((x) => seen.push(x.a)); s.update((x) => ({ a: x.a * 5 })); return [s.get().a, seen]; })()",
+      "expect": [
+        5,
+        [
+          5
+        ]
+      ]
+    }
+  ]
+}

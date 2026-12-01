@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Rows appear twice",
+  "objective": "Replace children instead of appending.",
+  "env": "dom",
+  "html": "<ul id=\"list\"></ul>\n",
+  "prediction": {
+    "question": "How many li elements are there after the second render?",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The first render added 2, and the second appended 3 more without removing the old ones."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make render replace the old items so the list always shows exactly the state.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two renders",
+  "expectedOutput": "3",
+  "hints": [
+    "render must remove what is there first.",
+    "replaceChildren swaps everything at once.",
+    "list.replaceChildren(...state.names.map(...))"
+  ],
+  "id": "exercise-067-a",
+  "dir": "exercises/exercise-067-a-duplicated-rows"
+}

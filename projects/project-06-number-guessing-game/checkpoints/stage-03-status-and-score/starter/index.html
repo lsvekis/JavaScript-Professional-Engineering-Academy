@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Number Guessing Game</h1>
+    <p>I am thinking of a whole number from <strong id="low">1</strong> to <strong id="high">100</strong>.</p>
+    <form id="guess-form" class="row" novalidate>
+      <div class="field"><label for="guess">Your guess</label><input id="guess" inputmode="numeric" size="6" aria-describedby="guess-error"></div>
+      <button type="submit">Guess</button>
+      <button type="button" id="new-game" class="secondary">New game</button>
+    </form>
+    <p id="guess-error" class="error" aria-live="polite"></p>
+    <p class="big" id="feedback" role="status">Make your first guess.</p>
+    <p>Attempts left: <strong id="attempts">7</strong> · Score: <strong id="score">0</strong></p>
+    <ol id="history" class="small"></ol>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Immutable nested update",
+  "objective": "Copy only the path that changes.",
+  "instructions": [
+    "Create `next` with spread: a new outer object and a new user object.",
+    "Expected: `light dark true` (the cart array can be shared because it did not change).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one state",
+  "expectedOutput": "light dark true",
+  "hints": [
+    "Spread the outer object, then replace user.",
+    "The new user must also be a copy.",
+    "const next = { ...state, user: { ...state.user, theme: \"dark\" } };"
+  ],
+  "id": "exercise-039-b",
+  "dir": "exercises/exercise-039-b-immutable-update"
+}

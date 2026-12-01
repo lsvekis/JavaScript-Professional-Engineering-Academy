@@ -1,0 +1,58 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The list is rendered from state",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#todo-list li').length === 3 && document.querySelector('#count').textContent === '2 tasks left' && document.querySelector('#todo-list li:nth-child(2)').classList.contains('done')",
+      "expectText": "3 items, '2 tasks left', item 2 done"
+    },
+    {
+      "name": "Task text is shown as text, not HTML",
+      "kind": "check",
+      "code": "todos = [{ id: 9, text: '<b>bold</b>', done: false }]; render(); const ok = document.querySelector('#todo-list span').textContent === '<b>bold</b>'; todos = loadTodos(); render(); return ok",
+      "expectText": "textContent, not innerHTML"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Adding a task",
+      "kind": "value",
+      "expr": "addTodo(SAMPLE_TODOS, '  Buy stamps ').at(-1)",
+      "expect": {
+        "id": 4,
+        "text": "Buy stamps",
+        "done": false
+      }
+    },
+    {
+      "name": "Empty text adds nothing",
+      "kind": "value",
+      "expr": "addTodo(SAMPLE_TODOS, '   ') === SAMPLE_TODOS",
+      "expect": true
+    },
+    {
+      "name": "Toggle and remove return new lists",
+      "kind": "value",
+      "expr": "[toggleTodo(SAMPLE_TODOS, 1)[0].done, SAMPLE_TODOS[0].done, removeTodo(SAMPLE_TODOS, 2).map((t) => t.id)]",
+      "expect": [
+        true,
+        false,
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Remaining count",
+      "kind": "value",
+      "expr": "[remainingCount(SAMPLE_TODOS), remainingCount([])]",
+      "expect": [
+        2,
+        0
+      ]
+    }
+  ]
+}

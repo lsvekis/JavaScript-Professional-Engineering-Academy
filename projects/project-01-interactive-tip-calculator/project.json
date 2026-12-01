@@ -1,0 +1,222 @@
+{
+  "id": "project-01",
+  "title": "Interactive Tip Calculator",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A tip calculator that splits a bill fairly: you write and test the logic, the page is provided.",
+  "problem": "Friends splitting a restaurant bill want the tip, the total and each person's share, and nobody wants to pay a cent too little or too much. Typing mistakes such as an empty field or 2.5 people must be caught with a clear message.",
+  "scope": "Level 1 covers values, decisions and functions, so you write tip.js. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Calculate the tip for a bill and a tip percentage, rounded to cents.",
+    "Show the bill plus tip as the total.",
+    "Split the total between 1 and 50 people, rounding each share up to the next cent.",
+    "Reject an empty, non-numeric, zero or negative bill, and bills over 100,000.",
+    "Reject tips outside 0–100% and people counts that are not whole numbers from 1 to 50.",
+    "Show every error next to its field, announced to screen readers.",
+    "Keep the logic in pure functions that can be tested without the page."
+  ],
+  "userStories": [
+    "As a diner, I want to enter the bill, tip and number of people and see what each person pays.",
+    "As a diner, I want to be told which field is wrong if I make a typing mistake.",
+    "As a developer, I want the calculations covered by tests so I can change them safely."
+  ],
+  "acceptance": [
+    "Bill 80, tip 15%, 2 people shows Tip $12.00, Total $92.00, Per person $46.00.",
+    "Bill 100, tip 0%, 3 people shows $33.34 per person.",
+    "Bill 'ten' shows 'Enter a bill amount greater than 0.' next to the bill field."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Form with labelled inputs, error messages and results."
+      },
+      {
+        "name": "Logic",
+        "file": "tip.js",
+        "role": "Pure functions: calculateTip, totalWithTip, splitAmount, validateInputs. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Reads the form on submit, calls validateInputs, shows errors or results. Provided."
+      }
+    ],
+    "flow": "Submit → validateInputs(text) → errors? show them : calculateTip / totalWithTip / splitAmount → format and display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "calculate-the-tip",
+      "title": "Calculate the tip",
+      "env": "dom",
+      "level": 1,
+      "lessons": [
+        "lesson-008",
+        "lesson-021",
+        "lesson-023"
+      ],
+      "goal": "Write calculateTip so the app can show the tip for a bill.",
+      "concepts": [
+        "functions",
+        "return values",
+        "arithmetic"
+      ],
+      "scripts": [
+        "tip.js",
+        "app.js"
+      ],
+      "steps": [
+        "Discover the problem: splitting a restaurant bill fairly, with a tip.",
+        "Review the requirements and explore the completed app (Explore Finished App).",
+        "Inspect the starter files: index.html, style.css, tip.js (your work) and app.js (provided).",
+        "Define the data: a bill and a percentage are numbers; the tip is money rounded to cents.",
+        "Implement calculateTip in tip.js and run the logic tests."
+      ],
+      "dir": "checkpoints/stage-01-calculate-the-tip",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "total-and-split",
+      "title": "Total and split",
+      "env": "dom",
+      "level": 1,
+      "lessons": [
+        "lesson-022",
+        "lesson-023",
+        "lesson-025"
+      ],
+      "goal": "Add the total and each person's share, rounding the share up to the next cent.",
+      "concepts": [
+        "combining functions",
+        "rounding",
+        "floating point"
+      ],
+      "scripts": [
+        "tip.js",
+        "app.js"
+      ],
+      "steps": [
+        "Implement totalWithTip using calculateTip.",
+        "Implement splitAmount so three people splitting $100 pay $33.34 each.",
+        "Connect behaviour: press Run App and Calculate, and check the three results.",
+        "Investigate a failure: splitAmount(89.1, 1) returns 89.11 if you skip Math.round. Find out why with console.log(89.1 * 100)."
+      ],
+      "dir": "checkpoints/stage-02-total-and-split",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "validate-and-finish",
+      "title": "Validate and finish",
+      "env": "dom",
+      "level": 1,
+      "lessons": [
+        "lesson-010",
+        "lesson-012",
+        "lesson-013"
+      ],
+      "goal": "Reject impossible input with clear messages, then test the whole app.",
+      "concepts": [
+        "type conversion",
+        "conditions",
+        "boundary values",
+        "acceptance tests"
+      ],
+      "scripts": [
+        "tip.js",
+        "app.js"
+      ],
+      "steps": [
+        "Handle invalid input: implement the three rules in validateInputs.",
+        "Write and run tests: run the logic tests, then the acceptance tests against the page.",
+        "Refactor: give each rule a clear name or comment; the tests prove behaviour did not change.",
+        "Complete and extend: try an extension challenge.",
+        "Document and export: download the project ZIP and update the README with what you built."
+      ],
+      "dir": "checkpoints/stage-03-validate-and-finish",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tip.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "tip.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "tip.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/tip.test.js"
+  },
+  "sampleData": [
+    "sample-data/cases.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The result shows $NaN.",
+      "fix": "A function returned undefined or a value is text. Check every function has a return statement; run the logic tests to see which one."
+    },
+    {
+      "problem": "Per person is one cent too high for some totals.",
+      "fix": "total * 100 can be slightly above a whole number (floating point). Round it with Math.round before Math.ceil."
+    },
+    {
+      "problem": "Calculate shows nothing and no error.",
+      "fix": "Open the console panel: an error in tip.js stops app.js too. Fix the first error reported."
+    }
+  ],
+  "extensions": [
+    "Add tip buttons for 10%, 15% and 20% that fill the tip field.",
+    "Show how much each person tips as well as what they pay in total.",
+    "Round each share to the nearest 5 cents for cash, and add tests for the new rounding rule."
+  ],
+  "prompts": [
+    "Context: I am completing the academy's Tip Calculator, stage 2. Task: explain why splitAmount(89.1, 1) can return 89.11 without Math.round. Constraints: explain floating point in plain language; do not rewrite my function. Expected behaviour: I can explain the bug and fix it myself. Testing: suggest two more totals that would expose it.",
+    "Context: My validateInputs function passes the visible tests. Task: list boundary inputs I should test for bill, tip and people. Constraints: do not write the implementation. Expected behaviour: every rule is tested just inside and just outside its limit. Testing: give each case as input and expected ok value.",
+    "Context: I want to add preset tip buttons. Task: help me plan the change. Constraints: keep tip.js free of page code; existing tests must pass. Expected behaviour: a button fills the tip field and recalculates. Testing: describe an acceptance test for one button."
+  ]
+}

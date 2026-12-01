@@ -1,0 +1,231 @@
+{
+  "id": "project-16",
+  "title": "Recipe and Ingredient Organizer",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Find recipes you can cook with what is in the pantry, scale them to any number of servings and build a combined shopping list.",
+  "problem": "A household keeps recipes with ingredient lists. They want to tick what is in the pantry and see what they can cook right now, scale a recipe for guests without changing the original, and get one shopping list for several recipes that adds up repeated ingredients.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "List every ingredient once, sorted.",
+    "Find recipes that use an ingredient, and quick recipes under a time limit.",
+    "List the ingredients a recipe is missing from the pantry and the recipes that can be made now.",
+    "Scale a recipe to a number of servings without changing the original (deep copy).",
+    "Combine the missing ingredients of several recipes into one shopping list, adding quantities of the same item and unit."
+  ],
+  "userStories": [
+    "As a cook, I want to see what I can make with eggs, cheese, bread, garlic and rice.",
+    "As a host, I want Tomato Pasta for 3 instead of 2.",
+    "As a shopper, I want one list for the week's recipes."
+  ],
+  "acceptance": [
+    "With the default pantry, only Cheese Toast can be made.",
+    "Tomato Pasta for 3 needs 300 g pasta and 4.5 tomatoes.",
+    "The shopping list for Garlic Rice and Pepper Stir-fry is 1 tbsp olive oil and 2 pcs pepper."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional recipes with nested ingredient lists. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "recipes.js",
+        "role": "Ingredient sets, searches, pantry checks, scaling and the shopping list. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Pantry checkboxes, recipe cards and the shopping list. Provided."
+      }
+    ],
+    "flow": "Pantry checkboxes → pantry array → makeable / missingFor per recipe → cards; selected recipes → shoppingList; servings → scaleRecipe"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "ingredients",
+      "title": "Ingredients and searches",
+      "lessons": [
+        "lesson-038",
+        "lesson-045",
+        "lesson-033"
+      ],
+      "goal": "Work with the nested ingredient lists.",
+      "concepts": [
+        "nested arrays",
+        "Set",
+        "some",
+        "filter"
+      ],
+      "steps": [
+        "Discover the problem: what can I cook tonight?",
+        "Look at data.js: each recipe holds an array of ingredient objects.",
+        "Implement allIngredients with a Set, recipesWith with some, and quickRecipes.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "recipes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-ingredients",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "pantry",
+      "title": "Pantry checks",
+      "lessons": [
+        "lesson-045",
+        "lesson-035",
+        "lesson-032"
+      ],
+      "goal": "Compare recipes with the pantry.",
+      "concepts": [
+        "Set.has",
+        "map then filter",
+        "pipelines"
+      ],
+      "steps": [
+        "Implement missingFor with a Set of pantry items.",
+        "Implement makeable by reusing missingFor.",
+        "Press Run App and tick pantry items."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "recipes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-pantry",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "scale-and-shop",
+      "title": "Scale and shop",
+      "lessons": [
+        "lesson-039",
+        "lesson-042",
+        "lesson-045"
+      ],
+      "goal": "Scale recipes safely and build a combined shopping list.",
+      "concepts": [
+        "deep copies",
+        "spread",
+        "Map with composite keys",
+        "optional chaining",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement scaleRecipe with new ingredient objects.",
+        "Implement shoppingList with a Map keyed by item and unit.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "recipes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-scale-and-shop",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "recipes.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "recipes.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "recipes.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/recipes.test.js"
+  },
+  "sampleData": [
+    "sample-data/pantry.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Scaling a card changes the recipe permanently.",
+      "fix": "A shallow copy shares the ingredient objects. Map them to new objects with { ...ing, qty }."
+    },
+    {
+      "problem": "Pepper appears twice on the shopping list.",
+      "fix": "Use one Map entry per item and unit and add the quantities."
+    },
+    {
+      "problem": "'olive oil' is never in the pantry.",
+      "fix": "Compare whole item names; the Set must contain 'olive oil' exactly."
+    }
+  ],
+  "extensions": [
+    "Add tags (vegetarian, quick) and filter by them.",
+    "Convert units on the shopping list (1000 g → 1 kg).",
+    "Suggest the recipe that is missing the fewest ingredients."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Recipe and Ingredient Organizer. Task: explain the difference between a shallow and a deep copy using my scaleRecipe. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Recipe and Ingredient Organizer passes the visible tests. Task: check my shopping list for items that should be combined but are not. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Recipe and Ingredient Organizer. Task: help me plan this extension: suggest the recipe missing the fewest ingredients. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "for (const id of ['r3', 'r5']) { const c = document.querySelector('[data-id=\"' + id + '\"] [data-pick]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }"
+}

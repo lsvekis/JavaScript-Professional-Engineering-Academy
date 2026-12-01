@@ -1,0 +1,202 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "card() builds a labelled section",
+      "kind": "check",
+      "code": "const el = card('Test', document.createTextNode('x')); return el.matches('section.widget') && el.querySelector('h2').textContent === 'Test' && el.getAttribute('aria-labelledby') === el.querySelector('h2').id && el.textContent === 'Testx'",
+      "expectText": "section.widget labelled by its h2"
+    },
+    {
+      "name": "The dashboard shows the widgets",
+      "kind": "check",
+      "code": "const first = document.querySelector('#widgets .widget'); return first && first.dataset.widget === 'tasks' && first.querySelector('.summary').textContent === '2 of 5 done' && document.querySelector('#widgets').textContent.includes('Small steps every day.') && document.querySelector('#water-count').textContent === '0 glasses'",
+      "expectText": "tasks first, '2 of 5 done', quote, 0 glasses"
+    },
+    {
+      "name": "Focus hours bars",
+      "kind": "check",
+      "code": "const el = hoursWidget(); return el.querySelectorAll('.bar').length === 5 && el.querySelector('.bar').style.width === '60%'",
+      "expectText": "5 bars, first 60%"
+    },
+    {
+      "name": "Hidden widgets are not drawn",
+      "kind": "check",
+      "code": "return [...document.querySelectorAll('#widgets .widget')].map((w) => w.dataset.widget).join() === 'tasks,water,quote' && document.querySelectorAll('#settings li').length === 4 && !document.querySelector('#show-hours').checked",
+      "expectText": "tasks,water,quote"
+    },
+    {
+      "name": "Showing a widget",
+      "kind": "check",
+      "code": "document.querySelector('#show-hours').click(); return [...document.querySelectorAll('#widgets .widget')].map((w) => w.dataset.widget).join() === 'tasks,water,quote,hours' && document.querySelector('#show-hours').checked",
+      "expectText": "hours added at the end"
+    },
+    {
+      "name": "Moving a widget up",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Move Quote of the day up\"]').click(); return [...document.querySelectorAll('#widgets .widget')].map((w) => w.dataset.widget).join() === 'tasks,quote,water,hours'",
+      "expectText": "tasks,quote,water,hours"
+    },
+    {
+      "name": "Water buttons",
+      "kind": "check",
+      "code": "const add = () => document.querySelector('[aria-label=\"Add a glass of water\"]').click(); add(); add(); const two = document.querySelector('#water-count').textContent; document.querySelector('[aria-label=\"Remove a glass of water\"]').click(); const one = document.querySelector('#water-count').textContent; add(); return two === '2 glasses' && one === '1 glass' && document.querySelector('#water-count').textContent === '2 glasses'",
+      "expectText": "2 glasses, 1 glass, 2 glasses"
+    },
+    {
+      "name": "Ticking a task",
+      "kind": "check",
+      "code": "document.querySelectorAll('[data-widget=\"tasks\"] input[type=checkbox]')[1].click(); return document.querySelector('[data-widget=\"tasks\"] .summary').textContent === '3 of 5 done'",
+      "expectText": "'3 of 5 done'"
+    },
+    {
+      "name": "The dashboard is saved",
+      "kind": "check",
+      "code": "const s = JSON.parse(localStorage.getItem('jspa-dashboard')); return s && s.settings.hours === true && s.order[1] === 'quote' && s.water === 2 && s.tasks.filter((t) => t.done).length === 3",
+      "expectText": "settings, order, water and tasks saved"
+    },
+    {
+      "name": "Broken saved data is replaced by the defaults",
+      "kind": "check",
+      "code": "localStorage.setItem('jspa-dashboard', JSON.stringify({ settings: { tasks: 'no' }, order: ['x'], water: -4 })); const s = loadState(); localStorage.removeItem('jspa-dashboard'); return JSON.stringify(s) === JSON.stringify(defaultState())",
+      "expectText": "defaultState()"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Task summary",
+      "kind": "value",
+      "expr": "[taskSummary(SAMPLE_TASKS), taskSummary([])]",
+      "expect": [
+        "2 of 5 done",
+        "No tasks today"
+      ]
+    },
+    {
+      "name": "Quote of the day",
+      "kind": "value",
+      "expr": "[quoteFor(DAY_NUMBER, QUOTES), quoteFor(46, QUOTES)]",
+      "expect": [
+        "Small steps every day.",
+        "Done is better than perfect."
+      ]
+    },
+    {
+      "name": "Bar sizes",
+      "kind": "value",
+      "expr": "[hoursBars(HOURS).map((b) => b.percent), hoursBars([])]",
+      "expect": [
+        [
+          60,
+          100,
+          50,
+          80,
+          20
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Toggling a widget returns a copy",
+      "kind": "value",
+      "expr": "[toggleWidget(DEFAULT_SETTINGS, 'hours').hours, DEFAULT_SETTINGS.hours]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Visible widgets in order",
+      "kind": "value",
+      "expr": "visibleWidgets(DEFAULT_SETTINGS, DEFAULT_ORDER)",
+      "expect": [
+        "tasks",
+        "water",
+        "quote"
+      ]
+    },
+    {
+      "name": "Moving widgets",
+      "kind": "value",
+      "expr": "[moveWidget(DEFAULT_ORDER, 'quote', -1), moveWidget(DEFAULT_ORDER, 'tasks', -1), moveWidget(DEFAULT_ORDER, 'hours', 1), DEFAULT_ORDER[2]]",
+      "expect": [
+        [
+          "tasks",
+          "quote",
+          "water",
+          "hours"
+        ],
+        [
+          "tasks",
+          "water",
+          "quote",
+          "hours"
+        ],
+        [
+          "tasks",
+          "water",
+          "quote",
+          "hours"
+        ],
+        "quote"
+      ]
+    },
+    {
+      "name": "Water limits and task ticks",
+      "kind": "value",
+      "expr": "[changeWater(0, -1), changeWater(12, 1), changeWater(3, 1), toggleTask(SAMPLE_TASKS, 1)[1].done, SAMPLE_TASKS[1].done]",
+      "expect": [
+        0,
+        12,
+        4,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Only valid settings are kept",
+      "kind": "value",
+      "expr": "[mergeSettings({ tasks: false, hours: 'yes', extra: true }, DEFAULT_SETTINGS), mergeSettings(null, DEFAULT_SETTINGS)]",
+      "expect": [
+        {
+          "tasks": false,
+          "water": true,
+          "quote": true,
+          "hours": false
+        },
+        {
+          "tasks": true,
+          "water": true,
+          "quote": true,
+          "hours": false
+        }
+      ]
+    },
+    {
+      "name": "Only a complete order is kept",
+      "kind": "value",
+      "expr": "[validOrder(['hours', 'tasks', 'water', 'quote'], DEFAULT_ORDER), validOrder(['tasks', 'x'], DEFAULT_ORDER), validOrder('tasks', DEFAULT_ORDER)]",
+      "expect": [
+        [
+          "hours",
+          "tasks",
+          "water",
+          "quote"
+        ],
+        [
+          "tasks",
+          "water",
+          "quote",
+          "hours"
+        ],
+        [
+          "tasks",
+          "water",
+          "quote",
+          "hours"
+        ]
+      ]
+    }
+  ]
+}

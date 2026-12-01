@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-035-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "North 270 | South 240 | East 240",
+        "Best: North"
+      ]
+    },
+    {
+      "name": "revenueByRegion is correct",
+      "kind": "value",
+      "expr": "revenueByRegion(sales)",
+      "expect": {
+        "North": 270,
+        "South": 240,
+        "East": 240
+      }
+    },
+    {
+      "name": "bestRegion works on other data",
+      "kind": "value",
+      "expr": "bestRegion([{ region: \"W\", units: 1, price: 5 }, { region: \"Z\", units: 3, price: 5 }])",
+      "expect": "Z"
+    }
+  ]
+}

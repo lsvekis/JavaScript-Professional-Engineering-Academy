@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A notes repository",
+  "objective": "Hide IndexedDB behind a small async API.",
+  "env": "dom",
+  "html": "<p>Notes repository</p>\n",
+  "instructions": [
+    "Write `createNotesRepo()` that opens the database and resolves with `{ add, byTag, remove }`.",
+    "Add `Plan sprint` (work), `Buy bread` (home) and `Email Li` (work); log the work texts joined with `, `; remove the first work note by its id; log the number of work notes.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three notes",
+  "expectedOutput": "Plan sprint, Email Li\n1",
+  "hints": [
+    "Reuse a done(request) helper.",
+    "store.createIndex(\"byTag\", \"tag\") inside onupgradeneeded.",
+    "byTag: done(tx.objectStore(\"notes\").index(\"byTag\").getAll(tag))"
+  ],
+  "id": "exercise-070-c",
+  "dir": "exercises/exercise-070-c-notes-repository"
+}

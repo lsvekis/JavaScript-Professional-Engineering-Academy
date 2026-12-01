@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey Results Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Survey Results Analyzer</h1>
+    <p id="headline" class="big" role="status"></p>
+    <h2>Satisfaction ratings</h2>
+    <ul id="ratings" class="bars"></ul>
+    <h2>Features used</h2>
+    <p id="features"></p>
+    <h2>Most common words in comments</h2>
+    <p id="words"></p>
+    <h2>By team</h2>
+    <div class="row"><div class="field"><label for="measure">Compare</label><select id="measure"><option value="satisfaction">Satisfaction (1–5)</option><option value="recommend">Recommend (0–10)</option></select></div></div>
+    <p id="teams"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="survey.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

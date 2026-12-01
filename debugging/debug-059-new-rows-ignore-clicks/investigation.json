@@ -1,0 +1,29 @@
+{
+  "id": "debug-059",
+  "slug": "new-rows-ignore-clicks",
+  "lesson": "lesson-059",
+  "level": 3,
+  "category": "Delegation",
+  "title": "New rows ignore clicks",
+  "env": "dom",
+  "html": "<ul id=\"list\"><li>First</li></ul>\n<button id=\"add\" type=\"button\">Add row</button>\n",
+  "problem": "Rows that exist when the page loads can be selected. Rows added with the Add button cannot.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the selected rows after clicking the new one.",
+    "Ask when the listeners were attached and to which elements."
+  ],
+  "expected": "selected: Row 2",
+  "actual": "selected: none",
+  "hints": [
+    "Which li elements existed when the loop ran?",
+    "The new li was created later and never got a listener.",
+    "Put one listener on the ul and use closest(\"li\")."
+  ],
+  "rootCause": "Listeners were attached to the li elements that existed at load time. Rows created later had no listener.",
+  "prevention": [
+    "Delegate to a parent that exists for the lifetime of the list.",
+    "Use closest to find the row from event.target.",
+    "Test interactions on elements added after setup."
+  ]
+}

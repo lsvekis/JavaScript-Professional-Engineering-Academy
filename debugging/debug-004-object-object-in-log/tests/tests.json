@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-004",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "The cart contents are visible",
+      "kind": "output",
+      "expect": [
+        "Cart: {items: 3, total: 135}",
+        "Total: 135"
+      ]
+    }
+  ]
+}

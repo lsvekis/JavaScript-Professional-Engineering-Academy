@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Make the field required",
+  "objective": "Let the browser enforce a rule.",
+  "env": "dom",
+  "html": "<form id=\"f\">\n  <input name=\"name\">\n  <button>Join</button>\n</form>\n",
+  "prediction": {
+    "question": "What does the starter print for the empty field?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 0,
+    "explanation": "There are no constraints on the field, so an empty value is valid."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add the `required` constraint to the field from JavaScript (set the property or the attribute) before checking it.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "an empty field",
+  "expectedOutput": "false",
+  "hints": [
+    "Fields have a required property.",
+    "name.required = true;",
+    "Do it before checkValidity()."
+  ],
+  "id": "exercise-063-a",
+  "dir": "exercises/exercise-063-a-required-attribute"
+}

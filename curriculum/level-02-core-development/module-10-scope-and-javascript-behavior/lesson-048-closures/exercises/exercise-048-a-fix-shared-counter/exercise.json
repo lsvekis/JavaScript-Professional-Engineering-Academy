@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the shared counter",
+  "objective": "Move state into the factory so each counter is separate.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "3 1",
+      "3 4",
+      "1 1",
+      "2 3"
+    ],
+    "answer": 1,
+    "explanation": "Both counters share the single global count."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make each counter keep its own count so it prints `3 1`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two counters",
+  "expectedOutput": "3 1",
+  "hints": [
+    "How many count variables are there?",
+    "Each factory call should create one.",
+    "Move let count = 0 inside makeCounter."
+  ],
+  "id": "exercise-048-a",
+  "dir": "exercises/exercise-048-a-fix-shared-counter"
+}

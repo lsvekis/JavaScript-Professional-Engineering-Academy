@@ -1,0 +1,333 @@
+{
+  "number": 15,
+  "openingQuestion": "How would you write the rules of a password checker, a parking fee calculator or a quiz scorer so that every case is handled and tested?",
+  "objective": "Plan a decision-making program from requirements, combine comparisons, logical operators and conditionals, and test it with boundary values.",
+  "prerequisites": [
+    "lesson-013",
+    "lesson-014"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "logic",
+    "problem-solving"
+  ],
+  "starter": {
+    "code": "const password = \"sunny42\";\nconst longEnough = password.length >= 8;\nconst hasDigit = /[0-9]/.test(password);\nif (longEnough && hasDigit) {\n  console.log(\"Strong enough\");\n} else {\n  console.log(\"Too weak\");\n}\n",
+    "note": "Each rule gets a named boolean; the decision combines them. (The /[0-9]/ part is a regular expression that looks for a digit; you will meet them later.)"
+  },
+  "beginner": [
+    "Decision programs follow a plan: **list the rules**, give each rule a **named boolean**, combine them in an **if chain**, and **print** the result.",
+    "Write the rules in plain language first: \"A password is strong when it has at least 8 characters AND a digit.\" Each \"and\"/\"or\" becomes && or ||.",
+    "Test **boundary values**: if the rule is \"8 or more\", test 7, 8 and 9. Most bugs hide at the edges.",
+    "Handle invalid input before the main rules, and give every message a clear reason: \"Too short\" helps more than \"Invalid\"."
+  ],
+  "professional": [
+    "Separate decision logic from input and output: a pure function (Lesson 21) that takes values and returns a decision is easy to test with many cases.",
+    "Decision tables enumerate every combination of conditions and the expected outcome. They expose missing cases and are a direct source of test cases.",
+    "Equivalence partitioning groups inputs that behave the same; boundary value analysis tests the edges of each group. Both keep test suites small but meaningful.",
+    "Prefer data-driven rules (thresholds in constants or configuration) over magic numbers spread through conditions, so rules can change without rewriting logic."
+  ],
+  "definitions": [
+    {
+      "term": "Requirement",
+      "definition": "A statement of what the program must do."
+    },
+    {
+      "term": "Boundary value",
+      "definition": "An input at the edge of a rule, such as exactly 8 characters for an \"8 or more\" rule."
+    },
+    {
+      "term": "Decision table",
+      "definition": "A table of condition combinations and the expected result for each."
+    },
+    {
+      "term": "Magic number",
+      "definition": "An unexplained number in code; replace it with a named constant."
+    },
+    {
+      "term": "Edge case",
+      "definition": "An unusual input, such as zero, empty text or the largest allowed value."
+    }
+  ],
+  "visual": {
+    "object": "object-009",
+    "title": "Conditional decision tree",
+    "caption": "Trace the decision path for different inputs and compare it with the rules."
+  },
+  "prediction": {
+    "code": "const MIN = 10;\nconst values = [9, 10, 11];\nconsole.log(values[0] >= MIN, values[1] >= MIN, values[2] > MIN);\n",
+    "question": "What is printed?",
+    "options": [
+      "false true true",
+      "false false true",
+      "true true true",
+      "false true false"
+    ],
+    "answer": 0,
+    "explanation": "9 is below; 10 is exactly at the limit; 11 > 10."
+  },
+  "debugging": "debug-015",
+  "scenario": {
+    "title": "From rules to code",
+    "text": "The Tip Calculator's validation stage is a decision program: bill above 0 and at most 100,000, tip 0–100, people 1–50. Each rule is a named check, and the tests probe every boundary.",
+    "code": "const people = 51;\nconsole.log(people >= 1 && people <= 50 ? \"ok\" : \"Enter 1 to 50 people\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-015-1",
+      "typeLabel": "Concept",
+      "question": "Which inputs best test the rule \"at least 8 characters\"?",
+      "options": [
+        "1, 100",
+        "7, 8, 9",
+        "8 only",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They miss the edge.",
+        "Correct: just below, at and above.",
+        "One value misses mistakes on either side.",
+        "Too little."
+      ]
+    },
+    {
+      "id": "q-015-2",
+      "typeLabel": "Concept",
+      "question": "Why replace `if (fee > 15)` with `if (fee > DAILY_MAX)`?",
+      "options": [
+        "It runs faster",
+        "The rule is named and can change in one place",
+        "It is required by JavaScript",
+        "It avoids errors"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Same speed.",
+        "Correct.",
+        "Not required.",
+        "Clarity, not errors."
+      ]
+    },
+    {
+      "id": "q-015-3",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Excellent",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 75 >= 70 but < 90.",
+        "75 is above 70.",
+        "Needs 90.",
+        "A branch matches."
+      ],
+      "code": "const p = 75;\nconsole.log(p >= 90 ? \"Excellent\" : p >= 70 ? \"Pass\" : \"Fail\");"
+    },
+    {
+      "id": "q-015-4",
+      "typeLabel": "Identify the bug",
+      "question": "What happens when total is 0?",
+      "options": [
+        "It prints 0",
+        "It divides by zero and prints NaN or Infinity",
+        "It throws an error",
+        "It prints nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "0 / 0 is not 0.",
+        "Correct: check total first.",
+        "JavaScript does not throw on division by zero.",
+        "It prints NaN."
+      ],
+      "code": "const correct = 0, total = 0;\nconsole.log(correct / total * 100);"
+    },
+    {
+      "id": "q-015-5",
+      "typeLabel": "Concept",
+      "question": "What is a decision table for?",
+      "options": [
+        "Storing data",
+        "Listing every combination of conditions and the expected result",
+        "Drawing charts",
+        "Sorting values"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not storage.",
+        "Correct.",
+        "Not charts.",
+        "Not sorting."
+      ]
+    },
+    {
+      "id": "q-015-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which feedback is more helpful?",
+      "options": [
+        "\"Invalid password\"",
+        "\"Add a digit and a capital letter\"",
+        "Both are equally helpful",
+        "No feedback"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It hides what to fix.",
+        "Correct: specific and actionable.",
+        "Specific feedback is better.",
+        "Users need feedback."
+      ]
+    }
+  ],
+  "summary": [
+    "Start from plain-language rules; give each rule a named boolean.",
+    "Validate input first and give specific feedback.",
+    "Use named constants instead of magic numbers.",
+    "Test boundary values just below, at and above each limit."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-016",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Boundary testing",
+      "prompt": "Context: I am learning to test decision programs.\nTask: Explain boundary values and equivalence classes with a parking-fee example.\nConstraints: Beginner level.\nExpected behaviour: I can choose test inputs for any rule.\nTesting: Give me a rule and ask me for test inputs."
+    },
+    {
+      "category": "Planning",
+      "title": "Rules to plan",
+      "prompt": "Context: I want to write a decision program for a cinema discount.\nTask: Help me write the rules in plain language and a decision table before any code.\nConstraints: No code until I approve the table.\nExpected behaviour: Every combination has an outcome.\nTesting: Ask me which outcomes surprised me."
+    },
+    {
+      "category": "Debugging",
+      "title": "Off by one",
+      "prompt": "Context: My eligibility check fails for exactly the minimum age.\nTask: Help me find the comparison error.\nConstraints: Questions only.\nExpected behaviour: I fix it myself.\nTesting: Suggest the three boundary tests."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Decision projects",
+      "prompt": "Context: I finished the delivery estimator.\nTask: Create two small decision programs with requirements lists.\nConstraints: Exact expected output for three inputs each.\nExpected behaviour: Each has a validation rule.\nTesting: Include expected outputs."
+    },
+    {
+      "category": "Code review",
+      "title": "Magic numbers",
+      "prompt": "Context: My decision code has numbers like 30, 3 and 15 in several places.\nTask: Show me which to turn into named constants.\nConstraints: Keep behaviour identical.\nExpected behaviour: No unexplained numbers remain.\nTesting: List the constants and their meaning."
+    }
+  ],
+  "id": "lesson-015",
+  "title": "Building decision-making applications",
+  "slug": "lesson-015-building-decision-making-applications",
+  "module": "M03",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Parking fee rules",
+      "explanation": "Named constants keep the rules readable and easy to change.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 minutes: $12"
+      ],
+      "mistakes": [
+        "Hard-coding 3 and 15 in several places."
+      ],
+      "challenge": "Try 25, 61 and 400 minutes.",
+      "concepts": [
+        "constants",
+        "conditions"
+      ],
+      "difficulty": "beginner",
+      "feature": "rules",
+      "appType": "parking",
+      "id": "ex-015-01",
+      "files": {
+        "js": "examples/ex-015-01-parking-fee.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Testing the boundaries",
+      "explanation": "Checking just below, at and above the limit catches off-by-one mistakes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "17 false",
+        "18 true",
+        "19 true"
+      ],
+      "mistakes": [
+        "Using > when the rule says \"at least\"."
+      ],
+      "challenge": "Change >= to > and see which boundary breaks.",
+      "concepts": [
+        "boundary values"
+      ],
+      "difficulty": "beginner",
+      "feature": "testing",
+      "appType": "validation",
+      "id": "ex-015-02",
+      "files": {
+        "js": "examples/ex-015-02-boundaries.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Quiz result with reasons",
+      "explanation": "Each outcome prints a specific reason.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "70%: Pass"
+      ],
+      "mistakes": [
+        "Dividing by total before checking it is not zero."
+      ],
+      "challenge": "Try correct = 5.",
+      "concepts": [
+        "percentages",
+        "else if"
+      ],
+      "difficulty": "beginner",
+      "feature": "decisions",
+      "appType": "quiz",
+      "id": "ex-015-03",
+      "files": {
+        "js": "examples/ex-015-03-quiz-result.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Specific feedback",
+      "explanation": "Checking rules separately lets the program say exactly what is missing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Add a digit",
+        "Add a capital letter"
+      ],
+      "mistakes": [
+        "Reporting only the first failure, so users fix one problem at a time."
+      ],
+      "challenge": "Change the password until it prints Strong password.",
+      "concepts": [
+        "named booleans",
+        "feedback"
+      ],
+      "difficulty": "intermediate",
+      "feature": "validation",
+      "appType": "sign-up form",
+      "id": "ex-015-04",
+      "files": {
+        "js": "examples/ex-015-04-password-feedback.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-015-a",
+    "exercise-015-b",
+    "exercise-015-c"
+  ]
+}

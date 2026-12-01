@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Add the stopping case",
+  "objective": "Stop recursion before it overflows the stack.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "10",
+      "RangeError",
+      "undefined",
+      "NaN"
+    ],
+    "answer": 1,
+    "explanation": "There is no stopping case, so the calls never end and the stack overflows."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add a stopping case so `sumTo(0)` returns 0 and the program prints `10`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "4",
+  "expectedOutput": "10",
+  "hints": [
+    "When should the calls stop?",
+    "At n === 0 there is nothing left to add.",
+    "if (n <= 0) return 0;"
+  ],
+  "id": "exercise-050-a",
+  "dir": "exercises/exercise-050-a-add-base-case"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The component only works once",
+  "objective": "Use props instead of globals.",
+  "env": "dom",
+  "html": "<div id=\"host\"></div>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Hello, Lin",
+      "Hello, Ada",
+      "Hello, undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Greeting ignores its argument and reads the global user."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make Greeting use the data passed to it.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "{ name: \"Lin\" }",
+  "expectedOutput": "Hello, Lin",
+  "hints": [
+    "Add a parameter.",
+    "function Greeting(person) { ... person.name ... }",
+    "Or destructure: function Greeting({ name })."
+  ],
+  "id": "exercise-072-a",
+  "dir": "exercises/exercise-072-a-global-in-component"
+}

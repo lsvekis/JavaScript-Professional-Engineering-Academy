@@ -1,0 +1,27 @@
+{
+  "id": "debug-022",
+  "slug": "discount-ignored",
+  "lesson": "lesson-022",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The discount argument is ignored",
+  "problem": "Calling `finalPrice(80, 0.25)` still charges the default 10% discount.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the discount parameter inside the function.",
+    "Compare it with the argument passed."
+  ],
+  "expected": "Final: $60",
+  "actual": "Final: $72",
+  "hints": [
+    "Is the parameter rate used anywhere in the body?",
+    "A hard-coded 0.1 replaces whatever was passed.",
+    "Use rate in the calculation and remove the fixed discount."
+  ],
+  "rootCause": "The function ignored its parameter and used a hard-coded value, so every caller got the default.",
+  "prevention": [
+    "Every parameter should be used; linters flag unused ones.",
+    "Test a function with a non-default argument.",
+    "Keep constants out of reusable functions; pass them in."
+  ]
+}

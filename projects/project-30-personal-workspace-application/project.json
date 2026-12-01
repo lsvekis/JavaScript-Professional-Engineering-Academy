@@ -1,0 +1,266 @@
+{
+  "id": "project-30",
+  "title": "Personal Workspace Application",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "The Level 3 capstone: a personal workspace with notes, tasks and links in accessible tabs, a small store with subscribe, search across everything, persistence, and JSON export and import.",
+  "problem": "Notes, to-dos and bookmarks usually live in three different places. The workspace keeps them in one application with one state object, a store that redraws the page whenever the state changes, keyboard-friendly tabs, search across everything and a way to back up and restore your data.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "createStore(initial) returns getState, setState and subscribe (which returns an unsubscribe function); subscribers run only when the state really changes.",
+    "Three tabs (Notes, Tasks, Links) follow the tabs pattern: aria-selected, tabindex, aria-controls, and arrow keys, Home and End.",
+    "Add, delete and tick items; links must start with https://; show errors next to each form.",
+    "A status line counts notes, open tasks and links.",
+    "Search all items and jump to the right tab from a result.",
+    "Save after every change; export to JSON and import it back, with clear errors for bad files."
+  ],
+  "userStories": [
+    "As a user, I want everything in one place.",
+    "As a keyboard user, I want to switch tabs with the arrow keys.",
+    "As a user, I want to back up my workspace and restore it."
+  ],
+  "acceptance": [
+    "The workspace starts with 2 notes, 1 open task and 1 link.",
+    "ArrowRight on Tasks selects and focuses Links.",
+    "'example.com' as a link is refused with 'Links must start with https://'.",
+    "Importing '{bad' shows 'That file is not valid JSON.' and changes nothing."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Tabs, panels with forms, search, import/export."
+      },
+      {
+        "name": "State and store",
+        "file": "workspace.js",
+        "role": "createStore, tab logic, items, search, export/import. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Renders from the store and turns events into new states. Your work."
+      }
+    ],
+    "flow": "Event → store.setState(addItem / removeItem / toggleTask / selectTab(state, …)) → subscribers: render() → renderTabs + renderPanels + renderResults + saveState"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "store-and-tabs",
+      "title": "The store and accessible tabs",
+      "lessons": [
+        "lesson-066",
+        "lesson-072",
+        "lesson-058"
+      ],
+      "goal": "Create a store with subscribe and drive keyboard-friendly tabs from it.",
+      "concepts": [
+        "closures",
+        "the observer pattern",
+        "the ARIA tabs pattern",
+        "roving tabindex"
+      ],
+      "steps": [
+        "Discover the problem: three kinds of data, one state.",
+        "Implement createStore, selectTab and nextTab.",
+        "Implement renderTabs and bindTabs.",
+        "Run the tests, then try the tabs with the arrow keys."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "workspace.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-store-and-tabs",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "items",
+      "title": "Notes, tasks and links",
+      "lessons": [
+        "lesson-064",
+        "lesson-065",
+        "lesson-073"
+      ],
+      "goal": "Add, tick and delete items in every tab with clear errors.",
+      "concepts": [
+        "computed property names",
+        "validation messages",
+        "one delegated listener for three forms"
+      ],
+      "steps": [
+        "Implement addItem, removeItem, toggleTask and summary.",
+        "Implement renderPanels and bindPanels.",
+        "Press Run App and fill the workspace.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "workspace.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-items",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "search",
+      "title": "Search across everything",
+      "lessons": [
+        "lesson-074",
+        "lesson-061",
+        "lesson-067"
+      ],
+      "goal": "Search every list and jump to the right tab.",
+      "concepts": [
+        "flatMap",
+        "input events",
+        "results that change state"
+      ],
+      "steps": [
+        "Implement search.",
+        "Implement renderResults and bindSearch.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "workspace.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-search",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "persist-and-backup",
+      "title": "Persistence, export and import",
+      "lessons": [
+        "lesson-068",
+        "lesson-069",
+        "lesson-075"
+      ],
+      "goal": "Save the workspace and back it up as JSON.",
+      "concepts": [
+        "one format for storage and backups",
+        "defensive parsing",
+        "acceptance tests",
+        "maintainable structure"
+      ],
+      "steps": [
+        "Implement exportData and importData.",
+        "Implement saveState, loadState and bindBackup.",
+        "Run all the tests.",
+        "Download the project, export your workspace and import it in another browser."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "workspace.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-04-persist-and-backup",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "workspace.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "workspace.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "workspace.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/workspace.test.js"
+  },
+  "sampleData": [
+    "sample-data/workspace.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The page does not update after a change.",
+      "fix": "Change the state only with store.setState and subscribe render to the store."
+    },
+    {
+      "problem": "Arrow keys scroll the page.",
+      "fix": "Call event.preventDefault() in the tablist keydown listener."
+    },
+    {
+      "problem": "Tab moves focus to every tab button.",
+      "fix": "Only the selected tab has tabindex 0; the others have -1, so Tab goes into the panel."
+    },
+    {
+      "problem": "Import works but new items get duplicate ids.",
+      "fix": "Set nextId to the highest imported id + 1."
+    }
+  ],
+  "extensions": [
+    "Edit an item in place.",
+    "Download the export as a file with a Blob and an <a download> link.",
+    "Add an undo button by keeping the previous states in the store."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Workspace Application. Task: explain how createStore keeps its state private with a closure. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Workspace Application passes the visible tests. Task: review my tabs against the ARIA tabs pattern. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Workspace Application. Task: help me plan this extension: add undo to the store. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#tab-tasks').click();"
+}

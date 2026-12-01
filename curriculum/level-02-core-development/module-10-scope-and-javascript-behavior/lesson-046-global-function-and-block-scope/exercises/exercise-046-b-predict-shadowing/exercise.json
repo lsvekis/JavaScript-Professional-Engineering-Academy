@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Untangle shadowing",
+  "objective": "Rename shadowed variables so each value is clear.",
+  "instructions": [
+    "The function should use the outer discount of 5, plus an extra member discount of 10.",
+    "Rename the inner variable to `memberDiscount` and subtract both, so it prints `35 5`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "base 50",
+  "expectedOutput": "35 5",
+  "hints": [
+    "Inside price, discount means the inner one.",
+    "Rename it so the outer one is visible.",
+    "return base - discount - memberDiscount;"
+  ],
+  "id": "exercise-046-b",
+  "dir": "exercises/exercise-046-b-predict-shadowing"
+}

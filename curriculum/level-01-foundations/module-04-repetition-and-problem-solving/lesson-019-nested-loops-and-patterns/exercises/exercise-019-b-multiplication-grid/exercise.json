@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Multiplication grid",
+  "objective": "Combine two counters in a calculation.",
+  "instructions": [
+    "Use an outer loop for rows and an inner loop for columns, both from 1 to SIZE.",
+    "Each cell is row × column.",
+    "Expected lines: `1 2 3`, `2 4 6`, `3 6 9`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "SIZE = 3",
+  "expectedOutput": "1 2 3\n2 4 6\n3 6 9",
+  "hints": [
+    "Build a row string or array in the outer loop.",
+    "Push or add row * col in the inner loop.",
+    "const cells = []; for (let c = 1; c <= SIZE; c++) cells.push(r * c); console.log(cells.join(\" \"));"
+  ],
+  "id": "exercise-019-b",
+  "dir": "exercises/exercise-019-b-multiplication-grid"
+}

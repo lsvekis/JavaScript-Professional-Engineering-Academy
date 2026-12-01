@@ -1,0 +1,354 @@
+{
+  "number": 48,
+  "openingQuestion": "A counter function returns a number that keeps going up between calls, but nothing outside can change it directly. Where is that number stored?",
+  "objective": "Create closures that remember variables after their outer function returns, use them for private state and function factories, and avoid the loop closure trap.",
+  "prerequisites": [
+    "lesson-047",
+    "lesson-019"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "closures"
+  ],
+  "starter": {
+    "code": "function makeCounter() {\n  let count = 0;\n  return function () {\n    count += 1;\n    return count;\n  };\n}\nconst next = makeCounter();\nconsole.log(next(), next(), next());\n",
+    "note": "The returned function still reaches count after makeCounter has finished."
+  },
+  "beginner": [
+    "A **closure** is a function together with the variables it can reach from where it was written.",
+    "When an inner function is returned or stored, it keeps those outer variables alive, even after the outer function has finished.",
+    "Each call of the outer function creates a separate set of variables, so two counters made by `makeCounter()` count independently.",
+    "Closures give **private state**: code outside can use the returned functions but cannot read or change the variable directly."
+  ],
+  "professional": [
+    "Closures capture variables, not values: if the variable changes later, the closure sees the new value.",
+    "With `var` in a loop, every callback shares one variable, so all see its final value. `let` creates a fresh binding per iteration, fixing this.",
+    "Function factories (`makeMultiplier(3)`) and configured callbacks are everyday closures; so is every event handler that reads a variable from its surroundings.",
+    "A closure keeps everything it references alive. Holding large data in long-lived closures (for example in listeners never removed) can leak memory."
+  ],
+  "definitions": [
+    {
+      "term": "Closure",
+      "definition": "A function plus the outer variables it keeps access to from where it was defined."
+    },
+    {
+      "term": "Private state",
+      "definition": "Data reachable only through the functions that close over it."
+    },
+    {
+      "term": "Function factory",
+      "definition": "A function that creates and returns configured functions."
+    },
+    {
+      "term": "Captured variable",
+      "definition": "An outer variable that a closure keeps alive and can read or change."
+    }
+  ],
+  "visual": {
+    "object": "object-034",
+    "title": "Closure visualizer",
+    "caption": "Step through creating two counters and watch each keep its own count in a separate environment."
+  },
+  "prediction": {
+    "code": "function make() {\n  let n = 0;\n  return { inc: () => ++n, get: () => n };\n}\nconst c = make();\nc.inc();\nc.inc();\nconsole.log(c.get(), make().get());\n",
+    "question": "What is printed?",
+    "options": [
+      "2 2",
+      "2 0",
+      "0 0",
+      "1 0"
+    ],
+    "answer": 1,
+    "explanation": "c's n was incremented twice; make() creates a brand new n starting at 0."
+  },
+  "debugging": "debug-048",
+  "scenario": {
+    "title": "Configured event handlers",
+    "text": "A page creates a click handler for each product button. Each handler is a closure over its product's id, so the same handler code knows which product it belongs to without reading the page again.",
+    "code": "const handlers = [\"p1\", \"p2\"].map((id) => () => `add ${id} to cart`);\nconsole.log(handlers[1]());\n"
+  },
+  "quiz": [
+    {
+      "id": "q-048-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1 2",
+        "1 1",
+        "2 2",
+        "0 1"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: the same counter remembers n.",
+        "It keeps counting.",
+        "First call gives 1.",
+        "++n gives 1 first."
+      ],
+      "code": "function counter() { let n = 0; return () => ++n; }\nconst c = counter();\nconsole.log(c(), c());"
+    },
+    {
+      "id": "q-048-2",
+      "typeLabel": "Concept",
+      "question": "What does a closure keep access to?",
+      "options": [
+        "Only global variables",
+        "The variables in scope where the function was defined",
+        "A copy of the caller's variables",
+        "Nothing after the outer function returns"
+      ],
+      "answer": 1,
+      "explanations": [
+        "More than globals.",
+        "Correct.",
+        "Not the caller's.",
+        "It keeps them alive."
+      ]
+    },
+    {
+      "id": "q-048-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[0, 1, 2]",
+        "[3, 3, 3]",
+        "[undefined, undefined, undefined]",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the let version.",
+        "Correct: one shared var.",
+        "i has a value.",
+        "Valid."
+      ],
+      "code": "const fns = [];\nfor (var i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map((f) => f()));"
+    },
+    {
+      "id": "q-048-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is wallet.balance undefined?",
+      "options": [
+        "balance is a captured variable, not a property",
+        "balance was never set",
+        "Arrow functions cannot return",
+        "The wallet is frozen"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: read it through a method.",
+        "It is set to 10.",
+        "They can.",
+        "Not frozen."
+      ],
+      "code": "function createWallet() { let balance = 10; return { get: () => balance }; }\nconst wallet = createWallet();\nconsole.log(wallet.balance);"
+    },
+    {
+      "id": "q-048-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "6 8",
+        "6 6",
+        "3 4",
+        "NaN NaN"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Each factory has its own factor.",
+        "They multiply by 2.",
+        "Numbers are passed."
+      ],
+      "code": "const times = (f) => (n) => n * f;\nconst double = times(2);\nconsole.log(double(3), double(4));"
+    },
+    {
+      "id": "q-048-6",
+      "typeLabel": "Compare two solutions",
+      "question": "How should a module keep a login attempt count that other code must not change directly?",
+      "options": [
+        "A global variable",
+        "A let inside a factory, exposed only through functions",
+        "A property on window",
+        "A var in a loop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Anyone can change it.",
+        "Correct: a closure.",
+        "Global again.",
+        "Not relevant."
+      ]
+    }
+  ],
+  "summary": [
+    "A closure is a function plus the outer variables it can reach.",
+    "Captured variables stay alive after the outer function returns.",
+    "Each factory call creates separate state.",
+    "Use let in loops that create callbacks."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-049",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "closures",
+      "prompt": "Context: I am learning closures in JavaScript.\nTask: Explain closures with a counter and a discount factory, and why each counter has its own state.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "closures drill",
+      "prompt": "Context: I have practised closures.\nTask: Give me six closure snippets, including the var loop trap, and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "closures bug",
+      "prompt": "Context: My callbacks all use the last value from a loop.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "closures practice",
+      "prompt": "Context: I finished the closures exercises.\nTask: Create three exercises that use closures for private state and factories.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "closures review",
+      "prompt": "Context: Here is my code that uses closures.\nTask: Review my code for global state that could be a closure and for closures that hold large data unnecessarily.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-048",
+  "title": "Closures",
+  "slug": "lesson-048-closures",
+  "module": "M10",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Independent counters",
+      "explanation": "Each factory call creates its own count.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 2"
+      ],
+      "mistakes": [
+        "Expecting both counters to share one count."
+      ],
+      "challenge": "Add a reset function by returning an object with increment and reset.",
+      "concepts": [
+        "closure",
+        "private state"
+      ],
+      "difficulty": "beginner",
+      "feature": "counters",
+      "appType": "social post",
+      "id": "ex-048-01",
+      "files": {
+        "js": "examples/ex-048-01-counter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Function factory",
+      "explanation": "The returned function remembers the rate it was made with.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "72 40"
+      ],
+      "mistakes": [
+        "Calling makeDiscount(10, 80) and expecting a price."
+      ],
+      "challenge": "Make a makeTax(rate) factory too.",
+      "concepts": [
+        "function factory"
+      ],
+      "difficulty": "beginner",
+      "feature": "factories",
+      "appType": "promotions",
+      "id": "ex-048-02",
+      "files": {
+        "js": "examples/ex-048-02-factory.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Private state",
+      "explanation": "Only the returned methods can change the balance.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Spent 15",
+        "Insufficient funds",
+        "5 undefined"
+      ],
+      "mistakes": [
+        "Expecting wallet.balance to exist; balance is a variable, not a property."
+      ],
+      "challenge": "Add a deposit method.",
+      "concepts": [
+        "closure",
+        "encapsulation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "private state",
+      "appType": "wallet",
+      "id": "ex-048-03",
+      "files": {
+        "js": "examples/ex-048-03-private-wallet.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The loop closure trap",
+      "explanation": "var shares one variable; let gives each iteration its own.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[3, 3, 3]",
+        "[0, 1, 2]"
+      ],
+      "mistakes": [
+        "Using var in loops that create callbacks."
+      ],
+      "challenge": "Rewrite the var version with forEach instead.",
+      "concepts": [
+        "closure",
+        "loops"
+      ],
+      "difficulty": "advanced",
+      "feature": "closures in loops",
+      "appType": "button setup",
+      "id": "ex-048-04",
+      "files": {
+        "js": "examples/ex-048-04-loop-trap.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Variables, not snapshots",
+      "explanation": "A closure reads the variable's current value when it runs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Hello, Ada",
+        "Welcome back, Ada"
+      ],
+      "mistakes": [
+        "Assuming the closure froze the value at creation time."
+      ],
+      "challenge": "Capture a fixed copy by passing greeting into a factory.",
+      "concepts": [
+        "closure"
+      ],
+      "difficulty": "intermediate",
+      "feature": "live variables",
+      "appType": "greeting banner",
+      "id": "ex-048-05",
+      "files": {
+        "js": "examples/ex-048-05-captures-variable.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-048-a",
+    "exercise-048-b",
+    "exercise-048-c"
+  ]
+}

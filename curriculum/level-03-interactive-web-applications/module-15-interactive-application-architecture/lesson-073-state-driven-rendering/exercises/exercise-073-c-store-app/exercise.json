@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A store-driven shopping list",
+  "objective": "Wire a reducer, a store and two views.",
+  "env": "dom",
+  "html": "<form id=\"f\"><input name=\"item\"><button>Add</button></form>\n<ul id=\"list\"></ul>\n<p id=\"summary\"></p>\n",
+  "instructions": [
+    "Write the reducer and `createStore`, subscribe two views (`#list` and `#summary`), and make the form dispatch `add` on submit (preventDefault).",
+    "Submit `Milk`, `  ` and `Eggs`, dispatch a remove of index 0, then log `#list` text and `#summary` text.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Milk, blank, Eggs, remove first",
+  "expectedOutput": "Eggs 1 items",
+  "hints": [
+    "case \"add\": { const t = action.text.trim(); return t ? { items: [...s.items, t] } : s; }",
+    "case \"remove\": return { items: s.items.filter((_, i) => i !== action.index) };",
+    "Keep the store in a variable named store."
+  ],
+  "id": "exercise-073-c",
+  "dir": "exercises/exercise-073-c-store-app"
+}

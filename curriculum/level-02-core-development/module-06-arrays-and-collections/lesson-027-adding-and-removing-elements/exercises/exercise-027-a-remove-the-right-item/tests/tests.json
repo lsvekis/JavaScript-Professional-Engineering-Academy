@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-027-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only Drive removed",
+      "kind": "output",
+      "expect": [
+        "[\"Intro\", \"Sunrise\", \"Outro\"]"
+      ]
+    }
+  ]
+}

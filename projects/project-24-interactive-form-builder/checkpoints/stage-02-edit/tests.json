@@ -1,0 +1,79 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The field list and the preview render",
+      "kind": "check",
+      "code": "const p = document.querySelector('#preview'); return document.querySelectorAll('#fields li').length === 2 && p.querySelector('label[for=\"pv-email\"]') && p.querySelector('#pv-email').type === 'email' && p.querySelector('#pv-name').required && document.querySelector('[aria-label=\"Up Name\"]').disabled",
+      "expectText": "2 fields, labelled inputs, Up disabled on the first"
+    },
+    {
+      "name": "Adding a field updates the preview",
+      "kind": "check",
+      "code": "document.querySelector('#f-label').value = 'Age'; document.querySelector('#f-type').value = 'number'; document.querySelector('#field-form').requestSubmit(); return document.querySelectorAll('#fields li').length === 3 && document.querySelector('#pv-age').type === 'number'",
+      "expectText": "3 fields, #pv-age number input"
+    },
+    {
+      "name": "A duplicate label is refused",
+      "kind": "check",
+      "code": "document.querySelector('#f-label').value = 'name'; document.querySelector('#field-form').requestSubmit(); return document.querySelector('#builder-error').textContent === 'There is already a field called name.'",
+      "expectText": "duplicate message"
+    },
+    {
+      "name": "Moving Email up",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Up Email\"]').click(); return document.querySelector('#preview label').textContent.startsWith('Email')",
+      "expectText": "Email first in the preview"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Slugs",
+      "kind": "value",
+      "expr": "[slugify('Dietary needs!'), slugify('  E-mail  Address '), slugify('???')]",
+      "expect": [
+        "dietary-needs",
+        "e-mail-address",
+        ""
+      ]
+    },
+    {
+      "name": "Adding a field",
+      "kind": "value",
+      "expr": "addField(SAMPLE_FIELDS, ' Age ', 'number', false).fields[2]",
+      "expect": {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "required": false
+      }
+    },
+    {
+      "name": "Refusing bad fields",
+      "kind": "value",
+      "expr": "[addField(SAMPLE_FIELDS, '', 'text').error, addField(SAMPLE_FIELDS, 'Colour', 'colour').error, addField(SAMPLE_FIELDS, 'EMAIL', 'text').error]",
+      "expect": [
+        "Enter a label.",
+        "Choose a field type.",
+        "There is already a field called EMAIL."
+      ]
+    },
+    {
+      "name": "Moving and removing",
+      "kind": "value",
+      "expr": "[moveField(SAMPLE_FIELDS, 1, -1).map((f) => f.id), moveField(SAMPLE_FIELDS, 0, -1) === SAMPLE_FIELDS, removeField(SAMPLE_FIELDS, 'name').map((f) => f.id), SAMPLE_FIELDS[0].id]",
+      "expect": [
+        [
+          "email",
+          "name"
+        ],
+        true,
+        [
+          "email"
+        ],
+        "name"
+      ]
+    }
+  ]
+}

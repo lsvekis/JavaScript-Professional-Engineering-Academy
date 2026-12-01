@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-043-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both",
+      "kind": "output",
+      "expect": [
+        "news",
+        "untagged"
+      ]
+    },
+    {
+      "name": "Empty list",
+      "kind": "value",
+      "expr": "firstTag({ tags: [] })",
+      "expect": "untagged"
+    },
+    {
+      "name": "Null tags",
+      "kind": "value",
+      "expr": "firstTag({ tags: null })",
+      "expect": "untagged"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Sales summary",
+  "objective": "Combine accumulator, counter and maximum in one loop.",
+  "instructions": [
+    "Before the loop create `total`, `daysOverTarget` and `bestDay`.",
+    "In one loop update all three. A day counts when its sales are above TARGET.",
+    "Print `Total 1660, 3 days over target, best 510`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five days",
+  "expectedOutput": "Total 1660, 3 days over target, best 510",
+  "hints": [
+    "total starts at 0, daysOverTarget at 0, bestDay at sales[0].",
+    "Three separate statements inside the loop.",
+    "total += s; if (s > TARGET) daysOverTarget++; if (s > bestDay) bestDay = s;"
+  ],
+  "id": "exercise-020-b",
+  "dir": "exercises/exercise-020-b-sales-summary"
+}

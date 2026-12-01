@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-058-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints archive",
+      "kind": "output",
+      "expect": [
+        "archive"
+      ]
+    },
+    {
+      "name": "Clicking the row still opens",
+      "kind": "value",
+      "expr": "(document.getElementById(\"row\").click(), actions.join(\", \"))",
+      "expect": "archive, open"
+    }
+  ]
+}

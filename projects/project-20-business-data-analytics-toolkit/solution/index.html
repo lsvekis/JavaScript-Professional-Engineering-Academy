@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Data Analytics Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Business Data Analytics Toolkit</h1>
+    <form id="filter-form" class="row" novalidate>
+      <div class="field"><label for="from">From</label><input id="from" type="date" value="2026-07-01"></div>
+      <div class="field"><label for="to">To</label><input id="to" type="date" value="2026-09-30"></div>
+      <div class="field"><label for="country">Country</label><select id="country"><option value="">All</option><option>CA</option><option>US</option><option>UK</option></select></div>
+      <button type="submit">Apply</button>
+    </form>
+    <p id="filter-error" class="error" aria-live="polite"></p>
+    <dl class="kpis" id="kpis" aria-live="polite"></dl>
+    <h2>Revenue by month</h2><p id="months"></p>
+    <h2>Revenue by country</h2><p id="countries"></p>
+    <h2>Customers</h2>
+    <table><thead><tr><th>Customer</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead><tbody id="customers"></tbody></table>
+    <h2>Products</h2><p id="products"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

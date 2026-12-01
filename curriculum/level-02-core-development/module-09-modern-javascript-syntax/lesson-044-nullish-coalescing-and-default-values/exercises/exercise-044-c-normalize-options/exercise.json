@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Normalise options",
+  "objective": "Fill in missing options without overwriting valid falsy values.",
+  "instructions": [
+    "Return a new object with `pageSize` (default 20), `query` (default \"\") and `showArchived` (default false).",
+    "Keep values like 0, \"\" and false that the caller passed; replace only null or undefined. Do not change the input.",
+    "Print `normalizeOptions({ pageSize: 0, query: null })`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "{ pageSize: 0, query: null }",
+  "expectedOutput": "{pageSize: 0, query: \"\", showArchived: false}",
+  "hints": [
+    "Use ?? for each field.",
+    "Build and return a new object.",
+    "pageSize: options.pageSize ?? 20"
+  ],
+  "id": "exercise-044-c",
+  "dir": "exercises/exercise-044-c-normalize-options"
+}

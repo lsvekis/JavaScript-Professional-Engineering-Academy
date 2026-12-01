@@ -1,0 +1,224 @@
+{
+  "id": "project-21",
+  "title": "Interactive To-Do List",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A to-do list rendered from state: add, complete and delete tasks with event delegation, filter them, and keep them in localStorage.",
+  "problem": "A to-do list is the classic first interactive application because it needs every browser skill at once: rendering a list from data, handling events on items that do not exist yet, a form that rejects empty tasks, filters, and remembering the list between visits.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Keep the tasks in a state array; never read the page to find out what the tasks are.",
+    "Render the list from state, with a checkbox and a delete button per task, and a count of tasks left.",
+    "Add a task from a form, ignoring empty or whitespace-only text.",
+    "Complete and delete tasks with one delegated listener on the list.",
+    "Filter All, Active and Done with buttons that show which filter is on (aria-pressed).",
+    "Save to localStorage after every change and load on start, falling back to sample tasks when storage is empty or broken."
+  ],
+  "userStories": [
+    "As a user, I want to add a task and tick it off.",
+    "As a user, I want to see only what is left to do.",
+    "As a user, I want my list to be there when I come back."
+  ],
+  "acceptance": [
+    "The page starts with 3 sample tasks and '2 tasks left'.",
+    "Adding 'Buy stamps' shows 4 tasks and '3 tasks left'.",
+    "Clicking Done shows only completed tasks.",
+    "After a change, localStorage holds the list as JSON."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Form, filter buttons, list and count."
+      },
+      {
+        "name": "State",
+        "file": "todos.js",
+        "role": "Pure functions: add, toggle, remove, filter, count. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "render(), event listeners, save and load. Your work."
+      }
+    ],
+    "flow": "Event → state = addTodo / toggleTodo / removeTodo(state, …) → saveTodos(state) → render() from state and the current filter"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "state-and-render",
+      "title": "State and rendering",
+      "lessons": [
+        "lesson-066",
+        "lesson-067",
+        "lesson-054"
+      ],
+      "goal": "Write the state functions and draw the list from state.",
+      "concepts": [
+        "application state",
+        "rendering from state",
+        "createElement",
+        "textContent"
+      ],
+      "steps": [
+        "Discover the problem: the list on screen must always match the data.",
+        "Implement addTodo, toggleTodo, removeTodo and remainingCount in todos.js.",
+        "Implement render() in app.js: one <li> per task, built with createElement and textContent.",
+        "Run the tests. One checks that task text is never treated as HTML."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "todos.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-state-and-render",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "events",
+      "title": "Events",
+      "lessons": [
+        "lesson-056",
+        "lesson-059",
+        "lesson-062"
+      ],
+      "goal": "Add, tick and delete tasks with a form and delegated listeners.",
+      "concepts": [
+        "submit events",
+        "preventDefault",
+        "event delegation",
+        "closest and data attributes"
+      ],
+      "steps": [
+        "Implement bindEvents: the form's submit, and one change and one click listener on the list.",
+        "Find the task with event.target.closest('li').dataset.id.",
+        "Press Run App and use the list.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "todos.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-events",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "filters-and-storage",
+      "title": "Filters and storage",
+      "lessons": [
+        "lesson-068",
+        "lesson-069",
+        "lesson-055"
+      ],
+      "goal": "Filter the list and keep it between visits.",
+      "concepts": [
+        "aria-pressed",
+        "localStorage",
+        "JSON",
+        "try/catch fallbacks",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement filterTodos and bindFilters.",
+        "Implement saveTodos and loadTodos with a safe fallback.",
+        "Run all the tests.",
+        "Download the project and open index.html: your list now survives a real reload."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "todos.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-filters-and-storage",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "todos.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "todos.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "todos.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/todos.test.js"
+  },
+  "sampleData": [
+    "sample-data/todos.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Clicking a new task's checkbox does nothing.",
+      "fix": "Listeners added to each <li> are lost when render() rebuilds the list. Listen once on the <ul> and use event.target."
+    },
+    {
+      "problem": "The page reloads when I press Add.",
+      "fix": "Call event.preventDefault() in the submit listener."
+    },
+    {
+      "problem": "A task with < in it breaks the page.",
+      "fix": "Set textContent, not innerHTML."
+    }
+  ],
+  "extensions": [
+    "Double-click a task to edit its text.",
+    "Add a Clear completed button.",
+    "Show the number of tasks per filter on the buttons."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Interactive To-Do List. Task: explain why event delegation keeps working after render() rebuilds the list. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Interactive To-Do List passes the visible tests. Task: check my render() and listeners for duplicated listeners or HTML injection. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Interactive To-Do List. Task: help me plan this extension: edit a task's text in place. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#todo-text').value = 'Buy stamps'; document.querySelector('#todo-form').requestSubmit();"
+}

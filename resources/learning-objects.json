@@ -1,0 +1,2353 @@
+[
+  {
+    "id": "object-001",
+    "module": "object-001",
+    "title": "Variable value explorer",
+    "slug": "001-variable-value-explorer",
+    "lessons": [
+      "lesson-002",
+      "lesson-006"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through a short program one statement at a time and watch each variable's box change. The values come from actually running your code with tracing turned on.",
+    "explanation": "A variable is a named box. `let` and `const` create the box when their line runs; an assignment replaces the value inside. A `const` box (drawn with a double border) cannot receive a new value.",
+    "experiment": [
+      "Press **Step** until score changes from 10 to 15.",
+      "Change `score = score + 5` to `score = score * 2` and run again. Predict the final value first.",
+      "Add `const bonus = 3;` and use it in the last line."
+    ],
+    "prediction": {
+      "question": "In the starting program, what value does score hold after line 3?",
+      "options": [
+        "10",
+        "15",
+        "5",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "Line 3 reads 10, adds 5 and stores 15 back in score."
+    },
+    "code": "let score = 10;\nconst bonus = 5;\nscore = score + bonus;\nlet message = \"Score: \" + score;\nconsole.log(message);\n"
+  },
+  {
+    "id": "object-002",
+    "module": "object-002",
+    "title": "Data type inspector",
+    "slug": "002-data-type-inspector",
+    "lessons": [
+      "lesson-001",
+      "lesson-002",
+      "lesson-009"
+    ],
+    "projects": [
+      "project-01"
+    ],
+    "intro": "Type any JavaScript expression and inspect the value it produces: its type, how the console shows it, whether it is truthy, and how it converts to a number and a string.",
+    "explanation": "Every value has a type. `typeof` names it, but has two quirks: `typeof null` is \"object\" and arrays are \"object\" too, which is why the inspector also shows Array.isArray. Conversions with Number() and String() explain many surprising results of +.",
+    "experiment": [
+      "Inspect `\"25\"` and then `25`. Which rows differ?",
+      "Inspect `\"\"` (an empty string). What does Number() give? Why is that a trap for form validation?",
+      "Inspect `null` and `[]` and compare typeof with Array.isArray."
+    ],
+    "prediction": {
+      "question": "What is typeof null?",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"boolean\""
+      ],
+      "answer": 1,
+      "explanation": "A long-standing quirk kept for compatibility: typeof null is \"object\"."
+    },
+    "presets": [
+      "42",
+      "\"42\"",
+      "\"\"",
+      "4.5 * 2",
+      "\"2\" + 3",
+      "true",
+      "null",
+      "undefined",
+      "[1, 2, 3]",
+      "{ name: \"Ada\" }",
+      "NaN",
+      "0.1 + 0.2"
+    ]
+  },
+  {
+    "id": "object-004",
+    "module": "object-004",
+    "title": "Template literal builder",
+    "slug": "004-template-literal-builder",
+    "lessons": [
+      "lesson-004",
+      "lesson-007"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Fill in values and a template, and see the exact line JavaScript produces, alongside the equivalent + concatenation and console.log with commas.",
+    "explanation": "Three ways to build output: `+` joins strings exactly (you add the spaces), commas in console.log add a space between values, and template literals (backticks) insert values with `${ }`. Lesson 7 covers template literals in depth.",
+    "experiment": [
+      "Change the quantity to 4 and watch all three outputs update.",
+      "Remove a space in the template. Which of the three outputs changes?",
+      "Put an expression inside ${ }, such as `${price * quantity}`."
+    ],
+    "prediction": {
+      "question": "With item = \"Pen\" and price = 2, what does `` `${item}: ${price * 3}` `` produce?",
+      "options": [
+        "Pen: 6",
+        "Pen: 2 * 3",
+        "${item}: 6",
+        "Pen:6"
+      ],
+      "answer": 0,
+      "explanation": "Each ${ } is evaluated and inserted, and the text between them, including the space, is kept."
+    },
+    "fields": [
+      {
+        "name": "item",
+        "value": "Notebook",
+        "type": "string"
+      },
+      {
+        "name": "price",
+        "value": "4.5",
+        "type": "number"
+      },
+      {
+        "name": "quantity",
+        "value": "3",
+        "type": "number"
+      }
+    ],
+    "template": "${quantity} × ${item} = ${price * quantity}"
+  },
+  {
+    "id": "object-005",
+    "module": "object-005",
+    "title": "Mathematical expression evaluator",
+    "slug": "005-mathematical-expression-evaluator",
+    "lessons": [
+      "lesson-003",
+      "lesson-008"
+    ],
+    "projects": [
+      "project-09",
+      "project-01"
+    ],
+    "intro": "Type an arithmetic expression and see how JavaScript groups it, which part is evaluated first, and the value of every sub-expression. The tree is built by parsing your expression; each value is calculated by running that part of it.",
+    "explanation": "Precedence decides the grouping (* and / before + and -), then operands are evaluated left to right. Parentheses change the grouping. The numbered circles show the order in which operations finish.",
+    "experiment": [
+      "Compare `4 + 6 * 2` with `(4 + 6) * 2`.",
+      "Try `2 ** 3 ** 2`. Exponentiation groups from the right: is it 64 or 512?",
+      "Try `10 - 4 - 3`. Subtraction groups from the left."
+    ],
+    "prediction": {
+      "question": "What is 80 + 90 / 2?",
+      "options": [
+        "85",
+        "125",
+        "170",
+        "42.5"
+      ],
+      "answer": 1,
+      "explanation": "Division finishes first (45), then the addition (125)."
+    },
+    "presets": [
+      "4 + 6 * 2",
+      "(4 + 6) * 2",
+      "80 + 90 / 2",
+      "(80 + 90) / 2",
+      "2 ** 3 ** 2",
+      "10 - 4 - 3",
+      "17 % 5 + 1",
+      "25 * 2 + 40 * 1"
+    ]
+  },
+  {
+    "id": "object-003",
+    "module": "object-003",
+    "title": "String manipulation laboratory",
+    "slug": "003-string-manipulation-laboratory",
+    "lessons": [
+      "lesson-007"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Type a string, choose a method and see the exact value it returns, with every character's index drawn underneath.",
+    "explanation": "Strings are immutable: every method returns a new value and the original stays the same. Indexes start at 0, so the last character is at `length - 1`. Methods such as `slice` take a start index and an end index that is not included.",
+    "experiment": [
+      "Apply `.trim()` to `\"  Ada Lovelace  \"` and compare the length before and after.",
+      "Use `.slice(0, 3)` and then `.slice(-3)`. What does a negative index mean?",
+      "Use `.replace` and then `.replaceAll` on `\"banana\"` with `\"a\"`. How many letters change each time?"
+    ],
+    "prediction": {
+      "question": "What does `\"banana\".indexOf(\"n\")` return?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "-1"
+      ],
+      "answer": 1,
+      "explanation": "b is index 0, a is 1, and the first n is at index 2."
+    },
+    "text": "\"  Ada Lovelace  \"",
+    "presets": [
+      "\"  Ada Lovelace  \"",
+      "\"banana\"",
+      "\"SAVE10\"",
+      "\"red,green,blue\"",
+      "\"JavaScript\""
+    ]
+  },
+  {
+    "id": "object-006",
+    "module": "object-006",
+    "title": "Type conversion explorer",
+    "slug": "006-type-conversion-explorer",
+    "lessons": [
+      "lesson-010"
+    ],
+    "projects": [
+      "project-01"
+    ],
+    "intro": "Enter any value and compare every common conversion side by side: Number, parseInt, parseFloat, unary +, String, Boolean, and the implicit conversions done by + and *.",
+    "explanation": "Explicit conversions (`Number`, `String`, `Boolean`) say what you mean. Implicit ones happen inside operators: `+` prefers strings when either side is text, while `*`, `-` and `/` always convert to numbers. `parseInt` and `parseFloat` read digits from the start of text and stop at the first character that does not fit.",
+    "experiment": [
+      "Compare `\"42px\"` with Number and parseInt. Which one gives NaN?",
+      "Try `\"\"` and `\" 12 \"`. Why is Number(\"\") a trap for form validation?",
+      "Compare `[]` and `[5]`. What does each become as a number and as a boolean?"
+    ],
+    "prediction": {
+      "question": "What is `\"5\" * 1 + \"5\"`?",
+      "options": [
+        "10",
+        "\"55\"",
+        "NaN",
+        "\"10\""
+      ],
+      "answer": 1,
+      "explanation": "* converts \"5\" to 5, then + with a string joins: \"55\"."
+    },
+    "presets": [
+      "\"42px\"",
+      "\"3.75\"",
+      "\"\"",
+      "\" 12 \"",
+      "\"0\"",
+      "0",
+      "null",
+      "undefined",
+      "true",
+      "[]",
+      "[5]",
+      "NaN"
+    ]
+  },
+  {
+    "id": "object-007",
+    "module": "object-007",
+    "title": "Equality comparison laboratory",
+    "slug": "007-equality-comparison-laboratory",
+    "lessons": [
+      "lesson-011"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Enter two values and compare them with ===, ==, Object.is, !==, < and >, with the type of each side shown.",
+    "explanation": "`===` is true only when type and value match. `==` converts types first, which is why `0 == \"\"` is true. `Object.is` is like `===` except that it treats NaN as equal to itself and separates 0 from -0. Arrays and objects are compared by reference, so two arrays with the same contents are not equal.",
+    "experiment": [
+      "Compare `\"5\"` and `5`. Which operators disagree?",
+      "Compare `NaN` with `NaN`. Which operator says true?",
+      "Compare `\"10\"` and `\"9\"` with <. Why is the text result different from the numbers 10 and 9?"
+    ],
+    "prediction": {
+      "question": "What is `null == undefined`?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanation": "Loose equality treats null and undefined as equal to each other and to nothing else; === says false."
+    },
+    "pairs": [
+      [
+        "\"5\"",
+        "5"
+      ],
+      [
+        "0",
+        "\"\""
+      ],
+      [
+        "null",
+        "undefined"
+      ],
+      [
+        "NaN",
+        "NaN"
+      ],
+      [
+        "[1]",
+        "[1]"
+      ],
+      [
+        "\"apple\"",
+        "\"Apple\""
+      ],
+      [
+        "\"10\"",
+        "\"9\""
+      ],
+      [
+        "0",
+        "-0"
+      ]
+    ]
+  },
+  {
+    "id": "object-008",
+    "module": "object-008",
+    "title": "Logical operator explorer",
+    "slug": "008-logical-operator-explorer",
+    "lessons": [
+      "lesson-012"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Choose two values and see what &&, ||, ?? and ! return, whether each value is truthy, and whether the right side was evaluated at all.",
+    "explanation": "`&&` and `||` return one of their operands, not always a boolean. `a || b` gives a when a is truthy, otherwise b. `a && b` gives a when a is falsy, otherwise b. `a ?? b` falls back to b only when a is null or undefined. When the left side decides the answer, the right side never runs: short-circuit evaluation.",
+    "experiment": [
+      "Try `\"\"` and `\"Guest\"`. Why is `||` a common way to give a default name?",
+      "Try `0` and `10`. Compare `||` with `??`. Which keeps 0?",
+      "Find a pair where all three operators skip the right side."
+    ],
+    "prediction": {
+      "question": "What is `0 ?? 5`?",
+      "options": [
+        "0",
+        "5",
+        "true",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanation": "?? only replaces null and undefined, and 0 is neither."
+    },
+    "pairs": [
+      [
+        "true",
+        "false"
+      ],
+      [
+        "\"\"",
+        "\"Guest\""
+      ],
+      [
+        "0",
+        "10"
+      ],
+      [
+        "null",
+        "\"default\""
+      ],
+      [
+        "\"Ada\"",
+        "\"Guest\""
+      ],
+      [
+        "undefined",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "object-009",
+    "module": "object-009",
+    "title": "Conditional decision tree",
+    "slug": "009-conditional-decision-tree",
+    "lessons": [
+      "lesson-013",
+      "lesson-015"
+    ],
+    "projects": [
+      "project-09",
+      "project-01"
+    ],
+    "intro": "Step through if, else if and else chains and see exactly which conditions are checked, which branch runs and which branches are skipped. Edit the input values and step again.",
+    "explanation": "JavaScript checks conditions from the top and runs the first branch whose condition is true; the rest of the chain is skipped. Order matters: put the most specific or highest band first. The highlighted line shows the next statement, so you can see conditions that are never reached.",
+    "experiment": [
+      "In the shipping program, change `total` to 120, then 20. Which line runs each time?",
+      "Swap the order of the two `else if` conditions and predict what breaks.",
+      "In the nested program, change `isMember` to false and step through again."
+    ],
+    "prediction": {
+      "question": "With score = 85 and the chain `>= 90`, `>= 80`, `>= 70`, which grade is printed?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "All three"
+      ],
+      "answer": 1,
+      "explanation": "The first true condition is score >= 80; the chain stops there."
+    },
+    "programs": [
+      {
+        "label": "Shipping bands",
+        "code": "const total = 65;\nlet shipping;\nif (total >= 100) {\n  shipping = 0;\n} else if (total >= 50) {\n  shipping = 4.99;\n} else {\n  shipping = 9.99;\n}\nconsole.log(\"Shipping:\", shipping);\n"
+      },
+      {
+        "label": "Grade chain",
+        "code": "const score = 85;\nlet grade = \"F\";\nif (score >= 90) grade = \"A\";\nelse if (score >= 80) grade = \"B\";\nelse if (score >= 70) grade = \"C\";\nconsole.log(score, \"→\", grade);\n"
+      },
+      {
+        "label": "Nested decision",
+        "code": "const isMember = true;\nconst total = 40;\nif (isMember) {\n  if (total >= 30) {\n    console.log(\"Free delivery\");\n  } else {\n    console.log(\"Member rate\");\n  }\n} else {\n  console.log(\"Standard rate\");\n}\n"
+      }
+    ]
+  },
+  {
+    "id": "object-010",
+    "module": "object-010",
+    "title": "Switch statement visualizer",
+    "slug": "010-switch-statement-visualizer",
+    "lessons": [
+      "lesson-014"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through switch statements and watch which case matches, where execution jumps, and how break stops it falling through into the next case.",
+    "explanation": "`switch` compares its value with each `case` using strict equality. Execution starts at the first matching case and continues downward until a `break` (or the end). Leaving out break makes the next case run too, which is occasionally useful for grouping cases and usually a bug.",
+    "experiment": [
+      "Change `day` to \"sat\" and step through. Which cases share code?",
+      "Delete one `break` in the plan program and predict the new output.",
+      "Set `plan` to \"gold\". Which branch runs?"
+    ],
+    "prediction": {
+      "question": "In a switch on \"pro\" where case \"pro\" has no break and is followed by case \"team\", what runs?",
+      "options": [
+        "Only the pro case",
+        "The pro case and the team case",
+        "Only the team case",
+        "default"
+      ],
+      "answer": 1,
+      "explanation": "Without break, execution falls through into the next case."
+    },
+    "programs": [
+      {
+        "label": "Plan prices",
+        "code": "const plan = \"pro\";\nlet price;\nswitch (plan) {\n  case \"free\":\n    price = 0;\n    break;\n  case \"pro\":\n    price = 12;\n    break;\n  case \"team\":\n    price = 30;\n    break;\n  default:\n    price = -1;\n}\nconsole.log(plan, price);\n"
+      },
+      {
+        "label": "Grouped cases",
+        "code": "const day = \"sun\";\nlet type;\nswitch (day) {\n  case \"sat\":\n  case \"sun\":\n    type = \"weekend\";\n    break;\n  default:\n    type = \"weekday\";\n}\nconsole.log(day, type);\n"
+      },
+      {
+        "label": "Missing break",
+        "code": "const level = 1;\nlet perks = [];\nswitch (level) {\n  case 1:\n    perks.push(\"newsletter\");\n  case 2:\n    perks.push(\"discount\");\n    break;\n  case 3:\n    perks.push(\"free delivery\");\n}\nconsole.log(perks.join(\", \"));\n"
+      }
+    ]
+  },
+  {
+    "id": "object-011",
+    "module": "object-011",
+    "title": "For-loop execution explorer",
+    "slug": "011-for-loop-execution-explorer",
+    "lessons": [
+      "lesson-016",
+      "lesson-018"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Set a for loop's start, comparison, limit and update, and see every check of the condition, how many times the body runs, and when the loop ends.",
+    "explanation": "A for loop checks its condition before every pass, so the condition is always checked once more than the body runs: the last check is the one that is false. If the update never moves the counter towards making the condition false, the loop never ends; the explorer stops after 200 passes and tells you.",
+    "experiment": [
+      "Change `<=` to `<`. How many times does the body run now?",
+      "Start at 10, compare with `>=`, limit 0 and update `i -= 2`.",
+      "Set the update to `i--` while counting up. What does the explorer report?"
+    ],
+    "prediction": {
+      "question": "How many times does `for (let i = 0; i < 4; i++)` run its body?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "Forever"
+      ],
+      "answer": 1,
+      "explanation": "i is 0, 1, 2 and 3; at 4 the condition is false."
+    },
+    "start": 1,
+    "op": "<=",
+    "end": 5,
+    "step": "i++"
+  },
+  {
+    "id": "object-012",
+    "module": "object-012",
+    "title": "While-loop visualizer",
+    "slug": "012-while-loop-visualizer",
+    "lessons": [
+      "lesson-017",
+      "lesson-018",
+      "lesson-020"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through while, do...while and loop-control programs and watch the condition and every variable change on each pass.",
+    "explanation": "A while loop checks its condition before every pass; do...while checks after, so its body always runs once. Each pass must change something the condition depends on. break leaves the loop at once and continue jumps to the next check. The algorithm program shows an accumulator, a counter and a maximum updating together.",
+    "experiment": [
+      "In Savings goal, change the deposit and predict the number of months before stepping.",
+      "In Skip and stop, follow where execution goes after `continue` and after `break`.",
+      "In Loop patterns, change one value to a negative number. Does the maximum still work?"
+    ],
+    "prediction": {
+      "question": "`let n = 5; do { n++; } while (n < 3);` What is n afterwards?",
+      "options": [
+        "5",
+        "6",
+        "3",
+        "It never ends"
+      ],
+      "answer": 1,
+      "explanation": "The body runs once before the condition is checked."
+    },
+    "programs": [
+      {
+        "label": "Savings goal",
+        "code": "let balance = 400;\nlet months = 0;\nwhile (balance < 1000) {\n  balance += 150;\n  months++;\n}\nconsole.log(months, balance);\n"
+      },
+      {
+        "label": "do...while",
+        "code": "let attempts = 0;\ndo {\n  attempts++;\n  console.log(\"attempt\", attempts);\n} while (attempts < 2);\n"
+      },
+      {
+        "label": "Skip and stop",
+        "code": "const orders = [20, -1, 35, 0, 50];\nlet total = 0;\nfor (const o of orders) {\n  if (o < 0) continue;\n  if (o === 0) break;\n  total += o;\n}\nconsole.log(\"total\", total);\n"
+      },
+      {
+        "label": "Loop patterns",
+        "code": "const sales = [220, 480, 150, 510];\nlet total = 0;\nlet big = 0;\nlet best = sales[0];\nfor (const s of sales) {\n  total += s;\n  if (s > 250) big++;\n  if (s > best) best = s;\n}\nconsole.log(total, big, best);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-013",
+    "module": "object-013",
+    "title": "Nested-loop pattern builder",
+    "slug": "013-nested-loop-pattern-builder",
+    "lessons": [
+      "lesson-019"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Choose a number of rows and columns and a pattern, and see the nested loop that draws it, its output, and how many times the inner body runs.",
+    "explanation": "The inner loop runs completely for every pass of the outer loop. With a fixed inner limit the inner body runs rows × columns times. When the inner limit depends on the outer counter, as in a triangle, each row has a different length.",
+    "experiment": [
+      "Choose Rectangle with 3 rows and 4 columns. Predict the inner count first.",
+      "Switch to Right triangle. Why is the column setting ignored?",
+      "Choose Checkerboard and explain the rule `(r + c) % 2`."
+    ],
+    "prediction": {
+      "question": "An outer loop runs 4 times and its inner loop 6 times. How many times does the inner body run?",
+      "options": [
+        "10",
+        "24",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "4 × 6 = 24."
+    },
+    "rows": 4,
+    "cols": 5,
+    "pattern": "triangle"
+  },
+  {
+    "id": "object-014",
+    "module": "object-014",
+    "title": "Function argument explorer",
+    "slug": "014-function-argument-explorer",
+    "lessons": [
+      "lesson-022",
+      "lesson-024"
+    ],
+    "projects": [
+      "project-01"
+    ],
+    "intro": "Write a parameter list and a call, and see which parameter receives each argument, which ones use a default, which are undefined and which extra arguments are ignored.",
+    "explanation": "Arguments fill parameters by position. Missing arguments are undefined, and a default parameter replaces undefined (but not null). Extra arguments have no name unless a rest parameter (`...rest`) collects them into an array.",
+    "experiment": [
+      "Choose Missing argument and then Default used. What changes?",
+      "Choose undefined vs null and explain why only one default applies.",
+      "Add a rest parameter to Extra arguments and call again."
+    ],
+    "prediction": {
+      "question": "`function f(a, b = 2) {}` is called as `f(1, null)`. What is b?",
+      "options": [
+        "2",
+        "null",
+        "undefined",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Defaults apply only for undefined; null is a real value."
+    }
+  },
+  {
+    "id": "object-015",
+    "module": "object-015",
+    "title": "Function return-value visualizer",
+    "slug": "015-function-return-value-visualizer",
+    "lessons": [
+      "lesson-021",
+      "lesson-023",
+      "lesson-025"
+    ],
+    "projects": [
+      "project-01"
+    ],
+    "intro": "Step into and out of function calls. The call stack shows which function is running, and each return value replaces the call that produced it.",
+    "explanation": "Calling a function pushes a frame on the call stack with its own parameters and local variables. `return` ends the function, removes its frame and hands its value back to the caller, where the call expression is replaced by that value. Composed calls such as `format(addTip(bill))` run from the inside out.",
+    "experiment": [
+      "In Return values, step until the stack shows `subtotal`. What are qty and price?",
+      "In Composition, predict the order in which the three functions finish.",
+      "In Print or return, compare the values of x and y at the end."
+    ],
+    "prediction": {
+      "question": "In `money(addTip(40, 25))`, which function finishes first?",
+      "options": [
+        "money",
+        "addTip",
+        "Both at once",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Arguments are evaluated before the call, so addTip runs and returns 50 before money starts."
+    },
+    "programs": [
+      {
+        "label": "Return values",
+        "code": "function subtotal(qty, price) {\n  const line = qty * price;\n  return line;\n}\nconst a = subtotal(2, 6);\nconst b = subtotal(1, 9);\nconsole.log(a + b);\n"
+      },
+      {
+        "label": "Composition",
+        "code": "const parse = (text) => Number(text);\nconst addTip = (bill, pct) => bill + bill * pct / 100;\nconst money = (n) => \"$\" + n.toFixed(2);\nconst shown = money(addTip(parse(\"40\"), 25));\nconsole.log(shown);\n"
+      },
+      {
+        "label": "Print or return",
+        "code": "function logDouble(n) {\n  console.log(n * 2);\n}\nfunction double(n) {\n  return n * 2;\n}\nconst x = logDouble(4);\nconst y = double(4);\nconsole.log(x, y);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-016",
+    "module": "object-016",
+    "title": "Array operation explorer",
+    "slug": "016-array-operation-explorer",
+    "lessons": [
+      "lesson-027",
+      "lesson-030"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Apply one array operation to an array and see what it returns, what the array looks like afterwards, and whether the original was changed.",
+    "explanation": "Some array methods change (mutate) the array they are called on: push, pop, shift, unshift, splice, sort and reverse. Others return something new and leave the original alone: slice, concat, map, filter and the newer toReversed and toSorted. Knowing which is which prevents a whole family of bugs where shared data changes unexpectedly.",
+    "experiment": [
+      "Apply `.push(\"kiwi\")`. Why is the returned value a number?",
+      "Compare `.slice(1, 3)` with `.splice(1, 1)`. Which one changed the array?",
+      "Apply `.reverse()` and then `.toReversed()` to the same starting array."
+    ],
+    "prediction": {
+      "question": "What does `[\"a\", \"b\"].push(\"c\")` return?",
+      "options": [
+        "[\"a\", \"b\", \"c\"]",
+        "3",
+        "\"c\"",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "push returns the new length; the array itself now holds three items."
+    },
+    "start": "[\"apple\", \"pear\", \"plum\"]",
+    "op": ".push(\"kiwi\")"
+  },
+  {
+    "id": "object-017",
+    "module": "object-017",
+    "title": "Array indexing visualizer",
+    "slug": "017-array-indexing-visualizer",
+    "lessons": [
+      "lesson-026"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "See every element of an array with its index, counted from the start and from the end, and check what an index expression reads.",
+    "explanation": "Indexes start at 0, so the last element is at `length - 1`. Reading an index that does not exist gives undefined rather than an error. Square brackets never count from the end: `arr[-1]` is undefined. Use `arr.at(-1)` for the last element.",
+    "experiment": [
+      "Pick index `-1`. Why do arr[-1] and arr.at(-1) differ?",
+      "Pick `arr.length`. What does that read, and why?",
+      "Add a fifth element and check the last index again."
+    ],
+    "prediction": {
+      "question": "For `const a = [\"x\", \"y\", \"z\"]`, what is `a[a.length - 1]`?",
+      "options": [
+        "\"x\"",
+        "\"y\"",
+        "\"z\"",
+        "undefined"
+      ],
+      "answer": 2,
+      "explanation": "length is 3, so the last index is 2."
+    },
+    "start": "[\"red\", \"green\", \"blue\", \"gold\"]",
+    "index": 1
+  },
+  {
+    "id": "object-018",
+    "module": "object-018",
+    "title": "Array sorting laboratory",
+    "slug": "018-array-sorting-laboratory",
+    "lessons": [
+      "lesson-028"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Sort numbers, strings and objects with and without a compare function, and see why the default sort surprises people.",
+    "explanation": "Without a compare function, sort converts every item to a string and compares the text, so 100 comes before 25. A compare function returns a negative number to put a first, a positive number to put b first, and 0 to keep their order. sort changes the array in place; copy it first with `[...arr]` or use `toSorted`.",
+    "experiment": [
+      "Sort `[10, 1, 25, 3, 100]` with the default. Explain the order.",
+      "Choose `(a, b) => b - a`. What changed?",
+      "Sort the product objects by price, then by name."
+    ],
+    "prediction": {
+      "question": "What does `[10, 9, 1].sort()` produce?",
+      "options": [
+        "[1, 9, 10]",
+        "[1, 10, 9]",
+        "[10, 9, 1]",
+        "[9, 10, 1]"
+      ],
+      "answer": 1,
+      "explanation": "As text, \"10\" comes before \"9\" because \"1\" < \"9\"."
+    },
+    "start": "[10, 1, 25, 3, 100]",
+    "compare": "(a, b) => a - b"
+  },
+  {
+    "id": "object-019",
+    "module": "object-019",
+    "title": "Array search explorer",
+    "slug": "019-array-search-explorer",
+    "lessons": [
+      "lesson-028",
+      "lesson-029"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Run every search method on the same array: indexOf, includes, find, findIndex, some, every and filter, side by side.",
+    "explanation": "indexOf and includes compare each item with the value using ===. find, findIndex, some, every and filter call your test function for each item instead, which is how you search objects by a property. find returns the first matching item, filter returns all of them, and some and every answer yes-or-no questions.",
+    "experiment": [
+      "Search for `\"Grace\"` in the lower-case names. Why is it not found?",
+      "In the product list, change the test to find the product named Lamp.",
+      "Find a test where some is true but every is false."
+    ],
+    "prediction": {
+      "question": "What does `[3, 8, 12].find((n) => n > 5)` return?",
+      "options": [
+        "8",
+        "[8, 12]",
+        "1",
+        "true"
+      ],
+      "answer": 0,
+      "explanation": "find returns the first item that passes the test."
+    },
+    "start": "[4, 18, 7, 22, 18]",
+    "value": "18",
+    "test": "(x) => x > 10"
+  },
+  {
+    "id": "object-020",
+    "module": "object-020",
+    "title": "Map transformation visualizer",
+    "slug": "020-map-transformation-visualizer",
+    "lessons": [
+      "lesson-031",
+      "lesson-032"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Watch every call of a callback: the item and index it received, and what it returned. Switch between map, filter, reduce and forEach to compare them on the same data.",
+    "explanation": "map calls your function once per item and collects each return value into a new array with the same length. forEach calls it too but throws the return values away and returns undefined. If the callback forgets to return, map fills the new array with undefined.",
+    "experiment": [
+      "Run the default map. Then change the callback to `(price) => price + 5` and predict the new array.",
+      "Change the callback to use a block body `{ price * 2 }` without return. What does map produce?",
+      "Switch to forEach. What does it return?"
+    ],
+    "prediction": {
+      "question": "What does `[1, 2, 3].map((n) => { n * 2; })` return?",
+      "options": [
+        "[2, 4, 6]",
+        "[undefined, undefined, undefined]",
+        "undefined",
+        "[1, 2, 3]"
+      ],
+      "answer": 1,
+      "explanation": "A block body needs return; without it each call returns undefined."
+    },
+    "mode": "map",
+    "start": "[12, 25, 8, 40]",
+    "fn": "(price) => price * 2",
+    "presets": [
+      {
+        "label": "Double prices",
+        "start": "[12, 25, 8, 40]",
+        "fn": "(price) => price * 2"
+      },
+      {
+        "label": "Names to badges",
+        "start": "[\"ada\", \"grace\"]",
+        "fn": "(name, i) => `${i + 1}. ${name.toUpperCase()}`"
+      },
+      {
+        "label": "Missing return",
+        "start": "[1, 2, 3]",
+        "fn": "(n) => { n * 2; }"
+      }
+    ]
+  },
+  {
+    "id": "object-021",
+    "module": "object-021",
+    "title": "Filter selection visualizer",
+    "slug": "021-filter-selection-visualizer",
+    "lessons": [
+      "lesson-033"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "See which items filter keeps and which it drops, with the value your callback returned for each one.",
+    "explanation": "filter keeps an item when the callback returns a truthy value and drops it otherwise. The kept items stay in their original order in a new array; the original is not changed. A callback that returns a non-boolean (like a string or a number) is treated as truthy or falsy.",
+    "experiment": [
+      "Change the limit from 20 to 10. Predict which items are kept first.",
+      "Use `(p) => p % 2` on whole numbers. Why does this keep the odd ones?",
+      "Try a callback that returns a string. What happens?"
+    ],
+    "prediction": {
+      "question": "What does `[0, 1, 2, \"\", \"a\"].filter((x) => x)` return?",
+      "options": [
+        "[0, 1, 2, \"\", \"a\"]",
+        "[1, 2, \"a\"]",
+        "[0, \"\"]",
+        "[]"
+      ],
+      "answer": 1,
+      "explanation": "0 and \"\" are falsy, so they are dropped."
+    },
+    "mode": "filter",
+    "start": "[12, 25, 8, 40]",
+    "fn": "(price) => price >= 20",
+    "presets": [
+      {
+        "label": "Prices over 20",
+        "start": "[12, 25, 8, 40]",
+        "fn": "(price) => price >= 20"
+      },
+      {
+        "label": "In-stock products",
+        "start": "[{ name: \"Mug\", stock: 3 }, { name: \"Lamp\", stock: 0 }]",
+        "fn": "(p) => p.stock > 0"
+      },
+      {
+        "label": "Truthy values",
+        "start": "[0, 1, 2, \"\", \"a\", null]",
+        "fn": "(x) => x"
+      }
+    ]
+  },
+  {
+    "id": "object-022",
+    "module": "object-022",
+    "title": "Reduce accumulator explorer",
+    "slug": "022-reduce-accumulator-explorer",
+    "lessons": [
+      "lesson-034"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Follow the accumulator through every call of reduce: what came in, which item was combined, and what was passed on.",
+    "explanation": "reduce calls your function with the accumulator (the result so far) and the next item, and whatever it returns becomes the accumulator for the next call. The initial value is the first accumulator. Without an initial value, reduce starts with the first item and skips calling the function for it, and an empty array then throws.",
+    "experiment": [
+      "Run the total with initial value 0, then clear the initial value. How many calls happen now?",
+      "Use `(max, p) => p > max ? p : max` to find the largest price.",
+      "Count words with an object accumulator: start `{}` and callback `(c, w) => ({ ...c, [w]: (c[w] ?? 0) + 1 })` on an array of words."
+    ],
+    "prediction": {
+      "question": "`[5, 10, 15].reduce((t, n) => t + n, 0)` calls the callback how many times?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Once per item when an initial value is given."
+    },
+    "mode": "reduce",
+    "start": "[12, 25, 8, 40]",
+    "fn": "(total, price) => total + price",
+    "init": "0",
+    "presets": [
+      {
+        "label": "Total",
+        "start": "[12, 25, 8, 40]",
+        "fn": "(total, price) => total + price",
+        "init": "0"
+      },
+      {
+        "label": "Largest",
+        "start": "[12, 25, 8, 40]",
+        "fn": "(max, p) => p > max ? p : max",
+        "init": "-Infinity"
+      },
+      {
+        "label": "Word count",
+        "start": "[\"tea\", \"cake\", \"tea\"]",
+        "fn": "(c, w) => ({ ...c, [w]: (c[w] ?? 0) + 1 })",
+        "init": "{}"
+      }
+    ]
+  },
+  {
+    "id": "object-023",
+    "module": "object-023",
+    "title": "Data pipeline builder",
+    "slug": "023-data-pipeline-builder",
+    "lessons": [
+      "lesson-035"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through chained array methods and watch the data change shape at each stage of a filter, map and reduce pipeline.",
+    "explanation": "A pipeline is a chain of small steps, each producing a new array (or a final value) for the next. Reading it top to bottom tells the story: select the rows you need, transform them, then combine them. Naming intermediate results makes long pipelines easier to debug.",
+    "experiment": [
+      "In Order report, step until `paid` has its value. How many orders are left?",
+      "In Named stages, change the minimum score and predict the final line.",
+      "In Top products, add a product and see where it lands."
+    ],
+    "prediction": {
+      "question": "In `[1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * 10)`, what is the result?",
+      "options": [
+        "[10, 30]",
+        "[20, 40]",
+        "[2, 4]",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "filter keeps 2 and 4; map multiplies each by 10."
+    },
+    "programs": [
+      {
+        "label": "Order report",
+        "code": "const orders = [\n  { id: 1, status: \"paid\", total: 30 },\n  { id: 2, status: \"refunded\", total: 12 },\n  { id: 3, status: \"paid\", total: 45 }\n];\nconst paid = orders.filter((o) => o.status === \"paid\");\nconst totals = paid.map((o) => o.total);\nconst revenue = totals.reduce((sum, t) => sum + t, 0);\nconsole.log(paid.length, totals, revenue);\n"
+      },
+      {
+        "label": "Named stages",
+        "code": "const scores = [{ name: \"Ada\", score: 91 }, { name: \"Alan\", score: 64 }, { name: \"Grace\", score: 78 }];\nconst min = 70;\nconst passed = scores.filter((s) => s.score >= min);\nconst names = passed.map((s) => s.name);\nconsole.log(names.join(\", \"));\n"
+      },
+      {
+        "label": "Top products",
+        "code": "const sales = [[\"Mug\", 12], [\"Lamp\", 30], [\"Pen\", 4]];\nconst ranked = [...sales].sort((a, b) => b[1] - a[1]);\nconst top = ranked.slice(0, 2).map(([name, n]) => `${name}: ${n}`);\nconsole.log(top);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-024",
+    "module": "object-024",
+    "title": "Object property inspector",
+    "slug": "024-object-property-inspector",
+    "lessons": [
+      "lesson-036",
+      "lesson-037"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Type an object and see every key, value and type, what Object.keys, values and entries return, and how a key lookup behaves.",
+    "explanation": "An object is a set of key-value properties. Object.keys, Object.values and Object.entries turn it into arrays you can loop over. Reading a missing key gives undefined. The `in` operator also finds inherited properties such as toString, so use Object.hasOwn when checking data.",
+    "experiment": [
+      "Look up `\"email\"`. What does reading a missing key give?",
+      "Look up `\"toString\"`. Why is `in` true but hasOwn false?",
+      "Inspect `{ 2: \"b\", 1: \"a\", z: \"last\" }`. What order are the keys in?"
+    ],
+    "prediction": {
+      "question": "What does `Object.keys({ a: 1, b: 2 })` return?",
+      "options": [
+        "[1, 2]",
+        "[\"a\", \"b\"]",
+        "[[\"a\", 1], [\"b\", 2]]",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "keys returns the property names as strings."
+    },
+    "start": "{ name: \"Ada\", plan: \"pro\", seats: 3, active: true, tags: [\"beta\"] }",
+    "key": "\"plan\""
+  },
+  {
+    "id": "object-025",
+    "module": "object-025",
+    "title": "Nested object explorer",
+    "slug": "025-nested-object-explorer",
+    "lessons": [
+      "lesson-038",
+      "lesson-040"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Follow a path through nested objects and arrays one step at a time, and see exactly where a plain chain would throw and what optional chaining returns.",
+    "explanation": "Each `.` or `[ ]` step reads one level deeper. If any step produces undefined or null, the next step throws a TypeError. Reading the path step by step shows which level is missing; the optional chain `?.` stops at that point and returns undefined.",
+    "experiment": [
+      "Follow `customer.phone.mobile`. Which step fails?",
+      "Follow `lines[3].name`. Why does it fail at name and not at [3]?",
+      "Add a phone object to the data so the path works."
+    ],
+    "prediction": {
+      "question": "For `const d = { a: {} }`, what does `d.a.b.c` do?",
+      "options": [
+        "Returns undefined",
+        "Throws a TypeError",
+        "Returns {}",
+        "Returns null"
+      ],
+      "answer": 1,
+      "explanation": "d.a.b is undefined, so reading .c from it throws."
+    },
+    "start": "{ id: 7, customer: { name: \"Ada\", address: { city: \"York\" } }, lines: [{ name: \"Mug\", qty: 2 }] }",
+    "path": "customer.address.city"
+  },
+  {
+    "id": "object-026",
+    "module": "object-026",
+    "title": "Reference versus value laboratory",
+    "slug": "026-reference-versus-value-laboratory",
+    "lessons": [
+      "lesson-039"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through assignments of numbers, objects and arrays and see which variables share one value and which have their own copy.",
+    "explanation": "Primitive values (numbers, strings, booleans) are copied when assigned. Objects and arrays are not: assigning one copies a reference, so both variables point to the same object and a change through one is visible through the other. === on objects compares references, not contents.",
+    "experiment": [
+      "In Primitives, step until both variables exist. Does changing b change a?",
+      "In Shared object, find the step where the original changes.",
+      "In Function argument, explain why the caller's array changed."
+    ],
+    "prediction": {
+      "question": "`const a = [1]; const b = a; b.push(2);` What is a?",
+      "options": [
+        "[1]",
+        "[1, 2]",
+        "[2]",
+        "An error"
+      ],
+      "answer": 1,
+      "explanation": "a and b refer to the same array."
+    },
+    "programs": [
+      {
+        "label": "Primitives",
+        "code": "let a = 10;\nlet b = a;\nb = b + 5;\nconsole.log(a, b);\n"
+      },
+      {
+        "label": "Shared object",
+        "code": "const original = { name: \"Plan A\", seats: 2 };\nconst alias = original;\nalias.seats = 5;\nconsole.log(original.seats, alias === original);\n"
+      },
+      {
+        "label": "Function argument",
+        "code": "function addItem(list, item) {\n  list.push(item);\n  return list.length;\n}\nconst cart = [\"tea\"];\nconst n = addItem(cart, \"cake\");\nconsole.log(cart, n);\n"
+      },
+      {
+        "label": "Same contents",
+        "code": "const x = { id: 1 };\nconst y = { id: 1 };\nconsole.log(x === y, x.id === y.id);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-027",
+    "module": "object-027",
+    "title": "Shallow versus deep copy explorer",
+    "slug": "027-shallow-versus-deep-copy-explorer",
+    "lessons": [
+      "lesson-039"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Compare spread copies with structuredClone and watch which nested values are still shared after copying.",
+    "explanation": "Spread (`{ ...obj }`, `[...arr]`) and Object.assign make shallow copies: a new outer object whose nested objects and arrays are still shared. structuredClone copies every level of plain data, so changes to the clone never reach the original.",
+    "experiment": [
+      "In Shallow copy, step until tags changes. Which object did it change?",
+      "In Deep copy, compare the final line with the shallow version.",
+      "In Copy one level, see how copying only the nested array fixes the problem."
+    ],
+    "prediction": {
+      "question": "After `const c = { ...o }`, is `c.list === o.list` true when o.list is an array?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if list is empty",
+        "It throws"
+      ],
+      "answer": 0,
+      "explanation": "Spread copies the reference to the nested array."
+    },
+    "programs": [
+      {
+        "label": "Shallow copy",
+        "code": "const original = { title: \"Report\", tags: [\"draft\"] };\nconst copy = { ...original };\ncopy.title = \"Final\";\ncopy.tags.push(\"urgent\");\nconsole.log(original.title, original.tags);\n"
+      },
+      {
+        "label": "Deep copy",
+        "code": "const original = { title: \"Report\", tags: [\"draft\"] };\nconst copy = structuredClone(original);\ncopy.tags.push(\"urgent\");\nconsole.log(original.tags, copy.tags);\n"
+      },
+      {
+        "label": "Copy one level",
+        "code": "const original = { title: \"Report\", tags: [\"draft\"] };\nconst copy = { ...original, tags: [...original.tags] };\ncopy.tags.push(\"urgent\");\nconsole.log(original.tags, copy.tags);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-028",
+    "module": "object-028",
+    "title": "Destructuring visualizer",
+    "slug": "028-destructuring-visualizer",
+    "lessons": [
+      "lesson-041"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through destructuring statements and watch each variable receive its value, its default or undefined.",
+    "explanation": "Object patterns match by name and array patterns match by position. A colon renames (`{ title: heading }`), and `=` supplies a default that is used only when the value is undefined. Parameter patterns work the same way at every call.",
+    "experiment": [
+      "In Objects, step past the destructuring line. Which variables appeared?",
+      "In Defaults, explain why one default was used and the other was not.",
+      "In Parameters, call describe with a different object."
+    ],
+    "prediction": {
+      "question": "`const [a, b = 5] = [1, null];` What is b?",
+      "options": [
+        "5",
+        "null",
+        "undefined",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Defaults apply only to undefined; null is kept."
+    },
+    "programs": [
+      {
+        "label": "Objects",
+        "code": "const user = { name: \"Ada\", city: \"London\", plan: \"pro\" };\nconst { name, plan: tier } = user;\nconsole.log(name, tier);\n"
+      },
+      {
+        "label": "Arrays",
+        "code": "const podium = [\"Grace\", \"Linus\", \"Ada\"];\nconst [gold, , bronze] = podium;\nlet x = 1, y = 2;\n[x, y] = [y, x];\nconsole.log(gold, bronze, x, y);\n"
+      },
+      {
+        "label": "Defaults",
+        "code": "const saved = { theme: undefined, size: null };\nconst { theme = \"light\", size = 16, lang = \"en\" } = saved;\nconsole.log(theme, size, lang);\n"
+      },
+      {
+        "label": "Parameters",
+        "code": "function describe({ name, price, currency = \"USD\" } = {}) {\n  return `${name}: ${price} ${currency}`;\n}\nconst a = describe({ name: \"Lamp\", price: 30 });\nconst b = describe({ name: \"Mug\", price: 8, currency: \"EUR\" });\nconsole.log(a, \"|\", b);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-029",
+    "module": "object-029",
+    "title": "Spread and rest explorer",
+    "slug": "029-spread-and-rest-explorer",
+    "lessons": [
+      "lesson-042"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through spreading arrays and objects into new ones and collecting the rest, and see which values are new and which are shared.",
+    "explanation": "Spread expands values into a new array, object or argument list; later object properties override earlier ones. Rest does the opposite on the receiving side, gathering remaining arguments, items or properties into an array or object. Both create new top-level containers, but nested values are shared.",
+    "experiment": [
+      "In Combine, step until basket exists. Was fruit changed?",
+      "In Override, swap the order of ...account and plan. Predict the result first.",
+      "In Rest, call total with five numbers."
+    ],
+    "prediction": {
+      "question": "`const { a, ...rest } = { a: 1, b: 2, c: 3 };` What is rest?",
+      "options": [
+        "{b: 2, c: 3}",
+        "[2, 3]",
+        "{a: 1}",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Object rest collects the remaining properties into a new object."
+    },
+    "programs": [
+      {
+        "label": "Combine",
+        "code": "const fruit = [\"apple\", \"pear\"];\nconst basket = [...fruit, \"bread\"];\nconsole.log(fruit.length, basket);\n"
+      },
+      {
+        "label": "Override",
+        "code": "const account = { name: \"Grace\", plan: \"free\" };\nconst upgraded = { ...account, plan: \"team\" };\nconsole.log(account.plan, upgraded.plan);\n"
+      },
+      {
+        "label": "Rest",
+        "code": "function total(label, ...amounts) {\n  let sum = 0;\n  for (const a of amounts) sum += a;\n  return `${label}: ${sum}`;\n}\nconst line = total(\"Lunch\", 4, 6, 2);\nconsole.log(line);\n"
+      },
+      {
+        "label": "Omit a field",
+        "code": "const user = { id: 3, name: \"Linus\", password: \"secret\" };\nconst { password, ...safe } = user;\nconsole.log(safe);\n"
+      }
+    ]
+  },
+  {
+    "id": "object-030",
+    "module": "object-030",
+    "title": "Optional chaining laboratory",
+    "slug": "030-optional-chaining-laboratory",
+    "lessons": [
+      "lesson-043",
+      "lesson-044"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Compare a plain property chain with an optional chain on data that may be missing, then compare ||, ?? and default parameters on 0, \"\", false, null and undefined.",
+    "explanation": "`?.` checks the value on its left and returns undefined instead of throwing when it is null or undefined. `??` falls back only for null and undefined, while `||` falls back for every falsy value, including 0 and \"\". A default parameter replaces only undefined.",
+    "experiment": [
+      "Choose `data.user.address.city`. Why does the plain chain throw?",
+      "Choose `data.tags[0]`. Why does nothing throw even though there is no tag?",
+      "Test the value `0` and then `null` in the fallback section."
+    ],
+    "prediction": {
+      "question": "What is `0 || 10` compared with `0 ?? 10`?",
+      "options": [
+        "10 and 10",
+        "0 and 0",
+        "10 and 0",
+        "0 and 10"
+      ],
+      "answer": 2,
+      "explanation": "|| replaces the falsy 0; ?? keeps it because it is not nullish."
+    },
+    "start": "{ user: { name: \"Ada\", address: null }, tags: [] }",
+    "chain": "data.user.address.city",
+    "fallback": "\"Unknown\"",
+    "value": "0"
+  },
+  {
+    "id": "object-031",
+    "module": "object-031",
+    "title": "Set operations explorer",
+    "slug": "031-set-operations-explorer",
+    "lessons": [
+      "lesson-045"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Turn two arrays into Sets and see duplicates disappear, plus their union, intersection, differences and subset check.",
+    "explanation": "A Set stores each value once, using === comparison (except that NaN equals NaN). Union, intersection and difference are built by spreading Sets into arrays and filtering with has(), which is fast even for large collections.",
+    "experiment": [
+      "Use the default arrays. Which value was a duplicate?",
+      "Choose `[1, \"1\", NaN, NaN]`. How many values does the Set keep?",
+      "Make B a subset of A and check the last row."
+    ],
+    "prediction": {
+      "question": "What is `new Set([1, 1, 2]).size`?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The duplicate 1 is stored once."
+    },
+    "a": "[\"js\", \"css\", \"html\", \"js\"]",
+    "b": "[\"js\", \"node\", \"css\"]"
+  },
+  {
+    "id": "object-032",
+    "module": "object-032",
+    "title": "Map collection visualizer",
+    "slug": "032-map-collection-visualizer",
+    "lessons": [
+      "lesson-045"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through building Maps for counting, grouping and lookups, and watch entries being added and updated.",
+    "explanation": "A Map stores key-value pairs with any type of key, remembers insertion order and knows its size. The counting pattern is `map.set(key, (map.get(key) ?? 0) + 1)`. Use get and set: bracket assignment creates ordinary properties that the Map does not see.",
+    "experiment": [
+      "In Word count, step until \"the\" reaches 2.",
+      "In Group by, add an item with a new category.",
+      "In Brackets trap, compare cart.size with the property that was created."
+    ],
+    "prediction": {
+      "question": "After `const m = new Map(); m.set(\"a\", 1); m.set(\"a\", 2);` what is m.size?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Setting an existing key replaces its value."
+    },
+    "programs": [
+      {
+        "label": "Word count",
+        "code": "const words = \"the cat and the hat\".split(\" \");\nconst counts = new Map();\nfor (const w of words) {\n  counts.set(w, (counts.get(w) ?? 0) + 1);\n}\nconsole.log(counts.get(\"the\"), counts.size);\n"
+      },
+      {
+        "label": "Group by",
+        "code": "const items = [{ name: \"Tea\", type: \"drink\" }, { name: \"Cake\", type: \"food\" }, { name: \"Juice\", type: \"drink\" }];\nconst groups = new Map();\nfor (const { name, type } of items) {\n  if (!groups.has(type)) groups.set(type, []);\n  groups.get(type).push(name);\n}\nconsole.log(groups.get(\"drink\"), groups.size);\n"
+      },
+      {
+        "label": "Brackets trap",
+        "code": "const cart = new Map();\ncart[\"mug\"] = 2;\ncart.set(\"lamp\", 1);\nconsole.log(cart.size, cart.get(\"mug\"), cart.get(\"lamp\"));\n"
+      }
+    ]
+  },
+  {
+    "id": "object-033",
+    "module": "object-033",
+    "title": "Scope chain explorer",
+    "slug": "033-scope-chain-explorer",
+    "lessons": [
+      "lesson-046",
+      "lesson-047",
+      "lesson-050"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through nested blocks, functions and calls, and watch which scope each variable lives in and how the call stack grows and shrinks.",
+    "explanation": "Every block and function call creates a scope. A name is looked up in the current scope first and then outward through the scopes the code is written inside: the scope chain. Calling a function pushes a frame on the call stack; returning removes it and the caller continues.",
+    "experiment": [
+      "In Block scope, step into the if block. Which variables are visible there?",
+      "In Lexical lookup, predict which label show prints before stepping.",
+      "In Call stack, step until three frames are on the stack."
+    ],
+    "prediction": {
+      "question": "A function defined at the top level reads `label`. A caller has its own local `label`. Which one does the function read?",
+      "options": [
+        "The caller's",
+        "The top-level one",
+        "Neither, it throws",
+        "Both"
+      ],
+      "answer": 1,
+      "explanation": "Scope is lexical: lookup follows where the function was written."
+    },
+    "programs": [
+      {
+        "label": "Block scope",
+        "code": "const app = \"Shop\";\nfunction checkout(total) {\n  if (total > 30) {\n    const message = \"Free delivery\";\n    console.log(app, total, message);\n  }\n  return total;\n}\ncheckout(40);\n"
+      },
+      {
+        "label": "Lexical lookup",
+        "code": "const label = \"outer\";\nfunction show() {\n  return label;\n}\nfunction run() {\n  const label = \"inside run\";\n  return show();\n}\nconsole.log(run());\n"
+      },
+      {
+        "label": "Call stack",
+        "code": "function c() {\n  return \"c done\";\n}\nfunction b() {\n  const r = c();\n  return r + \", b done\";\n}\nfunction a() {\n  const r = b();\n  return r + \", a done\";\n}\nconsole.log(a());\n"
+      }
+    ]
+  },
+  {
+    "id": "object-034",
+    "module": "object-034",
+    "title": "Closure visualizer",
+    "slug": "034-closure-visualizer",
+    "lessons": [
+      "lesson-048"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through creating counters and factories and watch each returned function keep its own variables alive after the outer function has returned.",
+    "explanation": "When a function is created inside another, it keeps access to the outer variables. Each call of the outer function creates a separate set of those variables, so two counters from the same factory count independently. With var in a loop all callbacks share one variable; let gives each iteration its own.",
+    "experiment": [
+      "In Two counters, step until likes has been called twice. What is views' count?",
+      "In Factory, make a third discount and predict its result.",
+      "In Loop trap, compare the var and let results."
+    ],
+    "prediction": {
+      "question": "`function mk() { let n = 0; return () => ++n; } const f = mk(); f(); f();` What does the next f() return?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "f keeps its own n, which is now 2, so the next call returns 3."
+    },
+    "programs": [
+      {
+        "label": "Two counters",
+        "code": "function makeCounter() {\n  let count = 0;\n  return () => {\n    count += 1;\n    return count;\n  };\n}\nconst likes = makeCounter();\nconst views = makeCounter();\nlikes();\nlikes();\nconst v = views();\nconsole.log(likes(), v);\n"
+      },
+      {
+        "label": "Factory",
+        "code": "function makeDiscount(percent) {\n  return (price) => price - (price * percent) / 100;\n}\nconst tenOff = makeDiscount(10);\nconst halfOff = makeDiscount(50);\nconsole.log(tenOff(80), halfOff(80));\n"
+      },
+      {
+        "label": "Loop trap",
+        "code": "const withVar = [];\nfor (var i = 0; i < 3; i++) withVar.push(() => i);\nconst withLet = [];\nfor (let j = 0; j < 3; j++) withLet.push(() => j);\nconsole.log(withVar[0](), withLet[0]());\n"
+      }
+    ]
+  },
+  {
+    "id": "object-035",
+    "module": "object-035",
+    "title": "Hoisting and temporal dead zone explorer",
+    "slug": "035-hoisting-and-temporal-dead-zone-explorer",
+    "lessons": [
+      "lesson-049"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Step through programs that use names before their declarations and see which work, which give undefined and which throw.",
+    "explanation": "Before a scope runs, its declarations are registered. Function declarations are ready immediately, var variables start as undefined, and let, const and class are in the temporal dead zone until their line runs, so touching them early throws a ReferenceError.",
+    "experiment": [
+      "In Function declaration, notice the call works before the function's line.",
+      "In var, step until stock changes from undefined to 12.",
+      "In TDZ, read the error message after the first step."
+    ],
+    "prediction": {
+      "question": "`console.log(a); var a = 1;` prints what?",
+      "options": [
+        "1",
+        "undefined",
+        "A ReferenceError",
+        "null"
+      ],
+      "answer": 1,
+      "explanation": "var is hoisted and starts as undefined."
+    },
+    "programs": [
+      {
+        "label": "Function declaration",
+        "code": "const price = formatPrice(4.5);\nfunction formatPrice(n) {\n  return \"$\" + n.toFixed(2);\n}\nconsole.log(price);\n"
+      },
+      {
+        "label": "var",
+        "code": "console.log(stock);\nvar stock = 12;\nconsole.log(stock);\n"
+      },
+      {
+        "label": "TDZ",
+        "code": "let message;\ntry {\n  message = discount;\n} catch (e) {\n  message = e.name;\n}\nconst discount = 0.1;\nconsole.log(message, discount);\n"
+      },
+      {
+        "label": "TDZ is about time",
+        "code": "function showLimit() {\n  return \"Limit: \" + limit;\n}\nconst limit = 5;\nconsole.log(showLimit());\n"
+      }
+    ]
+  },
+  {
+    "id": "object-036",
+    "module": "object-036",
+    "title": "DOM tree inspector",
+    "slug": "036-dom-tree-inspector",
+    "lessons": [
+      "lesson-051"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Type HTML and see the tree of nodes the browser builds from it: elements with their attributes, text nodes, and how many children each element has.",
+    "explanation": "The browser turns HTML into the DOM, a tree of objects. Every tag becomes an element node, and the text between tags, including line breaks and indentation, becomes text nodes. Properties such as children skip text nodes, while childNodes includes them. The browser also repairs invalid markup, so the tree can differ from what you typed. This inspector parses your HTML with DOMParser, which builds the tree without running any scripts.",
+    "experiment": [
+      "Tick \"Show whitespace-only text nodes\" for the List sample. Where do the extra nodes come from?",
+      "Open the Paragraph sample. How many child nodes does the p have, and how many element children?",
+      "Load Broken markup and compare the tree with the HTML. What did the browser fix?"
+    ],
+    "prediction": {
+      "question": "`<p>Hi <b>there</b></p>`: how many child nodes does the p have?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "A text node \"Hi \" and the b element. children.length would be 1."
+    }
+  },
+  {
+    "id": "object-037",
+    "module": "object-037",
+    "title": "CSS selector explorer",
+    "slug": "037-css-selector-explorer",
+    "lessons": [
+      "lesson-052"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Type a CSS selector and see exactly which elements querySelectorAll finds, in document order, and what querySelector would return.",
+    "explanation": "querySelector and querySelectorAll take the same selectors as CSS: tag names, .classes, #ids, [attributes], combinators such as a space (descendant) and > (child), and pseudo-classes such as :first-child, :not() and :disabled. querySelector returns the first match or null; querySelectorAll returns a static NodeList of every match. An invalid selector throws a SyntaxError.",
+    "experiment": [
+      "Try `.item` and then `.item.sale`. Why does adding a class make the match narrower?",
+      "Compare `#shop .price` with `ul > li`. What does each combinator mean?",
+      "Pick `li[`. What happens with an invalid selector?"
+    ],
+    "prediction": {
+      "question": "What does `document.querySelector(\".missing\")` return when nothing matches?",
+      "options": [
+        "undefined",
+        "null",
+        "An empty NodeList",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanation": "querySelector returns null; querySelectorAll would return an empty NodeList."
+    }
+  },
+  {
+    "id": "object-038",
+    "module": "object-038",
+    "title": "Element creation laboratory",
+    "slug": "038-element-creation-laboratory",
+    "lessons": [
+      "lesson-054"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Create, insert, move and remove elements in a live preview and watch the page and the console change together.",
+    "explanation": "createElement makes a new element that is not yet in the page. append, prepend, before and after insert it; inserting an element that is already in the page moves it rather than copying it. remove takes an element out, and replaceChildren swaps all of a parent's children in one step. Building elements and setting textContent is the safe way to show user data.",
+    "experiment": [
+      "In Build a list, add a fourth item to the data array and run again.",
+      "In Moving, predict which list holds Milk after the append.",
+      "In Replace, call render twice. Why are there no duplicates?"
+    ],
+    "prediction": {
+      "question": "An element already in list A is appended to list B. Where is it now?",
+      "options": [
+        "In both lists",
+        "Only in list B",
+        "Only in list A",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanation": "Appending an element that is already in the document moves it."
+    },
+    "programs": [
+      {
+        "label": "Build a list",
+        "html": "<ul id=\"list\"></ul>\n",
+        "js": "const items = [\"Tea\", \"Mug\", \"Spoon\"];\nconst list = document.querySelector(\"#list\");\nfor (const text of items) {\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  list.append(li);\n}\nconsole.log(list.children.length + \" items created\");\n",
+        "note": "Each li is created, filled with textContent, then appended."
+      },
+      {
+        "label": "Moving",
+        "html": "<h3>Shopping</h3><ul id=\"todo\"><li id=\"milk\">Milk</li><li>Bread</li></ul><h3>Done</h3><ul id=\"done\"></ul>\n",
+        "js": "const milk = document.querySelector(\"#milk\");\ndocument.querySelector(\"#done\").append(milk);\nconsole.log(\"todo:\", document.querySelector(\"#todo\").children.length);\nconsole.log(\"done:\", document.querySelector(\"#done\").textContent);\n",
+        "note": "append moves an element that is already in the page."
+      },
+      {
+        "label": "Replace and remove",
+        "html": "<ul id=\"list\"><li>old 1</li><li>old 2</li></ul><button id=\"clear\" type=\"button\">Remove first</button>\n",
+        "js": "const list = document.querySelector(\"#list\");\nfunction render(names) {\n  list.replaceChildren(...names.map((n) => Object.assign(document.createElement(\"li\"), { textContent: n })));\n}\nrender([\"Ada\", \"Lin\"]);\nrender([\"Ada\", \"Lin\", \"Sam\"]);\ndocument.querySelector(\"#clear\").addEventListener(\"click\", () => list.firstElementChild?.remove());\nconsole.log(list.children.length, \"items. Click Remove first in the preview.\");\n",
+        "note": "replaceChildren swaps everything at once; remove takes one element out."
+      }
+    ]
+  },
+  {
+    "id": "object-039",
+    "module": "object-039",
+    "title": "DOM update visualizer",
+    "slug": "039-dom-update-visualizer",
+    "lessons": [
+      "lesson-053",
+      "lesson-055"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Change text, HTML, classes, attributes and styles on a live preview and compare what each kind of update does.",
+    "explanation": "textContent sets plain text and is safe for any data. innerHTML parses its string as HTML, which is powerful but dangerous with user input. classList adds, removes and toggles classes that CSS styles; setAttribute and getAttribute work with any attribute, including aria-* and data-*. Inline styles through element.style are best kept for values that are calculated at run time.",
+    "experiment": [
+      "In textContent vs innerHTML, compare the two paragraphs. Which one created a b element?",
+      "In Classes, run toggle twice. What is the final class list?",
+      "In Attributes, find the attribute that screen readers use."
+    ],
+    "prediction": {
+      "question": "What does `el.textContent = \"<b>Hi</b>\"` display?",
+      "options": [
+        "Hi in bold",
+        "<b>Hi</b> as text",
+        "Nothing",
+        "An error"
+      ],
+      "answer": 1,
+      "explanation": "textContent never parses HTML, so the tags are shown as text."
+    },
+    "programs": [
+      {
+        "label": "textContent vs innerHTML",
+        "html": "<p id=\"a\"></p><p id=\"b\"></p>\n",
+        "js": "const text = \"Price: <b>$35</b>\";\ndocument.querySelector(\"#a\").textContent = text;\ndocument.querySelector(\"#b\").innerHTML = text;\nconsole.log(\"b elements in #a:\", document.querySelectorAll(\"#a b\").length);\nconsole.log(\"b elements in #b:\", document.querySelectorAll(\"#b b\").length);\n",
+        "note": "Only innerHTML turns the string into elements. Use textContent for data."
+      },
+      {
+        "label": "Classes",
+        "html": "<p id=\"msg\" class=\"note\">Saved</p>\n",
+        "js": "const msg = document.querySelector(\"#msg\");\nmsg.classList.add(\"success\");\nmsg.classList.toggle(\"hidden\");\nmsg.classList.toggle(\"hidden\");\nconsole.log(msg.className, msg.classList.contains(\"success\"));\n",
+        "note": "classList changes one class at a time without touching the others.",
+        "css": ".success { color: seagreen; font-weight: bold; }\n.hidden { display: none; }"
+      },
+      {
+        "label": "Attributes",
+        "html": "<button id=\"save\" type=\"button\">Save</button>\n",
+        "js": "const save = document.querySelector(\"#save\");\nsave.disabled = true;\nsave.setAttribute(\"aria-label\", \"Save draft\");\nsave.dataset.state = \"busy\";\nconsole.log(save.hasAttribute(\"disabled\"), save.getAttribute(\"aria-label\"), save.outerHTML);\n",
+        "note": "Properties like disabled reflect attributes; dataset maps to data-* attributes."
+      }
+    ]
+  },
+  {
+    "id": "object-040",
+    "module": "object-040",
+    "title": "Event listener laboratory",
+    "slug": "040-event-listener-laboratory",
+    "lessons": [
+      "lesson-056",
+      "lesson-057"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Attach, trigger and remove listeners on a live preview, and read the event object that each listener receives.",
+    "explanation": "addEventListener registers a function that runs every time the event happens. Several listeners can share an event and run in the order they were added. Each listener receives an event object with the type, the target where the event started, the currentTarget whose listener is running, key and modifier details, and preventDefault for cancelling the browser's own action.",
+    "experiment": [
+      "In Listeners, click the button in the preview a few times and watch the console.",
+      "In Event object, click the icon inside the button. Why do target and currentTarget differ?",
+      "In Keyboard, click into the field and press Enter, Escape and Ctrl+S."
+    ],
+    "prediction": {
+      "question": "A listener is added twice with the same function. How many times does it run per click?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanation": "The same function and event type are registered only once."
+    },
+    "programs": [
+      {
+        "label": "Listeners",
+        "html": "<button id=\"go\" type=\"button\">Click me</button> <span id=\"n\">0</span>\n",
+        "js": "let clicks = 0;\nconst go = document.querySelector(\"#go\");\nfunction count() {\n  clicks++;\n  document.querySelector(\"#n\").textContent = clicks;\n}\ngo.addEventListener(\"click\", count);\ngo.addEventListener(\"click\", () => console.log(\"click number\", clicks));\ngo.click();\nconsole.log(\"Now click the button in the preview.\");\n",
+        "note": "Two listeners run for each click, in the order they were added."
+      },
+      {
+        "label": "Event object",
+        "html": "<button id=\"buy\" type=\"button\"><span class=\"icon\">🛒</span> Buy</button>\n",
+        "js": "document.querySelector(\"#buy\").addEventListener(\"click\", (event) => {\n  console.log(\"type:\", event.type, \"| target:\", event.target.tagName, \"| currentTarget:\", event.currentTarget.tagName);\n});\ndocument.querySelector(\".icon\").click();\nconsole.log(\"Click the icon and the text in the preview and compare.\");\n",
+        "note": "target is where the click started; currentTarget is the element with the listener."
+      },
+      {
+        "label": "Keyboard",
+        "html": "<input id=\"field\" placeholder=\"Click here, then press keys\" size=\"32\">\n",
+        "js": "const field = document.querySelector(\"#field\");\nfield.addEventListener(\"keydown\", (event) => {\n  if ((event.ctrlKey || event.metaKey) && event.key === \"s\") {\n    event.preventDefault();\n    console.log(\"Saved:\", field.value);\n  } else if (event.key === \"Enter\" || event.key === \"Escape\") {\n    console.log(\"key:\", event.key);\n  }\n});\nfield.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Enter\" }));\n",
+        "note": "event.key names the key; modifier flags such as ctrlKey build shortcuts."
+      }
+    ]
+  },
+  {
+    "id": "object-041",
+    "module": "object-041",
+    "title": "Event propagation visualizer",
+    "slug": "041-event-propagation-visualizer",
+    "lessons": [
+      "lesson-058"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Click nested boxes and watch an event travel down in the capture phase, reach its target and bubble back up, with stopPropagation available at any step.",
+    "explanation": "An event starts at the window, travels down through each ancestor (capture phase), reaches the target, and then travels back up (bubble phase). Listeners added with { capture: true } run on the way down; ordinary listeners run on the way up. stopPropagation stops the journey; it does not cancel the default action. Some events, such as focus, do not bubble.",
+    "experiment": [
+      "In Phases, click the innermost box in the preview. Count the capture and bubble lines.",
+      "In stopPropagation, click the inner button and then the outer box.",
+      "In Not every event bubbles, compare focus with focusin."
+    ],
+    "prediction": {
+      "question": "A click on a button inside a div: which ordinary (bubble) listener runs first?",
+      "options": [
+        "The div's",
+        "The button's",
+        "The document's",
+        "They run at the same time"
+      ],
+      "answer": 1,
+      "explanation": "Bubbling goes from the target outwards."
+    },
+    "programs": [
+      {
+        "label": "Phases",
+        "html": "<div id=\"outer\" class=\"box\">outer<div id=\"middle\" class=\"box\">middle<button id=\"inner\" type=\"button\">inner</button></div></div>\n",
+        "js": "for (const id of [\"outer\", \"middle\", \"inner\"]) {\n  const el = document.getElementById(id);\n  el.addEventListener(\"click\", (e) => console.log(\"capture\", id, \"phase\", e.eventPhase), { capture: true });\n  el.addEventListener(\"click\", (e) => console.log(\"bubble \", id, \"phase\", e.eventPhase));\n}\ndocument.getElementById(\"inner\").click();\n",
+        "note": "Phase 1 is capture, 2 is at the target, 3 is bubble.",
+        "css": ".box { border: 2px solid #8899aa; padding: 10px; margin: 6px; border-radius: 6px; }"
+      },
+      {
+        "label": "stopPropagation",
+        "html": "<div id=\"row\" class=\"box\">Row (opens)<button id=\"del\" type=\"button\">Delete</button></div>\n",
+        "js": "document.getElementById(\"row\").addEventListener(\"click\", () => console.log(\"row: open details\"));\ndocument.getElementById(\"del\").addEventListener(\"click\", (e) => {\n  e.stopPropagation();\n  console.log(\"delete only\");\n});\ndocument.getElementById(\"del\").click();\nconsole.log(\"Now click the row's text in the preview.\");\n",
+        "note": "stopPropagation keeps the click from reaching the row.",
+        "css": ".box { border: 2px solid #8899aa; padding: 10px; border-radius: 6px; }"
+      },
+      {
+        "label": "Not every event bubbles",
+        "html": "<form id=\"f\"><input id=\"email\" placeholder=\"email\"></form>\n",
+        "js": "const form = document.getElementById(\"f\");\nform.addEventListener(\"focus\", () => console.log(\"form heard focus\"));\nform.addEventListener(\"focusin\", () => console.log(\"form heard focusin\"));\ndocument.getElementById(\"email\").focus();\nconsole.log(\"focus does not bubble; focusin does.\");\n",
+        "note": "Use focusin and focusout when a parent needs to hear focus changes."
+      }
+    ]
+  },
+  {
+    "id": "object-042",
+    "module": "object-042",
+    "title": "Event delegation explorer",
+    "slug": "042-event-delegation-explorer",
+    "lessons": [
+      "lesson-059"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Click items, icons inside items and rows added later, and see how one listener on the parent finds the right element with closest.",
+    "explanation": "With event delegation, one listener on a parent handles events for all of its children, including children added later, because events bubble up to the parent. Inside the listener, event.target is the innermost element clicked, and event.target.closest(selector) climbs to the element you care about. data- attributes carry the ids and actions the handler needs.",
+    "experiment": [
+      "In Delegated list, click an item's text and its badge. Does the handler find the same li?",
+      "Click Add row, then click the new row.",
+      "In Actions, use + and Remove and watch the cart object."
+    ],
+    "prediction": {
+      "question": "Why does a delegated listener work for rows added later?",
+      "options": [
+        "The browser copies listeners",
+        "The listener is on the parent, which receives the bubbled event",
+        "New rows inherit onclick",
+        "It does not work"
+      ],
+      "answer": 1,
+      "explanation": "The parent existed all along; the new row's click bubbles up to it."
+    },
+    "programs": [
+      {
+        "label": "Delegated list",
+        "html": "<ul id=\"list\"><li data-id=\"1\">Welcome <span class=\"badge\">new</span></li><li data-id=\"2\">Invoice</li></ul><button id=\"add\" type=\"button\">Add row</button>\n",
+        "js": "const list = document.querySelector(\"#list\");\nlist.addEventListener(\"click\", (event) => {\n  const item = event.target.closest(\"li\");\n  if (!item) return;\n  console.log(\"clicked item\", item.dataset.id, \"(target was\", event.target.tagName + \")\");\n});\ndocument.querySelector(\"#add\").addEventListener(\"click\", () => {\n  const li = document.createElement(\"li\");\n  li.dataset.id = String(list.children.length + 1);\n  li.textContent = \"Row \" + li.dataset.id;\n  list.append(li);\n});\nlist.querySelector(\".badge\").click();\n",
+        "note": "One listener on the ul handles every li, now and later.",
+        "css": ".badge { background: #dde; padding: 0 6px; border-radius: 8px; }"
+      },
+      {
+        "label": "Actions",
+        "html": "<ul id=\"cart\"><li data-id=\"lamp\">Lamp <button type=\"button\" data-action=\"inc\">+</button> <button type=\"button\" data-action=\"remove\">Remove</button></li><li data-id=\"mug\">Mug <button type=\"button\" data-action=\"inc\">+</button> <button type=\"button\" data-action=\"remove\">Remove</button></li></ul>\n",
+        "js": "const qty = { lamp: 1, mug: 1 };\nconst actions = {\n  inc: (id) => { qty[id]++; },\n  remove: (id, li) => { delete qty[id]; li.remove(); }\n};\ndocument.querySelector(\"#cart\").addEventListener(\"click\", (event) => {\n  const button = event.target.closest(\"[data-action]\");\n  if (!button) return;\n  const li = button.closest(\"li\");\n  actions[button.dataset.action](li.dataset.id, li);\n  console.log(JSON.stringify(qty));\n});\ndocument.querySelector('[data-action=\"inc\"]').click();\n",
+        "note": "data-action routes each button to a function in one handler."
+      }
+    ]
+  },
+  {
+    "id": "object-043",
+    "module": "object-043",
+    "title": "Form data inspector",
+    "slug": "043-form-data-inspector",
+    "lessons": [
+      "lesson-061",
+      "lesson-062"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Fill in a live form and see each control's value and checked state, the FormData it produces, and the order of input, change and submit events.",
+    "explanation": "Every form control has a string value. Checkboxes and radios also have checked. FormData collects every named, enabled control, but leaves out unchecked checkboxes and disabled fields, and keeps repeated names as separate entries that getAll returns together. input fires on every edit, change when an edit is committed, and submit on the form, where preventDefault stops the page from reloading.",
+    "experiment": [
+      "Change the form in the preview and press Show data. Which fields are missing from FormData?",
+      "Tick two topics and compare getAll with Object.fromEntries.",
+      "In Event timeline, type in the field, leave it, then submit."
+    ],
+    "prediction": {
+      "question": "An unchecked checkbox named terms: what does `new FormData(form).has(\"terms\")` return?",
+      "options": [
+        "true",
+        "false",
+        "null",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanation": "Unchecked checkboxes are not included in FormData."
+    },
+    "programs": [
+      {
+        "label": "Show data",
+        "html": "<form id=\"f\"><label>Name <input name=\"name\" value=\"Ada\"></label><br><label>Qty <input name=\"qty\" type=\"number\" value=\"2\"></label><br><label><input type=\"checkbox\" name=\"topic\" value=\"css\" checked> CSS</label> <label><input type=\"checkbox\" name=\"topic\" value=\"js\"> JS</label><br><label><input type=\"checkbox\" name=\"terms\"> I agree</label><br><button>Show data</button></form>\n",
+        "js": "const form = document.querySelector(\"#f\");\nfunction show() {\n  const data = new FormData(form);\n  console.log(\"entries:\", JSON.stringify([...data]));\n  console.log(\"getAll(topic):\", JSON.stringify(data.getAll(\"topic\")), \"| fromEntries:\", JSON.stringify(Object.fromEntries(data)));\n  console.log(\"qty is a\", typeof data.get(\"qty\"), \"| terms included:\", data.has(\"terms\"));\n}\nform.addEventListener(\"submit\", (e) => { e.preventDefault(); show(); });\nshow();\n",
+        "note": "Edit the form in the preview and press Show data again."
+      },
+      {
+        "label": "Event timeline",
+        "html": "<form id=\"f\"><input name=\"city\" placeholder=\"Type a city\"> <button>Submit</button></form>\n",
+        "js": "const form = document.querySelector(\"#f\");\nconst city = form.elements.city;\ncity.addEventListener(\"input\", () => console.log(\"input  ->\", JSON.stringify(city.value)));\ncity.addEventListener(\"change\", () => console.log(\"change ->\", JSON.stringify(city.value)));\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  console.log(\"submit -> searching for\", city.value);\n});\nconsole.log(\"Type in the field, click elsewhere, then press Enter.\");\n",
+        "note": "input fires per edit, change when committed, submit on the form."
+      }
+    ]
+  },
+  {
+    "id": "object-044",
+    "module": "object-044",
+    "title": "Input validation laboratory",
+    "slug": "044-input-validation-laboratory",
+    "lessons": [
+      "lesson-063",
+      "lesson-064"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Change a field's constraints and value and see every validity flag, checkValidity, custom messages and the :invalid styling update.",
+    "explanation": "HTML attributes such as required, type, min, max, minlength and pattern describe rules the browser checks. field.validity reports which rule failed with flags such as valueMissing, typeMismatch, rangeOverflow and patternMismatch, and checkValidity returns the overall result. setCustomValidity adds your own rules and must be cleared with an empty string once the value is fine.",
+    "experiment": [
+      "In Validity flags, type values into the field in the preview and press Check.",
+      "In Custom rule, type a password that is long enough but has no digit.",
+      "In Form submission, press Join with empty fields. Which events fire?"
+    ],
+    "prediction": {
+      "question": "A field has min=\"1\" and the value \"0\". Which flag is true?",
+      "options": [
+        "valueMissing",
+        "rangeUnderflow",
+        "rangeOverflow",
+        "typeMismatch"
+      ],
+      "answer": 1,
+      "explanation": "The value is below min."
+    },
+    "programs": [
+      {
+        "label": "Validity flags",
+        "html": "<label>Age <input id=\"age\" type=\"number\" min=\"18\" max=\"120\" required></label> <button id=\"check\" type=\"button\">Check</button>\n",
+        "js": "const age = document.querySelector(\"#age\");\nfunction check() {\n  const v = age.validity;\n  const failed = [\"valueMissing\", \"rangeUnderflow\", \"rangeOverflow\", \"badInput\", \"stepMismatch\"].filter((k) => v[k]);\n  console.log(JSON.stringify(age.value), \"valid:\", v.valid, failed.length ? \"| failed: \" + failed.join(\", \") : \"\");\n}\ndocument.querySelector(\"#check\").addEventListener(\"click\", check);\nfor (const value of [\"\", \"12\", \"200\", \"30\"]) { age.value = value; check(); }\n",
+        "note": "Type your own values in the preview and press Check.",
+        "css": "input:invalid { outline: 2px solid crimson; }"
+      },
+      {
+        "label": "Custom rule",
+        "html": "<label>Password <input id=\"pw\" type=\"password\"></label><p id=\"msg\" aria-live=\"polite\"></p>\n",
+        "js": "const pw = document.querySelector(\"#pw\");\nconst rule = (v) => v.length < 10 ? \"At least 10 characters\" : !/\\d/.test(v) ? \"Add a number\" : \"\";\npw.addEventListener(\"input\", () => {\n  pw.setCustomValidity(rule(pw.value));\n  document.querySelector(\"#msg\").textContent = pw.validationMessage || \"Looks good\";\n});\nfor (const v of [\"short\", \"longenoughpw\", \"longenough12\"]) {\n  pw.value = v;\n  pw.dispatchEvent(new Event(\"input\"));\n  console.log(v, \"->\", pw.checkValidity() ? \"valid\" : rule(v));\n}\n",
+        "note": "setCustomValidity(\"\") marks the field valid again."
+      },
+      {
+        "label": "Form submission",
+        "html": "<form id=\"f\"><input name=\"user\" required placeholder=\"user\"> <input name=\"email\" type=\"email\" required placeholder=\"email\"> <button>Join</button></form>\n",
+        "js": "const form = document.querySelector(\"#f\");\nform.addEventListener(\"invalid\", (e) => console.log(\"invalid:\", e.target.name), true);\nform.addEventListener(\"submit\", (e) => { e.preventDefault(); console.log(\"submit: all valid\"); });\nform.requestSubmit();\nconsole.log(\"Fill the fields in the preview and press Join.\");\n",
+        "note": "The browser blocks submit while any field is invalid."
+      }
+    ]
+  },
+  {
+    "id": "object-045",
+    "module": "object-045",
+    "title": "Application state visualizer",
+    "slug": "045-application-state-visualizer",
+    "lessons": [
+      "lesson-066",
+      "lesson-071"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Dispatch actions on a small cart and watch the state object change step by step, with derived values recomputed beside it.",
+    "explanation": "Application state is the data that decides what the app shows. Keeping it in one object, changing it only through named update functions, and computing derived values such as totals instead of storing them keeps every part of the interface consistent. A store notifies subscribers after each change so the views can re-render.",
+    "experiment": [
+      "Click the buttons in the preview and watch each logged state.",
+      "Add the same product twice. Does the line count or the quantity change?",
+      "In Layers, follow one click from handler to rule to render."
+    ],
+    "prediction": {
+      "question": "Why compute the cart total instead of storing it?",
+      "options": [
+        "It is faster",
+        "It can never disagree with the items",
+        "Totals cannot be stored",
+        "JSON cannot store numbers"
+      ],
+      "answer": 1,
+      "explanation": "A derived value always follows its source."
+    },
+    "programs": [
+      {
+        "label": "Cart state",
+        "html": "<button type=\"button\" data-add=\"lamp\">Add lamp ($30)</button> <button type=\"button\" data-add=\"mug\">Add mug ($8)</button> <button type=\"button\" id=\"clear\">Clear</button><p id=\"view\"></p>\n",
+        "js": "const prices = { lamp: 30, mug: 8 };\nlet state = { lines: [] };\nconst total = (s) => s.lines.reduce((sum, l) => sum + prices[l.id] * l.qty, 0);\nfunction add(s, id) {\n  const has = s.lines.some((l) => l.id === id);\n  return { lines: has ? s.lines.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l)) : [...s.lines, { id, qty: 1 }] };\n}\nfunction render() {\n  document.querySelector(\"#view\").textContent = s2text(state);\n  console.log(\"state:\", JSON.stringify(state), \"| derived total:\", total(state));\n}\nconst s2text = (s) => s.lines.map((l) => l.id + \" x\" + l.qty).join(\", \") + \" | total $\" + total(s);\ndocument.addEventListener(\"click\", (e) => {\n  if (e.target.dataset.add) state = add(state, e.target.dataset.add);\n  else if (e.target.id === \"clear\") state = { lines: [] };\n  else return;\n  render();\n});\nrender();\n",
+        "note": "Each click produces a new state; the total is derived."
+      },
+      {
+        "label": "Layers",
+        "html": "<input id=\"amount\" value=\"40\" size=\"6\"> <button id=\"add\" type=\"button\">Add expense</button><p id=\"total\"></p>\n",
+        "js": "// data\nlet expenses = [];\n// logic (no DOM)\nconst parse = (t) => { const n = Number(t); return Number.isFinite(n) && n > 0 ? n : null; };\nconst sum = (list) => list.reduce((a, b) => a + b, 0);\n// presentation\nconst render = () => { document.querySelector(\"#total\").textContent = \"Spent: $\" + sum(expenses); };\ndocument.querySelector(\"#add\").addEventListener(\"click\", () => {\n  const n = parse(document.querySelector(\"#amount\").value);\n  console.log(\"handler -> parse:\", n, n === null ? \"(ignored)\" : \"-> new state\");\n  if (n === null) return;\n  expenses = [...expenses, n];\n  render();\n});\nrender();\ndocument.querySelector(\"#add\").click();\n",
+        "note": "The handler only connects layers: input, rule, state, render."
+      }
+    ]
+  },
+  {
+    "id": "object-046",
+    "module": "object-046",
+    "title": "State-to-interface rendering explorer",
+    "slug": "046-state-to-interface-rendering-explorer",
+    "lessons": [
+      "lesson-067"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Edit a state object and see a render function rebuild the interface from it, safely, every time.",
+    "explanation": "A render function reads state and makes the page match it. Calling it after every change keeps the page correct without patching individual elements. replaceChildren avoids duplicates, and building elements with textContent keeps user data from being interpreted as HTML.",
+    "experiment": [
+      "Change the state in the code (add a task, mark one done) and run again.",
+      "In Unsafe vs safe, compare how the two lists render the same names.",
+      "Call render three times in a row. Does anything duplicate?"
+    ],
+    "prediction": {
+      "question": "render() uses replaceChildren and is called three times with the same two items. How many li are there?",
+      "options": [
+        "6",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "replaceChildren swaps the old children for the new ones."
+    },
+    "programs": [
+      {
+        "label": "Render from state",
+        "html": "<h3 id=\"summary\"></h3><ul id=\"list\"></ul>\n",
+        "js": "const state = {\n  tasks: [{ title: \"Plan sprint\", done: true }, { title: \"Write tests\", done: false }, { title: \"Ship\", done: false }],\n  showDone: true\n};\nfunction render() {\n  const visible = state.tasks.filter((t) => state.showDone || !t.done);\n  document.querySelector(\"#summary\").textContent = visible.length + \" of \" + state.tasks.length + \" tasks shown\";\n  document.querySelector(\"#list\").replaceChildren(...visible.map((t) => {\n    const li = document.createElement(\"li\");\n    li.textContent = (t.done ? \"✓ \" : \"○ \") + t.title;\n    return li;\n  }));\n}\nrender();\nstate.showDone = false;\nrender();\nconsole.log(document.querySelector(\"#summary\").textContent);\n",
+        "note": "Change the state and run again; render does the rest."
+      },
+      {
+        "label": "Unsafe vs safe",
+        "html": "<h4>innerHTML</h4><ul id=\"unsafe\"></ul><h4>textContent</h4><ul id=\"safe\"></ul>\n",
+        "js": "const names = [\"Ada\", \"<b>Bold</b> Bob\", \"<img src=x alt=\\\"injected image\\\">\"];\ndocument.querySelector(\"#unsafe\").innerHTML = names.map((n) => \"<li>\" + n + \"</li>\").join(\"\");\ndocument.querySelector(\"#safe\").replaceChildren(...names.map((n) => Object.assign(document.createElement(\"li\"), { textContent: n })));\nconsole.log(\"elements created from data (unsafe):\", document.querySelectorAll(\"#unsafe b, #unsafe img\").length);\nconsole.log(\"elements created from data (safe):\", document.querySelectorAll(\"#safe b, #safe img\").length);\n",
+        "note": "Only the textContent version shows the names exactly as typed."
+      }
+    ]
+  },
+  {
+    "id": "object-047",
+    "module": "object-047",
+    "title": "Local storage inspector",
+    "slug": "047-local-storage-inspector",
+    "lessons": [
+      "lesson-068"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Run code that saves and loads settings, see every stored key and value, and simulate a page reload to check what survives.",
+    "explanation": "localStorage keeps string values by key across reloads; sessionStorage keeps them for one tab. getItem returns null for a missing key, and every value comes back as a string, so numbers and booleans need converting. In this sandboxed preview storage lives in memory for the page; the Simulate a page reload button runs the program again with the stored data, the way a real page would find it.",
+    "experiment": [
+      "Run Visit counter, then press Simulate a page reload several times.",
+      "In Theme, click Toggle theme in the preview and reload. Which theme is restored?",
+      "In Strings only, explain why the muted check is wrong."
+    ],
+    "prediction": {
+      "question": "`localStorage.setItem(\"n\", 5)`: what does `typeof localStorage.getItem(\"n\")` give?",
+      "options": [
+        "\"number\"",
+        "\"string\"",
+        "\"object\"",
+        "\"undefined\""
+      ],
+      "answer": 1,
+      "explanation": "Storage keeps strings only."
+    },
+    "programs": [
+      {
+        "label": "Visit counter",
+        "html": "<p id=\"visits\"></p>\n",
+        "js": "const visits = Number(localStorage.getItem(\"visits\") ?? 0) + 1;\nlocalStorage.setItem(\"visits\", visits);\nsessionStorage.setItem(\"lastVisit\", \"visit \" + visits);\ndocument.querySelector(\"#visits\").textContent = \"Visit number \" + visits;\nconsole.log(\"visits:\", visits);\n",
+        "note": "Press Simulate a page reload: the count keeps going."
+      },
+      {
+        "label": "Theme",
+        "html": "<button id=\"toggle\" type=\"button\">Toggle theme</button><p>Some text on the page.</p>\n",
+        "js": "let theme = localStorage.getItem(\"theme\") ?? \"light\";\nconst apply = () => { document.body.dataset.theme = theme; console.log(\"theme:\", theme); };\ndocument.querySelector(\"#toggle\").addEventListener(\"click\", () => {\n  theme = theme === \"light\" ? \"dark\" : \"light\";\n  localStorage.setItem(\"theme\", theme);\n  apply();\n});\napply();\n",
+        "note": "Toggle, then simulate a reload: the saved theme is restored.",
+        "css": "[data-theme=\"dark\"] { background: #1b1f2a; color: #f0f0f0; }"
+      },
+      {
+        "label": "Strings only",
+        "html": "<p>Strings only</p>\n",
+        "js": "localStorage.setItem(\"muted\", false);\nlocalStorage.setItem(\"volume\", 7);\nconst muted = localStorage.getItem(\"muted\");\nconsole.log(typeof muted, muted ? \"truthy: looks muted (wrong!)\" : \"falsy\");\nconsole.log(\"correct:\", muted === \"true\", \"| volume + 1 =\", localStorage.getItem(\"volume\") + 1, \"vs\", Number(localStorage.getItem(\"volume\")) + 1);\n",
+        "note": "Convert on read: compare with \"true\", use Number()."
+      }
+    ]
+  },
+  {
+    "id": "object-048",
+    "module": "object-048",
+    "title": "JSON serialization laboratory",
+    "slug": "048-json-serialization-laboratory",
+    "lessons": [
+      "lesson-069"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Serialize any value with JSON.stringify, parse it back with JSON.parse, and compare what went in with what came out.",
+    "explanation": "JSON can represent objects, arrays, strings, finite numbers, booleans and null. Other values change on the way through: Dates become ISO strings, Map and Set become empty objects, undefined and functions are dropped from objects and become null inside arrays, NaN and Infinity become null, and BigInt makes stringify throw. Knowing this tells you what to convert before saving or sending data.",
+    "experiment": [
+      "Pick `{ when: new Date(0) }`. What type is when after the round trip?",
+      "Pick `[undefined, NaN, Infinity]` and compare with `{ a: undefined, f() {} }`.",
+      "Try `{ big: 10n }`. What happens?"
+    ],
+    "prediction": {
+      "question": "What does `JSON.stringify({ a: undefined, b: 1 })` produce?",
+      "options": [
+        "{\"a\":undefined,\"b\":1}",
+        "{\"b\":1}",
+        "{\"a\":null,\"b\":1}",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanation": "Properties whose value is undefined are left out."
+    }
+  },
+  {
+    "id": "object-049",
+    "module": "object-049",
+    "title": "IndexedDB data explorer",
+    "slug": "049-indexeddb-data-explorer",
+    "lessons": [
+      "lesson-070"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Open a sample database, add and query records with stores, transactions and indexes, and watch each request's result.",
+    "explanation": "IndexedDB is an asynchronous database in the browser. A database has object stores with a key (keyPath or autoIncrement) and optional indexes. Structure is created in onupgradeneeded, every read and write happens in a transaction (readwrite must be requested), and each operation is a request with success and error events. In this sandboxed preview a memory-only stand-in with the same API runs the programs, because a sandboxed frame cannot use the browser's real IndexedDB; downloaded files use the real one.",
+    "experiment": [
+      "In Add and read, add a third note and run again.",
+      "In Index query, query the classic genre instead.",
+      "In Modes, remove \"readwrite\" and read the error."
+    ],
+    "prediction": {
+      "question": "What is the default transaction mode?",
+      "options": [
+        "readwrite",
+        "readonly",
+        "versionchange",
+        "none"
+      ],
+      "answer": 1,
+      "explanation": "Writes need \"readwrite\" explicitly."
+    },
+    "programs": [
+      {
+        "label": "Add and read",
+        "html": "<ul id=\"notes\"></ul>\n",
+        "js": "const open = indexedDB.open(\"notes-db\", 1);\nopen.onupgradeneeded = () => {\n  open.result.createObjectStore(\"notes\", { keyPath: \"id\", autoIncrement: true });\n  console.log(\"created the notes store\");\n};\nopen.onsuccess = () => {\n  const db = open.result;\n  const tx = db.transaction(\"notes\", \"readwrite\");\n  tx.objectStore(\"notes\").add({ text: \"Buy milk\" });\n  tx.objectStore(\"notes\").add({ text: \"Call Sam\" });\n  tx.oncomplete = () => {\n    const all = db.transaction(\"notes\").objectStore(\"notes\").getAll();\n    all.onsuccess = () => {\n      console.log(\"records:\", JSON.stringify(all.result));\n      document.querySelector(\"#notes\").replaceChildren(...all.result.map((n) => Object.assign(document.createElement(\"li\"), { textContent: n.id + \": \" + n.text })));\n    };\n  };\n};\n",
+        "note": "Requests finish later; their onsuccess handlers run in order."
+      },
+      {
+        "label": "Index query",
+        "html": "<p id=\"out\"></p>\n",
+        "js": "const done = (r) => new Promise((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });\nasync function main() {\n  const open = indexedDB.open(\"library\", 1);\n  open.onupgradeneeded = () => open.result.createObjectStore(\"books\", { keyPath: \"id\" }).createIndex(\"byGenre\", \"genre\");\n  const db = await done(open);\n  const books = db.transaction(\"books\", \"readwrite\").objectStore(\"books\");\n  books.put({ id: 1, title: \"Dune\", genre: \"sci-fi\" });\n  books.put({ id: 2, title: \"Emma\", genre: \"classic\" });\n  books.put({ id: 3, title: \"Solaris\", genre: \"sci-fi\" });\n  const found = await done(books.index(\"byGenre\").getAll(\"sci-fi\"));\n  console.log(\"sci-fi:\", found.map((b) => b.title).join(\", \"));\n  document.querySelector(\"#out\").textContent = found.length + \" sci-fi books\";\n}\nmain();\n",
+        "note": "An index looks records up by a property other than the key."
+      },
+      {
+        "label": "Modes",
+        "html": "<p>Transaction modes</p>\n",
+        "js": "const open = indexedDB.open(\"modes\", 1);\nopen.onupgradeneeded = () => open.result.createObjectStore(\"kv\");\nopen.onsuccess = () => {\n  const store = open.result.transaction(\"kv\").objectStore(\"kv\");\n  try {\n    store.put(\"dark\", \"theme\");\n  } catch (error) {\n    console.log(error.name, \"- open the transaction with \\\"readwrite\\\" to write\");\n  }\n};\n",
+        "note": "Read-only transactions cannot write."
+      }
+    ]
+  },
+  {
+    "id": "object-050",
+    "module": "object-050",
+    "title": "Dynamic list rendering laboratory",
+    "slug": "050-dynamic-list-rendering-laboratory",
+    "lessons": [
+      "lesson-073"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Dispatch actions to a list app, watch a reducer produce each new state and the list re-render, and replay the action log.",
+    "explanation": "In state-driven rendering, every change is an action handled by a pure reducer: (state, action) => new state. A store keeps the state, runs the reducer on dispatch and notifies subscribers, which re-render their part of the page. Because every change is an action, the log can replay or undo the history.",
+    "experiment": [
+      "Add and toggle a few items in the preview and read the action log in the console.",
+      "Press Undo. Which actions are replayed?",
+      "Change the reducer so toggle cannot un-complete an item."
+    ],
+    "prediction": {
+      "question": "A reducer receives an unknown action type. What should it return?",
+      "options": [
+        "undefined",
+        "The same state",
+        "An empty state",
+        "It should throw"
+      ],
+      "answer": 1,
+      "explanation": "Unknown actions leave the state unchanged."
+    },
+    "programs": [
+      {
+        "label": "Reducer and store",
+        "html": "<form id=\"f\"><input name=\"text\" placeholder=\"New item\"> <button>Add</button> <button type=\"button\" id=\"undo\">Undo</button></form><ul id=\"list\"></ul><p id=\"count\"></p>\n",
+        "js": "function reducer(state, action) {\n  switch (action.type) {\n    case \"add\": return [...state, { text: action.text, done: false }];\n    case \"toggle\": return state.map((x, i) => (i === action.index ? { ...x, done: !x.done } : x));\n    default: return state;\n  }\n}\nconst log = [];\nlet state = [];\nfunction dispatch(action) {\n  log.push(action);\n  state = reducer(state, action);\n  console.log(log.length + \".\", JSON.stringify(action), \"->\", state.length, \"items\");\n  render();\n}\nfunction render() {\n  document.querySelector(\"#list\").replaceChildren(...state.map((x, i) => {\n    const li = document.createElement(\"li\");\n    const b = Object.assign(document.createElement(\"button\"), { type: \"button\", textContent: (x.done ? \"✓ \" : \"○ \") + x.text });\n    b.dataset.index = i;\n    li.append(b);\n    return li;\n  }));\n  document.querySelector(\"#count\").textContent = state.filter((x) => !x.done).length + \" left\";\n}\nconst form = document.querySelector(\"#f\");\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  const text = form.elements.text.value.trim();\n  if (text) dispatch({ type: \"add\", text });\n  form.reset();\n});\ndocument.querySelector(\"#list\").addEventListener(\"click\", (e) => {\n  const b = e.target.closest(\"button[data-index]\");\n  if (b) dispatch({ type: \"toggle\", index: Number(b.dataset.index) });\n});\ndocument.querySelector(\"#undo\").addEventListener(\"click\", () => {\n  log.pop();\n  state = log.reduce(reducer, []);\n  console.log(\"undo: replayed\", log.length, \"actions\");\n  render();\n});\ndispatch({ type: \"add\", text: \"Read\" });\ndispatch({ type: \"add\", text: \"Cook\" });\ndispatch({ type: \"toggle\", index: 0 });\n",
+        "note": "Every change is an action; undo replays all but the last."
+      }
+    ]
+  },
+  {
+    "id": "object-051",
+    "module": "object-051",
+    "title": "Search and filter interface",
+    "slug": "051-search-and-filter-interface",
+    "lessons": [
+      "lesson-074"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Type a query, choose a category and a sort order on a sample catalogue, and see the result of each step: all items, searched, filtered, sorted and paged.",
+    "explanation": "Search, filtering, sorting and pagination are small pure functions applied in order: search, then filter, then sort a copy, then slice one page. Keeping the query, filters and page in state, resetting to page 1 when they change, and showing a result count and an empty state make the interface predictable.",
+    "experiment": [
+      "Type \"lamp\" in the preview and watch the counts for each step.",
+      "Choose the lighting category and sort by price.",
+      "Search for something that does not exist. What does the page show?"
+    ],
+    "prediction": {
+      "question": "Why reset to page 1 when the query changes?",
+      "options": [
+        "To save memory",
+        "The new results may have fewer pages, leaving the old page empty",
+        "It is required by the browser",
+        "To clear the input"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise people can land on an empty page."
+    },
+    "programs": [
+      {
+        "label": "Catalogue",
+        "html": "<label>Search <input id=\"q\"></label> <label>Category <select id=\"cat\"><option value=\"all\">All</option><option>lighting</option><option>furniture</option><option>office</option></select></label> <label>Sort <select id=\"sort\"><option value=\"name\">Name</option><option value=\"price\">Price</option></select></label><p id=\"status\" role=\"status\"></p><ul id=\"results\"></ul><button id=\"prev\" type=\"button\">Prev</button> <button id=\"next\" type=\"button\">Next</button>\n",
+        "js": "const products = [\n  { name: \"Desk lamp\", cat: \"lighting\", price: 35 }, { name: \"Floor lamp\", cat: \"lighting\", price: 80 },\n  { name: \"Oak desk\", cat: \"furniture\", price: 220 }, { name: \"Lamp shade\", cat: \"lighting\", price: 15 },\n  { name: \"Desk mat\", cat: \"office\", price: 20 }, { name: \"Bookshelf\", cat: \"furniture\", price: 140 },\n  { name: \"Stapler\", cat: \"office\", price: 9 }, { name: \"Pendant lamp\", cat: \"lighting\", price: 60 }\n];\nconst state = { q: \"\", cat: \"all\", sort: \"name\", page: 1, size: 3 };\nconst $ = (s) => document.querySelector(s);\nfunction view(s) {\n  const searched = products.filter((p) => p.name.toLowerCase().includes(s.q.trim().toLowerCase()));\n  const filtered = s.cat === \"all\" ? searched : searched.filter((p) => p.cat === s.cat);\n  const sorted = [...filtered].sort((a, b) => (s.sort === \"price\" ? a.price - b.price : a.name.localeCompare(b.name)));\n  const pages = Math.max(1, Math.ceil(sorted.length / s.size));\n  const page = Math.min(s.page, pages);\n  return { counts: [products.length, searched.length, filtered.length], pages, page, shown: sorted.slice((page - 1) * s.size, page * s.size) };\n}\nfunction render() {\n  const v = view(state);\n  state.page = v.page;\n  $(\"#status\").textContent = v.counts[2] ? \"Page \" + v.page + \" of \" + v.pages + \" (\" + v.counts[2] + \" results)\" : \"No results\";\n  $(\"#results\").replaceChildren(...v.shown.map((p) => Object.assign(document.createElement(\"li\"), { textContent: p.name + \" - $\" + p.price })));\n  $(\"#prev\").disabled = v.page === 1;\n  $(\"#next\").disabled = v.page === v.pages;\n  console.log(\"all\", v.counts[0], \"-> searched\", v.counts[1], \"-> filtered\", v.counts[2], \"-> page\", v.page + \"/\" + v.pages);\n}\n$(\"#q\").addEventListener(\"input\", () => { state.q = $(\"#q\").value; state.page = 1; render(); });\n$(\"#cat\").addEventListener(\"change\", () => { state.cat = $(\"#cat\").value; state.page = 1; render(); });\n$(\"#sort\").addEventListener(\"change\", () => { state.sort = $(\"#sort\").value; render(); });\n$(\"#prev\").addEventListener(\"click\", () => { state.page--; render(); });\n$(\"#next\").addEventListener(\"click\", () => { state.page++; render(); });\nrender();\n",
+        "note": "Use the controls in the preview; each change logs the pipeline counts."
+      }
+    ]
+  },
+  {
+    "id": "object-052",
+    "module": "object-052",
+    "title": "Pagination explorer",
+    "slug": "052-pagination-explorer",
+    "lessons": [
+      "lesson-074"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Change the number of items, the page size and the page, and see the page count, the slice bounds and which items appear.",
+    "explanation": "Pagination splits a list into pages of a fixed size. The number of pages is Math.ceil(total / size), and page n (counting from 1) is list.slice((n - 1) * size, n * size). The last page is often partial, an empty list still has one (empty) page, and a page number outside the range should be clamped.",
+    "experiment": [
+      "Set 23 items with a page size of 5. How many items are on the last page?",
+      "Type page 9. What happens to it?",
+      "Set the total to 0. What should the interface say?"
+    ],
+    "prediction": {
+      "question": "How many pages do 21 items need at 5 per page?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "4.2"
+      ],
+      "answer": 1,
+      "explanation": "Math.ceil(21 / 5) is 5; the last page has one item."
+    }
+  },
+  {
+    "id": "object-053",
+    "module": "object-053",
+    "title": "Component lifecycle model",
+    "slug": "053-component-lifecycle-model",
+    "lessons": [
+      "lesson-072",
+      "lesson-060"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Create, update and destroy component instances and watch props flow in, callbacks flow out and listeners being removed on teardown.",
+    "explanation": "A reusable component is a function that receives data and options (props) and returns an element. It reports events through callbacks instead of changing the page itself, keeps its own state in local variables, and can offer a destroy function that removes its listeners, for example with an AbortController. Each instance is independent.",
+    "experiment": [
+      "Click Create twice, then use each counter. Are they independent?",
+      "Click Destroy on one counter. Do its buttons still log?",
+      "Change the step prop in the code and run again."
+    ],
+    "prediction": {
+      "question": "Two counters are created from the same component function. The first is clicked twice. What does the second show?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "It depends on the order"
+      ],
+      "answer": 1,
+      "explanation": "Each call creates its own state."
+    },
+    "programs": [
+      {
+        "label": "Lifecycle",
+        "html": "<button id=\"create\" type=\"button\">Create counter</button><div id=\"host\"></div>\n",
+        "js": "let made = 0;\nfunction Counter({ label, step = 1, onChange }) {\n  let value = 0;\n  const controller = new AbortController();\n  const root = document.createElement(\"div\");\n  const out = document.createElement(\"output\");\n  const inc = Object.assign(document.createElement(\"button\"), { type: \"button\", textContent: \"+\" + step });\n  const kill = Object.assign(document.createElement(\"button\"), { type: \"button\", textContent: \"Destroy\" });\n  out.textContent = 0;\n  root.append(label + \": \", out, \" \", inc, \" \", kill);\n  inc.addEventListener(\"click\", () => { value += step; out.textContent = value; onChange(label, value); }, { signal: controller.signal });\n  kill.addEventListener(\"click\", () => { controller.abort(); root.remove(); console.log(label, \"destroyed: listeners removed\"); }, { signal: controller.signal });\n  console.log(label, \"created\");\n  return root;\n}\ndocument.querySelector(\"#create\").addEventListener(\"click\", () => {\n  made++;\n  document.querySelector(\"#host\").append(Counter({ label: \"Counter \" + made, step: made, onChange: (who, v) => console.log(who, \"->\", v) }));\n});\ndocument.querySelector(\"#create\").click();\n",
+        "note": "Props in, callbacks out, listeners removed on destroy."
+      }
+    ]
+  },
+  {
+    "id": "object-054",
+    "module": "object-054",
+    "title": "Accessible interaction laboratory",
+    "slug": "054-accessible-interaction-laboratory",
+    "lessons": [
+      "lesson-060",
+      "lesson-065"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Operate tabs, an accordion and a form with mouse and keyboard, and watch the state, the ARIA attributes, the focus and the announcements update together.",
+    "explanation": "Interactive components must tell assistive technology what they are and what state they are in. Native buttons already work with Enter and Space. aria-expanded, aria-selected and aria-pressed describe state; aria-describedby and aria-invalid connect error messages to fields; live regions announce changes; and focus should move to where the person needs to act next.",
+    "experiment": [
+      "In Tabs, use the arrow keys after clicking a tab. Watch aria-selected and focus.",
+      "In Accordion, open a section and read aria-expanded in the console.",
+      "In Form errors, press Join with an empty field. Where does focus go?"
+    ],
+    "prediction": {
+      "question": "Which attribute tells a screen reader that an accordion section is open?",
+      "options": [
+        "aria-open",
+        "aria-expanded",
+        "aria-visible",
+        "hidden"
+      ],
+      "answer": 1,
+      "explanation": "aria-expanded=\"true\" on the button that controls the section."
+    },
+    "programs": [
+      {
+        "label": "Tabs",
+        "html": "<div role=\"tablist\" aria-label=\"Product\"><button role=\"tab\" type=\"button\">Info</button><button role=\"tab\" type=\"button\">Reviews</button><button role=\"tab\" type=\"button\">Shipping</button></div><div role=\"tabpanel\" tabindex=\"0\" id=\"panel\"></div>\n",
+        "js": "const tabs = [...document.querySelectorAll('[role=\"tab\"]')];\nconst panel = document.querySelector(\"#panel\");\nlet active = 0;\nfunction render() {\n  tabs.forEach((t, i) => {\n    t.setAttribute(\"aria-selected\", String(i === active));\n    t.tabIndex = i === active ? 0 : -1;\n  });\n  panel.textContent = tabs[active].textContent + \" panel\";\n  console.log(\"active:\", tabs[active].textContent, \"| aria-selected:\", tabs.map((t) => t.getAttribute(\"aria-selected\")).join(\" \"));\n}\ndocument.querySelector('[role=\"tablist\"]').addEventListener(\"click\", (e) => {\n  const tab = e.target.closest('[role=\"tab\"]');\n  if (tab) { active = tabs.indexOf(tab); render(); }\n});\ndocument.querySelector('[role=\"tablist\"]').addEventListener(\"keydown\", (e) => {\n  if (e.key !== \"ArrowRight\" && e.key !== \"ArrowLeft\") return;\n  active = (active + (e.key === \"ArrowRight\" ? 1 : tabs.length - 1)) % tabs.length;\n  render();\n  tabs[active].focus();\n});\nrender();\n",
+        "note": "One active index drives every tab's attributes and the roving tabindex.",
+        "css": "[aria-selected=\"true\"] { font-weight: bold; border-bottom: 3px solid #3355cc; }"
+      },
+      {
+        "label": "Accordion",
+        "html": "<div id=\"acc\"><button type=\"button\" aria-expanded=\"false\" aria-controls=\"s1\">Shipping</button><div id=\"s1\" hidden>Ships in 2 days.</div><button type=\"button\" aria-expanded=\"false\" aria-controls=\"s2\">Returns</button><div id=\"s2\" hidden>Free returns for 30 days.</div></div>\n",
+        "js": "document.querySelector(\"#acc\").addEventListener(\"click\", (e) => {\n  const button = e.target.closest(\"button[aria-controls]\");\n  if (!button) return;\n  const open = button.getAttribute(\"aria-expanded\") === \"true\";\n  button.setAttribute(\"aria-expanded\", String(!open));\n  document.getElementById(button.getAttribute(\"aria-controls\")).hidden = open;\n  console.log(button.textContent, \"aria-expanded =\", button.getAttribute(\"aria-expanded\"));\n});\nconsole.log(\"Open and close the sections in the preview, with the mouse or Tab + Enter.\");\n",
+        "note": "aria-expanded changes together with the hidden panel."
+      },
+      {
+        "label": "Form errors",
+        "html": "<form id=\"f\" novalidate><label for=\"e\">Email</label> <input id=\"e\" name=\"email\" type=\"email\" required aria-describedby=\"e-err\"><p id=\"e-err\"></p><button>Join</button></form><p id=\"status\" role=\"status\"></p>\n",
+        "js": "const form = document.querySelector(\"#f\");\nconst email = form.elements.email;\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  const v = email.validity;\n  const message = v.valueMissing ? \"Enter your email\" : v.valid ? \"\" : \"Enter an email like name@example.com\";\n  document.querySelector(\"#e-err\").textContent = message;\n  if (message) {\n    email.setAttribute(\"aria-invalid\", \"true\");\n    email.focus();\n  } else email.removeAttribute(\"aria-invalid\");\n  document.querySelector(\"#status\").textContent = message ? \"1 error\" : \"Thanks!\";\n  console.log(\"aria-invalid:\", email.getAttribute(\"aria-invalid\"), \"| focus on:\", document.activeElement.id || document.activeElement.tagName, \"| status:\", document.querySelector(\"#status\").textContent);\n});\nform.requestSubmit();\n",
+        "note": "Text message, aria-describedby, aria-invalid, focus and a status region.",
+        "css": "[aria-invalid=\"true\"] { outline: 2px solid #b00020; }\n#e-err { color: #b00020; }"
+      }
+    ]
+  },
+  {
+    "id": "object-055",
+    "module": "object-055",
+    "title": "Responsive application preview",
+    "slug": "055-responsive-application-preview",
+    "lessons": [
+      "lesson-075"
+    ],
+    "projects": [
+      "project-09"
+    ],
+    "intro": "Run a small, complete application at phone, tablet and full widths, and inspect how its layers fit together: config, state, logic, components, persistence and start-up.",
+    "explanation": "A maintainable browser application keeps configuration in one place, rules in pure functions, views in components that receive what they need, and storage behind a small interface that handles errors. Responsive CSS lets the same markup work from phone to desktop. Looking at the app at different widths and reading its structure shows how the pieces connect.",
+    "experiment": [
+      "Switch between the widths. Which layout rule changes the card grid?",
+      "Mark a habit as done, then run again. Is it remembered?",
+      "Find the one place where the storage key is defined."
+    ],
+    "prediction": {
+      "question": "Why pass the storage object into startApp instead of using localStorage inside it?",
+      "options": [
+        "It is faster",
+        "Tests can pass a fake storage and the app can switch storage later",
+        "localStorage is deprecated",
+        "It saves memory"
+      ],
+      "answer": 1,
+      "explanation": "Injected dependencies make code testable and replaceable."
+    },
+    "programs": [
+      {
+        "label": "Habit tracker",
+        "html": "<main id=\"app\"></main>\n",
+        "js": "const CONFIG = { key: \"habits:v1\", defaults: [\"Walk\", \"Read\", \"Water\", \"Stretch\"] };\nconst logic = {\n  toggle: (habits, name) => habits.map((h) => (h.name === name ? { ...h, done: !h.done } : h)),\n  progress: (habits) => habits.filter((h) => h.done).length + \"/\" + habits.length + \" done\"\n};\nfunction createStore(storage) {\n  return {\n    load() { try { return JSON.parse(storage.getItem(CONFIG.key)) ?? null; } catch { return null; } },\n    save(v) { try { storage.setItem(CONFIG.key, JSON.stringify(v)); } catch {} }\n  };\n}\nfunction HabitCard(habit) {\n  const b = Object.assign(document.createElement(\"button\"), { type: \"button\", className: \"card\", textContent: (habit.done ? \"✓ \" : \"○ \") + habit.name });\n  b.dataset.name = habit.name;\n  b.setAttribute(\"aria-pressed\", String(habit.done));\n  return b;\n}\nfunction startApp(root, storage) {\n  const store = createStore(storage);\n  let habits = store.load() ?? CONFIG.defaults.map((name) => ({ name, done: false }));\n  const render = () => {\n    const grid = Object.assign(document.createElement(\"div\"), { className: \"cards\" });\n    grid.append(...habits.map(HabitCard));\n    root.replaceChildren(Object.assign(document.createElement(\"h2\"), { textContent: logic.progress(habits) }), grid);\n  };\n  root.addEventListener(\"click\", (e) => {\n    const card = e.target.closest(\"[data-name]\");\n    if (!card) return;\n    habits = logic.toggle(habits, card.dataset.name);\n    store.save(habits);\n    render();\n    console.log(logic.progress(habits));\n  });\n  render();\n}\nstartApp(document.querySelector(\"#app\"), localStorage);\nconsole.log(\"Ready. Switch widths above the preview.\");\n",
+        "note": "One codebase, three widths. The grid adapts with CSS only.",
+        "css": ".cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }\n.card { padding: 16px; font-size: 16px; border-radius: 8px; border: 1px solid #99a; background: #f4f6fb; text-align: left; }\n.card[aria-pressed=\"true\"] { background: #dff3e4; }\n@media (max-width: 400px) { h2 { font-size: 18px; } }"
+      }
+    ]
+  }
+]

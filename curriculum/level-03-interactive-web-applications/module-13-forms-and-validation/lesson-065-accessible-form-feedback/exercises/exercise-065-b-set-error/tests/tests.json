@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-065-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Shows the error",
+      "kind": "output",
+      "expect": [
+        "true city-error Enter a city"
+      ]
+    },
+    {
+      "name": "Clears the error",
+      "kind": "value",
+      "expr": "(setError(city, \"\"), [city.hasAttribute(\"aria-invalid\"), document.querySelector(\"#city-error\").textContent])",
+      "expect": [
+        false,
+        ""
+      ]
+    }
+  ]
+}

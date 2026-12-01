@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-050-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints result and log",
+      "kind": "output",
+      "expect": [
+        "12",
+        "> quad|  > double|  < double|  > double|  < double|< quad"
+      ]
+    },
+    {
+      "name": "Passes arguments",
+      "kind": "value",
+      "expr": "traced(\"add\", (a, b) => a + b)(2, 5)",
+      "expect": 7
+    }
+  ]
+}

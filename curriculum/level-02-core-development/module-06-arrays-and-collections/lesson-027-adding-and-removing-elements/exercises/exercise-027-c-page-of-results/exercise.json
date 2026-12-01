@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "One page of results",
+  "objective": "Use slice to read a page without changing the data.",
+  "instructions": [
+    "Write `getPage(list, page, size)` that returns the elements for a page number starting at 1, using slice.",
+    "Print pages 1, 2 and 3 joined with commas: `r1,r2,r3`, `r4,r5,r6`, `r7`.",
+    "`results` must still have 7 elements afterwards.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "7 results, 3 per page",
+  "expectedOutput": "r1,r2,r3\nr4,r5,r6\nr7",
+  "hints": [
+    "Page 1 starts at index 0, page 2 at index 3.",
+    "start = (page - 1) * size, end = start + size.",
+    "return list.slice((page - 1) * size, page * size);"
+  ],
+  "id": "exercise-027-c",
+  "dir": "exercises/exercise-027-c-page-of-results"
+}

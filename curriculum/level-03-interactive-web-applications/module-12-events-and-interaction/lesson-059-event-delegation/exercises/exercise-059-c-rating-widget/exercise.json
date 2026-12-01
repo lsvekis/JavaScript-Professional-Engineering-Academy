@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A star rating",
+  "objective": "Delegate clicks and render from a value.",
+  "env": "dom",
+  "html": "<div id=\"stars\">\n  <button type=\"button\" data-value=\"1\">☆</button>\n  <button type=\"button\" data-value=\"2\">☆</button>\n  <button type=\"button\" data-value=\"3\">☆</button>\n  <button type=\"button\" data-value=\"4\">☆</button>\n  <button type=\"button\" data-value=\"5\">☆</button>\n</div>\n",
+  "instructions": [
+    "Keep `let rating = 0;`.",
+    "Add one delegated listener on `#stars` that sets `rating` from the clicked star's `data-value` (as a number) and updates every star: `★` up to the rating, `☆` after it.",
+    "Click star 3, log the stars' text joined, then press **Run Tests**."
+  ],
+  "sampleInput": "click star 3",
+  "expectedOutput": "★★★☆☆",
+  "hints": [
+    "Number(button.dataset.value)",
+    "Loop over all buttons and compare their value with rating.",
+    "star.textContent = Number(star.dataset.value) <= rating ? \"★\" : \"☆\";"
+  ],
+  "id": "exercise-059-c",
+  "dir": "exercises/exercise-059-c-rating-widget"
+}

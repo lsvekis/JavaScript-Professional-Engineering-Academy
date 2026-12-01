@@ -1,0 +1,338 @@
+{
+  "number": 29,
+  "openingQuestion": "You have used for loops with indexes. JavaScript also offers for...of, forEach, entries() and keys(). Which loop should you reach for, and why?",
+  "objective": "Iterate arrays with for, for...of, entries() and forEach, choose the right loop for the task, and iterate strings and arrays of objects.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-028"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "arrays",
+    "iteration"
+  ],
+  "starter": {
+    "code": "const fruits = [\"apple\", \"pear\", \"plum\"];\nfor (const fruit of fruits) console.log(fruit);\nfor (const [i, fruit] of fruits.entries()) console.log(i, fruit);\n",
+    "note": "for...of gives values; entries() gives index and value pairs."
+  },
+  "beginner": [
+    "`for (const item of list)` visits every element in order. It is the clearest loop when you need each value.",
+    "When you also need the position, use `for (const [i, item] of list.entries())` or a classic `for (let i = 0; i < list.length; i++)`.",
+    "`list.forEach((item, i) => { ... })` calls a function for each element. Lesson 31 explores it in depth.",
+    "Arrays of objects are the most common data in real applications. Inside the loop, read properties of each object: `for (const order of orders) total += order.total;`."
+  ],
+  "professional": [
+    "for...of uses the iteration protocol, so it also works on strings, Sets, Maps, NodeLists and generators. for...in iterates enumerable property keys (as strings, including inherited ones) and should not be used for arrays.",
+    "`break`, `continue` and `return` work in for and for...of, but not inside a forEach callback. Use for...of when the loop may stop early.",
+    "Mutating an array while iterating it (push or splice inside the loop) changes which elements are visited. Build a new array, or iterate a copy.",
+    "`Object.entries(obj)` turns an object into [key, value] pairs, so the same for...of pattern iterates object data."
+  ],
+  "definitions": [
+    {
+      "term": "for...of",
+      "definition": "A loop that visits each value of an iterable such as an array or string."
+    },
+    {
+      "term": "entries()",
+      "definition": "Returns [index, value] pairs for an array."
+    },
+    {
+      "term": "Iterable",
+      "definition": "A value that for...of can loop over, such as an array, string, Set or Map."
+    },
+    {
+      "term": "for...in",
+      "definition": "A loop over an object's property names; not intended for arrays."
+    },
+    {
+      "term": "Array of objects",
+      "definition": "A list where each element is an object with the same properties."
+    }
+  ],
+  "visual": {
+    "object": "object-019",
+    "title": "Array search explorer",
+    "caption": "Watch a loop compare each element in turn until it finds a match, and compare the result with includes, indexOf and find."
+  },
+  "prediction": {
+    "code": "let out = \"\";\nfor (const k in [\"x\", \"y\"]) out += k;\nfor (const v of [\"x\", \"y\"]) out += v;\nconsole.log(out);\n",
+    "question": "What is printed?",
+    "options": [
+      "01xy",
+      "xyxy",
+      "0101",
+      "xy01"
+    ],
+    "answer": 0,
+    "explanation": "for...in gives the keys \"0\" and \"1\"; for...of gives the values."
+  },
+  "debugging": "debug-029",
+  "scenario": {
+    "title": "Daily orders dashboard",
+    "text": "A dashboard loops over today's orders (an array of objects) to show the count, the paid total and a numbered list of orders that still need attention.",
+    "code": "const orders = [{ id: 7, ok: true }, { id: 8, ok: false }];\nfor (const [i, o] of orders.entries()) {\n  if (!o.ok) console.log(`${i + 1}. order ${o.id} needs attention`);\n}\n"
+  },
+  "quiz": [
+    {
+      "id": "q-029-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "a b",
+        "0 1",
+        "undefined",
+        "a"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: for...of gives values.",
+        "That is for...in.",
+        "Values are defined.",
+        "Both are printed."
+      ],
+      "code": "let s = \"\";\nfor (const x of [\"a\", \"b\"]) s += x + \" \";\nconsole.log(s.trim());"
+    },
+    {
+      "id": "q-029-2",
+      "typeLabel": "Concept",
+      "question": "Which loop should not be used to read array values?",
+      "options": [
+        "for",
+        "for...of",
+        "for...in",
+        "forEach"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Fine.",
+        "Fine.",
+        "Correct: it gives keys as strings.",
+        "Fine."
+      ]
+    },
+    {
+      "id": "q-029-3",
+      "typeLabel": "Concept",
+      "question": "Where does break NOT work?",
+      "options": [
+        "for",
+        "for...of",
+        "while",
+        "inside a forEach callback"
+      ],
+      "answer": 3,
+      "explanations": [
+        "It works.",
+        "It works.",
+        "It works.",
+        "Correct: it is a SyntaxError there."
+      ]
+    },
+    {
+      "id": "q-029-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[0, \"a\"]",
+        "0 a",
+        "a 0",
+        "[\"a\", 0]"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Destructuring splits the pair.",
+        "Correct.",
+        "Index comes first.",
+        "Index comes first."
+      ],
+      "code": "for (const [i, v] of [\"a\"].entries()) console.log(i, v);"
+    },
+    {
+      "id": "q-029-5",
+      "typeLabel": "Identify the bug",
+      "question": "Why is total NaN?",
+      "options": [
+        "for...of is wrong",
+        "It adds the object, not its price",
+        "total should start at 1",
+        "objects cannot be looped"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The loop is fine.",
+        "Correct: use item.price.",
+        "0 is right.",
+        "They can."
+      ],
+      "code": "let total = 0;\nfor (const item of cart) total += item;"
+    },
+    {
+      "id": "q-029-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You need each value and might stop early. Which loop?",
+      "options": [
+        "forEach",
+        "for...of",
+        "for...in",
+        "Both forEach and for...of"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Cannot break.",
+        "Correct.",
+        "Gives keys.",
+        "Only for...of can break."
+      ]
+    }
+  ],
+  "summary": [
+    "for...of is the clearest loop for values.",
+    "entries() gives index and value.",
+    "forEach calls a function per element but cannot break.",
+    "Avoid for...in for arrays."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-030",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "iterating arrays",
+      "prompt": "Context: I am learning iterating arrays in JavaScript.\nTask: Compare for, for...of, entries(), forEach and for...in with one shared example and say when each is the right choice.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "iterating arrays drill",
+      "prompt": "Context: I have practised iterating arrays.\nTask: Show me six loops and ask what each prints, including one for...in trap.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "iterating arrays bug",
+      "prompt": "Context: My loop adds up to a strange string like 0012 instead of a number.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "iterating arrays practice",
+      "prompt": "Context: I finished the iterating arrays exercises.\nTask: Create three exercises looping over arrays of objects with exact output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "iterating arrays review",
+      "prompt": "Context: Here is my code that uses iterating arrays.\nTask: Review my loops and suggest the clearest loop type for each.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-029",
+  "title": "Iterating over collections",
+  "slug": "lesson-029-iterating-over-collections",
+  "module": "M06",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Three loops, one result",
+      "explanation": "Classic for, for...of and forEach can produce the same output.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "for: red",
+        "for: green",
+        "of: red",
+        "of: green",
+        "forEach: red",
+        "forEach: green"
+      ],
+      "mistakes": [
+        "Using for...in, which gives \"0\" and \"1\"."
+      ],
+      "challenge": "Print each colour in capitals with for...of.",
+      "concepts": [
+        "for...of",
+        "forEach"
+      ],
+      "difficulty": "beginner",
+      "feature": "iteration",
+      "appType": "theme picker",
+      "id": "ex-029-01",
+      "files": {
+        "js": "examples/ex-029-01-three-loops.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Index and value together",
+      "explanation": "entries() with destructuring gives both.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Step 1: Add to cart",
+        "Step 2: Checkout",
+        "Step 3: Pay"
+      ],
+      "mistakes": [
+        "Forgetting that i starts at 0."
+      ],
+      "challenge": "Mark the last step with \"(final)\".",
+      "concepts": [
+        "entries()",
+        "destructuring"
+      ],
+      "difficulty": "beginner",
+      "feature": "entries",
+      "appType": "checkout steps",
+      "id": "ex-029-02",
+      "files": {
+        "js": "examples/ex-029-02-entries.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Looping over objects",
+      "explanation": "Each element is an object; read its properties.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Paid: 35"
+      ],
+      "mistakes": [
+        "Adding order instead of order.total."
+      ],
+      "challenge": "Count the unpaid orders too.",
+      "concepts": [
+        "array of objects"
+      ],
+      "difficulty": "intermediate",
+      "feature": "objects in arrays",
+      "appType": "sales report",
+      "id": "ex-029-03",
+      "files": {
+        "js": "examples/ex-029-03-objects-loop.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Strings are iterable",
+      "explanation": "for...of visits each character.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ABC 3"
+      ],
+      "mistakes": [
+        "Using code.length with for...of; it is not needed."
+      ],
+      "challenge": "Count vowels in a word.",
+      "concepts": [
+        "for...of",
+        "strings"
+      ],
+      "difficulty": "intermediate",
+      "feature": "string iteration",
+      "appType": "code validator",
+      "id": "ex-029-04",
+      "files": {
+        "js": "examples/ex-029-04-string-iteration.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-029-a",
+    "exercise-029-b",
+    "exercise-029-c"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The note is not saved",
+  "objective": "Use the right transaction mode.",
+  "env": "dom",
+  "html": "<p>Save a note</p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "saved: yes",
+      "ReadOnlyError",
+      "Nothing",
+      "saved: no"
+    ],
+    "answer": 1,
+    "explanation": "transaction(\"notes\") is readonly by default, so put throws ReadOnlyError."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Open the transaction in the mode that allows writing.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one note",
+  "expectedOutput": "saved: yes",
+  "hints": [
+    "What is the default mode?",
+    "transaction takes a second argument.",
+    "transaction(\"notes\", \"readwrite\")"
+  ],
+  "id": "exercise-070-a",
+  "dir": "exercises/exercise-070-a-readwrite-mode"
+}

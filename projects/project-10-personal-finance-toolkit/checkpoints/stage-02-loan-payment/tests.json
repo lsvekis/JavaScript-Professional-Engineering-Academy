@@ -1,0 +1,50 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Simple interest",
+      "kind": "value",
+      "expr": "simpleInterest(5000, 4, 10)",
+      "expect": 2000
+    },
+    {
+      "name": "Compound interest, monthly",
+      "kind": "value",
+      "expr": "compoundBalance(5000, 4, 10, 12)",
+      "expect": 7454.16
+    },
+    {
+      "name": "Compound interest, yearly",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 10, 2, 1)",
+      "expect": 1210
+    },
+    {
+      "name": "Zero years leaves the principal",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 5, 0, 12)",
+      "expect": 1000,
+      "hidden": true
+    },
+    {
+      "name": "Monthly payment",
+      "kind": "value",
+      "expr": "monthlyPayment(20000, 6, 60)",
+      "expect": 386.66
+    },
+    {
+      "name": "A 0% loan divides evenly",
+      "kind": "value",
+      "expr": "monthlyPayment(1200, 0, 12)",
+      "expect": 100
+    },
+    {
+      "name": "Total interest",
+      "kind": "value",
+      "expr": "totalInterest(386.66, 60, 20000)",
+      "expect": 3199.6
+    }
+  ]
+}

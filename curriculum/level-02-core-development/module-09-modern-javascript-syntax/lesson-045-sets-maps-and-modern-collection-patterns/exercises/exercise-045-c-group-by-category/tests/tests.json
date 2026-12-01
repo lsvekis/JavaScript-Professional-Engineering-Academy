@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-045-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints groups and shared tags",
+      "kind": "output",
+      "expect": [
+        "Map(2) {\"drink\" => [\"Tea\", \"Juice\"], \"food\" => [\"Cake\"]}",
+        "[\"js\"]"
+      ]
+    },
+    {
+      "name": "Empty input",
+      "kind": "value",
+      "expr": "groupByCategory([]).size",
+      "expect": 0
+    },
+    {
+      "name": "No shared tags",
+      "kind": "value",
+      "expr": "sharedTags([\"a\"], [\"b\"])",
+      "expect": []
+    }
+  ]
+}

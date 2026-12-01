@@ -1,0 +1,43 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The grid shows 7 days per habit",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#grid thead th').length === 11 && document.querySelectorAll('#grid tbody tr').length === 3 && document.querySelector('[aria-label=\"Drink water on 2026-03-10\"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[aria-label=\"Stretch on 2026-03-10\"]').getAttribute('aria-pressed') === 'false'",
+      "expectText": "11 headers, 3 rows, pressed states"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The last 7 days",
+      "kind": "value",
+      "expr": "[lastDays(TODAY, 7)[0], lastDays(TODAY, 7).at(-1), lastDays(TODAY, 7).length]",
+      "expect": [
+        "2026-03-04",
+        "2026-03-10",
+        7
+      ]
+    },
+    {
+      "name": "Across a month end",
+      "kind": "value",
+      "expr": "lastDays('2026-03-02', 3)",
+      "expect": [
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02"
+      ]
+    },
+    {
+      "name": "Done on a day",
+      "kind": "value",
+      "expr": "[isDone(SAMPLE_HABITS[0], TODAY), isDone(SAMPLE_HABITS[2], TODAY)]",
+      "expect": [
+        true,
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "number": 41,
+  "openingQuestion": "A function receives an order object but only needs its id and total. Is there a shorter way than writing order.id and order.total everywhere?",
+  "objective": "Unpack values from arrays and objects with destructuring, rename and default the unpacked variables, and destructure function parameters.",
+  "prerequisites": [
+    "lesson-036",
+    "lesson-038"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "destructuring"
+  ],
+  "starter": {
+    "code": "const order = { id: 7, total: 42, status: \"paid\" };\nconst { id, total } = order;\nconsole.log(id, total);\nconst [first, second] = [\"red\", \"green\", \"blue\"];\nconsole.log(first, second);\n",
+    "note": "Destructuring copies values out of an object or array into variables in one statement."
+  },
+  "beginner": [
+    "**Object destructuring** creates variables named after properties: `const { name, city } = user;` is the same as writing `const name = user.name; const city = user.city;`.",
+    "**Array destructuring** unpacks by position: `const [a, b] = [10, 20];` gives a = 10 and b = 20. Skip a position with an empty slot: `const [, second] = list;`.",
+    "Rename while unpacking with a colon: `const { name: fullName } = user;` creates `fullName`, not `name`.",
+    "Give a fallback with `=`: `const { role = \"viewer\" } = user;` uses \"viewer\" only when `user.role` is undefined."
+  ],
+  "professional": [
+    "Defaults apply only for `undefined`, not for `null`, `0` or `\"\"`.",
+    "Destructuring `null` or `undefined` throws a TypeError. Parameters often default to an empty object: `function f({ size = 10 } = {})`.",
+    "Swapping without a temporary variable: `[a, b] = [b, a];`. Start a line like this with a semicolon on the previous line, or the array may join the previous expression.",
+    "Destructured parameters document which properties a function uses, which makes call sites and refactors safer than passing the whole object around unexplained."
+  ],
+  "definitions": [
+    {
+      "term": "Destructuring",
+      "definition": "Syntax that unpacks values from arrays or properties from objects into variables."
+    },
+    {
+      "term": "Object destructuring",
+      "definition": "Unpacking properties by name with const { a, b } = obj."
+    },
+    {
+      "term": "Array destructuring",
+      "definition": "Unpacking elements by position with const [a, b] = list."
+    },
+    {
+      "term": "Default value",
+      "definition": "A fallback used when the unpacked value is undefined."
+    },
+    {
+      "term": "Parameter destructuring",
+      "definition": "Destructuring an argument directly in a function's parameter list."
+    }
+  ],
+  "visual": {
+    "object": "object-028",
+    "title": "Destructuring visualizer",
+    "caption": "Pick a pattern and watch each variable receive its value, its default, or undefined."
+  },
+  "prediction": {
+    "code": "const { a = 1, b = 2 } = { a: null, b: undefined };\nconsole.log(a, b);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 2",
+      "null 2",
+      "null undefined",
+      "1 undefined"
+    ],
+    "answer": 1,
+    "explanation": "Defaults apply only to undefined. a is null, so it stays null; b is undefined, so it becomes 2."
+  },
+  "debugging": "debug-041",
+  "scenario": {
+    "title": "Reading API responses",
+    "text": "A dashboard receives a large response object but each widget needs only a few fields. Destructuring at the top of each widget function names exactly what it reads and supplies safe defaults.",
+    "code": "const response = { user: \"ada\", unread: 3 };\nconst { user, unread = 0, alerts = [] } = response;\nconsole.log(`${user}: ${unread} unread, ${alerts.length} alerts`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-041-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Ada 36",
+        "undefined undefined",
+        "name age",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The keys match.",
+        "Values are printed.",
+        "Valid code."
+      ],
+      "code": "const { name, age } = { name: \"Ada\", age: 36 };\nconsole.log(name, age);"
+    },
+    {
+      "id": "q-041-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "undefined"
+      ],
+      "answer": 2,
+      "explanations": [
+        "That is the first.",
+        "That is the second.",
+        "Correct: two slots are skipped.",
+        "The third exists."
+      ],
+      "code": "const [, , c] = [10, 20, 30];\nconsole.log(c);"
+    },
+    {
+      "id": "q-041-3",
+      "typeLabel": "Concept",
+      "question": "In `const { title: heading } = page;`, which variable is created?",
+      "options": [
+        "title",
+        "heading",
+        "both",
+        "page.heading"
+      ],
+      "answer": 1,
+      "explanations": [
+        "title is the key being read.",
+        "Correct.",
+        "Only heading.",
+        "No property is created."
+      ]
+    },
+    {
+      "id": "q-041-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw a TypeError?",
+      "options": [
+        "show needs a return",
+        "show() passes undefined, which cannot be destructured",
+        "size is reserved",
+        "Defaults are not allowed in parameters"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the cause.",
+        "Correct: add = {} to the parameter.",
+        "It is not reserved.",
+        "They are allowed."
+      ],
+      "code": "function show({ size = 10 }) { return size; }\nshow();"
+    },
+    {
+      "id": "q-041-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "0",
+        "5",
+        "undefined",
+        "null"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 0 is not undefined, so the default is not used.",
+        "Defaults apply only to undefined.",
+        "The value is 0.",
+        "The value is 0."
+      ],
+      "code": "const { count = 5 } = { count: 0 };\nconsole.log(count);"
+    },
+    {
+      "id": "q-041-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which signature best documents the properties a function uses?",
+      "options": [
+        "function save(options)",
+        "function save({ id, name, overwrite = false })",
+        "function save(a, b, c, d)",
+        "function save(...args)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Callers must read the body to know.",
+        "Correct.",
+        "Positions are easy to mix up.",
+        "Hides everything."
+      ]
+    }
+  ],
+  "summary": [
+    "Object destructuring unpacks by name; array destructuring by position.",
+    "A colon renames; = supplies a default for undefined.",
+    "Destructure parameters to document what a function needs.",
+    "Give destructured parameters a default of {} when the argument is optional."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-042",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "destructuring",
+      "prompt": "Context: I am learning destructuring in JavaScript.\nTask: Explain object and array destructuring, renaming and defaults with a user settings example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "destructuring drill",
+      "prompt": "Context: I have practised destructuring.\nTask: Give me six destructuring snippets, including defaults with null and undefined, and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "destructuring bug",
+      "prompt": "Context: My destructured variable is undefined even though the object has the data.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "destructuring practice",
+      "prompt": "Context: I finished the destructuring exercises.\nTask: Create three exercises that use destructuring on API-style responses.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "destructuring review",
+      "prompt": "Context: Here is my code that uses destructuring.\nTask: Review my functions and suggest where destructured parameters would make them clearer.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-041",
+  "title": "Destructuring",
+  "slug": "lesson-041-destructuring",
+  "module": "M09",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Unpack an object",
+      "explanation": "Each name in the braces becomes a variable holding that property.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada",
+        "pro"
+      ],
+      "mistakes": [
+        "Expecting the variable names to be free to choose; without a colon they must match the keys."
+      ],
+      "challenge": "Also unpack city and print all three on one line.",
+      "concepts": [
+        "object destructuring"
+      ],
+      "difficulty": "beginner",
+      "feature": "destructuring objects",
+      "appType": "user profile",
+      "id": "ex-041-01",
+      "files": {
+        "js": "examples/ex-041-01-object-basics.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Unpack an array",
+      "explanation": "Array destructuring works by position, and an empty slot skips one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Grace Linus Ada"
+      ],
+      "mistakes": [
+        "Using braces for arrays; braces match by name, so they would look for properties called gold and silver."
+      ],
+      "challenge": "Unpack the fourth place too.",
+      "concepts": [
+        "array destructuring"
+      ],
+      "difficulty": "beginner",
+      "feature": "destructuring arrays",
+      "appType": "leaderboard",
+      "id": "ex-041-02",
+      "files": {
+        "js": "examples/ex-041-02-array-basics.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Rename and default",
+      "explanation": "A colon renames; = gives a fallback for undefined values.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "dark 16 en"
+      ],
+      "mistakes": [
+        "Reading `theme` after renaming it; only colorScheme exists."
+      ],
+      "challenge": "Set fontSize to null and predict the output before running.",
+      "concepts": [
+        "renaming",
+        "defaults"
+      ],
+      "difficulty": "intermediate",
+      "feature": "destructuring defaults",
+      "appType": "settings panel",
+      "id": "ex-041-03",
+      "files": {
+        "js": "examples/ex-041-03-rename-default.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Destructured parameters",
+      "explanation": "Unpacking in the parameter list shows exactly which properties a function needs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lamp: 30 USD",
+        "Mug: 8 EUR"
+      ],
+      "mistakes": [
+        "Calling label() with no argument, which throws because undefined cannot be destructured."
+      ],
+      "challenge": "Give the parameter a default of {} and call label() with no argument.",
+      "concepts": [
+        "parameter destructuring"
+      ],
+      "difficulty": "intermediate",
+      "feature": "destructuring parameters",
+      "appType": "price labels",
+      "id": "ex-041-04",
+      "files": {
+        "js": "examples/ex-041-04-parameters.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Swap two variables",
+      "explanation": "Destructuring an array literal swaps values without a temporary variable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "B A"
+      ],
+      "mistakes": [
+        "Leaving out the semicolon before a line that starts with [."
+      ],
+      "challenge": "Rotate three variables a, b, c so a gets b, b gets c and c gets a.",
+      "concepts": [
+        "swap"
+      ],
+      "difficulty": "intermediate",
+      "feature": "swapping",
+      "appType": "layout editor",
+      "id": "ex-041-05",
+      "files": {
+        "js": "examples/ex-041-05-swap.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-041-a",
+    "exercise-041-b",
+    "exercise-041-c"
+  ]
+}

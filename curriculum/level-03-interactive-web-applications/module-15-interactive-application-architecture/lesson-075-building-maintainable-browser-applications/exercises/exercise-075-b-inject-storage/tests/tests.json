@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-075-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the recent list",
+      "kind": "output",
+      "expect": [
+        "rug, desk, lamp [\"rug\",\"desk\",\"lamp\"]"
+      ]
+    },
+    {
+      "name": "Does not touch localStorage",
+      "kind": "value",
+      "expr": "localStorage.length",
+      "expect": 0
+    },
+    {
+      "name": "Bad stored data gives []",
+      "kind": "value",
+      "expr": "createRecent({ getItem: () => \"{bad\", setItem() {} }, \"k\", 3).list()",
+      "expect": []
+    }
+  ]
+}

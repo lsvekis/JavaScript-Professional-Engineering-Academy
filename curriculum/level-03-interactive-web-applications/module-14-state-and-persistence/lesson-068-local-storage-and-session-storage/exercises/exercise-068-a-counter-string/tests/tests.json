@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-068-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2",
+      "kind": "output",
+      "expect": [
+        "2"
+      ]
+    },
+    {
+      "name": "Stored as \"2\"",
+      "kind": "value",
+      "expr": "localStorage.getItem(\"count\")",
+      "expect": "2"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "Re-render the to-do list",
+  "objective": "Render from data so repeated renders never duplicate items.",
+  "env": "dom",
+  "html": "<ul id=\"todos\"></ul>\n",
+  "instructions": [
+    "`renderTodos(list, todos)` shows one `li` per todo (`{ text, done }`). Done items have the text `\"✓ TEXT\"` and the class `done`.",
+    "Calling it again must replace the old items, not add more. Return the number of items shown.",
+    "Render `[{ text: \"Pay rent\", done: true }, { text: \"Call Sam\", done: false }]` twice, then print `document.querySelectorAll(\"#todos li\").length`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two todos, rendered twice",
+  "expectedOutput": "2",
+  "hints": [
+    "Build an array of li elements with map.",
+    "list.replaceChildren(...items) clears and inserts in one step.",
+    "if (t.done) li.classList.add(\"done\");"
+  ],
+  "id": "exercise-054-c",
+  "dir": "exercises/exercise-054-c-render-todos"
+}

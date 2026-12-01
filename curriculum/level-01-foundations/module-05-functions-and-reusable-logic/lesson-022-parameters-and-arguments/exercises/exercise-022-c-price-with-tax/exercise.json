@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Price with tax",
+  "objective": "Design a function with three parameters and a default.",
+  "instructions": [
+    "Write `printPrice(name, quantity, unitPrice, taxRate = 0.1)`.",
+    "It prints `name: quantity x $unit + tax = $total` with money to 2 decimals, where total = quantity × unitPrice × (1 + taxRate).",
+    "Call `printPrice(\"Mug\", 2, 8)` and `printPrice(\"Book\", 1, 20, 0)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two calls",
+  "expectedOutput": "Mug: 2 x $8.00 + tax = $17.60\nBook: 1 x $20.00 + tax = $20.00",
+  "hints": [
+    "Calculate total inside the function first.",
+    "Use toFixed(2) for unitPrice and total.",
+    "const total = quantity * unitPrice * (1 + taxRate);"
+  ],
+  "id": "exercise-022-c",
+  "dir": "exercises/exercise-022-c-price-with-tax"
+}

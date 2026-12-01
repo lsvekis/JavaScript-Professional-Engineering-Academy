@@ -1,0 +1,41 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Order totals",
+      "kind": "value",
+      "expr": "ORDERS.map(orderTotal)",
+      "expect": [
+        140,
+        70,
+        144,
+        120,
+        85,
+        105,
+        136,
+        25
+      ]
+    },
+    {
+      "name": "Join with customers",
+      "kind": "value",
+      "expr": "(() => { const e = enrichOrders(ORDERS, CUSTOMERS); return [e[0].customer, e[0].country, e[0].total, e[7].customer, e[7].country]; })()",
+      "expect": [
+        "Aurora Cafe",
+        "CA",
+        140,
+        "Unknown",
+        "?"
+      ]
+    },
+    {
+      "name": "Joining does not change the orders",
+      "kind": "value",
+      "expr": "(enrichOrders(ORDERS, CUSTOMERS), 'total' in ORDERS[0])",
+      "expect": false,
+      "hidden": true
+    }
+  ]
+}

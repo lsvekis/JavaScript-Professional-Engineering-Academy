@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-004-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the cart lines and total",
+      "kind": "output",
+      "expect": [
+        "Cart",
+        "Product A: 50",
+        "Product B: 40",
+        "Product C: 45",
+        "Total: 135"
+      ],
+      "explain": "Indentation from console.group is ignored by this test; the text must match."
+    },
+    {
+      "name": "Uses console.group and console.groupEnd",
+      "kind": "check",
+      "code": "return /console\\.group\\(/.test(__jspa.source) && /console\\.groupEnd\\(/.test(__jspa.source)",
+      "expectText": "Both calls are present"
+    },
+    {
+      "name": "The total is calculated",
+      "kind": "check",
+      "code": "return !/Total:\"?,?\\s*\"?\\s*135/.test(__jspa.source)",
+      "expectText": "135 is not typed directly"
+    }
+  ]
+}

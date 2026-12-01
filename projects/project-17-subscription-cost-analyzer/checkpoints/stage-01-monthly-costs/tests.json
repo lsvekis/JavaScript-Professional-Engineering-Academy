@@ -1,0 +1,39 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Monthly cost for each cycle",
+      "kind": "value",
+      "expr": "SUBSCRIPTIONS.map(monthlyCost)",
+      "expect": [
+        12.99,
+        10.99,
+        8.33,
+        10.83,
+        4.99,
+        19
+      ]
+    },
+    {
+      "name": "Totals",
+      "kind": "value",
+      "expr": "[totalMonthly(SUBSCRIPTIONS), totalYearly(SUBSCRIPTIONS)]",
+      "expect": [
+        67.13,
+        805.56
+      ]
+    },
+    {
+      "name": "No subscriptions cost nothing",
+      "kind": "value",
+      "expr": "[totalMonthly([]), totalYearly([])]",
+      "expect": [
+        0,
+        0
+      ],
+      "hidden": true
+    }
+  ]
+}

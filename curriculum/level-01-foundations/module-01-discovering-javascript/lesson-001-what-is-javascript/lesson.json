@@ -1,0 +1,343 @@
+{
+  "number": 1,
+  "openingQuestion": "When you change a quantity in an online shop and the total updates instantly, without the page reloading, what is doing that work?",
+  "objective": "Explain what JavaScript is, name the places it runs (browsers, Node.js and other hosts) and run your first lines of JavaScript in a safe environment.",
+  "prerequisites": [
+    "None. A modern browser is all you need."
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "javascript-basics",
+    "console-output"
+  ],
+  "starter": {
+    "code": "console.log(\"Hello! JavaScript is running.\");\nconsole.log(2 + 3);\n",
+    "note": "Press Run Code. Two lines appear in the console: the text, then the number 5."
+  },
+  "beginner": [
+    "JavaScript is a programming language: a precise way to give a computer instructions. You write the instructions as text, and a program called a **JavaScript engine** reads them and carries them out, one after another.",
+    "Every modern web browser contains a JavaScript engine. That is why JavaScript is the language of interactive websites: it reacts when you click, checks a form before it is sent, updates a shopping-cart total or draws a chart.",
+    "JavaScript is not limited to browsers. **Node.js** runs JavaScript on servers and laptops, where it can read files and answer web requests. Level 5 of this academy uses Node.js, and those lessons come with projects you run on your own computer.",
+    "When you press Run Code in a lesson, your code runs in a **sandbox**: a sealed-off area of your browser. Your code can calculate and print results, but it cannot see this page or your saved progress, so you can experiment freely."
+  ],
+  "professional": [
+    "JavaScript is standardised as ECMAScript (ECMA-262). The language defines values, operators, functions, objects, modules and so on, but no way to show a window, read a file or make a network request. Those capabilities come from the **host environment**.",
+    "A browser host adds Web APIs such as the DOM (`document`), `fetch`, timers and storage. Node.js adds modules such as `fs` and `http` instead. The language core is shared, so `2 + 3` behaves identically everywhere, while `document` only exists in a page.",
+    "Engines (V8 in Chrome and Node.js, SpiderMonkey in Firefox, JavaScriptCore in Safari) parse the source text, compile it and execute it on one thread per agent, scheduling further work with an event loop.",
+    "The academy runs plain-JavaScript lessons in a dedicated Web Worker created inside a sandboxed iframe with an opaque origin, and DOM lessons in a fresh sandboxed iframe. A worker has no `document`, which is why DOM examples show a separate preview."
+  ],
+  "definitions": [
+    {
+      "term": "JavaScript",
+      "definition": "A programming language used to make web pages interactive and, with Node.js, to build servers and tools."
+    },
+    {
+      "term": "JavaScript engine",
+      "definition": "The program inside a browser or Node.js that reads JavaScript code and carries it out."
+    },
+    {
+      "term": "Host environment",
+      "definition": "The place JavaScript runs (a browser, Node.js, a worker). It adds extra capabilities such as `document` or file access."
+    },
+    {
+      "term": "Node.js",
+      "definition": "A program that runs JavaScript outside the browser, on servers and on your own computer."
+    },
+    {
+      "term": "Console",
+      "definition": "A text area where a program can print messages with `console.log`. Developers use it to see results and find problems."
+    },
+    {
+      "term": "Sandbox",
+      "definition": "An isolated area where code runs without access to the rest of the page or your data."
+    }
+  ],
+  "visual": {
+    "object": "lesson-hosts",
+    "title": "Where does this code run?",
+    "caption": "Sort each capability: does it belong to the JavaScript language (available everywhere), the browser host or the Node.js host?"
+  },
+  "prediction": {
+    "code": "console.log(\"A\");\nconsole.log(2 * 5);\nconsole.log(\"2 * 5\");\n",
+    "question": "What does this program print, line by line?",
+    "options": [
+      "A, 10, 10",
+      "A, 10, 2 * 5",
+      "A, 2 * 5, 2 * 5",
+      "Nothing: it has an error"
+    ],
+    "answer": 1,
+    "explanation": "Text in quotes is a string and is printed exactly. Without quotes, `2 * 5` is an expression that JavaScript calculates to 10."
+  },
+  "debugging": "debug-001",
+  "scenario": {
+    "title": "A bakery order form",
+    "text": "A small online bakery wants its order form to show the price as customers change quantities. JavaScript in the page can recalculate the total instantly, without reloading. Later, a Node.js server could store each order. You will build exactly this kind of calculator in the Shopping Cart project, starting with plain calculations in Stage 1.",
+    "code": "const croissant = 3;\nconst quantity = 4;\nconsole.log(\"Order total:\", croissant * quantity);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-001-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this line print?",
+      "code": "console.log(3 + 4);",
+      "options": [
+        "3 + 4",
+        "7",
+        "34",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Without quotes, 3 + 4 is calculated, not printed as text.",
+        "Correct: the expression is evaluated to 7 before console.log prints it.",
+        "34 would need strings: \"3\" + \"4\".",
+        "console.log prints the value it receives; here that is 7."
+      ]
+    },
+    {
+      "id": "q-001-2",
+      "typeLabel": "Concept",
+      "question": "Which part of a browser reads and carries out JavaScript instructions?",
+      "options": [
+        "The JavaScript engine",
+        "The HTML parser",
+        "The operating system's file manager",
+        "The CSS renderer"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: engines such as V8 or SpiderMonkey execute JavaScript.",
+        "The HTML parser builds the page structure; it hands scripts to the engine.",
+        "The file manager does not run web code.",
+        "The CSS renderer handles styles, not JavaScript."
+      ]
+    },
+    {
+      "id": "q-001-3",
+      "typeLabel": "Concept",
+      "question": "Which of these comes from the browser host, not from the JavaScript language itself?",
+      "options": [
+        "Numbers like 42",
+        "The + operator",
+        "`document.querySelector`",
+        "Strings like \"hi\""
+      ],
+      "answer": 2,
+      "explanations": [
+        "Numbers are part of the language and exist in every host.",
+        "Operators are part of the language.",
+        "Correct: `document` is a Web API that only browser pages provide.",
+        "Strings are part of the language."
+      ]
+    },
+    {
+      "id": "q-001-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this line fail?",
+      "code": "console.log(\"Total: \" 25);",
+      "options": [
+        "console.log can only print text",
+        "A comma (or +) is missing between the two values",
+        "25 must be in quotes",
+        "The line needs a semicolon"
+      ],
+      "answer": 1,
+      "explanations": [
+        "console.log prints any value, including numbers.",
+        "Correct: two values next to each other need a comma or an operator between them.",
+        "Numbers do not need quotes.",
+        "Semicolons are optional here; the missing comma is the problem."
+      ]
+    },
+    {
+      "id": "q-001-5",
+      "typeLabel": "Concept",
+      "question": "Where can JavaScript run?",
+      "options": [
+        "Only in web browsers",
+        "Only on servers",
+        "In browsers, in Node.js and in other hosts",
+        "Only inside HTML files"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Browsers are one host among several.",
+        "Servers (with Node.js) are one host among several.",
+        "Correct: the same language runs in many hosts, each adding its own capabilities.",
+        "JavaScript can live in its own .js files and run outside HTML."
+      ]
+    },
+    {
+      "id": "q-001-6",
+      "typeLabel": "Choose an environment",
+      "question": "You need a script, started from the terminal, that renames files on your computer. Which environment fits?",
+      "options": [
+        "A browser page",
+        "Node.js",
+        "CSS",
+        "The sandbox in a lesson"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Browser pages cannot freely read or rename files on your disk, for security reasons.",
+        "Correct: Node.js provides file-system access through its fs module.",
+        "CSS styles pages; it cannot run scripts.",
+        "The lesson sandbox deliberately has no file access."
+      ]
+    }
+  ],
+  "summary": [
+    "JavaScript is a language; an engine runs it.",
+    "The host (browser, Node.js, worker) decides what extra features exist, such as `document` or file access.",
+    "`console.log` prints values; text in quotes is printed as written, expressions are calculated first.",
+    "Lesson code runs in a sandbox, so experimenting is safe."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-002",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Explain hosts with an analogy",
+      "prompt": "Context: I am a complete beginner in Lesson 1 of a JavaScript course.\nTask: Explain the difference between the JavaScript language and the browser or Node.js host, using one everyday analogy.\nConstraints: Under 150 words. No code longer than two lines. Do not introduce frameworks.\nExpected behaviour: I can say which of console.log, document and fs belongs to which environment.\nTesting: Finish with three quick questions I can answer to check my understanding, with answers hidden at the end."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Quiz me on output",
+      "prompt": "Context: I can use console.log with strings and arithmetic.\nTask: Give me five one-line console.log statements and ask me to predict each output.\nConstraints: Use only strings, numbers, + - * / and parentheses. Wait for my answers before revealing results.\nExpected behaviour: Each item has one exact output.\nTesting: After I answer, show the real output and explain any I got wrong."
+    },
+    {
+      "category": "Guided learning",
+      "title": "Walk me through running code",
+      "prompt": "Context: I have never run code before.\nTask: Guide me step by step to run `console.log(\"Hello\")` in my browser's developer console.\nConstraints: Assume Chrome or Firefox on a laptop. One step per message; wait for me to confirm.\nExpected behaviour: I see Hello printed in the console.\nTesting: Ask me to describe what I see after each step."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "More practice like Exercise C",
+      "prompt": "Context: I finished an exercise that prints a three-line café receipt with a calculated total.\nTask: Create two similar exercises with different items and prices.\nConstraints: Only console.log, strings, numbers and +. Provide expected output for each.\nExpected behaviour: Each exercise has exactly one correct output.\nTesting: Include the expected output so I can compare my result."
+    },
+    {
+      "category": "Debugging",
+      "title": "Help me read a syntax error",
+      "prompt": "Context: My code shows `SyntaxError: Unterminated string constant`.\nTask: Explain what the message means and how to find the problem without rewriting my code for me.\nConstraints: Ask me to paste the line number reported. Give hints, not the corrected line, unless I ask twice.\nExpected behaviour: I can find and fix the missing quote myself.\nTesting: Ask me to rerun the code and tell you the new output."
+    }
+  ],
+  "id": "lesson-001",
+  "title": "What JavaScript is and where it runs",
+  "slug": "lesson-001-what-is-javascript",
+  "module": "M01",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Your first output",
+      "explanation": "`console.log` prints whatever you put between its parentheses. Each call prints one line, in the order the lines appear.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "JavaScript is running.",
+        "This line runs second."
+      ],
+      "mistakes": [
+        "Forgetting the quotes around text: `console.log(Hello)` looks for something called Hello and fails."
+      ],
+      "challenge": "Add a third line that prints your own message.",
+      "concepts": [
+        "console.log",
+        "output"
+      ],
+      "difficulty": "beginner",
+      "feature": "console",
+      "appType": "console program",
+      "id": "ex-001-01",
+      "files": {
+        "js": "examples/ex-001-01-first-output.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "JavaScript calculates",
+      "explanation": "Numbers and arithmetic operators outside quotes are calculated. Multiplication happens before addition, as in ordinary maths.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "75",
+        "63",
+        "23"
+      ],
+      "mistakes": [
+        "Expecting `7 + 8 * 2` to be 30. Multiplication is done first, so it is 7 + 16."
+      ],
+      "challenge": "Change the last line so it prints 30 by adding parentheses.",
+      "concepts": [
+        "arithmetic",
+        "operator precedence"
+      ],
+      "difficulty": "beginner",
+      "feature": "operators",
+      "appType": "calculator",
+      "id": "ex-001-02",
+      "files": {
+        "js": "examples/ex-001-02-javascript-calculates.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "One language, many hosts",
+      "explanation": "These lines use only the JavaScript language itself, so they behave the same in a browser, a worker and Node.js.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "number",
+        "string",
+        "Math works everywhere: 9"
+      ],
+      "mistakes": [
+        "Assuming `document` exists everywhere. It is part of the browser host, not the language."
+      ],
+      "challenge": "Add `console.log(Math.min(4, 9, 2));` and predict the output first.",
+      "concepts": [
+        "host environment",
+        "typeof",
+        "Math"
+      ],
+      "difficulty": "beginner",
+      "feature": "typeof",
+      "appType": "console program",
+      "id": "ex-001-03",
+      "files": {
+        "js": "examples/ex-001-03-same-language-everywhere.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "JavaScript changes a page",
+      "env": "dom",
+      "explanation": "In a browser page, JavaScript can find an element and change its text. The preview below runs this code in a sandboxed page.",
+      "sampleInput": "The HTML file contains a paragraph with id status.",
+      "expectedOutput": [
+        "Updated: JavaScript changed this sentence."
+      ],
+      "expectedPreview": "The paragraph under Welcome reads: JavaScript changed this sentence.",
+      "mistakes": [
+        "Forgetting the # in `#status`: the # means 'the element whose id is status'."
+      ],
+      "challenge": "Change the heading too: select `#title` and give it new text.",
+      "concepts": [
+        "DOM preview",
+        "textContent"
+      ],
+      "difficulty": "beginner",
+      "feature": "DOM",
+      "browserApi": "document.querySelector",
+      "appType": "web page",
+      "id": "ex-001-04",
+      "files": {
+        "js": "examples/ex-001-04-javascript-changes-a-page.js",
+        "html": "examples/ex-001-04-javascript-changes-a-page.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-001-a",
+    "exercise-001-b",
+    "exercise-001-c"
+  ]
+}

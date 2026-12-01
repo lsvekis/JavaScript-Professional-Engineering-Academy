@@ -1,0 +1,334 @@
+{
+  "number": 38,
+  "openingQuestion": "An order has a customer, an address, and a list of items, each with its own price. How do you reach \"the price of the second item\" in data like that?",
+  "objective": "Read and update nested objects and arrays, follow a path step by step, loop over nested collections, and print nested data clearly.",
+  "prerequisites": [
+    "lesson-037",
+    "lesson-029"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "objects",
+    "nested-data"
+  ],
+  "starter": {
+    "code": "const order = {\n  id: 1042,\n  customer: { name: \"Ada\", address: { city: \"London\" } },\n  items: [{ name: \"Mug\", price: 8 }, { name: \"Tea\", price: 5 }]\n};\nconsole.log(order.customer.address.city);\nconsole.log(order.items[1].price);\n",
+    "note": "Read a path one step at a time: order → items → [1] → price."
+  },
+  "beginner": [
+    "Real data is **nested**: objects inside objects, arrays inside objects, objects inside arrays.",
+    "Follow a **path** one step at a time, using `.key` for objects and `[index]` for arrays: `order.items[1].price`.",
+    "When a path fails, log each step (`order`, then `order.items`, then `order.items[1]`) to find the first one that is undefined.",
+    "Loop over a nested array with for...of and read properties of each element; use nested loops for arrays inside arrays."
+  ],
+  "professional": [
+    "JSON from APIs is nested data. Validate its shape at the boundary (required keys, types, array vs object) before the rest of the code trusts it.",
+    "Deep paths couple code to data structure. Small accessor functions (`cityOf(order)`) localise that knowledge so a format change is fixed in one place.",
+    "Optional chaining (`order.customer?.address?.city`, Lesson 43) safely reads paths that may be missing, but do not use it to hide data that must exist.",
+    "`console.log` in the academy prints nested values; in browsers `console.dir(obj, { depth })` or `JSON.stringify(obj, null, 2)` help inspect deep structures."
+  ],
+  "definitions": [
+    {
+      "term": "Nested object",
+      "definition": "An object stored as a property value inside another object."
+    },
+    {
+      "term": "Path",
+      "definition": "The sequence of keys and indexes that leads to a value, such as order.items[0].price."
+    },
+    {
+      "term": "Array of objects",
+      "definition": "A list whose elements are objects, the most common shape of app data."
+    },
+    {
+      "term": "JSON",
+      "definition": "A text format for nested data, using object and array syntax."
+    },
+    {
+      "term": "Accessor function",
+      "definition": "A small function that reads a value from a known place in a data structure."
+    }
+  ],
+  "visual": {
+    "object": "object-025",
+    "title": "Nested object explorer",
+    "caption": "See every path in a nested object, such as order.items[0].price, with the value at the end of it."
+  },
+  "prediction": {
+    "code": "const d = { a: [{ b: { c: [5, 6] } }] };\nconsole.log(d.a[0].b.c[1], d.a.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "6 1",
+      "5 1",
+      "6 2",
+      "undefined 1"
+    ],
+    "answer": 0,
+    "explanation": "a holds one object; its b.c array is [5, 6], and index 1 is 6."
+  },
+  "debugging": "debug-038",
+  "scenario": {
+    "title": "Reading an API response",
+    "text": "A weather API returns nested JSON: a location object and a list of hourly forecasts, each with nested temperature data. The app reads exactly the paths it needs and checks the shape first.",
+    "code": "const res = { city: { name: \"Oslo\" }, hours: [{ t: { c: -2 } }, { t: { c: 0 } }] };\nconsole.log(res.city.name, res.hours[1].t.c);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-038-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "2",
+        "b",
+        "undefined",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The value is printed.",
+        "The path exists.",
+        "Valid."
+      ],
+      "code": "const o = { a: { b: 2 } };\nconsole.log(o.a.b);"
+    },
+    {
+      "id": "q-038-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Pen",
+        "undefined",
+        "An error",
+        "items"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Index 0 exists.",
+        "Valid.",
+        "No."
+      ],
+      "code": "const o = { items: [{ n: \"Pen\" }] };\nconsole.log(o.items[0].n);"
+    },
+    {
+      "id": "q-038-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does o.items.n print undefined?",
+      "options": [
+        "items is an array, so an index is needed",
+        "n is misspelled",
+        "Objects cannot be nested",
+        "console.log is wrong"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is n.",
+        "They can.",
+        "It is fine."
+      ],
+      "code": "const o = { items: [{ n: \"Pen\" }] };\nconsole.log(o.items.n);"
+    },
+    {
+      "id": "q-038-4",
+      "typeLabel": "Concept",
+      "question": "What is the best first step when a deep path throws?",
+      "options": [
+        "Add try/catch everywhere",
+        "Log each step of the path to find the first undefined",
+        "Use JSON.stringify",
+        "Rename the properties"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides the cause.",
+        "Correct.",
+        "Can help, but locate first.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-038-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "string",
+        "object",
+        "undefined",
+        "number"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: JSON.stringify returns text.",
+        "It is a string.",
+        "It returns a value.",
+        "Text."
+      ],
+      "code": "console.log(typeof JSON.stringify({ a: [1] }));"
+    },
+    {
+      "id": "q-038-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Many screens read order.customer.address.city. What helps when the data format changes?",
+      "options": [
+        "Copy the path everywhere",
+        "One accessor function cityOf(order)",
+        "Global variables",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Every copy must be changed.",
+        "Correct.",
+        "Hidden state.",
+        "Something helps."
+      ]
+    }
+  ],
+  "summary": [
+    "Real data nests objects and arrays.",
+    "Follow paths one step at a time with . and [ ].",
+    "Log each step to find where a path breaks.",
+    "Use accessor functions for paths used in many places."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-039",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "nested objects and arrays",
+      "prompt": "Context: I am learning nested objects and arrays in JavaScript.\nTask: Explain how to read paths through nested objects and arrays with an order example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "nested objects and arrays drill",
+      "prompt": "Context: I have practised nested objects and arrays.\nTask: Give me six nested data structures and ask me to write the path to a value.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "nested objects and arrays bug",
+      "prompt": "Context: My code throws Cannot read properties of undefined on a long path.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "nested objects and arrays practice",
+      "prompt": "Context: I finished the nested objects and arrays exercises.\nTask: Create three exercises that summarise nested API-style data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "nested objects and arrays review",
+      "prompt": "Context: Here is my code that uses nested objects and arrays.\nTask: Review how my code reads deeply nested data and suggest accessor functions.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-038",
+  "title": "Nested objects and arrays",
+  "slug": "lesson-038-nested-objects-and-arrays",
+  "module": "M08",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Reading nested paths",
+      "explanation": "Each . or [ ] moves one level deeper.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "A1",
+        "Bo",
+        "2 1"
+      ],
+      "mistakes": [
+        "Forgetting the index: school.classes.room is undefined."
+      ],
+      "challenge": "Print the only student in B2.",
+      "concepts": [
+        "nested data",
+        "paths"
+      ],
+      "difficulty": "beginner",
+      "feature": "nested paths",
+      "appType": "school timetable",
+      "id": "ex-038-01",
+      "files": {
+        "js": "examples/ex-038-01-read-paths.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Updating nested values",
+      "explanation": "Assign at the end of a path.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{theme: \"dark\", alerts: {email: true, sms: false}}"
+      ],
+      "mistakes": [
+        "Replacing profile.prefs with a new object and losing alerts."
+      ],
+      "challenge": "Turn off email alerts.",
+      "concepts": [
+        "nested update"
+      ],
+      "difficulty": "intermediate",
+      "feature": "nested updates",
+      "appType": "settings page",
+      "id": "ex-038-02",
+      "files": {
+        "js": "examples/ex-038-02-update-nested.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Looping over nested arrays",
+      "explanation": "Outer loop over orders, inner loop over items.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Order 1: 10",
+        "Order 2: 15"
+      ],
+      "mistakes": [
+        "Looping over orders.items, which is undefined."
+      ],
+      "challenge": "Add a grand total of all orders.",
+      "concepts": [
+        "nested loops"
+      ],
+      "difficulty": "intermediate",
+      "feature": "nested iteration",
+      "appType": "order history",
+      "id": "ex-038-03",
+      "files": {
+        "js": "examples/ex-038-03-loop-nested.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Nested data as JSON",
+      "explanation": "JSON.stringify shows structure; JSON.parse reads it back.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"id\":7,\"items\":[{\"sku\":\"M1\",\"qty\":2}]}",
+        "2"
+      ],
+      "mistakes": [
+        "Reading text.items: the JSON string is text, not an object."
+      ],
+      "challenge": "Pretty-print with JSON.stringify(order, null, 2).",
+      "concepts": [
+        "JSON"
+      ],
+      "difficulty": "intermediate",
+      "feature": "JSON",
+      "appType": "API data",
+      "id": "ex-038-04",
+      "files": {
+        "js": "examples/ex-038-04-json.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-038-a",
+    "exercise-038-b",
+    "exercise-038-c"
+  ]
+}

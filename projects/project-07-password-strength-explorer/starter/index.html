@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Password Strength Explorer</h1>
+    <p class="muted small">Everything happens in this page: the password is not stored or sent anywhere. Do not type a real password you use.</p>
+    <div class="field"><label for="pw">Password to test</label>
+      <div class="row"><input id="pw" type="password" autocomplete="off" spellcheck="false" aria-describedby="label advice"><button type="button" id="toggle" class="secondary" aria-pressed="false">Show</button></div>
+    </div>
+    <meter id="meter" min="0" max="6" low="3" high="5" optimum="6" value="0" aria-label="Strength score"></meter>
+    <p class="big" id="label" aria-live="polite">Type a password</p>
+    <p id="advice" aria-live="polite"></p>
+  </main>
+  <script src="password.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

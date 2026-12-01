@@ -1,0 +1,230 @@
+{
+  "id": "project-08",
+  "title": "Interactive Quiz Game",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A five-question JavaScript quiz with streak bonuses, progress, a final percentage and a message, built from tested rule functions.",
+  "problem": "A study group wants a short quiz to check what they learned this week. Each correct answer scores 10 points plus a bonus for an answer streak, the quiz shows progress, and the end screen gives a percentage and an encouraging message.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Check an answer by comparing the chosen option with the correct one.",
+    "Score 10 points per correct answer plus 2 points for each previous correct answer in the streak (bonus up to 10).",
+    "Show 'Question 2 of 5' progress.",
+    "Work out the percentage of the maximum score and a message for it.",
+    "Move to the next question and end after the last one.",
+    "Track the current and best streak."
+  ],
+  "userStories": [
+    "As a learner, I want instant feedback on each answer.",
+    "As a learner, I want a final score and a message.",
+    "As a developer, I want the scoring rules tested."
+  ],
+  "acceptance": [
+    "Answering the first question correctly scores 10 and shows Correct!.",
+    "Two correct answers in a row score 10 + 12 = 22.",
+    "Five correct answers score 10 + 12 + 14 + 16 + 18 = 70, which is 100% and Outstanding!."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "questions.js",
+        "role": "The questions, options and answers. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "quiz.js",
+        "role": "Answer checks, points, streaks, progress and results. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Shows a question, handles option clicks and the end screen. Provided."
+      }
+    ],
+    "flow": "Click option → isCorrect → pointsFor(streak) → streakAfter → nextIndex → render question or results (percentScore, resultMessage)"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "answers-and-points",
+      "title": "Answers and points",
+      "lessons": [
+        "lesson-011",
+        "lesson-022",
+        "lesson-023"
+      ],
+      "goal": "Check answers and score them with a streak bonus.",
+      "concepts": [
+        "comparison",
+        "Math.min",
+        "parameters"
+      ],
+      "steps": [
+        "Discover the problem: a quiz that rewards consistency.",
+        "Look at questions.js: each question stores the index of its answer.",
+        "Implement isCorrect, pointsFor and streakAfter.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "questions.js",
+        "quiz.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-answers-and-points",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "progress",
+      "title": "Progress",
+      "lessons": [
+        "lesson-007",
+        "lesson-013",
+        "lesson-021"
+      ],
+      "goal": "Show progress, track the best streak and move through the questions.",
+      "concepts": [
+        "template text",
+        "Math.max",
+        "end conditions"
+      ],
+      "steps": [
+        "Implement progressText, bestStreak and nextIndex.",
+        "Press Run App and answer a few questions.",
+        "Check what happens after the last question."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "questions.js",
+        "quiz.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-progress",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "results",
+      "title": "Results",
+      "lessons": [
+        "lesson-016",
+        "lesson-015",
+        "lesson-025"
+      ],
+      "goal": "Score the whole quiz and give a message.",
+      "concepts": [
+        "for loops",
+        "percentages",
+        "decision rules",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement maxScore with a loop that reuses pointsFor.",
+        "Implement percentScore and resultMessage.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "questions.js",
+        "quiz.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-results",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "questions.js",
+        "quiz.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "questions.js",
+      "quiz.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "questions.js",
+      "quiz.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/quiz.test.js"
+  },
+  "sampleData": [
+    "sample-data/answers.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The score jumps by 20 on the first answer.",
+      "fix": "The bonus uses the streak before the answer: call pointsFor before streakAfter."
+    },
+    {
+      "problem": "The quiz never ends.",
+      "fix": "nextIndex must return -1 after the last question."
+    },
+    {
+      "problem": "100% is never reached.",
+      "fix": "maxScore must add the same bonus the player can earn, so reuse pointsFor."
+    }
+  ],
+  "extensions": [
+    "Add five questions to questions.js and check the data test still passes.",
+    "Shuffle the order of the options and keep the answer correct.",
+    "Show a review of wrong answers on the results screen."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Interactive Quiz Game. Task: explain why the streak bonus must use the streak from before the answer. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Interactive Quiz Game passes the visible tests. Task: check my scoring and end-of-quiz rules. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Interactive Quiz Game. Task: help me plan this extension: shuffle the options without breaking the answers. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-choice=\"1\"]').click();"
+}

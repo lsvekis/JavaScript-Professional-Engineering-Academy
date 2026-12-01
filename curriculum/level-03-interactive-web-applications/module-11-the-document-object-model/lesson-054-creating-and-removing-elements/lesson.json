@@ -1,0 +1,365 @@
+{
+  "number": 54,
+  "openingQuestion": "A to-do app starts empty and grows as you add tasks. Where do those new list items come from?",
+  "objective": "Create elements with createElement, insert them with append, prepend, before and after, remove them, re-render lists from data, and clone templates.",
+  "prerequisites": [
+    "lesson-053",
+    "lesson-032"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "dom",
+    "dom-creation"
+  ],
+  "starter": {
+    "code": "const list = document.querySelector(\"#list\");\nconst li = document.createElement(\"li\");\nli.textContent = \"Walk the dog\";\nlist.append(li);\nconsole.log(list.children.length);\n",
+    "note": "createElement makes a new element in memory; append puts it on the page.",
+    "html": "<ul id=\"list\"><li>Buy milk</li><li>Call Sam</li></ul>\n",
+    "env": "dom"
+  },
+  "beginner": [
+    "`document.createElement(\"li\")` creates a new element that is not on the page yet.",
+    "Set its content with textContent, then place it with `parent.append(el)` (at the end) or `parent.prepend(el)` (at the start).",
+    "`el.before(other)` and `el.after(other)` insert next to an existing element; `el.remove()` takes an element off the page.",
+    "To show a list from an array, create one element per item. `parent.replaceChildren(...elements)` swaps the old content for the new in one step."
+  ],
+  "professional": [
+    "Re-rendering from data (clear, then build from the array) keeps the page in sync with the data and avoids duplicates.",
+    "A node can only be in one place: appending an element that is already on the page moves it.",
+    "`<template>` holds inert markup you can `cloneNode(true)` and fill in, which keeps HTML structure out of JavaScript strings.",
+    "Each DOM insertion can trigger layout work. Build many elements first and insert them together (replaceChildren or a DocumentFragment)."
+  ],
+  "definitions": [
+    {
+      "term": "createElement",
+      "definition": "Creates a new element node that is not yet in the page."
+    },
+    {
+      "term": "append / prepend",
+      "definition": "Insert nodes or text at the end or start of an element."
+    },
+    {
+      "term": "remove",
+      "definition": "Takes an element out of the DOM."
+    },
+    {
+      "term": "replaceChildren",
+      "definition": "Replaces all of an element's children with the given nodes."
+    },
+    {
+      "term": "template element",
+      "definition": "An HTML element whose content is inert until cloned with JavaScript."
+    }
+  ],
+  "visual": {
+    "object": "object-038",
+    "title": "Element creation laboratory",
+    "caption": "Create, insert, move and remove elements in a live preview and watch the list change."
+  },
+  "prediction": {
+    "code": "// HTML: <div id=\"a\"><p id=\"p\">x</p></div><div id=\"b\"></div>\nconst p = document.querySelector(\"#p\");\ndocument.querySelector(\"#b\").append(p);\nconsole.log(document.querySelector(\"#a\").children.length, document.querySelector(\"#b\").children.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1",
+      "0 1",
+      "1 0",
+      "2 1"
+    ],
+    "answer": 1,
+    "explanation": "An element can only be in one place: appending it to #b moves it out of #a."
+  },
+  "debugging": "debug-054",
+  "scenario": {
+    "title": "Rendering from data",
+    "text": "A notes app keeps its notes in an array. Whenever a note is added or deleted, a render function rebuilds the list from the array with replaceChildren, so the page always matches the data.",
+    "code": "// function render() {\n//   list.replaceChildren(...notes.map(noteElement));\n// }\nconsole.log(\"Data changes, then render() rebuilds the list\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-054-1",
+      "typeLabel": "Concept",
+      "question": "Where is an element right after document.createElement(\"li\")?",
+      "options": [
+        "At the end of the body",
+        "Nowhere on the page yet",
+        "Inside the first ul",
+        "In the head"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is not inserted automatically.",
+        "Correct: insert it with append or similar.",
+        "Not inserted.",
+        "Not inserted."
+      ]
+    },
+    {
+      "id": "q-054-2",
+      "typeLabel": "Predict the output",
+      "question": "With `<ul id=\"u\"><li>A</li></ul>`, what is printed?",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "prepend puts B first.",
+        "Correct.",
+        "Only the first child's text.",
+        "Valid."
+      ],
+      "code": "const li = document.createElement(\"li\");\nli.textContent = \"B\";\ndocument.querySelector(\"#u\").prepend(li);\nconsole.log(document.querySelector(\"#u\").firstElementChild.textContent);"
+    },
+    {
+      "id": "q-054-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the list grow by three items every time render() runs?",
+      "options": [
+        "It appends without clearing the old items",
+        "map returns too many items",
+        "createElement duplicates",
+        "append copies elements"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use replaceChildren.",
+        "map returns three.",
+        "It creates one.",
+        "It inserts the given nodes."
+      ],
+      "code": "function render() {\n  for (const n of [\"A\", \"B\", \"C\"]) list.append(Object.assign(document.createElement(\"li\"), { textContent: n }));\n}"
+    },
+    {
+      "id": "q-054-4",
+      "typeLabel": "Concept",
+      "question": "What does el.remove() do?",
+      "options": [
+        "Deletes the variable",
+        "Takes the element out of the DOM",
+        "Clears its text only",
+        "Hides it with CSS"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The variable still exists.",
+        "Correct.",
+        "It removes the element.",
+        "It removes it from the tree."
+      ]
+    },
+    {
+      "id": "q-054-5",
+      "typeLabel": "Concept",
+      "question": "Why clone tpl.content instead of appending it?",
+      "options": [
+        "Templates cannot be cloned",
+        "So the template can be reused for every item",
+        "To make it faster only",
+        "content is read-only text"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They can.",
+        "Correct.",
+        "Reuse is the main reason.",
+        "It is a fragment of nodes."
+      ]
+    },
+    {
+      "id": "q-054-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Showing a list of user comments: which is safer?",
+      "options": [
+        "list.innerHTML += `<li>${c}</li>` for each comment",
+        "Create li elements and set textContent",
+        "document.write each comment",
+        "Use eval to build HTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unsafe with user text and re-parses the list each time.",
+        "Correct.",
+        "Outdated.",
+        "Never."
+      ]
+    }
+  ],
+  "summary": [
+    "createElement makes an element; append, prepend, before and after insert it.",
+    "remove() takes an element out of the page.",
+    "Render lists from data with replaceChildren to avoid duplicates.",
+    "Templates keep reusable markup in HTML."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-055",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "creating and removing DOM elements",
+      "prompt": "Context: I am learning creating and removing DOM elements in JavaScript.\nTask: Explain createElement, append, remove and replaceChildren with a to-do list.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "creating and removing DOM elements drill",
+      "prompt": "Context: I have practised creating and removing DOM elements.\nTask: Give me six snippets that insert, move and remove elements and ask what the page shows.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "creating and removing DOM elements bug",
+      "prompt": "Context: My list shows every item twice after I add a new one.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "creating and removing DOM elements practice",
+      "prompt": "Context: I finished the creating and removing DOM elements exercises.\nTask: Create three exercises that render lists from arrays.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "creating and removing DOM elements review",
+      "prompt": "Context: Here is my code that uses creating and removing DOM elements.\nTask: Review my rendering code for duplicates, innerHTML with user data and unnecessary DOM writes.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-054",
+  "title": "Creating and removing elements",
+  "slug": "lesson-054-creating-and-removing-elements",
+  "module": "M11",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Create and append",
+      "explanation": "A new element appears only after it is inserted.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2",
+        "3 Book dentist"
+      ],
+      "mistakes": [
+        "Creating the element and forgetting to append it."
+      ],
+      "challenge": "Use prepend instead and check firstElementChild.",
+      "concepts": [
+        "createElement",
+        "append"
+      ],
+      "difficulty": "beginner",
+      "feature": "adding elements",
+      "appType": "to-do list",
+      "env": "dom",
+      "browserApi": "Element.append",
+      "expectedPreview": "The list shows three items, ending with Book dentist.",
+      "id": "ex-054-01",
+      "files": {
+        "js": "examples/ex-054-01-append.js",
+        "html": "examples/ex-054-01-append.html"
+      }
+    },
+    {
+      "title": "Render a list from data",
+      "explanation": "One element per array item, inserted in one step.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Tea, Cake, Juice"
+      ],
+      "mistakes": [
+        "Building an HTML string with user data and assigning innerHTML."
+      ],
+      "challenge": "Add a price to each product and show it in the text.",
+      "concepts": [
+        "replaceChildren",
+        "map"
+      ],
+      "difficulty": "beginner",
+      "feature": "rendering lists",
+      "appType": "product list",
+      "env": "dom",
+      "id": "ex-054-02",
+      "files": {
+        "js": "examples/ex-054-02-render-array.js",
+        "html": "examples/ex-054-02-render-array.html"
+      }
+    },
+    {
+      "title": "Remove elements",
+      "explanation": "remove() takes an element off the page.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 Write report"
+      ],
+      "mistakes": [
+        "Removing items while looping over a live children collection and skipping some."
+      ],
+      "challenge": "Remove the remaining task too and check the length.",
+      "concepts": [
+        "remove"
+      ],
+      "difficulty": "intermediate",
+      "feature": "removing elements",
+      "appType": "task list",
+      "env": "dom",
+      "id": "ex-054-03",
+      "files": {
+        "js": "examples/ex-054-03-remove.js",
+        "html": "examples/ex-054-03-remove.html"
+      }
+    },
+    {
+      "title": "Insert in the right place",
+      "explanation": "before, after and prepend control the position.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Preheat > Measure > Mix > Bake"
+      ],
+      "mistakes": [
+        "Appending everything and then trying to sort the elements."
+      ],
+      "challenge": "Move Bake to the start by prepending the existing element.",
+      "concepts": [
+        "before",
+        "after",
+        "prepend"
+      ],
+      "difficulty": "intermediate",
+      "feature": "insert positions",
+      "appType": "recipe steps",
+      "env": "dom",
+      "id": "ex-054-04",
+      "files": {
+        "js": "examples/ex-054-04-positions.js",
+        "html": "examples/ex-054-04-positions.html"
+      }
+    },
+    {
+      "title": "Clone a template",
+      "explanation": "A template keeps markup in HTML; JavaScript clones and fills it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 Mug"
+      ],
+      "mistakes": [
+        "Appending tpl itself instead of a clone of tpl.content."
+      ],
+      "challenge": "Add a third product.",
+      "concepts": [
+        "template",
+        "cloneNode"
+      ],
+      "difficulty": "advanced",
+      "feature": "templates",
+      "appType": "product cards",
+      "env": "dom",
+      "id": "ex-054-05",
+      "files": {
+        "js": "examples/ex-054-05-template.js",
+        "html": "examples/ex-054-05-template.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-054-a",
+    "exercise-054-b",
+    "exercise-054-c"
+  ]
+}

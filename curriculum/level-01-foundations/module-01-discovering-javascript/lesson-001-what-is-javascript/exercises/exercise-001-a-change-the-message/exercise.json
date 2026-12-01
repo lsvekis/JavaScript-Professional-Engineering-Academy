@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Change the message",
+  "objective": "Edit working code and see your change in the output.",
+  "prediction": {
+    "question": "What will the second line print?",
+    "options": [
+      "10 + 5",
+      "15",
+      "105",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "10 + 5 is outside quotes, so JavaScript calculates it and console.log receives 15."
+  },
+  "instructions": [
+    "Answer the prediction question, then press **Run Code** to check it.",
+    "Change the first message so it prints exactly `I am learning JavaScript`.",
+    "Change the calculation on line 2 so it prints `144`. Use a calculation (for example a multiplication), not the number typed directly.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "I am learning JavaScript\n144",
+  "hints": [
+    "Text inside quotes is printed exactly as written. Numbers and operators outside quotes are calculated.",
+    "Edit the words between the quotes on line 1. On line 2, replace `10 + 5` with a multiplication that equals 144.",
+    "console.log(\"I am learning ...\");\nconsole.log(12 * ...);"
+  ],
+  "id": "exercise-001-a",
+  "dir": "exercises/exercise-001-a-change-the-message"
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-045-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Unique: 2",
+      "kind": "output",
+      "expect": [
+        "Unique: 2"
+      ]
+    }
+  ]
+}

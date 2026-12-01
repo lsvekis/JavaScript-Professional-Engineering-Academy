@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Derive the totals",
+  "objective": "Replace stored totals with functions.",
+  "instructions": [
+    "Write `lineTotal(line)` and `cartTotal(cart)`.",
+    "Print `cartTotal(cart)` (10), then set `cart.lines[0].qty = 3` and print it again (13).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two lines",
+  "expectedOutput": "10\n13",
+  "hints": [
+    "lineTotal = qty × unit.",
+    "cartTotal adds lineTotal for every line.",
+    "cart.lines.reduce((s, l) => s + lineTotal(l), 0)"
+  ],
+  "id": "exercise-040-b",
+  "dir": "exercises/exercise-040-b-derive-totals"
+}

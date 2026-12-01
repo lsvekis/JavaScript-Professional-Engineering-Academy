@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the property name",
+  "objective": "Read the property that actually exists.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Kettle: $24.99",
+      "Kettle: $undefined",
+      "An error",
+      "Kettle: $"
+    ],
+    "answer": 1,
+    "explanation": "There is no cost property, so it reads undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use the correct property so it prints `Kettle: $24.99`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one product",
+  "expectedOutput": "Kettle: $24.99",
+  "hints": [
+    "Which keys does product have?",
+    "cost is not one of them.",
+    "product.price"
+  ],
+  "id": "exercise-036-a",
+  "dir": "exercises/exercise-036-a-fix-the-property-name"
+}

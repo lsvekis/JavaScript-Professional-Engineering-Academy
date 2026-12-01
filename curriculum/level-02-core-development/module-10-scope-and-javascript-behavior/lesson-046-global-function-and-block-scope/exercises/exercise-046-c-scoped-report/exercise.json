@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Scoped report",
+  "objective": "Write a function that keeps all working variables local.",
+  "instructions": [
+    "`summarize(scores)` returns `\"N scores, best B, average A\"` with the average rounded to one decimal.",
+    "Declare every working variable inside the function, with `const` or `let` in the smallest block that needs it. Return `\"No scores\"` for an empty array.",
+    "Print `summarize([70, 85, 92])` and `summarize([])`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two arrays",
+  "expectedOutput": "3 scores, best 92, average 82.3\nNo scores",
+  "hints": [
+    "Handle the empty case first.",
+    "Math.max(...scores) gives the best.",
+    "(sum / scores.length).toFixed(1)"
+  ],
+  "id": "exercise-046-c",
+  "dir": "exercises/exercise-046-c-scoped-report"
+}

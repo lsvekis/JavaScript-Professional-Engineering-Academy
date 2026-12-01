@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-074-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints a,b",
+      "kind": "output",
+      "expect": [
+        "a,b"
+      ]
+    },
+    {
+      "name": "Last page is partial",
+      "kind": "value",
+      "expr": "getPage(items, 3, 2)",
+      "expect": [
+        "e"
+      ]
+    }
+  ]
+}

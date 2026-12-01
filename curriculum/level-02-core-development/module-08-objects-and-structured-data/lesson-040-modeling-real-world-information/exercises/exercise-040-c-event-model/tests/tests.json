@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-040-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 1 then the error",
+      "kind": "output",
+      "expect": [
+        "1",
+        "Not enough seats"
+      ]
+    },
+    {
+      "name": "Two bookings stored",
+      "kind": "value",
+      "expr": "bookings.map((b) => b.id)",
+      "expect": [
+        "k1",
+        "k2"
+      ]
+    },
+    {
+      "name": "seatsLeft is derived",
+      "kind": "check",
+      "code": "return !/seatsLeft\\s*:/.test(__jspa.source) && !/\\.seatsLeft\\s*=/.test(__jspa.source)",
+      "expectText": "seatsLeft is calculated, not stored"
+    }
+  ]
+}

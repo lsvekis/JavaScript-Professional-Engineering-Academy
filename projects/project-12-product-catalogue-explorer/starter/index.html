@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalogue Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Product Catalogue Explorer</h1>
+    <form id="filters" class="row" novalidate>
+      <div class="field"><label for="category">Category</label><select id="category"><option value="all">All</option><option value="outdoor">Outdoor</option><option value="home">Home</option><option value="office">Office</option></select></div>
+      <div class="field"><label for="max">Max price</label><input id="max" type="number" min="0" placeholder="any" style="width:90px"></div>
+      <div class="field"><label for="query">Search</label><input id="query" type="search"></div>
+      <div class="field"><label for="sort">Sort</label><select id="sort"><option value="name">Name</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Rating</option></select></div>
+      <label><input id="in-stock" type="checkbox"> In stock only</label>
+    </form>
+    <p id="summary" role="status"></p>
+    <ul id="grid" class="cards"></ul>
+    <p id="counts" class="small muted"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="catalogue.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible form submission</title>
+
+</head>
+<body>
+<form id="f" novalidate>
+  <label for="n">Name</label> <input id="n" name="name" required>
+  <p id="n-error"></p>
+  <label for="m">Email</label> <input id="m" name="email" type="email" required>
+  <p id="m-error"></p>
+  <button>Join</button>
+</form>
+<p id="status" role="status"></p>
+<script src="main.js"></script>
+</body>
+</html>

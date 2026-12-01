@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature Conversion Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Temperature Conversion Studio</h1>
+    <form id="convert-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="value">Temperature</label><input id="value" name="value" inputmode="decimal" value="100" aria-describedby="value-error"></div>
+        <div class="field"><label for="from">From</label><select id="from" name="from"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select></div>
+        <div class="field"><label for="to">To</label><select id="to" name="to"><option value="F">Fahrenheit</option><option value="C">Celsius</option><option value="K">Kelvin</option></select></div>
+        <button type="submit">Convert</button>
+      </div>
+      <p id="value-error" class="error" aria-live="polite"></p>
+    </form>
+    <p class="big" id="result" role="status">–</p>
+    <p id="feel" class="muted"></p>
+    <h2>Conversion table</h2>
+    <form id="table-form" class="row" novalidate>
+      <div class="field"><label for="start">Start °C</label><input id="start" name="start" value="0" size="5"></div>
+      <div class="field"><label for="end">End °C</label><input id="end" name="end" value="40" size="5"></div>
+      <div class="field"><label for="step">Step</label><input id="step" name="step" value="10" size="5"></div>
+      <button type="submit" class="secondary">Show table</button>
+    </form>
+    <pre id="table" aria-live="polite"></pre>
+  </main>
+  <script src="convert.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

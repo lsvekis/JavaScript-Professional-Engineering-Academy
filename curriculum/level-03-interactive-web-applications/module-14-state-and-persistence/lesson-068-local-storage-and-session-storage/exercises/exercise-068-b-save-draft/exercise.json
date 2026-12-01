@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Save a draft",
+  "objective": "Save on input and restore on load.",
+  "env": "dom",
+  "html": "<textarea id=\"draft\"></textarea>\n",
+  "instructions": [
+    "Restore the saved `draft` into the textarea, using `\"\"` when nothing is saved.",
+    "Save the textarea's value under `draft` on every `input` event.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "saved \"Dear team,\"",
+  "expectedOutput": "Dear team, thanks!",
+  "hints": [
+    "draft.value = localStorage.getItem(\"draft\") ?? \"\";",
+    "draft.addEventListener(\"input\", ...)",
+    "localStorage.setItem(\"draft\", draft.value);"
+  ],
+  "id": "exercise-068-b",
+  "dir": "exercises/exercise-068-b-save-draft"
+}

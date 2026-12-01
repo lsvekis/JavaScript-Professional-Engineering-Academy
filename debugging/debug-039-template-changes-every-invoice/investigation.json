@@ -1,0 +1,27 @@
+{
+  "id": "debug-039",
+  "slug": "template-changes-every-invoice",
+  "lesson": "lesson-039",
+  "level": 2,
+  "category": "Shared reference",
+  "title": "Every invoice ends up with the same customer",
+  "problem": "Two invoices are created from one template, but after filling the second, both show Grace as the customer.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check whether inv1.customer === inv2.customer.",
+    "Look at how the template is copied."
+  ],
+  "expected": "Ada Grace",
+  "actual": "Grace Grace",
+  "hints": [
+    "Is inv1.customer the same object as inv2.customer?",
+    "Spread copies the outer object only; customer is still the template's object.",
+    "Deep copy the template with structuredClone (or copy customer with spread too)."
+  ],
+  "rootCause": "A shallow copy of the template shared its nested customer object, so every invoice wrote into the same customer.",
+  "prevention": [
+    "Deep copy templates that contain nested objects.",
+    "Or build new objects from a factory function.",
+    "Test that two created objects do not share nested values."
+  ]
+}

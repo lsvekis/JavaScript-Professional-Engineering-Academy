@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Budget Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Personal Budget Calculator</h1>
+    <form id="budget-form" novalidate>
+      <fieldset><legend>Income</legend><div class="row">
+        <div class="field"><label for="rate">Hourly rate ($)</label><input id="rate" name="rate" inputmode="decimal" value="18" aria-describedby="rate-error"><p id="rate-error" class="error" aria-live="polite"></p></div>
+        <div class="field"><label for="hours">Hours per week</label><input id="hours" name="hours" inputmode="decimal" value="20" aria-describedby="hours-error"><p id="hours-error" class="error" aria-live="polite"></p></div>
+      </div></fieldset>
+      <fieldset><legend>Monthly expenses</legend><div class="row">
+        <div class="field"><label for="rent">Rent</label><input id="rent" name="rent" inputmode="decimal" value="700" aria-describedby="rent-error"><p id="rent-error" class="error" aria-live="polite"></p></div>
+        <div class="field"><label for="food">Food</label><input id="food" name="food" inputmode="decimal" value="300" aria-describedby="food-error"><p id="food-error" class="error" aria-live="polite"></p></div>
+        <div class="field"><label for="transport">Transport</label><input id="transport" name="transport" inputmode="decimal" value="100" aria-describedby="transport-error"><p id="transport-error" class="error" aria-live="polite"></p></div>
+        <div class="field"><label for="other">Other</label><input id="other" name="other" inputmode="decimal" value="150" aria-describedby="other-error"><p id="other-error" class="error" aria-live="polite"></p></div>
+      </div></fieldset>
+      <div class="row"><div class="field"><label for="goal">Savings goal ($)</label><input id="goal" name="goal" inputmode="decimal" value="1000" aria-describedby="goal-error"><p id="goal-error" class="error" aria-live="polite"></p></div></div>
+      <button type="submit">Calculate budget</button>
+    </form>
+    <h2>Summary</h2>
+    <dl class="result">
+      <dt>Monthly income</dt><dd id="income">–</dd>
+      <dt>Expenses</dt><dd id="expenses">–</dd>
+      <dt>Left over</dt><dd id="left">–</dd>
+      <dt>Status</dt><dd id="status">–</dd>
+      <dt>50/30/20: needs · wants · savings</dt><dd id="rule">–</dd>
+      <dt>Savings goal</dt><dd id="goal-result">–</dd>
+    </dl>
+    <p id="message" role="status"></p>
+  </main>
+  <script src="budget.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

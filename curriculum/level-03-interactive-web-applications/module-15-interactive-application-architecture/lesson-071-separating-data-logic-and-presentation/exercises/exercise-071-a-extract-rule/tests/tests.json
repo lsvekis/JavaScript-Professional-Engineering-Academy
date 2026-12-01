@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-071-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints true",
+      "kind": "output",
+      "expect": [
+        "true"
+      ]
+    },
+    {
+      "name": "The page still works",
+      "kind": "value",
+      "expr": "document.querySelector(\"#out\").textContent",
+      "expect": "Sorry, adults only"
+    },
+    {
+      "name": "canEnter(17) is false",
+      "kind": "value",
+      "expr": "canEnter(17)",
+      "expect": false
+    }
+  ]
+}

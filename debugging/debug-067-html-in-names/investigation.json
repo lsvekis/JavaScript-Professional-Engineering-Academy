@@ -1,0 +1,29 @@
+{
+  "id": "debug-067",
+  "slug": "html-in-names",
+  "lesson": "lesson-067",
+  "level": 3,
+  "category": "Safe rendering",
+  "title": "A product name breaks the page",
+  "env": "dom",
+  "html": "<ul id=\"products\"></ul>\n",
+  "problem": "A product called \"<b>Bold</b> lamp\" shows as a bold word, and a name containing an img tag adds an image to the page.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the b and img elements inside the list.",
+    "Ask how the names are inserted."
+  ],
+  "expected": "0 elements from names",
+  "actual": "2 elements from names",
+  "hints": [
+    "How does innerHTML treat a < in the data?",
+    "The names are parsed as HTML.",
+    "Create li elements and set textContent instead."
+  ],
+  "rootCause": "Product names were concatenated into an HTML string, so any markup in the data became real elements. With a script-carrying attribute this is an XSS vulnerability.",
+  "prevention": [
+    "Render data with textContent or createElement.",
+    "If you must build HTML strings, escape every value.",
+    "Test rendering with names containing <, > and quotes."
+  ]
+}

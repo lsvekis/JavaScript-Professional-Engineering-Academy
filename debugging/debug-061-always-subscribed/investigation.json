@@ -1,0 +1,29 @@
+{
+  "id": "debug-061",
+  "slug": "always-subscribed",
+  "lesson": "lesson-061",
+  "level": 3,
+  "category": "Checkboxes",
+  "title": "Everyone is subscribed",
+  "env": "dom",
+  "html": "<form id=\"f\">\n  <input name=\"email\" value=\"kim@example.com\">\n  <label><input type=\"checkbox\" name=\"subscribe\" value=\"yes\"> Subscribe</label>\n</form>\n",
+  "problem": "People who leave the Subscribe box empty are still added to the mailing list.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log subscribe.value and subscribe.checked.",
+    "Ask what makes the condition true."
+  ],
+  "expected": "kim@example.com subscribed: false",
+  "actual": "kim@example.com subscribed: true",
+  "hints": [
+    "What is subscribe.value when the box is empty?",
+    "value is \"yes\" whether or not it is ticked, and \"yes\" is truthy.",
+    "Read checked instead."
+  ],
+  "rootCause": "The code read the checkbox's value, which is the fixed string \"yes\", instead of its checked state.",
+  "prevention": [
+    "Use checked for checkboxes and radios.",
+    "Log both value and checked when a checkbox misbehaves.",
+    "Test the unticked case, not only the ticked one."
+  ]
+}

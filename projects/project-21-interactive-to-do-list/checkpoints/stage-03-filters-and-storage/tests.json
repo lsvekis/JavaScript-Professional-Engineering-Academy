@@ -1,0 +1,109 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The list is rendered from state",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#todo-list li').length === 3 && document.querySelector('#count').textContent === '2 tasks left' && document.querySelector('#todo-list li:nth-child(2)').classList.contains('done')",
+      "expectText": "3 items, '2 tasks left', item 2 done"
+    },
+    {
+      "name": "Task text is shown as text, not HTML",
+      "kind": "check",
+      "code": "todos = [{ id: 9, text: '<b>bold</b>', done: false }]; render(); const ok = document.querySelector('#todo-list span').textContent === '<b>bold</b>'; todos = loadTodos(); render(); return ok",
+      "expectText": "textContent, not innerHTML"
+    },
+    {
+      "name": "Adding from the form",
+      "kind": "check",
+      "code": "document.querySelector('#todo-text').value = 'Buy stamps'; document.querySelector('#todo-form').requestSubmit(); return document.querySelectorAll('#todo-list li').length === 4 && document.querySelector('#count').textContent === '3 tasks left' && document.querySelector('#todo-text').value === ''",
+      "expectText": "4 items, '3 tasks left', input cleared"
+    },
+    {
+      "name": "An empty task is ignored",
+      "kind": "check",
+      "code": "document.querySelector('#todo-text').value = '   '; document.querySelector('#todo-form').requestSubmit(); return document.querySelectorAll('#todo-list li').length === 4",
+      "expectText": "still 4 items"
+    },
+    {
+      "name": "Ticking and deleting through the list",
+      "kind": "check",
+      "code": "const box = document.querySelector('#todo-list li:first-child input'); box.click(); const left = document.querySelector('#count').textContent; document.querySelector('[aria-label=\"Delete Read chapter 4\"]').click(); return left === '2 tasks left' && document.querySelectorAll('#todo-list li').length === 3",
+      "expectText": "'2 tasks left', then 3 items"
+    },
+    {
+      "name": "Filter buttons",
+      "kind": "check",
+      "code": "document.querySelector('[data-filter=\"done\"]').click(); const n = document.querySelectorAll('#todo-list li').length; const pressed = document.querySelector('[data-filter=\"done\"]').getAttribute('aria-pressed'); document.querySelector('[data-filter=\"all\"]').click(); return n === 1 && pressed === 'true' && document.querySelector('[data-filter=\"done\"]').getAttribute('aria-pressed') === 'false'",
+      "expectText": "Done shows 1 task; aria-pressed follows"
+    },
+    {
+      "name": "Changes are saved as JSON",
+      "kind": "check",
+      "code": "const saved = JSON.parse(localStorage.getItem('jspa-todos')); return Array.isArray(saved) && saved.length === 3 && saved.some((t) => t.text === 'Buy stamps')",
+      "expectText": "localStorage jspa-todos holds 3 tasks"
+    },
+    {
+      "name": "Broken saved data falls back to the samples",
+      "kind": "check",
+      "code": "localStorage.setItem('jspa-todos', '{oops'); const a = loadTodos(); localStorage.removeItem('jspa-todos'); return a === SAMPLE_TODOS && loadTodos() === SAMPLE_TODOS",
+      "expectText": "loadTodos() returns SAMPLE_TODOS"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Adding a task",
+      "kind": "value",
+      "expr": "addTodo(SAMPLE_TODOS, '  Buy stamps ').at(-1)",
+      "expect": {
+        "id": 4,
+        "text": "Buy stamps",
+        "done": false
+      }
+    },
+    {
+      "name": "Empty text adds nothing",
+      "kind": "value",
+      "expr": "addTodo(SAMPLE_TODOS, '   ') === SAMPLE_TODOS",
+      "expect": true
+    },
+    {
+      "name": "Toggle and remove return new lists",
+      "kind": "value",
+      "expr": "[toggleTodo(SAMPLE_TODOS, 1)[0].done, SAMPLE_TODOS[0].done, removeTodo(SAMPLE_TODOS, 2).map((t) => t.id)]",
+      "expect": [
+        true,
+        false,
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Remaining count",
+      "kind": "value",
+      "expr": "[remainingCount(SAMPLE_TODOS), remainingCount([])]",
+      "expect": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "Filters",
+      "kind": "value",
+      "expr": "[filterTodos(SAMPLE_TODOS, 'active').map((t) => t.id), filterTodos(SAMPLE_TODOS, 'done').map((t) => t.id), filterTodos(SAMPLE_TODOS, 'all').length]",
+      "expect": [
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ],
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-028-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the top three",
+      "kind": "output",
+      "expect": [
+        "Grace, Margaret, Ada"
+      ]
+    },
+    {
+      "name": "players keeps its order",
+      "kind": "value",
+      "expr": "players[0].name",
+      "expect": "Ada"
+    },
+    {
+      "name": "Works for two players",
+      "kind": "value",
+      "expr": "topThree([{ name: \"X\", score: 1 }, { name: \"Y\", score: 2 }])",
+      "expect": [
+        "Y",
+        "X"
+      ]
+    }
+  ]
+}

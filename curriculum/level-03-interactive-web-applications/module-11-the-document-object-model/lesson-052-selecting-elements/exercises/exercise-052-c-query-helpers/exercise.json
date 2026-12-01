@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "Query helpers",
+  "objective": "Write reusable selection helpers with scoped searches.",
+  "env": "dom",
+  "html": "<section id=\"todo\">\n  <h2>To do</h2>\n  <ul><li class=\"task\">Write report</li><li class=\"task urgent\">Pay invoice</li></ul>\n</section>\n<section id=\"done\">\n  <h2>Done</h2>\n  <ul><li class=\"task\">Book venue</li></ul>\n</section>\n",
+  "instructions": [
+    "`textsOf(selector, root = document)` returns an array of the trimmed text of every match inside root.",
+    "`countIn(sectionId, selector)` returns how many matches are inside the section with that id, or 0 if the section does not exist.",
+    "Print `textsOf(\".task\")` and `countIn(\"todo\", \".task\")`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two sections",
+  "expectedOutput": "[\"Write report\", \"Pay invoice\", \"Book venue\"]\n2",
+  "hints": [
+    "root.querySelectorAll(selector) searches inside root.",
+    "Spread into an array and map to textContent.trim().",
+    "const section = document.getElementById(sectionId); if (!section) return 0;"
+  ],
+  "id": "exercise-052-c",
+  "dir": "exercises/exercise-052-c-query-helpers"
+}

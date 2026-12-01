@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the maximum",
+  "objective": "Start a maximum from real data instead of 0.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Smallest loss: -5",
+      "Smallest loss: 0",
+      "Smallest loss: -30",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "No value is greater than 0, so the starting value is never replaced."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Start `smallestLoss` from the first element so the answer is -5.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three negative values",
+  "expectedOutput": "Smallest loss: -5",
+  "hints": [
+    "0 is not in the data.",
+    "Start with a value that is in the array.",
+    "let smallestLoss = lossesPerDay[0];"
+  ],
+  "id": "exercise-020-a",
+  "dir": "exercises/exercise-020-a-fix-the-maximum"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "JSPA-001",
+  "text": "Manual screen-reader review (NVDA, VoiceOver) of the editor, tests and dialogs.",
+  "status": "open"
+ },
+ {
+  "id": "JSPA-002",
+  "text": "Choose an open-source licence and publish the companion repository (needs the owner's approval).",
+  "status": "waiting for approval"
+ },
+ {
+  "id": "JSPA-003",
+  "text": "Register the academy in the site's guides.json and sitemap so it appears in the DiscoveryVIP guide library.",
+  "status": "open"
+ }
+]

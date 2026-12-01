@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-020-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints -5",
+      "kind": "output",
+      "expect": [
+        "Smallest loss: -5"
+      ]
+    },
+    {
+      "name": "Starts from the data",
+      "kind": "check",
+      "code": "return /smallestLoss\\s*=\\s*lossesPerDay\\[0\\]/.test(__jspa.source) || /-Infinity/.test(__jspa.source)",
+      "expectText": "starts from lossesPerDay[0] or -Infinity"
+    }
+  ]
+}

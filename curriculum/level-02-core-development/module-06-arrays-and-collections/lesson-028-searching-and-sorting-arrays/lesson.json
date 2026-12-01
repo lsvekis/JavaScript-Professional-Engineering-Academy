@@ -1,0 +1,340 @@
+{
+  "number": 28,
+  "openingQuestion": "A product list shows prices 5, 25 and 100. After sorting, it shows 100, 25, 5 in ascending order. How can sorting numbers go wrong?",
+  "objective": "Search arrays with includes, indexOf, find and findIndex, sort strings and numbers correctly with compare functions, and avoid sorting shared data in place.",
+  "prerequisites": [
+    "lesson-027",
+    "lesson-024"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "arrays",
+    "searching",
+    "sorting"
+  ],
+  "starter": {
+    "code": "const prices = [25, 5, 100];\nconsole.log([...prices].sort());\nconsole.log([...prices].sort((a, b) => a - b));\nconsole.log(prices.includes(5), prices.indexOf(100));\n",
+    "note": "Default sort compares values as text. A compare function sorts numbers correctly."
+  },
+  "beginner": [
+    "`includes(x)` answers yes or no. `indexOf(x)` gives the position of the first match, or -1 when there is none.",
+    "`find(fn)` returns the first element for which the function returns true, or undefined. `findIndex(fn)` returns its index, or -1. Use them when you search by a rule, such as \"first price above 50\".",
+    "`sort()` without arguments converts elements to strings and sorts them alphabetically, so `[25, 5, 100]` becomes `[100, 25, 5]`.",
+    "To sort numbers, pass a compare function: `(a, b) => a - b` for ascending, `(a, b) => b - a` for descending. `sort` changes the array, so copy it first with `[...list]` when the original order matters."
+  ],
+  "professional": [
+    "The compare function returns a negative number (a first), positive (b first) or 0 (keep order). Since ES2019 `sort` is stable, so equal elements keep their relative order, which lets you sort by several keys in sequence.",
+    "For human-readable text use `a.localeCompare(b)` or an `Intl.Collator`, which handle accents and case properly; for objects, sort by a property: `(a, b) => a.price - b.price`.",
+    "`toSorted()` (ES2023) returns a sorted copy. `includes` uses SameValueZero, so it finds NaN; `indexOf` uses strict equality and does not.",
+    "Linear searches are O(n). For repeated lookups by key build a Map once; for sorted data binary search is O(log n)."
+  ],
+  "definitions": [
+    {
+      "term": "includes",
+      "definition": "Returns true when an array contains a value."
+    },
+    {
+      "term": "indexOf",
+      "definition": "Returns the index of the first matching value, or -1."
+    },
+    {
+      "term": "find / findIndex",
+      "definition": "Return the first element (or its index) that passes a test function."
+    },
+    {
+      "term": "Compare function",
+      "definition": "A function given to sort that decides which of two elements comes first."
+    },
+    {
+      "term": "Stable sort",
+      "definition": "A sort that keeps equal elements in their original order."
+    }
+  ],
+  "visual": {
+    "object": "object-018",
+    "title": "Array sorting laboratory",
+    "caption": "Sort the same array with the default sort and with compare functions and see why numbers need a - b."
+  },
+  "prediction": {
+    "code": "const a = [3, 20, 100];\nconsole.log(a.sort().join(\" \"));\nconsole.log(a.indexOf(3));\n",
+    "question": "What two lines are printed?",
+    "options": [
+      "100 20 3 and 2",
+      "3 20 100 and 0",
+      "100 20 3 and 0",
+      "3 100 20 and 0"
+    ],
+    "answer": 0,
+    "explanation": "As strings, \"100\" < \"20\" < \"3\"; sort changed a, so 3 is now at index 2."
+  },
+  "debugging": "debug-028",
+  "scenario": {
+    "title": "Sorting a product grid",
+    "text": "A shop lets customers sort by price or name. Each sort works on a copy so the original order (the shop's featured order) can be restored when the filter is cleared.",
+    "code": "const items = [{ n: \"Mug\", p: 8 }, { n: \"Bag\", p: 30 }];\nconst byPrice = [...items].sort((a, b) => b.p - a.p);\nconsole.log(byPrice[0].n, items[0].n);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-028-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "-1",
+        "0",
+        "false",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: not found.",
+        "\"x\" is not at index 0.",
+        "indexOf returns a number.",
+        "It returns -1."
+      ],
+      "code": "console.log([\"a\", \"b\"].indexOf(\"x\"));"
+    },
+    {
+      "id": "q-028-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[1, 2, 10]",
+        "[1, 10, 2]",
+        "[10, 2, 1]",
+        "[2, 1, 10]"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That needs (a, b) => a - b.",
+        "Correct: \"10\" comes before \"2\" as text.",
+        "That is descending.",
+        "Not sorted."
+      ],
+      "code": "console.log([10, 1, 2].sort());"
+    },
+    {
+      "id": "q-028-3",
+      "typeLabel": "Concept",
+      "question": "What does find return when nothing matches?",
+      "options": [
+        "-1",
+        "null",
+        "undefined",
+        "false"
+      ],
+      "answer": 2,
+      "explanations": [
+        "That is findIndex.",
+        "It returns undefined.",
+        "Correct.",
+        "It returns undefined."
+      ]
+    },
+    {
+      "id": "q-028-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this always run the if body, even when \"Ada\" is first?",
+      "options": [
+        "indexOf returns 0 which is falsy",
+        "includes would fail too",
+        "Strings cannot be searched",
+        "The array is empty"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 0 is falsy; compare with !== -1, or use includes.",
+        "includes returns a boolean and works.",
+        "They can.",
+        "It has items."
+      ],
+      "code": "if (!names.indexOf(\"Ada\")) {\n  console.log(\"Ada not found\");\n}"
+    },
+    {
+      "id": "q-028-5",
+      "typeLabel": "Concept",
+      "question": "Which compare function sorts prices from highest to lowest?",
+      "options": [
+        "(a, b) => a - b",
+        "(a, b) => b - a",
+        "(a, b) => a > b",
+        "() => 0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Ascending.",
+        "Correct.",
+        "Booleans are not reliable compare results.",
+        "Keeps the order."
+      ]
+    },
+    {
+      "id": "q-028-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A page needs a sorted view but the original list is used elsewhere. Which is better?",
+      "options": [
+        "list.sort(cmp)",
+        "[...list].sort(cmp)",
+        "Both are the same",
+        "list.reverse()"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That reorders the shared list.",
+        "Correct: sort a copy (or use toSorted).",
+        "One mutates the shared data.",
+        "Not a sort."
+      ]
+    }
+  ],
+  "summary": [
+    "includes and indexOf search by value; find and findIndex search by rule.",
+    "indexOf and findIndex return -1 when nothing is found.",
+    "sort() compares text; pass (a, b) => a - b for numbers.",
+    "sort mutates: copy first when the order matters elsewhere."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-029",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "searching and sorting arrays",
+      "prompt": "Context: I am learning searching and sorting arrays in JavaScript.\nTask: Explain includes, indexOf, find, findIndex and sort with compare functions, using a product list.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "searching and sorting arrays drill",
+      "prompt": "Context: I have practised searching and sorting arrays.\nTask: Ask me eight questions about search results and sort orders, including the default text sort of numbers.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "searching and sorting arrays bug",
+      "prompt": "Context: My numbers sort in a strange order like 100, 25, 5.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "searching and sorting arrays practice",
+      "prompt": "Context: I finished the searching and sorting arrays exercises.\nTask: Create three exercises that search and sort arrays of objects.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "searching and sorting arrays review",
+      "prompt": "Context: Here is my code that uses searching and sorting arrays.\nTask: Review my sorting code for mutation of shared data and incorrect compare functions.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-028",
+  "title": "Searching and sorting arrays",
+  "slug": "lesson-028-searching-and-sorting-arrays",
+  "module": "M06",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Searching by value",
+      "explanation": "includes answers yes/no; indexOf gives a position.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "1",
+        "3",
+        "-1"
+      ],
+      "mistakes": [
+        "Treating indexOf's -1 as true in an if."
+      ],
+      "challenge": "Check whether \"Sale\" (capital S) is included.",
+      "concepts": [
+        "includes",
+        "indexOf"
+      ],
+      "difficulty": "beginner",
+      "feature": "searching",
+      "appType": "product tags",
+      "id": "ex-028-01",
+      "files": {
+        "js": "examples/ex-028-01-search-by-value.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Searching by a rule",
+      "explanation": "find returns the element; findIndex returns its position.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "48 1 undefined"
+      ],
+      "mistakes": [
+        "Expecting find to return every match; it returns the first only."
+      ],
+      "challenge": "Find the first price below 20.",
+      "concepts": [
+        "find",
+        "findIndex"
+      ],
+      "difficulty": "intermediate",
+      "feature": "find",
+      "appType": "price filter",
+      "id": "ex-028-02",
+      "files": {
+        "js": "examples/ex-028-02-find-by-rule.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Sorting numbers correctly",
+      "explanation": "Default sort compares text; a - b compares numbers.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[100, 25, 40, 9]",
+        "[9, 25, 40, 100]",
+        "[100, 40, 25, 9]",
+        "[40, 100, 9, 25]"
+      ],
+      "mistakes": [
+        "Calling sort() on numbers without a compare function."
+      ],
+      "challenge": "Sort the scores and print only the top two.",
+      "concepts": [
+        "sort",
+        "compare function"
+      ],
+      "difficulty": "intermediate",
+      "feature": "sorting",
+      "appType": "leaderboard",
+      "id": "ex-028-03",
+      "files": {
+        "js": "examples/ex-028-03-number-sort.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Sorting objects by a property",
+      "explanation": "The compare function reads the property to compare.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Rug < Lamp < Desk",
+        "Desk"
+      ],
+      "mistakes": [
+        "Subtracting strings in a compare function, which gives NaN."
+      ],
+      "challenge": "Sort by price from most to least expensive.",
+      "concepts": [
+        "sort",
+        "localeCompare"
+      ],
+      "difficulty": "intermediate",
+      "feature": "sorting objects",
+      "appType": "product catalogue",
+      "id": "ex-028-04",
+      "files": {
+        "js": "examples/ex-028-04-sort-objects.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-028-a",
+    "exercise-028-b",
+    "exercise-028-c"
+  ]
+}

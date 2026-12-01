@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Profile updates",
+  "objective": "Update, add and delete properties.",
+  "instructions": [
+    "Make the three changes in the comment.",
+    "Expected: `{name: \"Linus\", city: \"Portland\", email: \"linus@example.com\"}`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one profile",
+  "expectedOutput": "{name: \"Linus\", city: \"Portland\", email: \"linus@example.com\"}",
+  "hints": [
+    "Assign to change or add.",
+    "delete removes a property.",
+    "profile.city = \"Portland\"; profile.email = \"...\"; delete profile.phone;"
+  ],
+  "id": "exercise-036-b",
+  "dir": "exercises/exercise-036-b-profile-updates"
+}

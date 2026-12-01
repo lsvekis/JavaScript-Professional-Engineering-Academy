@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Trace the path",
+  "objective": "Record capture and bubble order.",
+  "env": "dom",
+  "html": "<div id=\"a\">\n  <div id=\"b\">\n    <span id=\"c\">Click</span>\n  </div>\n</div>\n",
+  "instructions": [
+    "For each element, add a capture listener that pushes `id + \":down\"` and a bubble listener that pushes `id + \":up\"`.",
+    "Add the capture listener first.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "click c",
+  "expectedOutput": "a:down b:down c:down c:up b:up a:up",
+  "hints": [
+    "Pass { capture: true } as the third argument for the capture listener.",
+    "On the target itself, listeners run in the order they were added.",
+    "el.addEventListener(\"click\", () => path.push(id + \":down\"), { capture: true });"
+  ],
+  "id": "exercise-058-b",
+  "dir": "exercises/exercise-058-b-trace-path"
+}

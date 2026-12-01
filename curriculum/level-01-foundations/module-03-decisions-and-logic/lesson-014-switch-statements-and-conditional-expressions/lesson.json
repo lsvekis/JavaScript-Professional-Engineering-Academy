@@ -1,0 +1,335 @@
+{
+  "number": 14,
+  "openingQuestion": "An order can be \"pending\", \"paid\", \"shipped\" or \"delivered\". Is a long else if chain the clearest way to handle each status?",
+  "objective": "Use switch for one value compared against many cases, remember break, and use the conditional (ternary) operator for short two-way choices.",
+  "prerequisites": [
+    "lesson-013"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "logic",
+    "conditionals"
+  ],
+  "starter": {
+    "code": "const status = \"shipped\";\nswitch (status) {\n  case \"paid\":\n    console.log(\"Preparing your order\");\n    break;\n  case \"shipped\":\n    console.log(\"On its way\");\n    break;\n  default:\n    console.log(\"Unknown status\");\n}\n",
+    "note": "switch compares status with each case using ===. break stops it from running into the next case."
+  },
+  "beginner": [
+    "`switch` compares one value against a list of `case` values and runs the matching case. It reads well when you have many exact values, such as statuses or menu choices.",
+    "Each case usually ends with `break`. Without it, JavaScript keeps going into the next case (**fall-through**), which is occasionally useful but usually a bug.",
+    "`default` runs when no case matches, like the final else.",
+    "The **conditional operator** `condition ? valueIfTrue : valueIfFalse` chooses between two values in one expression: `const label = stock > 0 ? \"In stock\" : \"Sold out\";`."
+  ],
+  "professional": [
+    "switch uses strict equality (===) to compare the discriminant with each case expression. Cases are evaluated in order and the first match wins.",
+    "Intentional fall-through should be marked with a comment (`// falls through`), which linters recognise. Grouping several case labels on one block is the common legitimate use.",
+    "Case blocks share one scope; wrap a case's statements in braces when declaring let/const inside it to avoid redeclaration errors.",
+    "Many teams prefer an object lookup (`const labels = { paid: \"…\" }`) over switch for pure value mapping. Nested ternaries harm readability; keep the conditional operator for simple two-way choices."
+  ],
+  "definitions": [
+    {
+      "term": "switch",
+      "definition": "Compares one value with several cases and runs the matching one."
+    },
+    {
+      "term": "case",
+      "definition": "A value in a switch to compare against."
+    },
+    {
+      "term": "break",
+      "definition": "Stops a switch (or loop) immediately."
+    },
+    {
+      "term": "default",
+      "definition": "The switch branch that runs when no case matches."
+    },
+    {
+      "term": "Fall-through",
+      "definition": "Running into the next case because break was left out."
+    },
+    {
+      "term": "Conditional (ternary) operator",
+      "definition": "`condition ? a : b`: chooses a value in one expression."
+    }
+  ],
+  "visual": {
+    "object": "object-010",
+    "title": "Switch statement visualizer",
+    "caption": "Step through a switch and see which case matches, and what happens when break is missing."
+  },
+  "prediction": {
+    "code": "const x = 3;\nswitch (x) {\n  case 1: console.log(\"one\");\n  case 3: console.log(\"three\");\n  case 4: console.log(\"four\"); break;\n  default: console.log(\"other\");\n}\n",
+    "question": "What is printed?",
+    "options": [
+      "three, four",
+      "three",
+      "three, four, other",
+      "other"
+    ],
+    "answer": 0,
+    "explanation": "Case 3 matches; without break it falls into case 4, whose break stops the switch."
+  },
+  "debugging": "debug-014",
+  "scenario": {
+    "title": "Order status dashboard",
+    "text": "Status values come from a fixed list, so a switch (or a lookup object) maps each status to its message and colour. The default branch catches any new status the back end introduces.",
+    "code": "const s = \"refunded\";\nswitch (s) { case \"paid\": console.log(\"green\"); break; default: console.log(\"grey\"); }\n"
+  },
+  "quiz": [
+    {
+      "id": "q-014-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "Yes",
+        "No",
+        "true",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "5 > 10 is false.",
+        "Correct.",
+        "The ternary returns one of the two strings.",
+        "Valid syntax."
+      ],
+      "code": "console.log(5 > 10 ? \"Yes\" : \"No\");"
+    },
+    {
+      "id": "q-014-2",
+      "typeLabel": "Concept",
+      "question": "What does break do inside a switch?",
+      "options": [
+        "Skips the next case only",
+        "Stops the switch",
+        "Restarts the switch",
+        "Causes an error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It leaves the whole switch.",
+        "Correct.",
+        "No.",
+        "It is valid."
+      ]
+    },
+    {
+      "id": "q-014-3",
+      "typeLabel": "Concept",
+      "question": "Which comparison does switch use?",
+      "options": [
+        "==",
+        "===",
+        ">",
+        "It depends"
+      ],
+      "answer": 1,
+      "explanations": [
+        "switch is strict.",
+        "Correct.",
+        "Only equality.",
+        "Always ===."
+      ]
+    },
+    {
+      "id": "q-014-4",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "none",
+        "one",
+        "An error",
+        "nothing"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: \"1\" !== 1, so default runs.",
+        "switch uses ===.",
+        "No error.",
+        "default runs."
+      ],
+      "code": "switch (\"1\") { case 1: console.log(\"one\"); break; default: console.log(\"none\"); }"
+    },
+    {
+      "id": "q-014-5",
+      "typeLabel": "Identify the bug",
+      "question": "Why do both messages print?",
+      "options": [
+        "Two cases matched",
+        "The first case has no break",
+        "default always runs",
+        "switch needs else"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only one matched.",
+        "Correct: fall-through.",
+        "default only runs if reached.",
+        "No else in switch."
+      ],
+      "code": "switch (\"a\") { case \"a\": console.log(\"A\"); case \"b\": console.log(\"B\"); }"
+    },
+    {
+      "id": "q-014-6",
+      "typeLabel": "Compare two solutions",
+      "question": "For mapping 12 menu keys to actions, which is usually clearest?",
+      "options": [
+        "12 nested ternaries",
+        "A switch or a lookup object",
+        "12 separate if statements without else",
+        "A loop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unreadable.",
+        "Correct.",
+        "Works, but all conditions are checked and intent is less clear.",
+        "Not appropriate."
+      ]
+    }
+  ],
+  "summary": [
+    "switch compares one value with several cases using ===.",
+    "End each case with break unless fall-through is intended and commented.",
+    "default handles unmatched values.",
+    "Use condition ? a : b for short two-way choices; avoid nesting it."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-015",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "switch versus if",
+      "prompt": "Context: I know if/else if and am learning switch.\nTask: Explain when switch reads better, with two side-by-side examples.\nConstraints: Beginner level.\nExpected behaviour: I can choose between switch and if.\nTesting: Give me two scenarios to decide."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Fall-through puzzles",
+      "prompt": "Context: I know break and default.\nTask: Give me five switch statements with missing breaks and ask what prints.\nConstraints: Wait for answers.\nExpected behaviour: Each has one exact output.\nTesting: Explain the flow for any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Extra messages",
+      "prompt": "Context: My switch prints two messages instead of one.\nTask: Help me find why.\nConstraints: Questions first.\nExpected behaviour: I fix it myself.\nTesting: Ask me to add a log at each case."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Menu choices",
+      "prompt": "Context: I finished the order status exercise.\nTask: Create two switch exercises (calculator operator, keyboard shortcut).\nConstraints: Exact expected output.\nExpected behaviour: Each has a default.\nTesting: Include expected output for three inputs."
+    },
+    {
+      "category": "Code review",
+      "title": "Ternary readability",
+      "prompt": "Context: My code has a ternary nested three levels deep.\nTask: Rewrite suggestions that are easier to read.\nConstraints: Same behaviour.\nExpected behaviour: No nested ternaries.\nTesting: List inputs and outputs that prove equivalence."
+    }
+  ],
+  "id": "lesson-014",
+  "title": "Switch statements and conditional expressions",
+  "slug": "lesson-014-switch-statements-and-conditional-expressions",
+  "module": "M03",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "switch with break",
+      "explanation": "Exactly one case runs because each ends with break.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Open 10–16"
+      ],
+      "mistakes": [
+        "Forgetting break, so the next case's message prints too."
+      ],
+      "challenge": "Add a case for \"fri\" with late opening hours.",
+      "concepts": [
+        "switch",
+        "break",
+        "default"
+      ],
+      "difficulty": "beginner",
+      "feature": "switch",
+      "appType": "store hours",
+      "id": "ex-014-01",
+      "files": {
+        "js": "examples/ex-014-01-switch-basic.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Missing break: fall-through",
+      "explanation": "Without break, execution continues into the next cases.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Discount voucher",
+        "Free delivery"
+      ],
+      "mistakes": [
+        "Assuming only the matching case runs when there is no break."
+      ],
+      "challenge": "Add break statements so level 2 only gets the voucher.",
+      "concepts": [
+        "fall-through"
+      ],
+      "difficulty": "intermediate",
+      "feature": "switch",
+      "appType": "loyalty",
+      "id": "ex-014-02",
+      "files": {
+        "js": "examples/ex-014-02-fall-through.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Grouping cases on purpose",
+      "explanation": "Several case labels can share one block.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Month 2 has 28 days"
+      ],
+      "mistakes": [
+        "Writing case 4, 6, 9: (commas do not list cases)."
+      ],
+      "challenge": "Change month to 9 and to 12.",
+      "concepts": [
+        "grouped cases"
+      ],
+      "difficulty": "beginner",
+      "feature": "switch",
+      "appType": "calendar",
+      "id": "ex-014-03",
+      "files": {
+        "js": "examples/ex-014-03-grouped-cases.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The conditional operator",
+      "explanation": "A ternary chooses between two values inside an expression.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Sold out",
+        "1 item in your cart"
+      ],
+      "mistakes": [
+        "Nesting several ternaries until nobody can read the line."
+      ],
+      "challenge": "Set items to 3 and run.",
+      "concepts": [
+        "ternary"
+      ],
+      "difficulty": "beginner",
+      "feature": "conditional operator",
+      "appType": "shopping",
+      "id": "ex-014-04",
+      "files": {
+        "js": "examples/ex-014-04-ternary.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-014-a",
+    "exercise-014-b",
+    "exercise-014-c"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: headline",
+      "kind": "check",
+      "code": "return document.querySelector('#headline').textContent === '8 responses · satisfaction 3.5 / 5 · NPS 13'",
+      "expectText": "'8 responses · satisfaction 3.5 / 5 · NPS 13'"
+    },
+    {
+      "name": "Acceptance: features and words",
+      "kind": "check",
+      "code": "return document.querySelector('#features').textContent === 'reports 5 · search 4 · export 2' && document.querySelector('#words').textContent === 'reports 4 · search 4 · help 2 · slow 2'",
+      "expectText": "feature and word rankings"
+    },
+    {
+      "name": "Acceptance: switching the team measure",
+      "kind": "check",
+      "code": "const m = document.querySelector('#measure'); m.value = 'recommend'; m.dispatchEvent(new Event('change')); return document.querySelector('#teams').textContent === 'Sales 9.3 · Support 6.7 · Ops 5.5'",
+      "expectText": "'Sales 9.3 · Support 6.7 · Ops 5.5'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Average satisfaction and recommendation",
+      "kind": "value",
+      "expr": "[averageOf(RESPONSES, 'satisfaction'), averageOf(RESPONSES, 'recommend'), averageOf([], 'x')]",
+      "expect": [
+        3.5,
+        7.4,
+        0
+      ]
+    },
+    {
+      "name": "Rating counts",
+      "kind": "value",
+      "expr": "ratingCounts(RESPONSES)",
+      "expect": [
+        1,
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "name": "Feature ranking",
+      "kind": "value",
+      "expr": "featureRanking(RESPONSES)",
+      "expect": [
+        {
+          "feature": "reports",
+          "count": 5
+        },
+        {
+          "feature": "search",
+          "count": 4
+        },
+        {
+          "feature": "export",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Net Promoter Score",
+      "kind": "value",
+      "expr": "nps(RESPONSES)",
+      "expect": 13
+    },
+    {
+      "name": "NPS extremes",
+      "kind": "value",
+      "expr": "[nps([{ recommend: 10 }]), nps([{ recommend: 6 }]), nps([{ recommend: 8 }]), nps([])]",
+      "expect": [
+        100,
+        -100,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Top words",
+      "kind": "value",
+      "expr": "topWords(RESPONSES, STOPWORDS, 4)",
+      "expect": [
+        {
+          "word": "reports",
+          "count": 4
+        },
+        {
+          "word": "search",
+          "count": 4
+        },
+        {
+          "word": "help",
+          "count": 2
+        },
+        {
+          "word": "slow",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Words ignore punctuation and capitals",
+      "kind": "value",
+      "expr": "topWords([{ comment: 'Slow! SLOW, slow?? ok' }], [], 2)",
+      "expect": [
+        {
+          "word": "slow",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Average per team",
+      "kind": "value",
+      "expr": "[byTeam(RESPONSES, 'satisfaction'), byTeam(RESPONSES, 'recommend')]",
+      "expect": [
+        {
+          "Sales": 4.7,
+          "Support": 3,
+          "Ops": 2.5
+        },
+        {
+          "Sales": 9.3,
+          "Support": 6.7,
+          "Ops": 5.5
+        }
+      ]
+    }
+  ]
+}

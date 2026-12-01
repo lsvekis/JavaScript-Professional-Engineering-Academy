@@ -1,0 +1,347 @@
+{
+  "number": 9,
+  "openingQuestion": "A form asks for an optional phone number. How should a program say \"no value\" without confusing it with an empty phone number or zero?",
+  "objective": "Use booleans, understand truthy and falsy values, and tell undefined (not assigned) from null (deliberately empty).",
+  "prerequisites": [
+    "lesson-006"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "values",
+    "booleans"
+  ],
+  "starter": {
+    "code": "const isLoggedIn = true;\nlet coupon;\nconst middleName = null;\nconsole.log(isLoggedIn, coupon, middleName);\n",
+    "note": "A declared variable without a value is undefined. null is a value you choose on purpose to mean \"nothing\"."
+  },
+  "beginner": [
+    "A **boolean** has only two values: `true` and `false`. Comparisons produce booleans: `5 > 3` is true, `cartTotal === 0` is true or false.",
+    "`undefined` means a value was never given: a variable declared without a value, or a missing property. `null` means \"empty on purpose\": the program decided there is no value.",
+    "Every value is either **truthy** or **falsy** when JavaScript needs a yes/no answer. The falsy values are `false`, `0`, `\"\"` (empty string), `null`, `undefined` and `NaN`. Everything else, including `\"0\"` and `\"false\"`, is truthy.",
+    "`Boolean(value)` shows whether a value is truthy, and `!value` flips it. This matters for checks such as \"did the user type anything?\""
+  ],
+  "professional": [
+    "`typeof undefined` is \"undefined\" but `typeof null` is \"object\" for historical reasons. Check for null with `value === null`, and for either with `value == null` (one of the few accepted uses of loose equality).",
+    "Truthiness is a convenience with traps: `0` and `\"\"` are often valid data. Prefer explicit checks (`count === 0`, `text.length === 0`) or the nullish coalescing operator `??`, which only falls back on null or undefined.",
+    "APIs differ: missing object properties read as undefined, DOM lookups return null, JSON has null but no undefined (undefined properties are dropped by JSON.stringify).",
+    "Name booleans as yes/no questions: `isValid`, `hasStock`, `canCheckout`. Avoid double negatives such as `isNotDisabled`."
+  ],
+  "definitions": [
+    {
+      "term": "Boolean",
+      "definition": "A value that is either true or false."
+    },
+    {
+      "term": "undefined",
+      "definition": "The value of something that has not been given a value."
+    },
+    {
+      "term": "null",
+      "definition": "A value that means \"intentionally empty\"."
+    },
+    {
+      "term": "Truthy",
+      "definition": "A value that counts as true in a condition."
+    },
+    {
+      "term": "Falsy",
+      "definition": "A value that counts as false: false, 0, \"\", null, undefined and NaN."
+    },
+    {
+      "term": "Logical NOT (!)",
+      "definition": "Flips a value's truthiness: `!true` is false."
+    }
+  ],
+  "visual": {
+    "object": "object-002",
+    "title": "Data type inspector",
+    "caption": "Inspect true, null, undefined, 0 and \"\" and compare their types and truthiness."
+  },
+  "prediction": {
+    "code": "let a;\nconst b = null;\nconsole.log(a);\nconsole.log(b ?? \"empty\");\nconsole.log(Boolean(\"false\"));\n",
+    "question": "What three lines are printed?",
+    "options": [
+      "undefined, empty, true",
+      "null, empty, false",
+      "undefined, null, false",
+      "An error, a is not defined"
+    ],
+    "answer": 0,
+    "explanation": "a is declared but not assigned; ?? replaces null; \"false\" is a non-empty string, so truthy."
+  },
+  "debugging": "debug-009",
+  "scenario": {
+    "title": "Optional form fields",
+    "text": "Sign-up forms are full of optional values. Treating \"not answered\" (null), \"not asked\" (undefined) and \"answered zero\" (0) the same way leads to wrong defaults, which is why careful code uses ?? and explicit checks.",
+    "code": "const age = 0;\nconsole.log(age || \"not given\");\nconsole.log(age ?? \"not given\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-009-1",
+      "typeLabel": "Concept",
+      "question": "Which value is falsy?",
+      "options": [
+        "\"0\"",
+        "\" \"",
+        "0",
+        "\"false\""
+      ],
+      "answer": 2,
+      "explanations": [
+        "A non-empty string is truthy.",
+        "A space is a character, so truthy.",
+        "Correct.",
+        "A non-empty string is truthy."
+      ]
+    },
+    {
+      "id": "q-009-2",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "null",
+        "undefined",
+        "0",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Nothing was assigned.",
+        "Correct: declared but not assigned.",
+        "Not 0.",
+        "Declared variables can be read."
+      ],
+      "code": "let total;\nconsole.log(total);"
+    },
+    {
+      "id": "q-009-3",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"empty\""
+      ],
+      "answer": 1,
+      "explanations": [
+        "A historical quirk makes it \"object\".",
+        "Correct.",
+        "That is typeof undefined.",
+        "No such type."
+      ],
+      "code": "console.log(typeof null);"
+    },
+    {
+      "id": "q-009-4",
+      "typeLabel": "Identify the bug",
+      "question": "A quantity of 0 shows as 1. Why?",
+      "options": [
+        "0 is not a number",
+        "|| treats 0 as falsy and uses the default",
+        "1 is the minimum quantity",
+        "quantity must be let"
+      ],
+      "answer": 1,
+      "explanations": [
+        "0 is a number.",
+        "Correct: use ?? to keep 0.",
+        "That is not what the code says.",
+        "The declaration is fine."
+      ],
+      "code": "const quantity = 0;\nconsole.log(quantity || 1);"
+    },
+    {
+      "id": "q-009-5",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "NaN"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: !0 is true because 0 is falsy.",
+        "! flips the truthiness of 0.",
+        "! always gives a boolean.",
+        "! gives a boolean."
+      ],
+      "code": "console.log(!0);"
+    },
+    {
+      "id": "q-009-6",
+      "typeLabel": "Concept",
+      "question": "Which name is best for a boolean?",
+      "options": [
+        "stock",
+        "hasStock",
+        "stockFlagValue",
+        "notOutOfStock"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Sounds like a number.",
+        "Correct: reads as a yes/no question.",
+        "Wordy and unclear.",
+        "Double negatives are hard to read."
+      ]
+    }
+  ],
+  "summary": [
+    "Booleans are true or false; comparisons produce them.",
+    "undefined means not assigned; null means empty on purpose.",
+    "Six values are falsy: false, 0, \"\", null, undefined, NaN.",
+    "Use ?? for defaults when 0 or \"\" are valid values."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-010",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "null versus undefined",
+      "prompt": "Context: I mix up null and undefined.\nTask: Explain the difference with a form-filling analogy and three code examples.\nConstraints: Beginner level.\nExpected behaviour: I can say which one a program will produce in common cases.\nTesting: Give me four snippets to classify."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Truthiness drill",
+      "prompt": "Context: I know the six falsy values.\nTask: Ask me ten Boolean(...) questions including tricky strings.\nConstraints: Wait for my answers.\nExpected behaviour: Each has one answer.\nTesting: Explain each one I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Default replaced my zero",
+      "prompt": "Context: A setting of 0 keeps turning into the default value.\nTask: Help me find the operator that causes it.\nConstraints: Questions first, then a hint.\nExpected behaviour: I can explain || versus ??.\nTesting: Suggest a test with 0, \"\" and null."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Boolean flags",
+      "prompt": "Context: I finished the checkout flags exercise.\nTask: Create two exercises that build well-named booleans from comparisons.\nConstraints: Fictional shop or library data, exact expected output.\nExpected behaviour: Each needs at least three flags.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Boolean naming review",
+      "prompt": "Context: I have six boolean variables in my script.\nTask: Review their names and suggest yes/no question names.\nConstraints: Keep the logic; rename only.\nExpected behaviour: Every boolean reads as a question.\nTesting: List old → new names."
+    }
+  ],
+  "id": "lesson-009",
+  "title": "Booleans, null and undefined",
+  "slug": "lesson-009-booleans-null-and-undefined",
+  "module": "M02",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Booleans from comparisons",
+      "explanation": "Comparisons answer yes/no questions with true or false.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false",
+        "true",
+        "boolean"
+      ],
+      "mistakes": [
+        "Storing \"true\" in quotes, which is a string, not a boolean."
+      ],
+      "challenge": "Create isFreeShipping that is true when a total of 60 is at least 50.",
+      "concepts": [
+        "booleans",
+        "comparison"
+      ],
+      "difficulty": "beginner",
+      "feature": "booleans",
+      "appType": "inventory",
+      "id": "ex-009-01",
+      "files": {
+        "js": "examples/ex-009-01-booleans-from-comparisons.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "undefined versus null",
+      "explanation": "undefined appears when nothing was assigned; null is assigned on purpose.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "undefined",
+        "null",
+        "undefined object",
+        "undefined"
+      ],
+      "mistakes": [
+        "Assuming typeof null is \"null\"; it is \"object\"."
+      ],
+      "challenge": "Set fax to \"555-0100\" and run again.",
+      "concepts": [
+        "undefined",
+        "null",
+        "typeof"
+      ],
+      "difficulty": "beginner",
+      "feature": "null and undefined",
+      "appType": "user profile",
+      "id": "ex-009-02",
+      "files": {
+        "js": "examples/ex-009-02-undefined-vs-null.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Truthy and falsy",
+      "explanation": "Boolean(x) shows how a value behaves in a condition. Only six values are falsy.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false false false false false",
+        "true true true true",
+        "true false"
+      ],
+      "mistakes": [
+        "Believing \"0\" or \"false\" are falsy; non-empty strings are truthy."
+      ],
+      "challenge": "Check Boolean([]) and Boolean({}). Are empty lists truthy?",
+      "concepts": [
+        "truthy",
+        "falsy",
+        "Boolean"
+      ],
+      "difficulty": "intermediate",
+      "feature": "truthiness",
+      "appType": "validation",
+      "id": "ex-009-03",
+      "files": {
+        "js": "examples/ex-009-03-truthy-falsy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "When 0 is a real value",
+      "explanation": "A quantity of 0 is valid data, but a truthiness check treats it as missing. ?? only replaces null and undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "not set",
+        "0",
+        "no note"
+      ],
+      "mistakes": [
+        "Using || for defaults when 0 or an empty string is allowed."
+      ],
+      "challenge": "Try quantity = null with both lines.",
+      "concepts": [
+        "nullish coalescing",
+        "falsy"
+      ],
+      "difficulty": "intermediate",
+      "feature": "??",
+      "appType": "shopping",
+      "id": "ex-009-04",
+      "files": {
+        "js": "examples/ex-009-04-zero-is-data.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-009-a",
+    "exercise-009-b",
+    "exercise-009-c"
+  ]
+}

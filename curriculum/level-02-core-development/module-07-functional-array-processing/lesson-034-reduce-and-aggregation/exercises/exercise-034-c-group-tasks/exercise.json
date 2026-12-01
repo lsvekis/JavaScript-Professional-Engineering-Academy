@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Group tasks by owner",
+  "objective": "Reduce to an object of arrays.",
+  "instructions": [
+    "Write `groupBy(list, key)` with reduce, returning an object whose properties are arrays of titles: `{ Ada: [\"Design\", \"Test\"], ... }`.",
+    "Print `Ada: Design, Test`, `Linus: Build`, `Grace: Ship`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four tasks",
+  "expectedOutput": "Ada: Design, Test\nLinus: Build\nGrace: Ship",
+  "hints": [
+    "The initial value is {}.",
+    "Create the array the first time a key appears.",
+    "(acc[t[key]] ||= []).push(t.title); return acc;"
+  ],
+  "id": "exercise-034-c",
+  "dir": "exercises/exercise-034-c-group-tasks"
+}

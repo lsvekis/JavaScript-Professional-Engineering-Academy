@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-033",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Tote is kept",
+      "kind": "output",
+      "expect": [
+        "Lines: Mug, Tote, Tea"
+      ]
+    },
+    {
+      "name": "valid has three lines",
+      "kind": "value",
+      "expr": "valid.length",
+      "expect": 3
+    }
+  ]
+}

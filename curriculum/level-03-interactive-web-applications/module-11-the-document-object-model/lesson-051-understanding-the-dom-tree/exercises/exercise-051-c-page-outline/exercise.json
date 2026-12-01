@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Page outline",
+  "objective": "Walk the DOM tree recursively.",
+  "env": "dom",
+  "html": "<div id=\"page\">\n  <header><h1>Shop</h1></header>\n  <main>\n    <p>Welcome</p>\n    <ul><li>Tea</li></ul>\n  </main>\n</div>\n",
+  "instructions": [
+    "`outline(el, depth = 0)` returns an array of tag names for el and every element inside it, each prefixed with \"- \" once per level of depth.",
+    "Print each line of `outline(document.getElementById(\"page\"))` with console.log.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "the page in the HTML panel",
+  "expectedOutput": "DIV\n- HEADER\n- - H1\n- MAIN\n- - P\n- - UL\n- - - LI",
+  "hints": [
+    "Start the array with this element's line.",
+    "Loop over el.children and add the lines from outline(child, depth + 1).",
+    "\"- \".repeat(depth) + el.tagName"
+  ],
+  "id": "exercise-051-c",
+  "dir": "exercises/exercise-051-c-page-outline"
+}

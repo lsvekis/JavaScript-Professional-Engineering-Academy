@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-029-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the list",
+      "kind": "output",
+      "expect": [
+        "1. Ada",
+        "2. Grace",
+        "3. Linus"
+      ]
+    },
+    {
+      "name": "Uses entries()",
+      "kind": "check",
+      "code": "return /\\.entries\\(\\)/.test(__jspa.source)",
+      "expectText": "entries()"
+    }
+  ]
+}

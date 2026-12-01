@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-031-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the receipt",
+      "kind": "output",
+      "expect": [
+        "1. Soup $6.00",
+        "2. Bread $2.50",
+        "Total $8.50"
+      ]
+    },
+    {
+      "name": "Uses forEach",
+      "kind": "check",
+      "code": "return /\\.forEach\\(/.test(__jspa.source)",
+      "expectText": "forEach"
+    }
+  ]
+}

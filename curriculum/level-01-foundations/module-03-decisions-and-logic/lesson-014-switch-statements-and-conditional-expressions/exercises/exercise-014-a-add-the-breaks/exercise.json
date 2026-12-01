@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Add the missing breaks",
+  "objective": "Stop unwanted fall-through.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Medium: 12",
+      "Medium: 12 and Large: 14",
+      "All three lines",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The match is M, and without break the L case runs too."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add `break` to each case so only `Medium: 12` prints.",
+    "Add a `default` that prints `Unknown size`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "size M",
+  "expectedOutput": "Medium: 12",
+  "hints": [
+    "Each case needs break as its last statement.",
+    "default goes at the end, after the last case.",
+    "case \"M\":\n  console.log(\"Medium: 12\");\n  break;"
+  ],
+  "id": "exercise-014-a",
+  "dir": "exercises/exercise-014-a-add-the-breaks"
+}

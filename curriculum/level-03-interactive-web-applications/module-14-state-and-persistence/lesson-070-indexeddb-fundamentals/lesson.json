@@ -1,0 +1,342 @@
+{
+  "number": 70,
+  "openingQuestion": "localStorage is perfect for a theme setting. What about ten thousand notes, searched by tag, that must work offline?",
+  "objective": "Open an IndexedDB database, create object stores and indexes, and add, read, query and delete records inside transactions, wrapped in promises.",
+  "prerequisites": [
+    "lesson-069",
+    "lesson-056"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "storage",
+    "indexeddb"
+  ],
+  "starter": {
+    "code": "const open = indexedDB.open(\"notes-db\", 1);\nopen.onupgradeneeded = () => {\n  open.result.createObjectStore(\"notes\", { keyPath: \"id\" });\n};\nopen.onsuccess = () => {\n  const db = open.result;\n  const tx = db.transaction(\"notes\", \"readwrite\");\n  tx.objectStore(\"notes\").put({ id: 1, text: \"Buy milk\" });\n  tx.oncomplete = () => {\n    const get = db.transaction(\"notes\").objectStore(\"notes\").get(1);\n    get.onsuccess = () => console.log(get.result.text);\n  };\n};\n",
+    "html": "<p>IndexedDB demo</p>\n",
+    "note": "IndexedDB is a database in the browser. Everything is asynchronous: you make requests and handle their success events. In this sandbox a memory-only stand-in with the same API runs your code; the downloaded files use your browser's real IndexedDB.",
+    "env": "dom"
+  },
+  "beginner": [
+    "**IndexedDB** is a database built into the browser. It stores objects (not just strings), handles large amounts of data, and works offline.",
+    "A database contains **object stores** (like tables). Each record has a key, either a property named by `keyPath` or a number generated with `autoIncrement`.",
+    "All reads and writes happen inside a **transaction**: `db.transaction(\"notes\", \"readwrite\")`. Read-only work uses `\"readonly\"`, which is the default.",
+    "Operations are **asynchronous requests**. You attach `onsuccess` and `onerror` handlers, like event listeners. The advanced examples wrap requests in promises so they can use `await`; Lessons 78 and 79 explain promises fully, and here the small helper is given to you."
+  ],
+  "professional": [
+    "Structure changes (new stores and indexes) are only allowed in `onupgradeneeded`, which runs when you open the database with a higher version number. Plan versions like migrations.",
+    "An **index** lets you look records up by another property (`createIndex(\"byTag\", \"tag\")`) without scanning everything.",
+    "Transactions commit automatically when there are no pending requests. Awaiting something unrelated (like `fetch`) inside a transaction lets it finish early and later requests fail with `TransactionInactiveError`.",
+    "Most apps use a small promise wrapper (such as the `idb` library) around this API. Browsers may evict data under storage pressure unless you request persistent storage with `navigator.storage.persist()`."
+  ],
+  "definitions": [
+    {
+      "term": "IndexedDB",
+      "definition": "A browser database for storing large amounts of structured data, accessed asynchronously."
+    },
+    {
+      "term": "Object store",
+      "definition": "A named collection of records in an IndexedDB database, similar to a table."
+    },
+    {
+      "term": "keyPath",
+      "definition": "The property of each record used as its unique key."
+    },
+    {
+      "term": "Transaction",
+      "definition": "A group of database operations on chosen stores that succeed or fail together."
+    },
+    {
+      "term": "Index",
+      "definition": "A secondary lookup on a record property, used to query by that property."
+    }
+  ],
+  "visual": {
+    "object": "object-049",
+    "title": "IndexedDB data explorer",
+    "caption": "Open a sample database, run add, get, index and delete requests, and watch each store's records and each request's events."
+  },
+  "prediction": {
+    "code": "const open = indexedDB.open(\"p\", 1);\nopen.onupgradeneeded = () => open.result.createObjectStore(\"s\", { autoIncrement: true });\nopen.onsuccess = () => {\n  const store = open.result.transaction(\"s\", \"readwrite\").objectStore(\"s\");\n  const a = store.add(\"x\");\n  const b = store.add(\"y\");\n  b.onsuccess = () => console.log(a.result, b.result);\n};\nconsole.log(\"opening\");\n",
+    "question": "What is printed?",
+    "options": [
+      "1 2, then opening",
+      "opening, then 1 2",
+      "opening, then 0 1",
+      "opening only"
+    ],
+    "answer": 1,
+    "explanation": "Requests are asynchronous, so the synchronous log runs first. Generated keys start at 1."
+  },
+  "debugging": "debug-070",
+  "scenario": {
+    "title": "Offline-first apps",
+    "text": "A field-inspection app stores thousands of inspection records and photos in IndexedDB so inspectors can work without signal. When the connection returns, a sync step uploads new records. Settings such as the theme still use localStorage.",
+    "code": "const choose = (size, structured) => size > 1000 || structured ? \"IndexedDB\" : \"localStorage\";\nconsole.log(choose(10, false), choose(5000, true));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-070-1",
+      "typeLabel": "Concept",
+      "question": "When can you create object stores?",
+      "options": [
+        "Any time",
+        "Only in onupgradeneeded",
+        "Only in onsuccess",
+        "Only in a readonly transaction"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Structure changes are restricted.",
+        "Correct.",
+        "Too late.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-070-2",
+      "typeLabel": "Concept",
+      "question": "What is the default transaction mode?",
+      "options": [
+        "readwrite",
+        "readonly",
+        "versionchange",
+        "none"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Must be requested.",
+        "Correct.",
+        "Only during upgrades.",
+        "There is a default."
+      ]
+    },
+    {
+      "id": "q-070-3",
+      "typeLabel": "Predict the output",
+      "question": "A request's onsuccess logs \"A\", and the next line after the request logs \"B\". What order appears?",
+      "options": [
+        "A B",
+        "B A",
+        "A only",
+        "B only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Requests are asynchronous.",
+        "Correct.",
+        "B runs.",
+        "A runs later."
+      ]
+    },
+    {
+      "id": "q-070-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the second request fail with TransactionInactiveError?",
+      "options": [
+        "The transaction committed while awaiting the network",
+        "put is not allowed",
+        "The store name is wrong",
+        "await is not allowed"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: do unrelated async work outside the transaction.",
+        "It is allowed.",
+        "Not shown.",
+        "It is allowed, but not for unrelated work."
+      ],
+      "code": "const store = db.transaction(\"s\", \"readwrite\").objectStore(\"s\");\nconst data = await fetch(url).then((r) => r.json());\nstore.put(data);"
+    },
+    {
+      "id": "q-070-5",
+      "typeLabel": "Concept",
+      "question": "What does an index let you do?",
+      "options": [
+        "Encrypt records",
+        "Look up records by a property other than the key",
+        "Increase storage quota",
+        "Sort strings"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Not its purpose."
+      ]
+    },
+    {
+      "id": "q-070-6",
+      "typeLabel": "Compare two solutions",
+      "question": "An app stores 20,000 product records for offline search. Which storage fits?",
+      "options": [
+        "localStorage with one JSON string",
+        "IndexedDB with an index on the search field",
+        "Cookies",
+        "sessionStorage"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Synchronous, small quota, must parse everything.",
+        "Correct.",
+        "Tiny and sent with requests.",
+        "Lost when the tab closes."
+      ]
+    }
+  ],
+  "summary": [
+    "IndexedDB stores structured data in the browser, asynchronously.",
+    "Stores and indexes are created in onupgradeneeded.",
+    "All work happens in transactions; readwrite must be requested.",
+    "Wrap requests in promises to use async/await."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-071",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "IndexedDB",
+      "prompt": "Context: I am learning IndexedDB in JavaScript.\nTask: Explain IndexedDB databases, object stores, transactions and indexes with a small notes example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "IndexedDB drill",
+      "prompt": "Context: I have practised IndexedDB.\nTask: Give me six IndexedDB snippets and ask what each logs and in which order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "IndexedDB bug",
+      "prompt": "Context: My IndexedDB put throws ReadOnlyError.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "IndexedDB practice",
+      "prompt": "Context: I finished the IndexedDB exercises.\nTask: Create three IndexedDB exercises using a promise wrapper, with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "IndexedDB review",
+      "prompt": "Context: Here is my code that uses IndexedDB.\nTask: Review my IndexedDB code for transaction mistakes and missing error handling.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-070",
+  "title": "IndexedDB fundamentals",
+  "slug": "lesson-070-indexeddb-fundamentals",
+  "module": "M14",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Open, create and write",
+      "explanation": "onupgradeneeded creates the store; a readwrite transaction adds records.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "upgrade: created notes store",
+        "notes: 2"
+      ],
+      "mistakes": [
+        "Trying to create a store in onsuccess; structure changes only work in onupgradeneeded."
+      ],
+      "challenge": "Read every note with getAll and log their texts.",
+      "concepts": [
+        "object stores",
+        "transactions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "IndexedDB",
+      "appType": "notes app",
+      "env": "dom",
+      "browserApi": "IDBFactory.open",
+      "id": "ex-070-01",
+      "files": {
+        "js": "examples/ex-070-01-open-and-put.js",
+        "html": "examples/ex-070-01-open-and-put.html"
+      }
+    },
+    {
+      "title": "Wrapping requests in promises",
+      "explanation": "A tiny helper turns requests into promises so async/await works.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lamp 2"
+      ],
+      "mistakes": [
+        "Nesting onsuccess handlers many levels deep instead of using a promise wrapper."
+      ],
+      "challenge": "Add a remove(sku) function using delete.",
+      "concepts": [
+        "promises",
+        "async/await"
+      ],
+      "difficulty": "advanced",
+      "feature": "IndexedDB",
+      "appType": "product catalogue",
+      "env": "dom",
+      "browserApi": "IDBRequest",
+      "id": "ex-070-02",
+      "files": {
+        "js": "examples/ex-070-02-promise-wrapper.js",
+        "html": "examples/ex-070-02-promise-wrapper.html"
+      }
+    },
+    {
+      "title": "Querying by an index",
+      "explanation": "An index finds records by a property other than the key.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Dune, Solaris"
+      ],
+      "mistakes": [
+        "Loading every record with getAll and filtering in JavaScript when an index would do it."
+      ],
+      "challenge": "Count classic books with index(\"byGenre\").count(\"classic\").",
+      "concepts": [
+        "indexes",
+        "queries"
+      ],
+      "difficulty": "advanced",
+      "feature": "IndexedDB",
+      "appType": "library app",
+      "env": "dom",
+      "browserApi": "IDBIndex.getAll",
+      "id": "ex-070-03",
+      "files": {
+        "js": "examples/ex-070-03-index-query.js",
+        "html": "examples/ex-070-03-index-query.html"
+      }
+    },
+    {
+      "title": "Read-only means read-only",
+      "explanation": "Writing in a readonly transaction fails with ReadOnlyError.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ReadOnlyError",
+        "saved with key key"
+      ],
+      "mistakes": [
+        "Forgetting the \"readwrite\" mode, because \"readonly\" is the default."
+      ],
+      "challenge": "Store objects without a keyPath by passing the key as the second argument.",
+      "concepts": [
+        "transaction modes",
+        "errors"
+      ],
+      "difficulty": "intermediate",
+      "feature": "IndexedDB",
+      "appType": "settings cache",
+      "env": "dom",
+      "browserApi": "IDBDatabase.transaction",
+      "id": "ex-070-04",
+      "files": {
+        "js": "examples/ex-070-04-readonly-error.js",
+        "html": "examples/ex-070-04-readonly-error.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-070-a",
+    "exercise-070-b",
+    "exercise-070-c"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-037-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three lines",
+      "kind": "output",
+      "expect": [
+        "theme = dark",
+        "fontSize = 16",
+        "sounds = false"
+      ]
+    },
+    {
+      "name": "Uses Object.entries",
+      "kind": "check",
+      "code": "return /Object\\.entries\\(/.test(__jspa.source)",
+      "expectText": "Object.entries"
+    }
+  ]
+}

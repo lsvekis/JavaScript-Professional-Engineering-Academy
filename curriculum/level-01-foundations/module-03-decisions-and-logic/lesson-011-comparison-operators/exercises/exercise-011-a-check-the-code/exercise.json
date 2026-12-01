@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Check the verification code",
+  "objective": "Convert typed text before a strict comparison.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Correct: true",
+      "Correct: false",
+      "An error",
+      "Correct: 4821"
+    ],
+    "answer": 1,
+    "explanation": "A string never strictly equals a number."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the comparison by converting `typedCode` with `Number()`. Keep `===`.",
+    "The output must be `Correct: true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "typed \"4821\"",
+  "expectedOutput": "Correct: true",
+  "hints": [
+    "=== checks the type as well as the value.",
+    "Make both sides numbers.",
+    "const isCorrect = Number(typedCode) === sentCode;"
+  ],
+  "id": "exercise-011-a",
+  "dir": "exercises/exercise-011-a-check-the-code"
+}

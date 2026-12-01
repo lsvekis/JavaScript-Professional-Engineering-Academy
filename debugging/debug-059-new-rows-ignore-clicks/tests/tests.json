@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-059",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints selected: Row 2",
+      "kind": "output",
+      "expect": [
+        "selected: Row 2"
+      ]
+    },
+    {
+      "name": "The first row still works",
+      "kind": "value",
+      "expr": "(list.firstElementChild.click(), selected)",
+      "expect": "First"
+    }
+  ]
+}

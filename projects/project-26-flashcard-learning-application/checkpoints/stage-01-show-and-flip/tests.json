@@ -1,0 +1,44 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The first card shows its front",
+      "kind": "check",
+      "code": "return document.querySelector('#card-face').textContent === 'What does const prevent?' && document.querySelector('#progress').textContent === 'Card 1 of 4' && document.querySelector('#flip').getAttribute('aria-pressed') === 'false' && document.querySelector('#answers').hidden",
+      "expectText": "front, 'Card 1 of 4', not pressed"
+    },
+    {
+      "name": "Flipping shows the back",
+      "kind": "check",
+      "code": "document.querySelector('#flip').click(); return document.querySelector('#card-face').textContent === 'Reassigning the variable' && document.querySelector('#flip').getAttribute('aria-pressed') === 'true' && !document.querySelector('#answers').hidden",
+      "expectText": "back, aria-pressed true, answer buttons shown"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Study order: lowest box first",
+      "kind": "value",
+      "expr": "[studyOrder(SAMPLE_CARDS).map((c) => c.id), SAMPLE_CARDS[1].id]",
+      "expect": [
+        [
+          1,
+          3,
+          2,
+          4
+        ],
+        2
+      ]
+    },
+    {
+      "name": "Progress text",
+      "kind": "value",
+      "expr": "[progressLabel(0, 4), progressLabel(3, 4), progressLabel(4, 4)]",
+      "expect": [
+        "Card 1 of 4",
+        "Card 4 of 4",
+        "Finished"
+      ]
+    }
+  ]
+}

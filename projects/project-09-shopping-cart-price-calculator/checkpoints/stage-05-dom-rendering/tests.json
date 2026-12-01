@@ -1,0 +1,36 @@
+{
+  "stage": 5,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Shows three products",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#product-list li').length === 3",
+      "expectText": "3 product list items"
+    },
+    {
+      "name": "Renders two cart rows",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#cart-lines tr').length === 2",
+      "expectText": "2 rows in the cart table"
+    },
+    {
+      "name": "First row shows Product A \u00d7 2 = $50.00",
+      "kind": "check",
+      "code": "const c = [...document.querySelectorAll('#cart-lines tr:first-child td')].map((td) => td.textContent); return c[0] === 'Product A' && c[2] === '2' && c[3] === '$50.00'",
+      "expectText": "Product A | $25.00 | 2 | $50.00"
+    },
+    {
+      "name": "Summary shows subtotal $90.00 and total $99.00",
+      "kind": "check",
+      "code": "return document.querySelector('#subtotal').textContent === '$90.00' && document.querySelector('#total').textContent === '$99.00'",
+      "expectText": "#subtotal $90.00, #total $99.00 (no discount code at this stage)"
+    },
+    {
+      "name": "Uses textContent, not innerHTML, for cart text",
+      "kind": "check",
+      "code": "return !/innerHTML\\s*=/.test(__jspa.source)",
+      "expectText": "no innerHTML assignments in the code"
+    }
+  ]
+}

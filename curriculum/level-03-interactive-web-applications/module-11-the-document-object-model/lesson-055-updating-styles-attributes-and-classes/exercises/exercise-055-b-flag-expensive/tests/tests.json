@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-055-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Right items flagged",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\".expensive\")].map((li) => li.textContent)",
+      "expect": [
+        "Teapot",
+        "Tea set"
+      ]
+    },
+    {
+      "name": "Uses dataset",
+      "kind": "check",
+      "code": "return /dataset\\.price/.test(__jspa.source)",
+      "expectText": "dataset.price"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+// app.js · draws the 7-day grid and handles ticking, deleting and adding habits. You write this file.
+
+const STORAGE_KEY = "jspa-habits";
+const $ = (id) => document.querySelector("#" + id);
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+
+// Draws the grid from state.
+function renderGrid() {
+  const days = lastDays(TODAY, 7);
+  const head = document.createElement("tr");
+  for (const text of ["Habit", ...days.map((d) => d.slice(5)), "Streak", "Rate", "Remove"]) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = text;
+    head.append(th);
+  }
+  $("grid").tHead.replaceChildren(head);
+  const rows = habits.map((habit) => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = habit.name;
+    tr.append(name);
+    for (const day of days) {
+      const td = document.createElement("td");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.id = habit.id;
+      b.dataset.day = day;
+      b.setAttribute("aria-pressed", String(isDone(habit, day)));
+      b.setAttribute("aria-label", habit.name + " on " + day);
+      b.textContent = isDone(habit, day) ? "✓" : "–";
+      td.append(b);
+      tr.append(td);
+    }
+    const s = document.createElement("td");
+    s.className = "streak";
+    s.textContent = plural(streak(habit, TODAY), "day");
+    const r = document.createElement("td");
+    r.className = "rate";
+    r.textContent = completionRate(habit, TODAY, 7) + "%";
+    const del = document.createElement("td");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "secondary";
+    b.dataset.delete = habit.id;
+    b.textContent = "Delete";
+    b.setAttribute("aria-label", "Delete " + habit.name);
+    del.append(b);
+    tr.append(s, r, del);
+    return tr;
+  });
+  $("grid").tBodies[0].replaceChildren(...rows);
+}
+
+// Draws the summary line.
+function renderSummary() {
+  // TODO (stage 2): #summary shows 'n of m habits done today'
+}
+
+// Connects the grid buttons (event delegation).
+function bindGrid() {
+  // TODO (stage 2): one click listener on #grid: a day button toggles that day, a [data-delete] button removes the habit; then update()
+}
+
+// Connects the add form.
+function bindForm() {
+  // TODO (stage 3): submit: addHabit; show the error and aria-invalid, or clear the input and update()
+}
+
+// Saves the habits.
+function saveHabits(list) {
+  // TODO (stage 3): localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
+}
+
+// Loads the habits, or the samples when nothing valid is saved.
+function loadHabits() {
+  // TODO (stage 3): parse inside try/catch; accept an array of habits that each have a name and a days array; otherwise SAMPLE_HABITS
+  return SAMPLE_HABITS;
+}
+
+function update() {
+  saveHabits(habits);
+  renderGrid();
+  renderSummary();
+}
+
+let habits = loadHabits();
+$("today").textContent = TODAY;
+renderGrid();
+renderSummary();
+bindGrid();
+bindForm();

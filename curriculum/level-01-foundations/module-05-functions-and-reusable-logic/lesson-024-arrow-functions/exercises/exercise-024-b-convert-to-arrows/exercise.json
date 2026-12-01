@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Convert to arrow functions",
+  "objective": "Rewrite function expressions as concise arrows.",
+  "instructions": [
+    "Rewrite both functions as arrow functions with concise bodies.",
+    "The output must still be `$12.50`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "12.5",
+  "expectedOutput": "$12.50",
+  "hints": [
+    "Remove the word function and add => after the parameters.",
+    "A concise body has no braces and no return.",
+    "const toCents = (dollars) => Math.round(dollars * 100);"
+  ],
+  "id": "exercise-024-b",
+  "dir": "exercises/exercise-024-b-convert-to-arrows"
+}

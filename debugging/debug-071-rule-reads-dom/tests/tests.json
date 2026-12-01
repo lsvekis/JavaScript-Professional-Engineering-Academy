@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-071",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints free shipping: false",
+      "kind": "output",
+      "expect": [
+        "free shipping: false"
+      ]
+    },
+    {
+      "name": "Free at $50",
+      "kind": "value",
+      "expr": "freeShipping([{ price: 50, qty: 1 }])",
+      "expect": true
+    }
+  ]
+}

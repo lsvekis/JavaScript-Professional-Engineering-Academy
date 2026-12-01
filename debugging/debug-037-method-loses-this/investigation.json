@@ -1,0 +1,27 @@
+{
+  "id": "debug-037",
+  "slug": "method-loses-this",
+  "lesson": "lesson-037",
+  "level": 2,
+  "category": "this binding",
+  "title": "The cart total is NaN when used as a callback",
+  "problem": "`cart.total()` works on its own, but passing `cart.total` to a helper that calls it prints NaN.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log this inside total.",
+    "Compare calling cart.total() with calling the function on its own."
+  ],
+  "expected": "Total: 30",
+  "actual": "Total: NaN",
+  "hints": [
+    "How is getTotal called inside show?",
+    "getTotal() is a plain call with nothing before the dot, so this is not the cart.",
+    "Pass a function that calls the method on the cart: () => cart.total(), or cart.total.bind(cart)."
+  ],
+  "rootCause": "`this` depends on how a function is called. Passing cart.total detaches the method from cart, so this was undefined when show called it.",
+  "prevention": [
+    "Wrap methods in arrow functions when passing them as callbacks.",
+    "Or bind them: cart.total.bind(cart).",
+    "Prefer functions that take data as parameters over methods that depend on this."
+  ]
+}

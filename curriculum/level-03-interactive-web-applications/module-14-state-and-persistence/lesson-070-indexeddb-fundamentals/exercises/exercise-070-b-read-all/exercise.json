@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Read every record",
+  "objective": "Read a store with getAll inside oncomplete.",
+  "env": "dom",
+  "html": "<ul id=\"cities\"></ul>\n",
+  "instructions": [
+    "When the writing transaction completes, open a new (read-only) transaction and request `getAll()` on the cities store.",
+    "In the request's `onsuccess`, log the names joined with `, `.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three cities",
+  "expectedOutput": "Accra, Lima, Oslo",
+  "hints": [
+    "const request = db.transaction(\"cities\").objectStore(\"cities\").getAll();",
+    "request.onsuccess = () => { ... request.result ... };",
+    "request.result.map((c) => c.name).join(\", \")"
+  ],
+  "id": "exercise-070-b",
+  "dir": "exercises/exercise-070-b-read-all"
+}

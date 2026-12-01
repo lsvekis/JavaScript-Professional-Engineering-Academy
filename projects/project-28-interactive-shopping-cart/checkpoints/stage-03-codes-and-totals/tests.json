@@ -1,0 +1,206 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Products and the cart are rendered",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#products li').length === 4 && document.querySelector('#products li').textContent.includes('$4.50') && document.querySelectorAll('#cart-body tr').length === 2 && document.querySelector('#subtotal').textContent === '$10.99' && document.querySelector('#cart-empty').hidden",
+      "expectText": "4 products, 2 lines, $10.99"
+    },
+    {
+      "name": "An empty cart shows a message",
+      "kind": "check",
+      "code": "cart = []; renderCart(); const ok = !document.querySelector('#cart-empty').hidden && document.querySelector('#cart-table').hidden && document.querySelector('#subtotal').textContent === '$0.00'; cart = loadCart(); renderCart(); return ok",
+      "expectText": "message shown, table hidden"
+    },
+    {
+      "name": "Adding the desk lamp",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Add Desk lamp to cart\"]').click(); return document.querySelectorAll('#cart-body tr').length === 3 && document.querySelector('#subtotal').textContent === '$35.98' && document.querySelector('#announce').textContent === 'Desk lamp added.'",
+      "expectText": "3 lines, $35.98, announced"
+    },
+    {
+      "name": "Changing a quantity",
+      "kind": "check",
+      "code": "const q = document.querySelector('[aria-label=\"Quantity of Notebook\"]'); q.value = '4'; q.dispatchEvent(new Event('change', { bubbles: true })); return document.querySelector('#subtotal').textContent === '$44.98' && document.querySelector('#cart-body tr td.line-total').textContent === '$18.00'",
+      "expectText": "$44.98, Notebook line $18.00"
+    },
+    {
+      "name": "Removing and zero quantities",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Remove Sticky notes\"]').click(); const after = document.querySelector('#subtotal').textContent; const q = document.querySelector('[aria-label=\"Quantity of Notebook\"]'); q.value = '0'; q.dispatchEvent(new Event('change', { bubbles: true })); return after === '$42.99' && document.querySelectorAll('#cart-body tr').length === 1 && document.querySelector('#subtotal').textContent === '$24.99'",
+      "expectText": "$42.99, then 1 line at $24.99"
+    },
+    {
+      "name": "Totals with shipping",
+      "kind": "check",
+      "code": "return document.querySelector('#discount').textContent === '$0.00' && document.querySelector('#shipping').textContent === '$3.99' && document.querySelector('#total').textContent === '$28.98'",
+      "expectText": "$0.00, $3.99, $28.98"
+    },
+    {
+      "name": "Applying FIVEOFF",
+      "kind": "check",
+      "code": "document.querySelector('#code').value = ' fiveoff'; document.querySelector('#code-form').requestSubmit(); return document.querySelector('#code-msg').textContent === 'FIVEOFF: $5.00 off.' && document.querySelector('#discount').textContent === '$5.00' && document.querySelector('#total').textContent === '$23.98' && document.querySelector('#code').getAttribute('aria-invalid') === 'false'",
+      "expectText": "$5.00 off, total $23.98"
+    },
+    {
+      "name": "An unknown code",
+      "kind": "check",
+      "code": "document.querySelector('#code').value = 'nope'; document.querySelector('#code-form').requestSubmit(); return document.querySelector('#code-msg').textContent === 'That code is not valid.' && document.querySelector('#code').getAttribute('aria-invalid') === 'true' && document.querySelector('#total').textContent === '$28.98'",
+      "expectText": "message, aria-invalid, total back to $28.98"
+    },
+    {
+      "name": "The cart is saved",
+      "kind": "check",
+      "code": "return localStorage.getItem('jspa-cart') === JSON.stringify([{ id: 'p3', qty: 1 }])",
+      "expectText": "[{\"id\":\"p3\",\"qty\":1}]"
+    },
+    {
+      "name": "Broken saved data falls back to the sample",
+      "kind": "check",
+      "code": "localStorage.setItem('jspa-cart', '{\"id\":1}'); const ok = loadCart() === SAMPLE_CART; localStorage.removeItem('jspa-cart'); return ok",
+      "expectText": "SAMPLE_CART"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Formatting money",
+      "kind": "value",
+      "expr": "[formatMoney(450), formatMoney(0), formatMoney(123456)]",
+      "expect": [
+        "$4.50",
+        "$0.00",
+        "$1234.56"
+      ]
+    },
+    {
+      "name": "Cart lines",
+      "kind": "value",
+      "expr": "cartLines(SAMPLE_CART, PRODUCTS)",
+      "expect": [
+        {
+          "id": "p1",
+          "name": "Notebook",
+          "price": 450,
+          "qty": 2,
+          "total": 900
+        },
+        {
+          "id": "p4",
+          "name": "Sticky notes",
+          "price": 199,
+          "qty": 1,
+          "total": 199
+        }
+      ]
+    },
+    {
+      "name": "Unknown products are skipped; subtotal",
+      "kind": "value",
+      "expr": "[cartLines([{ id: 'zz', qty: 1 }], PRODUCTS), subtotal(cartLines(SAMPLE_CART, PRODUCTS))]",
+      "expect": [
+        [],
+        1099
+      ]
+    },
+    {
+      "name": "Adding products",
+      "kind": "value",
+      "expr": "[addToCart(SAMPLE_CART, 'p1')[0].qty, addToCart(SAMPLE_CART, 'p3').at(-1), addToCart([{ id: 'p1', qty: 10 }], 'p1')[0].qty, SAMPLE_CART[0].qty]",
+      "expect": [
+        3,
+        {
+          "id": "p3",
+          "qty": 1
+        },
+        10,
+        2
+      ]
+    },
+    {
+      "name": "Setting quantities",
+      "kind": "value",
+      "expr": "[setQty(SAMPLE_CART, 'p1', 5)[0].qty, setQty(SAMPLE_CART, 'p1', 0).map((i) => i.id), setQty(SAMPLE_CART, 'p1', 40)[0].qty, setQty(SAMPLE_CART, 'p1', NaN) === SAMPLE_CART, setQty(SAMPLE_CART, 'p1', 2.5) === SAMPLE_CART]",
+      "expect": [
+        5,
+        [
+          "p4"
+        ],
+        10,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Removing a line",
+      "kind": "value",
+      "expr": "removeFromCart(SAMPLE_CART, 'p4')",
+      "expect": [
+        {
+          "id": "p1",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "name": "Valid codes",
+      "kind": "value",
+      "expr": "[applyCode(' save10 ', 1225), applyCode('FIVEOFF', 2500)]",
+      "expect": [
+        {
+          "ok": true,
+          "discount": 123,
+          "message": "SAVE10: 10% off."
+        },
+        {
+          "ok": true,
+          "discount": 500,
+          "message": "FIVEOFF: $5.00 off."
+        }
+      ]
+    },
+    {
+      "name": "Codes that are refused",
+      "kind": "value",
+      "expr": "[applyCode('FIVEOFF', 1099), applyCode('NOPE', 100)]",
+      "expect": [
+        {
+          "ok": false,
+          "discount": 0,
+          "message": "FIVEOFF needs a subtotal of $20.00."
+        },
+        {
+          "ok": false,
+          "discount": 0,
+          "message": "That code is not valid."
+        }
+      ]
+    },
+    {
+      "name": "Shipping and totals",
+      "kind": "value",
+      "expr": "[totals(1099, 0), totals(3500, 350), totals(0, 0)]",
+      "expect": [
+        {
+          "subtotal": 1099,
+          "discount": 0,
+          "shipping": 399,
+          "total": 1498
+        },
+        {
+          "subtotal": 3500,
+          "discount": 350,
+          "shipping": 0,
+          "total": 3150
+        },
+        {
+          "subtotal": 0,
+          "discount": 0,
+          "shipping": 0,
+          "total": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Categorization Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Expense Categorization Engine</h1>
+    <table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th></tr></thead><tbody id="rows"></tbody></table>
+    <h2>Totals</h2>
+    <ul id="totals" class="list"></ul>
+    <p id="months" class="small"></p>
+    <h2>Uncategorised</h2>
+    <p id="uncat" role="status"></p>
+    <form id="rule-form" class="row" novalidate>
+      <div class="field"><label for="keyword">Keyword</label><input id="keyword"></div>
+      <div class="field"><label for="category">Category</label><input id="category"></div>
+      <button type="submit">Add rule</button>
+    </form>
+    <p id="rule-error" class="error" aria-live="polite"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

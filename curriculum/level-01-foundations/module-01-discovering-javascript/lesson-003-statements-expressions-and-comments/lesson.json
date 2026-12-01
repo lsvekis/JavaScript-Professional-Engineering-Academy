@@ -1,0 +1,341 @@
+{
+  "number": 3,
+  "openingQuestion": "In `let total = price * 2;`, which part does something and which part produces a value?",
+  "objective": "Tell statements from expressions, predict how operator precedence shapes a result, and use comments to explain code without changing what it does.",
+  "prerequisites": [
+    "lesson-002"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "javascript-basics",
+    "expressions"
+  ],
+  "starter": {
+    "code": "const price = 12;\nlet total = price * 2;   // price * 2 is an expression\nconsole.log(total);\n",
+    "note": "Run it. The expression `price * 2` is worked out to 24, then the statement stores it in total."
+  },
+  "beginner": [
+    "An **expression** is any piece of code that produces a value: `5`, `\"hi\"`, `price * 2` and `(4 + 6) * 2` are all expressions.",
+    "A **statement** is a complete instruction that does something: declare a variable, change it, print something. Statements are usually one line and often end with a semicolon.",
+    "When an expression has several operators, JavaScript follows **precedence** rules, like maths: `*` and `/` happen before `+` and `-`. Parentheses `( )` let you choose the order.",
+    "A **comment** is a note for humans. JavaScript skips it completely. `//` starts a comment that runs to the end of the line, and `/* ... */` can wrap several lines. Comments are also handy for switching off a line while you investigate."
+  ],
+  "professional": [
+    "The ECMAScript grammar distinguishes Statements (declarations, control flow, expression statements) from Expressions, which evaluate to values. An expression statement evaluates its expression and discards the result unless it is used.",
+    "Operator precedence and associativity determine how an expression is grouped before evaluation: `**` is right-associative, `* / %` bind tighter than `+ -`, comparison operators bind looser still. Operands are evaluated left to right after grouping.",
+    "Semicolons are optional in many places because of Automatic Semicolon Insertion (ASI), but ASI has edge cases (a line starting with `(`, `[` or a template literal continues the previous line). Many teams therefore use semicolons consistently or rely on a formatter.",
+    "Comments are stripped by the parser and have no runtime effect. Prefer comments that explain *why* code exists; well-named variables usually explain *what* it does."
+  ],
+  "definitions": [
+    {
+      "term": "Expression",
+      "definition": "Code that produces a value, such as `3 + 4` or `price * quantity`."
+    },
+    {
+      "term": "Statement",
+      "definition": "A complete instruction, such as a declaration or an assignment."
+    },
+    {
+      "term": "Operator",
+      "definition": "A symbol that works on values, such as `+`, `*` or `%`."
+    },
+    {
+      "term": "Operator precedence",
+      "definition": "The rules that decide which operator in an expression is applied first."
+    },
+    {
+      "term": "Comment",
+      "definition": "A note in the code that JavaScript ignores: `// ...` or `/* ... */`."
+    },
+    {
+      "term": "Remainder operator (%)",
+      "definition": "Gives what is left over after division: `10 % 4` is 2."
+    }
+  ],
+  "visual": {
+    "object": "object-005",
+    "title": "Mathematical expression evaluator",
+    "caption": "Type an expression and see the order in which JavaScript evaluates each part."
+  },
+  "prediction": {
+    "code": "let x = 3;\nx = x * 2 + 1;\n// x = 100;\nconsole.log(x);\nconsole.log(x + 1 * 2);\n",
+    "question": "What two lines does this print?",
+    "options": [
+      "7, 9",
+      "7, 16",
+      "100, 102",
+      "6, 8"
+    ],
+    "answer": 0,
+    "explanation": "x becomes 3 * 2 + 1 = 7. The commented-out line never runs. Then 1 * 2 is evaluated first, so 7 + 2 = 9."
+  },
+  "debugging": "debug-003",
+  "scenario": {
+    "title": "Shopping cart arithmetic",
+    "text": "A cart total is a chain of expressions: line totals, a subtotal, a discount and tax. Get the grouping wrong and customers are charged the wrong amount. The Shopping Cart project's Stage 1 asks you to write exactly these expressions and check them.",
+    "code": "const subtotal = 25 * 2 + 40;\nconst afterDiscount = subtotal - subtotal * 0.1;\nconsole.log(subtotal, afterDiscount);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-003-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "code": "console.log(2 + 3 * 4);",
+      "options": [
+        "20",
+        "14",
+        "24",
+        "9"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That would be (2 + 3) * 4.",
+        "Correct: 3 * 4 is 12, plus 2 is 14.",
+        "There is no way to get 24 from this expression.",
+        "That ignores the multiplication."
+      ]
+    },
+    {
+      "id": "q-003-2",
+      "typeLabel": "Concept",
+      "question": "Which of these is an expression?",
+      "options": [
+        "`let count = 0;`",
+        "`price * 3`",
+        "`// total`",
+        "`const x;`"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a declaration statement (it contains an expression, 0).",
+        "Correct: it produces a value.",
+        "A comment is ignored entirely.",
+        "This is an invalid statement: const needs a value."
+      ]
+    },
+    {
+      "id": "q-003-3",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "code": "console.log(17 % 5);",
+      "options": [
+        "3.4",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is 17 / 5.",
+        "Correct: 5 goes into 17 three times with 2 left over.",
+        "3 is how many times 5 fits, not the remainder.",
+        "Not related to the remainder."
+      ]
+    },
+    {
+      "id": "q-003-4",
+      "typeLabel": "Identify the bug",
+      "question": "This should print 15 but prints 10. Why?",
+      "code": "let total = 10;\ntotal + 5;\nconsole.log(total);",
+      "options": [
+        "+ does not work with let",
+        "`total + 5;` calculates 15 but never stores it",
+        "console.log prints the first value only",
+        "The semicolons are wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "+ works with any number.",
+        "Correct: the result must be assigned: total = total + 5.",
+        "console.log prints the current value of total.",
+        "The semicolons are fine."
+      ]
+    },
+    {
+      "id": "q-003-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Both lines compute an average. Which is correct for scores a = 60 and b = 80?",
+      "code": "// A\nconst avgA = a + b / 2;\n// B\nconst avgB = (a + b) / 2;",
+      "options": [
+        "A only",
+        "B only",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A divides only b by 2, giving 100.",
+        "Correct: B adds first, giving 70.",
+        "They give different results, 100 and 70.",
+        "B is correct."
+      ]
+    },
+    {
+      "id": "q-003-6",
+      "typeLabel": "Explain the code",
+      "question": "What happens to a line that starts with `//`?",
+      "options": [
+        "It runs twice",
+        "It is printed to the console",
+        "JavaScript ignores it",
+        "It causes an error"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Comments never run.",
+        "Only console.log prints.",
+        "Correct: it is a comment for humans.",
+        "Comments are valid anywhere a line can start."
+      ]
+    }
+  ],
+  "summary": [
+    "Expressions produce values; statements do things.",
+    "Precedence decides the order of operators; parentheses override it.",
+    "An expression's value is lost unless it is stored or printed.",
+    "Comments explain code and can switch lines off while you investigate."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-004",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Statements and expressions",
+      "prompt": "Context: I am learning the difference between statements and expressions.\nTask: Explain it with five labelled examples from a shopping-cart program.\nConstraints: Use only let, const, numbers, strings and arithmetic.\nExpected behaviour: I can label any simple line as statement, expression or both.\nTesting: Give me five unlabeled lines to classify, with answers at the end."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Precedence drill",
+      "prompt": "Context: I know * and / come before + and -.\nTask: Give me six arithmetic expressions mixing + - * / % and parentheses and ask for their values.\nConstraints: Integers only, results under 200. Wait before revealing answers.\nExpected behaviour: Each expression has a single numeric answer.\nTesting: Explain the grouping for any I get wrong."
+    },
+    {
+      "category": "Documentation",
+      "title": "Review my comments",
+      "prompt": "Context: I added comments to a 10-line pay calculator.\nTask: Tell me which comments explain why and which only repeat what the code says.\nConstraints: Do not change the code. Suggest at most three improved comments.\nExpected behaviour: My comments add information the code does not show.\nTesting: Quote each comment you discuss so I can find it."
+    },
+    {
+      "category": "Debugging",
+      "title": "Wrong average",
+      "prompt": "Context: My average of three scores prints a number that is far too large.\nTask: Help me find the problem by asking questions about my expression.\nConstraints: Do not give me the corrected line until I have tried twice.\nExpected behaviour: I find the missing parentheses myself.\nTesting: Ask me to print the parts of the expression separately."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Expression puzzles",
+      "prompt": "Context: I finished the weekly pay exercise.\nTask: Create two practical calculation exercises (for example a recipe scaled for more people).\nConstraints: Provide constants, expected output and one rule that needs parentheses.\nExpected behaviour: Each exercise has exact expected output.\nTesting: Include the expected output and a test I can run by comparing it."
+    }
+  ],
+  "id": "lesson-003",
+  "title": "Statements, expressions and comments",
+  "slug": "lesson-003-statements-expressions-and-comments",
+  "module": "M01",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Expressions produce values",
+      "explanation": "Each console.log receives the value of an expression. Precedence and parentheses change the grouping.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "16",
+        "20",
+        "2.5",
+        "2"
+      ],
+      "mistakes": [
+        "Reading left to right like a calculator: 4 + 6 * 2 is 16, not 20."
+      ],
+      "challenge": "Write an expression that uses all of + * and ( ) and equals 50.",
+      "concepts": [
+        "expressions",
+        "precedence",
+        "remainder"
+      ],
+      "difficulty": "beginner",
+      "feature": "arithmetic operators",
+      "appType": "calculator",
+      "id": "ex-003-01",
+      "files": {
+        "js": "examples/ex-003-01-expressions-produce-values.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Statements do work",
+      "explanation": "Declarations and assignments are statements. The final value of total depends on each statement running in order.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "20"
+      ],
+      "mistakes": [
+        "Thinking `total + 8;` on its own changes total. Without `total =` the result is thrown away."
+      ],
+      "challenge": "Add a line that doubles total before it is printed.",
+      "concepts": [
+        "statements",
+        "assignment"
+      ],
+      "difficulty": "beginner",
+      "feature": "assignment",
+      "appType": "running total",
+      "id": "ex-003-02",
+      "files": {
+        "js": "examples/ex-003-02-statements-do-work.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Comments are ignored",
+      "explanation": "Comments never run. A commented-out console.log prints nothing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Visible line",
+        "Another visible line"
+      ],
+      "mistakes": [
+        "Starting a block comment with /* and forgetting the closing */, which comments out the rest of the file."
+      ],
+      "challenge": "Switch the third line back on by removing the //.",
+      "concepts": [
+        "comments"
+      ],
+      "difficulty": "beginner",
+      "feature": "comments",
+      "appType": "console program",
+      "id": "ex-003-03",
+      "files": {
+        "js": "examples/ex-003-03-comments-are-ignored.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A value nobody looks at",
+      "explanation": "An expression statement is evaluated, but if its value is not printed or stored, nothing visible happens.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "10",
+        "Done"
+      ],
+      "mistakes": [
+        "Expecting a value to appear just because a line computes it. Only console.log prints."
+      ],
+      "challenge": "Store `word.length` in a constant named letters and print letters * 2.",
+      "concepts": [
+        "expression statements",
+        "length"
+      ],
+      "difficulty": "beginner",
+      "feature": "string length",
+      "appType": "console program",
+      "id": "ex-003-04",
+      "files": {
+        "js": "examples/ex-003-04-unused-values.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-003-a",
+    "exercise-003-b",
+    "exercise-003-c"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-031",
+  "slug": "total-resets-each-time",
+  "lesson": "lesson-031",
+  "level": 2,
+  "category": "Scope error",
+  "title": "The basket total stays at zero",
+  "problem": "The basket has three items worth $18, but the total shown is 0.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log total inside the callback.",
+    "Find where total is declared."
+  ],
+  "expected": "Total: 18",
+  "actual": "Total: 0",
+  "hints": [
+    "How many variables called total are there?",
+    "The let inside the callback creates a new total for each call.",
+    "Remove the inner declaration so the callback updates the outer total."
+  ],
+  "rootCause": "A second `let total` inside the callback shadowed the outer variable, so each call added to a fresh local variable that was then thrown away.",
+  "prevention": [
+    "Do not redeclare accumulator names inside callbacks.",
+    "Prefer reduce, which returns the total instead of updating an outer variable.",
+    "Turn on a linter rule against shadowing."
+  ]
+}

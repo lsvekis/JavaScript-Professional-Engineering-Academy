@@ -1,0 +1,27 @@
+{
+  "id": "debug-034",
+  "slug": "average-rating-wrong",
+  "lesson": "lesson-034",
+  "level": 2,
+  "category": "Logic error",
+  "title": "The average rating is far too high",
+  "problem": "Reviews of 4, 5 and 3 stars should average 4, but the product page shows 5.33.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the accumulator in each call.",
+    "Check what the first accumulator is."
+  ],
+  "expected": "Average: 4.00",
+  "actual": "Average: 5.33",
+  "hints": [
+    "What value does the accumulator start with?",
+    "The initial value is reviews.length (3), not 0.",
+    "Start the sum at 0."
+  ],
+  "rootCause": "The wrong initial value (the count instead of 0) was added to the sum.",
+  "prevention": [
+    "The initial value of a sum is always 0.",
+    "Trace the first call of every reduce.",
+    "Test with values whose answer is easy to compute by hand."
+  ]
+}

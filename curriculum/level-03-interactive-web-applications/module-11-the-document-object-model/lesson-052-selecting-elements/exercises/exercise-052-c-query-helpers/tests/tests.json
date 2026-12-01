@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-052-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints texts and count",
+      "kind": "output",
+      "expect": [
+        "[\"Write report\", \"Pay invoice\", \"Book venue\"]",
+        "2"
+      ]
+    },
+    {
+      "name": "Scoped texts",
+      "kind": "value",
+      "expr": "textsOf(\".task\", document.getElementById(\"done\"))",
+      "expect": [
+        "Book venue"
+      ]
+    },
+    {
+      "name": "Missing section",
+      "kind": "value",
+      "expr": "countIn(\"archive\", \".task\")",
+      "expect": 0
+    }
+  ]
+}

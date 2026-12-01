@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Link by id",
+  "objective": "Look up a related record instead of using stale copied data.",
+  "prediction": {
+    "question": "The customer changed her name. What does the starter print?",
+    "options": [
+      "Ada Lovelace",
+      "Ada Byron",
+      "undefined",
+      "c1"
+    ],
+    "answer": 1,
+    "explanation": "The order kept an old copy of the name."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Print the current name by finding the customer with the order's `customerId`.",
+    "Expected: `Ada Lovelace`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one order",
+  "expectedOutput": "Ada Lovelace",
+  "hints": [
+    "The copied name is out of date.",
+    "Use find on customers.",
+    "customers.find((c) => c.id === orders[0].customerId).name"
+  ],
+  "id": "exercise-040-a",
+  "dir": "exercises/exercise-040-a-link-by-id"
+}

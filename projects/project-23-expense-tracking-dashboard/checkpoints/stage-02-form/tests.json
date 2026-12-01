@@ -1,0 +1,83 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The table and dashboard render from state",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#rows tr').length === 4 && document.querySelector('#rows td').textContent === '2026-11-20' && document.querySelector('#total').textContent === '$187.50 spent' && document.querySelector('#bars li .bar').style.width === '100%'",
+      "expectText": "4 rows newest first, $187.50, Groceries bar 100%"
+    },
+    {
+      "name": "An empty form shows errors and focuses the first field",
+      "kind": "check",
+      "code": "document.querySelector('#expense-form').requestSubmit(); return document.querySelector('#description-error').textContent === 'Enter a description.' && document.querySelector('#amount').getAttribute('aria-invalid') === 'true' && document.activeElement === document.querySelector('#description')",
+      "expectText": "errors shown, Description focused"
+    },
+    {
+      "name": "A valid expense is added and the errors clear",
+      "kind": "check",
+      "code": "const v = (id, x) => { document.querySelector('#' + id).value = x; }; v('description', 'Concert'); v('amount', '50'); v('category', 'Fun'); document.querySelector('#expense-form').requestSubmit(); return document.querySelectorAll('#rows tr').length === 5 && document.querySelector('#description-error').textContent === '' && document.querySelector('#total').textContent === '$237.50 spent' && document.querySelector('#form-status').textContent === 'Expense added.'",
+      "expectText": "5 rows, $237.50, errors cleared"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Total",
+      "kind": "value",
+      "expr": "[totalOf(SAMPLE_EXPENSES), totalOf([])]",
+      "expect": [
+        187.5,
+        0
+      ]
+    },
+    {
+      "name": "Category bars",
+      "kind": "value",
+      "expr": "categoryBars(SAMPLE_EXPENSES, BUDGETS).map((b) => [b.category, b.total, b.percent, b.over])",
+      "expect": [
+        [
+          "Groceries",
+          112.5,
+          100,
+          false
+        ],
+        [
+          "Transport",
+          45,
+          40,
+          false
+        ],
+        [
+          "Fun",
+          0,
+          0,
+          false
+        ],
+        [
+          "Bills",
+          30,
+          27,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "A valid expense",
+      "kind": "value",
+      "expr": "validateExpense({ description: 'Coffee', amount: '3.5', category: 'Fun', date: '2026-11-30' }, BUDGETS)",
+      "expect": {}
+    },
+    {
+      "name": "Every problem is reported",
+      "kind": "value",
+      "expr": "validateExpense({ description: ' ', amount: '0', category: 'Pets', date: '' }, BUDGETS)",
+      "expect": {
+        "description": "Enter a description.",
+        "amount": "Enter an amount above 0.",
+        "category": "Choose a category.",
+        "date": "Choose a date."
+      }
+    }
+  ]
+}

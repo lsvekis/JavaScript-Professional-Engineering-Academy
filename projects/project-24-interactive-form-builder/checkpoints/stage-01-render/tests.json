@@ -1,0 +1,24 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The field list and the preview render",
+      "kind": "check",
+      "code": "const p = document.querySelector('#preview'); return document.querySelectorAll('#fields li').length === 2 && p.querySelector('label[for=\"pv-email\"]') && p.querySelector('#pv-email').type === 'email' && p.querySelector('#pv-name').required && document.querySelector('[aria-label=\"Up Name\"]').disabled",
+      "expectText": "2 fields, labelled inputs, Up disabled on the first"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Slugs",
+      "kind": "value",
+      "expr": "[slugify('Dietary needs!'), slugify('  E-mail  Address '), slugify('???')]",
+      "expect": [
+        "dietary-needs",
+        "e-mail-address",
+        ""
+      ]
+    }
+  ]
+}

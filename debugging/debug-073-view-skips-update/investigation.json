@@ -1,0 +1,29 @@
+{
+  "id": "debug-073",
+  "slug": "view-skips-update",
+  "lesson": "lesson-073",
+  "level": 3,
+  "category": "Immutability",
+  "title": "The list never shows new items",
+  "env": "dom",
+  "html": "<ul id=\"list\"></ul>\n",
+  "problem": "Dispatching add changes the state, but the list keeps showing only the first item. The view skips rendering when the items array has not changed.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the old and new items arrays with ===.",
+    "Ask how the reducer changes the array."
+  ],
+  "expected": "rendered: 2",
+  "actual": "rendered: 1",
+  "hints": [
+    "The state object is new, but is the items array new?",
+    "push changes the existing array, so items === lastItems is still true.",
+    "Create a new items array in the reducer."
+  ],
+  "rootCause": "The reducer mutated the items array and only copied the outer object. The view compared arrays by reference and concluded nothing changed.",
+  "prevention": [
+    "Copy every level you change in a reducer.",
+    "Never mutate state; return new arrays and objects.",
+    "Test that reducers leave their input unchanged."
+  ]
+}

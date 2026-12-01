@@ -1,0 +1,16 @@
+{
+  "exercise": "exercise-002-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Counts down, then lifts off",
+      "kind": "output",
+      "expect": [
+        "3",
+        "2",
+        "1",
+        "Liftoff!"
+      ]
+    }
+  ]
+}

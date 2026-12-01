@@ -1,0 +1,77 @@
+# Debugging investigations
+
+- [debug-001: The welcome banner never appears](debug-001-welcome-banner-missing/) · Syntax error
+- [debug-002: The order total says 2540](debug-002-order-total-2540/) · Type mix-up
+- [debug-003: The average score is 180](debug-003-average-score-180/) · Incorrect calculation
+- [debug-004: The cart log shows [object Object]](debug-004-object-object-in-log/) · Unreadable output
+- [debug-005: total is not defined](debug-005-total-is-not-defined/) · Reference error
+- [debug-006: The loyalty points never increase](debug-006-points-never-increase/) · Logic error
+- [debug-007: The order summary runs words together](debug-007-order-summary-missing-spaces/) · Formatting error
+- [debug-008: The discounted price shows NaN](debug-008-discount-gives-nan/) · Type error
+- [debug-009: Free samples turn into one item](debug-009-free-items-become-one/) · Logic error
+- [debug-010: The booking shows 2010 tickets](debug-010-ticket-count-2010/) · Type error
+- [debug-011: A valid promo code is rejected](debug-011-promo-code-rejected/) · Logic error
+- [debug-012: Out-of-stock items ship free](debug-012-free-shipping-for-everyone/) · Logic error
+- [debug-013: Every customer is Bronze](debug-013-everyone-gets-bronze/) · Logic error
+- [debug-014: Silver members get two discounts](debug-014-two-discounts-applied/) · Logic error
+- [debug-015: Exactly 60 minutes is charged as 2 hours](debug-015-sixty-minutes-charged-two-hours/) · Boundary error
+- [debug-016: The receipt skips the first item](debug-016-receipt-skips-first-item/) · Off-by-one error
+- [debug-017: The savings plan stops one month early](debug-017-savings-one-month-short/) · Logic error
+- [debug-018: The sales report stops at a cancelled order](debug-018-report-stops-at-cancelled/) · Logic error
+- [debug-019: Each store's total includes the stores before it](debug-019-row-totals-keep-growing/) · State error
+- [debug-020: The average shows NaN for a new user](debug-020-average-is-nan/) · Edge case
+- [debug-021: The footer appears before the items](debug-021-footer-printed-too-early/) · Logic error
+- [debug-022: The discount argument is ignored](debug-022-discount-ignored/) · Logic error
+- [debug-023: The checkout total is NaN](debug-023-total-is-nan/) · Logic error
+- [debug-024: New cart items are undefined](debug-024-items-become-undefined/) · Syntax trap
+- [debug-025: The tip is added twice](debug-025-tip-added-twice/) · Integration error
+- [debug-026: The leaderboard shows second place as the winner](debug-026-leaderboard-shows-second-place/) · Off-by-one error
+- [debug-027: Showing a preview empties the cart](debug-027-preview-empties-the-cart/) · Mutation bug
+- [debug-028: "Cheapest first" shows the most expensive item](debug-028-cheapest-is-most-expensive/) · Logic error
+- [debug-029: Removing expired coupons skips some](debug-029-removing-skips-items/) · Mutation during iteration
+- [debug-030: Deleting an unknown contact deletes the last one](debug-030-unknown-id-deletes-last/) · Edge case
+- [debug-031: The basket total stays at zero](debug-031-total-resets-each-time/) · Scope error
+- [debug-032: Showing sale prices changes the catalogue](debug-032-sale-prices-change-catalogue/) · Mutation bug
+- [debug-033: Free items disappear from the order](debug-033-free-items-disappear/) · Truthiness bug
+- [debug-034: The average rating is far too high](debug-034-average-rating-wrong/) · Logic error
+- [debug-035: The clearance total includes full-price items](debug-035-discount-applied-to-everything/) · Pipeline order
+- [debug-036: Loyalty points never update](debug-036-points-never-update/) · Typo
+- [debug-037: The cart total is NaN when used as a callback](debug-037-method-loses-this/) · this binding
+- [debug-038: Changing the theme deletes the alert settings](debug-038-settings-reset-on-save/) · Overwrite bug
+- [debug-039: Every invoice ends up with the same customer](debug-039-template-changes-every-invoice/) · Shared reference
+- [debug-040: Renamed products still show old names in orders](debug-040-renamed-product-old-in-orders/) · Duplicated data
+- [debug-041: The default theme never applies](debug-041-default-theme-ignored/) · Defaults
+- [debug-042: Undo history changes when the draft changes](debug-042-undo-history-changes/) · Shallow copy
+- [debug-043: Optional chaining in the wrong place](debug-043-chain-still-crashes/) · Optional chaining
+- [debug-044: Free shipping gets charged](debug-044-free-shipping-charged/) · Fallback
+- [debug-045: Cart quantities are always undefined](debug-045-cart-count-always-zero/) · Map API
+- [debug-046: The counter shows 1 every time](debug-046-count-reset-each-click/) · Scope
+- [debug-047: The helper uses the wrong exchange rate](debug-047-helper-reads-wrong-rate/) · Lexical scope
+- [debug-048: Every tab opens the last panel](debug-048-all-buttons-same-index/) · Closures
+- [debug-049: The page fails after moving start-up code](debug-049-startup-uses-tdz/) · Temporal dead zone
+- [debug-050: Folder size calculation overflows the stack](debug-050-folder-size-overflows/) · Recursion
+- [debug-051: The first item shows a blank label](debug-051-first-item-blank/) · Text nodes
+- [debug-052: The sale discount crashes the page](debug-052-only-first-price-discounted/) · Selection
+- [debug-053: The calculator shows 23 instead of 5](debug-053-total-shows-23/) · Type conversion
+- [debug-054: Tasks appear twice after adding one](debug-054-list-duplicates-on-render/) · Rendering
+- [debug-055: The Save button never re-enables](debug-055-button-stays-disabled/) · Boolean attributes
+- [debug-056: Pausing the game does not stop the keys](debug-056-listener-never-removed/) · Listener cleanup
+- [debug-057: Clicking the icon deletes nothing](debug-057-icon-click-loses-id/) · event.target
+- [debug-058: The menu closes as soon as it opens](debug-058-menu-closes-immediately/) · Propagation
+- [debug-059: New rows ignore clicks](debug-059-new-rows-ignore-clicks/) · Delegation
+- [debug-060: Two tabs look selected at once](debug-060-two-tabs-selected/) · Component state
+- [debug-061: Everyone is subscribed](debug-061-always-subscribed/) · Checkboxes
+- [debug-062: Pressing Enter does not add the item](debug-062-enter-key-ignored/) · Form submission
+- [debug-063: A quantity of 0 is accepted](debug-063-zero-quantity-accepted/) · Constraints
+- [debug-064: Matching passwords still show an error](debug-064-stale-confirm-error/) · Cross-field validation
+- [debug-065: The error is invisible to screen readers](debug-065-error-not-linked/) · Accessibility
+- [debug-066: The unread count goes negative](debug-066-count-drifts/) · Duplicated state
+- [debug-067: A product name breaks the page](debug-067-html-in-names/) · Safe rendering
+- [debug-068: First-time visitors are greeted as null](debug-068-null-name-greeting/) · Missing values
+- [debug-069: The app crashes after an update](debug-069-crash-on-old-data/) · Parsing
+- [debug-070: The count is always one behind](debug-070-count-before-save/) · Asynchronous requests
+- [debug-071: Shipping is free for everyone](debug-071-rule-reads-dom/) · Separation of concerns
+- [debug-072: Every chip turns selected](debug-072-shared-default-options/) · Component props
+- [debug-073: The list never shows new items](debug-073-view-skips-update/) · Immutability
+- [debug-074: Search shows "no results" although there are matches](debug-074-empty-page-after-search/) · Pagination state
+- [debug-075: The second widget shows the first widget's data](debug-075-hidden-global-dependency/) · Dependencies

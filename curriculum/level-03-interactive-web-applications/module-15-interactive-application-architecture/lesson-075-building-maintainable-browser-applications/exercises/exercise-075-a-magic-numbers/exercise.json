@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Name the magic numbers",
+  "objective": "Move literals into configuration.",
+  "env": "dom",
+  "html": "<p id=\"out\"></p>\n",
+  "prediction": {
+    "question": "What does the second line print?",
+    "options": [
+      "75",
+      "no config",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "There is no CONFIG yet; typeof on an undeclared name gives \"undefined\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Create `const CONFIG = { freeShippingFrom: 75, shippingFee: 9.5 }` and use it inside `shippingCost`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "80 and 20",
+  "expectedOutput": "0 9.5\n75",
+  "hints": [
+    "Declare CONFIG before it is used.",
+    "subtotal >= CONFIG.freeShippingFrom",
+    "return ... ? 0 : CONFIG.shippingFee;"
+  ],
+  "id": "exercise-075-a",
+  "dir": "exercises/exercise-075-a-magic-numbers"
+}

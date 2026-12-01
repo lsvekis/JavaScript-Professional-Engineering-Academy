@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Times table",
+  "objective": "Use the counter in a calculation.",
+  "instructions": [
+    "Write a `for` loop from 1 to 5.",
+    "Each line reads `7 x i = result`, using a template literal.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "n = 7",
+  "expectedOutput": "7 x 1 = 7 … 7 x 5 = 35",
+  "hints": [
+    "Start at 1 and stop after 5.",
+    "The result is n * i.",
+    "console.log(`${n} x ${i} = ${n * i}`);"
+  ],
+  "id": "exercise-016-b",
+  "dir": "exercises/exercise-016-b-times-table"
+}

@@ -1,0 +1,204 @@
+{
+ "generated": "2026-12-01T06:21:01.917Z",
+ "version": "0.1.0",
+ "items": [
+  {
+   "name": "Levels with at least one lesson",
+   "target": 6,
+   "implemented": 3
+  },
+  {
+   "name": "Modules (all lessons complete)",
+   "target": 30,
+   "implemented": 15,
+   "note": "Module 1: Discovering JavaScript; Module 2: Variables, Values and Types; Module 3: Decisions and Logic; Module 4: Repetition and Problem-Solving; Module 5: Functions and Reusable Logic; Module 6: Arrays and Collections; Module 7: Functional Array Processing; Module 8: Objects and Structured Data; Module 9: Modern JavaScript Syntax; Module 10: Scope and JavaScript Behavior; Module 11: The Document Object Model; Module 12: Events and Interaction; Module 13: Forms and Validation; Module 14: State and Persistence; Module 15: Interactive Application Architecture"
+  },
+  {
+   "name": "Lessons (all 16 sections)",
+   "target": 150,
+   "implemented": 75,
+   "tested": 75,
+   "note": "Lessons 1–75"
+  },
+  {
+   "name": "Runnable code examples",
+   "target": 600,
+   "implemented": 310,
+   "tested": 310,
+   "note": "Every example runs in Node during validation; browser-page examples also run in Chromium"
+  },
+  {
+   "name": "Guided exercises (A/B/C, tests, 3 hints)",
+   "target": 450,
+   "implemented": 225,
+   "tested": 225,
+   "note": "Starter fails and solution passes, in Node and through the browser UI"
+  },
+  {
+   "name": "Debugging investigations",
+   "target": 200,
+   "implemented": 75,
+   "tested": 75
+  },
+  {
+   "name": "Application projects",
+   "target": 60,
+   "implemented": 30,
+   "tested": 30,
+   "note": "Interactive Tip Calculator (3 stages), Temperature Conversion Studio (3 stages), Personal Budget Calculator (3 stages), Grade and Assessment Calculator (3 stages), Unit Conversion Toolkit (3 stages), Number Guessing Game (3 stages), Password Strength Explorer (3 stages), Interactive Quiz Game (3 stages), Shopping Cart Price Calculator (10 stages), Personal Finance Toolkit (4 stages), Contact Management System (3 stages), Product Catalogue Explorer (3 stages), Student Performance Analyzer (3 stages), Expense Categorization Engine (3 stages), Inventory Management System (3 stages), Recipe and Ingredient Organizer (3 stages), Subscription Cost Analyzer (3 stages), Sales Data Processing Engine (3 stages), Survey Results Analyzer (3 stages), Business Data Analytics Toolkit (4 stages), Interactive To-Do List (3 stages), Personal Notes Application (3 stages), Expense Tracking Dashboard (3 stages), Interactive Form Builder (3 stages), Kanban Task Board (3 stages), Flashcard Learning Application (3 stages), Habit Tracking Application (3 stages), Interactive Shopping Cart (3 stages), Personal Productivity Dashboard (3 stages), Personal Workspace Application (4 stages)"
+  },
+  {
+   "name": "Project stages with starter, complete and tests",
+   "target": null,
+   "implemented": 100,
+   "tested": 100
+  },
+  {
+   "name": "Interactive learning objects (catalogue of 100)",
+   "target": 100,
+   "implemented": 55,
+   "tested": 55,
+   "note": "Plus 2 lesson-specific visuals (host sorter, error decoder). Every implemented object has a browser test."
+  },
+  {
+   "name": "Knowledge-check and assessment questions",
+   "target": 500,
+   "implemented": 584
+  },
+  {
+   "name": "Glossary terms",
+   "target": 300,
+   "implemented": 365
+  },
+  {
+   "name": "Reference entries (JavaScript + browser APIs)",
+   "target": null,
+   "implemented": 21
+  },
+  {
+   "name": "Help Center articles",
+   "target": null,
+   "implemented": 21
+  },
+  {
+   "name": "Presenter demonstrations",
+   "target": 50,
+   "implemented": 25,
+   "tested": 25,
+   "note": "Every named control is checked against the live page"
+  },
+  {
+   "name": "AI learning and development prompts",
+   "target": 500,
+   "implemented": 465
+  },
+  {
+   "name": "Assessments",
+   "target": 32,
+   "implemented": 16,
+   "note": "Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 (30 module assessments + diagnostic + final planned)"
+  },
+  {
+   "name": "Interactive workspaces (fully implemented)",
+   "target": 15,
+   "implemented": 3,
+   "note": "Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (capstone part planned). Not started: 8"
+  }
+ ],
+ "tests": [
+  {
+   "suite": "Content validation (scripts/validate.mjs)",
+   "passed": 998,
+   "failed": 0
+  },
+  {
+   "suite": "Project logic and stages in Node (scripts/test-projects.mjs)",
+   "passed": 541,
+   "failed": 0
+  },
+  {
+   "suite": "Node unit tests in project folders (node --test)",
+   "passed": 304,
+   "failed": 0,
+   "note": "30 project folders"
+  },
+  {
+   "suite": "Browser smoke test: every page loads and hydrates (Chromium)",
+   "passed": 213,
+   "failed": 0,
+   "note": "2026-12-01T06:07:31.583Z"
+  },
+  {
+   "suite": "Browser functional tests (Chromium)",
+   "passed": 1432,
+   "failed": 0,
+   "note": "2026-12-01T06:19:00.822Z"
+  }
+ ],
+ "status": [
+  {
+   "area": "Sandboxed code execution (worker in sandboxed iframe, DOM in sandboxed srcdoc frame, time and loop limits)",
+   "state": "implemented and tested"
+  },
+  {
+   "area": "Lessons, examples, exercises, hints, Explain Error, solutions, downloads",
+   "state": "implemented and tested",
+   "note": "75 of 150 lessons"
+  },
+  {
+   "area": "Debugging investigations",
+   "state": "implemented and tested",
+   "note": "75 of 200"
+  },
+  {
+   "area": "Project Studio with preserved stages, preview, logic and acceptance tests",
+   "state": "implemented and tested"
+  },
+  {
+   "area": "Progress and mastery (IndexedDB with fallbacks), export/import, portfolio README",
+   "state": "implemented and tested"
+  },
+  {
+   "area": "Three learning modes and beginner/professional explanations",
+   "state": "implemented and tested",
+   "note": "Mode switch changes emphasis; it never resets progress"
+  },
+  {
+   "area": "Diagnostic and module mastery assessments",
+   "state": "implemented and tested",
+   "note": "15 of 30 module assessments"
+  },
+  {
+   "area": "Presenter Mode with CSV export",
+   "state": "implemented and tested",
+   "note": "25 of 50 demonstrations"
+  },
+  {
+   "area": "Instructor mode (lesson plans, timing, discussion questions)",
+   "state": "planned"
+  },
+  {
+   "area": "Optional live AI (projects with browser+optional-ai runtime)",
+   "state": "planned",
+   "note": "No AI service is connected. All prompts are copy-and-paste."
+  },
+  {
+   "area": "External API projects",
+   "state": "planned",
+   "note": "Will use recorded fixtures by default"
+  },
+  {
+   "area": "Levels 2–6 lessons, Modules 2–30",
+   "state": "planned"
+  }
+ ],
+ "limitations": [
+  "Client-side tests help learners; they are not secret and cannot prevent tampering. Hidden cases are labelled as extra cases and readable in the downloads.",
+  "The Execution Visualizer is an educational model: tracing calls are added to the code, so it does not show engine internals, and async functions and generators run without appearing on the drawn call stack. Up to 1,500 steps are recorded.",
+  "Learner code runs in sandboxed frames with an opaque origin. A determined learner can still run expensive code; runs are stopped after 5 seconds (worker) or 8 seconds (browser preview).",
+  "Progress is stored only in the learner's browser. Clearing site data removes it; the portfolio page can export and import it.",
+  "Pages for planned lessons and projects are listed with a planned badge and are not counted as implemented.",
+  "The companion GitHub repository is prepared but not published, and no licence has been chosen yet: both wait for the owner's approval.",
+  "Accessibility is checked automatically (labels, names, headings, keyboard entry, 375 px layout, dark mode) but has not yet had a manual screen-reader review."
+ ]
+}

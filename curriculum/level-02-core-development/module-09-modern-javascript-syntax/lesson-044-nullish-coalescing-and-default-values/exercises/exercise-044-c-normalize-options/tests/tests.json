@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-044-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the options",
+      "kind": "output",
+      "expect": [
+        "{pageSize: 0, query: \"\", showArchived: false}"
+      ]
+    },
+    {
+      "name": "No argument",
+      "kind": "value",
+      "expr": "normalizeOptions()",
+      "expect": {
+        "pageSize": 20,
+        "query": "",
+        "showArchived": false
+      }
+    },
+    {
+      "name": "Keeps true",
+      "kind": "value",
+      "expr": "normalizeOptions({ showArchived: true }).showArchived",
+      "expect": true
+    }
+  ]
+}

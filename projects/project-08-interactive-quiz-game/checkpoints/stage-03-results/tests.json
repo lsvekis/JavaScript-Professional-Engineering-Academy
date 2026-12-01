@@ -1,0 +1,130 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: a correct first answer scores 10",
+      "kind": "check",
+      "code": "document.querySelector('[data-choice=\"1\"]').click(); return document.querySelector('#feedback').textContent === 'Correct!' && document.querySelector('#score').textContent === '10' && document.querySelector('#progress').textContent === 'Question 1 of 5'",
+      "expectText": "'Correct!', score 10"
+    },
+    {
+      "name": "Acceptance: a second correct answer scores 12 more",
+      "kind": "check",
+      "code": "document.querySelector('#next').click(); document.querySelector('[data-choice=\"0\"]').click(); return document.querySelector('#score').textContent === '22' && document.querySelector('#streak').textContent === '2'",
+      "expectText": "score 22, streak 2"
+    },
+    {
+      "name": "Acceptance: all correct ends with 100% and Outstanding!",
+      "kind": "check",
+      "code": "for (const c of [2, 1, 3]) { document.querySelector('#next').click(); document.querySelector('[data-choice=\"' + c + '\"]').click(); } document.querySelector('#next').click(); return document.querySelector('#final').textContent === '70 points (100%)' && document.querySelector('#message').textContent === 'Outstanding!'",
+      "expectText": "'70 points (100%)', 'Outstanding!'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Correct and wrong choices",
+      "kind": "value",
+      "expr": "[isCorrect(1, 1), isCorrect(0, 1)]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Points with a streak bonus",
+      "kind": "value",
+      "expr": "[pointsFor(true, 0), pointsFor(true, 1), pointsFor(true, 4), pointsFor(false, 3)]",
+      "expect": [
+        10,
+        12,
+        18,
+        0
+      ]
+    },
+    {
+      "name": "The bonus is capped at 10",
+      "kind": "value",
+      "expr": "[pointsFor(true, 5), pointsFor(true, 9)]",
+      "expect": [
+        20,
+        20
+      ]
+    },
+    {
+      "name": "Streaks grow and reset",
+      "kind": "value",
+      "expr": "[streakAfter(2, true), streakAfter(2, false)]",
+      "expect": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "Progress counts from 1",
+      "kind": "value",
+      "expr": "progressText(1, 5)",
+      "expect": "Question 2 of 5"
+    },
+    {
+      "name": "Best streak",
+      "kind": "value",
+      "expr": "[bestStreak(3, 1), bestStreak(1, 4)]",
+      "expect": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Next index and the end",
+      "kind": "value",
+      "expr": "[nextIndex(0, 5), nextIndex(3, 5), nextIndex(4, 5)]",
+      "expect": [
+        1,
+        4,
+        -1
+      ]
+    },
+    {
+      "name": "Maximum score for five questions",
+      "kind": "value",
+      "expr": "maxScore(5)",
+      "expect": 70
+    },
+    {
+      "name": "Maximum score uses the bonus cap",
+      "kind": "value",
+      "expr": "maxScore(8)",
+      "expect": 130,
+      "hidden": true
+    },
+    {
+      "name": "Percentages",
+      "kind": "value",
+      "expr": "[percentScore(70, 70), percentScore(22, 70), percentScore(0, 0)]",
+      "expect": [
+        100,
+        31,
+        0
+      ]
+    },
+    {
+      "name": "Messages at the boundaries",
+      "kind": "value",
+      "expr": "[90, 89, 70, 50, 49].map(resultMessage)",
+      "expect": [
+        "Outstanding!",
+        "Great job!",
+        "Great job!",
+        "Good effort.",
+        "Keep practising."
+      ]
+    },
+    {
+      "name": "The question data is valid",
+      "kind": "value",
+      "expr": "QUESTIONS.every((q) => q.answer >= 0 && q.answer < q.options.length)",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "exercise": "exercise-005-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the message",
+      "kind": "output",
+      "expect": [
+        "Errors are clues"
+      ]
+    },
+    {
+      "name": "Runs without errors",
+      "kind": "noError"
+    }
+  ]
+}

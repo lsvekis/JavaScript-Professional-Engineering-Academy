@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Counter with methods",
+  "objective": "Write an object with methods that use this.",
+  "instructions": [
+    "`increment()` adds step to count and returns the new count; `reset()` sets count to 0; `setStep(n)` changes step and returns the counter itself so calls can chain.",
+    "Run: `counter.increment(); counter.setStep(5).increment();` then print `counter.count` (6).",
+    "Then reset and print `counter.count` (0).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "increment, setStep(5), increment",
+  "expectedOutput": "6\n0",
+  "hints": [
+    "Use method shorthand: increment() { ... }.",
+    "Read and write this.count and this.step.",
+    "setStep(n) { this.step = n; return this; }"
+  ],
+  "id": "exercise-037-c",
+  "dir": "exercises/exercise-037-c-counter-object"
+}

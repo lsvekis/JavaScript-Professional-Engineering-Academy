@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Delegated delete buttons",
+  "objective": "Remove items with one listener.",
+  "env": "dom",
+  "html": "<ul id=\"tags\">\n  <li>css <button type=\"button\" class=\"del\">x</button></li>\n  <li>html <button type=\"button\" class=\"del\">x</button></li>\n  <li>js <button type=\"button\" class=\"del\">x</button></li>\n</ul>\n",
+  "instructions": [
+    "Add **one** click listener to `#tags`.",
+    "When the click is on a `.del` button, remove the li that contains it; ignore other clicks.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "click the first x",
+  "expectedOutput": "2 html",
+  "hints": [
+    "event.target.closest(\".del\") is null for clicks elsewhere.",
+    "button.closest(\"li\").remove()",
+    "Return early when there is no button."
+  ],
+  "id": "exercise-059-b",
+  "dir": "exercises/exercise-059-b-delete-buttons"
+}

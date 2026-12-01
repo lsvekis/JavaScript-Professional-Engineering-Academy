@@ -1,0 +1,340 @@
+{
+  "number": 26,
+  "openingQuestion": "A playlist holds 300 songs. Would you create 300 variables, or is there a way to keep them all in one place and still reach any single song?",
+  "objective": "Create arrays with literals, read and change elements by index, use length and at(), and explain why arrays start at index 0.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-025"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "arrays",
+    "collections"
+  ],
+  "starter": {
+    "code": "const songs = [\"Intro\", \"Sunrise\", \"Drive\"];\nconsole.log(songs[0]);\nconsole.log(songs.length);\nconsole.log(songs[songs.length - 1]);\n",
+    "note": "Square brackets create the array and square brackets read from it. The first position is 0."
+  },
+  "beginner": [
+    "An **array** is an ordered list of values written in square brackets: `[\"Tea\", \"Cake\", \"Juice\"]`. One variable holds the whole list.",
+    "Each value is an **element** and has a numbered position called an **index**. Indexes start at 0, so the first element is `list[0]` and the second is `list[1]`.",
+    "`list.length` tells you how many elements there are. The last element is at `list.length - 1`, or you can write `list.at(-1)`.",
+    "You can change an element by assigning to its index: `list[1] = \"Scone\";`. This works even when the array is declared with `const`, because the variable still points to the same array."
+  ],
+  "professional": [
+    "Arrays are objects whose keys are the strings \"0\", \"1\", …; `length` is always one more than the highest index. Assigning `arr[10]` on a three-element array creates holes (a sparse array), which most methods treat inconsistently.",
+    "Reading an index that does not exist returns `undefined`, not an error. Validate indexes from user input with `Number.isInteger(i) && i >= 0 && i < arr.length`.",
+    "`const` prevents reassigning the variable, not mutating the array. Use `Object.freeze(arr)` (shallow) when a list must not change, or prefer non-mutating methods.",
+    "Arrays can hold mixed types, but production code keeps one kind of element per array (all numbers, or all objects of the same shape) so that every function can treat elements the same way."
+  ],
+  "definitions": [
+    {
+      "term": "Array",
+      "definition": "An ordered list of values stored in one variable."
+    },
+    {
+      "term": "Element",
+      "definition": "One value stored in an array."
+    },
+    {
+      "term": "Index",
+      "definition": "The numbered position of an element, starting at 0."
+    },
+    {
+      "term": "length",
+      "definition": "The number of elements in an array."
+    },
+    {
+      "term": "at()",
+      "definition": "Reads an element by index; negative numbers count from the end."
+    }
+  ],
+  "visual": {
+    "object": "object-017",
+    "title": "Array indexing visualizer",
+    "caption": "Type an array and an index and see which cell is read, with positive and negative indexes."
+  },
+  "prediction": {
+    "code": "const a = [5, 10, 15];\na[0] = a[1] + a[2];\nconsole.log(a[0], a.length, a.at(-1));\n",
+    "question": "What is printed?",
+    "options": [
+      "25 3 15",
+      "5 3 15",
+      "25 4 15",
+      "25 3 5"
+    ],
+    "answer": 0,
+    "explanation": "a[0] becomes 10 + 15 = 25; the length is still 3; the last element is 15."
+  },
+  "debugging": "debug-026",
+  "scenario": {
+    "title": "Today's specials board",
+    "text": "A café screen shows today's specials from an array. Staff add and change items, and the screen always shows the first special as the headline and the count underneath.",
+    "code": "const specials = [\"Soup\", \"Pie\", \"Salad\"];\nconsole.log(`Headline: ${specials[0]}`);\nconsole.log(`${specials.length} specials today`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-026-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Index 0 is a.",
+        "Correct: index 1 is the second element.",
+        "That is index 2.",
+        "Index 1 exists."
+      ],
+      "code": "const x = [\"a\", \"b\", \"c\"];\nconsole.log(x[1]);"
+    },
+    {
+      "id": "q-026-2",
+      "typeLabel": "Concept",
+      "question": "What is the index of the last element in an array of 8 items?",
+      "options": [
+        "8",
+        "7",
+        "0",
+        "-1"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Indexes start at 0.",
+        "Correct: length - 1.",
+        "That is the first.",
+        "-1 only works with at()."
+      ]
+    },
+    {
+      "id": "q-026-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "An error",
+        "undefined",
+        "null",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Missing indexes are not errors.",
+        "Correct.",
+        "It is undefined.",
+        "There is no value."
+      ],
+      "code": "const x = [1, 2];\nconsole.log(x[5]);"
+    },
+    {
+      "id": "q-026-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw TypeError: Assignment to constant variable?",
+      "options": [
+        "Arrays cannot change",
+        "The whole variable is reassigned",
+        "Index 0 does not exist",
+        "const arrays are frozen"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Elements can change.",
+        "Correct: list = [...] reassigns the const variable.",
+        "It exists.",
+        "Only Object.freeze freezes."
+      ],
+      "code": "const list = [1, 2];\nlist = [3, 4];"
+    },
+    {
+      "id": "q-026-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "c",
+        "b",
+        "undefined"
+      ],
+      "answer": 2,
+      "explanations": [
+        "at returns the element.",
+        "That is at(-1).",
+        "Correct: -2 is the second from the end.",
+        "It exists."
+      ],
+      "code": "console.log([\"a\", \"b\", \"c\"].at(-2));"
+    },
+    {
+      "id": "q-026-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which reads the last element and keeps working when the list grows?",
+      "options": [
+        "list[2]",
+        "list[list.length - 1]",
+        "list[list.length]",
+        "list[-1]"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard-coded.",
+        "Correct.",
+        "One past the end.",
+        "Bracket notation does not count from the end."
+      ]
+    }
+  ],
+  "summary": [
+    "Arrays hold ordered values in square brackets.",
+    "Indexes start at 0; the last is length - 1 or at(-1).",
+    "Missing indexes give undefined.",
+    "const stops reassignment, not changes to elements."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-027",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "arrays",
+      "prompt": "Context: I am learning arrays in JavaScript.\nTask: Explain arrays, indexes and length with a playlist example and a drawing of the index positions.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "arrays drill",
+      "prompt": "Context: I have practised arrays.\nTask: Ask me eight questions about reading elements by index, including negative at() indexes.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "arrays bug",
+      "prompt": "Context: My program prints undefined when I read the last element of my array.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "arrays practice",
+      "prompt": "Context: I finished the arrays exercises.\nTask: Create three exercises that read and change elements of shopping and score arrays.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "arrays review",
+      "prompt": "Context: Here is my code that uses arrays.\nTask: Review how I read and update elements and point out any off-by-one risks.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-026",
+  "title": "Creating and accessing arrays",
+  "slug": "lesson-026-creating-and-accessing-arrays",
+  "module": "M06",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Create and read an array",
+      "explanation": "Indexes start at 0; length counts the elements.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Tea\", \"Coffee\", \"Juice\"]",
+        "Tea Juice",
+        "Items: 3"
+      ],
+      "mistakes": [
+        "Expecting menu[1] to be the first item."
+      ],
+      "challenge": "Print the second item.",
+      "concepts": [
+        "array literal",
+        "index"
+      ],
+      "difficulty": "beginner",
+      "feature": "arrays",
+      "appType": "menu board",
+      "id": "ex-026-01",
+      "files": {
+        "js": "examples/ex-026-01-create-and-read.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The last element",
+      "explanation": "length - 1 and at(-1) both reach the end.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Margaret",
+        "Margaret",
+        "Linus",
+        "undefined"
+      ],
+      "mistakes": [
+        "Writing queue[queue.length], which is one past the end."
+      ],
+      "challenge": "Print the first person with at().",
+      "concepts": [
+        "length",
+        "at()"
+      ],
+      "difficulty": "beginner",
+      "feature": "last element",
+      "appType": "waiting list",
+      "id": "ex-026-02",
+      "files": {
+        "js": "examples/ex-026-02-last-element.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Changing an element",
+      "explanation": "Assigning to an index replaces that element, even in a const array.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"free\", \"taken\", \"free\"]",
+        "3"
+      ],
+      "mistakes": [
+        "Thinking const stops the array from changing."
+      ],
+      "challenge": "Mark the last seat taken using length.",
+      "concepts": [
+        "mutation",
+        "const"
+      ],
+      "difficulty": "beginner",
+      "feature": "updating elements",
+      "appType": "seat booking",
+      "id": "ex-026-03",
+      "files": {
+        "js": "examples/ex-026-03-change-element.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Calculating with elements",
+      "explanation": "Elements are ordinary values, so you can calculate with them.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Rise: 7",
+        "Average of ends: 21.5"
+      ],
+      "mistakes": [
+        "Forgetting parentheses around the sum before dividing."
+      ],
+      "challenge": "Add a fourth temperature and check the code still works.",
+      "concepts": [
+        "index",
+        "arithmetic"
+      ],
+      "difficulty": "intermediate",
+      "feature": "array values",
+      "appType": "weather",
+      "id": "ex-026-04",
+      "files": {
+        "js": "examples/ex-026-04-numbers-array.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-026-a",
+    "exercise-026-b",
+    "exercise-026-c"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Values, not keys",
+  "objective": "Replace for...in with for...of.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 20",
+      "Total: 0012",
+      "Total: 3",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "for...in gives the keys \"0\", \"1\", \"2\" as strings, so + joins text onto 0."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the loop so it adds the prices and prints `Total: 20`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[4, 6, 10]",
+  "expectedOutput": "Total: 20",
+  "hints": [
+    "What does for...in give for an array?",
+    "for...of gives the values.",
+    "for (const p of prices)"
+  ],
+  "id": "exercise-029-a",
+  "dir": "exercises/exercise-029-a-for-in-to-for-of"
+}

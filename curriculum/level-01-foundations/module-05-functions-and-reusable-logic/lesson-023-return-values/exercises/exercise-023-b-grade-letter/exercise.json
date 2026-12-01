@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Grade letter",
+  "objective": "Write a function with early returns.",
+  "instructions": [
+    "Use `if` statements with `return` from the highest band down.",
+    "Expected: `A B C F`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "95, 84, 70, 52",
+  "expectedOutput": "A B C F",
+  "hints": [
+    "Check 90 first.",
+    "Each band returns immediately, so no else is needed.",
+    "if (score >= 90) return \"A\"; if (score >= 80) return \"B\"; ..."
+  ],
+  "id": "exercise-023-b",
+  "dir": "exercises/exercise-023-b-grade-letter"
+}

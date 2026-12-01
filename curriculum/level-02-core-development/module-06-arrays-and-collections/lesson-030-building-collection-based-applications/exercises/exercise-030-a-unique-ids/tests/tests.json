@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-030-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Ids stay unique",
+      "kind": "output",
+      "expect": [
+        "2,3"
+      ]
+    },
+    {
+      "name": "Uses a counter",
+      "kind": "check",
+      "code": "return /nextId\\s*\\+\\+|\\+\\+\\s*nextId/.test(__jspa.source)",
+      "expectText": "nextId++"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The first card shows its front",
+      "kind": "check",
+      "code": "return document.querySelector('#card-face').textContent === 'What does const prevent?' && document.querySelector('#progress').textContent === 'Card 1 of 4' && document.querySelector('#flip').getAttribute('aria-pressed') === 'false' && document.querySelector('#answers').hidden",
+      "expectText": "front, 'Card 1 of 4', not pressed"
+    },
+    {
+      "name": "Flipping shows the back",
+      "kind": "check",
+      "code": "document.querySelector('#flip').click(); return document.querySelector('#card-face').textContent === 'Reassigning the variable' && document.querySelector('#flip').getAttribute('aria-pressed') === 'true' && !document.querySelector('#answers').hidden",
+      "expectText": "back, aria-pressed true, answer buttons shown"
+    },
+    {
+      "name": "A right answer moves on",
+      "kind": "check",
+      "code": "document.querySelector('#right').click(); return document.querySelector('#progress').textContent === 'Card 2 of 4' && document.querySelector('#card-face').textContent === 'What does JSON.stringify return?' && document.querySelector('#boxes').textContent === 'Box 1: 1, Box 2: 2, Box 3: 1' && document.querySelector('#score').textContent === '1 of 1 right (100%)'",
+      "expectText": "'Card 2 of 4', boxes 1/2/1, 100%"
+    },
+    {
+      "name": "Keyboard: F flips, N marks wrong",
+      "kind": "check",
+      "code": "const key = (k) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); key('f'); const back = document.querySelector('#card-face').textContent; key('n'); return back === 'A string' && document.querySelector('#progress').textContent === 'Card 3 of 4' && document.querySelector('#score').textContent === '1 of 2 right (50%)'",
+      "expectText": "'A string', then 'Card 3 of 4', 50%"
+    },
+    {
+      "name": "Finishing the session",
+      "kind": "check",
+      "code": "for (let i = 0; i < 2; i++) { document.querySelector('#flip').click(); document.querySelector('#right').click(); } return document.querySelector('#progress').textContent === 'Finished' && document.querySelector('#card-face').textContent.startsWith('Session complete') && document.querySelector('#flip').disabled && document.querySelector('#score').textContent === '3 of 4 right (75%)' && document.querySelector('#boxes').textContent === 'Box 1: 1, Box 2: 1, Box 3: 2'",
+      "expectText": "'Finished', 75%, boxes 1/1/2"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Study order: lowest box first",
+      "kind": "value",
+      "expr": "[studyOrder(SAMPLE_CARDS).map((c) => c.id), SAMPLE_CARDS[1].id]",
+      "expect": [
+        [
+          1,
+          3,
+          2,
+          4
+        ],
+        2
+      ]
+    },
+    {
+      "name": "Progress text",
+      "kind": "value",
+      "expr": "[progressLabel(0, 4), progressLabel(3, 4), progressLabel(4, 4)]",
+      "expect": [
+        "Card 1 of 4",
+        "Card 4 of 4",
+        "Finished"
+      ]
+    },
+    {
+      "name": "Right answers move up, wrong answers go back to box 1",
+      "kind": "value",
+      "expr": "[answerCard(SAMPLE_CARDS, 2, true)[1].box, answerCard(SAMPLE_CARDS, 4, true)[3].box, answerCard(SAMPLE_CARDS, 2, false)[1].box, SAMPLE_CARDS[1].box]",
+      "expect": [
+        3,
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Cards per box",
+      "kind": "value",
+      "expr": "[boxCounts(SAMPLE_CARDS), boxCounts([])]",
+      "expect": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Session score",
+      "kind": "value",
+      "expr": "[sessionStats([true, false, true]), sessionStats([])]",
+      "expect": [
+        {
+          "answered": 3,
+          "correct": 2,
+          "percent": 67
+        },
+        {
+          "answered": 0,
+          "correct": 0,
+          "percent": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "investigation": "debug-036",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Points: 150",
+      "kind": "output",
+      "expect": [
+        "Points: 150"
+      ]
+    },
+    {
+      "name": "No stray property",
+      "kind": "value",
+      "expr": "Object.keys(customer)",
+      "expect": [
+        "name",
+        "points"
+      ]
+    }
+  ]
+}

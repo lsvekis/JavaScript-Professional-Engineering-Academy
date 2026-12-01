@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Comparison, not assignment",
+  "objective": "Spot = used instead of === in a condition.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Your order is being prepared",
+      "Your parcel is on its way",
+      "An error",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "= assigns \"shipped\" to status; the non-empty string is truthy."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the condition so it compares instead of assigning.",
+    "The program must print `Your order is being prepared` and leave status as \"pending\".",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "status \"pending\"",
+  "expectedOutput": "Your order is being prepared",
+  "hints": [
+    "One = stores a value.",
+    "Use === to compare.",
+    "if (status === \"shipped\") {"
+  ],
+  "id": "exercise-013-a",
+  "dir": "exercises/exercise-013-a-fix-the-assignment"
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-007-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the three-line label",
+      "kind": "output",
+      "expect": [
+        "LEE WONG\n12 Harbour Road, Port Elm\nParcels: 2"
+      ]
+    },
+    {
+      "name": "label is a string",
+      "kind": "value",
+      "expr": "typeof label",
+      "expect": "string"
+    },
+    {
+      "name": "Uses the variables",
+      "kind": "check",
+      "code": "return !/LEE WONG/.test(__jspa.source)",
+      "expectText": "the capitals come from toUpperCase()"
+    }
+  ]
+}

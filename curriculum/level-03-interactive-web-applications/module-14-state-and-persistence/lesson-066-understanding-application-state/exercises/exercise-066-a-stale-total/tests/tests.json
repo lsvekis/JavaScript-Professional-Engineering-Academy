@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-066-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Total: 35",
+      "kind": "output",
+      "expect": [
+        "Total: 35"
+      ]
+    },
+    {
+      "name": "Stays correct",
+      "kind": "value",
+      "expr": "(addPrice(1), getTotal())",
+      "expect": 36
+    },
+    {
+      "name": "No stored total",
+      "kind": "value",
+      "expr": "\"total\" in state",
+      "expect": false
+    }
+  ]
+}

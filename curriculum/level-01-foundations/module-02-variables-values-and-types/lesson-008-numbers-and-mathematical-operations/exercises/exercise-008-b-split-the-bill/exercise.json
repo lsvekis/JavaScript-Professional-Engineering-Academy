@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Split the bill",
+  "objective": "Use Math.ceil to split a bill fairly into cents.",
+  "instructions": [
+    "Work in cents: `bill * 100 / people`, round up with `Math.ceil`, then divide by 100.",
+    "The output must be `Each pays: 33.34`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "bill 100, people 3",
+  "expectedOutput": "Each pays: 33.34",
+  "hints": [
+    "33.333... rounded up to the next cent is 33.34.",
+    "Math.ceil only rounds to whole numbers, so scale to cents first.",
+    "const share = Math.ceil(bill * 100 / people) / 100;"
+  ],
+  "id": "exercise-008-b",
+  "dir": "exercises/exercise-008-b-split-the-bill"
+}

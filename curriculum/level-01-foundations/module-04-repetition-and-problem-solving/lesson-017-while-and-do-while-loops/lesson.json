@@ -1,0 +1,329 @@
+{
+  "number": 17,
+  "openingQuestion": "A savings app asks: how many months until I reach $1,000? You do not know the number of repetitions in advance. How can a loop handle that?",
+  "objective": "Use while loops when the number of iterations is unknown, use do...while when the body must run at least once, and prevent infinite loops.",
+  "prerequisites": [
+    "lesson-016"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "loops",
+    "while-loop"
+  ],
+  "starter": {
+    "code": "let balance = 100;\nlet months = 0;\nwhile (balance < 150) {\n  balance += 20;\n  months++;\n}\nconsole.log(months, balance);\n",
+    "note": "The loop keeps going while the condition is true. Something in the body must eventually make it false."
+  },
+  "beginner": [
+    "A `while` loop has only a condition: `while (condition) { ... }`. It checks the condition, runs the body if it is true, and checks again.",
+    "Use `while` when you do not know how many times to repeat, only when to stop: until a balance reaches a goal, until a user types \"quit\", until there is no more data.",
+    "The body must change something the condition depends on. If nothing changes, the condition stays true forever: an **infinite loop**. The academy stops runaway loops for you; a real browser tab would freeze.",
+    "`do { ... } while (condition);` runs the body first and checks afterwards, so the body always runs at least once. It suits menus and \"ask again\" prompts."
+  ],
+  "professional": [
+    "Any `for` loop can be written as a `while` loop and vice versa. Choose `for` when a counter controls the loop and `while` when a state condition does; the choice communicates intent.",
+    "Guard loops that depend on external data with a maximum iteration count, for example `while (!done && attempts < MAX_ATTEMPTS)`, so bad data cannot hang the program.",
+    "Floating-point conditions such as `while (x !== 1)` with `x += 0.1` may never become false. Compare with `<` or `>=`, or work in integers (cents).",
+    "In async code, polling with a `while` loop blocks the thread. Use timers, events or `await` inside an async loop instead."
+  ],
+  "definitions": [
+    {
+      "term": "while loop",
+      "definition": "A loop that repeats while its condition is true, checking before each pass."
+    },
+    {
+      "term": "do...while loop",
+      "definition": "A loop that runs its body once, then repeats while its condition is true."
+    },
+    {
+      "term": "Infinite loop",
+      "definition": "A loop whose condition never becomes false."
+    },
+    {
+      "term": "Sentinel value",
+      "definition": "A special value, such as \"quit\" or -1, that signals a loop to stop."
+    },
+    {
+      "term": "Loop guard",
+      "definition": "An extra condition, such as a maximum number of attempts, that stops a loop safely."
+    }
+  ],
+  "visual": {
+    "object": "object-012",
+    "title": "While-loop condition tracker",
+    "caption": "Step through a while loop and watch the condition being checked before every pass."
+  },
+  "prediction": {
+    "code": "let n = 10;\ndo {\n  n += 5;\n} while (n < 10);\nconsole.log(n);\n",
+    "question": "What is printed?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "do...while runs once (n becomes 15) before checking the condition, which is then false."
+  },
+  "debugging": "debug-017",
+  "scenario": {
+    "title": "Retrying a download",
+    "text": "An app retries a failed download until it succeeds, but never more than three times. A while loop with a success flag and an attempt guard expresses both rules.",
+    "code": "const results = [false, false, true];\nlet attempt = 0;\nlet ok = false;\nwhile (!ok && attempt < 3) {\n  ok = results[attempt];\n  attempt++;\n}\nconsole.log(ok, attempt);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-017-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "4",
+        "0",
+        "It never ends"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 0 → 1 → 2 → 3 and then the condition fails.",
+        "The loop stops when n is 3.",
+        "n changes in the body.",
+        "n increases each pass."
+      ],
+      "code": "let n = 0;\nwhile (n < 3) n++;\nconsole.log(n);"
+    },
+    {
+      "id": "q-017-2",
+      "typeLabel": "Concept",
+      "question": "When does do...while check its condition?",
+      "options": [
+        "Before the first pass",
+        "After each pass",
+        "Never",
+        "Only once"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is while.",
+        "Correct.",
+        "It checks after every pass.",
+        "It checks after every pass."
+      ]
+    },
+    {
+      "id": "q-017-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this never stop?",
+      "options": [
+        "while needs a counter",
+        "total is never changed",
+        "100 is too large",
+        "while cannot use <"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It needs state that changes.",
+        "Correct: total + 10 is not stored.",
+        "Any number would loop forever.",
+        "It can."
+      ],
+      "code": "let total = 0;\nwhile (total < 100) {\n  total + 10;\n}"
+    },
+    {
+      "id": "q-017-4",
+      "typeLabel": "Concept",
+      "question": "Which loop fits \"repeat until the user types quit\"?",
+      "options": [
+        "for with a fixed count",
+        "while",
+        "if",
+        "switch"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The count is unknown.",
+        "Correct.",
+        "if does not repeat.",
+        "switch does not repeat."
+      ]
+    },
+    {
+      "id": "q-017-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "0",
+        "1",
+        "Nothing",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The body runs before the check.",
+        "Correct: the body runs once.",
+        "do...while always runs once.",
+        "This is valid."
+      ],
+      "code": "let x = 0;\ndo { x++; } while (false);\nconsole.log(x);"
+    },
+    {
+      "id": "q-017-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A loop reads server data. What makes it safer?",
+      "options": [
+        "No condition",
+        "A maximum attempts guard",
+        "Using == instead of ===",
+        "Removing the update"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That loops forever.",
+        "Correct.",
+        "Equality style is unrelated.",
+        "Then it never stops."
+      ]
+    }
+  ],
+  "summary": [
+    "while repeats while a condition is true, checking first.",
+    "do...while runs at least once.",
+    "The body must change what the condition depends on.",
+    "Add a maximum-attempts guard when data controls the loop."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-018",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "while and do...while",
+      "prompt": "Context: I know for loops.\nTask: Explain when to use while and do...while instead, with three real situations each.\nConstraints: Beginner level.\nExpected behaviour: I can choose the right loop.\nTesting: Ask me to pick a loop for five situations."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Loop condition drill",
+      "prompt": "Context: I know while loops.\nTask: Give me six while and do...while loops and ask what each prints.\nConstraints: Include one infinite loop.\nExpected behaviour: Each has one answer.\nTesting: Explain the state change each time."
+    },
+    {
+      "category": "Debugging",
+      "title": "Frozen program",
+      "prompt": "Context: My while loop never ends.\nTask: Ask me questions that lead me to the variable that never changes.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest a loop guard."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Unknown repetitions",
+      "prompt": "Context: I finished the doubling followers exercise.\nTask: Create three exercises where the number of repetitions must be calculated.\nConstraints: Fictional data, exact output.\nExpected behaviour: Use money, time and growth.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Loop safety",
+      "prompt": "Context: My loop retries until a request succeeds.\nTask: Review it for infinite-loop risks.\nConstraints: Suggest guards and clear names.\nExpected behaviour: The loop always terminates.\nTesting: List the changes."
+    }
+  ],
+  "id": "lesson-017",
+  "title": "While and do-while loops",
+  "slug": "lesson-017-while-and-do-while-loops",
+  "module": "M04",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Until a goal is reached",
+      "explanation": "The number of months is the result, not the input.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Goal reached in 4 months with $1000"
+      ],
+      "mistakes": [
+        "Forgetting months++ and always printing 0."
+      ],
+      "challenge": "Change the deposit to 120 and predict the months.",
+      "concepts": [
+        "while loop"
+      ],
+      "difficulty": "beginner",
+      "feature": "while loop",
+      "appType": "savings app",
+      "id": "ex-017-01",
+      "files": {
+        "js": "examples/ex-017-01-savings-goal.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Halving until small",
+      "explanation": "Each pass changes the value the condition checks.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "6"
+      ],
+      "mistakes": [
+        "Writing size / 2 without assigning it, so size never changes."
+      ],
+      "challenge": "Start at 1000 and use Math.floor when halving.",
+      "concepts": [
+        "while loop",
+        "state change"
+      ],
+      "difficulty": "intermediate",
+      "feature": "loop condition",
+      "appType": "image resizing",
+      "id": "ex-017-02",
+      "files": {
+        "js": "examples/ex-017-02-halving.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "do...while runs at least once",
+      "explanation": "Even when the condition is false at the start, the body runs one time.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Showing menu, attempt 1",
+        "attempts: 1"
+      ],
+      "mistakes": [
+        "Expecting do...while to skip the body when the condition is false."
+      ],
+      "challenge": "Change the condition to attempts < 3 and predict the output.",
+      "concepts": [
+        "do...while"
+      ],
+      "difficulty": "beginner",
+      "feature": "do...while",
+      "appType": "menu",
+      "id": "ex-017-03",
+      "files": {
+        "js": "examples/ex-017-03-do-while-menu.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Stopping at a sentinel",
+      "explanation": "The loop reads values until it finds the stop marker.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Commands before quit: 2"
+      ],
+      "mistakes": [
+        "Forgetting i++ so the loop reads the same input forever."
+      ],
+      "challenge": "Add a guard so the loop also stops at the end of the array.",
+      "concepts": [
+        "sentinel"
+      ],
+      "difficulty": "intermediate",
+      "feature": "sentinel value",
+      "appType": "command line",
+      "id": "ex-017-04",
+      "files": {
+        "js": "examples/ex-017-04-sentinel.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-017-a",
+    "exercise-017-b",
+    "exercise-017-c"
+  ]
+}

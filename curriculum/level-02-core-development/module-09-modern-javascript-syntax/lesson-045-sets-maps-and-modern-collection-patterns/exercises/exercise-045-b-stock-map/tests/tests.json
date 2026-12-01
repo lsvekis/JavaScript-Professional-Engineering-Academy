@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-045-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the stock",
+      "kind": "output",
+      "expect": [
+        "Map(2) {\"apple\" => 3, \"plum\" => 10}"
+      ]
+    },
+    {
+      "name": "No pear",
+      "kind": "value",
+      "expr": "stock.has(\"pear\")",
+      "expect": false
+    }
+  ]
+}

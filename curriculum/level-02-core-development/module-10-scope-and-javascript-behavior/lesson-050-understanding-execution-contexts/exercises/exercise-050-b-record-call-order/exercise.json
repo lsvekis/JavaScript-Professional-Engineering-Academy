@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Record the call order",
+  "objective": "Trace pushes and pops on the call stack.",
+  "instructions": [
+    "Call `load()` and set `order` to the expected order as an array literal (not by copying trace).",
+    "Expected output: `load in, parse, load out`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "load in, parse, load out",
+  "hints": [
+    "load runs first, then pauses for parse.",
+    "After parse returns, load continues.",
+    "[\"load in\", \"parse\", \"load out\"]"
+  ],
+  "id": "exercise-050-b",
+  "dir": "exercises/exercise-050-b-record-call-order"
+}

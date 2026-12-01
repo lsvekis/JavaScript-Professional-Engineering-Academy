@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A store with unsubscribe",
+  "objective": "Build a small store.",
+  "env": "dom",
+  "html": "<p id=\"view\"></p>\n",
+  "instructions": [
+    "Write `createStore(initial)` with `get()`, `update(fn)` and `subscribe(listener)`; `subscribe` returns an unsubscribe function.",
+    "Create a store `{ n: 0 }`, subscribe a listener that logs `n`, update twice (+1 each), unsubscribe, update once more, then log `store.get().n`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three updates, unsubscribe after two",
+  "expectedOutput": "1\n2\n3",
+  "hints": [
+    "Keep listeners in a Set or array.",
+    "return () => listeners.delete(listener);",
+    "update: state = fn(state); then call each listener."
+  ],
+  "id": "exercise-066-c",
+  "dir": "exercises/exercise-066-c-store-unsubscribe"
+}

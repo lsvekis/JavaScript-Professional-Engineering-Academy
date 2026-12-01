@@ -1,0 +1,52 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "By category; all keeps everything",
+      "kind": "value",
+      "expr": "[byCategory(PRODUCTS, 'office').map((p) => p.id), byCategory(PRODUCTS, 'all').length]",
+      "expect": [
+        [
+          "p6",
+          "p7"
+        ],
+        8
+      ]
+    },
+    {
+      "name": "Up to a price, including the limit",
+      "kind": "value",
+      "expr": "upToPrice(PRODUCTS, 18).map((p) => p.id)",
+      "expect": [
+        "p5",
+        "p6",
+        "p8"
+      ]
+    },
+    {
+      "name": "No price limit",
+      "kind": "value",
+      "expr": "[upToPrice(PRODUCTS, null).length, upToPrice(PRODUCTS, undefined).length, upToPrice(PRODUCTS, 0).length]",
+      "expect": [
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "name": "In stock",
+      "kind": "value",
+      "expr": "inStock(PRODUCTS).map((p) => p.id)",
+      "expect": [
+        "p1",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ]
+    }
+  ]
+}

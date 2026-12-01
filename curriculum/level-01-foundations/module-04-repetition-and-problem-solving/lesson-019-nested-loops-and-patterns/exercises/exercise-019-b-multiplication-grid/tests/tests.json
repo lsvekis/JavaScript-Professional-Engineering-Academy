@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-019-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the grid",
+      "kind": "output",
+      "expect": [
+        "1 2 3",
+        "2 4 6",
+        "3 6 9"
+      ]
+    },
+    {
+      "name": "Uses nested loops",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/for\\s*\\(/g) || []).length >= 2",
+      "expectText": "two for loops"
+    }
+  ]
+}

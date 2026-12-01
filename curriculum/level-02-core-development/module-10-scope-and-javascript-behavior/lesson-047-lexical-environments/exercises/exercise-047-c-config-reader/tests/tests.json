@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-047-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both",
+      "kind": "output",
+      "expect": [
+        "theme, lang",
+        "fr"
+      ]
+    },
+    {
+      "name": "Unknown key throws",
+      "kind": "throws",
+      "expr": "createReader({}).get(\"x\")"
+    },
+    {
+      "name": "Readers are independent",
+      "kind": "value",
+      "expr": "[createReader({ a: 1 }).describe(), createReader({ b: 2 }).describe()]",
+      "expect": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

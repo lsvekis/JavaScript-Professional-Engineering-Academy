@@ -1,0 +1,340 @@
+{
+  "number": 66,
+  "openingQuestion": "Where does your app keep the truth: in the page, or in your variables?",
+  "objective": "Identify an application's state, keep it in one JavaScript object instead of scattered across the DOM, and change it through small, named update functions.",
+  "prerequisites": [
+    "lesson-065",
+    "lesson-040"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "state",
+    "app-state"
+  ],
+  "starter": {
+    "code": "const state = { items: [\"Milk\"], filter: \"all\" };\nfunction addItem(name) {\n  state.items = [...state.items, name];\n}\naddItem(\"Bread\");\nconsole.log(state.items.length, state.items.join(\", \"));\n",
+    "note": "State is the data that decides what the app shows. Keeping it in one object, changed only by named functions, makes the app predictable."
+  },
+  "beginner": [
+    "**State** is the data your app needs to remember right now: the items in a cart, which tab is open, what the person typed in the search box.",
+    "If the truth lives only in the page (reading counts back from text, checking classes to see what is selected), it is easy for parts of the page to disagree.",
+    "Instead, keep state in **one JavaScript object** (`const state = { ... }`) and treat the page as a picture of it.",
+    "Change state only through small, named functions (`addItem`, `setFilter`). Then there is one place to look when something goes wrong."
+  ],
+  "professional": [
+    "Separate **source state** (what you must store: the items) from **derived values** (what you can compute: the total, the visible items). Store the first, compute the second, so they cannot drift.",
+    "Updating immutably (`state.items = [...state.items, x]`) makes changes easy to detect and to undo; mutating in place is fine for small apps if every change still goes through an update function.",
+    "A tiny store pattern (`getState`, `update(fn)`, `subscribe(listener)`) notifies the UI after every change. Libraries such as Redux formalise this idea.",
+    "UI-only state (is the menu open?) can stay inside a component; shared state (the signed-in user, the cart) belongs in the app's store."
+  ],
+  "definitions": [
+    {
+      "term": "Application state",
+      "definition": "The data an app keeps in memory that decides what it shows and how it behaves."
+    },
+    {
+      "term": "Source of truth",
+      "definition": "The single place where a piece of data is stored and from which everything else is derived."
+    },
+    {
+      "term": "Derived value",
+      "definition": "A value computed from state, such as a total or a filtered list, rather than stored separately."
+    },
+    {
+      "term": "Update function",
+      "definition": "A named function that is the only way a particular part of the state changes."
+    },
+    {
+      "term": "Store",
+      "definition": "An object that holds state, applies updates and notifies subscribers about changes."
+    }
+  ],
+  "visual": {
+    "object": "object-045",
+    "title": "Application state visualizer",
+    "caption": "Dispatch actions on a small cart and watch the state object change step by step, with derived values recomputed beside it."
+  },
+  "prediction": {
+    "code": "const state = { items: [\"a\"] };\nconst copy = state.items;\nstate.items = [...state.items, \"b\"];\nconsole.log(copy.length, state.items.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "2 2",
+      "1 2",
+      "1 1",
+      "2 1"
+    ],
+    "answer": 1,
+    "explanation": "The update created a new array; copy still points to the old one."
+  },
+  "debugging": "debug-066",
+  "scenario": {
+    "title": "Shopping carts across a site",
+    "text": "An online shop shows the cart count in the header, a mini cart in a drawer and the full cart on checkout. All three read one cart state and re-render when it changes, so they can never disagree.",
+    "code": "const cart = [{ id: \"lamp\", qty: 2 }, { id: \"mug\", qty: 1 }];\nconst count = cart.reduce((n, l) => n + l.qty, 0);\nconsole.log(\"header:\", count, \"drawer:\", count, \"checkout:\", count);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-066-1",
+      "typeLabel": "Concept",
+      "question": "What is application state?",
+      "options": [
+        "The CSS of the page",
+        "The data the app keeps that decides what it shows",
+        "The HTML file",
+        "The browser version"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not state.",
+        "Correct.",
+        "Not state.",
+        "Not state."
+      ]
+    },
+    {
+      "id": "q-066-2",
+      "typeLabel": "Concept",
+      "question": "Why compute a total instead of storing it?",
+      "options": [
+        "It is faster always",
+        "A derived value cannot get out of sync with its source",
+        "Totals cannot be stored",
+        "JSON cannot hold numbers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "They can.",
+        "It can."
+      ]
+    },
+    {
+      "id": "q-066-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the header show the old count after adding an item?",
+      "options": [
+        "count was stored separately and not updated",
+        "push is broken",
+        "length is wrong",
+        "The header is read-only"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: derive count from items.",
+        "It works.",
+        "It is right.",
+        "Not related."
+      ],
+      "code": "state.items.push(item);\nheader.textContent = state.count;"
+    },
+    {
+      "id": "q-066-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "2",
+        "undefined",
+        "NaN"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The update ran twice.",
+        "Correct.",
+        "It is set.",
+        "It is a number."
+      ],
+      "code": "const s = { n: 0 };\nconst inc = () => { s.n++; };\ninc(); inc();\nconsole.log(s.n);"
+    },
+    {
+      "id": "q-066-5",
+      "typeLabel": "Concept",
+      "question": "What does a store's subscribe let you do?",
+      "options": [
+        "Change state",
+        "Run code after every state change",
+        "Save to disk",
+        "Create a component"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is update.",
+        "Correct.",
+        "Not by itself.",
+        "Not directly."
+      ]
+    },
+    {
+      "id": "q-066-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is easier to debug?",
+      "options": [
+        "Any code can change state anywhere",
+        "State changes only through named update functions",
+        "State kept only in the DOM",
+        "Global variables per feature"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to trace.",
+        "Correct.",
+        "Fragile.",
+        "Scattered."
+      ]
+    }
+  ],
+  "summary": [
+    "State is the data that decides what the app shows.",
+    "Keep it in one object, not in the page.",
+    "Store sources; compute derived values.",
+    "Change state through named update functions, and notify the UI after each change."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-067",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "application state",
+      "prompt": "Context: I am learning application state in JavaScript.\nTask: Explain application state, derived values and update functions with a small cart example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "application state drill",
+      "prompt": "Context: I have practised application state.\nTask: Give me six small state-update programs and ask what the state is afterwards.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "application state bug",
+      "prompt": "Context: My cart count in the header shows a different number from the cart page.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "application state practice",
+      "prompt": "Context: I finished the application state exercises.\nTask: Create three exercises about state objects, update functions and a small store.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "application state review",
+      "prompt": "Context: Here is my code that uses application state.\nTask: Review my app for state stored in the DOM or duplicated in several variables.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-066",
+  "title": "Understanding application state",
+  "slug": "lesson-066-understanding-application-state",
+  "module": "M14",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The page is not the source of truth",
+      "explanation": "Reading numbers back from text is fragile; a variable is reliable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "NaN",
+        "4"
+      ],
+      "mistakes": [
+        "Reading state back from text the user (or another script) can change."
+      ],
+      "challenge": "Store the items themselves and derive the count.",
+      "concepts": [
+        "state",
+        "source of truth"
+      ],
+      "difficulty": "beginner",
+      "feature": "app state",
+      "appType": "shopping list",
+      "env": "dom",
+      "id": "ex-066-01",
+      "files": {
+        "js": "examples/ex-066-01-dom-as-state.js",
+        "html": "examples/ex-066-01-dom-as-state.html"
+      }
+    },
+    {
+      "title": "Store sources, derive the rest",
+      "explanation": "The total is computed from items, so it can never be out of date.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "16",
+        "19",
+        "$19"
+      ],
+      "mistakes": [
+        "Keeping a separate total variable and forgetting to update it when items change."
+      ],
+      "challenge": "Add a derived itemCount.",
+      "concepts": [
+        "derived values",
+        "reduce"
+      ],
+      "difficulty": "intermediate",
+      "feature": "app state",
+      "appType": "checkout",
+      "env": "dom",
+      "id": "ex-066-02",
+      "files": {
+        "js": "examples/ex-066-02-derived.js",
+        "html": "examples/ex-066-02-derived.html"
+      }
+    },
+    {
+      "title": "Named update functions",
+      "explanation": "Every change goes through a function, so rules live in one place.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[{\"id\":\"lamp\",\"qty\":2}]"
+      ],
+      "mistakes": [
+        "Pushing to state.cart from many places, each with slightly different rules."
+      ],
+      "challenge": "Add setQty(id, qty) that removes the line when qty is 0.",
+      "concepts": [
+        "update functions",
+        "encapsulation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "app state",
+      "appType": "shopping cart",
+      "env": "dom",
+      "id": "ex-066-03",
+      "files": {
+        "js": "examples/ex-066-03-update-functions.js",
+        "html": "examples/ex-066-03-update-functions.html"
+      }
+    },
+    {
+      "title": "A tiny store with subscribers",
+      "explanation": "Subscribers run after every update, which is how the UI stays in sync.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "likes is now 1",
+        "likes is now 2",
+        "2"
+      ],
+      "mistakes": [
+        "Changing state directly with store.get().likes++, which skips the subscribers."
+      ],
+      "challenge": "Return an unsubscribe function from subscribe.",
+      "concepts": [
+        "store",
+        "subscribe"
+      ],
+      "difficulty": "advanced",
+      "feature": "app state",
+      "appType": "social app",
+      "env": "dom",
+      "id": "ex-066-04",
+      "files": {
+        "js": "examples/ex-066-04-store.js",
+        "html": "examples/ex-066-04-store.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-066-a",
+    "exercise-066-b",
+    "exercise-066-c"
+  ]
+}

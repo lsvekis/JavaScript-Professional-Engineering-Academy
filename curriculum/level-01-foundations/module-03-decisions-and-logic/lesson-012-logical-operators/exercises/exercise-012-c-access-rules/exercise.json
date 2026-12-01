@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Library access rules",
+  "objective": "Translate three sentences into logical expressions.",
+  "instructions": [
+    "`canBorrow`: has a card AND owes no fines.",
+    "`canEnterAlone`: age at least 16 OR accompanied by a parent.",
+    "`mustPay`: NOT (fines equal 0).",
+    "Print `true false false` in one console.log.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "age 15, card yes, parent no, fines 0",
+  "expectedOutput": "true false false",
+  "hints": [
+    "Each sentence becomes one const.",
+    "OR is ||; at least is >=.",
+    "const mustPay = !(finesOwed === 0);"
+  ],
+  "id": "exercise-012-c",
+  "dir": "exercises/exercise-012-c-access-rules"
+}

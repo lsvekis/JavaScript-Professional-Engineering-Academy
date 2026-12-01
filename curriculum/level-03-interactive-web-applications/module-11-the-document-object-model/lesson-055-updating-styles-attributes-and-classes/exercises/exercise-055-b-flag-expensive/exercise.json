@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Flag expensive items",
+  "objective": "Read dataset values and set classes.",
+  "env": "dom",
+  "html": "<ul>\n  <li data-price=\"4\">Tea</li>\n  <li data-price=\"18\">Teapot</li>\n  <li data-price=\"35\">Tea set</li>\n  <li data-price=\"9\">Biscuits</li>\n</ul>\n",
+  "instructions": [
+    "Give every `li` with a price above 10 the class `expensive`.",
+    "Read the price from `dataset` and convert it to a number.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four items",
+  "expectedOutput": "Teapot and Tea set have the class expensive",
+  "hints": [
+    "querySelectorAll(\"li[data-price]\")",
+    "Number(li.dataset.price) > 10",
+    "li.classList.add(\"expensive\")"
+  ],
+  "id": "exercise-055-b",
+  "dir": "exercises/exercise-055-b-flag-expensive"
+}

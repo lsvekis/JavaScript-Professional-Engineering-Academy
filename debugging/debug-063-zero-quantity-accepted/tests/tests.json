@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-063",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints blocked",
+      "kind": "output",
+      "expect": [
+        "blocked"
+      ]
+    },
+    {
+      "name": "A valid quantity is ordered",
+      "kind": "value",
+      "expr": "(form.elements.qty.value = \"2\", form.requestSubmit(), result)",
+      "expect": "ordered 2"
+    }
+  ]
+}

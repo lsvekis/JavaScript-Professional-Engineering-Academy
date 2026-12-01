@@ -1,0 +1,59 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "card() builds a labelled section",
+      "kind": "check",
+      "code": "const el = card('Test', document.createTextNode('x')); return el.matches('section.widget') && el.querySelector('h2').textContent === 'Test' && el.getAttribute('aria-labelledby') === el.querySelector('h2').id && el.textContent === 'Testx'",
+      "expectText": "section.widget labelled by its h2"
+    },
+    {
+      "name": "The dashboard shows the widgets",
+      "kind": "check",
+      "code": "const first = document.querySelector('#widgets .widget'); return first && first.dataset.widget === 'tasks' && first.querySelector('.summary').textContent === '2 of 5 done' && document.querySelector('#widgets').textContent.includes('Small steps every day.') && document.querySelector('#water-count').textContent === '0 glasses'",
+      "expectText": "tasks first, '2 of 5 done', quote, 0 glasses"
+    },
+    {
+      "name": "Focus hours bars",
+      "kind": "check",
+      "code": "const el = hoursWidget(); return el.querySelectorAll('.bar').length === 5 && el.querySelector('.bar').style.width === '60%'",
+      "expectText": "5 bars, first 60%"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Task summary",
+      "kind": "value",
+      "expr": "[taskSummary(SAMPLE_TASKS), taskSummary([])]",
+      "expect": [
+        "2 of 5 done",
+        "No tasks today"
+      ]
+    },
+    {
+      "name": "Quote of the day",
+      "kind": "value",
+      "expr": "[quoteFor(DAY_NUMBER, QUOTES), quoteFor(46, QUOTES)]",
+      "expect": [
+        "Small steps every day.",
+        "Done is better than perfect."
+      ]
+    },
+    {
+      "name": "Bar sizes",
+      "kind": "value",
+      "expr": "[hoursBars(HOURS).map((b) => b.percent), hoursBars([])]",
+      "expect": [
+        [
+          60,
+          100,
+          50,
+          80,
+          20
+        ],
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Greeting with defaults",
+  "objective": "Use default parameters.",
+  "instructions": [
+    "Give `greeting` the default `\"Hello\"` and `name` the default `\"friend\"`.",
+    "Expected: `Hello, Ada!` then `Hei, Linus!`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two calls",
+  "expectedOutput": "Hello, Ada!\nHei, Linus!",
+  "hints": [
+    "Defaults go in the parameter list.",
+    "name = \"friend\"",
+    "function greet(name = \"friend\", greeting = \"Hello\")"
+  ],
+  "id": "exercise-044-b",
+  "dir": "exercises/exercise-044-b-greeting-default"
+}

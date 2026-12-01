@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the last item",
+  "objective": "Read the last element correctly.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Last task: Ship",
+      "Last task: undefined",
+      "An error",
+      "Last task: 4"
+    ],
+    "answer": 1,
+    "explanation": "tasks[4] does not exist: the last index is 3."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the index so the program prints `Last task: Ship`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four tasks",
+  "expectedOutput": "Last task: Ship",
+  "hints": [
+    "How many elements are there, and what is the highest index?",
+    "The last index is always length - 1.",
+    "tasks[tasks.length - 1] or tasks.at(-1)"
+  ],
+  "id": "exercise-026-a",
+  "dir": "exercises/exercise-026-a-fix-the-last-item"
+}

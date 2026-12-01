@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-039-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints light dark true",
+      "kind": "output",
+      "expect": [
+        "light dark true"
+      ]
+    },
+    {
+      "name": "New user object",
+      "kind": "value",
+      "expr": "next.user !== state.user",
+      "expect": true
+    }
+  ]
+}

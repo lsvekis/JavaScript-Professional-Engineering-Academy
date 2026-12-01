@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-003",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the correct average",
+      "kind": "output",
+      "expect": [
+        "Average score: 80"
+      ]
+    },
+    {
+      "name": "average is 80",
+      "kind": "value",
+      "expr": "average",
+      "expect": 80
+    }
+  ]
+}

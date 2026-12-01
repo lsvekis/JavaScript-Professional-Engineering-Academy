@@ -1,0 +1,231 @@
+{
+  "id": "project-19",
+  "title": "Survey Results Analyzer",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Summarise survey responses: average and distribution of ratings, feature popularity, a Net Promoter Score, the most common comment words and team comparisons.",
+  "problem": "A product team ran a short survey. They want the average satisfaction and how the 1–5 ratings are spread, which features people use most, the Net Promoter Score from the 0–10 'would you recommend' question, the words that come up most in comments, and a comparison between teams.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Average any numeric answer (one decimal).",
+    "Count ratings 1 to 5.",
+    "Count feature mentions across multi-select answers and rank them.",
+    "Calculate the Net Promoter Score: % promoters (9–10) minus % detractors (0–6), rounded.",
+    "Count comment words, ignoring capitals, punctuation, stop words and words shorter than 3 letters.",
+    "Average an answer per team."
+  ],
+  "userStories": [
+    "As a product manager, I want the NPS without a spreadsheet.",
+    "As a designer, I want to know which feature is used most.",
+    "As a team lead, I want to compare satisfaction between teams."
+  ],
+  "acceptance": [
+    "Average satisfaction is 3.5; ratings 1–5 are 1, 1, 1, 3, 2.",
+    "Features: reports 5, search 4, export 2.",
+    "NPS is 13.",
+    "Top words: reports 4, search 4, help 2, slow 2."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional responses and stop words. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "survey.js",
+        "role": "Averages, counts, NPS, word frequency and team comparison. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Renders the report and the team selector. Provided."
+      }
+    ],
+    "flow": "RESPONSES → averageOf / ratingCounts / featureRanking / nps / topWords / byTeam → render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "ratings",
+      "title": "Ratings",
+      "lessons": [
+        "lesson-034",
+        "lesson-041",
+        "lesson-029"
+      ],
+      "goal": "Average answers and count the ratings.",
+      "concepts": [
+        "reduce",
+        "destructuring in loops",
+        "arrays as counters"
+      ],
+      "steps": [
+        "Discover the problem: a survey nobody has time to analyse.",
+        "Implement averageOf for any key.",
+        "Implement ratingCounts with an array of five counters.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "survey.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-ratings",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "features-and-nps",
+      "title": "Features and NPS",
+      "lessons": [
+        "lesson-045",
+        "lesson-033",
+        "lesson-035"
+      ],
+      "goal": "Rank features and calculate the Net Promoter Score.",
+      "concepts": [
+        "flatMap",
+        "Map",
+        "filter with counts"
+      ],
+      "steps": [
+        "Implement featureRanking with flatMap and a Map.",
+        "Implement nps.",
+        "Press Run App."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "survey.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-features-and-nps",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "words-and-teams",
+      "title": "Words and teams",
+      "lessons": [
+        "lesson-007",
+        "lesson-044",
+        "lesson-037"
+      ],
+      "goal": "Find common comment words and compare teams.",
+      "concepts": [
+        "split with a pattern",
+        "Set of stop words",
+        "??=",
+        "Object.fromEntries",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement topWords.",
+        "Implement byTeam by grouping, then averaging.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "survey.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-words-and-teams",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css",
+        "survey.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css",
+      "survey.js"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css",
+      "survey.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/survey.test.js"
+  },
+  "sampleData": [
+    "sample-data/summary.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "'reports' and 'Reports' are counted separately.",
+      "fix": "Lower-case comments before splitting."
+    },
+    {
+      "problem": "Empty strings appear as words.",
+      "fix": "Splitting on punctuation leaves empty pieces; skip words under 3 letters."
+    },
+    {
+      "problem": "NPS is a fraction.",
+      "fix": "Multiply by 100 and round."
+    }
+  ],
+  "extensions": [
+    "Show the NPS for each team.",
+    "Let the user add stop words in the page.",
+    "Show two-word phrases (bigrams) as well as single words."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Survey Results Analyzer. Task: explain how flatMap helps with multi-select answers. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Survey Results Analyzer passes the visible tests. Task: check my word counting for punctuation and capital-letter problems. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Survey Results Analyzer. Task: help me plan this extension: show the NPS for each team. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ]
+}

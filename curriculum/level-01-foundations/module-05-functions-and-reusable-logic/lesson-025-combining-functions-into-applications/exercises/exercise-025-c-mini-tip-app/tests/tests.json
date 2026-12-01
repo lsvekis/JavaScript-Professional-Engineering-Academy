@@ -1,0 +1,33 @@
+{
+  "exercise": "exercise-025-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints all three results",
+      "kind": "output",
+      "expect": [
+        "Tip $15.12, total $99.12, each $24.78",
+        "Error: Bill must be a number",
+        "Error: People must be at least 1"
+      ]
+    },
+    {
+      "name": "calculate is pure and correct",
+      "kind": "value",
+      "expr": "calculate({ bill: 100, percent: 10, people: 2 }).each",
+      "expect": 55
+    },
+    {
+      "name": "validate rejects zero people",
+      "kind": "value",
+      "expr": "validate({ bill: 10, percent: 10, people: 0 }).ok",
+      "expect": false
+    },
+    {
+      "name": "Four helper functions",
+      "kind": "check",
+      "code": "return ['parseInputs', 'validate', 'calculate', 'formatResult'].every((n) => new RegExp('(function\\\\s+' + n + '|const\\\\s+' + n + '\\\\s*=)').test(__jspa.source))",
+      "expectText": "parseInputs, validate, calculate and formatResult"
+    }
+  ]
+}

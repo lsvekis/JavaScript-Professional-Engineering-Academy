@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-061-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the order",
+      "kind": "output",
+      "expect": [
+        "{\"product\":\"Desk lamp\",\"qty\":3,\"ship\":\"express\",\"gift\":true}"
+      ]
+    },
+    {
+      "name": "Follows changes",
+      "kind": "value",
+      "expr": "(form.elements.gift.checked = false, form.elements.qty.value = \"5\", [readOrder(form).gift, readOrder(form).qty])",
+      "expect": [
+        false,
+        5
+      ]
+    }
+  ]
+}

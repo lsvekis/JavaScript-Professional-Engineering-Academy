@@ -1,0 +1,91 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Lower-case letters",
+      "kind": "value",
+      "expr": "[hasLower('abc'), hasLower('ABC1')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Capitals",
+      "kind": "value",
+      "expr": "[hasUpper('abC'), hasUpper('abc')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Digits",
+      "kind": "value",
+      "expr": "[hasDigit('a1'), hasDigit('abc')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Symbols, but not spaces",
+      "kind": "value",
+      "expr": "[hasSymbol('a-b'), hasSymbol('a b'), hasSymbol('Ab1')]",
+      "expect": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "An empty password has nothing",
+      "kind": "value",
+      "expr": "[hasLower(''), hasUpper(''), hasDigit(''), hasSymbol('')]",
+      "expect": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Scores",
+      "kind": "value",
+      "expr": "[scorePassword('sunflower'), scorePassword('Sunflower42'), scorePassword('Sunflower-42-Garden'), scorePassword('')]",
+      "expect": [
+        2,
+        4,
+        6,
+        0
+      ]
+    },
+    {
+      "name": "Length boundaries",
+      "kind": "value",
+      "expr": "[scorePassword('abcdefg'), scorePassword('abcdefgh'), scorePassword('abcdefghijk'), scorePassword('abcdefghijkl')]",
+      "expect": [
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Labels",
+      "kind": "value",
+      "expr": "[0, 2, 3, 4, 5, 6].map(strengthLabel)",
+      "expect": [
+        "Weak",
+        "Weak",
+        "Fair",
+        "Fair",
+        "Strong",
+        "Very strong"
+      ]
+    }
+  ]
+}

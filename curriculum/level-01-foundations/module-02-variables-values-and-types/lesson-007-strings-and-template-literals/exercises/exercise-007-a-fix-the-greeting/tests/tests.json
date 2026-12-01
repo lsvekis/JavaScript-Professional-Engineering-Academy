@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-007-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the greeting",
+      "kind": "output",
+      "expect": [
+        "Welcome back, Sam! You have 120 points."
+      ]
+    },
+    {
+      "name": "Uses a template literal",
+      "kind": "check",
+      "code": "return /`[^`]*\\$\\{\\s*firstName\\s*\\}[^`]*`/.test(__jspa.source)",
+      "expectText": "a backtick string containing ${firstName}"
+    }
+  ]
+}

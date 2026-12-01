@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the pipeline order",
+  "objective": "Compose functions in the right order.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "$15.00",
+      "NaN",
+      "An error",
+      "$7.50"
+    ],
+    "answer": 1,
+    "explanation": "format runs before double, so double receives the string \"$7.50\" and * 2 gives NaN."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Reorder the calls so the program prints `$15.00`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"7.5\"",
+  "expectedOutput": "$15.00",
+  "hints": [
+    "The innermost call runs first.",
+    "Formatting should be the last step.",
+    "format(double(parse(\"7.5\")))"
+  ],
+  "id": "exercise-025-a",
+  "dir": "exercises/exercise-025-a-fix-the-pipeline"
+}

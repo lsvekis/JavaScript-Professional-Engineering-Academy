@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-043-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both lines",
+      "kind": "output",
+      "expect": [
+        "Ada reports to Grace",
+        "Alan reports to nobody"
+      ]
+    }
+  ]
+}

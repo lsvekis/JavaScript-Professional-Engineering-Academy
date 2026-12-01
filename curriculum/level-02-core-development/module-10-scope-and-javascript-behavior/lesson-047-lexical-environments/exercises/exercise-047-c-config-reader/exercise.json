@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Configuration reader",
+  "objective": "Nest helper functions so they share outer variables safely.",
+  "instructions": [
+    "`createReader(config)` returns an object with `get(key)` and `describe()`.",
+    "`get(key)` returns `config[key]`, or throws an Error `\"Unknown setting: KEY\"` for missing keys. `describe()` returns the keys joined with \", \".",
+    "Both methods should read `config` from the outer function's scope (no globals).",
+    "Print `createReader({ theme: \"dark\", lang: \"en\" }).describe()` and `createReader({ lang: \"fr\" }).get(\"lang\")`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two configs",
+  "expectedOutput": "theme, lang\nfr",
+  "hints": [
+    "Define the methods inside createReader.",
+    "They can read config through the scope chain.",
+    "if (!(key in config)) throw new Error(`Unknown setting: ${key}`);"
+  ],
+  "id": "exercise-047-c",
+  "dir": "exercises/exercise-047-c-config-reader"
+}

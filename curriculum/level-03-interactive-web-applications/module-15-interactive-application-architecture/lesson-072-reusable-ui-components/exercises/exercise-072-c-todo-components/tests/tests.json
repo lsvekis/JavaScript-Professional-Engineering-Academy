@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-072-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints false,true",
+      "kind": "output",
+      "expect": [
+        "false,true"
+      ]
+    },
+    {
+      "name": "The checkbox reflects state",
+      "kind": "value",
+      "expr": "document.querySelectorAll(\"#app input\")[1].checked",
+      "expect": true
+    },
+    {
+      "name": "TodoItem works alone",
+      "kind": "value",
+      "expr": "(() => { let got = null; const li = TodoItem({ id: 9, text: \"X\", done: true }, { onToggle: (id) => { got = id; } }); li.querySelector(\"input\").dispatchEvent(new Event(\"change\")); return [got, li.textContent.trim()]; })()",
+      "expect": [
+        9,
+        "X"
+      ]
+    }
+  ]
+}

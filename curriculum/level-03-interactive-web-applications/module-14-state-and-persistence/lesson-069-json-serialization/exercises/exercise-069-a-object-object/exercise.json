@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "\"[object Object]\" in storage",
+  "objective": "Serialize before saving.",
+  "env": "dom",
+  "html": "<p>Profile</p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "{\"name\":\"Ada\",\"langs\":[\"js\",\"py\"]}",
+      "[object Object]",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "setItem converts the object with String(), which gives \"[object Object]\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Save the profile as JSON so it can be loaded back.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "the profile object",
+  "expectedOutput": "{\"name\":\"Ada\",\"langs\":[\"js\",\"py\"]}",
+  "hints": [
+    "Storage only keeps strings.",
+    "Convert with JSON.stringify first.",
+    "localStorage.setItem(\"profile\", JSON.stringify(profile));"
+  ],
+  "id": "exercise-069-a",
+  "dir": "exercises/exercise-069-a-object-object"
+}

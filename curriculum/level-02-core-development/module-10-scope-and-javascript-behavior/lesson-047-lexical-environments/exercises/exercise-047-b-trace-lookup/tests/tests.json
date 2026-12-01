@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-047-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints global",
+      "kind": "output",
+      "expect": [
+        "global"
+      ]
+    },
+    {
+      "name": "Calls a()",
+      "kind": "check",
+      "code": "return /result\\s*=\\s*a\\(\\)/.test(__jspa.source)",
+      "expectText": "result = a()"
+    }
+  ]
+}

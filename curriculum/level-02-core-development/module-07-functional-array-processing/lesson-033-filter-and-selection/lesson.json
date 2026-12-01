@@ -1,0 +1,327 @@
+{
+  "number": 33,
+  "openingQuestion": "A shop has 2,000 products and a customer ticks \"in stock\" and \"under $50\". How does the list shrink to just the matches?",
+  "objective": "Use filter to keep the elements that pass a test, write clear predicate functions, combine conditions, and use some and every to answer yes/no questions about a list.",
+  "prerequisites": [
+    "lesson-032",
+    "lesson-012"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functional",
+    "filter"
+  ],
+  "starter": {
+    "code": "const prices = [12, 75, 30, 120, 8];\nconst affordable = prices.filter((p) => p < 50);\nconsole.log(affordable);\nconsole.log(prices.some((p) => p > 100), prices.every((p) => p > 5));\n",
+    "note": "filter keeps the elements for which the callback returns true."
+  },
+  "beginner": [
+    "`list.filter(test)` returns a new array containing only the elements for which `test` returns true. The original array is unchanged.",
+    "The test function is called a **predicate**: it answers a yes/no question about one element, such as `(p) => p.inStock`.",
+    "Combine conditions inside the predicate with && and ||: `(p) => p.inStock && p.price < 50`.",
+    "`some(test)` is true if at least one element passes; `every(test)` is true if all of them do. Both stop as soon as they know the answer."
+  ],
+  "professional": [
+    "filter uses the truthiness of the callback's return value, so `list.filter(Boolean)` removes falsy values (0, \"\", null, undefined, NaN, false). Be careful when 0 is valid data.",
+    "Named predicates (`const isAffordable = (p) => p.price < 50`) document intent and can be reused and tested. Build complex filters from small predicates.",
+    "every on an empty array is true and some is false (vacuous truth). Check the length when \"no data\" must be treated differently.",
+    "Filtering then counting (`filter(...).length`) allocates an array; for very large data a loop or reduce counts without allocating."
+  ],
+  "definitions": [
+    {
+      "term": "filter",
+      "definition": "Returns a new array with only the elements that pass a test."
+    },
+    {
+      "term": "Predicate",
+      "definition": "A function that returns true or false for one value."
+    },
+    {
+      "term": "some",
+      "definition": "True when at least one element passes the test."
+    },
+    {
+      "term": "every",
+      "definition": "True when all elements pass the test."
+    },
+    {
+      "term": "Falsy",
+      "definition": "A value treated as false: 0, \"\", null, undefined, NaN or false."
+    }
+  ],
+  "visual": {
+    "object": "object-021",
+    "title": "Filter selection visualizer",
+    "caption": "See which elements the predicate keeps and which it drops, and what some and every answer."
+  },
+  "prediction": {
+    "code": "const v = [0, 1, \"\", \"a\", null, 2];\nconsole.log(v.filter(Boolean));\n",
+    "question": "What is printed?",
+    "options": [
+      "[1, \"a\", 2]",
+      "[0, 1, \"a\", 2]",
+      "[true, true, true]",
+      "[0, \"\", null]"
+    ],
+    "answer": 0,
+    "explanation": "filter(Boolean) keeps only truthy values; 0, \"\" and null are falsy."
+  },
+  "debugging": "debug-033",
+  "scenario": {
+    "title": "Product search filters",
+    "text": "Each tick box on a shop's filter panel is one predicate. The visible list is the catalogue filtered by all active predicates, and the original catalogue is never changed, so unticking a box restores results instantly.",
+    "code": "const items = [{ p: 30, s: true }, { p: 80, s: true }];\nconst active = [(x) => x.s, (x) => x.p < 50];\nconsole.log(items.filter((x) => active.every((f) => f(x))).length);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-033-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[2, 4]",
+        "[1, 3]",
+        "[true, false]",
+        "2"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Those are odd.",
+        "filter keeps elements, not results.",
+        "It returns an array."
+      ],
+      "code": "console.log([1, 2, 3, 4].filter((n) => n % 2 === 0));"
+    },
+    {
+      "id": "q-033-2",
+      "typeLabel": "Concept",
+      "question": "What does a predicate return?",
+      "options": [
+        "A new array",
+        "true or false (truthy/falsy)",
+        "An index",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is filter's result.",
+        "Correct.",
+        "That is findIndex.",
+        "It must return."
+      ]
+    },
+    {
+      "id": "q-033-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 8 is above 5.",
+        "One element passes."
+      ],
+      "code": "console.log([1, 8, 3].some((n) => n > 5));"
+    },
+    {
+      "id": "q-033-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: every on an empty array is true.",
+        "Vacuous truth."
+      ],
+      "code": "console.log([].every((n) => n > 5));"
+    },
+    {
+      "id": "q-033-5",
+      "typeLabel": "Identify the bug",
+      "question": "Why are zero-quantity lines kept AND valid 0 prices removed?",
+      "options": [
+        "filter(Boolean) removes every 0",
+        "Boolean is not a function",
+        "filter mutates",
+        "Nothing is wrong"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: write the actual rule instead, e.g. (x) => x !== null.",
+        "It is.",
+        "It does not.",
+        "0 is valid data here."
+      ],
+      "code": "const prices = [0, 5, null, 9].filter(Boolean);"
+    },
+    {
+      "id": "q-033-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You only need to know whether any order is overdue. Which is best?",
+      "options": [
+        "orders.filter(isOverdue).length > 0",
+        "orders.some(isOverdue)",
+        "orders.map(isOverdue)",
+        "orders.every(isOverdue)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works but builds an array and checks everything.",
+        "Correct: clearer and stops early.",
+        "Gives booleans.",
+        "Asks a different question."
+      ]
+    }
+  ],
+  "summary": [
+    "filter keeps the elements whose predicate returns true.",
+    "Combine conditions with && and || in the predicate.",
+    "some: at least one; every: all of them.",
+    "Named predicates make filters readable and testable."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-034",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "filter, some and every",
+      "prompt": "Context: I am learning filter, some and every in JavaScript.\nTask: Explain filter, predicates, some and every with a product search example.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "filter, some and every drill",
+      "prompt": "Context: I have practised filter, some and every.\nTask: Give me six filter, some and every calls and ask for the results, including empty arrays.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "filter, some and every bug",
+      "prompt": "Context: My filter keeps every item and also changes my data.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "filter, some and every practice",
+      "prompt": "Context: I finished the filter, some and every exercises.\nTask: Create three filtering exercises with combined conditions.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "filter, some and every review",
+      "prompt": "Context: Here is my code that uses filter, some and every.\nTask: Review my filters and suggest named predicates where conditions are hard to read.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-033",
+  "title": "filter and selection",
+  "slug": "lesson-033-filter-and-selection",
+  "module": "M07",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Keep what passes",
+      "explanation": "filter returns a new, shorter (or equal) array.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[22, 27, 31] 3",
+        "5"
+      ],
+      "mistakes": [
+        "Expecting filter to return true or false."
+      ],
+      "challenge": "Keep the temperatures below 20.",
+      "concepts": [
+        "filter"
+      ],
+      "difficulty": "beginner",
+      "feature": "filter",
+      "appType": "weather",
+      "id": "ex-033-01",
+      "files": {
+        "js": "examples/ex-033-01-filter-numbers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Filtering objects with two conditions",
+      "explanation": "Combine conditions inside the predicate.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Lamp\"]"
+      ],
+      "mistakes": [
+        "Writing p.inStock = true, which assigns instead of comparing."
+      ],
+      "challenge": "Show items under $50 OR on sale.",
+      "concepts": [
+        "filter",
+        "&&"
+      ],
+      "difficulty": "beginner",
+      "feature": "search filters",
+      "appType": "online shop",
+      "id": "ex-033-02",
+      "files": {
+        "js": "examples/ex-033-02-filter-objects.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Named predicates",
+      "explanation": "Small named tests make filters readable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2",
+        "[1]"
+      ],
+      "mistakes": [
+        "Calling the predicate: filter(isPaid()) instead of filter(isPaid)."
+      ],
+      "challenge": "Write isOpen and count open orders.",
+      "concepts": [
+        "predicates"
+      ],
+      "difficulty": "intermediate",
+      "feature": "named predicates",
+      "appType": "order admin",
+      "id": "ex-033-03",
+      "files": {
+        "js": "examples/ex-033-03-named-predicates.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "some and every",
+      "explanation": "Yes/no questions about the whole list.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "false",
+        "true false"
+      ],
+      "mistakes": [
+        "Using filter(...).length > 0 where some is clearer."
+      ],
+      "challenge": "Check whether every age is under 65.",
+      "concepts": [
+        "some",
+        "every"
+      ],
+      "difficulty": "intermediate",
+      "feature": "validation",
+      "appType": "sign-up form",
+      "id": "ex-033-04",
+      "files": {
+        "js": "examples/ex-033-04-some-every.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-033-a",
+    "exercise-033-b",
+    "exercise-033-c"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-069-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints light, light, dark",
+      "kind": "output",
+      "expect": [
+        "light",
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "null JSON falls back",
+      "kind": "value",
+      "expr": "(localStorage.setItem(\"settings\", \"null\"), loadSettings().theme)",
+      "expect": "light"
+    },
+    {
+      "name": "Nothing stored falls back",
+      "kind": "value",
+      "expr": "(localStorage.removeItem(\"settings\"), loadSettings())",
+      "expect": {
+        "version": 2,
+        "theme": "light"
+      }
+    }
+  ]
+}

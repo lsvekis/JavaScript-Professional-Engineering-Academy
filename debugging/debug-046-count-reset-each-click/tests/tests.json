@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-046",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Likes: 3",
+      "kind": "output",
+      "expect": [
+        "Likes: 3"
+      ]
+    },
+    {
+      "name": "shown is 3",
+      "kind": "value",
+      "expr": "shown",
+      "expect": 3
+    }
+  ]
+}

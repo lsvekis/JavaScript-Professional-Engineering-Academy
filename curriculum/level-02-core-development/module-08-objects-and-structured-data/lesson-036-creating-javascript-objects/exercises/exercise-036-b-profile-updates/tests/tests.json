@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-036-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the profile",
+      "kind": "output",
+      "expect": [
+        "{name: \"Linus\", city: \"Portland\", email: \"linus@example.com\"}"
+      ]
+    },
+    {
+      "name": "phone removed",
+      "kind": "value",
+      "expr": "\"phone\" in profile",
+      "expect": false
+    }
+  ]
+}

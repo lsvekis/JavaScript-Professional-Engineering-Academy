@@ -1,0 +1,40 @@
+{
+  "stage": 1,
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Subtotal of 2 \u00d7 A and 1 \u00d7 B is 90",
+      "kind": "value",
+      "expr": "subtotal",
+      "expect": 90
+    },
+    {
+      "name": "SAVE10 discount is 9",
+      "kind": "value",
+      "expr": "discount",
+      "expect": 9
+    },
+    {
+      "name": "Tax is 10% of the discounted amount",
+      "kind": "value",
+      "expr": "tax",
+      "expect": 8.1
+    },
+    {
+      "name": "Total is 89.1",
+      "kind": "value",
+      "expr": "total",
+      "expect": 89.1
+    },
+    {
+      "name": "Prints the four summary lines",
+      "kind": "output",
+      "expect": [
+        "Subtotal: 90",
+        "Discount: 9",
+        "Tax: 8.1",
+        "Total: 89.1"
+      ]
+    }
+  ]
+}

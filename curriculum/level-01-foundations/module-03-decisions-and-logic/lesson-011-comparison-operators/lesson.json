@@ -1,0 +1,337 @@
+{
+  "number": 11,
+  "openingQuestion": "A login form compares the code you typed with the one that was sent to you. Should \"1042\" equal 1042?",
+  "objective": "Compare values with ===, !==, <, >, <= and >=, explain why === is preferred over ==, and compare strings correctly.",
+  "prerequisites": [
+    "lesson-009",
+    "lesson-010"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "logic",
+    "comparison"
+  ],
+  "starter": {
+    "code": "const typedCode = \"1042\";\nconst sentCode = 1042;\nconsole.log(typedCode === sentCode);\nconsole.log(Number(typedCode) === sentCode);\n",
+    "note": "=== compares value AND type. Convert the typed text first, then compare."
+  },
+  "beginner": [
+    "Comparison operators ask a question and answer with a boolean: `>` greater than, `<` less than, `>=` at least, `<=` at most, `===` equal, `!==` not equal.",
+    "`===` (strict equality) is true only when both the value and the type match: `5 === 5` is true, `\"5\" === 5` is false. Use `===` and `!==` by default.",
+    "`==` (loose equality) converts types before comparing, so `\"5\" == 5` is true and `0 == \"\"` is true too. These surprises cause bugs, which is why professionals avoid `==`.",
+    "Strings are compared character by character: `\"apple\" < \"banana\"` is true. Capital letters come before lowercase ones (`\"Zebra\" < \"apple\"` is true), so convert case first when comparing user input."
+  ],
+  "professional": [
+    "Strict Equality Comparison never coerces; Abstract (loose) Equality applies a set of coercion rules (null == undefined, number vs string → ToNumber, boolean → ToNumber). The common exception in style guides is `x == null` to test for null or undefined.",
+    "Relational operators coerce to primitives and then to numbers unless both operands are strings, which are compared by UTF-16 code units. For human-language ordering use `a.localeCompare(b)` or `Intl.Collator`.",
+    "NaN is not equal to anything, including itself; `Object.is(NaN, NaN)` is true and `Object.is(0, -0)` is false, which matters for some algorithms.",
+    "Objects and arrays compare by reference: `[1] === [1]` is false because they are two different objects. Comparing contents requires a deep comparison."
+  ],
+  "definitions": [
+    {
+      "term": "Comparison operator",
+      "definition": "An operator that compares two values and gives true or false."
+    },
+    {
+      "term": "Strict equality (===)",
+      "definition": "True when two values have the same type and value."
+    },
+    {
+      "term": "Loose equality (==)",
+      "definition": "Converts types before comparing; can give surprising results."
+    },
+    {
+      "term": "!==",
+      "definition": "Strict not-equal."
+    },
+    {
+      "term": "Lexicographic order",
+      "definition": "Comparing text character by character, like a dictionary but by character code."
+    }
+  ],
+  "visual": {
+    "object": "object-007",
+    "title": "Equality comparison laboratory",
+    "caption": "Enter two values and compare ===, == and Object.is, with the type of each side."
+  },
+  "prediction": {
+    "code": "console.log(3 === 3.0);\nconsole.log(\"3\" === 3);\nconsole.log(\"b\" > \"a\");\nconsole.log([3] === [3]);\n",
+    "question": "What four lines are printed?",
+    "options": [
+      "true, false, true, false",
+      "false, false, true, true",
+      "true, true, true, true",
+      "true, false, false, false"
+    ],
+    "answer": 0,
+    "explanation": "3 and 3.0 are the same number; types differ for \"3\"; \"b\" comes after \"a\"; two arrays are different objects."
+  },
+  "debugging": "debug-011",
+  "scenario": {
+    "title": "Promo code check",
+    "text": "A checkout compares the promo code a shopper typed with the valid code. Shoppers type with spaces and in any case, so the comparison must normalise both values and use ===.",
+    "code": "const valid = \"SAVE10\";\nconst typed = \" save10\";\nconsole.log(typed.trim().toUpperCase() === valid);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-011-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "=== compares types too.",
+        "Correct: string vs number.",
+        "Comparisons give booleans.",
+        "No error."
+      ],
+      "code": "console.log(\"10\" === 10);"
+    },
+    {
+      "id": "q-011-2",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: == converts \"\" to 0.",
+        "Loose equality converts first."
+      ],
+      "code": "console.log(0 == \"\");"
+    },
+    {
+      "id": "q-011-3",
+      "typeLabel": "Concept",
+      "question": "Which operator means \"at least\"?",
+      "options": [
+        "<=",
+        ">=",
+        "=>",
+        "=="
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is at most.",
+        "Correct.",
+        "=> is an arrow function, not a comparison.",
+        "That is loose equality."
+      ]
+    },
+    {
+      "id": "q-011-4",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: \"1\" sorts before \"9\" as text.",
+        "String comparison goes character by character."
+      ],
+      "code": "console.log(\"100\" < \"9\");"
+    },
+    {
+      "id": "q-011-5",
+      "typeLabel": "Identify the bug",
+      "question": "The check is always false for a correct password. Why?",
+      "options": [
+        "Passwords cannot be compared",
+        "typed has a trailing space",
+        "=== is case-insensitive",
+        "Strings need =="
+      ],
+      "answer": 1,
+      "explanations": [
+        "They can.",
+        "Correct: trim the input first.",
+        "=== is case-sensitive.",
+        "== would not remove the space."
+      ],
+      "code": "const typed = \"secret \";\nconsole.log(typed === \"secret\");"
+    },
+    {
+      "id": "q-011-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is the professional default for equality?",
+      "options": [
+        "==",
+        "===",
+        "Both are equivalent",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "== performs hidden conversions.",
+        "Correct.",
+        "They differ when types differ.",
+        "=== is standard."
+      ]
+    }
+  ],
+  "summary": [
+    "Comparisons give booleans.",
+    "Use === and !==; == converts types and surprises.",
+    "Strings compare by character codes: normalise case and spaces.",
+    "Arrays and objects compare by reference."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-012",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "=== versus ==",
+      "prompt": "Context: I am learning equality in JavaScript.\nTask: Explain === and == with six examples, three of them surprising.\nConstraints: Beginner level.\nExpected behaviour: I can explain why === is preferred.\nTesting: Give me four comparisons to predict."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Comparison drill",
+      "prompt": "Context: I know <, >, <=, >=, === and !==.\nTask: Ask me ten comparison questions with numbers and strings.\nConstraints: Wait for answers.\nExpected behaviour: Each has one answer.\nTesting: Explain string ordering for any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Comparison always false",
+      "prompt": "Context: My check of a typed code against a saved code is always false.\nTask: Help me find out why with questions about types and spaces.\nConstraints: No direct answer at first.\nExpected behaviour: I fix it myself.\nTesting: Suggest logs that reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Business rules",
+      "prompt": "Context: I finished the price rules exercise.\nTask: Create two exercises that turn business rules into comparisons.\nConstraints: Fictional data, exact output.\nExpected behaviour: Each has three or more rules.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Equality review",
+      "prompt": "Context: My script uses several == comparisons.\nTask: Review which ones could misbehave and suggest replacements.\nConstraints: Explain each risk briefly.\nExpected behaviour: No == remains unless justified.\nTesting: List the lines to change."
+    }
+  ],
+  "id": "lesson-011",
+  "title": "Comparison operators",
+  "slug": "lesson-011-comparison-operators",
+  "module": "M03",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The comparison operators",
+      "explanation": "Each comparison produces true or false.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false",
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "mistakes": [
+        "Writing => instead of >=."
+      ],
+      "challenge": "Check whether total is between 40 and 60 with two comparisons.",
+      "concepts": [
+        "comparison"
+      ],
+      "difficulty": "beginner",
+      "feature": "comparison operators",
+      "appType": "checkout",
+      "id": "ex-011-01",
+      "files": {
+        "js": "examples/ex-011-01-comparison-operators.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Strict versus loose equality",
+      "explanation": "== converts types first; === never does.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "false",
+        "true",
+        "false",
+        "true",
+        "false"
+      ],
+      "mistakes": [
+        "Using == and accepting \"\" as equal to 0."
+      ],
+      "challenge": "Compare true == 1 and true === 1.",
+      "concepts": [
+        "equality",
+        "coercion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "===",
+      "appType": "validation",
+      "id": "ex-011-02",
+      "files": {
+        "js": "examples/ex-011-02-strict-vs-loose.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Comparing strings",
+      "explanation": "Strings compare by character codes. Capitals sort before lowercase letters.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "true",
+        "false",
+        "true",
+        "true"
+      ],
+      "mistakes": [
+        "Comparing numbers stored as strings: \"10\" < \"9\" is true."
+      ],
+      "challenge": "Compare the numbers 10 and 9 instead of the strings.",
+      "concepts": [
+        "string comparison"
+      ],
+      "difficulty": "intermediate",
+      "feature": "string comparison",
+      "appType": "sorting",
+      "id": "ex-011-03",
+      "files": {
+        "js": "examples/ex-011-03-string-comparison.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Arrays compare by reference",
+      "explanation": "Two arrays with the same contents are still two different arrays.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false",
+        "true",
+        "true"
+      ],
+      "mistakes": [
+        "Expecting === to compare list contents."
+      ],
+      "challenge": "Compare a[0] === b[0].",
+      "concepts": [
+        "reference equality"
+      ],
+      "difficulty": "intermediate",
+      "feature": "references",
+      "appType": "data",
+      "id": "ex-011-04",
+      "files": {
+        "js": "examples/ex-011-04-compare-references.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-011-a",
+    "exercise-011-b",
+    "exercise-011-c"
+  ]
+}

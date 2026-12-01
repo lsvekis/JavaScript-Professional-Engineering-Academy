@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Accessible error helper",
+  "objective": "Keep text, aria-invalid and aria-describedby in sync.",
+  "env": "dom",
+  "html": "<label for=\"city\">City</label>\n<input id=\"city\">\n<p id=\"city-error\"></p>\n",
+  "instructions": [
+    "Complete `setError(field, message)` as the comments describe.",
+    "Calling it with `\"\"` clears the text and removes `aria-invalid`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Enter a city",
+  "expectedOutput": "true city-error Enter a city",
+  "hints": [
+    "const id = field.id + \"-error\";",
+    "field.setAttribute(\"aria-describedby\", id);",
+    "message ? setAttribute(...) : removeAttribute(\"aria-invalid\")"
+  ],
+  "id": "exercise-065-b",
+  "dir": "exercises/exercise-065-b-set-error"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Order total",
+  "objective": "Read inputs, convert them and write a result.",
+  "env": "dom",
+  "html": "<label>Price <input id=\"price\" value=\"4.5\"></label>\n<label>Quantity <input id=\"qty\" value=\"3\"></label>\n<p id=\"total\"></p>\n",
+  "instructions": [
+    "Convert both values to numbers, multiply them and show `Total: $13.50` in `#total` with two decimals.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "price 4.5, quantity 3",
+  "expectedOutput": "#total shows Total: $13.50",
+  "hints": [
+    "Number(price.value)",
+    "Multiply, then toFixed(2).",
+    "total.textContent = `Total: $${(Number(price.value) * Number(qty.value)).toFixed(2)}`;"
+  ],
+  "id": "exercise-053-b",
+  "dir": "exercises/exercise-053-b-order-total"
+}

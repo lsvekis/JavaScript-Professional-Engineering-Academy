@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Tab switcher",
+  "objective": "Keep classes, ARIA and hidden panels in sync.",
+  "env": "dom",
+  "html": "<div role=\"tablist\">\n  <button role=\"tab\" class=\"tab active\" aria-selected=\"true\">Details</button>\n  <button role=\"tab\" class=\"tab\" aria-selected=\"false\">Reviews</button>\n  <button role=\"tab\" class=\"tab\" aria-selected=\"false\">Delivery</button>\n</div>\n<section class=\"panel\">Details text</section>\n<section class=\"panel\" hidden>Reviews text</section>\n<section class=\"panel\" hidden>Delivery text</section>\n",
+  "instructions": [
+    "`setTab(index)` makes tab `index` the only one with class `active` and `aria-selected=\"true\"` (the others get `\"false\"`), and shows only the panel at the same index (the others get the hidden attribute).",
+    "Call `setTab(2)` and print the text of the visible panel.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three tabs",
+  "expectedOutput": "Delivery text",
+  "hints": [
+    "Loop over the tabs with forEach((tab, i) => ...).",
+    "classList.toggle(\"active\", i === index) sets or removes based on a condition.",
+    "panel.hidden = i !== index"
+  ],
+  "id": "exercise-055-c",
+  "dir": "exercises/exercise-055-c-tab-switcher"
+}

@@ -1,0 +1,133 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the default values give tip $12.00, total $92.00, $46.00 each",
+      "kind": "check",
+      "code": "document.querySelector('#tip-form').requestSubmit(); const t = (s) => document.querySelector(s).textContent; return t('#tip') === '$12.00' && t('#total') === '$92.00' && t('#per-person') === '$46.00'",
+      "expectText": "$12.00 / $92.00 / $46.00"
+    },
+    {
+      "name": "Acceptance: $100 with 0% tip for 3 people is $33.34 each",
+      "kind": "check",
+      "code": "const f = document.querySelector('#tip-form'); f.bill.value = '100'; f.percent.value = '0'; f.people.value = '3'; f.requestSubmit(); return document.querySelector('#per-person').textContent === '$33.34'",
+      "expectText": "#per-person $33.34"
+    },
+    {
+      "name": "Acceptance: an invalid bill shows an error next to the field",
+      "kind": "check",
+      "code": "const f = document.querySelector('#tip-form'); f.bill.value = 'ten'; f.requestSubmit(); return document.querySelector('#bill-error').textContent === 'Enter a bill amount greater than 0.' && f.bill.getAttribute('aria-invalid') === 'true'",
+      "expectText": "#bill-error message and aria-invalid=true"
+    },
+    {
+      "name": "Acceptance: fixing the field clears the error",
+      "kind": "check",
+      "code": "const f = document.querySelector('#tip-form'); f.bill.value = '50'; f.percent.value = '15'; f.people.value = '1'; f.requestSubmit(); return document.querySelector('#bill-error').textContent === '' && document.querySelector('#total').textContent === '$57.50'",
+      "expectText": "no error, #total $57.50"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "calculateTip(80, 15) is 12",
+      "kind": "value",
+      "expr": "calculateTip(80, 15)",
+      "expect": 12
+    },
+    {
+      "name": "calculateTip rounds to cents",
+      "kind": "value",
+      "expr": "calculateTip(33.33, 18)",
+      "expect": 6
+    },
+    {
+      "name": "A 0% tip is 0",
+      "kind": "value",
+      "expr": "calculateTip(50, 0)",
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "name": "totalWithTip(80, 15) is 92",
+      "kind": "value",
+      "expr": "totalWithTip(80, 15)",
+      "expect": 92
+    },
+    {
+      "name": "splitAmount(92, 2) is 46",
+      "kind": "value",
+      "expr": "splitAmount(92, 2)",
+      "expect": 46
+    },
+    {
+      "name": "splitAmount rounds up so the group covers the bill",
+      "kind": "value",
+      "expr": "splitAmount(100, 3)",
+      "expect": 33.34
+    },
+    {
+      "name": "splitAmount is not fooled by floating-point noise",
+      "kind": "value",
+      "expr": "splitAmount(89.1, 1)",
+      "expect": 89.1,
+      "hidden": true
+    },
+    {
+      "name": "Valid inputs are accepted and converted to numbers",
+      "kind": "value",
+      "expr": "validateInputs('80', '15', '2')",
+      "expect": {
+        "ok": true,
+        "errors": {},
+        "values": {
+          "bill": 80,
+          "percent": 15,
+          "people": 2
+        }
+      }
+    },
+    {
+      "name": "An empty bill is rejected",
+      "kind": "value",
+      "expr": "validateInputs('', '15', '2').errors.bill",
+      "expect": "Enter a bill amount greater than 0."
+    },
+    {
+      "name": "Text in the bill field is rejected",
+      "kind": "value",
+      "expr": "validateInputs('abc', '15', '2').ok",
+      "expect": false
+    },
+    {
+      "name": "A tip over 100% is rejected (boundary)",
+      "kind": "value",
+      "expr": "[validateInputs('80', '100', '2').ok, validateInputs('80', '100.5', '2').ok]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "People must be a whole number from 1 to 50",
+      "kind": "value",
+      "expr": "[validateInputs('80', '15', '0').ok, validateInputs('80', '15', '2.5').ok, validateInputs('80', '15', '50').ok, validateInputs('80', '15', '51').ok]",
+      "expect": [
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Several problems are reported together",
+      "kind": "value",
+      "expr": "Object.keys(validateInputs('-5', 'x', '0').errors).sort()",
+      "expect": [
+        "bill",
+        "people",
+        "percent"
+      ],
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "100 °C is 212 °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(100)",
+      "expect": 212
+    },
+    {
+      "name": "32 °F is 0 °C",
+      "kind": "value",
+      "expr": "fahrenheitToCelsius(32)",
+      "expect": 0
+    },
+    {
+      "name": "0 °C is 273.15 K",
+      "kind": "value",
+      "expr": "celsiusToKelvin(0)",
+      "expect": 273.15
+    },
+    {
+      "name": "0 K is −273.15 °C",
+      "kind": "value",
+      "expr": "kelvinToCelsius(0)",
+      "expect": -273.15
+    },
+    {
+      "name": "−40 is the same in °C and °F",
+      "kind": "value",
+      "expr": "celsiusToFahrenheit(-40)",
+      "expect": -40,
+      "hidden": true
+    }
+  ]
+}

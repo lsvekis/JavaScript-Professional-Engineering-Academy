@@ -1,0 +1,331 @@
+{
+  "number": 13,
+  "openingQuestion": "A grading app turns 87 into a B. How does a program choose one path out of several?",
+  "objective": "Write if, else if and else statements, order conditions correctly, use blocks and guard clauses, and avoid assignment-instead-of-comparison mistakes.",
+  "prerequisites": [
+    "lesson-011",
+    "lesson-012"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "logic",
+    "conditionals"
+  ],
+  "starter": {
+    "code": "const score = 87;\nif (score >= 90) {\n  console.log(\"A\");\n} else if (score >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"Keep practising\");\n}\n",
+    "note": "Conditions are checked top to bottom. The first true one runs, and the rest are skipped."
+  },
+  "beginner": [
+    "An `if` statement runs a block of code only when its condition is truthy: `if (stock === 0) { console.log(\"Sold out\"); }`.",
+    "Add `else` for what happens otherwise, and `else if` for more choices. JavaScript checks the conditions in order and runs **only the first** block whose condition is true.",
+    "Order matters: check the most specific or highest threshold first. If `score >= 50` came before `score >= 90`, everyone with 90 would get the 50 message.",
+    "Use `===` inside conditions. A single `=` assigns a value instead of comparing, and `if (x = 5)` is always true."
+  ],
+  "professional": [
+    "if evaluates its condition with ToBoolean, so truthiness rules apply. Being explicit (`if (items.length > 0)`) avoids misreading.",
+    "Guard clauses (early returns) reduce nesting: handle invalid cases first and return, so the main path is not indented. In top-level scripts you can do the same with if/else chains.",
+    "Braces are optional for single statements but leaving them out invites bugs when a second line is added; most style guides require them (`curly`).",
+    "Blocks create scope for let and const: variables declared inside an if block do not exist after it."
+  ],
+  "definitions": [
+    {
+      "term": "if statement",
+      "definition": "Runs a block only when its condition is true."
+    },
+    {
+      "term": "else",
+      "definition": "The block that runs when no earlier condition was true."
+    },
+    {
+      "term": "else if",
+      "definition": "An extra condition checked when the previous ones were false."
+    },
+    {
+      "term": "Block",
+      "definition": "Statements grouped in { } that run together."
+    },
+    {
+      "term": "Guard clause",
+      "definition": "An early check that handles an invalid case first so the main code stays simple."
+    }
+  ],
+  "visual": {
+    "object": "object-009",
+    "title": "Conditional decision tree",
+    "caption": "Step through an if / else if / else chain and watch which conditions are checked and which branch runs."
+  },
+  "prediction": {
+    "code": "const temp = 18;\nif (temp > 25) {\n  console.log(\"hot\");\n} else if (temp > 15) {\n  console.log(\"mild\");\n} else if (temp > 5) {\n  console.log(\"cool\");\n}\nconsole.log(\"done\");\n",
+    "question": "What is printed?",
+    "options": [
+      "mild, done",
+      "mild, cool, done",
+      "hot, done",
+      "done"
+    ],
+    "answer": 0,
+    "explanation": "18 > 15 is the first true condition; later branches are skipped; done always prints."
+  },
+  "debugging": "debug-013",
+  "scenario": {
+    "title": "Grading and pricing tables",
+    "text": "Business rules often come as tables: price bands, grade boundaries, shipping zones. An else if chain mirrors the table, and the order of the rows decides correctness.",
+    "code": "const kg = 3;\nlet cost;\nif (kg > 10) cost = 20; else if (kg > 2) cost = 8; else cost = 4;\nconsole.log(cost);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-013-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "big",
+        "small",
+        "big and small",
+        "nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "5 > 10 is false.",
+        "Correct: the else block runs.",
+        "Only one block runs.",
+        "else always runs when if is false."
+      ],
+      "code": "const n = 5;\nif (n > 10) { console.log(\"big\"); } else { console.log(\"small\"); }"
+    },
+    {
+      "id": "q-013-2",
+      "typeLabel": "Concept",
+      "question": "In an else if chain, how many blocks can run?",
+      "options": [
+        "All true ones",
+        "At most one",
+        "Exactly two",
+        "Always all"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only the first true one runs.",
+        "Correct (none if there is no else and nothing matches).",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-013-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does every order print \"Large\"?",
+      "options": [
+        "The numbers are wrong",
+        "if (size = \"L\") assigns instead of comparing",
+        "Strings cannot be compared",
+        "else is missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The values are fine.",
+        "Correct: use ===.",
+        "They can.",
+        "Adding else would not fix the assignment."
+      ],
+      "code": "let size = \"S\";\nif (size = \"L\") { console.log(\"Large\"); }"
+    },
+    {
+      "id": "q-013-4",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "A then B"
+      ],
+      "answer": 1,
+      "explanations": [
+        "85 >= 90 is false.",
+        "Correct.",
+        "The B branch matches first.",
+        "Only one branch runs."
+      ],
+      "code": "const s = 85;\nif (s >= 90) console.log(\"A\");\nelse if (s >= 80) console.log(\"B\");\nelse console.log(\"C\");"
+    },
+    {
+      "id": "q-013-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Which ordering is correct for discounts (>= 100 → 20%, >= 50 → 10%)?",
+      "options": [
+        "Check >= 50 first",
+        "Check >= 100 first",
+        "Order does not matter",
+        "Use two separate ifs without else"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A total of 120 would get only 10%.",
+        "Correct: most specific first.",
+        "It matters in an else if chain.",
+        "Both would apply."
+      ]
+    },
+    {
+      "id": "q-013-6",
+      "typeLabel": "Concept",
+      "question": "What is a guard clause?",
+      "options": [
+        "A loop",
+        "An early check for an invalid case",
+        "A kind of comment",
+        "A security feature"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not a loop.",
+        "Correct.",
+        "It is code.",
+        "It is a style of writing conditions."
+      ]
+    }
+  ],
+  "summary": [
+    "if runs a block when its condition is true; else handles the rest.",
+    "else if chains run only the first true branch, so order thresholds carefully.",
+    "Use === in conditions; = assigns.",
+    "Handle invalid input first to keep the main path simple."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-014",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "if / else if / else",
+      "prompt": "Context: I am learning conditionals.\nTask: Explain if, else if and else using a parcel tracking example.\nConstraints: Beginner level.\nExpected behaviour: I can predict which branch runs.\nTesting: Give me three inputs to trace."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Branch tracing",
+      "prompt": "Context: I can read else if chains.\nTask: Give me five chains with an input and ask which branch runs.\nConstraints: Wait for answers.\nExpected behaviour: Each has one answer.\nTesting: Explain ordering mistakes."
+    },
+    {
+      "category": "Debugging",
+      "title": "Wrong branch",
+      "prompt": "Context: My grading program gives everyone the lowest grade.\nTask: Help me find the ordering or comparison problem.\nConstraints: Questions first.\nExpected behaviour: I fix the chain myself.\nTesting: Suggest boundary values to test (59, 60, 89, 90)."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Pricing tables",
+      "prompt": "Context: I finished the cinema pricing exercise.\nTask: Create two exercises from pricing tables.\nConstraints: Exact expected output for given inputs.\nExpected behaviour: Each has at least three bands.\nTesting: Include expected outputs for three inputs."
+    },
+    {
+      "category": "Code review",
+      "title": "Nested if review",
+      "prompt": "Context: My validation code has ifs nested four levels deep.\nTask: Show me how guard clauses could flatten it.\nConstraints: Keep behaviour identical.\nExpected behaviour: No more than two levels of nesting.\nTesting: Give tests that show the behaviour is unchanged."
+    }
+  ],
+  "id": "lesson-013",
+  "title": "If, else if and else",
+  "slug": "lesson-013-if-else-if-and-else",
+  "module": "M03",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "if and else",
+      "explanation": "One of the two blocks always runs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Sold out"
+      ],
+      "mistakes": [
+        "Putting a semicolon after if (...) which ends the if immediately."
+      ],
+      "challenge": "Set stock to 5 and run again.",
+      "concepts": [
+        "if",
+        "else"
+      ],
+      "difficulty": "beginner",
+      "feature": "if statement",
+      "appType": "inventory",
+      "id": "ex-013-01",
+      "files": {
+        "js": "examples/ex-013-01-if-else.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An else if chain",
+      "explanation": "Only the first matching branch runs, so the thresholds go from highest to lowest.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Score 74: C"
+      ],
+      "mistakes": [
+        "Ordering thresholds from lowest to highest, so everyone gets the first branch."
+      ],
+      "challenge": "Add a D band for scores of 60 or more.",
+      "concepts": [
+        "else if",
+        "ordering"
+      ],
+      "difficulty": "beginner",
+      "feature": "else if",
+      "appType": "grading",
+      "id": "ex-013-02",
+      "files": {
+        "js": "examples/ex-013-02-grade-chain.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "When the order is wrong",
+      "explanation": "The first condition is too general, so the later ones can never run.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Free shipping"
+      ],
+      "mistakes": [
+        "Checking the broader condition first."
+      ],
+      "challenge": "Swap the two conditions so a total of 120 receives the gift.",
+      "concepts": [
+        "ordering"
+      ],
+      "difficulty": "beginner",
+      "feature": "else if",
+      "appType": "shopping",
+      "id": "ex-013-03",
+      "files": {
+        "js": "examples/ex-013-03-wrong-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Check the invalid cases first",
+      "explanation": "Handling bad input first keeps the main calculation simple.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Quantity must be a positive number"
+      ],
+      "mistakes": [
+        "Calculating first and validating afterwards."
+      ],
+      "challenge": "Try \"3\", \"\" and \"-2\".",
+      "concepts": [
+        "validation",
+        "guard clauses"
+      ],
+      "difficulty": "intermediate",
+      "feature": "validation",
+      "appType": "form input",
+      "id": "ex-013-04",
+      "files": {
+        "js": "examples/ex-013-04-guard-first.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-013-a",
+    "exercise-013-b",
+    "exercise-013-c"
+  ]
+}

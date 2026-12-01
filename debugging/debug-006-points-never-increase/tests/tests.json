@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-006",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Points: 250",
+      "kind": "output",
+      "expect": [
+        "Points: 250"
+      ]
+    },
+    {
+      "name": "points holds 250",
+      "kind": "value",
+      "expr": "points",
+      "expect": 250
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Invoice summary",
+  "objective": "Return an object from a pure function and print it outside.",
+  "instructions": [
+    "Write a pure function `summarise(lines, taxRate)` that returns `{ subtotal, tax, total }` and does not print.",
+    "Call it with taxRate 0.1 and print `Subtotal 70.00, tax 7.00, total 77.00` outside the function.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three lines, 10% tax",
+  "expectedOutput": "Subtotal 70.00, tax 7.00, total 77.00",
+  "hints": [
+    "Loop over lines inside the function to build subtotal.",
+    "tax = subtotal * taxRate; total = subtotal + tax.",
+    "return { subtotal, tax, total }; then use toFixed(2) when printing."
+  ],
+  "id": "exercise-023-c",
+  "dir": "exercises/exercise-023-c-invoice-summary"
+}

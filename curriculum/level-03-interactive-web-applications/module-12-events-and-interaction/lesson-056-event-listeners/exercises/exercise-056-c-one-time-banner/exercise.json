@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Dismiss once",
+  "objective": "Run a listener a single time.",
+  "env": "dom",
+  "html": "<div id=\"banner\">New: dark mode is here! <button id=\"close\" type=\"button\">Close</button></div>\n<p id=\"log\"></p>\n",
+  "instructions": [
+    "Make a click on `#close` remove the banner and log `Banner closed`.",
+    "The listener must only ever run once (use `{ once: true }` or remove it).",
+    "Click the button twice in your code to show it, then press **Run Tests**."
+  ],
+  "sampleInput": "two clicks",
+  "expectedOutput": "Banner closed",
+  "hints": [
+    "element.remove() takes an element out of the page.",
+    "addEventListener takes a third argument with options.",
+    "close.addEventListener(\"click\", handler, { once: true })"
+  ],
+  "id": "exercise-056-c",
+  "dir": "exercises/exercise-056-c-one-time-banner"
+}

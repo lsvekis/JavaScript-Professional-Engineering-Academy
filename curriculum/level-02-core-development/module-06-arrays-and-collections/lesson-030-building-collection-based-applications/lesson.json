@@ -1,0 +1,337 @@
+{
+  "number": 30,
+  "openingQuestion": "A to-do app adds tasks, completes them, removes them and counts what is left. How do you structure a small application around one array?",
+  "objective": "Build a collection-based application: keep state in an array of objects, write functions that add, update, remove and summarise items, and test each operation.",
+  "prerequisites": [
+    "lesson-026",
+    "lesson-027",
+    "lesson-028",
+    "lesson-029"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "arrays",
+    "collections",
+    "application-design"
+  ],
+  "starter": {
+    "code": "const tasks = [];\nfunction addTask(title) {\n  tasks.push({ id: tasks.length + 1, title, done: false });\n}\naddTask(\"Buy milk\");\naddTask(\"Call Ada\");\nconsole.log(tasks.length, tasks[1].title);\n",
+    "note": "One array holds the state. Small functions change it in one well-defined way each."
+  },
+  "beginner": [
+    "Many applications are a **collection** (an array of objects) plus operations on it: add, find, update, remove, list and count.",
+    "Give each item a unique `id` so you can find it reliably, even when titles repeat or the order changes.",
+    "Write one function per operation: `addTask`, `completeTask(id)`, `removeTask(id)`, `summary()`. Each function does one job and can be tested on its own.",
+    "Keep display separate from data. A `render()` or `printList()` function reads the array and prints it; the other functions only change data."
+  ],
+  "professional": [
+    "Generate ids from a counter (`nextId++`) rather than `length + 1`, which repeats ids after a removal.",
+    "Two common styles: mutate a module-private array through a small API, or treat state as immutable and return a new array from every operation (`[...tasks, task]`, `tasks.map(...)`). The immutable style makes undo, history and change detection simple.",
+    "Validate inputs at the boundary (empty titles, unknown ids) and return clear results or throw meaningful errors, instead of silently doing nothing.",
+    "Test operations in sequence: add, update, remove, then check the summary. Sequences catch bugs, such as reused ids, that single calls do not."
+  ],
+  "definitions": [
+    {
+      "term": "Collection",
+      "definition": "A group of similar items, usually stored as an array of objects."
+    },
+    {
+      "term": "State",
+      "definition": "The data an application holds at a moment in time."
+    },
+    {
+      "term": "Unique id",
+      "definition": "A value that identifies exactly one item in a collection."
+    },
+    {
+      "term": "CRUD",
+      "definition": "Create, Read, Update, Delete: the basic operations on a collection."
+    },
+    {
+      "term": "Render",
+      "definition": "Turning data into output that a person sees."
+    }
+  ],
+  "visual": {
+    "object": "object-016",
+    "title": "Array operation explorer",
+    "caption": "Try each collection operation on a sample array and compare the returned value with the array afterwards."
+  },
+  "prediction": {
+    "code": "const list = [{ id: 1 }, { id: 2 }];\nconst i = list.findIndex((x) => x.id === 3);\nlist.splice(i, 1);\nconsole.log(list.map((x) => x.id));\n",
+    "question": "What is printed?",
+    "options": [
+      "[1, 2]",
+      "[1]",
+      "[2]",
+      "[]"
+    ],
+    "answer": 1,
+    "explanation": "findIndex returns -1, and splice(-1, 1) removes the last element. Always check for -1 first."
+  },
+  "debugging": "debug-030",
+  "scenario": {
+    "title": "Event sign-up list",
+    "text": "A community event keeps attendees in an array of objects. Organisers add people, mark check-ins by id, remove cancellations and see live counts, all through small, tested functions.",
+    "code": "const people = [{ id: 1, in: false }, { id: 2, in: true }];\nconst checkedIn = people.filter((p) => p.in).length;\nconsole.log(`${checkedIn} of ${people.length} checked in`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-030-1",
+      "typeLabel": "Concept",
+      "question": "Why give each item an id?",
+      "options": [
+        "Arrays require it",
+        "To find the exact item even if titles repeat or order changes",
+        "To sort faster",
+        "To save memory"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They do not.",
+        "Correct.",
+        "Not the reason.",
+        "Not the reason."
+      ]
+    },
+    {
+      "id": "q-030-2",
+      "typeLabel": "Identify the bug",
+      "question": "What goes wrong when id 9 does not exist?",
+      "options": [
+        "Nothing",
+        "splice(-1, 1) removes the last item",
+        "An error is thrown",
+        "The array is cleared"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It removes something.",
+        "Correct: check for -1.",
+        "No error.",
+        "Only one item."
+      ],
+      "code": "const i = items.findIndex((x) => x.id === 9);\nitems.splice(i, 1);"
+    },
+    {
+      "id": "q-030-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: find returns the object in the array, so the change is visible.",
+        "The object was changed.",
+        "done was set.",
+        "No error."
+      ],
+      "code": "const a = [{ id: 1, done: false }];\na.find((t) => t.id === 1).done = true;\nconsole.log(a[0].done);"
+    },
+    {
+      "id": "q-030-4",
+      "typeLabel": "Concept",
+      "question": "What does CRUD stand for?",
+      "options": [
+        "Create, Read, Update, Delete",
+        "Copy, Run, Undo, Debug",
+        "Count, Remove, Use, Display",
+        "None"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "No.",
+        "No.",
+        "It is a standard term."
+      ]
+    },
+    {
+      "id": "q-030-5",
+      "typeLabel": "Concept",
+      "question": "Why separate render() from data functions?",
+      "options": [
+        "It is required",
+        "Data logic can be tested without output, and display can change independently",
+        "It is faster",
+        "It uses less code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not required.",
+        "Correct.",
+        "Not the reason.",
+        "Not the reason."
+      ]
+    },
+    {
+      "id": "q-030-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which id strategy is safest?",
+      "options": [
+        "length + 1",
+        "A counter that only increases",
+        "The item title",
+        "Math.random()"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Repeats after removals.",
+        "Correct.",
+        "Titles repeat.",
+        "Can collide and is hard to test."
+      ]
+    }
+  ],
+  "summary": [
+    "Applications often manage an array of objects.",
+    "Give items unique ids from a counter.",
+    "One small function per operation; check for not-found cases.",
+    "Keep rendering separate from data changes."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-031",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "collection-based applications",
+      "prompt": "Context: I am learning collection-based applications in JavaScript.\nTask: Show me how to design a small to-do application around one array of objects with add, complete, remove and summary functions.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "collection-based applications drill",
+      "prompt": "Context: I have practised collection-based applications.\nTask: Give me five sequences of collection operations and ask what the final state is.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "collection-based applications bug",
+      "prompt": "Context: Removing an item from my list sometimes removes the wrong one.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "collection-based applications practice",
+      "prompt": "Context: I finished the collection-based applications exercises.\nTask: Specify two small collection applications (contacts, inventory) with operations and expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "collection-based applications review",
+      "prompt": "Context: Here is my code that uses collection-based applications.\nTask: Review my collection functions for id handling, not-found cases and separation of display from data.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-030",
+  "title": "Building collection-based applications",
+  "slug": "lesson-030-building-collection-based-applications",
+  "module": "M06",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Add and list",
+      "explanation": "A counter makes ids unique; printList only reads.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[ ] 1 Buy milk",
+        "[ ] 2 Call Ada"
+      ],
+      "mistakes": [
+        "Using tasks.length + 1 for ids, which repeats after a removal."
+      ],
+      "challenge": "Add a third task.",
+      "concepts": [
+        "collections",
+        "ids"
+      ],
+      "difficulty": "beginner",
+      "feature": "collection state",
+      "appType": "to-do list",
+      "id": "ex-030-01",
+      "files": {
+        "js": "examples/ex-030-01-add-and-list.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Update by id",
+      "explanation": "find returns the object itself, so changing it updates the collection.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false",
+        "true"
+      ],
+      "mistakes": [
+        "Updating a copy and wondering why the list did not change."
+      ],
+      "challenge": "Write a renameTask(id, title) function.",
+      "concepts": [
+        "find",
+        "update"
+      ],
+      "difficulty": "intermediate",
+      "feature": "updating items",
+      "appType": "to-do list",
+      "id": "ex-030-02",
+      "files": {
+        "js": "examples/ex-030-02-update-by-id.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Remove by id",
+      "explanation": "findIndex locates the item; splice removes it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "B",
+        "1,3",
+        "null"
+      ],
+      "mistakes": [
+        "Calling splice(-1, 1) when the id is missing, which removes the last item."
+      ],
+      "challenge": "Return a clear message instead of null.",
+      "concepts": [
+        "findIndex",
+        "splice"
+      ],
+      "difficulty": "intermediate",
+      "feature": "removing items",
+      "appType": "to-do list",
+      "id": "ex-030-03",
+      "files": {
+        "js": "examples/ex-030-03-remove-by-id.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Summarise the collection",
+      "explanation": "A summary function reads the state and returns numbers.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 of 3 done, 1 left"
+      ],
+      "mistakes": [
+        "Printing inside summary, which makes it hard to reuse."
+      ],
+      "challenge": "Add a percentage to the summary.",
+      "concepts": [
+        "summary"
+      ],
+      "difficulty": "intermediate",
+      "feature": "summaries",
+      "appType": "dashboard",
+      "id": "ex-030-04",
+      "files": {
+        "js": "examples/ex-030-04-summary.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-030-a",
+    "exercise-030-b",
+    "exercise-030-c"
+  ]
+}

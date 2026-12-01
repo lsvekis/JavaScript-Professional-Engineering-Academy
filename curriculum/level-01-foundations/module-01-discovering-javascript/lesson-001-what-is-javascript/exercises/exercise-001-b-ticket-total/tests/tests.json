@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-001-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Total: 48",
+      "kind": "output",
+      "expect": [
+        "Total: 48"
+      ]
+    },
+    {
+      "name": "Uses ticketPrice and tickets in the calculation",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/ticketPrice/g) || []).length >= 2 && (__jspa.source.match(/\\btickets\\b/g) || []).length >= 2",
+      "expectText": "Both names are used again after they are declared",
+      "explain": "Use ticketPrice * tickets so the total stays right if the values change."
+    }
+  ]
+}

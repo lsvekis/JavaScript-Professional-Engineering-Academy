@@ -1,0 +1,222 @@
+{
+  "id": "project-22",
+  "title": "Personal Notes Application",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A two-pane notes app: a searchable list sorted by last edit and an editor that saves as you type, with word counts and localStorage.",
+  "problem": "Quick notes end up scattered across sticky notes and chat messages. A simple notes app needs a list sorted by most recently edited, an editor that saves while typing, search across titles and text, and storage so notes survive a reload.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Create, update and delete notes immutably; each note has id, title, body and updated time.",
+    "Sort the list by last update, newest first.",
+    "Search titles and bodies, ignoring capitals.",
+    "Select a note to edit it; typing updates the note and the list.",
+    "Show the word count of the selected note.",
+    "Save to localStorage and load on start, with sample notes as the fallback."
+  ],
+  "userStories": [
+    "As a writer, I want my latest note at the top.",
+    "As a writer, I want to find a note by any word in it.",
+    "As a writer, I want notes saved without pressing Save."
+  ],
+  "acceptance": [
+    "The list starts with 3 notes, newest first.",
+    "Typing in the editor moves that note to the top.",
+    "Searching 'milk' shows only 'Shopping'.",
+    "New note creates an empty 'Untitled' note and selects it."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Search box, note list, editor and buttons."
+      },
+      {
+        "name": "State",
+        "file": "notes.js",
+        "role": "Create, update, delete, sort, search, word count. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "renderList, renderEditor, events, storage. Your work."
+      }
+    ],
+    "flow": "Input/click → notes = createNote / updateNote / deleteNote(…, now) → save → renderList() + renderEditor()"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "render",
+      "title": "Render the notes",
+      "lessons": [
+        "lesson-067",
+        "lesson-053",
+        "lesson-054"
+      ],
+      "goal": "Show the sorted list and the selected note.",
+      "concepts": [
+        "rendering from state",
+        "createElement",
+        "form values"
+      ],
+      "steps": [
+        "Discover the problem: notes everywhere.",
+        "Implement sortNotes and wordCount.",
+        "Implement renderList and renderEditor.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-render",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "edit",
+      "title": "Select, create, edit, delete",
+      "lessons": [
+        "lesson-059",
+        "lesson-062",
+        "lesson-066"
+      ],
+      "goal": "Make the list and editor interactive.",
+      "concepts": [
+        "delegation",
+        "input events",
+        "computed property names",
+        "focus management"
+      ],
+      "steps": [
+        "Implement createNote, updateNote and deleteNote.",
+        "Implement bindEvents: select, new, type, delete.",
+        "Move focus to the title after New note.",
+        "Press Run App and write a note."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-edit",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "search-and-save",
+      "title": "Search and save",
+      "lessons": [
+        "lesson-074",
+        "lesson-068",
+        "lesson-069"
+      ],
+      "goal": "Search notes and keep them between visits.",
+      "concepts": [
+        "search",
+        "localStorage",
+        "JSON",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement searchNotes and bindSearch.",
+        "Implement saveNotes and loadNotes.",
+        "Run all the tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-search-and-save",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "notes.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "notes.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/notes.test.js"
+  },
+  "sampleData": [
+    "sample-data/notes.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Typing loses focus after every key.",
+      "fix": "Only re-render the list while typing; do not rebuild the editor."
+    },
+    {
+      "problem": "The newest note is not on top.",
+      "fix": "Pass now() to updateNote so updated changes, and sort by updated."
+    },
+    {
+      "problem": "Deleting leaves the old text in the editor.",
+      "fix": "Set selectedId to null and call renderEditor()."
+    }
+  ],
+  "extensions": [
+    "Pin notes so they stay at the top.",
+    "Show 'Saved' with the time of the last change.",
+    "Export all notes as a .txt download."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Notes Application. Task: explain why I pass the time into updateNote instead of calling Date.now() inside it. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Notes Application passes the visible tests. Task: check my editor for focus problems and lost edits. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Notes Application. Task: help me plan this extension: pin notes to the top. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#note-list button[data-id=\"3\"]').click();"
+}

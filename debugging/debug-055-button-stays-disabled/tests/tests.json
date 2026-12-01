@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-055",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Disabled: false",
+      "kind": "output",
+      "expect": [
+        "Disabled: false"
+      ]
+    },
+    {
+      "name": "Can disable again",
+      "kind": "value",
+      "expr": "(setValid(false), save.disabled)",
+      "expect": true
+    }
+  ]
+}

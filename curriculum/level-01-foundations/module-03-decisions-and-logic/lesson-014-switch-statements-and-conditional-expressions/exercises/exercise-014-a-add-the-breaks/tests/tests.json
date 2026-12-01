@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-014-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints only Medium: 12",
+      "kind": "output",
+      "expect": [
+        "Medium: 12"
+      ]
+    },
+    {
+      "name": "Has breaks and a default",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/break;/g) || []).length >= 3 && /default\\s*:/.test(__jspa.source)",
+      "expectText": "three breaks and a default"
+    }
+  ]
+}

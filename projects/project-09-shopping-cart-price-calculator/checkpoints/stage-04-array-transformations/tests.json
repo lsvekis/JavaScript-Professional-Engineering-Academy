@@ -1,0 +1,62 @@
+{
+  "stage": 4,
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "addItem returns a new array and leaves the original unchanged",
+      "kind": "check",
+      "code": "const original = [{ id: 'A', quantity: 1 }]; const next = addItem(original, 'A'); return next !== original && original[0].quantity === 1 && next[0].quantity === 2",
+      "expectText": "original unchanged, new array has quantity 2"
+    },
+    {
+      "name": "removeItem removes only the chosen product",
+      "kind": "value",
+      "expr": "removeItem([{ id: 'A', quantity: 2 }, { id: 'B', quantity: 1 }], 'A')",
+      "expect": [
+        {
+          "id": "B",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "name": "lineItems builds named lines with totals",
+      "kind": "value",
+      "expr": "lineItems([{ id: 'C', quantity: 3 }], PRODUCTS)",
+      "expect": [
+        {
+          "id": "C",
+          "name": "Product C",
+          "price": 15,
+          "quantity": 3,
+          "total": 45
+        }
+      ]
+    },
+    {
+      "name": "lineItems skips zero quantities",
+      "kind": "value",
+      "expr": "lineItems([{ id: 'A', quantity: 0 }], PRODUCTS)",
+      "expect": [],
+      "hidden": true
+    },
+    {
+      "name": "totals with SAVE10 matches Stage 1",
+      "kind": "value",
+      "expr": "(({ subtotal, discount, tax, total }) => ({ subtotal, discount, tax, total }))(totals(cart, PRODUCTS, 'SAVE10'))",
+      "expect": {
+        "subtotal": 90,
+        "discount": 9,
+        "tax": 8.1,
+        "total": 89.1
+      }
+    },
+    {
+      "name": "An unknown code gives no discount",
+      "kind": "value",
+      "expr": "totals(cart, PRODUCTS, 'FREE').discount",
+      "expect": 0,
+      "hidden": true
+    }
+  ]
+}

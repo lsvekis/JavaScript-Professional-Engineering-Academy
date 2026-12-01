@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Form Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Interactive Form Builder</h1>
+    <form id="field-form" class="row" novalidate>
+      <div class="field"><label for="f-label">Label</label><input id="f-label"></div>
+      <div class="field"><label for="f-type">Type</label><select id="f-type"><option>text</option><option>email</option><option>number</option><option>checkbox</option></select></div>
+      <label><input id="f-required" type="checkbox"> Required</label>
+      <button type="submit">Add field</button>
+    </form>
+    <p id="builder-error" class="error" aria-live="polite"></p>
+    <ol id="fields" class="list"></ol>
+    <h2>Preview</h2>
+    <form id="preview" class="preview" novalidate></form>
+    <p id="preview-status" role="status"></p>
+    <h2>Definition (JSON)</h2>
+    <textarea id="json" rows="6" aria-label="Form definition as JSON"></textarea>
+    <div class="row"><button type="button" id="export" class="secondary">Export</button><button type="button" id="import" class="secondary">Import</button></div>
+    <p id="json-status" role="status"></p>
+  </main>
+  <script src="builder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

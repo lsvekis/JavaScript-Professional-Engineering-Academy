@@ -1,0 +1,77 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "$18/hour for 20 hours a week is $1,560 a month",
+      "kind": "value",
+      "expr": "monthlyIncome(18, 20)",
+      "expect": 1560
+    },
+    {
+      "name": "Monthly income is rounded to cents",
+      "kind": "value",
+      "expr": "monthlyIncome(15.5, 13)",
+      "expect": 873.17
+    },
+    {
+      "name": "Expenses are added",
+      "kind": "value",
+      "expr": "totalExpenses(700, 300, 100, 150)",
+      "expect": 1250
+    },
+    {
+      "name": "Expenses with cents do not show floating-point noise",
+      "kind": "value",
+      "expr": "totalExpenses(0.1, 0.2, 0, 0)",
+      "expect": 0.3,
+      "hidden": true
+    },
+    {
+      "name": "Remaining can be negative",
+      "kind": "value",
+      "expr": "[remaining(1560, 1250), remaining(1000, 1200.5)]",
+      "expect": [
+        310,
+        -200.5
+      ]
+    },
+    {
+      "name": "Status at the boundaries",
+      "kind": "value",
+      "expr": "[budgetStatus(1000, 1001), budgetStatus(1000, 901), budgetStatus(1000, 900), budgetStatus(1000, 0)]",
+      "expect": [
+        "Over budget",
+        "Tight",
+        "Healthy",
+        "Healthy"
+      ]
+    },
+    {
+      "name": "50/30/20 amounts",
+      "kind": "value",
+      "expr": "[ruleAmount(1560, 'needs'), ruleAmount(1560, 'wants'), ruleAmount(1560, 'savings')]",
+      "expect": [
+        780,
+        468,
+        312
+      ]
+    },
+    {
+      "name": "An unknown rule category is 0",
+      "kind": "value",
+      "expr": "ruleAmount(1560, 'fun')",
+      "expect": 0
+    },
+    {
+      "name": "Savings rate to one decimal; 0 with no income",
+      "kind": "value",
+      "expr": "[savingsRate(1560, 310), savingsRate(0, 50)]",
+      "expect": [
+        19.9,
+        0
+      ]
+    }
+  ]
+}

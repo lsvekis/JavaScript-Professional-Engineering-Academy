@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Minutes to seconds",
+  "objective": "Store a calculated value in a constant and print a sentence built from values.",
+  "instructions": [
+    "Create a constant called `seconds` that holds `minutes` multiplied by 60.",
+    "Print the sentence `7 minutes = 420 seconds`, built from `minutes` and `seconds`.",
+    "Press **Run Tests**. An extra case changes nothing in your code; it simply checks the value stored in `seconds`."
+  ],
+  "sampleInput": "minutes = 7",
+  "expectedOutput": "7 minutes = 420 seconds",
+  "hints": [
+    "A constant is created with `const name = value;`. The value can be a calculation.",
+    "Create `const seconds = minutes * 60;` and then join the pieces of the sentence with +.",
+    "const seconds = minutes * 60;\nconsole.log(minutes + \" minutes = \" + ... + \" seconds\");"
+  ],
+  "id": "exercise-002-b",
+  "dir": "exercises/exercise-002-b-minutes-to-seconds"
+}

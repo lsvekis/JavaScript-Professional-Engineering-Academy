@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Warn when stock is low",
+  "objective": "Use the right log level for each message.",
+  "instructions": [
+    "Below the first log, print `Low stock: 2 left` with `console.warn`, building it from `stock`.",
+    "Then print `Reorder required` with `console.error`.",
+    "Press **Run Tests**. The tests check both the text and the log level."
+  ],
+  "sampleInput": "stock = 2",
+  "expectedOutput": "Stock level: 2\n[warn] Low stock: 2 left\n[error] Reorder required",
+  "hints": [
+    "console.warn and console.error work just like console.log.",
+    "Use console.warn(\"Low stock:\", stock, \"left\") so the number comes from the variable.",
+    "console.warn(\"Low stock:\", stock, \"left\");\nconsole.error(\"...\");"
+  ],
+  "id": "exercise-004-b",
+  "dir": "exercises/exercise-004-b-stock-warnings"
+}

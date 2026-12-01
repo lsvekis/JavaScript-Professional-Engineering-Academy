@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "PIN attempts with a guard",
+  "objective": "Combine a sentinel condition with a maximum attempt guard.",
+  "instructions": [
+    "Loop through `typed` with a counter `attempts` until the PIN is correct or `MAX_ATTEMPTS` is reached.",
+    "Set `unlocked` to true when the correct PIN is found.",
+    "Print `Unlocked after 3 attempts`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three attempts",
+  "expectedOutput": "Unlocked after 3 attempts",
+  "hints": [
+    "Two conditions: not unlocked AND attempts below the maximum.",
+    "Inside the loop compare typed[attempts] with correctPin, then add 1 to attempts.",
+    "while (!unlocked && attempts < MAX_ATTEMPTS) { unlocked = typed[attempts] === correctPin; attempts++; }"
+  ],
+  "id": "exercise-017-c",
+  "dir": "exercises/exercise-017-c-pin-attempts"
+}

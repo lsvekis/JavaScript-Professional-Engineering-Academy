@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-070-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the work notes, then 1",
+      "kind": "output",
+      "expect": [
+        "Plan sprint, Email Li",
+        "1"
+      ]
+    },
+    {
+      "name": "Uses an index",
+      "kind": "check",
+      "code": "return /createIndex\\(/.test(__jspa.source) && /\\.index\\(/.test(__jspa.source)",
+      "expectText": "createIndex and index()"
+    }
+  ]
+}

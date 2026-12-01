@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-027-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both lines",
+      "kind": "output",
+      "expect": [
+        "Served: T1, T2",
+        "Waiting: T3, T4"
+      ]
+    },
+    {
+      "name": "Uses shift",
+      "kind": "check",
+      "code": "return /\\.shift\\(\\)/.test(__jspa.source)",
+      "expectText": "shift()"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "stage": 6,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The cart starts empty",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#cart-lines tr').length === 0 && !document.querySelector('#empty').hidden",
+      "expectText": "no rows, the empty message is visible"
+    },
+    {
+      "name": "Clicking Add twice on Product A and once on B gives subtotal $90.00",
+      "kind": "check",
+      "code": "document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"B\"]').click(); return document.querySelector('#subtotal').textContent === '$90.00' && document.querySelectorAll('#cart-lines tr').length === 2",
+      "expectText": "2 rows, #subtotal $90.00"
+    },
+    {
+      "name": "Changing the quantity of A to 3 updates the line total",
+      "kind": "check",
+      "code": "const i = document.querySelector('[data-qty=\"A\"]'); i.value = '3'; i.dispatchEvent(new Event('change', { bubbles: true })); return document.querySelector('#subtotal').textContent === '$115.00'",
+      "expectText": "#subtotal $115.00"
+    },
+    {
+      "name": "Remove deletes the Product B line",
+      "kind": "check",
+      "code": "document.querySelector('[data-remove=\"B\"]').click(); return document.querySelectorAll('#cart-lines tr').length === 1 && document.querySelector('#subtotal').textContent === '$75.00'",
+      "expectText": "1 row, #subtotal $75.00"
+    }
+  ]
+}

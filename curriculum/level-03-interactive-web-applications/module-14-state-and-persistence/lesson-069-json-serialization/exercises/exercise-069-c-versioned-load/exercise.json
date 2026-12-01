@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Load with validation",
+  "objective": "Parse safely and check the shape.",
+  "env": "dom",
+  "html": "<p>Load settings</p>\n",
+  "instructions": [
+    "Write `loadSettings()` as described in the starter, using try/catch around `JSON.parse`.",
+    "Test it with three stored values: `not json`, `{\"version\":1,\"theme\":\"dark\"}` and `{\"version\":2,\"theme\":\"dark\"}`, logging the theme each time.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three stored values",
+  "expectedOutput": "light\nlight\ndark",
+  "hints": [
+    "let data; try { data = JSON.parse(text); } catch { return defaults; }",
+    "data && typeof data === \"object\"",
+    "data.version === 2 && typeof data.theme === \"string\""
+  ],
+  "id": "exercise-069-c",
+  "dir": "exercises/exercise-069-c-versioned-load"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Predict the hoisting",
+  "objective": "Record what each early access produces.",
+  "instructions": [
+    "Fill `answers` with the result of each early access: the printed value, or the error name.",
+    "Expected: `declaration | undefined | ReferenceError`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "declaration | undefined | ReferenceError",
+  "hints": [
+    "Function declarations are fully hoisted.",
+    "var is hoisted as undefined.",
+    "let is in the TDZ."
+  ],
+  "id": "exercise-049-b",
+  "dir": "exercises/exercise-049-b-predict-hoisting"
+}

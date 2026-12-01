@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Course report",
+  "objective": "Summarise nested arrays of objects.",
+  "instructions": [
+    "Write `courseSummary(course)` returning `{ title, total, done, minutesLeft }` (counts of lessons and minutes of unfinished lessons).",
+    "Print each course as `JS Basics: 2/3 done, 15 min left` and `DOM: 0/2 done, 35 min left`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two courses",
+  "expectedOutput": "JS Basics: 2/3 done, 15 min left\nDOM: 0/2 done, 35 min left",
+  "hints": [
+    "Loop over course.lessons inside the function.",
+    "Count done lessons and add mins of the others.",
+    "return { title: course.title, total: course.lessons.length, done, minutesLeft };"
+  ],
+  "id": "exercise-038-c",
+  "dir": "exercises/exercise-038-c-course-report"
+}

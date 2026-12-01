@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Parking meter",
+  "objective": "Design variables for a small calculation from a description.",
+  "instructions": [
+    "Create a const `ratePerHour` (2.5) and a let `hours` (3).",
+    "Extend the stay by reassigning `hours` (add 2).",
+    "Print `Hours: 5` and `Cost: 12.5`, calculated from the variables.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "rate 2.5, 3 hours + 2 hours",
+  "expectedOutput": "Hours: 5\nCost: 12.5",
+  "hints": [
+    "The rate never changes; the hours do.",
+    "Use `hours += 2;` to extend the stay, then multiply.",
+    "const ratePerHour = 2.5;\nlet hours = 3;\nhours += 2;\nconsole.log(\"Cost:\", hours * ratePerHour);"
+  ],
+  "id": "exercise-006-c",
+  "dir": "exercises/exercise-006-c-parking-meter"
+}

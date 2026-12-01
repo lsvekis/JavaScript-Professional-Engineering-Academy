@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Pass the function, do not call it",
+  "objective": "Fix a callback passed with brackets.",
+  "prediction": {
+    "question": "What happens when the starter runs?",
+    "options": [
+      "GO and TEAM are printed",
+      "UNDEFINED is printed, then a TypeError",
+      "Nothing",
+      "go team"
+    ],
+    "answer": 1,
+    "explanation": "shout() runs once with no argument and returns undefined, which forEach cannot call."
+  },
+  "instructions": [
+    "Predict, then run and read the error.",
+    "Pass `shout` itself so the program prints GO and TEAM.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[\"go\", \"team\"]",
+  "expectedOutput": "GO\nTEAM",
+  "hints": [
+    "The brackets call shout straight away.",
+    "forEach needs the function, not its result.",
+    "forEach(shout)"
+  ],
+  "id": "exercise-031-a",
+  "dir": "exercises/exercise-031-a-pass-not-call"
+}

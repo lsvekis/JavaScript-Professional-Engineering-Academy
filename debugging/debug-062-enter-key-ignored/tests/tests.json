@@ -1,0 +1,25 @@
+{
+  "investigation": "debug-062",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Items: 1",
+      "kind": "output",
+      "expect": [
+        "Items: 1"
+      ]
+    },
+    {
+      "name": "The item was added",
+      "kind": "value",
+      "expr": "list.textContent",
+      "expect": "Milk"
+    },
+    {
+      "name": "The default submission is cancelled",
+      "kind": "value",
+      "expr": "(() => { const e = new SubmitEvent(\"submit\", { cancelable: true }); form.dispatchEvent(e); return e.defaultPrevented; })()",
+      "expect": true
+    }
+  ]
+}

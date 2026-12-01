@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-067-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints -1 Negative!",
+      "kind": "output",
+      "expect": [
+        "-1 Negative!"
+      ]
+    },
+    {
+      "name": "Reset clears the note",
+      "kind": "value",
+      "expr": "(document.querySelector('[data-action=\"reset\"]').click(), [state.value, document.querySelector(\"#note\").textContent])",
+      "expect": [
+        0,
+        ""
+      ]
+    }
+  ]
+}

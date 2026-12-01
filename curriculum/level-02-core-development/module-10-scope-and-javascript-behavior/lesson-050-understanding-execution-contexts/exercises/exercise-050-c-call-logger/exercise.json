@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Call logger",
+  "objective": "Wrap functions to show nesting depth like a call stack.",
+  "instructions": [
+    "Create `const log = []` and `traced(name, fn)`, which returns a new function that pushes `\"  \".repeat(depth) + \"> \" + name` before calling fn and `\"  \".repeat(depth) + \"< \" + name` after it, increasing depth during the call.",
+    "The wrapper returns fn's result and passes all arguments through.",
+    "Wrap `const double = traced(\"double\", (n) => n * 2)` and `const quad = traced(\"quad\", (n) => double(double(n)))`, print `quad(3)` and then `log.join(\"|\")`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "quad(3)",
+  "expectedOutput": "12\n> quad|  > double|  < double|  > double|  < double|< quad",
+  "hints": [
+    "Keep let depth = 0 next to log.",
+    "Push the enter line, depth++, call, depth--, push the leave line.",
+    "Use ...args to pass arguments through."
+  ],
+  "id": "exercise-050-c",
+  "dir": "exercises/exercise-050-c-call-logger"
+}

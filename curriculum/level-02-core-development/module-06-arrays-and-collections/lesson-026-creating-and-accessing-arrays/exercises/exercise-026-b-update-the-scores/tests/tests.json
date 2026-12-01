@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-026-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the updated array",
+      "kind": "output",
+      "expect": [
+        "[10, 19, 12]"
+      ]
+    },
+    {
+      "name": "scores is updated",
+      "kind": "value",
+      "expr": "scores",
+      "expect": [
+        10,
+        19,
+        12
+      ]
+    }
+  ]
+}

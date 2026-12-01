@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-068-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the saved draft",
+      "kind": "output",
+      "expect": [
+        "Dear team, thanks!"
+      ]
+    },
+    {
+      "name": "Saves every edit",
+      "kind": "value",
+      "expr": "(draft.value = \"New\", draft.dispatchEvent(new Event(\"input\")), localStorage.getItem(\"draft\"))",
+      "expect": "New"
+    }
+  ]
+}

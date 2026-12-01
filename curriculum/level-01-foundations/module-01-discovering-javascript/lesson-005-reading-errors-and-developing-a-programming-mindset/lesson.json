@@ -1,0 +1,343 @@
+{
+  "number": 5,
+  "openingQuestion": "When red text appears in the console, is it a disaster, or the most useful clue you have?",
+  "objective": "Read an error message (type, message and line), tell syntax errors from runtime errors, and fix bugs with a repeatable reproduce–locate–inspect–change–verify loop.",
+  "prerequisites": [
+    "lesson-004"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "debugging",
+    "javascript-basics"
+  ],
+  "starter": {
+    "code": "const greeting = \"Hello\";\nconsole.log(greting);\n",
+    "note": "Run it. Read the three parts of the error: its name (ReferenceError), its message and its line number. Then fix the typo."
+  },
+  "beginner": [
+    "Errors are not failures: they are the computer telling you exactly where it got stuck. Every error message has three useful parts: the **type** (such as ReferenceError), the **message** and the **line number**.",
+    "A **syntax error** means JavaScript could not even read your code, so nothing ran. A **runtime error** happens while the program is running: lines before the error have already run, lines after it have not.",
+    "The most common beginner errors are typos in names (`ReferenceError: ... is not defined`), using a value as a function (`TypeError: ... is not a function`) and missing quotes or brackets (`SyntaxError`).",
+    "Use the programmer's loop: **reproduce** the problem, **locate** the line, **inspect** the values with console.log, **change one thing**, and **verify** by running again. Changing many things at once makes it hard to know what helped."
+  ],
+  "professional": [
+    "Errors are objects with `name`, `message` and (non-standard but universal) `stack` properties. Built-in types include SyntaxError, ReferenceError, TypeError, RangeError, URIError and EvalError, plus AggregateError; all inherit from Error.",
+    "SyntaxErrors are early errors raised while parsing, before evaluation. ReferenceErrors arise when resolving an unbound identifier (or accessing a let/const binding in its temporal dead zone). TypeErrors arise when an operation is applied to a value of the wrong type.",
+    "An uncaught exception unwinds the call stack and terminates the current job; in a browser, other event handlers still run later. Stack traces list the call chain from the innermost frame outwards, which is how you trace an error back to its cause.",
+    "Effective debugging is hypothesis-driven: form a specific explanation, design an observation that would confirm or refute it, and keep a record. Lessons 102 and 116–120 extend this with developer tools and regression tests."
+  ],
+  "definitions": [
+    {
+      "term": "Error message",
+      "definition": "Text that describes what went wrong, shown with the error type."
+    },
+    {
+      "term": "SyntaxError",
+      "definition": "The code breaks a grammar rule, so JavaScript cannot read it and nothing runs."
+    },
+    {
+      "term": "ReferenceError",
+      "definition": "The code uses a name that does not exist (often a typo)."
+    },
+    {
+      "term": "TypeError",
+      "definition": "A value was used in a way its type does not allow, such as calling a number like a function."
+    },
+    {
+      "term": "RangeError",
+      "definition": "A value is outside the allowed range, such as a negative repeat count."
+    },
+    {
+      "term": "Runtime error",
+      "definition": "An error that happens while the program is running, after earlier lines have already run."
+    },
+    {
+      "term": "Bug",
+      "definition": "A mistake in a program that makes it behave differently from what was intended."
+    }
+  ],
+  "visual": {
+    "object": "lesson-error-decoder",
+    "title": "Error message decoder",
+    "caption": "Pick or type an error message and see its parts, what it means and a plan for investigating it."
+  },
+  "prediction": {
+    "code": "console.log(\"start\");\nconsole.log(5 + undefinedValue);\nconsole.log(\"end\");\n",
+    "question": "What happens?",
+    "options": [
+      "start, NaN, end",
+      "start, then ReferenceError: undefinedValue is not defined",
+      "Nothing is printed: SyntaxError",
+      "start, end"
+    ],
+    "answer": 1,
+    "explanation": "The code is valid syntax, so line 1 runs. Line 2 refers to a name that was never declared, which throws a ReferenceError and stops the program before line 3."
+  },
+  "debugging": "debug-005",
+  "scenario": {
+    "title": "A support ticket",
+    "text": "A customer reports that the order page 'stopped working'. A professional does not start rewriting code: they reproduce the problem, read the error in the console, find the line, inspect the values and make one change at a time, then confirm the fix with a test so the bug cannot quietly return. The Debugging Detective Laboratory gives you cases to practise exactly this.",
+    "code": "// 1 Reproduce  2 Locate  3 Inspect  4 Change one thing  5 Verify\nconsole.log(\"Investigation plan ready\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-005-1",
+      "typeLabel": "Interpret an error",
+      "question": "`ReferenceError: totl is not defined` most likely means:",
+      "options": [
+        "totl holds the wrong number",
+        "A name is misspelled or was never declared",
+        "The file is missing",
+        "The browser is out of memory"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A wrong value would not produce an error.",
+        "Correct.",
+        "File problems produce other messages.",
+        "Memory problems are rare and look different."
+      ]
+    },
+    {
+      "id": "q-005-2",
+      "typeLabel": "Concept",
+      "question": "Why does a SyntaxError on line 10 stop line 1 from running?",
+      "options": [
+        "Line 1 also has an error",
+        "JavaScript reads the whole program before running any of it",
+        "Errors run backwards",
+        "It does not; line 1 runs"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Line 1 may be perfectly fine.",
+        "Correct: parsing happens first, and a grammar error stops everything.",
+        "Errors do not run.",
+        "With a syntax error, nothing runs."
+      ]
+    },
+    {
+      "id": "q-005-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed before the program stops?",
+      "code": "console.log(\"a\");\nconst n = 5;\nn();\nconsole.log(\"b\");",
+      "options": [
+        "Nothing",
+        "a",
+        "a and b",
+        "b"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Line 1 runs before the error.",
+        "Correct: a prints, then n() throws a TypeError.",
+        "The error stops the program before b.",
+        "b is after the error."
+      ]
+    },
+    {
+      "id": "q-005-4",
+      "typeLabel": "Choose an approach",
+      "question": "Your total is wrong but no error appears. What is the best first step?",
+      "options": [
+        "Rewrite the whole program",
+        "Log each intermediate value with a label",
+        "Ask an AI to rewrite it without checking",
+        "Add more features"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Rewriting hides the cause and can add new bugs.",
+        "Correct: find the first value that is wrong.",
+        "Generated rewrites still need verifying, and you learn nothing about the cause.",
+        "New features add complexity, not answers."
+      ]
+    },
+    {
+      "id": "q-005-5",
+      "typeLabel": "Identify the bug",
+      "question": "Which error does this produce?",
+      "code": "const price = 10;\nprice = 12;",
+      "options": [
+        "SyntaxError",
+        "ReferenceError",
+        "TypeError: Assignment to constant variable",
+        "No error"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The grammar is valid.",
+        "price exists.",
+        "Correct: const cannot be reassigned.",
+        "Reassigning a const throws."
+      ]
+    },
+    {
+      "id": "q-005-6",
+      "typeLabel": "Concept",
+      "question": "In the debugging loop, why change only one thing at a time?",
+      "options": [
+        "It is faster to type",
+        "So you know which change fixed (or broke) the behaviour",
+        "JavaScript only allows one change per run",
+        "To keep the file short"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Speed of typing is not the reason.",
+        "Correct: one change gives clear evidence.",
+        "There is no such limit.",
+        "File length is unrelated."
+      ]
+    }
+  ],
+  "summary": [
+    "Every error has a type, a message and a line: read all three.",
+    "Syntax errors stop everything; runtime errors stop the program at the failing line.",
+    "Silent logic bugs need investigation with labelled logs.",
+    "Reproduce → locate → inspect → change one thing → verify."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-006",
+  "prompts": [
+    {
+      "category": "Debugging",
+      "title": "Coach me through an error",
+      "prompt": "Context: My JavaScript shows an error I do not understand.\nTask: Ask me for the error name, message and line, then help me investigate without giving me the fix immediately.\nConstraints: Use the loop: reproduce, locate, inspect, change one thing, verify. One question per message.\nExpected behaviour: I fix the bug myself and can explain the cause.\nTesting: At the end, ask me to describe the root cause in one sentence."
+    },
+    {
+      "category": "Concept explanation",
+      "title": "Syntax versus runtime errors",
+      "prompt": "Context: I am learning about JavaScript errors.\nTask: Explain the difference between syntax errors and runtime errors with two tiny examples of each.\nConstraints: Examples must be three lines or fewer.\nExpected behaviour: I can predict which lines run before each error.\nTesting: Ask me what prints for each example before explaining."
+    },
+    {
+      "category": "Code review",
+      "title": "Is this AI fix safe?",
+      "prompt": "Context: An AI suggested a fix for my ReferenceError.\nTask: Help me check whether the suggestion fixes the cause or only hides the symptom.\nConstraints: Ask to see the original code, the error and the suggested change.\nExpected behaviour: I can explain why the fix is correct, or why it is not.\nTesting: Suggest a test that would fail before the fix and pass after it."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Error-reading practice",
+      "prompt": "Context: I can read ReferenceError, TypeError and SyntaxError messages.\nTask: Create four tiny broken programs, each with a different error, for me to fix.\nConstraints: Each under five lines; tell me the expected output after fixing.\nExpected behaviour: Each program has exactly one bug.\nTesting: List the expected output so I can verify my fixes."
+    },
+    {
+      "category": "Guided learning",
+      "title": "Build a debugging habit",
+      "prompt": "Context: I tend to change lots of code when something breaks.\nTask: Give me a short checklist and a practice routine to build a disciplined debugging habit.\nConstraints: Practical, under 200 words.\nExpected behaviour: I follow the same steps every time.\nTesting: Give me one practice bug to try the checklist on."
+    }
+  ],
+  "id": "lesson-005",
+  "title": "Reading errors and developing a programming mindset",
+  "slug": "lesson-005-reading-errors-and-developing-a-programming-mindset",
+  "module": "M01",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A ReferenceError",
+      "explanation": "The first log runs. The second uses a misspelled name, so it stops with a ReferenceError and the last line never runs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Before the error",
+        "Uncaught ReferenceError: totl is not defined"
+      ],
+      "mistakes": [
+        "Fixing the line that the error mentions in a different way (for example declaring totl) instead of correcting the typo."
+      ],
+      "challenge": "Fix the typo and predict the full output before running.",
+      "concepts": [
+        "ReferenceError",
+        "runtime error"
+      ],
+      "difficulty": "beginner",
+      "feature": "errors",
+      "appType": "console program",
+      "id": "ex-005-01",
+      "files": {
+        "js": "examples/ex-005-01-reference-error.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A TypeError",
+      "explanation": "price holds a number. Adding () tries to call it as a function, which numbers cannot do.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Price: 25",
+        "Uncaught TypeError: price is not a function"
+      ],
+      "mistakes": [
+        "Adding () after a variable out of habit. Only functions are called with ()."
+      ],
+      "challenge": "Remove the bad line and add a line that prints price * 2.",
+      "concepts": [
+        "TypeError"
+      ],
+      "difficulty": "beginner",
+      "feature": "errors",
+      "appType": "console program",
+      "id": "ex-005-02",
+      "files": {
+        "js": "examples/ex-005-02-type-error.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A SyntaxError stops everything",
+      "explanation": "Line 2 is missing its closing parenthesis. JavaScript cannot read the program, so not even line 1 runs.",
+      "sampleInput": "None",
+      "expectedOutput": [],
+      "expectedError": {
+        "name": "SyntaxError",
+        "line": 2
+      },
+      "mistakes": [
+        "Looking only at the line before the one reported. Check the reported line first, then the line above it."
+      ],
+      "challenge": "Add the missing ) and run again.",
+      "concepts": [
+        "SyntaxError",
+        "parsing"
+      ],
+      "difficulty": "beginner",
+      "feature": "errors",
+      "appType": "console program",
+      "id": "ex-005-03",
+      "files": {
+        "js": "examples/ex-005-03-syntax-error-stops-everything.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Investigate with logs",
+      "explanation": "No error appears, yet the result is wrong. Logging each step reveals that only the discount was divided by 100.",
+      "sampleInput": "price 100, discount 20%",
+      "expectedOutput": [
+        "discount / 100 = 0.2",
+        "finalPrice = 99.8",
+        "fixedPrice = 80"
+      ],
+      "mistakes": [
+        "Assuming no error message means the program is correct. Logic bugs are silent."
+      ],
+      "challenge": "Change discount to 50 and predict fixedPrice.",
+      "concepts": [
+        "logic errors",
+        "investigation"
+      ],
+      "difficulty": "beginner",
+      "feature": "debugging",
+      "appType": "shopping",
+      "id": "ex-005-04",
+      "files": {
+        "js": "examples/ex-005-04-investigate-with-logs.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-005-a",
+    "exercise-005-b",
+    "exercise-005-c"
+  ]
+}

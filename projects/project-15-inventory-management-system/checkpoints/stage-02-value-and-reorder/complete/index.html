@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Inventory Management System</h1>
+    <table><thead><tr><th>SKU</th><th>Item</th><th class="num">Qty</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    <p>Stock value: <strong id="value">–</strong></p>
+    <h2>Record a sale or count</h2>
+    <form id="adjust-form" class="row" novalidate>
+      <div class="field"><label for="sku">SKU</label><input id="sku" value="MUG-01" size="8"></div>
+      <div class="field"><label for="delta">Change (negative for a sale)</label><input id="delta" value="-3" size="6"></div>
+      <button type="submit">Apply</button>
+    </form>
+    <p id="adjust-msg" role="status"></p>
+    <h2>Reorder list</h2>
+    <ul id="reorder" class="list"></ul>
+    <button type="button" id="receive">Receive the reorder shipment</button>
+  </main>
+  <script src="data.js"></script>
+  <script src="inventory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

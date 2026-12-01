@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-071-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints both results",
+      "kind": "output",
+      "expect": [
+        "5 km = 3.11 mi",
+        "Enter a distance"
+      ]
+    },
+    {
+      "name": "Logic: conversion",
+      "kind": "value",
+      "expr": "kmToMiles(10)",
+      "expect": 6.21
+    },
+    {
+      "name": "Logic: parsing",
+      "kind": "value",
+      "expr": "[parseKm(\"\"), parseKm(\"abc\"), parseKm(\"0\")]",
+      "expect": [
+        null,
+        null,
+        0
+      ]
+    }
+  ]
+}

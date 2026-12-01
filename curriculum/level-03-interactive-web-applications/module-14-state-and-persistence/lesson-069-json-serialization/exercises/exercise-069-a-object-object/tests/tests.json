@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-069-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints JSON",
+      "kind": "output",
+      "expect": [
+        "{\"name\":\"Ada\",\"langs\":[\"js\",\"py\"]}"
+      ]
+    },
+    {
+      "name": "Loads back",
+      "kind": "value",
+      "expr": "JSON.parse(localStorage.getItem(\"profile\")).langs[1]",
+      "expect": "py"
+    }
+  ]
+}

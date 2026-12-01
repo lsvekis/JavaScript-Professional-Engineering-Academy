@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A searchable, paged list",
+  "objective": "Build state, a pipeline and a render with counts.",
+  "env": "dom",
+  "html": "<input id=\"q\" aria-label=\"Search\">\n<p id=\"status\" role=\"status\"></p>\n<ul id=\"list\"></ul>\n<button id=\"prev\" type=\"button\">Prev</button>\n<button id=\"next\" type=\"button\">Next</button>\n",
+  "instructions": [
+    "Implement the state, `render()`, and the three listeners described in the starter (page size 3).",
+    "When there are no results, show `Page 1 of 1 (0 results)`.",
+    "Click Next twice, type `a` (dispatch input), click Next once, log `#status` text, then press **Run Tests**."
+  ],
+  "sampleInput": "Next, Next, type a, Next",
+  "expectedOutput": "Page 2 of 3 (7 results)",
+  "hints": [
+    "const found = names.filter((n) => n.toLowerCase().includes(state.q.trim().toLowerCase()));",
+    "const pages = Math.max(1, Math.ceil(found.length / 3)); state.page = Math.min(Math.max(1, state.page), pages);",
+    "prev.disabled = state.page === 1; next.disabled = state.page === pages;"
+  ],
+  "id": "exercise-074-c",
+  "dir": "exercises/exercise-074-c-paged-table"
+}

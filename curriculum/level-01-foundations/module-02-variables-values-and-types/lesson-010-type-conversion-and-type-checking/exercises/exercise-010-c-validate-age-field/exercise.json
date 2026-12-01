@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Validate an age field",
+  "objective": "Convert, then check for NaN and empty input.",
+  "instructions": [
+    "For each of the four inputs (index 0 to 3), print one line.",
+    "Empty text → `empty`. Not a number → `not a number`. Otherwise → `age N`.",
+    "Expected: `age 34`, `empty`, `not a number`, `age 17`.",
+    "Use Number() and Number.isNaN. (You can repeat the check four times; loops come in Lesson 16.)",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"34\", \"\", \"abc\", \"17\"",
+  "expectedOutput": "age 34\nempty\nnot a number\nage 17",
+  "hints": [
+    "Check for the empty string first: Number(\"\") is 0, not NaN.",
+    "Use a conditional expression: `text === \"\" ? \"empty\" : ...` (preview of Lesson 14) or if/else (Lesson 13).",
+    "const t = inputs[0];\nconsole.log(t === \"\" ? \"empty\" : Number.isNaN(Number(t)) ? \"not a number\" : `age ${Number(t)}`);"
+  ],
+  "id": "exercise-010-c",
+  "dir": "exercises/exercise-010-c-validate-age-field"
+}

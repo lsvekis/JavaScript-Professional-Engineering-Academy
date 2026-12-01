@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the nested array",
+  "objective": "Combine arrays instead of nesting them.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "day holds two arrays, so it has two items."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use spread so `day` holds the three tasks and the program prints `3`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two task lists",
+  "expectedOutput": "3",
+  "hints": [
+    "How many items does [morning, afternoon] have?",
+    "Spread each array into the new one.",
+    "[...morning, ...afternoon]"
+  ],
+  "id": "exercise-042-a",
+  "dir": "exercises/exercise-042-a-fix-nested-array"
+}

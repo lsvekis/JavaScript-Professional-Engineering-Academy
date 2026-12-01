@@ -1,0 +1,34 @@
+{
+  "exercise": "exercise-075-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2/3 done 3",
+      "kind": "output",
+      "expect": [
+        "2/3 done 3"
+      ]
+    },
+    {
+      "name": "Buttons show state",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\"#app button\")].map((b) => b.getAttribute(\"aria-pressed\"))",
+      "expect": [
+        "true",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "Works with a fake storage",
+      "kind": "value",
+      "expr": "(() => { const m = {}; const r = document.createElement(\"div\"); startApp(r, { getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }); r.querySelector(\"button\").click(); return [r.querySelector(\"p\").textContent, Object.keys(m)]; })()",
+      "expect": [
+        "1/3 done",
+        [
+          "habits:v1"
+        ]
+      ]
+    }
+  ]
+}

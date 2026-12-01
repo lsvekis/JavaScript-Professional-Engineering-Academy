@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-045",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Mug: 2",
+      "kind": "output",
+      "expect": [
+        "Mug: 2"
+      ]
+    },
+    {
+      "name": "One entry",
+      "kind": "value",
+      "expr": "cart.size",
+      "expect": 1
+    }
+  ]
+}

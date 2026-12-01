@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-037-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 6 then 0",
+      "kind": "output",
+      "expect": [
+        "6",
+        "0"
+      ]
+    },
+    {
+      "name": "increment returns the count",
+      "kind": "value",
+      "expr": "counter.increment()",
+      "expect": 5
+    },
+    {
+      "name": "setStep chains",
+      "kind": "value",
+      "expr": "counter.setStep(2) === counter",
+      "expect": true
+    }
+  ]
+}

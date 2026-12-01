@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-072-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Hello, Lin",
+      "kind": "output",
+      "expect": [
+        "Hello, Lin"
+      ]
+    },
+    {
+      "name": "Works with other data",
+      "kind": "value",
+      "expr": "Greeting({ name: \"Sam\" }).textContent",
+      "expect": "Hello, Sam"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Word statistics",
+  "objective": "Build a pipeline over text.",
+  "instructions": [
+    "Split the text into words with `split(\" \")`.",
+    "Keep words longer than 3 letters and map them to capitals.",
+    "Print `QUICK BROWN JUMPS OVER LAZY` and then `5`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one sentence",
+  "expectedOutput": "QUICK BROWN JUMPS OVER LAZY\n5",
+  "hints": [
+    "split gives an array of words.",
+    "filter((w) => w.length > 3) then map((w) => w.toUpperCase()).",
+    "Store the result in long, then print long.join(\" \") and long.length."
+  ],
+  "id": "exercise-035-b",
+  "dir": "exercises/exercise-035-b-word-stats"
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-034-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the total",
+      "kind": "output",
+      "expect": [
+        "Total: $12.00"
+      ]
+    },
+    {
+      "name": "Uses reduce",
+      "kind": "check",
+      "code": "return /\\.reduce\\(/.test(__jspa.source)",
+      "expectText": "reduce"
+    }
+  ]
+}

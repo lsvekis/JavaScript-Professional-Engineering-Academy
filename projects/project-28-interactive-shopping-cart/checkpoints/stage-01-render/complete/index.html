@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Shopping Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Stationery Shop</h1>
+    <div class="shop">
+      <section aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+        <ul id="products" class="list"></ul>
+      </section>
+      <section aria-labelledby="cart-title">
+        <h2 id="cart-title">Your cart</h2>
+        <p id="cart-empty">Your cart is empty.</p>
+        <table id="cart-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col" class="num">Total</th><th scope="col">Remove</th></tr></thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <form id="code-form" class="row" novalidate>
+          <div class="field" style="flex:1"><label for="code">Discount code</label><input id="code" autocomplete="off" aria-describedby="code-msg"></div>
+          <button type="submit" class="secondary">Apply</button>
+        </form>
+        <p id="code-msg" class="small" role="status"></p>
+        <dl class="result">
+          <dt>Subtotal</dt><dd id="subtotal"></dd>
+          <dt>Discount</dt><dd id="discount"></dd>
+          <dt>Shipping</dt><dd id="shipping"></dd>
+          <dt>Total</dt><dd id="total"></dd>
+        </dl>
+        <p id="announce" class="small muted" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

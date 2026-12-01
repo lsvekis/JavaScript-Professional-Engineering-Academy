@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-067-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 3",
+      "kind": "output",
+      "expect": [
+        "3"
+      ]
+    },
+    {
+      "name": "Rendering again keeps 3",
+      "kind": "value",
+      "expr": "(render(), list.children.length)",
+      "expect": 3
+    }
+  ]
+}

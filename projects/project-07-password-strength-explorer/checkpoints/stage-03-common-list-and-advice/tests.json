@@ -1,0 +1,144 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: typing updates the label and meter",
+      "kind": "check",
+      "code": "const i = document.querySelector('#pw'); i.value = 'Sunflower-42-Garden'; i.dispatchEvent(new Event('input')); return document.querySelector('#label').textContent === 'Very strong (6 of 6)' && document.querySelector('#meter').value === 6",
+      "expectText": "'Very strong (6 of 6)', meter 6"
+    },
+    {
+      "name": "Acceptance: a common password is Weak with advice",
+      "kind": "check",
+      "code": "const i = document.querySelector('#pw'); i.value = 'password'; i.dispatchEvent(new Event('input')); return document.querySelector('#label').textContent === 'Weak (0 of 6)' && document.querySelector('#advice').textContent.startsWith('This password is on a list')",
+      "expectText": "'Weak (0 of 6)' and common-list advice"
+    },
+    {
+      "name": "Acceptance: Show reveals the password and is announced as pressed",
+      "kind": "check",
+      "code": "document.querySelector('#toggle').click(); return document.querySelector('#pw').type === 'text' && document.querySelector('#toggle').getAttribute('aria-pressed') === 'true'",
+      "expectText": "type=text, aria-pressed=true"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Lower-case letters",
+      "kind": "value",
+      "expr": "[hasLower('abc'), hasLower('ABC1')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Capitals",
+      "kind": "value",
+      "expr": "[hasUpper('abC'), hasUpper('abc')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Digits",
+      "kind": "value",
+      "expr": "[hasDigit('a1'), hasDigit('abc')]",
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Symbols, but not spaces",
+      "kind": "value",
+      "expr": "[hasSymbol('a-b'), hasSymbol('a b'), hasSymbol('Ab1')]",
+      "expect": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "An empty password has nothing",
+      "kind": "value",
+      "expr": "[hasLower(''), hasUpper(''), hasDigit(''), hasSymbol('')]",
+      "expect": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Scores",
+      "kind": "value",
+      "expr": "[scorePassword('sunflower'), scorePassword('Sunflower42'), scorePassword('Sunflower-42-Garden'), scorePassword('')]",
+      "expect": [
+        2,
+        4,
+        6,
+        0
+      ]
+    },
+    {
+      "name": "Length boundaries",
+      "kind": "value",
+      "expr": "[scorePassword('abcdefg'), scorePassword('abcdefgh'), scorePassword('abcdefghijk'), scorePassword('abcdefghijkl')]",
+      "expect": [
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Labels",
+      "kind": "value",
+      "expr": "[0, 2, 3, 4, 5, 6].map(strengthLabel)",
+      "expect": [
+        "Weak",
+        "Weak",
+        "Fair",
+        "Fair",
+        "Strong",
+        "Very strong"
+      ]
+    },
+    {
+      "name": "Common passwords match whole entries, ignoring capitals",
+      "kind": "value",
+      "expr": "[isCommon('password'), isCommon('PassWord'), isCommon('Password1'), isCommon('pass'), isCommon('')]",
+      "expect": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "Advice lists what is missing",
+      "kind": "value",
+      "expr": "advice('sunflower')",
+      "expect": "Use at least 12 characters. Add a capital letter. Add a digit. Add a symbol such as - or !."
+    },
+    {
+      "name": "Advice for a strong password",
+      "kind": "value",
+      "expr": "advice('Sunflower-42-Garden')",
+      "expect": "Looks good."
+    },
+    {
+      "name": "assess puts it together; common passwords score 0",
+      "kind": "value",
+      "expr": "[assess('qwerty').score, assess('qwerty').label, assess('Sunflower-42-Garden').label]",
+      "expect": [
+        0,
+        "Weak",
+        "Very strong"
+      ]
+    }
+  ]
+}

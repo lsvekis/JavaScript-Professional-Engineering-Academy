@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-075-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the costs and config",
+      "kind": "output",
+      "expect": [
+        "0 9.5",
+        "75"
+      ]
+    },
+    {
+      "name": "Uses CONFIG",
+      "kind": "value",
+      "expr": "(CONFIG.freeShippingFrom = 100, shippingCost(80))",
+      "expect": 9.5
+    }
+  ]
+}

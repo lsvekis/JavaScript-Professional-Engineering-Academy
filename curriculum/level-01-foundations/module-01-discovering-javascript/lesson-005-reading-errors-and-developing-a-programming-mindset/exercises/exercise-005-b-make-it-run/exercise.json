@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Make the program run",
+  "objective": "Fix a syntax error and a runtime error, one at a time.",
+  "instructions": [
+    "Press **Run Code**. Fix the first error reported, then run again.",
+    "Repeat until the program prints `Items: 4` and `Total: 60`.",
+    "Change only what is needed: one fix per error.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "itemPrice 15, quantity 4",
+  "expectedOutput": "Items: 4\nTotal: 60",
+  "hints": [
+    "There are two separate problems. The first stops JavaScript from reading the code at all.",
+    "Line 4 has two values next to each other with nothing between them. Line 5 uses a name with different capital letters from the one declared.",
+    "console.log(\"Items:\", quantity);\nconsole.log(\"Total:\", t...);"
+  ],
+  "id": "exercise-005-b",
+  "dir": "exercises/exercise-005-b-make-it-run"
+}

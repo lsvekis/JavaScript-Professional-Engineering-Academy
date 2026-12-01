@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-057",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Deleting 42",
+      "kind": "output",
+      "expect": [
+        "Deleting 42"
+      ]
+    },
+    {
+      "name": "deleted is \"42\"",
+      "kind": "value",
+      "expr": "deleted",
+      "expect": "42"
+    }
+  ]
+}

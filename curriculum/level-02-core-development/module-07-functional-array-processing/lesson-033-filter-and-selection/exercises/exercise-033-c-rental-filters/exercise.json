@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Rental search filters",
+  "objective": "Combine named predicates and check the results with some and every.",
+  "instructions": [
+    "Write predicates `hasBeds(n)` (returns a predicate for at least n beds), `underBudget(max)` and `allowsPets`.",
+    "Filter rentals with at least 2 beds, under 1700 and allowing pets; print their ids: `A, D`.",
+    "Print whether every match allows pets and whether some match is under 1500: `true true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four rentals",
+  "expectedOutput": "A, D\ntrue true",
+  "hints": [
+    "hasBeds = (n) => (r) => r.beds >= n returns a function.",
+    "Chain filters or combine with && in one predicate.",
+    "matches.every(allowsPets), matches.some(underBudget(1500))"
+  ],
+  "id": "exercise-033-c",
+  "dir": "exercises/exercise-033-c-rental-filters"
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Workspace Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>My Workspace</h1>
+    <p id="status" role="status" class="muted"></p>
+    <div class="field"><label for="search">Search everything</label><input id="search" type="search" autocomplete="off"></div>
+    <ul id="results" class="list" aria-label="Search results"></ul>
+    <div role="tablist" aria-label="Workspace" id="tablist" class="row">
+      <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes">Notes</button>
+      <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks">Tasks</button>
+      <button type="button" role="tab" id="tab-links" aria-controls="panel-links">Links</button>
+    </div>
+    <div id="panels">
+      <section role="tabpanel" id="panel-notes" aria-labelledby="tab-notes">
+        <form data-kind="notes" class="row" novalidate><div class="field" style="flex:1"><label for="notes-input">New note</label><input id="notes-input" autocomplete="off" aria-describedby="notes-error"></div><button type="submit">Add note</button></form>
+        <p id="notes-error" class="error" role="alert"></p>
+        <ul id="notes-list" class="list"></ul>
+      </section>
+      <section role="tabpanel" id="panel-tasks" aria-labelledby="tab-tasks">
+        <form data-kind="tasks" class="row" novalidate><div class="field" style="flex:1"><label for="tasks-input">New task</label><input id="tasks-input" autocomplete="off" aria-describedby="tasks-error"></div><button type="submit">Add task</button></form>
+        <p id="tasks-error" class="error" role="alert"></p>
+        <ul id="tasks-list" class="list"></ul>
+      </section>
+      <section role="tabpanel" id="panel-links" aria-labelledby="tab-links">
+        <form data-kind="links" class="row" novalidate><div class="field" style="flex:1"><label for="links-input">New link (https://…)</label><input id="links-input" autocomplete="off" aria-describedby="links-error"></div><button type="submit">Add link</button></form>
+        <p id="links-error" class="error" role="alert"></p>
+        <ul id="links-list" class="list"></ul>
+      </section>
+    </div>
+    <h2>Back up</h2>
+    <div class="field"><label for="io-box">Workspace JSON</label><textarea id="io-box" rows="5"></textarea></div>
+    <div class="row"><button type="button" id="export" class="secondary">Export to the box</button><button type="button" id="import" class="secondary">Import from the box</button></div>
+    <p id="io-msg" role="status" class="small"></p>
+  </main>
+  <script src="workspace.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

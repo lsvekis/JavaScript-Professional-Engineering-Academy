@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Inject the storage",
+  "objective": "Pass a dependency instead of using a global.",
+  "env": "dom",
+  "html": "<p>Recent searches</p>\n",
+  "instructions": [
+    "Complete `createRecent(storage, key, max)` using only the `storage` argument and JSON.",
+    "`add(term)` moves the term to the front without duplicates and keeps at most `max` items.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "lamp, mug, lamp, desk, rug",
+  "expectedOutput": "rug, desk, lamp [\"rug\",\"desk\",\"lamp\"]",
+  "hints": [
+    "list: try { return JSON.parse(storage.getItem(key)) ?? []; } catch { return []; }",
+    "const next = [term, ...list().filter((t) => t !== term)].slice(0, max);",
+    "storage.setItem(key, JSON.stringify(next));"
+  ],
+  "id": "exercise-075-b",
+  "dir": "exercises/exercise-075-b-inject-storage"
+}

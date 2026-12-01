@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-031-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the tally",
+      "kind": "output",
+      "expect": [
+        "tea: 3, coffee: 2, juice: 1"
+      ]
+    },
+    {
+      "name": "tally is correct",
+      "kind": "value",
+      "expr": "tally",
+      "expect": {
+        "tea": 3,
+        "coffee": 2,
+        "juice": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-039-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Original kept",
+      "kind": "output",
+      "expect": [
+        "[10, 20, 30] [5, 10, 15]"
+      ]
+    }
+  ]
+}

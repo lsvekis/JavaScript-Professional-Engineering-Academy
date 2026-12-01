@@ -1,0 +1,339 @@
+{
+  "number": 2,
+  "openingQuestion": "If you give a computer five instructions, in what order does it carry them out?",
+  "objective": "Write a short program of several statements, predict the order of its output, and combine strings, numbers and a stored value to produce a result.",
+  "prerequisites": [
+    "lesson-001"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "javascript-basics",
+    "values"
+  ],
+  "starter": {
+    "code": "console.log(\"Step 1: boil water\");\nconsole.log(\"Step 2: add tea\");\nconsole.log(\"Step 3: enjoy\");\n",
+    "note": "Run it, then swap two lines and run it again. The output follows the order of the lines."
+  },
+  "beginner": [
+    "A **program** is a list of instructions. JavaScript carries them out from the top of the file to the bottom, one at a time, unless you tell it otherwise (you will learn how in later lessons).",
+    "Text in quotes is called a **string**. A number without quotes is a **number**. The two behave differently: `2 + 3` adds to 5, but `\"2\" + \"3\"` joins the text into `23`.",
+    "You can give a value a name so you can use it again. `let score = 10;` creates a box called score holding 10. Later you can put a new value in the box: `score = score + 5;`. Lesson 6 explores this in depth.",
+    "Programs fail in two main ways: the computer cannot read them (a typo in the grammar), or it reads them but they do the wrong thing. Testing small steps often makes both easy to spot."
+  ],
+  "professional": [
+    "A script is parsed completely before execution begins, so a syntax error anywhere prevents every statement from running. After parsing, statements run sequentially and synchronously in source order.",
+    "The `+` operator is overloaded: after converting both operands to primitives, if either is a string it performs string concatenation, otherwise numeric addition. This is a common source of bugs when values come from user input, which is always text.",
+    "`let` and `const` create block-scoped bindings. `const` prevents reassignment of the binding (not mutation of an object it refers to). Prefer `const` and use `let` only for values that change.",
+    "The academy wraps your code in an async function running in strict mode, so top-level `await` works in later lessons. For the code in this level the behaviour matches an ordinary strict-mode script."
+  ],
+  "definitions": [
+    {
+      "term": "Program",
+      "definition": "A sequence of instructions that a computer carries out."
+    },
+    {
+      "term": "String",
+      "definition": "A piece of text in quotes, such as \"Hello\"."
+    },
+    {
+      "term": "Number",
+      "definition": "A numeric value such as 42 or 4.5, written without quotes."
+    },
+    {
+      "term": "Concatenation",
+      "definition": "Joining strings together, for example \"Java\" + \"Script\" gives \"JavaScript\"."
+    },
+    {
+      "term": "Variable",
+      "definition": "A named box that stores a value so you can use or change it later."
+    }
+  ],
+  "visual": {
+    "object": "object-001",
+    "title": "Variable value explorer",
+    "caption": "Step through a short program and watch each named value change."
+  },
+  "prediction": {
+    "code": "let total = 5;\nconsole.log(total);\ntotal = total + 10;\nconsole.log(total);\nconsole.log(\"total\");\n",
+    "question": "What are the three lines of output?",
+    "options": [
+      "5, 15, 15",
+      "5, 15, total",
+      "5, 5, total",
+      "15, 15, total"
+    ],
+    "answer": 1,
+    "explanation": "The first log runs before the change, so it prints 5. After `total = total + 10` it prints 15. The last line prints the string \"total\", not the variable."
+  },
+  "debugging": "debug-002",
+  "scenario": {
+    "title": "Reading a price from a form",
+    "text": "Values typed into web forms always arrive as strings, even when they look like numbers. A checkout that adds a typed price to shipping with + will join the text instead of adding. Converting with Number() before calculating is a habit professional developers rely on, and the Shopping Cart project's validation stage builds on it.",
+    "code": "const typedPrice = \"25\";\nconsole.log(typedPrice + 5);\nconsole.log(Number(typedPrice) + 5);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-002-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "code": "console.log(\"5\" + \"5\");",
+      "options": [
+        "10",
+        "55",
+        "\"5\" + \"5\"",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "10 would need numbers without quotes.",
+        "Correct: both are strings, so + joins them.",
+        "The expression is evaluated; console.log prints the result.",
+        "Joining strings is allowed."
+      ]
+    },
+    {
+      "id": "q-002-2",
+      "typeLabel": "Predict the output",
+      "question": "What is the last line printed?",
+      "code": "let points = 2;\npoints = points * 3;\npoints = points + 1;\nconsole.log(points);",
+      "options": [
+        "2",
+        "6",
+        "7",
+        "9"
+      ],
+      "answer": 2,
+      "explanations": [
+        "points changes after it is created.",
+        "That is the value after the second line, but there is one more change.",
+        "Correct: 2, then 6, then 7.",
+        "Multiplication happens before the + 1 line, not after."
+      ]
+    },
+    {
+      "id": "q-002-3",
+      "typeLabel": "Concept",
+      "question": "In what order do the statements of a simple program run?",
+      "options": [
+        "Alphabetical order",
+        "Top to bottom, one after another",
+        "All at the same time",
+        "Bottom to top"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Order has nothing to do with the alphabet.",
+        "Correct: sequential execution in source order.",
+        "Statements in a simple program run one at a time.",
+        "Execution starts at the top."
+      ]
+    },
+    {
+      "id": "q-002-4",
+      "typeLabel": "Identify the bug",
+      "question": "This should print Hello, Sam! but prints Hello,Sam!. What is wrong?",
+      "code": "const name = \"Sam\";\nconsole.log(\"Hello,\" + name + \"!\");",
+      "options": [
+        "name should be in quotes",
+        "The string \"Hello,\" needs a space at the end",
+        "+ cannot join strings",
+        "console.log needs commas instead"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Quoting name would print the word name.",
+        "Correct: + joins text exactly, so the space must be inside a string.",
+        "+ joins strings; that part works.",
+        "Commas would add a space, but the real cause is the missing space in the string."
+      ]
+    },
+    {
+      "id": "q-002-5",
+      "typeLabel": "Select the correct implementation",
+      "question": "Which line prints Total: 30 using the values a = 10 and b = 20?",
+      "options": [
+        "console.log(\"Total: a + b\");",
+        "console.log(\"Total:\", a + b);",
+        "console.log(\"Total:\" + a + b);",
+        "console.log(Total: a + b);"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Everything is inside quotes, so it prints the text a + b.",
+        "Correct: the sum is calculated, and the comma adds a space.",
+        "This prints Total:1020: the string is joined with 10, then with 20.",
+        "Total: without quotes is not valid here."
+      ]
+    },
+    {
+      "id": "q-002-6",
+      "typeLabel": "Explain the code",
+      "question": "What does `score = score + 5;` do?",
+      "options": [
+        "Checks whether score equals score + 5",
+        "Reads score, adds 5, and stores the result back in score",
+        "Creates a second variable named score",
+        "Prints score + 5"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A single = assigns; it does not compare.",
+        "Correct: the right side is worked out first, then stored.",
+        "Without let or const no new variable is created.",
+        "Nothing is printed without console.log."
+      ]
+    }
+  ],
+  "summary": [
+    "Programs run top to bottom, one statement at a time.",
+    "+ adds numbers but joins strings; quotes change the meaning.",
+    "let creates a value that can change; const creates one that cannot be reassigned.",
+    "Build programs in small steps and run often."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-003",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Strings versus numbers",
+      "prompt": "Context: I am learning that + behaves differently for strings and numbers.\nTask: Explain why \"2\" + 3 gives \"23\" while 2 + 3 gives 5.\nConstraints: Use at most four short code lines. Avoid the words coercion and primitive unless you define them.\nExpected behaviour: I can predict the result of + for any mix of strings and numbers.\nTesting: Give me four mixed examples to predict, with answers at the end."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Sequence drill",
+      "prompt": "Context: I know that statements run top to bottom.\nTask: Write a six-line program using let, reassignment and console.log, and ask me to predict the full output.\nConstraints: Only numbers, strings, let, const, + and *. Do not reveal the answer until I reply.\nExpected behaviour: The output has four lines.\nTesting: Show the correct output and trace each line after I answer."
+    },
+    {
+      "category": "Guided learning",
+      "title": "Build a greeting program",
+      "prompt": "Context: I can use console.log and const.\nTask: Guide me to write a program that prints a three-line greeting using two constants.\nConstraints: Give one instruction at a time and wait for my code. Point out mistakes with questions, not corrections.\nExpected behaviour: My program prints three greeting lines built with +.\nTesting: Ask me to run my code and paste the output after each step."
+    },
+    {
+      "category": "Testing",
+      "title": "Check my output",
+      "prompt": "Context: I wrote a program that should print `7 minutes = 420 seconds`.\nTask: List what could make my output differ slightly from the expected text.\nConstraints: Focus on spaces, capitals and quotes. Do not rewrite my code.\nExpected behaviour: I can check my own output character by character.\nTesting: Give me a checklist I can tick off."
+    },
+    {
+      "category": "Refactoring",
+      "title": "Replace repeated numbers",
+      "prompt": "Context: My program repeats the number 60 and the number 7 in several places.\nTask: Show me how storing them in named constants makes the program easier to change.\nConstraints: Keep my program's output identical. Explain each change in one sentence.\nExpected behaviour: Changing one constant updates every result.\nTesting: Show the output before and after to prove it is unchanged."
+    }
+  ],
+  "id": "lesson-002",
+  "title": "Your first JavaScript program",
+  "slug": "lesson-002-first-javascript-program",
+  "module": "M01",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Order matters",
+      "explanation": "Statements run from top to bottom, so the output appears in the same order as the lines.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3",
+        "2",
+        "1",
+        "Liftoff!"
+      ],
+      "mistakes": [
+        "Thinking JavaScript sorts or rearranges output. It prints in execution order."
+      ],
+      "challenge": "Move the Liftoff! line to the top and predict the new output.",
+      "concepts": [
+        "sequence"
+      ],
+      "difficulty": "beginner",
+      "feature": "statements",
+      "appType": "console program",
+      "id": "ex-002-01",
+      "files": {
+        "js": "examples/ex-002-01-order-matters.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Strings and numbers with +",
+      "explanation": "With two numbers, + adds. If either side is a string, + joins text instead.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "5",
+        "23",
+        "Score: 10"
+      ],
+      "mistakes": [
+        "Expecting \"2\" + \"3\" to be 5. Quotes make them text, so they are joined."
+      ],
+      "challenge": "What does `\"2\" + 3` print? Predict, then add it and run.",
+      "concepts": [
+        "string",
+        "number",
+        "concatenation"
+      ],
+      "difficulty": "beginner",
+      "feature": "+ operator",
+      "appType": "console program",
+      "id": "ex-002-02",
+      "files": {
+        "js": "examples/ex-002-02-strings-and-numbers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Remember a value",
+      "explanation": "`let` creates a named value that can change. The right-hand side is worked out first, then stored.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Starting score: 10",
+        "After a bonus: 15"
+      ],
+      "mistakes": [
+        "Writing `let score` twice. Declare once, then assign with `score = ...`."
+      ],
+      "challenge": "Add a penalty line that subtracts 3 and prints the result.",
+      "concepts": [
+        "let",
+        "assignment"
+      ],
+      "difficulty": "beginner",
+      "feature": "let",
+      "appType": "game score",
+      "id": "ex-002-03",
+      "files": {
+        "js": "examples/ex-002-03-remember-a-value.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A tiny greeting program",
+      "explanation": "Constants hold values that do not change. Strings and numbers combine with + to build sentences.",
+      "sampleInput": "name = Ada",
+      "expectedOutput": [
+        "Hello, Ada!",
+        "Welcome to JavaScript.",
+        "Ada has 3 lessons left today."
+      ],
+      "mistakes": [
+        "Forgetting spaces inside the strings, which produces Hello,Ada!"
+      ],
+      "challenge": "Change name to your own name and add a fourth line of your choice.",
+      "concepts": [
+        "const",
+        "concatenation"
+      ],
+      "difficulty": "beginner",
+      "feature": "const",
+      "appType": "console program",
+      "id": "ex-002-04",
+      "files": {
+        "js": "examples/ex-002-04-greeting-program.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-002-a",
+    "exercise-002-b",
+    "exercise-002-c"
+  ]
+}

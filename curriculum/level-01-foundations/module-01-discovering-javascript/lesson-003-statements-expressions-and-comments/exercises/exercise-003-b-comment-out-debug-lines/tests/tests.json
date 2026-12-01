@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-003-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only the customer lines print",
+      "kind": "output",
+      "expect": [
+        "Order received",
+        "Order total: 75"
+      ]
+    },
+    {
+      "name": "The DEBUG lines are kept as comments",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/DEBUG/g) || []).length === 2 && /\\/\\/|\\/\\*/.test(__jspa.source)",
+      "expectText": "Both DEBUG lines are still in the file, commented out",
+      "explain": "Comment the lines out instead of deleting them."
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "project-18",
+  "title": "Sales Data Processing Engine",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Parse a CSV sales export, total revenue by any column, rank the results and measure month-over-month growth.",
+  "problem": "A sales manager exports a CSV file every month and pastes it into a spreadsheet to build the same summaries by hand. They want a tool that reads the CSV text, totals revenue by region, rep or product, ranks the totals and shows how revenue changed from month to month.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Parse CSV text with a header row into objects, converting units and unitPrice to numbers and skipping blank lines.",
+    "Calculate each row's revenue (units × unit price, rounded to cents).",
+    "List the distinct values of a column.",
+    "Total revenue by any column and rank the totals.",
+    "Total revenue by month and calculate the percentage change from the previous month.",
+    "Report rows that cannot be read."
+  ],
+  "userStories": [
+    "As a manager, I want revenue by region in one click.",
+    "As a manager, I want to paste next month's export and get the same report.",
+    "As a manager, I want to know whether sales are growing."
+  ],
+  "acceptance": [
+    "Total revenue is $466.41 from 8 rows.",
+    "By region: North $196.44, East $156.00, South $113.97.",
+    "August grew 12.8% and September 14.3%."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "A fictional CSV export as text. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "sales.js",
+        "role": "CSV parsing, revenue, grouping, ranking and growth. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Textarea, group-by control and report tables. Provided."
+      }
+    ],
+    "flow": "CSV text → parseCsv → rows → revenue / uniqueValues / sumBy(key) → ranked; monthlyRevenue → growth → render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "parse",
+      "title": "Parse the export",
+      "lessons": [
+        "lesson-007",
+        "lesson-041",
+        "lesson-037"
+      ],
+      "goal": "Turn CSV text into objects and calculate revenue.",
+      "concepts": [
+        "split and trim",
+        "array destructuring",
+        "Object.fromEntries",
+        "Number"
+      ],
+      "steps": [
+        "Discover the problem: the same report built by hand every month.",
+        "Implement parseCsv: header row, objects per line, numbers converted, bad lines reported.",
+        "Implement revenue and totalRevenue.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "sales.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-parse",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "group-and-rank",
+      "title": "Group and rank",
+      "lessons": [
+        "lesson-045",
+        "lesson-034",
+        "lesson-028"
+      ],
+      "goal": "Total revenue by any column and rank it.",
+      "concepts": [
+        "Set",
+        "Map",
+        "Object.entries",
+        "sorting"
+      ],
+      "steps": [
+        "Implement uniqueValues with a Set.",
+        "Implement sumBy with a Map.",
+        "Implement ranked.",
+        "Press Run App and switch the grouping."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "sales.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-group-and-rank",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "growth",
+      "title": "Month over month",
+      "lessons": [
+        "lesson-035",
+        "lesson-032",
+        "lesson-044"
+      ],
+      "goal": "Measure how revenue changes each month.",
+      "concepts": [
+        "pipelines",
+        "map with index",
+        "null for missing values",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement monthlyRevenue by reusing sumBy.",
+        "Implement growth with the previous month.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "sales.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-growth",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "sales.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "sales.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "sales.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/sales.test.js"
+  },
+  "sampleData": [
+    "sample-data/report.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Every unit count is text such as '10'.",
+      "fix": "CSV values are strings: convert units and unitPrice with Number."
+    },
+    {
+      "problem": "A blank last line becomes an empty row.",
+      "fix": "Filter out empty lines after trimming."
+    },
+    {
+      "problem": "Months come out in the wrong order.",
+      "fix": "Sort the month keys; ISO dates sort correctly as text."
+    }
+  ],
+  "extensions": [
+    "Support quoted values that contain commas.",
+    "Group by two columns, such as region and product.",
+    "Export the grouped table as CSV text."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Sales Data Processing Engine. Task: explain how Object.fromEntries turns a header row and a line into an object. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Sales Data Processing Engine passes the visible tests. Task: check my parseCsv for lines it reads wrongly. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Sales Data Processing Engine. Task: help me plan this extension: group by two columns at once. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#group').value = 'product'; document.querySelector('#group').dispatchEvent(new Event('change'));"
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-054-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 3",
+      "kind": "output",
+      "expect": [
+        "3"
+      ]
+    },
+    {
+      "name": "Eggs is last",
+      "kind": "value",
+      "expr": "document.querySelector(\"#list\").lastElementChild.textContent",
+      "expect": "Eggs"
+    }
+  ]
+}

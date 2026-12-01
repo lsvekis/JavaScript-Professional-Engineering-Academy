@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-053-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints both scores",
+      "kind": "output",
+      "expect": [
+        "Ada: 90 pts",
+        "<b>Eve</b>: 75 pts"
+      ]
+    },
+    {
+      "name": "No HTML was created",
+      "kind": "value",
+      "expr": "document.querySelectorAll(\"#board b\").length",
+      "expect": 0
+    },
+    {
+      "name": "Two list items",
+      "kind": "value",
+      "expr": "document.querySelectorAll(\"#board li\").length",
+      "expect": 2
+    }
+  ]
+}

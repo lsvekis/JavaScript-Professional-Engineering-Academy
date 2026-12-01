@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Accessible form submission",
+  "objective": "Combine validation, messages, focus and a live status.",
+  "env": "dom",
+  "html": "<form id=\"f\" novalidate>\n  <label for=\"n\">Name</label> <input id=\"n\" name=\"name\" required>\n  <p id=\"n-error\"></p>\n  <label for=\"m\">Email</label> <input id=\"m\" name=\"email\" type=\"email\" required>\n  <p id=\"m-error\"></p>\n  <button>Join</button>\n</form>\n<p id=\"status\" role=\"status\"></p>\n",
+  "instructions": [
+    "On submit, call preventDefault and check each named field with its `validity`.",
+    "Write `Required`, `Invalid` or `\"\"` into the field's `<id>-error` element, set or remove `aria-invalid`, focus the first invalid field, and set `#status` to `N error(s)` or `Thanks!`.",
+    "Fill only the name with `Ana`, submit, log the status text and the focused element's id, then press **Run Tests**."
+  ],
+  "sampleInput": "name Ana, email empty",
+  "expectedOutput": "1 error(s) m",
+  "hints": [
+    "[...form.elements].filter((el) => el.name)",
+    "el.validity.valueMissing ? \"Required\" : el.validity.valid ? \"\" : \"Invalid\"",
+    "document.activeElement.id"
+  ],
+  "id": "exercise-065-c",
+  "dir": "exercises/exercise-065-c-accessible-submit"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Event booking model",
+  "objective": "Design entities, factories and derived values for a small domain.",
+  "instructions": [
+    "Write `addEvent(title, capacity)` and `book(eventId, name, seats)` factories that push records with ids `e1, e2…` and `k1, k2…`.",
+    "`book` throws `Not enough seats` when seats would exceed capacity; `seatsLeft(eventId)` is derived from bookings.",
+    "Add \"Workshop\" (capacity 10); book Ada for 4 and Linus for 5; print `seatsLeft(\"e1\")` (1).",
+    "Then try booking 2 more for Grace inside try/catch and print the error message.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one event, three bookings",
+  "expectedOutput": "1\nNot enough seats",
+  "hints": [
+    "Keep counters for each id prefix.",
+    "seatsLeft = capacity minus the sum of seats of bookings with that eventId.",
+    "if (seats > seatsLeft(eventId)) throw new Error(\"Not enough seats\");"
+  ],
+  "id": "exercise-040-c",
+  "dir": "exercises/exercise-040-c-event-model"
+}

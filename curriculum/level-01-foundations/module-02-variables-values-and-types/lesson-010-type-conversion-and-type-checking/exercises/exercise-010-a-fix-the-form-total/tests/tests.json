@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-010-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Tickets: 5",
+      "kind": "output",
+      "expect": [
+        "Tickets: 5"
+      ]
+    },
+    {
+      "name": "tickets is the number 5",
+      "kind": "value",
+      "expr": "tickets",
+      "expect": 5
+    },
+    {
+      "name": "Inputs stay strings",
+      "kind": "value",
+      "expr": "[typeof adults, typeof children]",
+      "expect": [
+        "string",
+        "string"
+      ]
+    }
+  ]
+}

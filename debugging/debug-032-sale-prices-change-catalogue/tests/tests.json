@@ -1,0 +1,20 @@
+{
+  "investigation": "debug-032",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prices stay separate",
+      "kind": "output",
+      "expect": [
+        "Sale: 10",
+        "Normal: 20"
+      ]
+    },
+    {
+      "name": "catalogue unchanged",
+      "kind": "value",
+      "expr": "catalogue[0].price",
+      "expect": 20
+    }
+  ]
+}

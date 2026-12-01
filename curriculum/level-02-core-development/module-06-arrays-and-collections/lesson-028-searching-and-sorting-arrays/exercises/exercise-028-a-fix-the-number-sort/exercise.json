@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the number sort",
+  "objective": "Add a compare function for numbers.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Fastest first: 9, 15, 45, 120",
+      "Fastest first: 120, 15, 45, 9",
+      "Fastest first: 120, 45, 15, 9",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "As text, \"120\" < \"15\" < \"45\" < \"9\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add a compare function so the times sort from smallest to largest.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[120, 15, 9, 45]",
+  "expectedOutput": "Fastest first: 9, 15, 45, 120",
+  "hints": [
+    "Default sort compares strings.",
+    "Pass a function that returns a - b.",
+    "times.sort((a, b) => a - b);"
+  ],
+  "id": "exercise-028-a",
+  "dir": "exercises/exercise-028-a-fix-the-number-sort"
+}

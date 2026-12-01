@@ -1,0 +1,30 @@
+{
+  "exercise": "exercise-073-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Eggs 1 items",
+      "kind": "output",
+      "expect": [
+        "Eggs 1 items"
+      ]
+    },
+    {
+      "name": "Reducer is pure",
+      "kind": "value",
+      "expr": "(() => { const s = { items: [\"a\"] }; const t = reducer(s, { type: \"add\", text: \"b\" }); return [s.items.length, t.items.length]; })()",
+      "expect": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Store state matches",
+      "kind": "value",
+      "expr": "store.get().items",
+      "expect": [
+        "Eggs"
+      ]
+    }
+  ]
+}

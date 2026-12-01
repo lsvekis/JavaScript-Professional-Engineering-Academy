@@ -1,0 +1,222 @@
+{
+  "id": "project-02",
+  "title": "Temperature Conversion Studio",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Convert between Celsius, Fahrenheit and Kelvin, describe how a temperature feels and print a conversion table.",
+  "problem": "A weather hobbyist reads forecasts from different countries and wants one tool that converts between Celsius, Fahrenheit and Kelvin, says in words how warm it is, and prints a quick reference table. Impossible readings such as text or values below absolute zero must be rejected.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Convert Celsius to Fahrenheit and Kelvin, and back.",
+    "Convert between any two of the three units through one convert function.",
+    "Round results to two decimal places.",
+    "Describe a temperature as Freezing, Cold, Mild, Warm or Hot.",
+    "Reject empty or non-numeric input and temperatures below absolute zero (−273.15 °C).",
+    "Print a Celsius-to-Fahrenheit table for a start, end and step."
+  ],
+  "userStories": [
+    "As a traveller, I want to type 30 °C and see it in °F so I know what to pack.",
+    "As a hobbyist, I want a table from −10 °C to 40 °C so I can learn the common values.",
+    "As a developer, I want the conversions covered by tests so I can add units safely."
+  ],
+  "acceptance": [
+    "100 °C converts to 212 °F.",
+    "−40 °F converts to −40 °C.",
+    "Typing 'warm' shows 'Enter a number.' next to the value.",
+    "−300 °C shows 'That is below absolute zero.'",
+    "A table from 0 to 20 in steps of 10 shows three lines, starting '0 °C = 32 °F'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Conversion form, result, description and table form."
+      },
+      {
+        "name": "Logic",
+        "file": "convert.js",
+        "role": "Pure functions for conversions, descriptions, validation and the table. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Reads the forms, calls convert.js and shows the results. Provided."
+      }
+    ],
+    "flow": "Submit → parseTemperature(text, unit) → error? show it : convert(value, from, to) → roundTo → describeTemperature → display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "core-conversions",
+      "title": "Core conversions",
+      "lessons": [
+        "lesson-008",
+        "lesson-021",
+        "lesson-023"
+      ],
+      "goal": "Write the four formulas between Celsius, Fahrenheit and Kelvin.",
+      "concepts": [
+        "arithmetic",
+        "functions",
+        "return values"
+      ],
+      "steps": [
+        "Discover the problem: forecasts arrive in different units.",
+        "Explore the finished app with Explore finished stage, then load the starter.",
+        "Implement celsiusToFahrenheit, fahrenheitToCelsius, celsiusToKelvin and kelvinToCelsius in convert.js.",
+        "Run the tests. Check that −40 is the same in both scales."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-core-conversions",
+      "starterFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "convert-and-describe",
+      "title": "Convert and describe",
+      "lessons": [
+        "lesson-013",
+        "lesson-014",
+        "lesson-025"
+      ],
+      "goal": "Convert between any two units through Celsius and describe how a temperature feels.",
+      "concepts": [
+        "switch",
+        "if/else chains",
+        "combining functions"
+      ],
+      "steps": [
+        "Implement convert(value, from, to): first to Celsius, then to the target unit, rounded with roundTo.",
+        "Implement unitSymbol and describeTemperature.",
+        "Test the boundaries: 0, 10, 20 and 30 °C.",
+        "Press Run App and try a conversion: the page uses your functions."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-convert-and-describe",
+      "starterFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "validate-and-table",
+      "title": "Validate and table",
+      "lessons": [
+        "lesson-010",
+        "lesson-016",
+        "lesson-012"
+      ],
+      "goal": "Reject impossible input and print a conversion table with a loop.",
+      "concepts": [
+        "type conversion",
+        "validation",
+        "for loops",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement parseTemperature: empty, non-numeric and below absolute zero are errors.",
+        "Implement conversionTable with a for loop; guard against a step of 0.",
+        "Run the logic tests, then the acceptance tests against the page.",
+        "Extend: try one of the extension challenges and add a test for it."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-validate-and-table",
+      "starterFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "convert.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "convert.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "convert.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/convert.test.js"
+  },
+  "sampleData": [
+    "sample-data/conversions.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The result shows NaN.",
+      "fix": "A function returned undefined, or a unit letter did not match. Run the logic tests to see which function fails."
+    },
+    {
+      "problem": "The page freezes when I show the table.",
+      "fix": "The loop never ends when step is 0 or negative. Return \"\" before the loop when step is not greater than 0."
+    },
+    {
+      "problem": "98.6 °F shows 36.99999.",
+      "fix": "Round the final result with roundTo(result, 2) inside convert."
+    }
+  ],
+  "extensions": [
+    "Add the Rankine scale (°R = (°C + 273.15) × 9/5) to convert and unitSymbol, with tests.",
+    "Let the table use any unit pair, not only °C → °F.",
+    "Show a warning when a body temperature in °C is above 38."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Temperature Conversion Studio. Task: explain why converting through Celsius means I need only four formulas for three units. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Temperature Conversion Studio passes the visible tests. Task: check my describeTemperature boundaries and my absolute-zero rule in every unit. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Temperature Conversion Studio. Task: help me plan this extension: add the Rankine scale. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const f = document.querySelector('#convert-form'); f.value.value = '30'; f.requestSubmit(); document.querySelector('#table-form').requestSubmit();"
+}

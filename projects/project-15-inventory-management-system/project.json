@@ -1,0 +1,231 @@
+{
+  "id": "project-15",
+  "title": "Inventory Management System",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Track stock levels: adjust quantities safely, value the inventory, flag low stock, build a reorder list and receive shipments.",
+  "problem": "A small tea shop counts stock by hand. The owner wants to record sales and deliveries, never go below zero, see which items need reordering and what the stock is worth. Every change must produce a new snapshot so history can be kept.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Find an item by SKU.",
+    "Adjust an item's quantity, refusing changes that would go below zero or name an unknown SKU.",
+    "Value the stock (quantity × cost), rounded to cents.",
+    "List items at or below their reorder level and build a reorder list.",
+    "Receive a shipment of several SKUs at once.",
+    "Never change the existing array or item objects."
+  ],
+  "userStories": [
+    "As the owner, I want to record selling 3 mugs.",
+    "As the owner, I want a list of what to reorder and how many.",
+    "As a developer, I want every change to return a new snapshot."
+  ],
+  "acceptance": [
+    "Stock value is $352.00.",
+    "Black tea and the glass teapot are low and appear on the reorder list.",
+    "Selling 5 teapots is refused with 'Only 2 in stock.'",
+    "Receiving 30 black tea and 6 teapots clears the reorder list."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional stock. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "inventory.js",
+        "role": "Find, adjust, value, low stock, reorder list, shipments. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Keeps the current snapshot and renders it. Provided."
+      }
+    ],
+    "flow": "Adjust form → adjustStock(items, sku, delta) → ok? new snapshot : error → render; Receive → receiveShipment → render; lowStock → reorderList"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "find-and-adjust",
+      "title": "Find and adjust",
+      "lessons": [
+        "lesson-028",
+        "lesson-039",
+        "lesson-042"
+      ],
+      "goal": "Change stock without mutating anything.",
+      "concepts": [
+        "find",
+        "map with a replaced item",
+        "spread copies",
+        "result objects"
+      ],
+      "steps": [
+        "Discover the problem: stock changes must be safe and traceable.",
+        "Implement findItem.",
+        "Implement adjustStock returning { ok, items } or { ok, error }.",
+        "Run the tests, including the hidden one about reusing unchanged items."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "inventory.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-find-and-adjust",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "value-and-reorder",
+      "title": "Value and reorder",
+      "lessons": [
+        "lesson-034",
+        "lesson-033",
+        "lesson-041"
+      ],
+      "goal": "Value the stock and build the reorder list.",
+      "concepts": [
+        "reduce",
+        "filter",
+        "destructuring in map"
+      ],
+      "steps": [
+        "Implement stockValue.",
+        "Implement lowStock and reorderList.",
+        "Press Run App and check the table."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "inventory.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-value-and-reorder",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "shipments",
+      "title": "Shipments and validation",
+      "lessons": [
+        "lesson-029",
+        "lesson-040",
+        "lesson-046"
+      ],
+      "goal": "Receive several lines at once, all or nothing.",
+      "concepts": [
+        "loops over objects",
+        "early return",
+        "validation",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement receiveShipment by reusing adjustStock.",
+        "Implement parseDelta.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "inventory.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-shipments",
+      "starterFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "data.js",
+        "index.html",
+        "inventory.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "inventory.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "data.js",
+      "index.html",
+      "inventory.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/inventory.test.js"
+  },
+  "sampleData": [
+    "sample-data/shipment.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Undo is impossible because the old snapshot changed too.",
+      "fix": "adjustStock must copy the item ({ ...i, qty }) instead of setting i.qty."
+    },
+    {
+      "problem": "A shipment with a bad SKU half-applies.",
+      "fix": "Work on a local current variable and only return it if every line succeeds."
+    },
+    {
+      "problem": "The stock value has many decimals.",
+      "fix": "Round to cents."
+    }
+  ],
+  "extensions": [
+    "Keep a history array of snapshots and add an Undo button.",
+    "Add a supplier to each item and group the reorder list by supplier.",
+    "Show the value of each item as a percentage of the total."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Inventory Management System. Task: explain why returning a new snapshot makes undo possible. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Inventory Management System passes the visible tests. Task: check adjustStock and receiveShipment for partial updates or mutation. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Inventory Management System. Task: help me plan this extension: add undo with a history of snapshots. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ]
+}

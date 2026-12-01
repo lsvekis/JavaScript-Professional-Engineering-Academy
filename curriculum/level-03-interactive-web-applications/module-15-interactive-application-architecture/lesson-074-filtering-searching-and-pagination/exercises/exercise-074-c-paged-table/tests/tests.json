@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-074-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the status",
+      "kind": "output",
+      "expect": [
+        "Page 2 of 3 (7 results)"
+      ]
+    },
+    {
+      "name": "No results",
+      "kind": "value",
+      "expr": "(document.querySelector(\"#q\").value = \"zz\", document.querySelector(\"#q\").dispatchEvent(new Event(\"input\")), [document.querySelector(\"#status\").textContent, document.querySelector(\"#next\").disabled])",
+      "expect": [
+        "Page 1 of 1 (0 results)",
+        true
+      ]
+    }
+  ]
+}

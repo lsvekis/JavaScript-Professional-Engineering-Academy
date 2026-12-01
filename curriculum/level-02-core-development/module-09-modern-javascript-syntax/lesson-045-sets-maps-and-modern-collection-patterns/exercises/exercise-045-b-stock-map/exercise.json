@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Stock levels with a Map",
+  "objective": "Set, update and read Map entries.",
+  "instructions": [
+    "Reduce apple by 2, add plum with 10, delete pear.",
+    "Expected: `Map(2) {\"apple\" => 3, \"plum\" => 10}`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two products",
+  "expectedOutput": "Map(2) {\"apple\" => 3, \"plum\" => 10}",
+  "hints": [
+    "Read with get, write with set.",
+    "stock.set(\"apple\", stock.get(\"apple\") - 2)",
+    "stock.delete(\"pear\")"
+  ],
+  "id": "exercise-045-b",
+  "dir": "exercises/exercise-045-b-stock-map"
+}

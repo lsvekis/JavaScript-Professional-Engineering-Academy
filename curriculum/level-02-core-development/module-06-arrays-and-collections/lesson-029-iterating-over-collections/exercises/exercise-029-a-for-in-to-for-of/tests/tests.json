@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-029-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Total: 20",
+      "kind": "output",
+      "expect": [
+        "Total: 20"
+      ]
+    },
+    {
+      "name": "Uses for...of",
+      "kind": "check",
+      "code": "return /for\\s*\\(\\s*const\\s+\\w+\\s+of\\s/.test(__jspa.source)",
+      "expectText": "for (const \u2026 of \u2026)"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the unique count",
+  "objective": "Read a Set's size correctly.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Unique: 2",
+      "Unique: 3",
+      "Unique: undefined",
+      "An error"
+    ],
+    "answer": 2,
+    "explanation": "Sets have size, not length."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make it print `Unique: 2`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three emails",
+  "expectedOutput": "Unique: 2",
+  "hints": [
+    "Does a Set have a length property?",
+    "Sets count with size.",
+    "unique.size"
+  ],
+  "id": "exercise-045-a",
+  "dir": "exercises/exercise-045-a-fix-unique-count"
+}

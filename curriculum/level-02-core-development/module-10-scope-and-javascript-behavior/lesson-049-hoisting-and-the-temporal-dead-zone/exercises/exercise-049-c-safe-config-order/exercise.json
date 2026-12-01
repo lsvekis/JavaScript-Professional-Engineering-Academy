@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Safe initialisation order",
+  "objective": "Structure code so nothing is used in its TDZ.",
+  "instructions": [
+    "Declare `const DEFAULTS = { currency: \"GBP\", decimals: 2 }`.",
+    "Write a function declaration `formatMoney(amount, options = DEFAULTS)` that returns e.g. `\"12.50 GBP\"` using options.decimals and options.currency.",
+    "Declare constants and functions before the code that calls them. Print `formatMoney(12.5)` and `formatMoney(3, { currency: \"JPY\", decimals: 0 })`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two amounts",
+  "expectedOutput": "12.50 GBP\n3 JPY",
+  "hints": [
+    "Default parameters are evaluated at call time, after DEFAULTS exists.",
+    "amount.toFixed(options.decimals)",
+    "Put the console.log lines at the bottom."
+  ],
+  "id": "exercise-049-c",
+  "dir": "exercises/exercise-049-c-safe-config-order"
+}

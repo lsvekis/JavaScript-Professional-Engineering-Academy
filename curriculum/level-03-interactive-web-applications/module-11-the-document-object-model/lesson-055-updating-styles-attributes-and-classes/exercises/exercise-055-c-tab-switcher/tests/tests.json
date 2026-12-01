@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-055-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the visible panel",
+      "kind": "output",
+      "expect": [
+        "Delivery text"
+      ]
+    },
+    {
+      "name": "ARIA in sync",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\".tab\")].map((t) => t.getAttribute(\"aria-selected\"))",
+      "expect": [
+        "false",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "Switch back to the first tab",
+      "kind": "value",
+      "expr": "(setTab(0), [document.querySelectorAll(\".tab.active\").length, document.querySelectorAll(\".panel[hidden]\").length])",
+      "expect": [
+        1,
+        2
+      ]
+    }
+  ]
+}

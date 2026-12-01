@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-008-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Each pays: 33.34",
+      "kind": "output",
+      "expect": [
+        "Each pays: 33.34"
+      ]
+    },
+    {
+      "name": "share is 33.34",
+      "kind": "value",
+      "expr": "share",
+      "expect": 33.34
+    },
+    {
+      "name": "Uses Math.ceil",
+      "kind": "check",
+      "code": "return /Math\\.ceil\\(/.test(__jspa.source)",
+      "expectText": "Math.ceil is used"
+    }
+  ]
+}

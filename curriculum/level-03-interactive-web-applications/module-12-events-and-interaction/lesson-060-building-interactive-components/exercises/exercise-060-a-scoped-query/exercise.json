@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Keep components separate",
+  "objective": "Query inside the component's root.",
+  "env": "dom",
+  "html": "<div class=\"like\" id=\"post-1\"><button type=\"button\">Like</button> <span>0</span></div>\n<div class=\"like\" id=\"post-2\"><button type=\"button\">Like</button> <span>0</span></div>\n",
+  "prediction": {
+    "question": "What does the starter print after liking post 2?",
+    "options": [
+      "0 1",
+      "1 0",
+      "1 1",
+      "0 0"
+    ],
+    "answer": 1,
+    "explanation": "document.querySelector(\"span\") always finds post 1's span, so post 1 shows the count."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make each component update only its own span.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "like post 2",
+  "expectedOutput": "0 1",
+  "hints": [
+    "document.querySelector searches the whole page.",
+    "Search from root instead.",
+    "root.querySelector(\"span\").textContent = likes;"
+  ],
+  "id": "exercise-060-a",
+  "dir": "exercises/exercise-060-a-scoped-query"
+}

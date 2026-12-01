@@ -1,0 +1,155 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: 1 mi → km",
+      "kind": "check",
+      "code": "document.querySelector('#unit-form').requestSubmit(); return document.querySelector('#result').textContent === '1 mi = 1.6093 km'",
+      "expectText": "'1 mi = 1.6093 km'"
+    },
+    {
+      "name": "Acceptance: 8 oz → g",
+      "kind": "check",
+      "code": "document.querySelector('#amount').value = '8'; document.querySelector('#from').value = 'oz'; document.querySelector('#to').value = 'g'; document.querySelector('#unit-form').requestSubmit(); return document.querySelector('#result').textContent === '8 oz = 226.7962 g'",
+      "expectText": "'8 oz = 226.7962 g'"
+    },
+    {
+      "name": "Acceptance: kg → km is refused",
+      "kind": "check",
+      "code": "document.querySelector('#from').value = 'kg'; document.querySelector('#to').value = 'km'; document.querySelector('#unit-form').requestSubmit(); return document.querySelector('#result').textContent === 'These units measure different things.'",
+      "expectText": "refusal message"
+    },
+    {
+      "name": "Acceptance: the quick box reads '5 km'",
+      "kind": "check",
+      "code": "document.querySelector('#quick-form').requestSubmit(); return document.querySelector('#result').textContent === '5 km = 3.1069 mi'",
+      "expectText": "'5 km = 3.1069 mi'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Metric length factors",
+      "kind": "value",
+      "expr": "[metresPer('mm'), metresPer('cm'), metresPer('m'), metresPer('km')]",
+      "expect": [
+        0.001,
+        0.01,
+        1,
+        1000
+      ]
+    },
+    {
+      "name": "Imperial length factors",
+      "kind": "value",
+      "expr": "[metresPer('in'), metresPer('ft'), metresPer('mi')]",
+      "expect": [
+        0.0254,
+        0.3048,
+        1609.344
+      ]
+    },
+    {
+      "name": "Weight factors",
+      "kind": "value",
+      "expr": "[kilogramsPer('g'), kilogramsPer('kg'), kilogramsPer('lb')]",
+      "expect": [
+        0.001,
+        1,
+        0.45359237
+      ]
+    },
+    {
+      "name": "Unknown units are 0",
+      "kind": "value",
+      "expr": "[metresPer('kg'), kilogramsPer('km'), metresPer('')]",
+      "expect": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Categories",
+      "kind": "value",
+      "expr": "[category('ft'), category('oz'), category('litre')]",
+      "expect": [
+        "length",
+        "weight",
+        ""
+      ]
+    },
+    {
+      "name": "1 mile in km",
+      "kind": "value",
+      "expr": "Math.round(convertUnits(1, 'mi', 'km') * 10000) / 10000",
+      "expect": 1.6093
+    },
+    {
+      "name": "3 ft in cm",
+      "kind": "value",
+      "expr": "Math.round(convertUnits(3, 'ft', 'cm') * 100) / 100",
+      "expect": 91.44
+    },
+    {
+      "name": "2.2 lb in kg",
+      "kind": "value",
+      "expr": "Math.round(convertUnits(2.2, 'lb', 'kg') * 1000) / 1000",
+      "expect": 0.998
+    },
+    {
+      "name": "Length to weight is impossible",
+      "kind": "value",
+      "expr": "Number.isNaN(convertUnits(1, 'kg', 'km'))",
+      "expect": true
+    },
+    {
+      "name": "Unknown units are impossible",
+      "kind": "value",
+      "expr": "Number.isNaN(convertUnits(1, 'm', 'parsec'))",
+      "expect": true,
+      "hidden": true
+    },
+    {
+      "name": "Formatting removes trailing zeros",
+      "kind": "value",
+      "expr": "[formatNumber(1.5), formatNumber(1.609344), formatNumber(2), formatNumber(0.00001)]",
+      "expect": [
+        "1.5",
+        "1.6093",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "Parsing '5 km'",
+      "kind": "value",
+      "expr": "parseQuantity('5 km')",
+      "expect": {
+        "ok": true,
+        "value": 5,
+        "unit": "km"
+      }
+    },
+    {
+      "name": "Parsing ignores extra spaces and capitals",
+      "kind": "value",
+      "expr": "parseQuantity('  12.5   LB ')",
+      "expect": {
+        "ok": true,
+        "value": 12.5,
+        "unit": "lb"
+      }
+    },
+    {
+      "name": "Parsing errors",
+      "kind": "value",
+      "expr": "[parseQuantity('5km').ok, parseQuantity('five km').error, parseQuantity('5 parsecs').error]",
+      "expect": [
+        false,
+        "The first part must be a number.",
+        "Unknown unit: parsecs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-030-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the results",
+      "kind": "output",
+      "expect": [
+        "true false null"
+      ]
+    },
+    {
+      "name": "State updated",
+      "kind": "value",
+      "expr": "tasks.map((t) => t.done)",
+      "expect": [
+        true,
+        false
+      ]
+    }
+  ]
+}

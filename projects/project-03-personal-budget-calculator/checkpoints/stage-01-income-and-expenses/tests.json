@@ -1,0 +1,41 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "$18/hour for 20 hours a week is $1,560 a month",
+      "kind": "value",
+      "expr": "monthlyIncome(18, 20)",
+      "expect": 1560
+    },
+    {
+      "name": "Monthly income is rounded to cents",
+      "kind": "value",
+      "expr": "monthlyIncome(15.5, 13)",
+      "expect": 873.17
+    },
+    {
+      "name": "Expenses are added",
+      "kind": "value",
+      "expr": "totalExpenses(700, 300, 100, 150)",
+      "expect": 1250
+    },
+    {
+      "name": "Expenses with cents do not show floating-point noise",
+      "kind": "value",
+      "expr": "totalExpenses(0.1, 0.2, 0, 0)",
+      "expect": 0.3,
+      "hidden": true
+    },
+    {
+      "name": "Remaining can be negative",
+      "kind": "value",
+      "expr": "[remaining(1560, 1250), remaining(1000, 1200.5)]",
+      "expect": [
+        310,
+        -200.5
+      ]
+    }
+  ]
+}

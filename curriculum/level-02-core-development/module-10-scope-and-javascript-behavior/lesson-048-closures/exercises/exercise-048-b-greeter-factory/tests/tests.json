@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-048-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Hi, Ada!",
+      "kind": "output",
+      "expect": [
+        "Hi, Ada!"
+      ]
+    },
+    {
+      "name": "Another greeting",
+      "kind": "value",
+      "expr": "makeGreeter(\"Hej\")(\"Linus\")",
+      "expect": "Hej, Linus!"
+    }
+  ]
+}

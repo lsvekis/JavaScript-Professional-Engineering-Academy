@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ref-console-log",
+    "name": "console.log()",
+    "group": "Console",
+    "definition": "Prints one or more values to the console at the log level.",
+    "syntax": "console.log(value1, value2, /* …, */ valueN)",
+    "parameters": "Any number of values of any type. They are printed separated by spaces.",
+    "returns": "undefined",
+    "example": "const item = \"Notebook\";\nconsole.log(\"Item:\", item, \"x\", 3);",
+    "output": [
+      "Item: Notebook x 3"
+    ],
+    "mistakes": [
+      "Joining an object with + hides its contents: use a comma instead.",
+      "Forgetting that console.log returns undefined, so `const x = console.log(1)` stores undefined."
+    ],
+    "related": [
+      "ref-console-warn-error",
+      "ref-console-table"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
+    "lessons": [
+      "lesson-001",
+      "lesson-004"
+    ],
+    "practical": "Labelled logging of intermediate values while investigating a wrong result.",
+    "host": "Browser and Node.js (Console API)"
+  },
+  {
+    "id": "ref-console-warn-error",
+    "name": "console.warn() and console.error()",
+    "group": "Console",
+    "definition": "Print messages at the warning and error levels, shown in distinct colours and often collected by monitoring tools.",
+    "syntax": "console.warn(...values)\nconsole.error(...values)",
+    "parameters": "Any values, like console.log.",
+    "returns": "undefined",
+    "example": "console.warn(\"Only\", 2, \"left\");\nconsole.error(\"Payment failed\");",
+    "output": [
+      "Only 2 left",
+      "Payment failed"
+    ],
+    "mistakes": [
+      "Using error for routine messages, which buries real problems."
+    ],
+    "related": [
+      "ref-console-log"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/console/warn_static",
+    "lessons": [
+      "lesson-004"
+    ],
+    "practical": "Flagging low stock or a failed payment in a checkout.",
+    "host": "Browser and Node.js"
+  },
+  {
+    "id": "ref-console-table",
+    "name": "console.table()",
+    "group": "Console",
+    "definition": "Displays an array or object as a table of rows and columns.",
+    "syntax": "console.table(data)",
+    "parameters": "data: an array or object (usually an array of records).",
+    "returns": "undefined",
+    "example": "console.table([{ name: \"A\", price: 25 }, { name: \"B\", price: 40 }]);",
+    "output": [
+      "│ (index) │ name │ price │\n├─────────┼──────┼───────┤\n│ 0       │ \"A\"  │ 25    │\n│ 1       │ \"B\"  │ 40    │"
+    ],
+    "mistakes": [
+      "Expecting it to sort or total the data."
+    ],
+    "related": [
+      "ref-console-log"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/console/table_static",
+    "lessons": [
+      "lesson-004"
+    ],
+    "practical": "Checking a list of cart lines at a glance.",
+    "host": "Browser and Node.js"
+  },
+  {
+    "id": "ref-console-group",
+    "name": "console.group() and console.groupEnd()",
+    "group": "Console",
+    "definition": "Indent the console lines between the two calls, so a step-by-step trace stays readable.",
+    "syntax": "console.group(label)\n// …\nconsole.groupEnd()",
+    "parameters": "label (optional): printed at the start of the group.",
+    "returns": "undefined",
+    "example": "console.group(\"Checkout\");\nconsole.log(\"subtotal:\", 90);\nconsole.groupEnd();\nconsole.log(\"done\");",
+    "output": [
+      "Checkout",
+      "  subtotal: 90",
+      "done"
+    ],
+    "mistakes": [
+      "Forgetting groupEnd, leaving every later line indented."
+    ],
+    "related": [
+      "ref-console-log"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/console/group_static",
+    "lessons": [
+      "lesson-004"
+    ],
+    "practical": "Tracing the steps of a calculation.",
+    "host": "Browser and Node.js"
+  },
+  {
+    "id": "ref-let-const",
+    "name": "let and const",
+    "group": "Statements and declarations",
+    "definition": "Declare block-scoped variables. let can be reassigned; const cannot.",
+    "syntax": "let name = value;\nconst name = value;",
+    "parameters": "name: an identifier. value: any expression (required for const).",
+    "returns": "Not an expression: declarations produce no value.",
+    "example": "let score = 10;\nscore = score + 5;\nconst bonus = 2;\nconsole.log(score + bonus);",
+    "output": [
+      "17"
+    ],
+    "mistakes": [
+      "Reassigning a const throws TypeError: Assignment to constant variable.",
+      "Declaring the same name twice in one block is a SyntaxError."
+    ],
+    "related": [
+      "ref-assignment"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+    "lessons": [
+      "lesson-002",
+      "lesson-006"
+    ],
+    "practical": "const for prices and rates, let for a running total.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-string-literal",
+    "name": "String literals",
+    "group": "Data types",
+    "definition": "Text values written in double quotes, single quotes or backticks.",
+    "syntax": "\"text\"   'text'   `text ${expression}`",
+    "parameters": "None.",
+    "returns": "A string value.",
+    "example": "const a = \"Java\";\nconst b = 'Script';\nconsole.log(a + b);\nconsole.log(`${a}${b} has ${(a + b).length} letters`);",
+    "output": [
+      "JavaScript",
+      "JavaScript has 10 letters"
+    ],
+    "mistakes": [
+      "Mismatched quotes cause SyntaxError: Unterminated string constant.",
+      "Numbers in quotes are text: \"2\" + \"3\" is \"23\"."
+    ],
+    "related": [
+      "ref-plus-operator"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#string_literals",
+    "lessons": [
+      "lesson-002",
+      "lesson-007"
+    ],
+    "practical": "Messages, labels and product names.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-arithmetic",
+    "name": "Arithmetic operators: + - * / % **",
+    "group": "Operators",
+    "definition": "Calculate with numbers: addition, subtraction, multiplication, division, remainder and exponent.",
+    "syntax": "a + b   a - b   a * b   a / b   a % b   a ** b",
+    "parameters": "Two operands (numbers; other types are converted).",
+    "returns": "A number (or a string for + with a string operand).",
+    "example": "console.log(7 + 8 * 2);\nconsole.log((7 + 8) * 2);\nconsole.log(10 % 4, 2 ** 3);",
+    "output": [
+      "23",
+      "30",
+      "2 8"
+    ],
+    "mistakes": [
+      "Forgetting precedence: * and / happen before + and -.",
+      "Expecting exact decimals: 0.1 + 0.2 is 0.30000000000000004."
+    ],
+    "related": [
+      "ref-grouping",
+      "ref-plus-operator"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators#arithmetic_operators",
+    "lessons": [
+      "lesson-003",
+      "lesson-008"
+    ],
+    "practical": "Line totals, discounts and tax.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-plus-operator",
+    "name": "The + operator with strings",
+    "group": "Operators",
+    "definition": "Adds numbers, but joins text when either side is a string.",
+    "syntax": "a + b",
+    "parameters": "Two operands.",
+    "returns": "A number or a string.",
+    "example": "console.log(2 + 3);\nconsole.log(\"2\" + 3);\nconsole.log(\"Total: \" + (2 + 3));",
+    "output": [
+      "5",
+      "23",
+      "Total: 5"
+    ],
+    "mistakes": [
+      "Adding form input (always text) without Number() first."
+    ],
+    "related": [
+      "ref-arithmetic",
+      "ref-string-literal"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition",
+    "lessons": [
+      "lesson-002"
+    ],
+    "practical": "Building sentences; avoiding the \"2540\" checkout bug.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-grouping",
+    "name": "Grouping operator ( )",
+    "group": "Operators",
+    "definition": "Parentheses make the enclosed expression evaluate first, overriding precedence.",
+    "syntax": "(expression)",
+    "parameters": "Any expression.",
+    "returns": "The value of the expression.",
+    "example": "const average = (80 + 90) / 2;\nconsole.log(average);",
+    "output": [
+      "85"
+    ],
+    "mistakes": [
+      "Leaving them out in averages and discounts."
+    ],
+    "related": [
+      "ref-arithmetic"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Grouping",
+    "lessons": [
+      "lesson-003"
+    ],
+    "practical": "Correct averages, discounts and tax calculations.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-comments",
+    "name": "Comments",
+    "group": "Lexical grammar",
+    "definition": "Notes for humans that JavaScript ignores.",
+    "syntax": "// to the end of the line\n/* across\n   several lines */",
+    "parameters": "None.",
+    "returns": "Nothing: comments are removed before running.",
+    "example": "// switched off: console.log(\"debug\");\nconsole.log(\"shown\"); // trailing comment",
+    "output": [
+      "shown"
+    ],
+    "mistakes": [
+      "An unclosed /* comments out the rest of the file."
+    ],
+    "related": [],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#comments",
+    "lessons": [
+      "lesson-003"
+    ],
+    "practical": "Explaining why a rule exists; switching lines off while debugging.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-typeof",
+    "name": "typeof",
+    "group": "Operators",
+    "definition": "Returns a string naming the type of a value.",
+    "syntax": "typeof value",
+    "parameters": "Any value or expression.",
+    "returns": "\"number\", \"string\", \"boolean\", \"undefined\", \"object\", \"function\", \"bigint\" or \"symbol\".",
+    "example": "console.log(typeof 42, typeof \"42\", typeof true);\nconsole.log(typeof null);",
+    "output": [
+      "number string boolean",
+      "object"
+    ],
+    "mistakes": [
+      "typeof null is \"object\" (a historical quirk).",
+      "typeof [] is \"object\": use Array.isArray."
+    ],
+    "related": [
+      "ref-string-literal"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
+    "lessons": [
+      "lesson-001",
+      "lesson-010"
+    ],
+    "practical": "Checking whether a value from a form is still a string.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-errors",
+    "name": "Error types: SyntaxError, ReferenceError, TypeError, RangeError",
+    "group": "Error objects",
+    "definition": "Built-in error objects describing what went wrong. Each has a name, a message and a stack.",
+    "syntax": "new Error(message)\nthrow new RangeError(\"Quantity must be 0–99\")",
+    "parameters": "message: a description of the problem.",
+    "returns": "An Error object.",
+    "example": "try {\n  null.length;\n} catch (error) {\n  console.log(error.name);\n  console.log(error instanceof TypeError);\n}",
+    "output": [
+      "TypeError",
+      "true"
+    ],
+    "mistakes": [
+      "Fixing the symptom (declaring a misspelled name) instead of the cause.",
+      "Ignoring the line number."
+    ],
+    "related": [],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error",
+    "lessons": [
+      "lesson-005"
+    ],
+    "practical": "Reading the console; throwing clear errors for invalid input (Shopping Cart Stage 10).",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-math-max-min",
+    "name": "Math.max() and Math.min()",
+    "group": "Math",
+    "definition": "Return the largest or smallest of the numbers given.",
+    "syntax": "Math.max(a, b, ...)\nMath.min(a, b, ...)",
+    "parameters": "Zero or more numbers.",
+    "returns": "A number (−Infinity / Infinity with no arguments; NaN if any argument is NaN).",
+    "example": "console.log(Math.max(78, 85, 89));\nconsole.log(Math.min(78, 85, 89));\nconsole.log(Math.min(99, 105));",
+    "output": [
+      "89",
+      "78",
+      "99"
+    ],
+    "mistakes": [
+      "Passing an array directly: use Math.max(...array)."
+    ],
+    "related": [
+      "ref-math-round"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max",
+    "lessons": [
+      "lesson-005"
+    ],
+    "practical": "Highest score; capping a quantity at 99.",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-math-round",
+    "name": "Math.round(), Math.ceil(), Math.floor()",
+    "group": "Math",
+    "definition": "Round to the nearest whole number, up, or down.",
+    "syntax": "Math.round(x)   Math.ceil(x)   Math.floor(x)",
+    "parameters": "x: a number.",
+    "returns": "A whole number.",
+    "example": "console.log(Math.round(2.5), Math.ceil(2.1), Math.floor(2.9));\nconsole.log(Math.round(0.1 * 3 * 100) / 100);",
+    "output": [
+      "3 3 2",
+      "0.3"
+    ],
+    "mistakes": [
+      "Rounding money only at the end, letting floating-point noise appear in intermediate values."
+    ],
+    "related": [
+      "ref-math-max-min"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round",
+    "lessons": [
+      "lesson-008"
+    ],
+    "practical": "Rounding money to cents; splitting a bill (Tip Calculator).",
+    "host": "Language (all hosts)"
+  },
+  {
+    "id": "ref-number-conversion",
+    "name": "Number() and Number.isInteger()",
+    "group": "Numbers",
+    "definition": "Number(text) converts a value to a number; Number.isInteger checks for a whole number.",
+    "syntax": "Number(value)\nNumber.isInteger(value)\nNumber.isFinite(value)",
+    "parameters": "value: anything (strings are parsed).",
+    "returns": "A number (NaN if the text is not numeric) / a boolean.",
+    "example": "console.log(Number(\"25\") + 40);\nconsole.log(Number(\"ten\"));\nconsole.log(Number.isInteger(2.5), Number.isInteger(3));",
+    "output": [
+      "65",
+      "NaN",
+      "false true"
+    ],
+    "mistakes": [
+      "Number(\"\") is 0, not NaN: check for empty text separately."
+    ],
+    "related": [
+      "ref-plus-operator"
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number",
+    "lessons": [
+      "lesson-010"
+    ],
+    "practical": "Validating form input (Tip Calculator, Shopping Cart Stage 8).",
+    "host": "Language (all hosts)"
+  }
+]

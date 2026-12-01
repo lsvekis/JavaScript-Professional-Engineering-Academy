@@ -1,0 +1,220 @@
+{
+  "id": "project-23",
+  "title": "Expense Tracking Dashboard",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Log expenses with an accessible validated form, then see a dashboard of totals, category bars and budget warnings that updates from state.",
+  "problem": "A user wants to log daily spending and see at a glance where the money goes and which category is over budget. The form must explain every mistake next to the field, and the dashboard must always agree with the table.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Validate a new expense: description required, amount above 0, a known category and a date.",
+    "Show each error next to its field with aria-invalid and move focus to the first invalid field.",
+    "Render the expense table from state, newest date first, with a delete button.",
+    "Show the total and a bar per category, as a percentage of the largest category.",
+    "Warn when a category is over its budget.",
+    "Save to localStorage and load on start."
+  ],
+  "userStories": [
+    "As a user, I want to log a coffee in seconds.",
+    "As a user, I want to see that I spent most on groceries.",
+    "As a user, I want a warning when I go over a budget."
+  ],
+  "acceptance": [
+    "The dashboard starts at $187.50 with Groceries the largest bar.",
+    "Submitting an empty form shows three errors and focuses Description.",
+    "Adding $50 of Fun pushes Fun over its $40 budget and shows a warning."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Form, table and dashboard."
+      },
+      {
+        "name": "State",
+        "file": "tracker.js",
+        "role": "Validation, totals, bars, budget checks. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Rendering, form feedback, delete, storage. Your work."
+      }
+    ],
+    "flow": "Submit → validateExpense → errors? show + focus : expenses = [...expenses, e] → save → renderTable() + renderDashboard()"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "dashboard",
+      "title": "Table and dashboard",
+      "lessons": [
+        "lesson-067",
+        "lesson-055",
+        "lesson-054"
+      ],
+      "goal": "Render the table and the dashboard from state.",
+      "concepts": [
+        "rendering from state",
+        "inline styles from data",
+        "classList.toggle"
+      ],
+      "steps": [
+        "Discover the problem: where does the money go?",
+        "Implement totalOf and categoryBars in tracker.js.",
+        "Implement renderTable and renderDashboard in app.js.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "tracker.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-dashboard",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "form",
+      "title": "Accessible form",
+      "lessons": [
+        "lesson-061",
+        "lesson-064",
+        "lesson-065"
+      ],
+      "goal": "Validate input and explain every error next to its field.",
+      "concepts": [
+        "form values",
+        "custom validation",
+        "aria-invalid",
+        "focus management"
+      ],
+      "steps": [
+        "Implement validateExpense.",
+        "Implement bindForm: errors next to fields, aria-invalid, focus on the first problem, a status message.",
+        "Press Run App and submit an empty form with the keyboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "tracker.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-form",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "budgets-and-storage",
+      "title": "Budgets, delete and storage",
+      "lessons": [
+        "lesson-059",
+        "lesson-068",
+        "lesson-071"
+      ],
+      "goal": "Warn about budgets, delete expenses and keep them.",
+      "concepts": [
+        "delegation",
+        "localStorage",
+        "separating data, logic and presentation",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement budgetWarnings.",
+        "Implement bindTable with one delegated listener.",
+        "Implement saveExpenses and loadExpenses.",
+        "Run all the tests, then try an extension."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "tracker.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-budgets-and-storage",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "tracker.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "tracker.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "tracker.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/tracker.test.js"
+  },
+  "sampleData": [
+    "sample-data/budgets.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Errors stay after fixing a field.",
+      "fix": "Clear every field's message and aria-invalid on each submit, not only the invalid ones."
+    },
+    {
+      "problem": "The amount is stored as text.",
+      "fix": "Convert with Number before storing; the form only gives strings."
+    },
+    {
+      "problem": "The largest bar is not 100%.",
+      "fix": "Divide by the largest total, not by the overall total."
+    }
+  ],
+  "extensions": [
+    "Filter the table by month.",
+    "Edit the budgets in the page.",
+    "Export the expenses as CSV."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Expense Tracking Dashboard. Task: explain how to move focus to the first invalid field and why it matters. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Expense Tracking Dashboard passes the visible tests. Task: check my form for accessibility problems. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Expense Tracking Dashboard. Task: help me plan this extension: filter by month. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ]
+}

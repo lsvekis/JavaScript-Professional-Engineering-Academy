@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Predict truthiness",
+  "objective": "Explore which values are truthy and falsy.",
+  "prediction": {
+    "question": "What do the two lines print?",
+    "options": [
+      "false false",
+      "false true",
+      "true true",
+      "true false"
+    ],
+    "answer": 1,
+    "explanation": "0 is falsy; \"0\" is a non-empty string, so it is truthy."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add four more console.log lines so all six values are checked, in order.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "false\ntrue\nfalse\ntrue\nfalse\ntrue",
+  "hints": [
+    "Index 2 is the empty string, index 4 is null.",
+    "Copy the pattern: Boolean(values[2]) and so on up to index 5.",
+    "console.log(Boolean(values[5]));"
+  ],
+  "id": "exercise-009-a",
+  "dir": "exercises/exercise-009-a-is-it-truthy"
+}

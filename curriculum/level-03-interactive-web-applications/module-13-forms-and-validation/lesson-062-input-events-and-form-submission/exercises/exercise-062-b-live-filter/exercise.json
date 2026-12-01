@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Live filter",
+  "objective": "React to every keystroke with input.",
+  "env": "dom",
+  "html": "<input id=\"filter\" placeholder=\"Filter\">\n<ul id=\"fruits\">\n  <li>Apple</li>\n  <li>Apricot</li>\n  <li>Banana</li>\n  <li>Cherry</li>\n</ul>\n",
+  "instructions": [
+    "Add an `input` listener to `#filter`.",
+    "Hide (with `hidden`) each li whose text does not include the filter text, ignoring case. Show the others.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "ap",
+  "expectedOutput": "Apple, Apricot",
+  "hints": [
+    "const q = filter.value.toLowerCase();",
+    "li.hidden = !li.textContent.toLowerCase().includes(q);",
+    "Loop over items inside the listener."
+  ],
+  "id": "exercise-062-b",
+  "dir": "exercises/exercise-062-b-live-filter"
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-064-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints true",
+      "kind": "output",
+      "expect": [
+        "true"
+      ]
+    },
+    {
+      "name": "Short values are still invalid",
+      "kind": "value",
+      "expr": "(nick.value = \"J\", validate(), nick.checkValidity())",
+      "expect": false
+    }
+  ]
+}

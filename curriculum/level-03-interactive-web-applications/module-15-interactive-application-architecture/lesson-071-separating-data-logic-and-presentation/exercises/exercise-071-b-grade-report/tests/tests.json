@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-071-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "Ana: ABen: CCy: B"
+      ]
+    },
+    {
+      "name": "Boundaries",
+      "kind": "value",
+      "expr": "[grade(90), grade(75), grade(74)]",
+      "expect": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "grade does not use the DOM",
+      "kind": "check",
+      "code": "const m = __jspa.source.match(/function grade[\\s\\S]*?\\n\\}/); return !!m && !/document/.test(m[0])",
+      "expectText": "no document inside grade"
+    }
+  ]
+}

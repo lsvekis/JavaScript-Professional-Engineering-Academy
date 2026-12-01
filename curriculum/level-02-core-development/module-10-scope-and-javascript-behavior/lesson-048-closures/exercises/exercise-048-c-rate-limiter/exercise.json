@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Attempt limiter",
+  "objective": "Keep private state in a closure.",
+  "instructions": [
+    "`createLimiter(max)` returns an object with `try()` and `remaining()`.",
+    "`try()` returns `\"ok\"` and uses one attempt while attempts remain, then returns `\"locked\"`. `remaining()` returns attempts left.",
+    "The attempt count must not be a property of the returned object.",
+    "Print three calls of `try()` on `createLimiter(2)`, then `remaining()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "max 2",
+  "expectedOutput": "ok\nok\nlocked\n0",
+  "hints": [
+    "Store used attempts in a let inside createLimiter.",
+    "try compares used with max.",
+    "remaining: () => max - used"
+  ],
+  "id": "exercise-048-c",
+  "dir": "exercises/exercise-048-c-rate-limiter"
+}

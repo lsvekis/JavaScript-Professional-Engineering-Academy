@@ -1,0 +1,96 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Averages to one decimal",
+      "kind": "value",
+      "expr": "[average([90, 80, 75]), average([1, 2]), average([])]",
+      "expect": [
+        81.7,
+        1.5,
+        0
+      ]
+    },
+    {
+      "name": "Letters",
+      "kind": "value",
+      "expr": "[95, 90, 89.9, 70, 60, 59].map(letterFor)",
+      "expect": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "Student summaries",
+      "kind": "value",
+      "expr": "studentSummaries(STUDENTS).slice(0, 2)",
+      "expect": [
+        {
+          "name": "Ana",
+          "average": 86.3,
+          "letter": "B"
+        },
+        {
+          "name": "Bilal",
+          "average": 73.3,
+          "letter": "C"
+        }
+      ]
+    },
+    {
+      "name": "Ranking",
+      "kind": "value",
+      "expr": "rankStudents(studentSummaries(STUDENTS)).map((s) => s.name)",
+      "expect": [
+        "Femi",
+        "Chen",
+        "Ana",
+        "Eli",
+        "Bilal",
+        "Dara"
+      ]
+    },
+    {
+      "name": "Top two",
+      "kind": "value",
+      "expr": "rankStudents(studentSummaries(STUDENTS), 2)",
+      "expect": [
+        {
+          "name": "Femi",
+          "average": 94.3,
+          "letter": "A"
+        },
+        {
+          "name": "Chen",
+          "average": 90,
+          "letter": "A"
+        }
+      ]
+    },
+    {
+      "name": "Distribution",
+      "kind": "value",
+      "expr": "gradeDistribution(studentSummaries(STUDENTS))",
+      "expect": {
+        "A": 2,
+        "B": 1,
+        "C": 2,
+        "D": 0,
+        "F": 1
+      }
+    },
+    {
+      "name": "Ranking does not reorder the original",
+      "kind": "value",
+      "expr": "(() => { const s = studentSummaries(STUDENTS); rankStudents(s); return s[0].name; })()",
+      "expect": "Ana",
+      "hidden": true
+    }
+  ]
+}

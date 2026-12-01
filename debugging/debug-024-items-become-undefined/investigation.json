@@ -1,0 +1,27 @@
+{
+  "id": "debug-024",
+  "slug": "items-become-undefined",
+  "lesson": "lesson-024",
+  "level": 1,
+  "category": "Syntax trap",
+  "title": "New cart items are undefined",
+  "problem": "A helper that creates cart items returns undefined, so the cart shows `Item: undefined`.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the value returned by createItem.",
+    "Look closely at the braces after =>."
+  ],
+  "expected": "Item: Mug",
+  "actual": "Item: undefined",
+  "hints": [
+    "After =>, does { start an object or a block?",
+    "JavaScript reads the braces as a block where name: is a label, so nothing is returned.",
+    "Wrap the object in parentheses: => ({ ... })."
+  ],
+  "rootCause": "Braces directly after => start a block body, not an object literal. The block had no return, so the function returned undefined.",
+  "prevention": [
+    "Always wrap returned object literals: => ({ ... }).",
+    "Check return values in tests.",
+    "Let a linter flag labels inside arrow blocks."
+  ]
+}

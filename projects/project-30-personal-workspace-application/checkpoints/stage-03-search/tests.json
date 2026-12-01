@@ -1,0 +1,183 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tabs follow the tabs pattern",
+      "kind": "check",
+      "code": "const t = (k) => document.querySelector('#tab-' + k); return t('notes').getAttribute('aria-selected') === 'true' && t('notes').tabIndex === 0 && t('tasks').tabIndex === -1 && t('tasks').getAttribute('aria-selected') === 'false' && !document.querySelector('#panel-notes').hidden && document.querySelector('#panel-tasks').hidden",
+      "expectText": "Notes selected, others tabindex -1 and hidden"
+    },
+    {
+      "name": "Clicking a tab",
+      "kind": "check",
+      "code": "document.querySelector('#tab-tasks').click(); return document.querySelector('#tab-tasks').getAttribute('aria-selected') === 'true' && !document.querySelector('#panel-tasks').hidden && document.querySelector('#panel-notes').hidden",
+      "expectText": "Tasks selected and shown"
+    },
+    {
+      "name": "Arrow keys, Home and End",
+      "kind": "check",
+      "code": "const key = (el, k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); key(document.querySelector('#tab-tasks'), 'ArrowRight'); const right = document.querySelector('#tab-links').getAttribute('aria-selected') === 'true' && document.activeElement === document.querySelector('#tab-links'); key(document.querySelector('#tab-links'), 'Home'); return right && document.querySelector('#tab-notes').getAttribute('aria-selected') === 'true' && document.activeElement === document.querySelector('#tab-notes')",
+      "expectText": "Links, then Notes, focused"
+    },
+    {
+      "name": "Panels list the items",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#notes-list li').length === 2 && document.querySelectorAll('#tasks-list li').length === 2 && document.querySelector('#links-list a').getAttribute('href') === 'https://developer.mozilla.org' && document.querySelector('#status').textContent === '2 notes, 1 open task, 1 link'",
+      "expectText": "2 / 2 / 1 items and the status line"
+    },
+    {
+      "name": "Adding a task",
+      "kind": "check",
+      "code": "document.querySelector('#tasks-input').value = 'Water plants'; document.querySelector('form[data-kind=\"tasks\"]').requestSubmit(); return document.querySelectorAll('#tasks-list li').length === 3 && document.querySelector('#status').textContent === '2 notes, 2 open tasks, 1 link' && document.querySelector('#tasks-input').value === ''",
+      "expectText": "3 tasks, '2 open tasks'"
+    },
+    {
+      "name": "A bad link is refused",
+      "kind": "check",
+      "code": "document.querySelector('#links-input').value = 'example.com'; document.querySelector('form[data-kind=\"links\"]').requestSubmit(); return document.querySelector('#links-error').textContent === 'Links must start with https://' && document.querySelector('#links-input').getAttribute('aria-invalid') === 'true' && document.querySelectorAll('#links-list li').length === 1",
+      "expectText": "error shown, still 1 link"
+    },
+    {
+      "name": "Ticking and deleting",
+      "kind": "check",
+      "code": "document.querySelector('#tasks-list input[type=checkbox]').click(); const ticked = document.querySelector('#status').textContent; document.querySelector('[aria-label=\"Delete Gift list: books, tea\"]').click(); return ticked === '2 notes, 1 open task, 1 link' && document.querySelector('#status').textContent === '1 note, 1 open task, 1 link'",
+      "expectText": "'1 open task', then '1 note'"
+    },
+    {
+      "name": "Searching",
+      "kind": "check",
+      "code": "const s = document.querySelector('#search'); s.value = 'up'; s.dispatchEvent(new Event('input')); const items = document.querySelectorAll('#results li'); return items.length === 1 && items[0].textContent === 'Tasks: Back up photos'",
+      "expectText": "'Tasks: Back up photos'"
+    },
+    {
+      "name": "A result opens its tab",
+      "kind": "check",
+      "code": "document.querySelector('#results button').click(); return document.querySelector('#tab-tasks').getAttribute('aria-selected') === 'true' && !document.querySelector('#panel-tasks').hidden",
+      "expectText": "Tasks tab selected"
+    },
+    {
+      "name": "No matches",
+      "kind": "check",
+      "code": "const s = document.querySelector('#search'); s.value = 'zzz'; s.dispatchEvent(new Event('input')); return document.querySelector('#results').textContent === 'No matches.'",
+      "expectText": "'No matches.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The store notifies subscribers",
+      "kind": "value",
+      "expr": "(() => { const s = createStore({ n: 1 }); const seen = []; const off = s.subscribe((st) => seen.push(st.n)); s.setState({ n: 2 }); s.setState(s.getState()); off(); s.setState({ n: 3 }); return [seen, s.getState().n]; })()",
+      "expect": [
+        [
+          2
+        ],
+        3
+      ]
+    },
+    {
+      "name": "Selecting tabs",
+      "kind": "value",
+      "expr": "[selectTab(SAMPLE_STATE, 'tasks').tab, selectTab(SAMPLE_STATE, 'zzz') === SAMPLE_STATE, SAMPLE_STATE.tab]",
+      "expect": [
+        "tasks",
+        true,
+        "notes"
+      ]
+    },
+    {
+      "name": "Keyboard movement between tabs",
+      "kind": "value",
+      "expr": "[nextTab('links', 'ArrowRight'), nextTab('notes', 'ArrowLeft'), nextTab('tasks', 'Home'), nextTab('notes', 'End'), nextTab('notes', 'a')]",
+      "expect": [
+        "notes",
+        "links",
+        "notes",
+        "links",
+        "notes"
+      ]
+    },
+    {
+      "name": "Adding items",
+      "kind": "value",
+      "expr": "(() => { const r = addItem(SAMPLE_STATE, 'tasks', ' Water plants '); return [r.error, r.state.tasks.at(-1), r.state.nextId, addItem(SAMPLE_STATE, 'notes', 'Hi').state.notes.at(-1)]; })()",
+      "expect": [
+        null,
+        {
+          "id": 6,
+          "text": "Water plants",
+          "done": false
+        },
+        7,
+        {
+          "id": 6,
+          "text": "Hi"
+        }
+      ]
+    },
+    {
+      "name": "Invalid items are refused",
+      "kind": "value",
+      "expr": "[addItem(SAMPLE_STATE, 'notes', '  ').error, addItem(SAMPLE_STATE, 'links', 'example.com').error, addItem(SAMPLE_STATE, 'links', 'example.com').state === SAMPLE_STATE]",
+      "expect": [
+        "Enter some text.",
+        "Links must start with https://",
+        true
+      ]
+    },
+    {
+      "name": "Removing and ticking",
+      "kind": "value",
+      "expr": "[removeItem(SAMPLE_STATE, 'notes', 1).notes.map((n) => n.id), toggleTask(SAMPLE_STATE, 3).tasks[0].done, SAMPLE_STATE.tasks[0].done]",
+      "expect": [
+        [
+          2
+        ],
+        true,
+        false
+      ]
+    },
+    {
+      "name": "Status line",
+      "kind": "value",
+      "expr": "[summary(SAMPLE_STATE), summary({ notes: [], tasks: [], links: [] })]",
+      "expect": [
+        "2 notes, 1 open task, 1 link",
+        "0 notes, 0 open tasks, 0 links"
+      ]
+    },
+    {
+      "name": "Searching everything",
+      "kind": "value",
+      "expr": "[search(SAMPLE_STATE, 'BOOK'), search(SAMPLE_STATE, 'mozilla'), search(SAMPLE_STATE, '  ')]",
+      "expect": [
+        [
+          {
+            "kind": "notes",
+            "id": 2,
+            "text": "Gift list: books, tea"
+          }
+        ],
+        [
+          {
+            "kind": "links",
+            "id": 5,
+            "text": "https://developer.mozilla.org"
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Results come in tab order",
+      "kind": "value",
+      "expr": "search(SAMPLE_STATE, 'e').map((r) => r.kind + r.id)",
+      "expect": [
+        "notes1",
+        "notes2",
+        "tasks3",
+        "links5"
+      ]
+    }
+  ]
+}

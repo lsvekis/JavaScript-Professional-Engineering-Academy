@@ -1,0 +1,38 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "45 out of 50 is 90%",
+      "kind": "value",
+      "expr": "percentage(45, 50)",
+      "expect": 90
+    },
+    {
+      "name": "Percentages round to one decimal",
+      "kind": "value",
+      "expr": "percentage(2, 3)",
+      "expect": 66.7
+    },
+    {
+      "name": "90% worth 30% earns 27 points",
+      "kind": "value",
+      "expr": "weightedPoints(90, 30)",
+      "expect": 27
+    },
+    {
+      "name": "Course so far from points and completed weight",
+      "kind": "value",
+      "expr": "courseSoFar(27 + 21, 60)",
+      "expect": 80
+    },
+    {
+      "name": "No completed weight gives 0, not NaN",
+      "kind": "value",
+      "expr": "courseSoFar(0, 0)",
+      "expect": 0,
+      "hidden": true
+    }
+  ]
+}

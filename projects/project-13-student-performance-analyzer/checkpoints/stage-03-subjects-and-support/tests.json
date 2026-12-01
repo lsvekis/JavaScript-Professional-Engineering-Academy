@@ -1,0 +1,166 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: Femi is ranked first",
+      "kind": "check",
+      "code": "const r = document.querySelector('#ranking tr').textContent; return r === '1Femi94.3A'",
+      "expectText": "first row 1 · Femi · 94.3 · A"
+    },
+    {
+      "name": "Acceptance: subject averages and distribution",
+      "kind": "check",
+      "code": "return document.querySelector('#subjects').textContent === 'math 79 · science 79.5 · english 81.7' && document.querySelector('#distribution').textContent === 'A: 2 · B: 1 · C: 2 · D: 0 · F: 1'",
+      "expectText": "subject averages and A: 2 · B: 1 · C: 2 · D: 0 · F: 1"
+    },
+    {
+      "name": "Acceptance: changing the threshold updates the support list",
+      "kind": "check",
+      "code": "const a = document.querySelector('#support').textContent; const t = document.querySelector('#threshold'); t.value = '80'; t.dispatchEvent(new Event('input')); return a === 'Dara · 57.7 (weakest: math)' && document.querySelectorAll('#support li').length === 3",
+      "expectText": "Dara at 70, three students at 80"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Averages to one decimal",
+      "kind": "value",
+      "expr": "[average([90, 80, 75]), average([1, 2]), average([])]",
+      "expect": [
+        81.7,
+        1.5,
+        0
+      ]
+    },
+    {
+      "name": "Letters",
+      "kind": "value",
+      "expr": "[95, 90, 89.9, 70, 60, 59].map(letterFor)",
+      "expect": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "Student summaries",
+      "kind": "value",
+      "expr": "studentSummaries(STUDENTS).slice(0, 2)",
+      "expect": [
+        {
+          "name": "Ana",
+          "average": 86.3,
+          "letter": "B"
+        },
+        {
+          "name": "Bilal",
+          "average": 73.3,
+          "letter": "C"
+        }
+      ]
+    },
+    {
+      "name": "Ranking",
+      "kind": "value",
+      "expr": "rankStudents(studentSummaries(STUDENTS)).map((s) => s.name)",
+      "expect": [
+        "Femi",
+        "Chen",
+        "Ana",
+        "Eli",
+        "Bilal",
+        "Dara"
+      ]
+    },
+    {
+      "name": "Top two",
+      "kind": "value",
+      "expr": "rankStudents(studentSummaries(STUDENTS), 2)",
+      "expect": [
+        {
+          "name": "Femi",
+          "average": 94.3,
+          "letter": "A"
+        },
+        {
+          "name": "Chen",
+          "average": 90,
+          "letter": "A"
+        }
+      ]
+    },
+    {
+      "name": "Distribution",
+      "kind": "value",
+      "expr": "gradeDistribution(studentSummaries(STUDENTS))",
+      "expect": {
+        "A": 2,
+        "B": 1,
+        "C": 2,
+        "D": 0,
+        "F": 1
+      }
+    },
+    {
+      "name": "Ranking does not reorder the original",
+      "kind": "value",
+      "expr": "(() => { const s = studentSummaries(STUDENTS); rankStudents(s); return s[0].name; })()",
+      "expect": "Ana",
+      "hidden": true
+    },
+    {
+      "name": "Subject averages",
+      "kind": "value",
+      "expr": "subjectAverages(STUDENTS)",
+      "expect": {
+        "math": 79,
+        "science": 79.5,
+        "english": 81.7
+      }
+    },
+    {
+      "name": "Weakest subject",
+      "kind": "value",
+      "expr": "[weakestSubject({ math: 54, science: 61, english: 58 }), weakestSubject({ a: 5 })]",
+      "expect": [
+        "math",
+        "a"
+      ]
+    },
+    {
+      "name": "Support list",
+      "kind": "value",
+      "expr": "needsSupport(STUDENTS, 70)",
+      "expect": [
+        {
+          "name": "Dara",
+          "average": 57.7,
+          "weakest": "math"
+        }
+      ]
+    },
+    {
+      "name": "A higher threshold adds students",
+      "kind": "value",
+      "expr": "needsSupport(STUDENTS, 80).map((s) => s.name)",
+      "expect": [
+        "Bilal",
+        "Dara",
+        "Eli"
+      ]
+    },
+    {
+      "name": "No students",
+      "kind": "value",
+      "expr": "[subjectAverages([]), needsSupport([], 50)]",
+      "expect": [
+        {},
+        []
+      ],
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-068-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 9 true en",
+      "kind": "output",
+      "expect": [
+        "9 true en"
+      ]
+    },
+    {
+      "name": "Uses the prefix",
+      "kind": "value",
+      "expr": "localStorage.getItem(\"app:volume\")",
+      "expect": "8"
+    },
+    {
+      "name": "false is read back as false",
+      "kind": "value",
+      "expr": "(s.set(\"muted\", false), s.get(\"muted\"))",
+      "expect": false
+    }
+  ]
+}

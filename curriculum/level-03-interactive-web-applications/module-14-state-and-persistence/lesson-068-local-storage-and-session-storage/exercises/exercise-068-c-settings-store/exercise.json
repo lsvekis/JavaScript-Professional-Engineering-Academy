@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A settings helper",
+  "objective": "Wrap storage with defaults, conversion and safety.",
+  "env": "dom",
+  "html": "<p>Settings</p>\n",
+  "instructions": [
+    "Write `createSettings(prefix, defaults)` as described in the starter.",
+    "Create `const s = createSettings(\"app:\", { volume: 5, muted: false, lang: \"en\" })`, set volume to 8 and muted to true, then log `s.get(\"volume\") + 1`, `s.get(\"muted\")` and `s.get(\"lang\")`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "volume 8, muted true",
+  "expectedOutput": "9 true en",
+  "hints": [
+    "const raw = localStorage.getItem(prefix + name); if (raw === null) return defaults[name];",
+    "typeof defaults[name] tells you how to convert.",
+    "For booleans: raw === \"true\""
+  ],
+  "id": "exercise-068-c",
+  "dir": "exercises/exercise-068-c-settings-store"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Checkout flags",
+  "objective": "Create well-named boolean variables from comparisons.",
+  "instructions": [
+    "Replace each `false` with a comparison.",
+    "The output must be `Empty: false Free shipping: true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "cartTotal 72, itemsInCart 3",
+  "expectedOutput": "Empty: false Free shipping: true",
+  "hints": [
+    "A comparison such as `itemsInCart === 0` already gives true or false.",
+    "Free shipping uses `>=` with 50.",
+    "const hasFreeShipping = cartTotal >= 50;"
+  ],
+  "id": "exercise-009-b",
+  "dir": "exercises/exercise-009-b-checkout-flags"
+}

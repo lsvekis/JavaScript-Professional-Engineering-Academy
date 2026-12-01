@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "A complete form reader",
+  "objective": "Turn any form into an object, keeping repeated names as arrays.",
+  "env": "dom",
+  "html": "<form id=\"profile\">\n  <input name=\"user\" value=\"ada\">\n  <label><input type=\"checkbox\" name=\"lang\" value=\"js\" checked> JS</label>\n  <label><input type=\"checkbox\" name=\"lang\" value=\"py\" checked> Python</label>\n  <label><input type=\"checkbox\" name=\"lang\" value=\"go\"> Go</label>\n</form>\n",
+  "instructions": [
+    "Write `formToObject(form)` using `FormData`.",
+    "Keys that appear once map to a string; keys that appear several times map to an array of all their values.",
+    "Log `JSON.stringify(formToObject(document.querySelector(\"#profile\")))`, then press **Run Tests**."
+  ],
+  "sampleInput": "the profile form",
+  "expectedOutput": "{\"user\":\"ada\",\"lang\":[\"js\",\"py\"]}",
+  "hints": [
+    "Loop over data.keys(), skipping keys you have seen.",
+    "data.getAll(key) gives every value.",
+    "obj[key] = all.length > 1 ? all : all[0];"
+  ],
+  "id": "exercise-061-c",
+  "dir": "exercises/exercise-061-c-form-to-object"
+}

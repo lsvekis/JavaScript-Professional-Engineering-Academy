@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-012-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints true false false",
+      "kind": "output",
+      "expect": [
+        "true false false"
+      ]
+    },
+    {
+      "name": "Values are correct",
+      "kind": "value",
+      "expr": "[canBorrow, canEnterAlone, mustPay]",
+      "expect": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "Uses ||, && and !",
+      "kind": "check",
+      "code": "return /\\|\\|/.test(__jspa.source) && /&&/.test(__jspa.source) && /!/.test(__jspa.source)",
+      "expectText": "all three logical operators"
+    }
+  ]
+}

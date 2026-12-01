@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Toggle a setting immutably",
+  "objective": "Create an updated copy instead of mutating.",
+  "instructions": [
+    "Create `next` with spread so `settings` is unchanged.",
+    "Expected output: `light dark`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one settings object",
+  "expectedOutput": "light dark",
+  "hints": [
+    "Start with { ...settings }.",
+    "Add theme after the spread.",
+    "const next = { ...settings, theme: \"dark\" };"
+  ],
+  "id": "exercise-042-b",
+  "dir": "exercises/exercise-042-b-toggle-setting"
+}

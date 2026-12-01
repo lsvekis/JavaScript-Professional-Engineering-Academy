@@ -1,0 +1,335 @@
+{
+  "number": 22,
+  "openingQuestion": "A greeting function always says \"Hello, Ada\". How can the same function greet any customer?",
+  "objective": "Define parameters, pass arguments, use default parameters, handle missing arguments, and explain that primitives are passed by value.",
+  "prerequisites": [
+    "lesson-021"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functions",
+    "parameters"
+  ],
+  "starter": {
+    "code": "function greet(name) {\n  console.log(`Hello, ${name}!`);\n}\ngreet(\"Ada\");\ngreet(\"Grace\");\n",
+    "note": "name is a parameter: a placeholder filled by the argument in each call."
+  },
+  "beginner": [
+    "**Parameters** are names in the function's brackets: `function greet(name)`. They act like variables inside the function.",
+    "**Arguments** are the actual values you pass when calling: `greet(\"Ada\")`. The first argument goes to the first parameter, the second to the second, and so on.",
+    "If you pass fewer arguments than parameters, the missing ones are `undefined`. A **default parameter** gives a fallback: `function greet(name = \"guest\")`.",
+    "Extra arguments are ignored unless the function asks for them. Order matters: `price(qty, unit)` and `price(unit, qty)` give different meanings."
+  ],
+  "professional": [
+    "Primitives are passed by value: reassigning a parameter does not change the caller's variable. Objects are passed by sharing: the function receives a reference, so mutating the object is visible outside.",
+    "Defaults apply only when the argument is `undefined`, not when it is `null` or `0`. Defaults are evaluated at call time and can refer to earlier parameters.",
+    "Rest parameters (`...items`) collect any number of arguments into a real array; prefer them over the legacy `arguments` object.",
+    "When a function needs more than three parameters, accept one options object with destructuring: `createOrder({ id, qty, gift = false })`. Calls become self-describing and order-independent."
+  ],
+  "definitions": [
+    {
+      "term": "Parameter",
+      "definition": "A named input listed in a function definition."
+    },
+    {
+      "term": "Argument",
+      "definition": "The actual value passed to a function when it is called."
+    },
+    {
+      "term": "Default parameter",
+      "definition": "A value used when an argument is missing (undefined)."
+    },
+    {
+      "term": "Rest parameter",
+      "definition": "...name collects remaining arguments into an array."
+    },
+    {
+      "term": "Pass by value",
+      "definition": "The function receives a copy of a primitive value."
+    }
+  ],
+  "visual": {
+    "object": "object-014",
+    "title": "Argument and parameter explorer",
+    "caption": "Type arguments for a call and see which parameter each one fills, including defaults and missing values."
+  },
+  "prediction": {
+    "code": "function f(a, b = 2) {\n  console.log(a + b);\n}\nf(1);\nf(1, 5);\nf(1, undefined);\n",
+    "question": "What three numbers are printed?",
+    "options": [
+      "3, 6, 3",
+      "3, 6, NaN",
+      "1, 6, 1",
+      "3, 3, 3"
+    ],
+    "answer": 0,
+    "explanation": "The default applies when b is missing or undefined."
+  },
+  "debugging": "debug-022",
+  "scenario": {
+    "title": "Personalised emails",
+    "text": "A newsletter tool sends the same email to thousands of customers with their own name and plan. One function with parameters produces every version.",
+    "code": "function emailLine(name, plan = \"Free\") {\n  return `Hi ${name}, you are on the ${plan} plan.`;\n}\nconsole.log(emailLine(\"Ada\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-022-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Hi undefined",
+        "Hi",
+        "An error",
+        "Hi null"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: the missing argument is undefined.",
+        "The template still includes the value.",
+        "Missing arguments are allowed.",
+        "It is undefined, not null."
+      ],
+      "code": "function hi(name) { console.log(\"Hi \" + name); }\nhi();"
+    },
+    {
+      "id": "q-022-2",
+      "typeLabel": "Concept",
+      "question": "In greet(\"Ada\"), what is \"Ada\"?",
+      "options": [
+        "A parameter",
+        "An argument",
+        "A return value",
+        "A default"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The parameter is in the definition.",
+        "Correct.",
+        "Nothing is returned.",
+        "Not a default."
+      ]
+    },
+    {
+      "id": "q-022-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "10",
+        "5",
+        "null",
+        "0"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The default is not used for null.",
+        "null is passed.",
+        "Correct: null is a value, not undefined.",
+        "null is printed as null."
+      ],
+      "code": "function f(x = 10) { console.log(x); }\nf(null);"
+    },
+    {
+      "id": "q-022-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the result 2 x $5 for 5 items at $2?",
+      "options": [
+        "The template is wrong",
+        "The arguments are swapped",
+        "Multiplication is wrong",
+        "A default is missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It matches the parameters.",
+        "Correct: price(qty, unit) was called as price(2, 5).",
+        "It is fine.",
+        "Not needed."
+      ],
+      "code": "function price(qty, unit) { console.log(`${qty} x $${unit}`); }\nprice(2, 5);"
+    },
+    {
+      "id": "q-022-5",
+      "typeLabel": "Concept",
+      "question": "What does ...items collect?",
+      "options": [
+        "The first argument",
+        "All remaining arguments as an array",
+        "Only numbers",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It collects the rest.",
+        "Correct.",
+        "Any type.",
+        "It collects arguments."
+      ]
+    },
+    {
+      "id": "q-022-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A function needs six settings. Which call is clearest?",
+      "options": [
+        "createUser(\"Ada\", 36, true, false, \"UK\", 2)",
+        "createUser({ name: \"Ada\", age: 36, admin: true })",
+        "Six separate functions",
+        "Global variables"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to read and easy to mix up.",
+        "Correct: named options.",
+        "Over-split.",
+        "Hidden dependencies."
+      ]
+    }
+  ],
+  "summary": [
+    "Parameters are placeholders; arguments are the values passed.",
+    "Arguments match parameters by position.",
+    "Missing arguments are undefined; defaults replace undefined only.",
+    "Rest parameters collect any number of arguments."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-023",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Parameters and arguments",
+      "prompt": "Context: I know how to call functions.\nTask: Explain parameters, arguments and defaults with a shipping label example.\nConstraints: Beginner level.\nExpected behaviour: I can tell parameters from arguments.\nTesting: Ask me five quick questions."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Argument drill",
+      "prompt": "Context: I know parameters and defaults.\nTask: Give me six calls with missing, extra and null arguments and ask what is printed.\nConstraints: Wait for my answers.\nExpected behaviour: Each has one answer.\nTesting: Explain default rules for any I miss."
+    },
+    {
+      "category": "Debugging",
+      "title": "Wrong values",
+      "prompt": "Context: My function shows the price where the name should be.\nTask: Help me find the argument-order bug with questions.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest an options-object version."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Function inputs",
+      "prompt": "Context: I finished the price with tax exercise.\nTask: Create two functions to write with three parameters and one default.\nConstraints: Fictional data, exact output.\nExpected behaviour: Include a call that uses the default.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Long parameter lists",
+      "prompt": "Context: My function has five parameters.\nTask: Show me how to switch to an options object.\nConstraints: Keep behaviour identical.\nExpected behaviour: Calls are self-describing.\nTesting: Show before and after calls."
+    }
+  ],
+  "id": "lesson-022",
+  "title": "Parameters and arguments",
+  "slug": "lesson-022-parameters-and-arguments",
+  "module": "M05",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "One parameter, many calls",
+      "explanation": "Each call fills name with a different argument.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Welcome back, Ada",
+        "Welcome back, Linus"
+      ],
+      "mistakes": [
+        "Putting quotes around the parameter name in the template: \"${'name'}\"."
+      ],
+      "challenge": "Call welcome with your own name.",
+      "concepts": [
+        "parameter",
+        "argument"
+      ],
+      "difficulty": "beginner",
+      "feature": "parameters",
+      "appType": "customer greeting",
+      "id": "ex-022-01",
+      "files": {
+        "js": "examples/ex-022-01-one-parameter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Order matters",
+      "explanation": "Arguments fill parameters by position.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 x $4 = $12",
+        "4 x $3 = $12"
+      ],
+      "mistakes": [
+        "Swapping arguments: the result matches here, but the label is wrong."
+      ],
+      "challenge": "Add a third parameter for the item name.",
+      "concepts": [
+        "parameters",
+        "order"
+      ],
+      "difficulty": "beginner",
+      "feature": "argument order",
+      "appType": "checkout",
+      "id": "ex-022-02",
+      "files": {
+        "js": "examples/ex-022-02-two-parameters.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Default and missing values",
+      "explanation": "A default replaces undefined, and only undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Price USD",
+        "Price EUR",
+        "1 undefined"
+      ],
+      "mistakes": [
+        "Expecting null to trigger a default; only undefined does."
+      ],
+      "challenge": "Call label(\"Price\", undefined) and predict.",
+      "concepts": [
+        "default parameter"
+      ],
+      "difficulty": "intermediate",
+      "feature": "default parameters",
+      "appType": "settings",
+      "id": "ex-022-03",
+      "files": {
+        "js": "examples/ex-022-03-defaults.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Any number of arguments",
+      "explanation": "...prices collects all arguments into an array.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "5",
+        "10",
+        "0"
+      ],
+      "mistakes": [
+        "Placing ...rest before other parameters, which is a syntax error."
+      ],
+      "challenge": "Add a first parameter label before ...prices.",
+      "concepts": [
+        "rest parameter"
+      ],
+      "difficulty": "intermediate",
+      "feature": "rest parameters",
+      "appType": "calculator",
+      "id": "ex-022-04",
+      "files": {
+        "js": "examples/ex-022-04-rest-parameter.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-022-a",
+    "exercise-022-b",
+    "exercise-022-c"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "stage": 4,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the KPIs for all orders",
+      "kind": "check",
+      "code": "return [...document.querySelectorAll('#kpis dd')].map((d) => d.textContent).join(' / ') === '8 / $825.00 / $103.13 / 5'",
+      "expectText": "8 / $825.00 / $103.13 / 5"
+    },
+    {
+      "name": "Acceptance: Aurora Cafe is the top customer",
+      "kind": "check",
+      "code": "return document.querySelector('#customers tr').textContent === 'Aurora Cafe3$420.00' && document.querySelector('#products').textContent.startsWith('BEAN $360.00')",
+      "expectText": "Aurora Cafe 3 $420.00, BEAN first"
+    },
+    {
+      "name": "Acceptance: August only",
+      "kind": "check",
+      "code": "document.querySelector('#from').value = '2026-08-01'; document.querySelector('#to').value = '2026-08-31'; document.querySelector('#filter-form').requestSubmit(); return [...document.querySelectorAll('#kpis dd')].slice(0, 2).map((d) => d.textContent).join(' / ') === '3 / $349.00'",
+      "expectText": "3 / $349.00"
+    },
+    {
+      "name": "Acceptance: a reversed range is refused",
+      "kind": "check",
+      "code": "document.querySelector('#from').value = '2026-09-01'; document.querySelector('#filter-form').requestSubmit(); return document.querySelector('#filter-error').textContent === 'The start date must be before the end date.'",
+      "expectText": "range error"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Order totals",
+      "kind": "value",
+      "expr": "ORDERS.map(orderTotal)",
+      "expect": [
+        140,
+        70,
+        144,
+        120,
+        85,
+        105,
+        136,
+        25
+      ]
+    },
+    {
+      "name": "Join with customers",
+      "kind": "value",
+      "expr": "(() => { const e = enrichOrders(ORDERS, CUSTOMERS); return [e[0].customer, e[0].country, e[0].total, e[7].customer, e[7].country]; })()",
+      "expect": [
+        "Aurora Cafe",
+        "CA",
+        140,
+        "Unknown",
+        "?"
+      ]
+    },
+    {
+      "name": "Joining does not change the orders",
+      "kind": "value",
+      "expr": "(enrichOrders(ORDERS, CUSTOMERS), 'total' in ORDERS[0])",
+      "expect": false,
+      "hidden": true
+    },
+    {
+      "name": "Revenue by month",
+      "kind": "value",
+      "expr": "revenueBy(enrichOrders(ORDERS, CUSTOMERS), (o) => o.date.slice(0, 7))",
+      "expect": {
+        "2026-07": 210,
+        "2026-08": 349,
+        "2026-09": 266
+      }
+    },
+    {
+      "name": "Revenue by country",
+      "kind": "value",
+      "expr": "revenueBy(enrichOrders(ORDERS, CUSTOMERS), (o) => o.country)",
+      "expect": {
+        "CA": 540,
+        "US": 175,
+        "UK": 85,
+        "?": 25
+      }
+    },
+    {
+      "name": "Average order value",
+      "kind": "value",
+      "expr": "[averageOrderValue(enrichOrders(ORDERS, CUSTOMERS)), averageOrderValue([])]",
+      "expect": [
+        103.13,
+        0
+      ]
+    },
+    {
+      "name": "Customer ranking",
+      "kind": "value",
+      "expr": "customerStats(enrichOrders(ORDERS, CUSTOMERS)).slice(0, 2)",
+      "expect": [
+        {
+          "customer": "Aurora Cafe",
+          "orders": 3,
+          "revenue": 420
+        },
+        {
+          "customer": "Birch Books",
+          "orders": 2,
+          "revenue": 175
+        }
+      ]
+    },
+    {
+      "name": "Product ranking",
+      "kind": "value",
+      "expr": "topProducts(ORDERS).map((p) => p.sku + ' ' + p.revenue)",
+      "expect": [
+        "BEAN 360",
+        "PAPER 210",
+        "TOWEL 120",
+        "INK 75",
+        "CUP 60"
+      ]
+    },
+    {
+      "name": "Repeat-customer rate",
+      "kind": "value",
+      "expr": "[repeatRate(ORDERS), repeatRate([])]",
+      "expect": [
+        40,
+        0
+      ]
+    },
+    {
+      "name": "A date-range filter (closure)",
+      "kind": "value",
+      "expr": "enrichOrders(ORDERS, CUSTOMERS).filter(createFilter({ from: '2026-08-01', to: '2026-08-31' })).map((o) => o.id)",
+      "expect": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "name": "A country filter, and no filter",
+      "kind": "value",
+      "expr": "[enrichOrders(ORDERS, CUSTOMERS).filter(createFilter({ country: 'CA' })).length, enrichOrders(ORDERS, CUSTOMERS).filter(createFilter()).length]",
+      "expect": [
+        4,
+        8
+      ]
+    },
+    {
+      "name": "KPIs",
+      "kind": "value",
+      "expr": "kpis(enrichOrders(ORDERS, CUSTOMERS))",
+      "expect": {
+        "orders": 8,
+        "revenue": 825,
+        "average": 103.13,
+        "customers": 5
+      }
+    },
+    {
+      "name": "Date range validation",
+      "kind": "value",
+      "expr": "[validateRange('2026-09-01', '2026-08-01'), validateRange('2026-08-01', '2026-08-01'), validateRange('', '2026-08-01')]",
+      "expect": [
+        "The start date must be before the end date.",
+        "",
+        ""
+      ]
+    }
+  ]
+}

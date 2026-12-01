@@ -1,0 +1,335 @@
+{
+  "number": 46,
+  "openingQuestion": "Two functions both use a variable called total. Why don't they overwrite each other?",
+  "objective": "Explain global, function and block scope, predict which variable a name refers to, and keep variables in the smallest scope that needs them.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-021"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "scope"
+  ],
+  "starter": {
+    "code": "const appName = \"Shop\";\nfunction checkout() {\n  const total = 40;\n  if (total > 30) {\n    const message = \"Free delivery\";\n    console.log(appName, total, message);\n  }\n}\ncheckout();\n",
+    "note": "appName is global, total belongs to the function, and message exists only inside the if block."
+  },
+  "beginner": [
+    "**Scope** is the part of a program where a variable can be used.",
+    "**Global scope**: variables declared outside every function and block can be read anywhere.",
+    "**Function scope**: variables declared inside a function exist only while that function runs and cannot be seen outside it.",
+    "**Block scope**: `let` and `const` declared inside `{ }` (an if, a loop, or a bare block) exist only inside that block. Using them outside gives a ReferenceError."
+  ],
+  "professional": [
+    "`var` ignores blocks and is scoped to the whole function (or the global scope), which is why modern code uses `let` and `const`.",
+    "An inner variable with the same name as an outer one **shadows** it: inside the block, the name refers to the inner variable only.",
+    "Assigning to an undeclared name throws a ReferenceError in strict mode (and in modules and classes). In old sloppy-mode scripts it silently created a global.",
+    "Keep variables in the narrowest scope: fewer names are visible at each line, which reduces accidental reuse and makes code easier to move."
+  ],
+  "definitions": [
+    {
+      "term": "Scope",
+      "definition": "The region of code where a variable is visible."
+    },
+    {
+      "term": "Global scope",
+      "definition": "The outermost scope, visible to all code."
+    },
+    {
+      "term": "Function scope",
+      "definition": "Variables visible only inside the function that declares them."
+    },
+    {
+      "term": "Block scope",
+      "definition": "let and const visible only inside the { } block that declares them."
+    },
+    {
+      "term": "Shadowing",
+      "definition": "An inner variable hiding an outer variable with the same name."
+    }
+  ],
+  "visual": {
+    "object": "object-033",
+    "title": "Scope chain explorer",
+    "caption": "Step through nested functions and blocks and see which scope each name is found in."
+  },
+  "prediction": {
+    "code": "let x = 1;\n{\n  let x = 2;\n  x++;\n}\nconsole.log(x);\n",
+    "question": "What is printed?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "A ReferenceError"
+    ],
+    "answer": 0,
+    "explanation": "The block has its own x; the outer x is never changed."
+  },
+  "debugging": "debug-046",
+  "scenario": {
+    "title": "Large scripts",
+    "text": "In a large page script, every global name is shared with every other script. Keeping helpers inside functions and blocks prevents two features from silently overwriting each other's variables.",
+    "code": "function cartFeature() {\n  const count = 3;\n  return `cart ${count}`;\n}\nfunction inboxFeature() {\n  const count = 12;\n  return `inbox ${count}`;\n}\nconsole.log(cartFeature(), inboxFeature());\n"
+  },
+  "quiz": [
+    {
+      "id": "q-046-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "inside",
+        "undefined",
+        "A ReferenceError is thrown",
+        "null"
+      ],
+      "answer": 2,
+      "explanations": [
+        "msg is not visible outside the block.",
+        "It throws rather than printing.",
+        "Correct.",
+        "It throws."
+      ],
+      "code": "if (true) { const msg = \"inside\"; }\nconsole.log(msg);"
+    },
+    {
+      "id": "q-046-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "10",
+        "20",
+        "undefined",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: the function's n is separate.",
+        "That is the local n.",
+        "n is defined.",
+        "Valid."
+      ],
+      "code": "const n = 10;\nfunction f() { const n = 20; return n; }\nf();\nconsole.log(n);"
+    },
+    {
+      "id": "q-046-3",
+      "typeLabel": "Concept",
+      "question": "Which declarations are block-scoped?",
+      "options": [
+        "var only",
+        "let and const",
+        "function declarations only",
+        "All of them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "var is function-scoped.",
+        "Correct.",
+        "Not the answer here.",
+        "var is not."
+      ]
+    },
+    {
+      "id": "q-046-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print 3 instead of throwing a ReferenceError?",
+      "options": [
+        "var is function-scoped, so i exists after the loop",
+        "i++ runs twice",
+        "console.log is wrong",
+        "The loop has no body"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: use let.",
+        "It runs once per pass.",
+        "Not the cause.",
+        "The body is console.log."
+      ],
+      "code": "for (var i = 0; i < 3; i++) {}\nconsole.log(i);"
+    },
+    {
+      "id": "q-046-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "a b",
+        "b b",
+        "a a",
+        "b a"
+      ],
+      "answer": 3,
+      "explanations": [
+        "The inner name is read first.",
+        "The outer one is printed second.",
+        "The inner one is printed first.",
+        "Correct."
+      ],
+      "code": "const v = \"a\";\n{ const v = \"b\"; console.log(v); }\nconsole.log(v);"
+    },
+    {
+      "id": "q-046-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Where should a loop's running total be declared?",
+      "options": [
+        "As a global at the top of the file",
+        "Just before the loop, inside the function that needs it",
+        "Inside the loop body",
+        "With var anywhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Visible to everything.",
+        "Correct: the smallest scope that works.",
+        "It resets every pass.",
+        "var leaks."
+      ]
+    }
+  ],
+  "summary": [
+    "Scope decides where a variable is visible.",
+    "let and const are block-scoped; var is function-scoped.",
+    "Inner names shadow outer names.",
+    "Declare variables in the smallest scope that needs them."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-047",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "scope",
+      "prompt": "Context: I am learning scope in JavaScript.\nTask: Explain global, function and block scope with a shopping app example, including shadowing.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "scope drill",
+      "prompt": "Context: I have practised scope.\nTask: Give me six snippets with nested scopes and shadowed names and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "scope bug",
+      "prompt": "Context: My variable is not defined outside a loop, or has a value I did not expect.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "scope practice",
+      "prompt": "Context: I finished the scope exercises.\nTask: Create three exercises that fix scope mistakes.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "scope review",
+      "prompt": "Context: Here is my code that uses scope.\nTask: Review my code for variables declared in a wider scope than they need.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-046",
+  "title": "Global, function and block scope",
+  "slug": "lesson-046-global-function-and-block-scope",
+  "module": "M10",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Function scope",
+      "explanation": "Each call has its own local variables.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "12",
+        "undefined"
+      ],
+      "mistakes": [
+        "Expecting to read rate outside the function."
+      ],
+      "challenge": "Add a second function that also declares rate = 0.1 and call both.",
+      "concepts": [
+        "function scope"
+      ],
+      "difficulty": "beginner",
+      "feature": "local variables",
+      "appType": "tax calculator",
+      "id": "ex-046-01",
+      "files": {
+        "js": "examples/ex-046-01-function-scope.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Block scope",
+      "explanation": "let and const stay inside their block.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "72 B",
+        "95 A",
+        "ReferenceError"
+      ],
+      "mistakes": [
+        "Declaring a variable inside a loop and expecting it after the loop."
+      ],
+      "challenge": "Collect the grades in an array declared before the loop.",
+      "concepts": [
+        "block scope"
+      ],
+      "difficulty": "beginner",
+      "feature": "block scope",
+      "appType": "grade report",
+      "id": "ex-046-02",
+      "files": {
+        "js": "examples/ex-046-02-block-scope.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Shadowing",
+      "explanation": "The inner name hides the outer one inside its block.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "block",
+        "function",
+        "global"
+      ],
+      "mistakes": [
+        "Reusing a name and then being surprised which value is read."
+      ],
+      "challenge": "Rename the inner variables so nothing is shadowed.",
+      "concepts": [
+        "shadowing"
+      ],
+      "difficulty": "intermediate",
+      "feature": "shadowing",
+      "appType": "status banner",
+      "id": "ex-046-03",
+      "files": {
+        "js": "examples/ex-046-03-shadowing.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "var ignores blocks",
+      "explanation": "var is function-scoped; let is block-scoped.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "var",
+        "undefined"
+      ],
+      "mistakes": [
+        "Using var in loops and blocks and leaking values out of them."
+      ],
+      "challenge": "Change var to let and run again.",
+      "concepts": [
+        "var",
+        "let"
+      ],
+      "difficulty": "intermediate",
+      "feature": "var and let",
+      "appType": "legacy code",
+      "id": "ex-046-04",
+      "files": {
+        "js": "examples/ex-046-04-var-vs-let.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-046-a",
+    "exercise-046-b",
+    "exercise-046-c"
+  ]
+}

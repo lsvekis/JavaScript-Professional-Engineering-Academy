@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Find the missing return",
+  "objective": "Fix an arrow function with a block body.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "40",
+      "undefined",
+      "50",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "A block body needs return; without it the function returns undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the function return the discounted price (40). Use either a concise body or return.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "50",
+  "expectedOutput": "40",
+  "hints": [
+    "Braces turn off automatic return.",
+    "Either add return or remove the braces.",
+    "const discounted = (price) => price * 0.8;"
+  ],
+  "id": "exercise-024-a",
+  "dir": "exercises/exercise-024-a-missing-return"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Compare, do not assign",
+  "objective": "Fix a predicate that assigns instead of comparing.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "2 closed",
+      "3 open",
+      "1 closed",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "= assigns \"open\" to every ticket and returns a truthy string, so all tickets pass and ticket 2 is changed."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the predicate so it compares. Expected: `2 closed`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three tickets",
+  "expectedOutput": "2 closed",
+  "hints": [
+    "One = assigns.",
+    "Use === to compare.",
+    "(t) => t.status === \"open\""
+  ],
+  "id": "exercise-033-a",
+  "dir": "exercises/exercise-033-a-compare-not-assign"
+}

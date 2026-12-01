@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe and Ingredient Organizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Recipe and Ingredient Organizer</h1>
+    <fieldset><legend>In my pantry</legend><div id="pantry" class="row"></div></fieldset>
+    <p id="can-make" role="status"></p>
+    <ul id="recipes" class="list"></ul>
+    <h2>Shopping list for the ticked recipes</h2>
+    <ul id="shopping" class="list" aria-live="polite"></ul>
+  </main>
+  <script src="data.js"></script>
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

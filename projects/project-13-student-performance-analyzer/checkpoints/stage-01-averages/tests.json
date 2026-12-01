@@ -1,0 +1,47 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Averages to one decimal",
+      "kind": "value",
+      "expr": "[average([90, 80, 75]), average([1, 2]), average([])]",
+      "expect": [
+        81.7,
+        1.5,
+        0
+      ]
+    },
+    {
+      "name": "Letters",
+      "kind": "value",
+      "expr": "[95, 90, 89.9, 70, 60, 59].map(letterFor)",
+      "expect": [
+        "A",
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "name": "Student summaries",
+      "kind": "value",
+      "expr": "studentSummaries(STUDENTS).slice(0, 2)",
+      "expect": [
+        {
+          "name": "Ana",
+          "average": 86.3,
+          "letter": "B"
+        },
+        {
+          "name": "Bilal",
+          "average": 73.3,
+          "letter": "C"
+        }
+      ]
+    }
+  ]
+}

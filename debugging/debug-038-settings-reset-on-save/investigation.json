@@ -1,0 +1,27 @@
+{
+  "id": "debug-038",
+  "slug": "settings-reset-on-save",
+  "lesson": "lesson-038",
+  "level": 2,
+  "category": "Overwrite bug",
+  "title": "Changing the theme deletes the alert settings",
+  "problem": "After switching to dark mode, the user's alert preferences are gone.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log settings.prefs before and after the change.",
+    "Look at what is assigned to prefs."
+  ],
+  "expected": "dark true",
+  "actual": "dark undefined",
+  "hints": [
+    "What does prefs contain after setTheme?",
+    "Assigning a new object to prefs replaces every property inside it.",
+    "Update only the theme property, or spread the old prefs into the new object."
+  ],
+  "rootCause": "Replacing a nested object with a new literal discarded the sibling properties that were not included in it.",
+  "prevention": [
+    "Update the specific nested property, or copy the old object with spread.",
+    "Test that unrelated settings survive an update.",
+    "Write one function per setting instead of rebuilding whole objects."
+  ]
+}

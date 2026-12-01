@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-057-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints x = 2",
+      "kind": "output",
+      "expect": [
+        "x = 2"
+      ]
+    },
+    {
+      "name": "The page shows 2",
+      "kind": "value",
+      "expr": "document.querySelector(\"#pos\").textContent",
+      "expect": "2"
+    }
+  ]
+}

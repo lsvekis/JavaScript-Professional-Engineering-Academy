@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Convert currency",
+  "objective": "Map numbers to formatted strings.",
+  "instructions": [
+    "Create `euros` with map: multiply by RATE and format as `€` plus two decimals.",
+    "Print `€9.00, €40.95, €2.70`.",
+    "`usd` must not change.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[10, 45.5, 3]",
+  "expectedOutput": "€9.00, €40.95, €2.70",
+  "hints": [
+    "One callback: number in, string out.",
+    "(x * RATE).toFixed(2)",
+    "const euros = usd.map((x) => \"€\" + (x * RATE).toFixed(2));"
+  ],
+  "id": "exercise-032-b",
+  "dir": "exercises/exercise-032-b-convert-currency"
+}

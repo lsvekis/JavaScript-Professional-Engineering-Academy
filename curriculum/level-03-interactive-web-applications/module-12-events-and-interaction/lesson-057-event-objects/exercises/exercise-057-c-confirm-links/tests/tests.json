@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-057-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the blocked link",
+      "kind": "output",
+      "expect": [
+        "Blocked: https://example.com"
+      ]
+    },
+    {
+      "name": "Internal links are not cancelled",
+      "kind": "value",
+      "expr": "(() => { const a = document.createElement(\"a\"); a.href = \"#x\"; guard(a); const e = new MouseEvent(\"click\", { cancelable: true }); a.dispatchEvent(e); return e.defaultPrevented; })()",
+      "expect": false
+    }
+  ]
+}

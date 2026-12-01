@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Label your output",
+  "objective": "Make output self-explanatory with labels.",
+  "prediction": {
+    "question": "What does the first line print?",
+    "options": [
+      "width * height",
+      "84",
+      "127",
+      "12 7"
+    ],
+    "answer": 1,
+    "explanation": "The expression is calculated: 12 * 7 = 84. Nothing tells the reader what 84 means, which is the problem you will fix."
+  },
+  "instructions": [
+    "Predict, then press **Run Code**.",
+    "Add labels so the output is `Area: 84` and `Perimeter: 38`.",
+    "Keep the calculations: only add labels.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "width 12, height 7",
+  "expectedOutput": "Area: 84\nPerimeter: 38",
+  "hints": [
+    "console.log can take a label and a value separated by a comma.",
+    "Put \"Area:\" before the first calculation and \"Perimeter:\" before the second.",
+    "console.log(\"Area:\", width * height);"
+  ],
+  "id": "exercise-004-a",
+  "dir": "exercises/exercise-004-a-label-your-output"
+}

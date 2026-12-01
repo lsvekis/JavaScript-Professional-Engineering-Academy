@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Temperature and distance converter",
+  "objective": "Write formulas with the right precedence and round the results.",
+  "instructions": [
+    "Create `celsius` (30) and `km` (10).",
+    "Print `86 °F` and `6.2 miles`, both calculated.",
+    "Round the miles to one decimal with `Math.round(x * 10) / 10` or `toFixed(1)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "celsius 30, km 10",
+  "expectedOutput": "86 °F\n6.2 miles",
+  "hints": [
+    "Multiplication and division happen before + 32, which is what the formula needs.",
+    "To round to one decimal: multiply by 10, round, divide by 10.",
+    "const miles = Math.round(km * 0.621371 * 10) / 10;\nconsole.log(`${miles} miles`);"
+  ],
+  "id": "exercise-008-c",
+  "dir": "exercises/exercise-008-c-unit-converter"
+}

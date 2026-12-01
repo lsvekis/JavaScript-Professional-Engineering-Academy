@@ -1,0 +1,175 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the default pantry makes Cheese Toast",
+      "kind": "check",
+      "code": "return document.querySelector('#can-make').textContent === 'You can make: Cheese Toast'",
+      "expectText": "'You can make: Cheese Toast'"
+    },
+    {
+      "name": "Acceptance: ticking pepper adds two recipes",
+      "kind": "check",
+      "code": "const p = document.querySelector('#pantry input[value=\"pepper\"]'); p.checked = true; p.dispatchEvent(new Event('change', { bubbles: true })); const ok = document.querySelector('#can-make').textContent === 'You can make: Veggie Omelette, Cheese Toast, Pepper Stir-fry'; p.checked = false; p.dispatchEvent(new Event('change', { bubbles: true })); return ok",
+      "expectText": "three recipes with pepper"
+    },
+    {
+      "name": "Acceptance: scaling a recipe card",
+      "kind": "check",
+      "code": "const s = document.querySelector('[data-id=\"r1\"] [data-servings]'); s.value = '3'; s.dispatchEvent(new Event('change', { bubbles: true })); return document.querySelector('[data-id=\"r1\"] .muted').textContent.startsWith('300 g pasta, 4.5 pcs tomato')",
+      "expectText": "300 g pasta, 4.5 pcs tomato"
+    },
+    {
+      "name": "Acceptance: the shopping list for two ticked recipes",
+      "kind": "check",
+      "code": "for (const id of ['r3', 'r5']) { const c = document.querySelector('[data-id=\"' + id + '\"] [data-pick]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); } return [...document.querySelectorAll('#shopping li')].map((l) => l.textContent).join(' / ') === '1 tbsp olive oil / 2 pcs pepper'",
+      "expectText": "1 tbsp olive oil / 2 pcs pepper"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Every ingredient once, sorted",
+      "kind": "value",
+      "expr": "allIngredients(RECIPES)",
+      "expect": [
+        "bread",
+        "cheese",
+        "egg",
+        "garlic",
+        "olive oil",
+        "pasta",
+        "pepper",
+        "rice",
+        "tomato"
+      ]
+    },
+    {
+      "name": "Recipes with garlic",
+      "kind": "value",
+      "expr": "recipesWith(RECIPES, 'garlic').map((r) => r.name)",
+      "expect": [
+        "Tomato Pasta",
+        "Garlic Rice",
+        "Pepper Stir-fry"
+      ]
+    },
+    {
+      "name": "Quick recipes",
+      "kind": "value",
+      "expr": "[quickRecipes(RECIPES, 15).map((r) => r.id), quickRecipes(RECIPES, 18).length]",
+      "expect": [
+        [
+          "r2",
+          "r4"
+        ],
+        3
+      ]
+    },
+    {
+      "name": "Missing ingredients",
+      "kind": "value",
+      "expr": "[missingFor(RECIPES[0], ['egg', 'cheese', 'bread', 'garlic', 'rice']), missingFor(RECIPES[3], ['bread', 'cheese'])]",
+      "expect": [
+        [
+          "pasta",
+          "tomato",
+          "olive oil"
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Makeable recipes",
+      "kind": "value",
+      "expr": "[makeable(RECIPES, ['egg', 'cheese', 'bread', 'garlic', 'rice']), makeable(RECIPES, ['egg', 'cheese', 'bread', 'garlic', 'rice', 'pepper'])]",
+      "expect": [
+        [
+          "Cheese Toast"
+        ],
+        [
+          "Veggie Omelette",
+          "Cheese Toast",
+          "Pepper Stir-fry"
+        ]
+      ]
+    },
+    {
+      "name": "An empty pantry makes nothing",
+      "kind": "value",
+      "expr": "makeable(RECIPES, [])",
+      "expect": [],
+      "hidden": true
+    },
+    {
+      "name": "Scaling for 3",
+      "kind": "value",
+      "expr": "scaleRecipe(RECIPES[0], 3).ingredients.map((i) => i.qty)",
+      "expect": [
+        300,
+        4.5,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "Scaling does not change the original (deep copy)",
+      "kind": "value",
+      "expr": "(scaleRecipe(RECIPES[0], 6), [RECIPES[0].servings, RECIPES[0].ingredients[0].qty])",
+      "expect": [
+        2,
+        200
+      ]
+    },
+    {
+      "name": "Scaling rounds to 2 decimals",
+      "kind": "value",
+      "expr": "scaleRecipe(RECIPES[2], 3).ingredients[1].qty",
+      "expect": 4.5
+    },
+    {
+      "name": "Shopping list for two recipes",
+      "kind": "value",
+      "expr": "shoppingList([RECIPES[2], RECIPES[4]], ['egg', 'cheese', 'bread', 'garlic', 'rice'])",
+      "expect": [
+        {
+          "item": "olive oil",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        {
+          "item": "pepper",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ]
+    },
+    {
+      "name": "Repeated ingredients are added together",
+      "kind": "value",
+      "expr": "shoppingList([RECIPES[1], RECIPES[4]], ['egg'])",
+      "expect": [
+        {
+          "item": "cheese",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "item": "garlic",
+          "qty": 1,
+          "unit": "cloves"
+        },
+        {
+          "item": "pepper",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "item": "rice",
+          "qty": 150,
+          "unit": "g"
+        }
+      ]
+    }
+  ]
+}

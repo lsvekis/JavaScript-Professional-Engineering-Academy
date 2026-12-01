@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Clicks on the badge",
+  "objective": "Find the row with closest.",
+  "env": "dom",
+  "html": "<ul id=\"inbox\">\n  <li data-id=\"a1\">Welcome <span class=\"badge\">new</span></li>\n  <li data-id=\"a2\">Invoice <span class=\"badge\">new</span></li>\n</ul>\n",
+  "prediction": {
+    "question": "What does the starter print when the second badge is clicked?",
+    "options": [
+      "Opened: a2",
+      "Opened: undefined",
+      "Opened: null",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "event.target is the span, which has no data-id, so dataset.id is undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the handler find the li that contains the click.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "click the second badge",
+  "expectedOutput": "Opened: a2",
+  "hints": [
+    "The clicked element may be inside the li.",
+    "closest(\"li\") walks up to the li.",
+    "opened = event.target.closest(\"li\").dataset.id;"
+  ],
+  "id": "exercise-059-a",
+  "dir": "exercises/exercise-059-a-target-vs-closest"
+}

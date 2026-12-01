@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-040-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the current name",
+      "kind": "output",
+      "expect": [
+        "Ada Lovelace"
+      ]
+    },
+    {
+      "name": "Uses customerId",
+      "kind": "check",
+      "code": "return /customerId/.test(__jspa.source.split('console.log')[0].split('];').slice(-1)[0] || '') || /\\.find\\(/.test(__jspa.source)",
+      "expectText": "a lookup by customerId"
+    }
+  ]
+}

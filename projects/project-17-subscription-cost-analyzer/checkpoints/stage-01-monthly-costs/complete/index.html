@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription Cost Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Subscription Cost Analyzer</h1>
+    <table><thead><tr><th>Cancel?</th><th>Name</th><th>Billed</th><th class="num">Per month</th><th class="num">Last used</th></tr></thead><tbody id="rows"></tbody></table>
+    <p>Total: <strong id="total">–</strong></p>
+    <p id="categories" class="small muted"></p>
+    <p id="top" class="small"></p>
+    <div class="row"><div class="field"><label for="days">Not used for more than (days)</label><input id="days" type="number" value="30" style="width:80px"></div><button type="button" id="tick-unused" class="secondary">Tick unused</button></div>
+    <p id="unused"></p>
+    <p class="big" id="savings" role="status">–</p>
+    <h2>Add a subscription</h2>
+    <form id="add-form" class="row" novalidate>
+      <div class="field"><label for="name">Name</label><input id="name"></div>
+      <div class="field"><label for="price">Price</label><input id="price" style="width:80px"></div>
+      <div class="field"><label for="cycle">Billed</label><select id="cycle"><option>monthly</option><option>yearly</option><option>weekly</option></select></div>
+      <button type="submit">Add</button>
+    </form>
+    <p id="add-error" class="error" aria-live="polite"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="subs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

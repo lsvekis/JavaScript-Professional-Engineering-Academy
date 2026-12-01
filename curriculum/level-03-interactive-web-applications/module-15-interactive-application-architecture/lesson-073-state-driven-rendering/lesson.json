@@ -1,0 +1,340 @@
+{
+  "number": 73,
+  "openingQuestion": "Several components show the same data. When it changes, how does each one find out?",
+  "objective": "Connect components to one store so every state change re-renders the views that depend on it, and keep updates predictable with actions.",
+  "prerequisites": [
+    "lesson-072",
+    "lesson-066"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "architecture",
+    "state-driven-ui"
+  ],
+  "starter": {
+    "code": "const store = createStore({ count: 0 });\nfunction createStore(state) {\n  const subs = new Set();\n  return {\n    get: () => state,\n    dispatch(action) {\n      if (action.type === \"inc\") state = { ...state, count: state.count + 1 };\n      subs.forEach((f) => f(state));\n    },\n    subscribe: (f) => { subs.add(f); f(state); }\n  };\n}\nstore.subscribe((s) => { document.querySelector(\"#a\").textContent = s.count; });\nstore.subscribe((s) => { document.querySelector(\"#b\").textContent = s.count > 0 ? \"busy\" : \"idle\"; });\nstore.dispatch({ type: \"inc\" });\nconsole.log(document.querySelector(\"#a\").textContent, document.querySelector(\"#b\").textContent);\n",
+    "html": "<p id=\"a\"></p>\n<p id=\"b\"></p>\n",
+    "note": "Two views subscribe to one store. One dispatched action updates the state, and both views re-render from it.",
+    "env": "dom"
+  },
+  "beginner": [
+    "In **state-driven rendering**, the interface is always calculated from state. You never edit the page directly in response to a click; you change the state.",
+    "A **store** holds the state. Views **subscribe** to it and re-render whenever it changes.",
+    "Changes are described as **actions**: small objects such as `{ type: \"add\", text: \"Milk\" }`. One function, the **reducer**, turns the old state and an action into the new state.",
+    "Because every change goes through one place, you can log every action and see exactly how the app got into its current state."
+  ],
+  "professional": [
+    "A reducer is pure: `(state, action) => newState`. No DOM, no storage, no time or randomness. That makes it trivially testable and replayable.",
+    "Side effects (saving to storage, fetching) run in subscribers or in code around `dispatch`, never inside the reducer.",
+    "Re-render only what depends on the part of state that changed (compare old and new slices) when rendering is expensive; for small apps re-rendering everything is fine.",
+    "This is the pattern behind Redux, Vuex/Pinia and React's useReducer. Writing it by hand once makes those libraries much easier to understand."
+  ],
+  "definitions": [
+    {
+      "term": "State-driven rendering",
+      "definition": "Rendering the interface entirely from state, and changing the interface only by changing state."
+    },
+    {
+      "term": "Action",
+      "definition": "An object describing a change, usually with a type and data."
+    },
+    {
+      "term": "Reducer",
+      "definition": "A pure function that takes the current state and an action and returns the new state."
+    },
+    {
+      "term": "Dispatch",
+      "definition": "Sending an action to the store so the reducer can apply it."
+    },
+    {
+      "term": "Subscriber",
+      "definition": "A function the store calls after each change, typically a view's render."
+    }
+  ],
+  "visual": {
+    "object": "object-050",
+    "title": "Dynamic list rendering laboratory",
+    "caption": "Dispatch actions to a list app and watch the reducer produce new state and the list re-render, with an action log you can replay."
+  },
+  "prediction": {
+    "code": "const reducer = (s, a) => (a.type === \"add\" ? s + 1 : s);\nconst actions = [{ type: \"add\" }, { type: \"noop\" }, { type: \"add\" }];\nconsole.log(actions.reduce(reducer, 10));\n",
+    "question": "What is printed?",
+    "options": [
+      "13",
+      "12",
+      "10",
+      "11"
+    ],
+    "answer": 1,
+    "explanation": "Two add actions increase 10 to 12; the unknown action returns the state unchanged."
+  },
+  "debugging": "debug-073",
+  "scenario": {
+    "title": "Undo in editors",
+    "text": "Drawing and spreadsheet apps keep every change as an action. Undo replays all actions except the last one through the reducer, and collaborative editors send the same actions to other people's browsers to keep everyone in sync.",
+    "code": "const reducer = (s, a) => s + a;\nconst actions = [3, 4, -2];\nconsole.log(\"now:\", actions.reduce(reducer, 0), \"after undo:\", actions.slice(0, -1).reduce(reducer, 0));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-073-1",
+      "typeLabel": "Concept",
+      "question": "What is a reducer?",
+      "options": [
+        "A function that shrinks arrays",
+        "A pure function (state, action) => new state",
+        "A DOM method",
+        "A storage API"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not specifically.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-073-2",
+      "typeLabel": "Concept",
+      "question": "Where should saving to localStorage happen?",
+      "options": [
+        "Inside the reducer",
+        "In a subscriber or around dispatch",
+        "In the action object",
+        "In CSS"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Keeps the reducer impure.",
+        "Correct.",
+        "Actions are data.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-073-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the view not update after dispatch?",
+      "options": [
+        "The reducer mutated and returned the same object, and the view skips unchanged state",
+        "dispatch is async",
+        "Arrays cannot be state",
+        "Views cannot subscribe"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: return a new object.",
+        "It is synchronous here.",
+        "They can.",
+        "They can."
+      ],
+      "code": "case \"add\": state.items.push(action.item); return state;"
+    },
+    {
+      "id": "q-073-4",
+      "typeLabel": "Predict the output",
+      "question": "Two views subscribe; one action is dispatched. How many times does each view render, counting the initial render on subscribe?",
+      "options": [
+        "Once",
+        "Twice",
+        "Three times",
+        "Never"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Plus the initial render.",
+        "Correct.",
+        "Only one action.",
+        "They render."
+      ]
+    },
+    {
+      "id": "q-073-5",
+      "typeLabel": "Concept",
+      "question": "What does an action usually contain?",
+      "options": [
+        "DOM elements",
+        "A type and the data needed for the change",
+        "The whole new state",
+        "A function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "That is the reducer's job.",
+        "Actions are plain data."
+      ]
+    },
+    {
+      "id": "q-073-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A counter appears in the header and the sidebar. Which is more reliable?",
+      "options": [
+        "Each click handler updates both elements",
+        "Both views subscribe to one store and render from state",
+        "The sidebar copies the header's text",
+        "A timer syncs them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to miss one.",
+        "Correct.",
+        "Fragile.",
+        "Wasteful."
+      ]
+    }
+  ],
+  "summary": [
+    "The UI is a function of state; change state, not the page.",
+    "Actions describe changes; a pure reducer applies them.",
+    "Views subscribe to a store and re-render.",
+    "Side effects run outside the reducer."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-074",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "state-driven rendering",
+      "prompt": "Context: I am learning state-driven rendering in JavaScript.\nTask: Explain stores, actions, reducers and subscribers with a small list app.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "state-driven rendering drill",
+      "prompt": "Context: I have practised state-driven rendering.\nTask: Give me six reducers and action lists and ask what the final state is.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "state-driven rendering bug",
+      "prompt": "Context: My view does not update after I dispatch an action.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "state-driven rendering practice",
+      "prompt": "Context: I finished the state-driven rendering exercises.\nTask: Create three exercises with reducers and connected views.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "state-driven rendering review",
+      "prompt": "Context: Here is my code that uses state-driven rendering.\nTask: Review my store and reducer for mutation and side effects.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-073",
+  "title": "State-driven rendering",
+  "slug": "lesson-073-state-driven-rendering",
+  "module": "M15",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A reducer",
+      "explanation": "All changes to a to-do list in one pure function.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "add [\"Read\"]",
+        "add [\"Read\",\"Run\"]",
+        "toggle [\"Read*\",\"Run\"]",
+        "clearDone [\"Run\"]"
+      ],
+      "mistakes": [
+        "Mutating state inside the reducer (state.push), which breaks change detection and replay."
+      ],
+      "challenge": "Add an \"edit\" action that changes a todo's text.",
+      "concepts": [
+        "reducer",
+        "actions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "state-driven rendering",
+      "appType": "to-do app",
+      "env": "dom",
+      "id": "ex-073-01",
+      "files": {
+        "js": "examples/ex-073-01-reducer.js",
+        "html": "examples/ex-073-01-reducer.html"
+      }
+    },
+    {
+      "title": "Several views, one store",
+      "explanation": "A list and a counter both re-render from the same state.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 2 items"
+      ],
+      "mistakes": [
+        "Updating the count in the click handler and forgetting it in another place that adds items."
+      ],
+      "challenge": "Add a Remove last button.",
+      "concepts": [
+        "store",
+        "subscribe"
+      ],
+      "difficulty": "intermediate",
+      "feature": "state-driven rendering",
+      "appType": "inventory",
+      "env": "dom",
+      "id": "ex-073-02",
+      "files": {
+        "js": "examples/ex-073-02-connected-views.js",
+        "html": "examples/ex-073-02-connected-views.html"
+      }
+    },
+    {
+      "title": "Side effects in subscribers",
+      "explanation": "Saving belongs next to the store, not inside the reducer.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Theme: dark dark"
+      ],
+      "mistakes": [
+        "Calling localStorage.setItem inside the reducer, so tests of the reducer write to storage."
+      ],
+      "challenge": "Only save when the theme actually changed.",
+      "concepts": [
+        "side effects",
+        "persistence"
+      ],
+      "difficulty": "advanced",
+      "feature": "state-driven rendering",
+      "appType": "settings",
+      "env": "dom",
+      "id": "ex-073-03",
+      "files": {
+        "js": "examples/ex-073-03-effects.js",
+        "html": "examples/ex-073-03-effects.html"
+      }
+    },
+    {
+      "title": "Logging and replaying actions",
+      "explanation": "A log of actions can rebuild any state.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "state: 4 actions: 4",
+        "after 2 actions: 7"
+      ],
+      "mistakes": [
+        "Changing state outside dispatch, which makes the log incomplete."
+      ],
+      "challenge": "Add an undo that replays all but the last action.",
+      "concepts": [
+        "replay",
+        "debugging"
+      ],
+      "difficulty": "advanced",
+      "feature": "state-driven rendering",
+      "appType": "drawing app",
+      "env": "dom",
+      "id": "ex-073-04",
+      "files": {
+        "js": "examples/ex-073-04-action-log.js",
+        "html": "examples/ex-073-04-action-log.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-073-a",
+    "exercise-073-b",
+    "exercise-073-c"
+  ]
+}

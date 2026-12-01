@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-004-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Three lines at the right levels",
+      "kind": "output",
+      "expect": [
+        "Stock level: 2",
+        "Low stock: 2 left",
+        "Reorder required"
+      ],
+      "levels": [
+        "log",
+        "warn",
+        "error"
+      ],
+      "explain": "The second line must use console.warn and the third console.error."
+    },
+    {
+      "name": "Uses the stock value in the warning",
+      "kind": "check",
+      "code": "return /console\\.warn\\([^)]*stock/.test(__jspa.source)",
+      "expectText": "console.warn(...) mentions stock"
+    }
+  ]
+}

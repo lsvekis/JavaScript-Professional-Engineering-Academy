@@ -1,0 +1,228 @@
+{
+  "id": "project-12",
+  "title": "Product Catalogue Explorer",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Filter, search, sort and summarise a product catalogue with a pipeline of array methods driven by one filter object.",
+  "problem": "An online shop's catalogue is hard to browse: visitors want to pick a category, set a maximum price, hide out-of-stock items, search by name and sort, all at once. The shop also wants quick statistics for the current selection.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Filter by category ('all' keeps everything), maximum price and stock.",
+    "Search names, ignoring capitals.",
+    "Sort by price (both ways), name or rating without changing the data.",
+    "Combine every option in one applyFilters pipeline with defaults for missing options.",
+    "Count products per category and calculate min, max and average price."
+  ],
+  "userStories": [
+    "As a shopper, I want outdoor items under $50 that are in stock.",
+    "As a shopper, I want the best-rated items first.",
+    "As the shop owner, I want the average price of what is shown."
+  ],
+  "acceptance": [
+    "Outdoor, max $50, in stock only shows Water Bottle.",
+    "Sorting by rating puts Wool Blanket first.",
+    "The summary for all products shows 8 products from $12 to $249, average $64.88."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional products. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "catalogue.js",
+        "role": "Filters, search, sort, pipeline and statistics. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Builds the filter object from the controls and renders the cards. Provided."
+      }
+    ],
+    "flow": "Controls → { category, maxPrice, inStock, query, sort } → applyFilters(PRODUCTS, options) → render cards + priceStats + categoryCounts"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "filters",
+      "title": "Filters",
+      "lessons": [
+        "lesson-033",
+        "lesson-026",
+        "lesson-044"
+      ],
+      "goal": "Write the three filters.",
+      "concepts": [
+        "filter",
+        "null checks",
+        "objects in arrays"
+      ],
+      "steps": [
+        "Discover the problem: too many products to browse.",
+        "Implement byCategory, upToPrice and inStock.",
+        "Run the tests: no price limit is different from a limit of 0."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "catalogue.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-filters",
+      "starterFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "search-and-sort",
+      "title": "Search and sort",
+      "lessons": [
+        "lesson-028",
+        "lesson-032",
+        "lesson-039"
+      ],
+      "goal": "Search names and sort a copy.",
+      "concepts": [
+        "includes",
+        "sort comparators",
+        "copies vs references"
+      ],
+      "steps": [
+        "Implement searchByName.",
+        "Implement sortProducts on a copy for the four orders.",
+        "Press Run App and try the controls."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "catalogue.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-search-and-sort",
+      "starterFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "pipeline-and-stats",
+      "title": "Pipeline and statistics",
+      "lessons": [
+        "lesson-035",
+        "lesson-041",
+        "lesson-034"
+      ],
+      "goal": "Combine everything in one pipeline and summarise the result.",
+      "concepts": [
+        "destructuring defaults",
+        "pipelines",
+        "reduce",
+        "spread with Math.min"
+      ],
+      "steps": [
+        "Implement applyFilters with a destructured options object and defaults.",
+        "Implement categoryCounts and priceStats.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "catalogue.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-pipeline-and-stats",
+      "starterFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "catalogue.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "catalogue.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "catalogue.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/catalogue.test.js"
+  },
+  "sampleData": [
+    "sample-data/filters.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "A maximum price of 0 shows everything.",
+      "fix": "Check maxPrice == null, not !maxPrice, because 0 is falsy."
+    },
+    {
+      "problem": "The original order changes after sorting.",
+      "fix": "sort mutates: copy with [...products] first."
+    },
+    {
+      "problem": "The average shows many decimals.",
+      "fix": "Round to cents in priceStats."
+    }
+  ],
+  "extensions": [
+    "Add a minimum rating filter.",
+    "Paginate the results six at a time.",
+    "Remember the chosen filters in the URL query string."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Product Catalogue Explorer. Task: explain how a destructured options object with defaults keeps applyFilters easy to call. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Product Catalogue Explorer passes the visible tests. Task: check my filters for falsy-value bugs such as a price limit of 0. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Product Catalogue Explorer. Task: help me plan this extension: add a minimum rating filter. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#sort').value = 'rating'; document.querySelector('#filters').dispatchEvent(new Event('change'));"
+}

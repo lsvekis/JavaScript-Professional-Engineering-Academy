@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Explain the problem",
+  "objective": "Map validity flags to messages.",
+  "env": "dom",
+  "html": "<input id=\"qty\" type=\"number\" min=\"1\" max=\"10\" required>\n",
+  "instructions": [
+    "Complete `problem(field)` using `field.validity`.",
+    "Return `Required`, `Too small`, `Too big`, or `OK`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"\", 0, 11, 4",
+  "expectedOutput": "Required\nToo small\nToo big\nOK",
+  "hints": [
+    "validity.valueMissing",
+    "validity.rangeUnderflow and rangeOverflow",
+    "Check them in order and return \"OK\" at the end."
+  ],
+  "id": "exercise-063-b",
+  "dir": "exercises/exercise-063-b-explain-error"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Toggle a task",
+  "objective": "Update an item found by id.",
+  "instructions": [
+    "Use find to get the task.",
+    "Flip `done` with `!` and return the new value; return null when the id is unknown.",
+    "Expected: `true false null`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "ids 1, 2, 5",
+  "expectedOutput": "true false null",
+  "hints": [
+    "const task = tasks.find(...)",
+    "Check for undefined before changing it.",
+    "task.done = !task.done; return task.done;"
+  ],
+  "id": "exercise-030-b",
+  "dir": "exercises/exercise-030-b-toggle-task"
+}

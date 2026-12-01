@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-073-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 1 2 false",
+      "kind": "output",
+      "expect": [
+        "1 2 false"
+      ]
+    },
+    {
+      "name": "Unknown actions return the same state",
+      "kind": "value",
+      "expr": "(() => { const s = [1]; return cart(s, { type: \"nope\" }) === s; })()",
+      "expect": true
+    }
+  ]
+}

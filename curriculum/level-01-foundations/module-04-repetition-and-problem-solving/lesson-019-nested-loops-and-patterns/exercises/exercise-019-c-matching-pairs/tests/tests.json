@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-019-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both pairs",
+      "kind": "output",
+      "expect": [
+        "12 + 3",
+        "8 + 7"
+      ]
+    },
+    {
+      "name": "pairs is 2",
+      "kind": "value",
+      "expr": "pairs",
+      "expect": 2
+    },
+    {
+      "name": "Inner loop starts after i",
+      "kind": "check",
+      "code": "return /=\\s*i\\s*\\+\\s*1/.test(__jspa.source)",
+      "expectText": "j = i + 1"
+    }
+  ]
+}

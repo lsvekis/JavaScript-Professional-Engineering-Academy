@@ -1,0 +1,343 @@
+{
+  "number": 69,
+  "openingQuestion": "Storage and networks only carry text. How do you send an array of objects through them and get the same array back?",
+  "objective": "Convert data to and from JSON with JSON.stringify and JSON.parse, handle invalid JSON, and know which values JSON cannot represent.",
+  "prerequisites": [
+    "lesson-068",
+    "lesson-036"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "storage",
+    "json"
+  ],
+  "starter": {
+    "code": "const cart = [{ id: \"lamp\", qty: 2 }];\nconst text = JSON.stringify(cart);\nconsole.log(text, typeof text);\nconst back = JSON.parse(text);\nconsole.log(back[0].qty + 1);\n",
+    "note": "JSON.stringify turns data into a string; JSON.parse turns the string back into data. That is how objects travel through storage and networks."
+  },
+  "beginner": [
+    "**JSON** (JavaScript Object Notation) is a text format for data: objects, arrays, strings, numbers, booleans and `null`.",
+    "`JSON.stringify(value)` converts a value to a JSON string. `JSON.parse(text)` converts JSON text back into a value.",
+    "To save an object in localStorage: `setItem(key, JSON.stringify(obj))`. To load it: `JSON.parse(getItem(key))`.",
+    "JSON keys must use double quotes, and it has no comments, no trailing commas, no functions and no `undefined`."
+  ],
+  "professional": [
+    "`JSON.parse` throws a `SyntaxError` on invalid text, for example data saved by an old version or edited by hand. Always wrap it in try/catch and fall back to a default.",
+    "Some values do not survive: `undefined` and functions are dropped from objects (and become `null` in arrays), `NaN` and `Infinity` become `null`, Dates become ISO strings, and Map and Set become `{}`.",
+    "`JSON.stringify(value, null, 2)` pretty-prints with two-space indentation. A replacer array or function controls which keys are written.",
+    "A reviver function in `JSON.parse(text, reviver)` can turn ISO date strings back into Date objects. Validate parsed data before trusting its shape."
+  ],
+  "definitions": [
+    {
+      "term": "JSON",
+      "definition": "A text format for structured data based on JavaScript object and array syntax."
+    },
+    {
+      "term": "Serialization",
+      "definition": "Converting data in memory into a format such as a JSON string for storage or transfer."
+    },
+    {
+      "term": "JSON.stringify",
+      "definition": "A method that converts a value into a JSON string."
+    },
+    {
+      "term": "JSON.parse",
+      "definition": "A method that converts JSON text back into a JavaScript value; it throws on invalid input."
+    },
+    {
+      "term": "Reviver",
+      "definition": "A function passed to JSON.parse that can transform values as they are read."
+    }
+  ],
+  "visual": {
+    "object": "object-048",
+    "title": "JSON serialization laboratory",
+    "caption": "Serialize objects that contain dates, undefined, NaN, Maps and functions, and compare what goes in with what comes back."
+  },
+  "prediction": {
+    "code": "const text = JSON.stringify({ a: 1, b: undefined, c: [undefined, 2] });\nconsole.log(text);\n",
+    "question": "What is printed?",
+    "options": [
+      "{\"a\":1,\"b\":undefined,\"c\":[undefined,2]}",
+      "{\"a\":1,\"c\":[null,2]}",
+      "{\"a\":1,\"c\":[2]}",
+      "{\"a\":1,\"b\":null,\"c\":[null,2]}"
+    ],
+    "answer": 1,
+    "explanation": "Object properties with undefined are dropped; undefined inside an array becomes null to keep positions."
+  },
+  "debugging": "debug-069",
+  "scenario": {
+    "title": "APIs speak JSON",
+    "text": "Almost every web API sends and receives JSON. A weather app receives a JSON forecast, parses it, shows it and stores the last response in local storage so it can show something while offline.",
+    "code": "const response = '{\"city\":\"Toronto\",\"temps\":[3,5,4]}';\nconst data = JSON.parse(response);\nconsole.log(data.city, Math.max(...data.temps));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-069-1",
+      "typeLabel": "Concept",
+      "question": "What does JSON.stringify return?",
+      "options": [
+        "An object",
+        "A string",
+        "A Map",
+        "A number"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It returns text.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-069-2",
+      "typeLabel": "Predict the output",
+      "question": "What does JSON.parse(\"[1, 2]\").length give?",
+      "options": [
+        "\"2\"",
+        "2",
+        "5",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "A number.",
+        "Correct.",
+        "Not the text length.",
+        "Valid JSON."
+      ]
+    },
+    {
+      "id": "q-069-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the app crash on start for some users?",
+      "options": [
+        "Stored text may not be valid JSON and parse throws",
+        "getItem is slow",
+        "JSON.parse needs two arguments",
+        "Arrays cannot be stored"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: wrap in try/catch.",
+        "It is fast.",
+        "One is fine.",
+        "They can as JSON."
+      ],
+      "code": "const prefs = JSON.parse(localStorage.getItem(\"prefs\"));"
+    },
+    {
+      "id": "q-069-4",
+      "typeLabel": "Concept",
+      "question": "What happens to a Date in JSON.stringify?",
+      "options": [
+        "It is dropped",
+        "It becomes an ISO date string",
+        "It stays a Date",
+        "It becomes a number"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is kept as text.",
+        "Correct.",
+        "Parsing gives a string.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-069-5",
+      "typeLabel": "Concept",
+      "question": "Which is valid JSON?",
+      "options": [
+        "{name: \"Ada\"}",
+        "{\"name\": \"Ada\"}",
+        "{'name': 'Ada'}",
+        "{\"name\": \"Ada\",}"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Keys need double quotes.",
+        "Correct.",
+        "Single quotes are not allowed.",
+        "No trailing commas."
+      ]
+    },
+    {
+      "id": "q-069-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is safer when loading saved data?",
+      "options": [
+        "JSON.parse(getItem(key))",
+        "A helper that handles null, catches SyntaxError and checks the shape",
+        "eval(getItem(key))",
+        "String(getItem(key))"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Crashes on bad data.",
+        "Correct.",
+        "Runs arbitrary code.",
+        "Does not parse."
+      ]
+    }
+  ],
+  "summary": [
+    "JSON is text that represents objects, arrays and simple values.",
+    "stringify to save or send; parse to load or receive.",
+    "Some values (undefined, functions, Date, Map, Set, NaN) do not survive unchanged.",
+    "Parse inside try/catch and validate the shape."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-070",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "JSON serialization",
+      "prompt": "Context: I am learning JSON serialization in JavaScript.\nTask: Explain JSON.stringify and JSON.parse, including values that do not survive, with examples.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "JSON serialization drill",
+      "prompt": "Context: I have practised JSON serialization.\nTask: Give me six stringify/parse puzzles and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "JSON serialization bug",
+      "prompt": "Context: My saved cart comes back as \"[object Object]\".\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "JSON serialization practice",
+      "prompt": "Context: I finished the JSON serialization exercises.\nTask: Create three exercises that save and load objects with JSON and handle bad data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "JSON serialization review",
+      "prompt": "Context: Here is my code that uses JSON serialization.\nTask: Review my JSON code for unsafe parsing and values that are lost.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-069",
+  "title": "JSON serialization",
+  "slug": "lesson-069-json-serialization",
+  "module": "M14",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Saving an array of objects",
+      "explanation": "stringify on save, parse on load: the same data comes back.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[{\"id\":\"lamp\",\"qty\":2},{\"id\":\"mug\",\"qty\":1}]",
+        "2 mug false"
+      ],
+      "mistakes": [
+        "Saving the object directly with setItem and getting \"[object Object]\"."
+      ],
+      "challenge": "Add a qty to the loaded cart and save it again.",
+      "concepts": [
+        "JSON.stringify",
+        "JSON.parse"
+      ],
+      "difficulty": "beginner",
+      "feature": "JSON serialization",
+      "appType": "shopping cart",
+      "env": "dom",
+      "browserApi": "JSON",
+      "id": "ex-069-01",
+      "files": {
+        "js": "examples/ex-069-01-round-trip.js",
+        "html": "examples/ex-069-01-round-trip.html"
+      }
+    },
+    {
+      "title": "What JSON loses",
+      "explanation": "Some values change or disappear on the way through JSON.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"when\":\"2027-01-02T03:04:05.000Z\",\"score\":null,\"tags\":{}}",
+        "string"
+      ],
+      "mistakes": [
+        "Expecting Dates and Sets to come back as Dates and Sets."
+      ],
+      "challenge": "Store tags as an array with [...value.tags].",
+      "concepts": [
+        "serialization limits",
+        "Date"
+      ],
+      "difficulty": "intermediate",
+      "feature": "JSON serialization",
+      "appType": "event log",
+      "env": "dom",
+      "browserApi": "JSON.stringify",
+      "id": "ex-069-02",
+      "files": {
+        "js": "examples/ex-069-02-lossy.js",
+        "html": "examples/ex-069-02-lossy.html"
+      }
+    },
+    {
+      "title": "Parsing safely",
+      "explanation": "Invalid JSON throws; a helper returns a fallback instead.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ignoring bad data: SyntaxError",
+        "{\"theme\":\"light\"}",
+        "[]"
+      ],
+      "mistakes": [
+        "Calling JSON.parse directly on stored text and crashing the app when it is corrupted."
+      ],
+      "challenge": "Remove the bad key after ignoring it.",
+      "concepts": [
+        "try/catch",
+        "SyntaxError"
+      ],
+      "difficulty": "intermediate",
+      "feature": "JSON serialization",
+      "appType": "preferences",
+      "env": "dom",
+      "browserApi": "JSON.parse",
+      "id": "ex-069-03",
+      "files": {
+        "js": "examples/ex-069-03-safe-parse.js",
+        "html": "examples/ex-069-03-safe-parse.html"
+      }
+    },
+    {
+      "title": "Pretty printing and revivers",
+      "explanation": "Indentation helps people; a reviver restores Dates.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\n  \"title\": \"Launch\",\n  \"at\": \"2027-05-01T00:00:00.000Z\"\n}",
+        "true 4"
+      ],
+      "mistakes": [
+        "Parsing dates by hand in many places instead of once in a reviver."
+      ],
+      "challenge": "Write a replacer array that only keeps title.",
+      "concepts": [
+        "reviver",
+        "pretty print"
+      ],
+      "difficulty": "advanced",
+      "feature": "JSON serialization",
+      "appType": "calendar",
+      "env": "dom",
+      "browserApi": "JSON.parse",
+      "id": "ex-069-04",
+      "files": {
+        "js": "examples/ex-069-04-reviver.js",
+        "html": "examples/ex-069-04-reviver.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-069-a",
+    "exercise-069-b",
+    "exercise-069-c"
+  ]
+}

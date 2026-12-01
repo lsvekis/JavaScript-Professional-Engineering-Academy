@@ -1,0 +1,278 @@
+{
+  "id": "project-20",
+  "title": "Business Data Analytics Toolkit",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "The Level 2 capstone: join orders to customers, total revenue by month, country, customer and product, and filter everything by date range and country with closures.",
+  "problem": "A small wholesaler has customers and orders in two separate lists, and one order even points to a customer who was deleted. The owner wants key figures (orders, revenue, average order value, customers), revenue by month and country, the best customers and products, a repeat-customer rate, and the ability to filter all of it by dates and country.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3. This capstone combines everything from Level 2: collections, array methods, objects, modern syntax and closures.",
+  "requirements": [
+    "Total each order from its items.",
+    "Join orders to customers with a Map, marking missing customers as Unknown.",
+    "Total revenue by any grouping function (month, country).",
+    "Calculate the average order value.",
+    "Rank customers (orders and revenue) and products (revenue).",
+    "Calculate the repeat-customer rate.",
+    "Create a reusable filter from a date range and country (a closure).",
+    "Validate the date range."
+  ],
+  "userStories": [
+    "As the owner, I want revenue per month for the quarter.",
+    "As the owner, I want my best customers and products.",
+    "As the owner, I want the same figures for Canada in August only."
+  ],
+  "acceptance": [
+    "All orders: 8 orders, $825.00 revenue, $103.13 average, 5 customers.",
+    "Aurora Cafe is the top customer with 3 orders and $420.00.",
+    "BEAN is the top product with $360.00.",
+    "August only: 3 orders and $349.00.",
+    "A start date after the end date shows 'The start date must be before the end date.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional customers and orders. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "analytics.js",
+        "role": "Totals, join, grouping, rankings, repeat rate, filters and KPIs. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Filter form, KPI tiles and report tables. Provided."
+      }
+    ],
+    "flow": "ORDERS + CUSTOMERS → enrichOrders → createFilter(options) → filter → kpis / revenueBy(month) / revenueBy(country) / customerStats / topProducts → render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "join",
+      "title": "Totals and join",
+      "lessons": [
+        "lesson-038",
+        "lesson-045",
+        "lesson-043"
+      ],
+      "goal": "Total each order and join orders to customers.",
+      "concepts": [
+        "nested arrays",
+        "Map lookups",
+        "optional chaining",
+        "nullish coalescing"
+      ],
+      "steps": [
+        "Discover the problem: two lists and a missing customer.",
+        "Implement orderTotal with destructuring.",
+        "Implement enrichOrders with a Map; handle the unknown customer.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analytics.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-join",
+      "starterFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "grouping",
+      "title": "Grouping",
+      "lessons": [
+        "lesson-034",
+        "lesson-024",
+        "lesson-037"
+      ],
+      "goal": "Total revenue by any grouping function.",
+      "concepts": [
+        "functions as arguments",
+        "reduce",
+        "dynamic keys"
+      ],
+      "steps": [
+        "Implement revenueBy with a key function.",
+        "Implement averageOrderValue.",
+        "Press Run App."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analytics.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-grouping",
+      "starterFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "rankings",
+      "title": "Rankings",
+      "lessons": [
+        "lesson-035",
+        "lesson-045",
+        "lesson-041"
+      ],
+      "goal": "Rank customers and products and measure repeat business.",
+      "concepts": [
+        "Map of objects",
+        "flatMap",
+        "Set sizes"
+      ],
+      "steps": [
+        "Implement customerStats.",
+        "Implement topProducts with flatMap.",
+        "Implement repeatRate.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analytics.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-rankings",
+      "starterFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "filters-and-kpis",
+      "title": "Filters and KPIs",
+      "lessons": [
+        "lesson-048",
+        "lesson-042",
+        "lesson-044"
+      ],
+      "goal": "Filter every report with a closure and summarise it.",
+      "concepts": [
+        "closures",
+        "default parameters",
+        "key figures",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement createFilter returning a function that remembers its options.",
+        "Implement kpis and validateRange.",
+        "Run the logic and acceptance tests.",
+        "Complete the capstone with an extension challenge and document it."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "analytics.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-04-filters-and-kpis",
+      "starterFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analytics.js",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "analytics.js",
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "analytics.js",
+      "app.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/analytics.test.js"
+  },
+  "sampleData": [
+    "sample-data/kpis.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The unknown customer crashes the join.",
+      "fix": "byId.get returns undefined: use c?.name ?? 'Unknown'."
+    },
+    {
+      "problem": "The filter ignores the dates.",
+      "fix": "ISO dates compare correctly as text; check you return the combined condition from the inner function."
+    },
+    {
+      "problem": "Revenue shows 825.0000001.",
+      "fix": "Round totals to cents as you add them."
+    }
+  ],
+  "extensions": [
+    "Add a 'compare with previous period' figure to each KPI.",
+    "Group revenue by product within each country.",
+    "Flag orders whose customer is missing and suggest which customer they may belong to."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Business Data Analytics Toolkit (Level 2 capstone). Task: explain how createFilter keeps its options after it returns (a closure). Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Business Data Analytics Toolkit (Level 2 capstone) passes the visible tests. Task: check my join and rankings for data problems such as missing customers. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Business Data Analytics Toolkit (Level 2 capstone). Task: help me plan this extension: compare each KPI with the previous period. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "number": 63,
+  "openingQuestion": "Before writing any validation code, what can the browser already check for you?",
+  "objective": "Use HTML validation attributes, read the validity state and checkValidity from JavaScript, and style and report invalid fields.",
+  "prerequisites": [
+    "lesson-062"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "forms",
+    "validation"
+  ],
+  "starter": {
+    "code": "const email = document.querySelector(\"#email\");\nconsole.log(email.checkValidity(), email.validity.valueMissing);\nemail.value = \"not-an-email\";\nconsole.log(email.checkValidity(), email.validity.typeMismatch);\nemail.value = \"kim@example.com\";\nconsole.log(email.checkValidity());\n",
+    "html": "<input id=\"email\" type=\"email\" required>\n",
+    "note": "required and type=\"email\" are checked by the browser. JavaScript can ask whether a field is valid and why not.",
+    "env": "dom"
+  },
+  "beginner": [
+    "HTML can describe rules: `required`, `type=\"email\"`, `type=\"number\"` with `min` and `max`, `minlength`, `maxlength` and `pattern`.",
+    "When a form is submitted, the browser checks these rules first. If any fail it shows a message and does **not** fire `submit`.",
+    "From JavaScript, `field.checkValidity()` returns `true` or `false`, and `form.checkValidity()` checks every field at once.",
+    "`field.validity` explains the result with flags such as `valueMissing`, `typeMismatch`, `tooShort`, `rangeOverflow` and `patternMismatch`."
+  ],
+  "professional": [
+    "An invalid field fires an `invalid` event (which does not bubble; listen with capture on the form). Use it to show your own messages.",
+    "`novalidate` on the form turns off the browser's pop-ups while keeping the validity API, which lets you show inline messages instead.",
+    "CSS `:invalid` and `:user-invalid` style invalid fields; `:user-invalid` waits until the person has interacted, so empty required fields are not red on page load.",
+    "`validationMessage` is localised and differs between browsers. Show it, but never compare against its exact text in code or tests; check `validity` flags instead."
+  ],
+  "definitions": [
+    {
+      "term": "Constraint validation",
+      "definition": "The browser's built-in checking of rules such as required, type, min, max and pattern."
+    },
+    {
+      "term": "checkValidity",
+      "definition": "A method that returns whether a field or form passes its constraints, firing invalid events for failures."
+    },
+    {
+      "term": "ValidityState",
+      "definition": "The object in field.validity with a flag for each kind of failure and a valid summary flag."
+    },
+    {
+      "term": "pattern attribute",
+      "definition": "A regular expression the whole value must match."
+    },
+    {
+      "term": "novalidate",
+      "definition": "A form attribute that turns off automatic validation on submit."
+    }
+  ],
+  "visual": {
+    "object": "object-044",
+    "title": "Input validation laboratory",
+    "caption": "Change the attributes and the value of a field and see each validity flag, checkValidity and the :invalid styling update."
+  },
+  "prediction": {
+    "code": "// HTML: <input id=\"n\" type=\"number\" max=\"5\">\nconst n = document.getElementById(\"n\");\nn.value = \"\";\nconsole.log(n.checkValidity());\nn.value = \"9\";\nconsole.log(n.checkValidity());\n",
+    "question": "What is printed?",
+    "options": [
+      "false, false",
+      "true, false",
+      "true, true",
+      "false, true"
+    ],
+    "answer": 1,
+    "explanation": "An empty field is valid unless it is required. 9 is above max, so the second check fails."
+  },
+  "debugging": "debug-063",
+  "scenario": {
+    "title": "Checkout forms",
+    "text": "Payment pages mark the card fields with required, inputmode and pattern so the browser catches empty or malformed values before any script runs. JavaScript adds friendlier inline messages using the same validity flags, and the server checks everything again.",
+    "code": "const rules = [\"required\", \"pattern\", \"min/max\", \"type=email\"];\nconsole.log(\"Browser checks:\", rules.join(\", \"));\nconsole.log(\"Server still validates: true\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-063-1",
+      "typeLabel": "Concept",
+      "question": "What does the browser do when a required field is empty and the form is submitted?",
+      "options": [
+        "Submits anyway",
+        "Shows a message and does not fire submit",
+        "Clears the form",
+        "Reloads"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It blocks it.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-063-2",
+      "typeLabel": "Concept",
+      "question": "Which flag is true when a type=\"email\" field holds \"abc\"?",
+      "options": [
+        "valueMissing",
+        "typeMismatch",
+        "patternMismatch",
+        "tooShort"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It has a value.",
+        "Correct.",
+        "No pattern was set.",
+        "No minlength."
+      ]
+    },
+    {
+      "id": "q-063-3",
+      "typeLabel": "Predict the output",
+      "question": "An input has pattern=\"[0-9]{3}\" and value \"1234\". What is validity.patternMismatch?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The pattern must match the whole value.",
+        "Correct.",
+        "It is a boolean.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-063-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this listener never run?",
+      "options": [
+        "invalid does not bubble, so a non-capture listener on the form misses it",
+        "invalid is not an event",
+        "checkValidity does not fire events",
+        "forms cannot listen"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: add { capture: true }.",
+        "It is.",
+        "It fires invalid on failing fields.",
+        "They can."
+      ],
+      "code": "form.addEventListener(\"invalid\", show);\nform.checkValidity();"
+    },
+    {
+      "id": "q-063-5",
+      "typeLabel": "Concept",
+      "question": "Why should tests not compare validationMessage text?",
+      "options": [
+        "It is always empty",
+        "It differs between browsers and languages",
+        "It is read-only",
+        "It contains HTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is set for invalid fields.",
+        "Correct.",
+        "Read-only is fine to compare.",
+        "It is text."
+      ]
+    },
+    {
+      "id": "q-063-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which approach is best for a sign-up form?",
+      "options": [
+        "Only JavaScript checks",
+        "HTML constraints plus validity-based messages, and server-side validation",
+        "Only HTML constraints",
+        "Only server checks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Duplicates the browser.",
+        "Correct.",
+        "Messages are generic and client checks can be bypassed.",
+        "Slow feedback."
+      ]
+    }
+  ],
+  "summary": [
+    "HTML attributes describe validation rules.",
+    "The browser blocks invalid submissions before submit fires.",
+    "checkValidity and validity flags expose the result to JavaScript.",
+    "Client checks help people; the server must still validate."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-064",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "native form validation",
+      "prompt": "Context: I am learning native form validation in JavaScript.\nTask: Explain required, type, min, max, pattern and the validity API with a small form.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "native form validation drill",
+      "prompt": "Context: I have practised native form validation.\nTask: Give me six fields with values and ask which validity flags are true.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "native form validation bug",
+      "prompt": "Context: My invalid listener on the form never runs.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "native form validation practice",
+      "prompt": "Context: I finished the native form validation exercises.\nTask: Create three exercises that read validity flags with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "native form validation review",
+      "prompt": "Context: Here is my code that uses native form validation.\nTask: Review my form markup and suggest built-in constraints that replace custom code.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-063",
+  "title": "Native browser validation",
+  "slug": "lesson-063-native-browser-validation",
+  "module": "M13",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Reading validity flags",
+      "explanation": "Each rule has its own flag, so you know exactly what is wrong.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "\"\" true false false false",
+        "\"12\" false true false false",
+        "\"200\" false false true false",
+        "\"30\" false false false true"
+      ],
+      "mistakes": [
+        "Writing your own range check when min and max already exist."
+      ],
+      "challenge": "Add step=\"5\" and try 31.",
+      "concepts": [
+        "validity",
+        "min and max"
+      ],
+      "difficulty": "beginner",
+      "feature": "native validation",
+      "appType": "registration form",
+      "env": "dom",
+      "browserApi": "ValidityState",
+      "id": "ex-063-01",
+      "files": {
+        "js": "examples/ex-063-01-flags.js",
+        "html": "examples/ex-063-01-flags.html"
+      }
+    },
+    {
+      "title": "Patterns and lengths",
+      "explanation": "pattern must match the whole value; minlength checks length.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ABC-12 false",
+        "abc-12 true",
+        "ABC-123 true",
+        "true"
+      ],
+      "mistakes": [
+        "Expecting minlength to fail for a value set from code; length limits are only checked after the person edits the field."
+      ],
+      "challenge": "Make the pattern accept lower case letters too.",
+      "concepts": [
+        "pattern",
+        "minlength"
+      ],
+      "difficulty": "intermediate",
+      "feature": "native validation",
+      "appType": "voucher codes",
+      "env": "dom",
+      "browserApi": "ValidityState.patternMismatch",
+      "id": "ex-063-02",
+      "files": {
+        "js": "examples/ex-063-02-pattern.js",
+        "html": "examples/ex-063-02-pattern.html"
+      }
+    },
+    {
+      "title": "Blocking submission",
+      "explanation": "If any field is invalid, requestSubmit fires invalid events and no submit.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "invalid: name",
+        "invalid: email",
+        "true",
+        "submitted"
+      ],
+      "mistakes": [
+        "Listening for invalid on the form without capture: invalid does not bubble."
+      ],
+      "challenge": "Add novalidate and see what changes.",
+      "concepts": [
+        "checkValidity",
+        "invalid event"
+      ],
+      "difficulty": "intermediate",
+      "feature": "native validation",
+      "appType": "contact form",
+      "env": "dom",
+      "browserApi": "HTMLFormElement.checkValidity",
+      "id": "ex-063-03",
+      "files": {
+        "js": "examples/ex-063-03-form-check.js",
+        "html": "examples/ex-063-03-form-check.html"
+      }
+    },
+    {
+      "title": "Styling from validity",
+      "explanation": "The :invalid pseudo-class follows validity, so CSS can mark fields.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "false true"
+      ],
+      "mistakes": [
+        "Showing every empty required field as an error before the person has typed anything."
+      ],
+      "challenge": "Use :user-invalid in the CSS panel.",
+      "concepts": [
+        ":invalid",
+        "CSS state"
+      ],
+      "difficulty": "beginner",
+      "feature": "native validation",
+      "appType": "shipping form",
+      "env": "dom",
+      "browserApi": "CSS :invalid",
+      "id": "ex-063-04",
+      "files": {
+        "js": "examples/ex-063-04-css-state.js",
+        "html": "examples/ex-063-04-css-state.html",
+        "css": "examples/ex-063-04-css-state.css"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-063-a",
+    "exercise-063-b",
+    "exercise-063-c"
+  ]
+}

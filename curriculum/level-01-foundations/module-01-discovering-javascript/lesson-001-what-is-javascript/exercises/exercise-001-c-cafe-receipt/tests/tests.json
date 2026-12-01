@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-001-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the three receipt lines",
+      "kind": "output",
+      "expect": [
+        "Coffee: 4",
+        "Muffin: 3",
+        "Total: 7"
+      ]
+    },
+    {
+      "name": "The total uses addition",
+      "kind": "check",
+      "code": "return /\\+/.test(__jspa.source.replace(/\\/\\/.*$/gm, ''))",
+      "expectText": "The code contains a + calculation",
+      "explain": "Calculate the total with + instead of typing 7."
+    },
+    {
+      "name": "Runs without errors",
+      "kind": "noError"
+    }
+  ]
+}

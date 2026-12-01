@@ -1,0 +1,222 @@
+{
+  "id": "project-28",
+  "title": "Interactive Shopping Cart",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A shopping cart rendered from state: add products, change quantities, remove lines, apply a discount code with rules, and see shipping and totals update. Saved in localStorage.",
+  "problem": "A small stationery shop needs a cart page. Prices must add up exactly, quantities have limits, discount codes have conditions, shipping is free above a threshold, and the cart must survive a page reload.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Store prices in cents and format them as $0.00 only for display.",
+    "The cart is an array of { id, qty }; lines join it with the product list.",
+    "Add a product (quantity at most 10), change a quantity (0 removes the line), remove a line.",
+    "Codes: SAVE10 is 10% off; FIVEOFF is $5.00 off a subtotal of at least $20.00. Codes ignore spaces and capitals.",
+    "Shipping is $3.99, free when the total after discount is $30.00 or more, and $0 for an empty cart.",
+    "Announce additions, show code messages accessibly and save the cart."
+  ],
+  "userStories": [
+    "As a shopper, I want to see my total change as I edit quantities.",
+    "As a shopper, I want to know why a code did not work.",
+    "As a shopper, I want my cart kept if I close the tab."
+  ],
+  "acceptance": [
+    "The cart starts with 2 Notebooks and 1 Sticky notes: subtotal $10.99.",
+    "Adding the Desk lamp gives $35.98.",
+    "FIVEOFF on $24.99 gives $5.00 off and a total of $23.98.",
+    "An unknown code shows 'That code is not valid.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Product list, cart table, totals, code form."
+      },
+      {
+        "name": "State",
+        "file": "cart.js",
+        "role": "Money, lines, quantities, codes, totals. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Rendering, events, storage. Your work."
+      }
+    ],
+    "flow": "Click/change → cart = addToCart / setQty / removeFromCart(cart, …) → save → renderCart() + renderTotals()"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "render",
+      "title": "Products and cart",
+      "lessons": [
+        "lesson-071",
+        "lesson-067",
+        "lesson-054"
+      ],
+      "goal": "Join the cart with the products and draw both, with exact money.",
+      "concepts": [
+        "money in cents",
+        "joining data",
+        "tables from state"
+      ],
+      "steps": [
+        "Discover the problem: 0.1 + 0.2 is not 0.3, so prices are stored in cents.",
+        "Implement formatMoney, cartLines and subtotal.",
+        "Implement renderProducts and renderCart.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "cart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-render",
+      "starterFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "change",
+      "title": "Add, change and remove",
+      "lessons": [
+        "lesson-059",
+        "lesson-062",
+        "lesson-073"
+      ],
+      "goal": "Change the cart through buttons and number inputs.",
+      "concepts": [
+        "event delegation",
+        "change events",
+        "clamping values",
+        "live regions"
+      ],
+      "steps": [
+        "Implement addToCart, setQty and removeFromCart.",
+        "Implement bindEvents with delegated listeners.",
+        "Press Run App and fill the cart.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "cart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-change",
+      "starterFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "codes-and-totals",
+      "title": "Codes, shipping and saving",
+      "lessons": [
+        "lesson-064",
+        "lesson-065",
+        "lesson-068"
+      ],
+      "goal": "Apply discount rules, add shipping and save the cart.",
+      "concepts": [
+        "business rules",
+        "rule tables",
+        "accessible messages",
+        "localStorage"
+      ],
+      "steps": [
+        "Implement applyCode and totals.",
+        "Implement renderTotals, bindCode, saveCart and loadCart.",
+        "Run all the tests.",
+        "Try an extension: a new kind of code."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "cart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-codes-and-totals",
+      "starterFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cart.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cart.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "cart.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/cart.test.js"
+  },
+  "sampleData": [
+    "sample-data/cart.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Totals show values like 35.980000000000004.",
+      "fix": "Keep prices in cents and only divide by 100 in formatMoney."
+    },
+    {
+      "problem": "Typing a quantity does nothing.",
+      "fix": "Listen for change on #cart-body; the inputs are replaced on every render."
+    },
+    {
+      "problem": "A code still applies after removing items.",
+      "fix": "renderTotals checks the code again against the new subtotal."
+    }
+  ],
+  "extensions": [
+    "Add a BUY2GET1 code for notebooks.",
+    "Show how much more to spend for free shipping.",
+    "Keep the accepted code in storage too."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Interactive Shopping Cart. Task: explain why the cart stores prices in cents. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Interactive Shopping Cart passes the visible tests. Task: check my discount rules for edge cases such as a discount larger than the subtotal. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Interactive Shopping Cart. Task: help me plan this extension: show how much more to spend for free shipping. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[aria-label=\"Add Desk lamp to cart\"]').click();"
+}

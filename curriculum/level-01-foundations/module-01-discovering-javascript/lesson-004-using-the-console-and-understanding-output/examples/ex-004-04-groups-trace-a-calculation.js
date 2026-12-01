@@ -1,0 +1,11 @@
+const price = 25;
+const quantity = 3;
+const discount = 10;
+console.group("Price check");
+console.log("price:", price);
+console.log("quantity:", quantity);
+const subtotal = price * quantity;
+console.log("subtotal:", subtotal);
+console.log("after discount:", subtotal - discount);
+console.groupEnd();
+console.log("Done");

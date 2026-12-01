@@ -1,0 +1,368 @@
+{
+  "number": 52,
+  "openingQuestion": "A page has hundreds of elements. How does your code find exactly the price, the button or the list it needs?",
+  "objective": "Select elements with getElementById, querySelector and querySelectorAll using CSS selectors, handle missing elements, and search inside a container.",
+  "prerequisites": [
+    "lesson-051"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "dom",
+    "selectors"
+  ],
+  "starter": {
+    "code": "const intro = document.querySelector(\"#intro\");\nconsole.log(intro.textContent);\nconst items = document.querySelectorAll(\".item\");\nconsole.log(items.length);\n",
+    "note": "querySelector takes a CSS selector and returns the first match; querySelectorAll returns all matches.",
+    "html": "<nav>\n  <a href=\"/\" class=\"active\">Home</a>\n  <a href=\"/shop\">Shop</a>\n</nav>\n<p id=\"intro\">Welcome back</p>\n",
+    "env": "dom"
+  },
+  "beginner": [
+    "`document.getElementById(\"total\")` finds the element with `id=\"total\"`. Note: no `#` here.",
+    "`document.querySelector(selector)` accepts any CSS selector (`#id`, `.class`, `tag`, `[attr]`) and returns the **first** match, or `null`.",
+    "`document.querySelectorAll(selector)` returns a **NodeList** of every match. It has `length` and `forEach`, and you can spread it into an array.",
+    "Call `querySelector` on an element instead of `document` to search only inside that element."
+  ],
+  "professional": [
+    "A missing element gives `null`, and calling a method on null throws. Decide whether a missing element is a bug (fail loudly) or optional (use `?.`).",
+    "querySelectorAll returns a static snapshot; elements added later are not included. getElementsByClassName returns a live collection.",
+    "Prefer stable hooks for scripts, such as ids or `data-*` attributes, over styling classes that designers may rename.",
+    "Scoped queries (`card.querySelector(\".price\")`) keep components independent and avoid matching the same class elsewhere on the page."
+  ],
+  "definitions": [
+    {
+      "term": "Selector",
+      "definition": "A CSS pattern such as #id, .class or tag that matches elements."
+    },
+    {
+      "term": "querySelector",
+      "definition": "Returns the first element matching a selector, or null."
+    },
+    {
+      "term": "querySelectorAll",
+      "definition": "Returns a static NodeList of all elements matching a selector."
+    },
+    {
+      "term": "NodeList",
+      "definition": "A list-like collection of nodes with length and forEach."
+    }
+  ],
+  "visual": {
+    "object": "object-037",
+    "title": "CSS selector explorer",
+    "caption": "Type a selector and see exactly which elements in the HTML it matches, in document order."
+  },
+  "prediction": {
+    "code": "// HTML: <p class=\"x\">A</p><p class=\"x\">B</p>\nconsole.log(document.querySelector(\".x\").textContent);\nconsole.log(document.querySelectorAll(\".x\").length);\n",
+    "question": "What is printed?",
+    "options": [
+      "A then 2",
+      "B then 2",
+      "AB then 1",
+      "A then 1"
+    ],
+    "answer": 0,
+    "explanation": "querySelector returns the first match; querySelectorAll finds both."
+  },
+  "debugging": "debug-052",
+  "scenario": {
+    "title": "Updating every price",
+    "text": "A sale banner applies a discount to every price on a product page. The script selects all price elements with one selector, reads each value and writes the new price back, so adding a product to the page needs no script change.",
+    "code": "// document.querySelectorAll(\"[data-price]\").forEach((el) => {\n//   el.textContent = (Number(el.dataset.price) * 0.9).toFixed(2);\n// });\nconsole.log(\"One selector updates every price\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-052-1",
+      "typeLabel": "Concept",
+      "question": "What does querySelector return when nothing matches?",
+      "options": [
+        "undefined",
+        "null",
+        "An empty NodeList",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It returns null.",
+        "Correct.",
+        "That is querySelectorAll.",
+        "It does not throw."
+      ]
+    },
+    {
+      "id": "q-052-2",
+      "typeLabel": "Concept",
+      "question": "Which selects the element with id=\"cart\"?",
+      "options": [
+        "document.querySelector(\"cart\")",
+        "document.getElementById(\"#cart\")",
+        "document.querySelector(\"#cart\")",
+        "document.querySelector(\".cart\")"
+      ],
+      "answer": 2,
+      "explanations": [
+        "That matches a <cart> tag.",
+        "getElementById takes the bare id.",
+        "Correct.",
+        "That matches a class."
+      ]
+    },
+    {
+      "id": "q-052-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw TypeError: buttons.map is not a function?",
+      "options": [
+        "NodeList has no map; spread it into an array first",
+        "There are no buttons",
+        "map needs two arguments",
+        "querySelectorAll returns null"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: [...buttons].map(...).",
+        "Then the list is just empty.",
+        "Not the cause.",
+        "It never returns null."
+      ],
+      "code": "const buttons = document.querySelectorAll(\"button\");\nbuttons.map((b) => b.textContent);"
+    },
+    {
+      "id": "q-052-4",
+      "typeLabel": "Predict the output",
+      "question": "For two .card elements each with one .price inside, what is printed?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: the search is limited to the first card.",
+        "Only one card is searched.",
+        "The first card has a price.",
+        "Valid."
+      ],
+      "code": "const first = document.querySelector(\".card\");\nconsole.log(first.querySelectorAll(\".price\").length);"
+    },
+    {
+      "id": "q-052-5",
+      "typeLabel": "Concept",
+      "question": "Which selector matches buttons with a data-action attribute?",
+      "options": [
+        "button.data-action",
+        "button[data-action]",
+        "button#data-action",
+        "data-action button"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a class.",
+        "Correct.",
+        "That is an id.",
+        "That is a descendant selector."
+      ]
+    },
+    {
+      "id": "q-052-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is the more stable hook for a script to find a delete button?",
+      "options": [
+        "button.red.small",
+        "[data-action=\"delete\"]",
+        "div > div > button:nth-child(3)",
+        "button:last-child"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Styling classes change.",
+        "Correct: a purpose-named attribute.",
+        "Breaks when layout changes.",
+        "Breaks when buttons move."
+      ]
+    }
+  ],
+  "summary": [
+    "getElementById takes a bare id; querySelector takes any CSS selector.",
+    "querySelector returns the first match or null.",
+    "querySelectorAll returns a NodeList of all matches.",
+    "Search inside a container to keep queries local."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-053",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "selecting DOM elements",
+      "prompt": "Context: I am learning selecting DOM elements in JavaScript.\nTask: Explain getElementById, querySelector and querySelectorAll with id, class and attribute selectors.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "selecting DOM elements drill",
+      "prompt": "Context: I have practised selecting DOM elements.\nTask: Give me six HTML snippets with selector code and ask what each prints, including null cases.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "selecting DOM elements bug",
+      "prompt": "Context: My querySelector call returns null even though the element is on the page.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "selecting DOM elements practice",
+      "prompt": "Context: I finished the selecting DOM elements exercises.\nTask: Create three exercises that select and summarise elements on a product page.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "selecting DOM elements review",
+      "prompt": "Context: Here is my code that uses selecting DOM elements.\nTask: Review my selectors for fragility and missing-element handling.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-052",
+  "title": "Selecting elements",
+  "slug": "lesson-052-selecting-elements",
+  "module": "M11",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Three kinds of selector",
+      "explanation": "Ids use #, classes use ., attributes use [ ].",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Welcome back",
+        "Home",
+        "Shop",
+        "true"
+      ],
+      "mistakes": [
+        "Writing getElementById(\"#intro\"); getElementById takes the bare id."
+      ],
+      "challenge": "Select the first a element with the tag selector.",
+      "concepts": [
+        "querySelector",
+        "CSS selectors"
+      ],
+      "difficulty": "beginner",
+      "feature": "selecting elements",
+      "appType": "navigation bar",
+      "env": "dom",
+      "browserApi": "document.querySelector",
+      "id": "ex-052-01",
+      "files": {
+        "js": "examples/ex-052-01-selectors.js",
+        "html": "examples/ex-052-01-selectors.html"
+      }
+    },
+    {
+      "title": "Every match",
+      "explanation": "querySelectorAll returns all matching elements.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3",
+        "Tea",
+        "Cake",
+        "Juice",
+        "1"
+      ],
+      "mistakes": [
+        "Using querySelector and getting only the first match."
+      ],
+      "challenge": "Select only the items that are not sold out with .item:not(.sold-out).",
+      "concepts": [
+        "querySelectorAll",
+        "NodeList"
+      ],
+      "difficulty": "beginner",
+      "feature": "selecting many",
+      "appType": "menu",
+      "env": "dom",
+      "id": "ex-052-02",
+      "files": {
+        "js": "examples/ex-052-02-all-matches.js",
+        "html": "examples/ex-052-02-all-matches.html"
+      }
+    },
+    {
+      "title": "When nothing matches",
+      "explanation": "A selector with no match gives null.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "null",
+        "no banner on this page",
+        "0"
+      ],
+      "mistakes": [
+        "Calling banner.textContent without checking, which throws a TypeError."
+      ],
+      "challenge": "Add a banner element and run again.",
+      "concepts": [
+        "null",
+        "optional chaining"
+      ],
+      "difficulty": "intermediate",
+      "feature": "missing elements",
+      "appType": "status page",
+      "env": "dom",
+      "id": "ex-052-03",
+      "files": {
+        "js": "examples/ex-052-03-missing.js",
+        "html": "examples/ex-052-03-missing.html"
+      }
+    },
+    {
+      "title": "Search inside a container",
+      "explanation": "Calling querySelector on an element searches only inside it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$30",
+        "$8"
+      ],
+      "mistakes": [
+        "Searching the whole document and getting the first card's price."
+      ],
+      "challenge": "Loop over every .card and print its name and price.",
+      "concepts": [
+        "scoped queries"
+      ],
+      "difficulty": "intermediate",
+      "feature": "components",
+      "appType": "product grid",
+      "env": "dom",
+      "id": "ex-052-04",
+      "files": {
+        "js": "examples/ex-052-04-scoped.js",
+        "html": "examples/ex-052-04-scoped.html"
+      }
+    },
+    {
+      "title": "NodeList to array",
+      "explanation": "Spreading a NodeList unlocks map, filter and reduce.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[12, 5.5, 20]",
+        "37.5"
+      ],
+      "mistakes": [
+        "Calling map directly on a NodeList, which does not have map."
+      ],
+      "challenge": "Print only the prices above 10.",
+      "concepts": [
+        "NodeList",
+        "map"
+      ],
+      "difficulty": "advanced",
+      "feature": "collecting values",
+      "appType": "price list",
+      "env": "dom",
+      "id": "ex-052-05",
+      "files": {
+        "js": "examples/ex-052-05-to-array.js",
+        "html": "examples/ex-052-05-to-array.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-052-a",
+    "exercise-052-b",
+    "exercise-052-c"
+  ]
+}

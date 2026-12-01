@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-032-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the names",
+      "kind": "output",
+      "expect": [
+        "[\"Ada\", \"Grace\"]"
+      ]
+    },
+    {
+      "name": "capitalised is correct",
+      "kind": "value",
+      "expr": "capitalised",
+      "expect": [
+        "Ada",
+        "Grace"
+      ]
+    }
+  ]
+}

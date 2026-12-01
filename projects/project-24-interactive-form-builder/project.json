@@ -1,0 +1,221 @@
+{
+  "id": "project-24",
+  "title": "Interactive Form Builder",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Design a form from field definitions: add, reorder and remove fields, see a live accessible preview built with DOM methods, and export the definition as JSON.",
+  "problem": "Event organisers keep asking for slightly different sign-up forms. A form builder lets them describe fields as data (type, label, required) and see the real form straight away. The preview must be accessible and must validate required fields, and the definition must be exportable as JSON.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Add a field with a type (text, email, number, checkbox), a label and a required flag; reject empty or duplicate labels.",
+    "Move a field up or down and remove it.",
+    "Render the field list with Up, Down and Remove buttons (disabled at the ends).",
+    "Build the preview with createElement: every input has a <label for> and required fields are marked.",
+    "On preview submit, report missing required fields.",
+    "Export the definition as formatted JSON and import it back, rejecting invalid JSON."
+  ],
+  "userStories": [
+    "As an organiser, I want to add 'Dietary needs' and see it in the form.",
+    "As an organiser, I want to put Email first.",
+    "As an organiser, I want to save the design and load it later."
+  ],
+  "acceptance": [
+    "The builder starts with Name and Email; the preview has two labelled inputs.",
+    "Adding 'Age' (number) adds a third field.",
+    "Moving Email up makes it first in the preview.",
+    "Submitting the empty preview reports 'Missing: Name, Email'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Field form, field list, preview and JSON box."
+      },
+      {
+        "name": "State",
+        "file": "builder.js",
+        "role": "Add, move, remove, slug ids, import validation. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Field list, preview, events, export and import. Your work."
+      }
+    ],
+    "flow": "Builder events → fields = addField / moveField / removeField(fields, …) → renderFields() + renderPreview(); preview submit → missing required; Export → JSON.stringify; Import → parseDefinition"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "render",
+      "title": "Render from definitions",
+      "lessons": [
+        "lesson-054",
+        "lesson-055",
+        "lesson-067"
+      ],
+      "goal": "Draw the field list and build the preview with DOM methods.",
+      "concepts": [
+        "createElement",
+        "htmlFor and ids",
+        "attributes from data"
+      ],
+      "steps": [
+        "Discover the problem: forms described as data.",
+        "Implement slugify with two replace calls.",
+        "Implement renderFields and renderPreview: every input gets a label.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "builder.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-render",
+      "starterFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "edit",
+      "title": "Add, move and remove",
+      "lessons": [
+        "lesson-059",
+        "lesson-062",
+        "lesson-042"
+      ],
+      "goal": "Edit the definition with a form and delegated buttons.",
+      "concepts": [
+        "submit events",
+        "delegation with data-action",
+        "array swaps with destructuring"
+      ],
+      "steps": [
+        "Implement addField, moveField and removeField.",
+        "Implement bindBuilder.",
+        "Press Run App and design a form.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "builder.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-edit",
+      "starterFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "validate-and-export",
+      "title": "Validate and export",
+      "lessons": [
+        "lesson-063",
+        "lesson-069",
+        "lesson-065"
+      ],
+      "goal": "Check the preview's required fields and save the design as JSON.",
+      "concepts": [
+        "required fields",
+        "JSON.stringify and parse",
+        "validating imported data",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement bindPreview.",
+        "Implement parseDefinition and bindJson.",
+        "Run all the tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "builder.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-validate-and-export",
+      "starterFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "builder.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "builder.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "builder.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/builder.test.js"
+  },
+  "sampleData": [
+    "sample-data/definition.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Clicking a label does not focus its input.",
+      "fix": "Set label.htmlFor to the input's id."
+    },
+    {
+      "problem": "Up and Down buttons stop working after a change.",
+      "fix": "They are rebuilt on every render; listen on #fields, not on each button."
+    },
+    {
+      "problem": "Import accepts nonsense.",
+      "fix": "Check the parsed value is an array of complete field objects before using it."
+    }
+  ],
+  "extensions": [
+    "Add a select field type with options.",
+    "Add placeholder text to fields.",
+    "Store the design in localStorage."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Interactive Form Builder. Task: explain why every generated input needs a matching label element. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Interactive Form Builder passes the visible tests. Task: check my import validation for data that could break the preview. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Interactive Form Builder. Task: help me plan this extension: add a select field type. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#f-label').value = 'Dietary needs'; document.querySelector('#field-form').requestSubmit();"
+}

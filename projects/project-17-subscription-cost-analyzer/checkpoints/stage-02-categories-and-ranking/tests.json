@@ -1,0 +1,66 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Monthly cost for each cycle",
+      "kind": "value",
+      "expr": "SUBSCRIPTIONS.map(monthlyCost)",
+      "expect": [
+        12.99,
+        10.99,
+        8.33,
+        10.83,
+        4.99,
+        19
+      ]
+    },
+    {
+      "name": "Totals",
+      "kind": "value",
+      "expr": "[totalMonthly(SUBSCRIPTIONS), totalYearly(SUBSCRIPTIONS)]",
+      "expect": [
+        67.13,
+        805.56
+      ]
+    },
+    {
+      "name": "No subscriptions cost nothing",
+      "kind": "value",
+      "expr": "[totalMonthly([]), totalYearly([])]",
+      "expect": [
+        0,
+        0
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Per category",
+      "kind": "value",
+      "expr": "byCategory(SUBSCRIPTIONS)",
+      "expect": {
+        "entertainment": 23.98,
+        "productivity": 27.33,
+        "news": 10.83,
+        "health": 4.99
+      }
+    },
+    {
+      "name": "Most expensive three",
+      "kind": "value",
+      "expr": "mostExpensive(SUBSCRIPTIONS, 3)",
+      "expect": [
+        "CodeLab",
+        "Streamly",
+        "TuneBox"
+      ]
+    },
+    {
+      "name": "Ranking does not reorder the data",
+      "kind": "value",
+      "expr": "(mostExpensive(SUBSCRIPTIONS, 6), SUBSCRIPTIONS[0].name)",
+      "expect": "Streamly"
+    }
+  ]
+}

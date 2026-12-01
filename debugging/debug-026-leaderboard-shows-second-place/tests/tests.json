@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-026",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Winner: Ada",
+      "kind": "output",
+      "expect": [
+        "Winner: Ada"
+      ]
+    },
+    {
+      "name": "winner is Ada",
+      "kind": "value",
+      "expr": "winner",
+      "expect": "Ada"
+    }
+  ]
+}

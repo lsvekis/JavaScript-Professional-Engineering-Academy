@@ -1,0 +1,323 @@
+{
+  "number": 39,
+  "openingQuestion": "You copy a cart to try a discount, change the copy, and the real cart changes too. Why?",
+  "objective": "Explain value versus reference, predict when two variables share one object, make shallow copies with spread and deep copies with structuredClone, and compare objects correctly.",
+  "prerequisites": [
+    "lesson-038"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "objects",
+    "references"
+  ],
+  "starter": {
+    "code": "const a = { qty: 1 };\nconst b = a;\nb.qty = 5;\nconsole.log(a.qty);\nconst c = { ...a };\nc.qty = 9;\nconsole.log(a.qty, c.qty);\n",
+    "note": "b = a copies the reference, not the object. Spread creates a new object."
+  },
+  "beginner": [
+    "Primitive values (numbers, strings, booleans) are copied: `let y = x;` gives y its own copy.",
+    "Objects and arrays are shared by **reference**: `const b = a;` makes b point to the same object. Changing b changes what a sees.",
+    "A **shallow copy** makes a new outer object: `{ ...obj }` or `[...arr]`. Nested objects inside are still shared.",
+    "`structuredClone(obj)` makes a **deep copy**: every nested object and array is copied too."
+  ],
+  "professional": [
+    "Function arguments are passed by value, but for objects the value is the reference, so a function can mutate a caller's object. Document or avoid that.",
+    "structuredClone handles Dates, Maps, Sets and cycles but throws on functions and DOM nodes; `JSON.parse(JSON.stringify(x))` loses Dates, undefined and Infinity.",
+    "=== on objects compares references: two separate objects with the same contents are not equal. Compare the relevant fields, or a stable serialisation, when you need content equality.",
+    "Immutable updates copy only the path that changes: `{ ...state, user: { ...state.user, name } }`. This is the basis of React and Redux state updates."
+  ],
+  "definitions": [
+    {
+      "term": "Reference",
+      "definition": "A pointer to an object in memory; copying it does not copy the object."
+    },
+    {
+      "term": "Shallow copy",
+      "definition": "A new top-level object whose nested objects are still shared."
+    },
+    {
+      "term": "Deep copy",
+      "definition": "A copy in which every nested object is also copied."
+    },
+    {
+      "term": "structuredClone",
+      "definition": "A built-in function that makes a deep copy of data."
+    },
+    {
+      "term": "Immutable update",
+      "definition": "Creating a changed copy instead of modifying the original."
+    }
+  ],
+  "visual": {
+    "object": "object-026",
+    "title": "Reference versus value laboratory",
+    "caption": "Step through assignments and copies and see which variables share an object."
+  },
+  "prediction": {
+    "code": "const a = [{ n: 1 }];\nconst b = [...a];\nb[0].n = 2;\nb.push({ n: 3 });\nconsole.log(a.length, a[0].n);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 2",
+      "2 2",
+      "1 1",
+      "2 1"
+    ],
+    "answer": 0,
+    "explanation": "b is a new array (push does not affect a), but it holds the same object, so the change to n is shared."
+  },
+  "debugging": "debug-039",
+  "scenario": {
+    "title": "Undo in an editor",
+    "text": "A drawing app keeps a history of states for undo. Each change creates a new state object instead of mutating the current one, so every entry in the history keeps its own values.",
+    "code": "const history = [{ shapes: [] }];\nconst cur = history.at(-1);\nhistory.push({ ...cur, shapes: [...cur.shapes, \"circle\"] });\nconsole.log(history[0].shapes.length, history[1].shapes.length);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-039-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Both names refer to one object.",
+        "Correct."
+      ],
+      "code": "const a = { v: 1 };\nconst b = a;\nb.v = 2;\nconsole.log(a.v);"
+    },
+    {
+      "id": "q-039-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: c is a new object.",
+        "Spread copied it."
+      ],
+      "code": "const a = { v: 1 };\nconst c = { ...a };\nc.v = 2;\nconsole.log(a.v);"
+    },
+    {
+      "id": "q-039-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Two separate objects.",
+        "Correct: === compares references."
+      ],
+      "code": "console.log([1] === [1]);"
+    },
+    {
+      "id": "q-039-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does editing the copy change the original's address?",
+      "options": [
+        "Spread is a deep copy",
+        "Spread is shallow, so address is shared",
+        "address is a string",
+        "const prevents copying"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is shallow.",
+        "Correct.",
+        "It is an object.",
+        "Not related."
+      ],
+      "code": "const copy = { ...user };\ncopy.address.city = \"Paris\";"
+    },
+    {
+      "id": "q-039-5",
+      "typeLabel": "Concept",
+      "question": "Which makes a deep copy of plain data?",
+      "options": [
+        "=",
+        "{ ...obj }",
+        "structuredClone(obj)",
+        "Object.keys(obj)"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Copies the reference.",
+        "Shallow.",
+        "Correct.",
+        "Lists keys."
+      ]
+    },
+    {
+      "id": "q-039-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A function must not change its caller's array. Which is safest?",
+      "options": [
+        "Sort the parameter directly",
+        "Copy it first: const list = [...input]",
+        "Use var",
+        "Return nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Mutates the caller's array.",
+        "Correct.",
+        "Not related.",
+        "Not related."
+      ]
+    }
+  ],
+  "summary": [
+    "Primitives are copied; objects are shared by reference.",
+    "Spread makes a shallow copy.",
+    "structuredClone makes a deep copy.",
+    "=== compares references, not contents."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-040",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "references and copying",
+      "prompt": "Context: I am learning references and copying in JavaScript.\nTask: Explain value vs reference, shallow vs deep copies and === on objects, with diagrams in text.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "references and copying drill",
+      "prompt": "Context: I have practised references and copying.\nTask: Give me six snippets with assignments and copies and ask which values change.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "references and copying bug",
+      "prompt": "Context: Editing my copy also changes the original object.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "references and copying practice",
+      "prompt": "Context: I finished the references and copying exercises.\nTask: Create three exercises on immutable updates of nested state.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "references and copying review",
+      "prompt": "Context: Here is my code that uses references and copying.\nTask: Review my code for accidental shared references and suggest copies where needed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-039",
+  "title": "Object copying and reference behavior",
+  "slug": "lesson-039-object-copying-and-reference-behavior",
+  "module": "M08",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Primitives are copied",
+      "explanation": "Changing y does not change x.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "10 20",
+        "hi hi!"
+      ],
+      "mistakes": [
+        "Expecting y = x to link the two variables."
+      ],
+      "challenge": "Try the same with booleans.",
+      "concepts": [
+        "primitives",
+        "copy"
+      ],
+      "difficulty": "beginner",
+      "feature": "value copies",
+      "appType": "settings",
+      "id": "ex-039-01",
+      "files": {
+        "js": "examples/ex-039-01-primitives-copy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Objects are shared",
+      "explanation": "Two names, one object.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "6",
+        "true"
+      ],
+      "mistakes": [
+        "Thinking alias is a copy."
+      ],
+      "challenge": "Make alias a real copy with spread.",
+      "concepts": [
+        "references"
+      ],
+      "difficulty": "beginner",
+      "feature": "references",
+      "appType": "product editor",
+      "id": "ex-039-02",
+      "files": {
+        "js": "examples/ex-039-02-shared-reference.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Shallow copies share nested objects",
+      "explanation": "Spread copies the outer level only.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada dark"
+      ],
+      "mistakes": [
+        "Expecting spread to copy nested objects."
+      ],
+      "challenge": "Copy prefs as well: { ...user, prefs: { ...user.prefs } }.",
+      "concepts": [
+        "shallow copy",
+        "spread"
+      ],
+      "difficulty": "intermediate",
+      "feature": "shallow copies",
+      "appType": "user settings",
+      "id": "ex-039-03",
+      "files": {
+        "js": "examples/ex-039-03-shallow-copy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Deep copies and equality",
+      "explanation": "structuredClone copies everything; === compares references.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 3",
+        "false",
+        "true"
+      ],
+      "mistakes": [
+        "Comparing objects with === and expecting a content comparison."
+      ],
+      "challenge": "Add a nested object to cart and check it is copied.",
+      "concepts": [
+        "deep copy",
+        "equality"
+      ],
+      "difficulty": "intermediate",
+      "feature": "deep copies",
+      "appType": "shopping cart",
+      "id": "ex-039-04",
+      "files": {
+        "js": "examples/ex-039-04-deep-copy-equality.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-039-a",
+    "exercise-039-b",
+    "exercise-039-c"
+  ]
+}

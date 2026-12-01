@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": 1,
+      "text": "Ideas for the newsletter"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 2,
+      "text": "Back up photos",
+      "done": true
+    }
+  ],
+  "links": [
+    {
+      "id": 3,
+      "text": "https://developer.mozilla.org"
+    }
+  ]
+}

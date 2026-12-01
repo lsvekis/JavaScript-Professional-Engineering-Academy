@@ -1,0 +1,26 @@
+[
+  {
+    "value": 100,
+    "from": "C",
+    "to": "F",
+    "result": 212
+  },
+  {
+    "value": -40,
+    "from": "F",
+    "to": "C",
+    "result": -40
+  },
+  {
+    "value": 300,
+    "from": "K",
+    "to": "F",
+    "result": 80.33
+  },
+  {
+    "value": 98.6,
+    "from": "F",
+    "to": "C",
+    "result": 37
+  }
+]

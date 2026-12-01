@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-031-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints GO and TEAM",
+      "kind": "output",
+      "expect": [
+        "GO",
+        "TEAM"
+      ]
+    },
+    {
+      "name": "No error",
+      "kind": "noError"
+    }
+  ]
+}

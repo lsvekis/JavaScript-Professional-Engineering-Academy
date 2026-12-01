@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the out-of-scope variable",
+  "objective": "Declare a variable in the scope where it is needed.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "20",
+      "10",
+      "no total",
+      "An error"
+    ],
+    "answer": 2,
+    "explanation": "total is declared inside the loop block, so it does not exist after the loop."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Move the declaration so the program prints `20`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[4, 6, 10]",
+  "expectedOutput": "20",
+  "hints": [
+    "Where does total exist?",
+    "It is also reset to 0 on every pass.",
+    "Declare let total = 0 before the loop."
+  ],
+  "id": "exercise-046-a",
+  "dir": "exercises/exercise-046-a-fix-out-of-scope"
+}

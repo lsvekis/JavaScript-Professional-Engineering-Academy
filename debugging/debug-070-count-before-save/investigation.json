@@ -1,0 +1,29 @@
+{
+  "id": "debug-070",
+  "slug": "count-before-save",
+  "lesson": "lesson-070",
+  "level": 3,
+  "category": "Asynchronous requests",
+  "title": "The count is always one behind",
+  "env": "dom",
+  "html": "<p id=\"count\"></p>\n",
+  "problem": "After saving a task, the app shows the number of tasks, but the number never includes the task that was just saved.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log when the put finishes and when the count is read.",
+    "Ask which request runs first."
+  ],
+  "expected": "Tasks: 1",
+  "actual": "Tasks: 0",
+  "hints": [
+    "Which request was made first?",
+    "The count was requested before the add and the add was not awaited.",
+    "Await the add, then request the count."
+  ],
+  "rootCause": "The count request was started before the add and the add was never awaited, so the count reflected the store before the new task was saved.",
+  "prevention": [
+    "Await each write before reading data that depends on it.",
+    "Start requests in the order you need their effects.",
+    "Keep related reads and writes in one transaction when they must see each other."
+  ]
+}

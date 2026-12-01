@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-051-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the outline",
+      "kind": "output",
+      "expect": [
+        "DIV",
+        "- HEADER",
+        "- - H1",
+        "- MAIN",
+        "- - P",
+        "- - UL",
+        "- - - LI"
+      ]
+    },
+    {
+      "name": "Works on a smaller tree",
+      "kind": "value",
+      "expr": "outline(document.querySelector(\"header\"))",
+      "expect": [
+        "HEADER",
+        "- H1"
+      ]
+    }
+  ]
+}

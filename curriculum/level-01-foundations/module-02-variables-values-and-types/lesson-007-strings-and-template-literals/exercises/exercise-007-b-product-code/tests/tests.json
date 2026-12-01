@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-007-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the code and length",
+      "kind": "output",
+      "expect": [
+        "Code: WIR",
+        "Name length: 14"
+      ]
+    },
+    {
+      "name": "clean is trimmed",
+      "kind": "value",
+      "expr": "clean",
+      "expect": "wireless mouse"
+    },
+    {
+      "name": "Works for another name",
+      "kind": "check",
+      "hidden": true,
+      "code": "const n = '  keyboard '.trim(); return n.slice(0, 3).toUpperCase() === 'KEY' && /slice\\(/.test(__jspa.source) && /toUpperCase\\(/.test(__jspa.source)",
+      "expectText": "slice and toUpperCase are used"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-074-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints both queries",
+      "kind": "output",
+      "expect": [
+        "Dune, Neuromancer",
+        "Dracula, Dune"
+      ]
+    },
+    {
+      "name": "Does not reorder the source",
+      "kind": "value",
+      "expr": "(query(books, { sort: \"year\" }), books[0].title)",
+      "expect": "Dune"
+    },
+    {
+      "name": "No matches gives []",
+      "kind": "value",
+      "expr": "query(books, { q: \"zzz\" })",
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Parsing gives 8 rows with numbers",
+      "kind": "value",
+      "expr": "(() => { const { rows, errors } = parseCsv(SALES_CSV); return [rows.length, errors, rows[0]]; })()",
+      "expect": [
+        8,
+        [],
+        {
+          "date": "2026-07-03",
+          "region": "North",
+          "rep": "Ana",
+          "product": "Widget",
+          "units": 10,
+          "unitPrice": 4.5
+        }
+      ]
+    },
+    {
+      "name": "Blank lines are skipped and bad lines reported",
+      "kind": "value",
+      "expr": "(() => { const r = parseCsv('a,units,unitPrice\\n\\nx,2,3\\ny,two,3\\nz,1'); return [r.rows.length, r.errors]; })()",
+      "expect": [
+        1,
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Row revenue",
+      "kind": "value",
+      "expr": "[revenue({ units: 3, unitPrice: 19.99 }), revenue({ units: 10, unitPrice: 4.5 })]",
+      "expect": [
+        59.97,
+        45
+      ]
+    },
+    {
+      "name": "Total revenue",
+      "kind": "value",
+      "expr": "totalRevenue(parseCsv(SALES_CSV).rows)",
+      "expect": 466.41
+    }
+  ]
+}

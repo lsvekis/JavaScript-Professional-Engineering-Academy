@@ -1,0 +1,143 @@
+[
+  {
+    "id": "api-queryselector",
+    "name": "document.querySelector()",
+    "group": "DOM",
+    "definition": "Returns the first element that matches a CSS selector, or null.",
+    "syntax": "document.querySelector(selector)",
+    "parameters": "selector: a CSS selector string such as \"#total\" or \".item\".",
+    "returns": "An Element or null.",
+    "example": "const el = document.querySelector(\"#status\");\nel.textContent = \"Ready\";\nconsole.log(el.textContent);",
+    "html": "<p id=\"status\">Loading…</p>",
+    "output": [
+      "Ready"
+    ],
+    "mistakes": [
+      "Forgetting # for ids or . for classes.",
+      "Running the script before the element exists."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+    "lessons": [
+      "lesson-001",
+      "lesson-052"
+    ],
+    "practical": "Finding the total element in the Shopping Cart."
+  },
+  {
+    "id": "api-textcontent",
+    "name": "Node.textContent",
+    "group": "DOM",
+    "definition": "Reads or replaces the text inside an element. Assigned text is never parsed as HTML, which makes it safe for user data.",
+    "syntax": "element.textContent = \"new text\"",
+    "parameters": "A string when assigning.",
+    "returns": "The element's text.",
+    "example": "const p = document.querySelector(\"p\");\np.textContent = \"<b>not bold</b>\";\nconsole.log(p.children.length);",
+    "html": "<p>Old</p>",
+    "output": [
+      "0"
+    ],
+    "mistakes": [
+      "Using innerHTML for data, which can execute injected markup (XSS)."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+    "lessons": [
+      "lesson-053",
+      "lesson-122"
+    ],
+    "practical": "Rendering product names safely."
+  },
+  {
+    "id": "api-createelement",
+    "name": "document.createElement() and append()",
+    "group": "DOM",
+    "definition": "Create a new element and insert it into the page.",
+    "syntax": "const el = document.createElement(\"li\");\nparent.append(el);",
+    "parameters": "tagName: the element type.",
+    "returns": "The new element (append returns undefined).",
+    "example": "const list = document.querySelector(\"ul\");\nfor (const name of [\"A\", \"B\"]) {\n  const li = document.createElement(\"li\");\n  li.textContent = \"Product \" + name;\n  list.append(li);\n}\nconsole.log(list.children.length);",
+    "html": "<ul></ul>",
+    "output": [
+      "2"
+    ],
+    "mistakes": [
+      "Creating the element but never appending it."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
+    "lessons": [
+      "lesson-054"
+    ],
+    "practical": "Building cart rows (Shopping Cart Stage 5)."
+  },
+  {
+    "id": "api-addeventlistener",
+    "name": "EventTarget.addEventListener()",
+    "group": "Events",
+    "definition": "Runs a function whenever an event such as click or input happens on an element.",
+    "syntax": "element.addEventListener(\"click\", (event) => { /* … */ })",
+    "parameters": "type: the event name. listener: the function to call.",
+    "returns": "undefined",
+    "example": "const b = document.querySelector(\"button\");\nlet clicks = 0;\nb.addEventListener(\"click\", () => { clicks++; console.log(\"clicks:\", clicks); });\nb.click();\nb.click();",
+    "html": "<button>Click me</button>",
+    "output": [
+      "clicks: 1",
+      "clicks: 2"
+    ],
+    "mistakes": [
+      "Calling the function instead of passing it: addEventListener(\"click\", handle()) runs handle immediately.",
+      "Adding the same listener on every render, which duplicates handlers."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+    "lessons": [
+      "lesson-056",
+      "lesson-059"
+    ],
+    "practical": "Add and Remove buttons in the Shopping Cart (Stage 6)."
+  },
+  {
+    "id": "api-localstorage",
+    "name": "localStorage",
+    "group": "Storage",
+    "definition": "Stores text under keys for this site, and keeps it after the page closes.",
+    "syntax": "localStorage.setItem(key, text)\nlocalStorage.getItem(key)\nlocalStorage.removeItem(key)",
+    "parameters": "key and value are strings.",
+    "returns": "getItem returns the string or null.",
+    "example": "localStorage.setItem(\"theme\", \"dark\");\nconsole.log(localStorage.getItem(\"theme\"));\nconsole.log(localStorage.getItem(\"missing\"));",
+    "html": "",
+    "output": [
+      "dark",
+      "null"
+    ],
+    "mistakes": [
+      "Storing objects without JSON.stringify (they become \"[object Object]\").",
+      "Trusting stored data without validating it."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+    "lessons": [
+      "lesson-068"
+    ],
+    "practical": "Keeping the Shopping Cart after a reload (Stage 9). In the academy sandbox this is a memory-only stand-in."
+  },
+  {
+    "id": "api-json",
+    "name": "JSON.stringify() and JSON.parse()",
+    "group": "Data",
+    "definition": "Convert values to JSON text and back.",
+    "syntax": "JSON.stringify(value)\nJSON.parse(text)",
+    "parameters": "value: data to convert; text: a JSON string.",
+    "returns": "A string / the parsed value. JSON.parse throws SyntaxError on invalid text.",
+    "example": "const text = JSON.stringify({ id: \"A\", quantity: 2 });\nconsole.log(text);\nconsole.log(JSON.parse(text).quantity);",
+    "html": "",
+    "output": [
+      "{\"id\":\"A\",\"quantity\":2}",
+      "2"
+    ],
+    "mistakes": [
+      "Calling JSON.parse on corrupted text without try/catch."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+    "lessons": [
+      "lesson-069"
+    ],
+    "practical": "Saving and loading the cart."
+  }
+]

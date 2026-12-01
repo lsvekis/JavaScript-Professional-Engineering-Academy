@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-051",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints First: Milk",
+      "kind": "output",
+      "expect": [
+        "First: Milk"
+      ]
+    },
+    {
+      "name": "label is correct",
+      "kind": "value",
+      "expr": "label",
+      "expect": "First: Milk"
+    }
+  ]
+}

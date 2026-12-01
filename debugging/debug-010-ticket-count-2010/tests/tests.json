@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-010",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Total tickets: 30",
+      "kind": "output",
+      "expect": [
+        "Total tickets: 30"
+      ]
+    },
+    {
+      "name": "total is the number 30",
+      "kind": "value",
+      "expr": "total",
+      "expect": 30
+    }
+  ]
+}

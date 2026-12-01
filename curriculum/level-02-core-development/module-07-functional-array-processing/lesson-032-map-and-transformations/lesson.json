@@ -1,0 +1,334 @@
+{
+  "number": 32,
+  "openingQuestion": "A price list in dollars must be shown in euros, with labels. How do you turn every element of an array into something new without changing the original?",
+  "objective": "Use map to transform every element into a new array, return values correctly from callbacks, map arrays of objects to new shapes, and keep the original unchanged.",
+  "prerequisites": [
+    "lesson-031"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functional",
+    "map"
+  ],
+  "starter": {
+    "code": "const prices = [10, 25, 4];\nconst withTax = prices.map((p) => p * 1.2);\nconsole.log(withTax);\nconsole.log(prices);\n",
+    "note": "map returns a new array of the same length, built from each callback's return value."
+  },
+  "beginner": [
+    "`list.map(fn)` calls fn for each element and collects the **return values** into a new array of the same length.",
+    "The original array is not changed. You get a new array: `const labels = prices.map((p) => \"$\" + p);`.",
+    "The callback must return a value. With braces `{ }` you need `return`; without braces the expression is returned automatically.",
+    "map is perfect for turning objects into strings for display, or into new objects with a different shape: `users.map((u) => u.name)`."
+  ],
+  "professional": [
+    "map is a pure transformation when its callback is pure; avoid side effects inside map. If you only need side effects, use forEach.",
+    "Mapping objects to new objects with spread (`{ ...item, total: item.qty * item.price }`) keeps the original objects untouched; mutating `item.total = ...` inside map changes the source data.",
+    "map passes (element, index, array). `[\"1\", \"2\", \"3\"].map(parseInt)` gives [1, NaN, NaN] because parseInt receives the index as its radix. Wrap such functions: `.map((s) => parseInt(s, 10))` or use `.map(Number)`.",
+    "`Array.from(iterable, mapFn)` maps while converting, for example `Array.from({ length: 5 }, (_, i) => i * i)`."
+  ],
+  "definitions": [
+    {
+      "term": "map",
+      "definition": "Creates a new array from the return value of a function called on each element."
+    },
+    {
+      "term": "Transformation",
+      "definition": "Turning each input value into an output value."
+    },
+    {
+      "term": "Pure function",
+      "definition": "A function whose result depends only on its inputs and that changes nothing outside."
+    },
+    {
+      "term": "Projection",
+      "definition": "Mapping objects to just the properties you need, such as names."
+    },
+    {
+      "term": "Implicit return",
+      "definition": "An arrow function without braces returns its expression."
+    }
+  ],
+  "visual": {
+    "object": "object-020",
+    "title": "Map transformation visualizer",
+    "caption": "Each input element, the value the callback returns and the new array, side by side."
+  },
+  "prediction": {
+    "code": "const r = [\"10\", \"10\", \"10\"].map(parseInt);\nconsole.log(r);\n",
+    "question": "What is printed?",
+    "options": [
+      "[10, 10, 10]",
+      "[10, NaN, 2]",
+      "[\"10\", \"10\", \"10\"]",
+      "[NaN, NaN, NaN]"
+    ],
+    "answer": 1,
+    "explanation": "map passes the index as parseInt's radix: base 0 (default 10), base 1 (invalid) and base 2 (\"10\" is 2)."
+  },
+  "debugging": "debug-032",
+  "scenario": {
+    "title": "Formatting an order history",
+    "text": "An account page receives order objects from the server and maps them into display rows: date, item count and formatted total. The server data is never modified.",
+    "code": "const orders = [{ id: 7, total: 19.5 }, { id: 8, total: 7 }];\nconsole.log(orders.map((o) => `#${o.id} $${o.total.toFixed(2)}`));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-032-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "undefined",
+        "12"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "map returns new values.",
+        "map returns an array.",
+        "That is a sum."
+      ],
+      "code": "console.log([1, 2, 3].map((n) => n * 2));"
+    },
+    {
+      "id": "q-032-2",
+      "typeLabel": "Concept",
+      "question": "How long is the array map returns?",
+      "options": [
+        "Shorter",
+        "The same length as the original",
+        "Longer",
+        "It depends on the callback"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is filter.",
+        "Correct.",
+        "Never.",
+        "Always the same."
+      ]
+    },
+    {
+      "id": "q-032-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[\"a\"]",
+        "[undefined]",
+        "[\"A\"]",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The callback does not return.",
+        "Correct: braces with no return.",
+        "No value is returned.",
+        "No error."
+      ],
+      "code": "console.log([\"a\"].map((s) => { s.toUpperCase(); }));"
+    },
+    {
+      "id": "q-032-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the original cart change?",
+      "options": [
+        "map always mutates",
+        "The callback changes each object before returning it",
+        "join mutates",
+        "Spread mutates"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not.",
+        "Correct: return a new object with spread instead.",
+        "It does not.",
+        "It copies."
+      ],
+      "code": "const out = cart.map((l) => { l.total = l.qty * l.price; return l; });"
+    },
+    {
+      "id": "q-032-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[\"Ada\", \"Bo\"]",
+        "[{name: \"Ada\"}, {name: \"Bo\"}]",
+        "Ada,Bo",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Only the name is returned.",
+        "The array is printed, not joined.",
+        "It returns names."
+      ],
+      "code": "console.log([{ name: \"Ada\" }, { name: \"Bo\" }].map((u) => u.name));"
+    },
+    {
+      "id": "q-032-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which converts strings to numbers safely?",
+      "options": [
+        "list.map(parseInt)",
+        "list.map(Number)",
+        "list.forEach(Number)",
+        "list.map(String)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "parseInt receives the index as radix.",
+        "Correct.",
+        "forEach returns undefined.",
+        "That makes strings."
+      ]
+    }
+  ],
+  "summary": [
+    "map returns a new array of the same length.",
+    "The callback must return the new value.",
+    "map does not change the original, unless the callback mutates objects.",
+    "Use spread to create new objects inside map."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-033",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "map transformations",
+      "prompt": "Context: I am learning map transformations in JavaScript.\nTask: Explain map with prices and objects, including why the callback must return a value.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "map transformations drill",
+      "prompt": "Context: I have practised map transformations.\nTask: Give me six map calls and ask for the resulting arrays, including one parseInt trap.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "map transformations bug",
+      "prompt": "Context: My map returns an array full of undefined.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "map transformations practice",
+      "prompt": "Context: I finished the map transformations exercises.\nTask: Create three map exercises that reshape arrays of objects.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "map transformations review",
+      "prompt": "Context: Here is my code that uses map transformations.\nTask: Review my map callbacks for missing returns and accidental mutation.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-032",
+  "title": "map and transformations",
+  "slug": "lesson-032-map-and-transformations",
+  "module": "M07",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Transform numbers",
+      "explanation": "One output for every input; the original stays the same.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[32, 68, 98.6]",
+        "[0, 20, 37]"
+      ],
+      "mistakes": [
+        "Expecting map to change celsius."
+      ],
+      "challenge": "Round each Fahrenheit value with Math.round.",
+      "concepts": [
+        "map"
+      ],
+      "difficulty": "beginner",
+      "feature": "map",
+      "appType": "weather app",
+      "id": "ex-032-01",
+      "files": {
+        "js": "examples/ex-032-01-transform-numbers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Objects to display strings",
+      "explanation": "map turns data into lines to show.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lamp: $30.00 | Rug: $12.50"
+      ],
+      "mistakes": [
+        "Forgetting join and printing the array brackets."
+      ],
+      "challenge": "Add the index to each label.",
+      "concepts": [
+        "map",
+        "template literals"
+      ],
+      "difficulty": "beginner",
+      "feature": "display labels",
+      "appType": "product list",
+      "id": "ex-032-02",
+      "files": {
+        "js": "examples/ex-032-02-objects-to-strings.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A block body needs return",
+      "explanation": "Without return, every element becomes undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[undefined, undefined, undefined]",
+        "[10, 20, 30]"
+      ],
+      "mistakes": [
+        "Adding braces and forgetting return."
+      ],
+      "challenge": "Rewrite right without braces.",
+      "concepts": [
+        "return",
+        "arrow functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "callback returns",
+      "appType": "calculator",
+      "id": "ex-032-03",
+      "files": {
+        "js": "examples/ex-032-03-missing-return.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "New objects, original untouched",
+      "explanation": "Spread copies each object and adds a property.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "4.5 4",
+        "false"
+      ],
+      "mistakes": [
+        "Writing line.total = ... inside map, which changes cart."
+      ],
+      "challenge": "Also add a label property.",
+      "concepts": [
+        "map",
+        "spread"
+      ],
+      "difficulty": "intermediate",
+      "feature": "reshaping data",
+      "appType": "shopping cart",
+      "id": "ex-032-04",
+      "files": {
+        "js": "examples/ex-032-04-new-objects.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-032-a",
+    "exercise-032-b",
+    "exercise-032-c"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-029-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "Reorder: Paper, Tape"
+      ]
+    },
+    {
+      "name": "low is correct",
+      "kind": "value",
+      "expr": "low",
+      "expect": [
+        "Paper",
+        "Tape"
+      ]
+    }
+  ]
+}

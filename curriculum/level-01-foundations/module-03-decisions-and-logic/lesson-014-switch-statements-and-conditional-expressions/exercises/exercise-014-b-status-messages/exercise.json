@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Order status messages",
+  "objective": "Write a switch with a default.",
+  "instructions": [
+    "Write the switch that sets `message`.",
+    "The output must be `Delivered. Enjoy!`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "status delivered",
+  "expectedOutput": "Delivered. Enjoy!",
+  "hints": [
+    "switch (status) { case \"pending\": ... }",
+    "Assign message in each case and break.",
+    "case \"delivered\":\n  message = \"Delivered. Enjoy!\";\n  break;"
+  ],
+  "id": "exercise-014-b",
+  "dir": "exercises/exercise-014-b-status-messages"
+}

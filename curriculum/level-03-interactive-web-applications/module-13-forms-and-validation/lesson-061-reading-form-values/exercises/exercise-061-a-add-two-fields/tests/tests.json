@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-061-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Total: 30",
+      "kind": "output",
+      "expect": [
+        "Total: 30"
+      ]
+    },
+    {
+      "name": "total is a number",
+      "kind": "value",
+      "expr": "total",
+      "expect": 30
+    }
+  ]
+}

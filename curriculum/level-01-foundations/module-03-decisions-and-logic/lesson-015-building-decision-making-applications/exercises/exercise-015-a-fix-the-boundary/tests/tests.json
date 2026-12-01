@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-015-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Free shipping",
+      "kind": "output",
+      "expect": [
+        "Free shipping"
+      ]
+    },
+    {
+      "name": "Uses >= 50",
+      "kind": "check",
+      "code": "return />=\\s*50/.test(__jspa.source)",
+      "expectText": ">= 50"
+    }
+  ]
+}

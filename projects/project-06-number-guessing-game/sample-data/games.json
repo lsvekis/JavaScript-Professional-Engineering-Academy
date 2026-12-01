@@ -1,0 +1,18 @@
+[
+  {
+    "secret": 42,
+    "guesses": [
+      50,
+      30,
+      40,
+      42
+    ],
+    "results": [
+      "Too high",
+      "Too low",
+      "Too low",
+      "Correct!"
+    ],
+    "score": 40
+  }
+]

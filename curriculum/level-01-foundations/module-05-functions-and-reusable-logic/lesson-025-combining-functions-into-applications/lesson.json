@@ -1,0 +1,336 @@
+{
+  "number": 25,
+  "openingQuestion": "A tip calculator needs to read inputs, validate them, calculate, round and format. Should that be one long block of code or several small functions?",
+  "objective": "Break a problem into small single-purpose functions, compose them so one function's output feeds the next, test each function, and assemble a small application.",
+  "prerequisites": [
+    "lesson-022",
+    "lesson-023",
+    "lesson-024"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "functions",
+    "decomposition",
+    "application-design"
+  ],
+  "starter": {
+    "code": "const toNumber = (text) => Number(text);\nconst tipFor = (bill, percent) => bill * percent / 100;\nconst money = (n) => `$${n.toFixed(2)}`;\n\nconst bill = toNumber(\"48\");\nconsole.log(money(tipFor(bill, 15)));\n",
+    "note": "Three tiny functions, each with one job, combine into a complete calculation."
+  },
+  "beginner": [
+    "**Decomposition** means splitting a problem into small steps and giving each step its own function: parse input, validate, calculate, format, display.",
+    "Small functions are easier to name, test and reuse. If a function's description needs the word \"and\", consider splitting it.",
+    "**Composition** means feeding one function's return value into the next: `money(tipFor(toNumber(text), 15))`. Store intermediate results in well-named variables when a chain gets long.",
+    "Test each function on its own with a few inputs before connecting them. When the full program misbehaves, you can then trust the pieces and look at how they are joined."
+  ],
+  "professional": [
+    "Separate pure core logic (calculations, validation) from the shell that touches the outside world (DOM, console, storage). The core can be unit tested without a browser.",
+    "Return result objects such as `{ ok: false, error: \"...\" }` from validation so callers can decide how to display problems instead of throwing for expected user errors.",
+    "Keep constants such as tax rates in one configuration object passed to functions rather than read from globals; this makes testing different configurations trivial.",
+    "A `pipe` helper (`const pipe = (...fns) => (x) => fns.reduce((v, f) => f(v), x)`) composes functions left to right; use it when a chain of single-argument transformations becomes common."
+  ],
+  "definitions": [
+    {
+      "term": "Decomposition",
+      "definition": "Breaking a problem into smaller parts, each solved by its own function."
+    },
+    {
+      "term": "Composition",
+      "definition": "Combining functions so the output of one becomes the input of the next."
+    },
+    {
+      "term": "Single responsibility",
+      "definition": "A function should have one clear job."
+    },
+    {
+      "term": "Helper function",
+      "definition": "A small function that supports a larger task."
+    },
+    {
+      "term": "Unit test",
+      "definition": "A check that one function returns the expected value for a given input."
+    }
+  ],
+  "visual": {
+    "object": "object-015",
+    "title": "Function call stack and return-value tracer",
+    "caption": "Trace a composed calculation and see each helper return its value to the next."
+  },
+  "prediction": {
+    "code": "const inc = (n) => n + 1;\nconst dbl = (n) => n * 2;\nconsole.log(dbl(inc(3)), inc(dbl(3)));\n",
+    "question": "What is printed?",
+    "options": [
+      "8 7",
+      "7 8",
+      "8 8",
+      "7 7"
+    ],
+    "answer": 0,
+    "explanation": "dbl(inc(3)) is dbl(4) = 8; inc(dbl(3)) is inc(6) = 7. Order matters."
+  },
+  "debugging": "debug-025",
+  "scenario": {
+    "title": "From script to application",
+    "text": "The Interactive Tip Calculator project uses exactly this structure: parse the form, validate, calculate, format and render. Each function is tested separately, so the interface code stays small.",
+    "code": "const calc = (bill, pct) => ({ tip: bill * pct / 100 });\nconst fmt = (r) => `Tip $${r.tip.toFixed(2)}`;\nconsole.log(fmt(calc(40, 15)));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-025-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "22"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: half(20) is 10, then add1 gives 11.",
+        "half runs first.",
+        "add1 runs after half.",
+        "No doubling."
+      ],
+      "code": "const half = n => n / 2;\nconst add1 = n => n + 1;\nconsole.log(add1(half(20)));"
+    },
+    {
+      "id": "q-025-2",
+      "typeLabel": "Concept",
+      "question": "What is decomposition?",
+      "options": [
+        "Deleting code",
+        "Splitting a problem into smaller functions",
+        "Running code faster",
+        "Combining files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not the goal.",
+        "Not exactly."
+      ]
+    },
+    {
+      "id": "q-025-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the result NaN?",
+      "options": [
+        "format returns a string that is then multiplied",
+        "Number is wrong",
+        "Arrow functions cannot chain",
+        "toFixed is missing"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: format must be last.",
+        "It works.",
+        "They can.",
+        "toFixed is there."
+      ],
+      "code": "const format = n => \"$\" + n.toFixed(2);\nconst triple = n => n * 3;\nconsole.log(triple(format(2)));"
+    },
+    {
+      "id": "q-025-4",
+      "typeLabel": "Concept",
+      "question": "Why test helper functions separately?",
+      "options": [
+        "It is required by JavaScript",
+        "A failure points to one small piece",
+        "It makes code longer on purpose",
+        "It hides bugs"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is a practice.",
+        "Correct.",
+        "Not the purpose.",
+        "It reveals them."
+      ]
+    },
+    {
+      "id": "q-025-5",
+      "typeLabel": "Concept",
+      "question": "Which function has a single responsibility?",
+      "options": [
+        "readFormCalculateAndShow",
+        "calculateTip",
+        "doEverything",
+        "handleAllTheThings"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Three jobs.",
+        "Correct.",
+        "Too broad.",
+        "Too broad."
+      ]
+    },
+    {
+      "id": "q-025-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Where should console.log live in a well-structured program?",
+      "options": [
+        "Inside every helper",
+        "At the edge, after the core functions return values",
+        "Nowhere",
+        "In validation only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Helpers become hard to reuse.",
+        "Correct.",
+        "Users need output.",
+        "Only at the edge."
+      ]
+    }
+  ],
+  "summary": [
+    "Decompose: one small function per step.",
+    "Compose: pass return values from one function to the next.",
+    "Validate with result objects; print only at the edges.",
+    "Test each helper before connecting them."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-026",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Decomposition",
+      "prompt": "Context: I can write functions.\nTask: Show me how to split a tip calculator into five small functions and explain each.\nConstraints: Beginner level.\nExpected behaviour: I can name the functions myself next time.\nTesting: Give me another app to decompose."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Composition drill",
+      "prompt": "Context: I know how to combine functions.\nTask: Give me five nested function calls and ask for the result.\nConstraints: Wait for answers.\nExpected behaviour: Include one where order changes the result.\nTesting: Explain inside-out evaluation."
+    },
+    {
+      "category": "Debugging",
+      "title": "Pipeline bug",
+      "prompt": "Context: My composed functions return NaN.\nTask: Help me test each step to find where it breaks.\nConstraints: No direct answer.\nExpected behaviour: I find the step myself.\nTesting: Suggest a test for each helper."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Mini applications",
+      "prompt": "Context: I finished the mini tip calculator.\nTask: Create one more mini application specification that needs parse, validate, calculate and format functions.\nConstraints: Fictional data, exact output.\nExpected behaviour: Include three inputs, one invalid.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Function design",
+      "prompt": "Context: Here is my mini application.\nTask: Review function names, responsibilities and where printing happens.\nConstraints: Do not rewrite everything.\nExpected behaviour: Each function has one job.\nTesting: List the top three improvements."
+    }
+  ],
+  "id": "lesson-025",
+  "title": "Combining functions into applications",
+  "slug": "lesson-025-combining-functions-into-applications",
+  "module": "M05",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A small pipeline",
+      "explanation": "Each helper does one job; the main function connects them.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$48.00"
+      ],
+      "mistakes": [
+        "Doing parsing, maths and formatting in one long line that is hard to test."
+      ],
+      "challenge": "Add a helper that rounds up to the next dollar.",
+      "concepts": [
+        "decomposition",
+        "composition"
+      ],
+      "difficulty": "beginner",
+      "feature": "function composition",
+      "appType": "tip calculator",
+      "id": "ex-025-01",
+      "files": {
+        "js": "examples/ex-025-01-pipeline.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Validation returns a result",
+      "explanation": "A validator returns an object instead of printing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "Bill must be above 0",
+        "Enter a number"
+      ],
+      "mistakes": [
+        "Printing errors inside the validator so callers cannot reuse the message."
+      ],
+      "challenge": "Add a rule for bills above 10000.",
+      "concepts": [
+        "validation",
+        "result objects"
+      ],
+      "difficulty": "intermediate",
+      "feature": "validation",
+      "appType": "form handling",
+      "id": "ex-025-02",
+      "files": {
+        "js": "examples/ex-025-02-validate.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Testing each piece",
+      "explanation": "A tiny check function tests helpers one by one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "PASS even split",
+        "PASS rounds up",
+        "PASS one person"
+      ],
+      "mistakes": [
+        "Testing only through the final output, so a failure could come from any step."
+      ],
+      "challenge": "Add a test for 0 people and decide what should happen.",
+      "concepts": [
+        "unit test"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "bill splitter",
+      "id": "ex-025-03",
+      "files": {
+        "js": "examples/ex-025-03-unit-tests.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Configuration as a parameter",
+      "explanation": "Passing settings in makes functions reusable for other shops.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$54.00",
+        "€60.00"
+      ],
+      "mistakes": [
+        "Reading a global TAX constant inside every function."
+      ],
+      "challenge": "Add a rounding setting to the config.",
+      "concepts": [
+        "configuration"
+      ],
+      "difficulty": "intermediate",
+      "feature": "configuration",
+      "appType": "multi-store app",
+      "id": "ex-025-04",
+      "files": {
+        "js": "examples/ex-025-04-config.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-025-a",
+    "exercise-025-b",
+    "exercise-025-c"
+  ]
+}

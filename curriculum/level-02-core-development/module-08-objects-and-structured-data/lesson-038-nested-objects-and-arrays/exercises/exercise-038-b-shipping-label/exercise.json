@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Shipping label from nested data",
+  "objective": "Read several nested values.",
+  "instructions": [
+    "Print `Grace Hopper`, `1 Navy Way`, `Arlington 22201 (2 items)`.",
+    "Read every value from `order`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one order",
+  "expectedOutput": "Grace Hopper\n1 Navy Way\nArlington 22201 (2 items)",
+  "hints": [
+    "The address is inside customer.",
+    "Store order.customer.address in a short variable.",
+    "const a = order.customer.address;"
+  ],
+  "id": "exercise-038-b",
+  "dir": "exercises/exercise-038-b-shipping-label"
+}

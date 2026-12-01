@@ -1,0 +1,29 @@
+{
+  "id": "debug-074",
+  "slug": "empty-page-after-search",
+  "lesson": "lesson-074",
+  "level": 3,
+  "category": "Pagination state",
+  "title": "Search shows \"no results\" although there are matches",
+  "env": "dom",
+  "html": "<input id=\"q\">\n<ul id=\"list\"></ul>\n<p id=\"status\"></p>\n",
+  "problem": "On page 3 of all products, searching for \"lamp\" shows an empty list, although two lamps exist.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log state.page after the search.",
+    "Ask which page of the search results is being shown."
+  ],
+  "expected": "2 shown",
+  "actual": "0 shown",
+  "hints": [
+    "Which page is shown after the search?",
+    "The search results fit on one page, but state.page is still 3.",
+    "Reset the page to 1 when the query changes, and clamp it in render."
+  ],
+  "rootCause": "Changing the query did not reset the page number, so the app showed page 3 of a one-page result set.",
+  "prevention": [
+    "Reset to page 1 whenever the query or filters change.",
+    "Clamp the page to the available range in render.",
+    "Test searches from later pages."
+  ]
+}

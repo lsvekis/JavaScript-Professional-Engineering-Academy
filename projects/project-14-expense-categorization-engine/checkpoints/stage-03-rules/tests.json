@@ -1,0 +1,123 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: the biggest category is Groceries",
+      "kind": "check",
+      "code": "return document.querySelector('#totals li').textContent === 'Groceries: $105.50' && document.querySelector('#months').textContent === '2026-09: $223.24 · 2026-10: $98.95'",
+      "expectText": "Groceries first, month totals"
+    },
+    {
+      "name": "Acceptance: adding a rule categorises more",
+      "kind": "check",
+      "code": "document.querySelector('#keyword').value = 'streamly'; document.querySelector('#category').value = 'Subscriptions'; document.querySelector('#rule-form').requestSubmit(); return document.querySelector('#uncat').textContent === 'Bookshop on Elm'",
+      "expectText": "only Bookshop on Elm left"
+    },
+    {
+      "name": "Acceptance: a duplicate rule is refused",
+      "kind": "check",
+      "code": "document.querySelector('#keyword').value = 'Cafe'; document.querySelector('#category').value = 'Coffee'; document.querySelector('#rule-form').requestSubmit(); return document.querySelector('#rule-error').textContent === 'There is already a rule for cafe.'",
+      "expectText": "duplicate message"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Keyword rules ignore capitals",
+      "kind": "value",
+      "expr": "[categorize('FRESHMART GROCERY 112', RULES), categorize('Cafe Lumen', RULES), categorize('Bookshop on Elm', RULES)]",
+      "expect": [
+        "Groceries",
+        "Eating out",
+        "Uncategorised"
+      ]
+    },
+    {
+      "name": "The first matching rule wins",
+      "kind": "value",
+      "expr": "categorize('grocery cafe', [{ keyword: 'cafe', category: 'A' }, { keyword: 'grocery', category: 'B' }])",
+      "expect": "A"
+    },
+    {
+      "name": "categorizeAll adds categories without changing the originals",
+      "kind": "value",
+      "expr": "[categorizeAll(TRANSACTIONS, RULES).map((t) => t.category).slice(0, 3), 'category' in TRANSACTIONS[0]]",
+      "expect": [
+        [
+          "Groceries",
+          "Transport",
+          "Eating out"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "Totals by category",
+      "kind": "value",
+      "expr": "totalsByCategory(categorizeAll(TRANSACTIONS, RULES))",
+      "expect": {
+        "Groceries": 105.5,
+        "Transport": 98,
+        "Eating out": 11.25,
+        "Uncategorised": 35.99,
+        "Bills": 71.45
+      }
+    },
+    {
+      "name": "Monthly totals",
+      "kind": "value",
+      "expr": "monthlyTotals(TRANSACTIONS)",
+      "expect": {
+        "2026-09": 223.24,
+        "2026-10": 98.95
+      }
+    },
+    {
+      "name": "Top categories",
+      "kind": "value",
+      "expr": "topCategories({ a: 5, b: 20, c: 12 }, 2)",
+      "expect": [
+        {
+          "category": "b",
+          "total": 20
+        },
+        {
+          "category": "c",
+          "total": 12
+        }
+      ]
+    },
+    {
+      "name": "Uncategorised transactions",
+      "kind": "value",
+      "expr": "uncategorized(categorizeAll(TRANSACTIONS, RULES)).map((t) => t.id)",
+      "expect": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Adding a rule returns a new array",
+      "kind": "value",
+      "expr": "(() => { const r = addRule(RULES, ' Streamly ', 'Subscriptions'); return [r.ok, r.rules.length, r.rules[4], RULES.length]; })()",
+      "expect": [
+        true,
+        5,
+        {
+          "keyword": "streamly",
+          "category": "Subscriptions"
+        },
+        4
+      ]
+    },
+    {
+      "name": "Empty and duplicate rules are refused",
+      "kind": "value",
+      "expr": "[addRule(RULES, '', 'X').error, addRule(RULES, 'CAFE', 'Coffee').error]",
+      "expect": [
+        "Enter a keyword and a category.",
+        "There is already a rule for cafe."
+      ]
+    }
+  ]
+}

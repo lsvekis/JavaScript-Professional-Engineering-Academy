@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the path",
+  "objective": "Add the missing index to a nested path.",
+  "prediction": {
+    "question": "What happens when the starter runs?",
+    "options": [
+      "Pear",
+      "undefined",
+      "TypeError: Cannot read properties of undefined",
+      "Rye"
+    ],
+    "answer": 2,
+    "explanation": "store.shelves is an array, so store.shelves.items is undefined, and undefined[1] throws."
+  },
+  "instructions": [
+    "Predict, then run and read the error.",
+    "Fix the path so it prints `Pear`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one store",
+  "expectedOutput": "Pear",
+  "hints": [
+    "Log store.shelves. Is it an object or an array?",
+    "You need to pick a shelf by index first.",
+    "store.shelves[0].items[1]"
+  ],
+  "id": "exercise-038-a",
+  "dir": "exercises/exercise-038-a-fix-the-path"
+}

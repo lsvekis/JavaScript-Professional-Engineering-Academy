@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Fix the class name",
+  "objective": "Pass class names without the dot.",
+  "env": "dom",
+  "html": "<li id=\"row\">Order 1042</li>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "true",
+      "false",
+      "An error",
+      "undefined"
+    ],
+    "answer": 1,
+    "explanation": "The class added is literally \".highlight\", which is not the same as \"highlight\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add the class `highlight` so it prints `true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one row",
+  "expectedOutput": "true",
+  "hints": [
+    "The dot belongs in CSS selectors, not class names.",
+    "classList methods take bare names.",
+    "row.classList.add(\"highlight\");"
+  ],
+  "id": "exercise-055-a",
+  "dir": "exercises/exercise-055-a-fix-class-name"
+}

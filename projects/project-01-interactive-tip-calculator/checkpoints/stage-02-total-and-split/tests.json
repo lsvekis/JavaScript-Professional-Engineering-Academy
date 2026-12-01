@@ -1,0 +1,50 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "calculateTip(80, 15) is 12",
+      "kind": "value",
+      "expr": "calculateTip(80, 15)",
+      "expect": 12
+    },
+    {
+      "name": "calculateTip rounds to cents",
+      "kind": "value",
+      "expr": "calculateTip(33.33, 18)",
+      "expect": 6
+    },
+    {
+      "name": "A 0% tip is 0",
+      "kind": "value",
+      "expr": "calculateTip(50, 0)",
+      "expect": 0,
+      "hidden": true
+    },
+    {
+      "name": "totalWithTip(80, 15) is 92",
+      "kind": "value",
+      "expr": "totalWithTip(80, 15)",
+      "expect": 92
+    },
+    {
+      "name": "splitAmount(92, 2) is 46",
+      "kind": "value",
+      "expr": "splitAmount(92, 2)",
+      "expect": 46
+    },
+    {
+      "name": "splitAmount rounds up so the group covers the bill",
+      "kind": "value",
+      "expr": "splitAmount(100, 3)",
+      "expect": 33.34
+    },
+    {
+      "name": "splitAmount is not fooled by floating-point noise",
+      "kind": "value",
+      "expr": "splitAmount(89.1, 1)",
+      "expect": 89.1,
+      "hidden": true
+    }
+  ]
+}

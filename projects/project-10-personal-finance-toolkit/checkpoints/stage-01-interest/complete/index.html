@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Finance Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Personal Finance Toolkit</h1>
+    <p class="small muted">Estimates for learning only, not financial advice.</p>
+    <section aria-labelledby="h-save"><h2 id="h-save">Savings growth</h2>
+      <form id="save-form" class="row" novalidate>
+        <div class="field"><label for="s-amount">Starting amount</label><input id="s-amount" name="s-amount" inputmode="decimal" value="5000" aria-describedby="s-amount-error"><p id="s-amount-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="s-rate">Rate %</label><input id="s-rate" name="s-rate" inputmode="decimal" value="4" aria-describedby="s-rate-error"><p id="s-rate-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="s-years">Years</label><input id="s-years" name="s-years" inputmode="decimal" value="10" aria-describedby="s-years-error"><p id="s-years-error" class="error" aria-live="polite"></p></div>
+        <button type="submit">Grow</button>
+      </form>
+      <p id="save-result" role="status">–</p>
+    </section>
+    <section aria-labelledby="h-loan"><h2 id="h-loan">Loan payment</h2>
+      <form id="loan-form" class="row" novalidate>
+        <div class="field"><label for="l-amount">Loan amount</label><input id="l-amount" name="l-amount" inputmode="decimal" value="20000" aria-describedby="l-amount-error"><p id="l-amount-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="l-rate">Rate %</label><input id="l-rate" name="l-rate" inputmode="decimal" value="6" aria-describedby="l-rate-error"><p id="l-rate-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="l-months">Months</label><input id="l-months" name="l-months" inputmode="decimal" value="60" aria-describedby="l-months-error"><p id="l-months-error" class="error" aria-live="polite"></p></div>
+        <button type="submit">Calculate</button>
+      </form>
+      <p id="loan-result" role="status">–</p>
+      <pre id="schedule"></pre>
+    </section>
+    <section aria-labelledby="h-pay"><h2 id="h-pay">Pay off a balance</h2>
+      <form id="pay-form" class="row" novalidate>
+        <div class="field"><label for="p-balance">Balance</label><input id="p-balance" name="p-balance" inputmode="decimal" value="3000" aria-describedby="p-balance-error"><p id="p-balance-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="p-rate">Rate %</label><input id="p-rate" name="p-rate" inputmode="decimal" value="19.99" aria-describedby="p-rate-error"><p id="p-rate-error" class="error" aria-live="polite"></p></div> <div class="field"><label for="p-payment">Monthly payment</label><input id="p-payment" name="p-payment" inputmode="decimal" value="150" aria-describedby="p-payment-error"><p id="p-payment-error" class="error" aria-live="polite"></p></div>
+        <button type="submit">How long?</button>
+      </form>
+      <p id="pay-result" role="status">–</p>
+    </section>
+  </main>
+  <script src="finance.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

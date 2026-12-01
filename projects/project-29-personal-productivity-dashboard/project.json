@@ -1,0 +1,219 @@
+{
+  "id": "project-29",
+  "title": "Personal Productivity Dashboard",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A dashboard made of reusable widget components: today's tasks, a water counter, a quote of the day and focus hours. Widgets can be shown, hidden and reordered, and everything is saved.",
+  "problem": "A personal start page is a good test of component thinking: each widget is a function that returns an element, the dashboard draws whichever widgets are switched on in the chosen order, and settings must load safely even when old or broken data is in storage.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "A card(title, body) component returns a labelled <section class=\"widget\">; every widget uses it.",
+    "Widgets: Today's tasks (with a done summary and checkboxes), Water (0 to 12 glasses), Quote of the day, Focus hours (bars sized by percentage).",
+    "Settings: a checkbox per widget to show or hide it, and Up/Down buttons to reorder.",
+    "Save settings, order, water and tasks; on load keep only valid values and fall back to the defaults."
+  ],
+  "userStories": [
+    "As a user, I want to hide widgets I do not use.",
+    "As a user, I want my most important widget first.",
+    "As a user, I want the page to look the same tomorrow."
+  ],
+  "acceptance": [
+    "The dashboard starts with Tasks, Water and Quote; Focus hours is hidden.",
+    "Ticking 'Draft the report' changes '2 of 5 done' to '3 of 5 done'.",
+    "Moving Quote of the day up puts it second.",
+    "Saved settings with wrong types are replaced by the defaults."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Settings panel and the widget area."
+      },
+      {
+        "name": "State",
+        "file": "dashboard.js",
+        "role": "Widget data, settings, order, validation. Your work."
+      },
+      {
+        "name": "Components",
+        "file": "app.js",
+        "role": "card() and the widget functions, settings, events, storage. Your work."
+      }
+    ],
+    "flow": "Event → state = { ...state, settings / order / water / tasks: new value } → saveState → renderSettings() + renderDashboard() (each visible widget built by its component function)"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "components",
+      "title": "Widget components",
+      "lessons": [
+        "lesson-072",
+        "lesson-071",
+        "lesson-055"
+      ],
+      "goal": "Build a reusable card() component and four widgets from it.",
+      "concepts": [
+        "component functions",
+        "aria-labelledby",
+        "inline styles from data",
+        "separating data from presentation"
+      ],
+      "steps": [
+        "Discover the problem: four widgets share one frame.",
+        "Implement taskSummary, quoteFor and hoursBars.",
+        "Implement card(), the four widget functions and renderDashboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-components",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "settings",
+      "title": "Settings and interaction",
+      "lessons": [
+        "lesson-073",
+        "lesson-059",
+        "lesson-060"
+      ],
+      "goal": "Show, hide and reorder widgets, and make the widgets interactive.",
+      "concepts": [
+        "settings as state",
+        "swapping array items",
+        "delegation across re-rendered components"
+      ],
+      "steps": [
+        "Implement toggleWidget, visibleWidgets, moveWidget, changeWater and toggleTask.",
+        "Implement renderSettings and bindEvents.",
+        "Press Run App and rearrange the dashboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-settings",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "persist",
+      "title": "Persistence you can trust",
+      "lessons": [
+        "lesson-068",
+        "lesson-069",
+        "lesson-075"
+      ],
+      "goal": "Save the dashboard and load only valid data.",
+      "concepts": [
+        "defensive loading",
+        "merging with defaults",
+        "maintainable structure"
+      ],
+      "steps": [
+        "Implement mergeSettings and validOrder.",
+        "Implement saveState and loadState.",
+        "Run all the tests.",
+        "Try an extension: a new widget built with card()."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-persist",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "dashboard.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "dashboard.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/dashboard.test.js"
+  },
+  "sampleData": [
+    "sample-data/dashboard.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "A widget's buttons stop working after a change.",
+      "fix": "Every render builds new elements. Keep the listeners on #widgets and #settings, not on the buttons."
+    },
+    {
+      "problem": "Two widgets have the same heading id.",
+      "fix": "Give each card a unique id, for example with a counter."
+    },
+    {
+      "problem": "Old saved data breaks the page.",
+      "fix": "Merge saved settings with the defaults and check the order before using it."
+    }
+  ],
+  "extensions": [
+    "Add a notes widget built with card().",
+    "Let the user collapse a widget.",
+    "Add a Reset dashboard button."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Productivity Dashboard. Task: explain how card() makes the widgets reusable. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Productivity Dashboard passes the visible tests. Task: check my loadState for saved data that could still break the page. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Productivity Dashboard. Task: help me plan this extension: add a new widget with card(). Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#show-hours').click();"
+}

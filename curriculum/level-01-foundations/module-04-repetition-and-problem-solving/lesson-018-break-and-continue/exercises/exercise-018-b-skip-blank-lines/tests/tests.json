@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-018-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Three numbered lines",
+      "kind": "output",
+      "expect": [
+        "1. milk",
+        "2. eggs",
+        "3. bread"
+      ]
+    },
+    {
+      "name": "Uses continue",
+      "kind": "check",
+      "code": "return /\\bcontinue\\b/.test(__jspa.source)",
+      "expectText": "continue"
+    }
+  ]
+}

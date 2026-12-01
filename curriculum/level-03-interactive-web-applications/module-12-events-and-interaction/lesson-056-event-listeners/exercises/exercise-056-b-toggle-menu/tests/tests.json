@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-056-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "One click opens the menu",
+      "kind": "output",
+      "expect": [
+        "false true"
+      ]
+    },
+    {
+      "name": "A second click closes it",
+      "kind": "value",
+      "expr": "(button.click(), [menu.hidden, button.getAttribute(\"aria-expanded\")])",
+      "expect": [
+        true,
+        "false"
+      ]
+    }
+  ]
+}

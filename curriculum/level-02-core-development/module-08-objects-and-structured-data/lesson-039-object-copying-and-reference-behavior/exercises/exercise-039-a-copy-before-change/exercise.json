@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Copy before changing",
+  "objective": "Replace a shared reference with a copy.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "[10, 20, 30] [5, 10, 15]",
+      "[5, 10, 15] [5, 10, 15]",
+      "[10, 20, 30] [10, 20, 30]",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Both names point to one array, so the halving is visible through prices too."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change one line so `prices` keeps its original values.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[10, 20, 30]",
+  "expectedOutput": "[10, 20, 30] [5, 10, 15]",
+  "hints": [
+    "discounted = prices copies the reference.",
+    "Create a new array with the same elements.",
+    "const discounted = [...prices];"
+  ],
+  "id": "exercise-039-a",
+  "dir": "exercises/exercise-039-a-copy-before-change"
+}

@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-021-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both lines",
+      "kind": "output",
+      "expect": [
+        "Opens at 9:00",
+        "Closes at 17:00"
+      ]
+    },
+    {
+      "name": "One declaration and one expression",
+      "kind": "check",
+      "code": "return /function\\s+showOpening\\s*\\(/.test(__jspa.source) && /const\\s+showClosing\\s*=\\s*function/.test(__jspa.source)",
+      "expectText": "function showOpening and const showClosing = function"
+    }
+  ]
+}

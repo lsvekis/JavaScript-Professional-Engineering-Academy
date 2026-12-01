@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-048-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the attempts",
+      "kind": "output",
+      "expect": [
+        "ok",
+        "ok",
+        "locked",
+        "0"
+      ]
+    },
+    {
+      "name": "State is private",
+      "kind": "value",
+      "expr": "Object.keys(createLimiter(3)).sort()",
+      "expect": [
+        "remaining",
+        "try"
+      ]
+    },
+    {
+      "name": "Limiters are independent",
+      "kind": "value",
+      "expr": "(() => { const a = createLimiter(1); const b = createLimiter(1); a.try(); return b.try(); })()",
+      "expect": "ok"
+    }
+  ]
+}

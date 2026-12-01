@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Library e-book loan",
+  "objective": "Complete a decision with several named rules.",
+  "instructions": [
+    "Create `underLimit` (activeLoans below MAX_LOANS) and `noFines` (finesOwed is 0).",
+    "Set `decision`: account not active → `Account inactive`; fines → `Pay fines first`; at the limit → `Loan limit reached`; otherwise `Loan approved`.",
+    "For the given values the output is `Pay fines first`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "3 loans, active, fines 2",
+  "expectedOutput": "Pay fines first",
+  "hints": [
+    "Check the most serious problem first.",
+    "Use if / else if / else with the named booleans.",
+    "if (!accountActive) { decision = \"Account inactive\"; } else if (!noFines) { ... }"
+  ],
+  "id": "exercise-015-b",
+  "dir": "exercises/exercise-015-b-loan-eligibility"
+}

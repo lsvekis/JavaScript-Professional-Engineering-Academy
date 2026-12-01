@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-012",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Free shipping: false",
+      "kind": "output",
+      "expect": [
+        "Free shipping: false"
+      ]
+    },
+    {
+      "name": "freeShipping is false",
+      "kind": "value",
+      "expr": "freeShipping",
+      "expect": false
+    }
+  ]
+}

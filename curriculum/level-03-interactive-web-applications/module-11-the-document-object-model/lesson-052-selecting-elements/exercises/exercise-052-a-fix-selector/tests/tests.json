@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-052-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the total",
+      "kind": "output",
+      "expect": [
+        "Total: $42"
+      ]
+    }
+  ]
+}

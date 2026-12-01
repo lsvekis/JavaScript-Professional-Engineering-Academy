@@ -1,0 +1,122 @@
+{
+  "stage": 10,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Acceptance: add 2 \u00d7 A and 1 \u00d7 B, apply SAVE10, total $89.10",
+      "kind": "check",
+      "code": "localStorage.clear(); state = { ...state, cart: [], discountCode: '' }; render(state); document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"A\"]').click(); document.querySelector('[data-add=\"B\"]').click(); document.querySelector('#code').value = 'SAVE10'; document.querySelector('#code-form').requestSubmit(); const t = (s) => document.querySelector(s).textContent; return t('#subtotal') === '$90.00' && t('#discount') === '$9.00' && t('#tax') === '$8.10' && t('#total') === '$89.10'",
+      "expectText": "$90.00 / $9.00 / $8.10 / $89.10"
+    },
+    {
+      "name": "Acceptance: invalid quantity shows an accessible error",
+      "kind": "check",
+      "code": "const i = document.querySelector('[data-qty=\"A\"]'); i.value = 'abc'; i.dispatchEvent(new Event('change', { bubbles: true })); const m = document.querySelector('#message'); return m.getAttribute('role') === 'status' && m.textContent === 'Enter a whole number.' && i.getAttribute('aria-invalid') === 'true'",
+      "expectText": "role=status message and aria-invalid on the field"
+    },
+    {
+      "name": "Acceptance: the cart is saved for the next visit",
+      "kind": "check",
+      "code": "return JSON.parse(localStorage.getItem('jspa-cart-v1')).cart.length === 2",
+      "expectText": "2 saved cart lines"
+    },
+    {
+      "name": "Acceptance: product names are rendered as text, not HTML",
+      "kind": "check",
+      "code": "state = { ...state, products: [{ id: 'A', name: '<img src=x onerror=window.__xss=1>', price: 1 }], cart: [{ id: 'A', quantity: 1 }] }; render(state); return document.querySelector('#cart-lines td').textContent.startsWith('<img') && !document.querySelector('#cart-lines img') && !window.__xss",
+      "expectText": "the name appears as literal text; no <img> element is created"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Empty cart totals are all zero",
+      "kind": "value",
+      "expr": "(({ subtotal, discount, tax, total }) => ({ subtotal, discount, tax, total }))(totals([], PRODUCTS))",
+      "expect": {
+        "subtotal": 0,
+        "discount": 0,
+        "tax": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "The reference cart: 2 \u00d7 A + 1 \u00d7 B with SAVE10",
+      "kind": "value",
+      "expr": "totals([{ id: 'A', quantity: 2 }, { id: 'B', quantity: 1 }], PRODUCTS, 'SAVE10').total",
+      "expect": 89.1
+    },
+    {
+      "name": "addItem merges lines for the same product",
+      "kind": "value",
+      "expr": "addItem(addItem([], 'C'), 'C', 2)",
+      "expect": [
+        {
+          "id": "C",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "name": "addItem caps a line at 99 (boundary)",
+      "kind": "value",
+      "expr": "addItem([{ id: 'A', quantity: 98 }], 'A', 5)",
+      "expect": [
+        {
+          "id": "A",
+          "quantity": 99
+        }
+      ]
+    },
+    {
+      "name": "setQuantity(\u2026, 0) removes the line",
+      "kind": "value",
+      "expr": "setQuantity([{ id: 'A', quantity: 2 }], 'A', 0)",
+      "expect": []
+    },
+    {
+      "name": "setQuantity rejects 100",
+      "kind": "throws",
+      "expr": "setQuantity([{ id: 'A', quantity: 2 }], 'A', 100)",
+      "errorName": "RangeError"
+    },
+    {
+      "name": "setQuantity rejects 1.5",
+      "kind": "throws",
+      "expr": "setQuantity([{ id: 'A', quantity: 2 }], 'A', 1.5)",
+      "errorName": "RangeError",
+      "hidden": true
+    },
+    {
+      "name": "Unknown codes give no discount",
+      "kind": "value",
+      "expr": "totals([{ id: 'A', quantity: 1 }], PRODUCTS, 'save10').discount",
+      "expect": 0
+    },
+    {
+      "name": "Money is rounded to cents",
+      "kind": "value",
+      "expr": "totals([{ id: 'X', quantity: 3 }], [{ id: 'X', name: 'X', price: 0.1 }], '', 0).total",
+      "expect": 0.3
+    },
+    {
+      "name": "Unknown product ids throw a clear error",
+      "kind": "throws",
+      "expr": "lineItems([{ id: 'Z', quantity: 1 }], PRODUCTS)",
+      "errorName": "Error",
+      "hidden": true
+    },
+    {
+      "name": "Inputs are never mutated",
+      "kind": "check",
+      "code": "const c = [{ id: 'A', quantity: 1 }]; const frozen = JSON.stringify(c); addItem(c, 'A'); removeItem(c, 'A'); setQuantity(c, 'A', 5); totals(c, PRODUCTS, 'SAVE10'); return JSON.stringify(c) === frozen",
+      "expectText": "the original cart is unchanged after every function"
+    },
+    {
+      "name": "Changing a product price changes the totals",
+      "kind": "value",
+      "expr": "totals([{ id: 'A', quantity: 2 }], [{ id: 'A', name: 'Product A', price: 30 }]).subtotal",
+      "expect": 60,
+      "hidden": true
+    }
+  ]
+}

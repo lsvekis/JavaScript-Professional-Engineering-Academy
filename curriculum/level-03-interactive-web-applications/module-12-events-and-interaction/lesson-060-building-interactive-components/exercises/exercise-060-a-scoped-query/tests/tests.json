@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-060-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 0 1",
+      "kind": "output",
+      "expect": [
+        "0 1"
+      ]
+    },
+    {
+      "name": "Post 1 counts separately",
+      "kind": "value",
+      "expr": "(document.querySelector(\"#post-1 button\").click(), document.querySelector(\"#post-1 span\").textContent)",
+      "expect": "1"
+    }
+  ]
+}

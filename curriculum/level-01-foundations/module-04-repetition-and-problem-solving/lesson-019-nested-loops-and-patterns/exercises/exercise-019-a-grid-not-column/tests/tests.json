@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-019-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Two rows",
+      "kind": "output",
+      "expect": [
+        "###",
+        "###"
+      ]
+    }
+  ]
+}

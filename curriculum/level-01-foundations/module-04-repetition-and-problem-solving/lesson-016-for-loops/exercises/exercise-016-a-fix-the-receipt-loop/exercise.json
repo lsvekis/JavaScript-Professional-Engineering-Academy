@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the receipt loop",
+  "objective": "Correct a loop boundary so every item prints exactly once.",
+  "prediction": {
+    "question": "What is the last line the starter prints?",
+    "options": [
+      "- Milk",
+      "- undefined",
+      "An error",
+      "- Apples"
+    ],
+    "answer": 1,
+    "explanation": "With <= the loop runs for i = 3, and items[3] does not exist."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the condition so the loop prints exactly three lines.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three items",
+  "expectedOutput": "- Apples\n- Bread\n- Milk",
+  "hints": [
+    "The last valid index is length - 1.",
+    "The loop must stop before i reaches items.length.",
+    "for (let i = 0; i < items.length; i++)"
+  ],
+  "id": "exercise-016-a",
+  "dir": "exercises/exercise-016-a-fix-the-receipt-loop"
+}

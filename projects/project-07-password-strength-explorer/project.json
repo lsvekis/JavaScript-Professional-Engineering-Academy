@@ -1,0 +1,218 @@
+{
+  "id": "project-07",
+  "title": "Password Strength Explorer",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Score a password as you type: character checks with loops, a strength label, a common-password check and specific advice.",
+  "problem": "People choose weak passwords because nobody tells them why a password is weak. This explorer checks length, character variety and a list of very common passwords, then gives a label and concrete advice. It runs only in the page: nothing is stored or sent.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3.",
+  "requirements": [
+    "Check for lower-case letters, capitals, digits and symbols by looping over the characters.",
+    "Score 1 point for 8+ characters, 1 more for 12+, and 1 for each kind of character (0–6).",
+    "Label scores 0–2 Weak, 3–4 Fair, 5 Strong and 6 Very strong.",
+    "Treat a password from the common list as Weak with a score of 0, whatever it contains.",
+    "Give advice for everything that is missing.",
+    "Update while typing; never store or send the password."
+  ],
+  "userStories": [
+    "As a user, I want to see why my password is weak.",
+    "As a user, I want advice I can act on straight away.",
+    "As a developer, I want the scoring rules tested."
+  ],
+  "acceptance": [
+    "'sunflower' scores 2 and is Weak, with advice to add capitals, digits and symbols.",
+    "'Sunflower-42-Garden' scores 6: Very strong.",
+    "'Password1' is not on the list but 'password' is: it scores 0."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Password field, show/hide button, meter, label and advice."
+      },
+      {
+        "name": "Logic",
+        "file": "password.js",
+        "role": "Character checks, score, label, common list and advice. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Updates the meter on every input event. Provided."
+      }
+    ],
+    "flow": "input event → assess(password) → { score, label, advice } → meter, label and advice"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "character-checks",
+      "title": "Character checks",
+      "lessons": [
+        "lesson-007",
+        "lesson-016",
+        "lesson-018"
+      ],
+      "goal": "Loop over the characters to find lower-case letters, capitals, digits and symbols.",
+      "concepts": [
+        "for...of loops",
+        "string comparison",
+        "early return"
+      ],
+      "steps": [
+        "Discover the problem: why is a password weak?",
+        "Implement hasLower, hasUpper and hasDigit with a loop and an early return.",
+        "Implement hasSymbol: anything that is not a letter, digit or space.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "password.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-character-checks",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "score-and-label",
+      "title": "Score and label",
+      "lessons": [
+        "lesson-012",
+        "lesson-013",
+        "lesson-025"
+      ],
+      "goal": "Combine the checks into a score and a label.",
+      "concepts": [
+        "counters",
+        "if chains",
+        "combining functions"
+      ],
+      "steps": [
+        "Implement scorePassword by counting points.",
+        "Implement strengthLabel; test every boundary.",
+        "Press Run App and type a few passwords."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "password.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-score-and-label",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "common-list-and-advice",
+      "title": "Common list and advice",
+      "lessons": [
+        "lesson-007",
+        "lesson-015",
+        "lesson-020"
+      ],
+      "goal": "Catch common passwords and explain what is missing.",
+      "concepts": [
+        "includes",
+        "building strings",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement isCommon with the comma trick so 'pass' does not match 'password'.",
+        "Implement advice and assess.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "password.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-common-list-and-advice",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "password.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "password.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "password.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/password.test.js"
+  },
+  "sampleData": [
+    "sample-data/passwords.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "'pass' is reported as common.",
+      "fix": "Search for ',pass,' in ',' + COMMON + ',' so only whole entries match."
+    },
+    {
+      "problem": "Spaces count as symbols.",
+      "fix": "Exclude the space character in hasSymbol."
+    },
+    {
+      "problem": "The label never changes.",
+      "fix": "app.js listens for input events; check assess returns an object with score, label and advice."
+    }
+  ],
+  "extensions": [
+    "Penalise three identical characters in a row (aaa), with tests.",
+    "Show a checklist with a tick for each rule.",
+    "Estimate the number of possible passwords for the character kinds used."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Password Strength Explorer. Task: explain how comparing characters such as ch >= \"a\" && ch <= \"z\" works. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Password Strength Explorer passes the visible tests. Task: check my scoring rules and the common-list matching. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Password Strength Explorer. Task: help me plan this extension: penalise repeated characters. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const i = document.querySelector('#pw'); i.value = 'Sunflower42'; i.dispatchEvent(new Event('input'));"
+}

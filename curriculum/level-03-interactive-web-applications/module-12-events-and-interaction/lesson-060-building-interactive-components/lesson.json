@@ -1,0 +1,343 @@
+{
+  "number": 60,
+  "openingQuestion": "Tabs, accordions and counters are all over the web. How do you build one that is reusable, keyboard friendly and easy to reason about?",
+  "objective": "Build small interactive components that keep their state in variables, update the DOM from that state, and expose correct ARIA attributes.",
+  "prerequisites": [
+    "lesson-059",
+    "lesson-055"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "events",
+    "components"
+  ],
+  "starter": {
+    "code": "function createCounter(root) {\n  let count = 0;\n  const output = root.querySelector(\"output\");\n  root.addEventListener(\"click\", (event) => {\n    const action = event.target.closest(\"[data-action]\")?.dataset.action;\n    if (action === \"inc\") count++;\n    if (action === \"dec\") count--;\n    output.textContent = count;\n  });\n  return { get value() { return count; } };\n}\nconst counter = createCounter(document.querySelector(\"#c\"));\ndocument.querySelector('[data-action=\"inc\"]').click();\nconsole.log(counter.value);\n",
+    "html": "<div id=\"c\">\n  <button type=\"button\" data-action=\"dec\">-</button>\n  <output>0</output>\n  <button type=\"button\" data-action=\"inc\">+</button>\n</div>\n",
+    "note": "A component is a function that takes a root element, keeps its own state, listens for events and updates its own part of the page.",
+    "env": "dom"
+  },
+  "beginner": [
+    "An interactive **component** is a piece of interface with its own behaviour: a tab bar, an accordion, a counter, a star rating.",
+    "Keep the component's **state** in variables (`let open = false`, `let active = 0`). Events change the state; a `render` function makes the page match it.",
+    "Wrap the component in a function that receives its root element. Calling the function twice gives two independent components with separate state (closures from Lesson 48).",
+    "Update ARIA attributes along with the visuals: `aria-expanded` for things that open, `aria-selected` for tabs, so screen reader users get the same information."
+  ],
+  "professional": [
+    "Search inside the root (`root.querySelector`), never the whole document, so two instances on one page do not interfere.",
+    "Handle the keyboard too: native `<button>` elements already respond to Enter and Space; tabs conventionally move with arrow keys and use roving `tabindex`.",
+    "Return a small public API (`open()`, `close()`, `value`) and an `destroy()` that removes listeners (an AbortController makes it one line), so other code can control the component.",
+    "Emitting a `CustomEvent` (`root.dispatchEvent(new CustomEvent(\"tabchange\", { detail, bubbles: true }))`) lets the page react to the component without the component knowing about the page."
+  ],
+  "definitions": [
+    {
+      "term": "Component",
+      "definition": "A reusable piece of interface with its own markup, state and behaviour."
+    },
+    {
+      "term": "Component state",
+      "definition": "The values a component keeps, such as which tab is active, that decide what it shows."
+    },
+    {
+      "term": "render function",
+      "definition": "A function that updates the DOM so it matches the current state."
+    },
+    {
+      "term": "aria-expanded",
+      "definition": "An attribute telling assistive technology whether a control's related content is open."
+    },
+    {
+      "term": "CustomEvent",
+      "definition": "An event you create with your own name and a detail payload, dispatched like a built-in event."
+    }
+  ],
+  "visual": {
+    "object": "object-054",
+    "title": "Accessible interaction laboratory",
+    "caption": "Operate tabs and an accordion with mouse and keyboard and watch the state, the ARIA attributes and the focus update together."
+  },
+  "prediction": {
+    "code": "// HTML: two <div class=\"t\"><button>+</button></div>\nlet total = 0;\nfunction make(root) {\n  let n = 0;\n  root.querySelector(\"button\").addEventListener(\"click\", () => { n++; total++; });\n  return () => n;\n}\nconst [a, b] = [...document.querySelectorAll(\".t\")].map(make);\ndocument.querySelector(\".t button\").click();\nconsole.log(a(), b(), total);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1 2",
+      "1 0 1",
+      "0 1 1",
+      "1 1 1"
+    ],
+    "answer": 1,
+    "explanation": "Each call to make has its own n. Only the first component's button was clicked; total is shared."
+  },
+  "debugging": "debug-060",
+  "scenario": {
+    "title": "Design systems",
+    "text": "Companies publish component libraries (buttons, tabs, dialogs) so every team builds the same accessible behaviour once. Each component takes a root element, keeps its own state, updates ARIA attributes, and emits custom events for the page to react to.",
+    "code": "const components = [\"tabs\", \"accordion\", \"dialog\", \"menu\"];\nconsole.log(components.map((c) => c + \": state + render + events\").join(\"\\n\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-060-1",
+      "typeLabel": "Concept",
+      "question": "Where should a component search for its own elements?",
+      "options": [
+        "document",
+        "Inside its root element",
+        "window",
+        "The first match on the page"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Finds other instances' elements.",
+        "Correct.",
+        "Not an element container.",
+        "May be another instance."
+      ]
+    },
+    {
+      "id": "q-060-2",
+      "typeLabel": "Concept",
+      "question": "What does a render function do?",
+      "options": [
+        "Fetches data",
+        "Updates the DOM so it matches the current state",
+        "Adds listeners",
+        "Creates state"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not its job.",
+        "Correct.",
+        "Usually done once in setup.",
+        "State is separate."
+      ]
+    },
+    {
+      "id": "q-060-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why do screen readers say the accordion is collapsed when it is open?",
+      "options": [
+        "aria-expanded was not updated",
+        "hidden is wrong",
+        "The button needs an id",
+        "Accordions are not accessible"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "The panel shows.",
+        "Not required.",
+        "They can be."
+      ],
+      "code": "button.addEventListener(\"click\", () => { panel.hidden = !panel.hidden; });"
+    },
+    {
+      "id": "q-060-4",
+      "typeLabel": "Predict the output",
+      "question": "Two counters made by createCounter; the first is clicked twice. What are their values?",
+      "options": [
+        "2 and 2",
+        "2 and 0",
+        "1 and 1",
+        "0 and 2"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Each has its own state.",
+        "Correct.",
+        "Clicks are not shared.",
+        "The first was clicked."
+      ]
+    },
+    {
+      "id": "q-060-5",
+      "typeLabel": "Concept",
+      "question": "What does a CustomEvent's detail property hold?",
+      "options": [
+        "The target element",
+        "Data the component wants to share with listeners",
+        "The event's phase",
+        "The default action"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is target.",
+        "Correct.",
+        "That is eventPhase.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-060-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which tab code is easier to keep correct?",
+      "options": [
+        "Click handlers that change classes on clicked and previous tabs directly",
+        "A single active index plus a render that updates every tab from it",
+        "Separate listeners per tab that each update all tabs",
+        "Timers that check the active tab"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to leave stale state.",
+        "Correct.",
+        "Duplicated logic.",
+        "Not needed."
+      ]
+    }
+  ],
+  "summary": [
+    "Components keep state, listen for events and render their own markup.",
+    "Query inside the root so instances stay independent.",
+    "Keep ARIA attributes in step with what is shown.",
+    "Expose a small API and custom events instead of reaching into the page."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-061",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "interactive components",
+      "prompt": "Context: I am learning interactive components in JavaScript.\nTask: Explain how to build tabs and an accordion with state, render and accessible attributes.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "interactive components drill",
+      "prompt": "Context: I have practised interactive components.\nTask: Give me six component programs and ask what each instance shows after some clicks.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "interactive components bug",
+      "prompt": "Context: My two counters on the same page update the same number.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "interactive components practice",
+      "prompt": "Context: I finished the interactive components exercises.\nTask: Create three component exercises with state, render and ARIA requirements.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "interactive components review",
+      "prompt": "Context: Here is my code that uses interactive components.\nTask: Review my component for global queries, missing ARIA updates and listeners that cannot be removed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-060",
+  "title": "Building interactive components",
+  "slug": "lesson-060-building-interactive-components",
+  "module": "M12",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "An accordion",
+      "explanation": "Each button toggles its panel and keeps aria-expanded in sync.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false",
+        "false true"
+      ],
+      "mistakes": [
+        "Toggling the panel but forgetting aria-expanded, so screen readers announce the wrong state."
+      ],
+      "challenge": "Make opening one panel close the others.",
+      "concepts": [
+        "accordion",
+        "aria-expanded"
+      ],
+      "difficulty": "beginner",
+      "feature": "interactive components",
+      "appType": "FAQ page",
+      "env": "dom",
+      "browserApi": "Element.setAttribute",
+      "expectedPreview": "Two headings; Returns opens and closes",
+      "id": "ex-060-01",
+      "files": {
+        "js": "examples/ex-060-01-accordion.js",
+        "html": "examples/ex-060-01-accordion.html"
+      }
+    },
+    {
+      "title": "Tabs driven by state",
+      "explanation": "State (active index) changes on click; render updates every tab and panel.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 true false"
+      ],
+      "mistakes": [
+        "Updating only the clicked tab and leaving the previously selected one marked as selected."
+      ],
+      "challenge": "Add ArrowRight and ArrowLeft support on the tab list.",
+      "concepts": [
+        "tabs",
+        "render from state"
+      ],
+      "difficulty": "intermediate",
+      "feature": "interactive components",
+      "appType": "product page",
+      "env": "dom",
+      "browserApi": "Element.setAttribute",
+      "id": "ex-060-02",
+      "files": {
+        "js": "examples/ex-060-02-tabs.js",
+        "html": "examples/ex-060-02-tabs.html"
+      }
+    },
+    {
+      "title": "Two independent counters",
+      "explanation": "Each call creates separate state, and querying inside the root keeps them apart.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 / 1"
+      ],
+      "mistakes": [
+        "Using document.querySelector(\"output\") inside the component, so both counters update the first output."
+      ],
+      "challenge": "Add a minus button to each counter.",
+      "concepts": [
+        "components",
+        "closures"
+      ],
+      "difficulty": "intermediate",
+      "feature": "interactive components",
+      "appType": "booking form",
+      "env": "dom",
+      "browserApi": "Element.querySelector",
+      "id": "ex-060-03",
+      "files": {
+        "js": "examples/ex-060-03-two-instances.js",
+        "html": "examples/ex-060-03-two-instances.html"
+      }
+    },
+    {
+      "title": "Announcing changes with CustomEvent",
+      "explanation": "The component reports changes; the page decides what to do with them.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "toggle true",
+        "Dark"
+      ],
+      "mistakes": [
+        "Making the component change unrelated parts of the page directly, which ties it to one page."
+      ],
+      "challenge": "Add a second listener that saves the choice in a variable.",
+      "concepts": [
+        "CustomEvent",
+        "detail"
+      ],
+      "difficulty": "advanced",
+      "feature": "interactive components",
+      "appType": "settings page",
+      "env": "dom",
+      "browserApi": "CustomEvent",
+      "id": "ex-060-04",
+      "files": {
+        "js": "examples/ex-060-04-custom-event.js",
+        "html": "examples/ex-060-04-custom-event.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-060-a",
+    "exercise-060-b",
+    "exercise-060-c"
+  ]
+}

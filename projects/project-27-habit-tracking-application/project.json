@@ -1,0 +1,222 @@
+{
+  "id": "project-27",
+  "title": "Habit Tracking Application",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A habit tracker with a 7-day grid of toggle buttons, streaks, completion rates and a daily summary, saved in localStorage.",
+  "problem": "Habits stick when you can see your progress. The tracker shows the last seven days for each habit, lets you tick a day on or off, counts the current streak (which is still alive if today is not ticked yet) and the share of days done.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Each habit has id, name and days (a sorted array of 'YYYY-MM-DD' dates).",
+    "Show a grid of the last 7 days ending TODAY; each cell is a toggle button with aria-pressed and a label such as 'Drink water on 2026-03-10'.",
+    "Streak: consecutive days ending today, or ending yesterday when today is not ticked yet.",
+    "Completion rate: the percentage of the last 7 days that are ticked, rounded.",
+    "Summary: 'n of m habits done today'.",
+    "Add habits (no empty names, no duplicates ignoring capitals), delete habits, and save every change."
+  ],
+  "userStories": [
+    "As a user, I want to tick today with one click.",
+    "As a user, I want to see how long my streak is.",
+    "As a user, I want a missed day to reset the streak."
+  ],
+  "acceptance": [
+    "Drink water starts with a 4 day streak and 57%.",
+    "Ticking Read 20 pages today gives it a 3 day streak.",
+    "Unticking yesterday for Drink water drops its streak to 1 day.",
+    "Adding 'walk' when 'Walk' exists shows 'You already track that habit.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Grid table, summary, add form."
+      },
+      {
+        "name": "State",
+        "file": "habits.js",
+        "role": "Dates, toggling, streaks, rates, adding. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "renderGrid, summary, events, storage. Your work."
+      }
+    ],
+    "flow": "Click a day → habits = toggleDay(habits, id, day) → save → renderGrid() + renderSummary()"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "grid",
+      "title": "The 7-day grid",
+      "lessons": [
+        "lesson-067",
+        "lesson-054",
+        "lesson-055"
+      ],
+      "goal": "Work with date strings and draw a grid of toggle buttons.",
+      "concepts": [
+        "date arithmetic in UTC",
+        "tables built from data",
+        "aria-pressed",
+        "accessible labels"
+      ],
+      "steps": [
+        "Discover the problem: dates as text are easy to store and compare.",
+        "Implement lastDays and isDone.",
+        "Implement renderGrid with a labelled toggle button per day.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "habits.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-grid",
+      "starterFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "streaks",
+      "title": "Streaks and toggling",
+      "lessons": [
+        "lesson-059",
+        "lesson-073",
+        "lesson-066"
+      ],
+      "goal": "Tick days, count streaks and rates, and delete habits.",
+      "concepts": [
+        "while loops over dates",
+        "event delegation with data attributes",
+        "derived values"
+      ],
+      "steps": [
+        "Implement toggleDay, streak, completionRate and doneToday.",
+        "Implement renderSummary and bindGrid.",
+        "Press Run App and tick a few days.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "habits.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-streaks",
+      "starterFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "add-and-save",
+      "title": "Add habits and save",
+      "lessons": [
+        "lesson-064",
+        "lesson-065",
+        "lesson-068"
+      ],
+      "goal": "Add habits safely and keep everything between visits.",
+      "concepts": [
+        "duplicate checks",
+        "accessible errors",
+        "localStorage",
+        "validating saved data"
+      ],
+      "steps": [
+        "Implement addHabit.",
+        "Implement bindForm, saveHabits and loadHabits.",
+        "Run all the tests.",
+        "Try an extension: use the real date instead of TODAY."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "habits.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-add-and-save",
+      "starterFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "habits.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "habits.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "habits.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/habits.test.js"
+  },
+  "sampleData": [
+    "sample-data/habits.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Dates are one day off.",
+      "fix": "Build dates with 'T00:00:00Z' and use the UTC methods, so your time zone does not shift them."
+    },
+    {
+      "problem": "The streak is 0 although yesterday was ticked.",
+      "fix": "When today is not ticked yet, start counting from yesterday."
+    },
+    {
+      "problem": "A click on a ✓ does nothing after the first change.",
+      "fix": "renderGrid replaces the buttons; keep one listener on the table and use event.target.closest('button')."
+    }
+  ],
+  "extensions": [
+    "Use the real date: new Date().toISOString().slice(0, 10).",
+    "Show the longest streak ever as well as the current one.",
+    "Let the user choose 7, 14 or 30 days."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Habit Tracking Application. Task: explain why dates are stored as 'YYYY-MM-DD' strings here. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Habit Tracking Application passes the visible tests. Task: check my streak function with a habit ticked only today and one ticked only yesterday. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Habit Tracking Application. Task: help me plan this extension: show the longest streak. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[aria-label=\"Stretch on 2026-03-10\"]').click();"
+}

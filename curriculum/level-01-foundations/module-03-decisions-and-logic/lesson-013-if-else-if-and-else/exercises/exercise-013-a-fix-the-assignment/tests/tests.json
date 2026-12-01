@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-013-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the preparing message",
+      "kind": "output",
+      "expect": [
+        "Your order is being prepared"
+      ]
+    },
+    {
+      "name": "status is unchanged",
+      "kind": "value",
+      "expr": "status",
+      "expect": "pending"
+    }
+  ]
+}

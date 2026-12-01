@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-014-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 1 item | Free",
+      "kind": "output",
+      "expect": [
+        "1 item | Free"
+      ]
+    },
+    {
+      "name": "Uses two ternaries",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/\\?[^?:]+:/g) || []).length >= 2",
+      "expectText": "two conditional operators"
+    },
+    {
+      "name": "badge is correct",
+      "kind": "value",
+      "expr": "badge",
+      "expect": "1 item"
+    }
+  ]
+}

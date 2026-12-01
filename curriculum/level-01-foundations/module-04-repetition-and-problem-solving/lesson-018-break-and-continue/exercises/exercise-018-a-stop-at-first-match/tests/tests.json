@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-018-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Ben",
+      "kind": "output",
+      "expect": [
+        "First B name: Ben"
+      ]
+    },
+    {
+      "name": "Uses break",
+      "kind": "check",
+      "code": "return /\\bbreak\\b/.test(__jspa.source)",
+      "expectText": "break"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "number": 49,
+  "openingQuestion": "You can call a function declared at the bottom of a file from the top, but using a const before its line throws. Why the difference?",
+  "objective": "Explain hoisting for function declarations, var, let, const and function expressions, and recognise the temporal dead zone.",
+  "prerequisites": [
+    "lesson-046",
+    "lesson-016"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "hoisting"
+  ],
+  "starter": {
+    "code": "console.log(add(2, 3));\nfunction add(a, b) {\n  return a + b;\n}\ntry {\n  console.log(total);\n} catch (e) {\n  console.log(e.message);\n}\nconst total = 10;\n",
+    "note": "Function declarations are ready before any code runs; const and let are not usable until their line."
+  },
+  "beginner": [
+    "Before running a scope, JavaScript first registers every declaration in it. This is called **hoisting**.",
+    "**Function declarations** are hoisted completely, so you can call them before the line where they are written.",
+    "`var` variables are hoisted but start as `undefined`, so reading one early gives undefined instead of an error.",
+    "`let` and `const` are hoisted too, but cannot be used before their declaration line. The time between the start of the scope and that line is the **temporal dead zone** (TDZ); touching the variable there throws a ReferenceError."
+  ],
+  "professional": [
+    "Function expressions and arrow functions assigned to variables follow the variable's rules: with const they are in the TDZ; with var they are undefined, so calling early gives \"is not a function\".",
+    "The TDZ is about time, not position: a function declared above a const can read it, as long as the function is called after the const line has run.",
+    "`typeof` on a variable in its TDZ still throws, unlike `typeof` on an undeclared name, which returns \"undefined\".",
+    "Class declarations are also in a TDZ until their line. Clear code declares things before using them, even when hoisting would allow otherwise."
+  ],
+  "definitions": [
+    {
+      "term": "Hoisting",
+      "definition": "Declarations being registered at the start of their scope before code runs."
+    },
+    {
+      "term": "Temporal dead zone",
+      "definition": "The period before a let, const or class declaration runs, when accessing it throws a ReferenceError."
+    },
+    {
+      "term": "Function declaration",
+      "definition": "A statement starting with function name(...) { }, hoisted with its body."
+    },
+    {
+      "term": "Function expression",
+      "definition": "A function created as a value, e.g. const f = function () {}, which follows the variable's hoisting rules."
+    }
+  ],
+  "visual": {
+    "object": "object-035",
+    "title": "Hoisting and temporal dead zone explorer",
+    "caption": "Step through a script and see each name's state: ready, undefined, or in the temporal dead zone."
+  },
+  "prediction": {
+    "code": "console.log(typeof a, typeof b);\nvar a = 1;\nfunction b() {}\n",
+    "question": "What is printed?",
+    "options": [
+      "undefined function",
+      "number function",
+      "undefined undefined",
+      "A ReferenceError"
+    ],
+    "answer": 0,
+    "explanation": "var a is hoisted as undefined; the function declaration b is hoisted with its body."
+  },
+  "debugging": "debug-049",
+  "scenario": {
+    "title": "Reordering a file",
+    "text": "During a refactor, a developer moves a block of start-up code to the top of a file. Function declarations still work, but a const helper is now used inside its temporal dead zone and the page fails to load. Declaring before use keeps refactors safe.",
+    "code": "function start() {\n  return render(\"Home\");\n}\nconst render = (page) => `<h1>${page}</h1>`;\nconsole.log(start());\n"
+  },
+  "quiz": [
+    {
+      "id": "q-049-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "ok",
+        "undefined",
+        "A ReferenceError",
+        "A TypeError"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: declarations are hoisted.",
+        "It returns ok.",
+        "It is hoisted.",
+        "It is a function."
+      ],
+      "code": "console.log(f());\nfunction f() { return \"ok\"; }"
+    },
+    {
+      "id": "q-049-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "5",
+        "undefined",
+        "A ReferenceError",
+        "null"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The assignment has not run yet.",
+        "Correct.",
+        "var does not throw.",
+        "It is undefined."
+      ],
+      "code": "console.log(x);\nvar x = 5;"
+    },
+    {
+      "id": "q-049-3",
+      "typeLabel": "Concept",
+      "question": "What is the temporal dead zone?",
+      "options": [
+        "Code after a return",
+        "The time before a let/const/class declaration runs",
+        "A scope with no variables",
+        "Variables that were deleted"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not related.",
+        "Correct.",
+        "Not related.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-049-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw TypeError: init is not a function?",
+      "options": [
+        "init is a var holding undefined until its line",
+        "init is misspelled",
+        "Functions cannot be called at the top",
+        "Arrow functions need return"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is spelled the same.",
+        "Declarations can.",
+        "It returns implicitly."
+      ],
+      "code": "init();\nvar init = () => \"ready\";"
+    },
+    {
+      "id": "q-049-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "Limit 3",
+        "A ReferenceError",
+        "Limit undefined",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: show runs after the const line.",
+        "The const exists by then.",
+        "It has a value.",
+        "It returns a string."
+      ],
+      "code": "function show() { return \"Limit \" + max; }\nconst max = 3;\nconsole.log(show());"
+    },
+    {
+      "id": "q-049-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which habit avoids hoisting surprises?",
+      "options": [
+        "Use var everywhere",
+        "Declare variables and functions before using them",
+        "Call every function before declaring it",
+        "Wrap everything in try/catch"
+      ],
+      "answer": 1,
+      "explanations": [
+        "var hides mistakes.",
+        "Correct.",
+        "Works only for declarations.",
+        "Hides errors."
+      ]
+    }
+  ],
+  "summary": [
+    "Declarations are registered before code runs.",
+    "Function declarations are fully hoisted.",
+    "var is hoisted as undefined.",
+    "let, const and class throw in their temporal dead zone."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-050",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "hoisting and the temporal dead zone",
+      "prompt": "Context: I am learning hoisting and the temporal dead zone in JavaScript.\nTask: Explain hoisting for function declarations, var, let and const, and the temporal dead zone, with short examples.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "hoisting and the temporal dead zone drill",
+      "prompt": "Context: I have practised hoisting and the temporal dead zone.\nTask: Give me six snippets that use names before their declarations and ask what each prints or throws.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "hoisting and the temporal dead zone bug",
+      "prompt": "Context: I get ReferenceError: Cannot access before initialization after moving code.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "hoisting and the temporal dead zone practice",
+      "prompt": "Context: I finished the hoisting and the temporal dead zone exercises.\nTask: Create three exercises about declaration order.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "hoisting and the temporal dead zone review",
+      "prompt": "Context: Here is my code that uses hoisting and the temporal dead zone.\nTask: Review my file for code that depends on hoisting and suggest a clearer order.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-049",
+  "title": "Hoisting and the temporal dead zone",
+  "slug": "lesson-049-hoisting-and-the-temporal-dead-zone",
+  "module": "M10",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Function declarations are hoisted",
+      "explanation": "You can call them before their line.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$4.50"
+      ],
+      "mistakes": [
+        "Assuming every function can be called early; only declarations can."
+      ],
+      "challenge": "Change it to a const arrow function and run again.",
+      "concepts": [
+        "hoisting"
+      ],
+      "difficulty": "beginner",
+      "feature": "function hoisting",
+      "appType": "price display",
+      "id": "ex-049-01",
+      "files": {
+        "js": "examples/ex-049-01-function-hoisting.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "var starts as undefined",
+      "explanation": "The declaration is hoisted; the assignment is not.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "undefined",
+        "12"
+      ],
+      "mistakes": [
+        "Relying on this behaviour; it hides ordering mistakes."
+      ],
+      "challenge": "Replace var with let and observe the error.",
+      "concepts": [
+        "var",
+        "hoisting"
+      ],
+      "difficulty": "beginner",
+      "feature": "var hoisting",
+      "appType": "inventory",
+      "id": "ex-049-02",
+      "files": {
+        "js": "examples/ex-049-02-var-undefined.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The temporal dead zone",
+      "explanation": "let and const throw if used before their line.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ReferenceError: Cannot access 'discount' before initialization",
+        "0.1"
+      ],
+      "mistakes": [
+        "Moving code around and accidentally reading a const before it is declared."
+      ],
+      "challenge": "Use typeof discount inside the try and see that it still throws.",
+      "concepts": [
+        "TDZ"
+      ],
+      "difficulty": "beginner",
+      "feature": "temporal dead zone",
+      "appType": "checkout",
+      "id": "ex-049-03",
+      "files": {
+        "js": "examples/ex-049-03-tdz.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Function expressions are not hoisted as functions",
+      "explanation": "With var, the name exists but is undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "TypeError: greet is not a function",
+        "hi"
+      ],
+      "mistakes": [
+        "Expecting a function assigned to var to be callable early."
+      ],
+      "challenge": "Change var to const and compare the error.",
+      "concepts": [
+        "function expression"
+      ],
+      "difficulty": "intermediate",
+      "feature": "expressions and hoisting",
+      "appType": "greeting",
+      "id": "ex-049-04",
+      "files": {
+        "js": "examples/ex-049-04-expression-early.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The TDZ is about time",
+      "explanation": "A function may mention a const declared later, as long as it is called after.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Limit: 5"
+      ],
+      "mistakes": [
+        "Calling showLimit() above the const line, which throws."
+      ],
+      "challenge": "Move the console.log above the const and predict the result.",
+      "concepts": [
+        "TDZ"
+      ],
+      "difficulty": "advanced",
+      "feature": "TDZ timing",
+      "appType": "rate limits",
+      "id": "ex-049-05",
+      "files": {
+        "js": "examples/ex-049-05-tdz-is-time.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-049-a",
+    "exercise-049-b",
+    "exercise-049-c"
+  ]
+}

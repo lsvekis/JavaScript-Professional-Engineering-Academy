@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Numbered list",
+  "objective": "Use entries() for index and value.",
+  "instructions": [
+    "Loop with `for (const [i, name] of guests.entries())`.",
+    "Print each guest with a number starting at 1.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three guests",
+  "expectedOutput": "1. Ada\n2. Grace\n3. Linus",
+  "hints": [
+    "entries() gives [index, value].",
+    "The index starts at 0, so add 1.",
+    "console.log(`${i + 1}. ${name}`);"
+  ],
+  "id": "exercise-029-b",
+  "dir": "exercises/exercise-029-b-numbered-list"
+}

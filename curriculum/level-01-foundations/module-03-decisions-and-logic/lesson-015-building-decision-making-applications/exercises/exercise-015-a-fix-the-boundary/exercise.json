@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the boundary",
+  "objective": "Correct an off-by-one comparison.",
+  "prediction": {
+    "question": "What does the starter print for exactly 50?",
+    "options": [
+      "Free shipping",
+      "Shipping: 4.99",
+      "Both",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "50 > 50 is false, but the rule says 50 or more."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the comparison so an order of exactly 50 ships free.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "total 50",
+  "expectedOutput": "Free shipping",
+  "hints": [
+    "\"50 or more\" includes 50.",
+    "Use >= instead of >.",
+    "if (total >= 50) {"
+  ],
+  "id": "exercise-015-a",
+  "dir": "exercises/exercise-015-a-fix-the-boundary"
+}

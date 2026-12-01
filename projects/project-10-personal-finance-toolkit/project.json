@@ -1,0 +1,259 @@
+{
+  "id": "project-10",
+  "title": "Personal Finance Toolkit",
+  "level": 1,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "The Level 1 capstone: savings growth with compound interest, loan payments, debt payoff time and a payment schedule, built in four tested stages.",
+  "problem": "Someone planning their finances wants three answers in one place: how savings grow with interest, what a loan costs each month, and how long it takes to pay off a balance with a fixed payment. The toolkit must refuse impossible input and must never loop forever when a payment is too small. All results are estimates for learning, not financial advice.",
+  "scope": "Level 1 covers values, decisions, loops and functions, so you write the logic file. The page code (app.js) is provided and explained; you will write that kind of code yourself in Level 3. This capstone combines everything from Level 1: arithmetic, conditions, loops and functions.",
+  "requirements": [
+    "Calculate simple interest and a compound balance (interest added a number of times per year).",
+    "Calculate a fixed monthly loan payment and the total interest paid.",
+    "Count the months to pay off a balance with a fixed payment, and detect payments too small to ever finish.",
+    "Count the months to reach a savings goal with monthly deposits and interest.",
+    "Print the first months of a loan schedule.",
+    "Reject empty, non-numeric or negative amounts and rates above 100%."
+  ],
+  "userStories": [
+    "As a saver, I want to see what $5,000 becomes in 10 years at 4%.",
+    "As a borrower, I want the monthly payment for a $20,000 loan over 60 months.",
+    "As someone with a card balance, I want to know how long $150 a month takes, or that it never finishes."
+  ],
+  "acceptance": [
+    "$5,000 at 4% compounded monthly for 10 years grows to $7,454.16.",
+    "$20,000 at 6% over 60 months costs $386.66 a month and $3,199.60 of interest.",
+    "A $3,000 balance at 19.99% with $150 a month takes 25 months.",
+    "A $3,000 balance at 19.99% with $40 a month shows 'The payment does not cover the interest.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Three calculators: savings, loan and payoff, with a schedule."
+      },
+      {
+        "name": "Logic",
+        "file": "finance.js",
+        "role": "Interest, payments, payoff and savings loops, schedule and validation. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Reads each form, validates it and shows the results. Provided."
+      }
+    ],
+    "flow": "Submit → parseNumber for each field → compoundBalance | monthlyPayment + totalInterest + scheduleText | monthsToPayOff → formatMoney → display"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "interest",
+      "title": "Interest",
+      "lessons": [
+        "lesson-008",
+        "lesson-016",
+        "lesson-023"
+      ],
+      "goal": "Calculate simple interest and a compound balance with a loop.",
+      "concepts": [
+        "arithmetic",
+        "for loops",
+        "accumulators"
+      ],
+      "steps": [
+        "Discover the problem: three money questions, one toolkit.",
+        "Implement simpleInterest.",
+        "Implement compoundBalance with a for loop; round only at the end.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "finance.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-interest",
+      "starterFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "loan-payment",
+      "title": "Loan payment",
+      "lessons": [
+        "lesson-008",
+        "lesson-013",
+        "lesson-022"
+      ],
+      "goal": "Calculate a monthly payment and the total interest.",
+      "concepts": [
+        "exponents",
+        "special cases",
+        "parameters"
+      ],
+      "steps": [
+        "Implement monthlyPayment with the formula; handle a 0% rate separately.",
+        "Implement totalInterest.",
+        "Press Run App and try the loan calculator."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "finance.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-loan-payment",
+      "starterFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "payoff-and-goals",
+      "title": "Payoff and goals",
+      "lessons": [
+        "lesson-017",
+        "lesson-018",
+        "lesson-020"
+      ],
+      "goal": "Count months with loops that are guaranteed to stop.",
+      "concepts": [
+        "while loops",
+        "guard conditions",
+        "loop limits"
+      ],
+      "steps": [
+        "Implement monthsToPayOff: detect payments that never finish before looping.",
+        "Implement monthsToSave.",
+        "Run the tests, including the too-small payment."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "finance.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-payoff-and-goals",
+      "starterFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "validate-and-schedule",
+      "title": "Validate and schedule",
+      "lessons": [
+        "lesson-010",
+        "lesson-019",
+        "lesson-025"
+      ],
+      "goal": "Validate every field and print a payment schedule.",
+      "concepts": [
+        "validation",
+        "building text in a loop",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement parseNumber with a maximum.",
+        "Implement scheduleText, rounding each line's values.",
+        "Run the logic tests and the acceptance tests.",
+        "Complete the capstone with an extension challenge and document it in the README."
+      ],
+      "env": "dom",
+      "level": 1,
+      "scripts": [
+        "finance.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-04-validate-and-schedule",
+      "starterFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "finance.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "finance.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "finance.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/finance.test.js"
+  },
+  "sampleData": [
+    "sample-data/finance.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The page freezes on How long?",
+      "fix": "monthsToPayOff loops forever when the payment does not cover the interest. Check before the loop and keep the 1200-month limit."
+    },
+    {
+      "problem": "The balance is off by a cent.",
+      "fix": "Round once at the end in compoundBalance, but round each schedule line's values before using them."
+    },
+    {
+      "problem": "monthlyPayment is NaN for 0%.",
+      "fix": "With r = 0 the formula divides by 0; return principal ÷ months instead."
+    }
+  ],
+  "extensions": [
+    "Add an extra one-off payment to the payoff calculator.",
+    "Compare paying $150 and $200 a month side by side.",
+    "Show the full schedule in a table instead of three text lines."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Finance Toolkit (Level 1 capstone). Task: explain the loan payment formula with a small example, without giving me the code. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Finance Toolkit (Level 1 capstone) passes the visible tests. Task: check my loops for any input that could make them run forever. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Finance Toolkit (Level 1 capstone). Task: help me plan this extension: add an extra one-off payment. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#save-form').requestSubmit(); document.querySelector('#loan-form').requestSubmit(); document.querySelector('#pay-form').requestSubmit();"
+}

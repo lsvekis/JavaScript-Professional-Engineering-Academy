@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-050-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the order",
+      "kind": "output",
+      "expect": [
+        "load in, parse, load out"
+      ]
+    },
+    {
+      "name": "Matches the real trace",
+      "kind": "value",
+      "expr": "trace.join() === order.join()",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-004-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Labelled area and perimeter",
+      "kind": "output",
+      "expect": [
+        "Area: 84",
+        "Perimeter: 38"
+      ]
+    },
+    {
+      "name": "Still calculated from width and height",
+      "kind": "check",
+      "code": "return /width\\s*\\*\\s*height/.test(__jspa.source)",
+      "expectText": "width * height is still in the code"
+    }
+  ]
+}

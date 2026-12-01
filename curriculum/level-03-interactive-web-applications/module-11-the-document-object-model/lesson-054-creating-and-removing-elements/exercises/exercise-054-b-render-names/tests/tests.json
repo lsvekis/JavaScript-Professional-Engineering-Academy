@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-054-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Three items in order",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\"#team li\")].map((li) => li.textContent)",
+      "expect": [
+        "Ada",
+        "Grace",
+        "Linus"
+      ]
+    },
+    {
+      "name": "No innerHTML",
+      "kind": "check",
+      "code": "return /createElement\\(/.test(__jspa.source) && !/innerHTML/.test(__jspa.source)",
+      "expectText": "createElement and no innerHTML"
+    }
+  ]
+}

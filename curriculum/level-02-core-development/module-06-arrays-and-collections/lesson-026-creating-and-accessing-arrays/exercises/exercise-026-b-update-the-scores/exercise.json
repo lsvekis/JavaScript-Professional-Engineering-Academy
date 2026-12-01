@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Update the scoreboard",
+  "objective": "Change elements by index.",
+  "instructions": [
+    "Add 5 to the element at index 1.",
+    "Set the last element to 12 using length.",
+    "The program prints `[10, 19, 12]`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[10, 14, 9]",
+  "expectedOutput": "[10, 19, 12]",
+  "hints": [
+    "Index 1 is the second element.",
+    "scores[1] += 5 changes it in place.",
+    "scores[scores.length - 1] = 12;"
+  ],
+  "id": "exercise-026-b",
+  "dir": "exercises/exercise-026-b-update-the-scores"
+}

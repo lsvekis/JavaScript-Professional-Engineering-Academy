@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Store hours helpers",
+  "objective": "Write a declaration and an expression and use both.",
+  "instructions": [
+    "Write a function declaration `showOpening` that prints `Opens at 9:00`.",
+    "Write a function expression in `const showClosing` that prints `Closes at 17:00`.",
+    "Call showOpening then showClosing.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "OPEN and CLOSE",
+  "expectedOutput": "Opens at 9:00\nCloses at 17:00",
+  "hints": [
+    "Use the constants inside template literals.",
+    "The expression form is const showClosing = function () { ... };",
+    "Call both: showOpening(); showClosing();"
+  ],
+  "id": "exercise-021-c",
+  "dir": "exercises/exercise-021-c-store-hours"
+}

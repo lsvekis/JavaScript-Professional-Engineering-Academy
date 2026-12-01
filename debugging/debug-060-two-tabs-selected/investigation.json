@@ -1,0 +1,29 @@
+{
+  "id": "debug-060",
+  "slug": "two-tabs-selected",
+  "lesson": "lesson-060",
+  "level": 3,
+  "category": "Component state",
+  "title": "Two tabs look selected at once",
+  "env": "dom",
+  "html": "<div role=\"tablist\">\n  <button role=\"tab\" type=\"button\" aria-selected=\"true\">Day</button>\n  <button role=\"tab\" type=\"button\" aria-selected=\"false\">Week</button>\n  <button role=\"tab\" type=\"button\" aria-selected=\"false\">Month</button>\n</div>\n",
+  "problem": "After clicking Week and then Month, both Week and Month are marked as selected.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log every tab's aria-selected after each click.",
+    "Ask which tabs the handler updates."
+  ],
+  "expected": "Day:false Week:false Month:true",
+  "actual": "Day:false Week:true Month:true",
+  "hints": [
+    "Which tab does the handler unselect?",
+    "It always unselects the first tab, not the one that was selected before.",
+    "Keep one active index and render every tab from it."
+  ],
+  "rootCause": "The handler patched individual tabs, always resetting the first tab instead of the previously selected one. The DOM drifted away from any single source of truth.",
+  "prevention": [
+    "Keep one piece of state (the active index) and render all tabs from it.",
+    "Avoid patching only the element that changed.",
+    "Test sequences of interactions, not a single click."
+  ]
+}

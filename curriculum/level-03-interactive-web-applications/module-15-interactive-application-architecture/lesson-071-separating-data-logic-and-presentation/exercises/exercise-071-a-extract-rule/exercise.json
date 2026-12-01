@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Pull the rule out of the handler",
+  "objective": "Move logic into a pure function.",
+  "env": "dom",
+  "html": "<input id=\"age\" value=\"17\">\n<button id=\"check\" type=\"button\">Check</button>\n<p id=\"out\"></p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "true",
+      "no rule",
+      "Welcome",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "There is no canEnter function yet; typeof on an undeclared name gives \"undefined\" without throwing."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Create a pure function `canEnter(age)` that returns `true` for 18 or more, and use it inside the handler.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "17",
+  "expectedOutput": "true",
+  "hints": [
+    "const canEnter = (age) => age >= 18; (or a function declaration)",
+    "The handler calls canEnter(age).",
+    "canEnter must not read the DOM."
+  ],
+  "id": "exercise-071-a",
+  "dir": "exercises/exercise-071-a-extract-rule"
+}

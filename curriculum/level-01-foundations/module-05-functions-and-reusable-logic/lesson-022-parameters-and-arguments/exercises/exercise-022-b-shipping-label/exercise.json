@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Shipping label with a default",
+  "objective": "Use a default parameter.",
+  "instructions": [
+    "Give `country` the default value \"Canada\".",
+    "The output must be `Ada Lovelace, UK` then `Grace Hopper, Canada`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two calls",
+  "expectedOutput": "Ada Lovelace, UK\nGrace Hopper, Canada",
+  "hints": [
+    "The second call has no country, so it is undefined.",
+    "Defaults go in the parameter list.",
+    "function shippingLabel(name, country = \"Canada\")"
+  ],
+  "id": "exercise-022-b",
+  "dir": "exercises/exercise-022-b-shipping-label"
+}

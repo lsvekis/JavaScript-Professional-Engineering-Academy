@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-001-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the two expected lines",
+      "kind": "output",
+      "expect": [
+        "I am learning JavaScript",
+        "144"
+      ],
+      "explain": "Check spelling, capital letters and spaces in the message."
+    },
+    {
+      "name": "144 is calculated, not typed",
+      "kind": "check",
+      "code": "return !/console\\.log\\(\\s*144\\s*\\)/.test(__jspa.source)",
+      "expectText": "Line 2 uses a calculation",
+      "explain": "Use a calculation such as 12 * 12 instead of typing 144."
+    }
+  ]
+}

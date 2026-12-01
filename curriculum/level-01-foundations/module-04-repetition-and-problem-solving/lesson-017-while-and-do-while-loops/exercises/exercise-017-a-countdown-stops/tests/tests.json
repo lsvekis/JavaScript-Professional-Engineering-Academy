@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-017-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Counts down then Go!",
+      "kind": "output",
+      "expect": [
+        "3",
+        "2",
+        "1",
+        "Go!"
+      ]
+    },
+    {
+      "name": "Uses while",
+      "kind": "check",
+      "code": "return /while\\s*\\(/.test(__jspa.source)",
+      "expectText": "a while loop"
+    }
+  ]
+}

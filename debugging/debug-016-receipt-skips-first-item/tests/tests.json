@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-016",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Total: $9",
+      "kind": "output",
+      "expect": [
+        "Total: $9"
+      ]
+    },
+    {
+      "name": "total is 9",
+      "kind": "value",
+      "expr": "total",
+      "expect": 9
+    }
+  ]
+}

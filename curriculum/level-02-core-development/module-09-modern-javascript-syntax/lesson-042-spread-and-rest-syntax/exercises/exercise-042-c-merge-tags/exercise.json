@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Merge tag lists",
+  "objective": "Use rest parameters and spread together.",
+  "instructions": [
+    "`mergeTags` accepts any number of arrays and returns one array of the unique tags, in first-seen order.",
+    "Do not change any input array.",
+    "Print `mergeTags([\"js\", \"web\"], [\"web\", \"css\"], [\"js\"])`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three lists",
+  "expectedOutput": "[\"js\", \"web\", \"css\"]",
+  "hints": [
+    "...lists gives an array of arrays.",
+    "Spread them all into one array: [].concat(...lists) or lists.flat().",
+    "Remove duplicates with [...new Set(all)]."
+  ],
+  "id": "exercise-042-c",
+  "dir": "exercises/exercise-042-c-merge-tags"
+}

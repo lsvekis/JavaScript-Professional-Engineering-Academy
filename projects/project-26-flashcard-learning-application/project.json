@@ -1,0 +1,223 @@
+{
+  "id": "project-26",
+  "title": "Flashcard Learning Application",
+  "level": 3,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A flashcard trainer that uses Leitner boxes: cards you know move to a higher box, cards you miss go back to box 1, and the weakest cards come first. Works fully from the keyboard.",
+  "problem": "Reading notes again is a slow way to learn. Flashcards with spaced repetition are faster: you test yourself, and the cards you get wrong come back sooner. The app needs a clear front/back flip, keyboard shortcuts, a score for the session and cards that keep their box between visits.",
+  "scope": "Level 3 covers the DOM, events, forms, state and storage, so you write both files: the logic file holds pure state functions and app.js renders the state and handles events. Storage in the website's preview is memory-only; the downloaded project uses your browser's real localStorage.",
+  "requirements": [
+    "Each card has id, front, back and box (1 to 3).",
+    "Study cards in box order (lowest first), then by id.",
+    "Flip with a button that reports its state with aria-pressed; show the answer buttons only after flipping.",
+    "A right answer moves the card up one box (at most 3); a wrong one sends it back to box 1.",
+    "Show progress ('Card 2 of 4'), the cards per box and the session score.",
+    "Keyboard: F flips, Y marks right, N marks wrong (ignored while typing in the form).",
+    "Add new cards (both sides required) and save every change."
+  ],
+  "userStories": [
+    "As a learner, I want the cards I keep missing to come first.",
+    "As a learner, I want to study without touching the mouse.",
+    "As a learner, I want my progress kept for next time."
+  ],
+  "acceptance": [
+    "The session starts on 'What does const prevent?' with 'Card 1 of 4'.",
+    "Flipping shows the back and the answer buttons.",
+    "After 3 right and 1 wrong the session shows 'Session complete' and '3 of 4 right (75%)'.",
+    "An empty side is refused with 'Enter both sides of the card.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Card, flip and answer buttons, stats, add form."
+      },
+      {
+        "name": "State",
+        "file": "flashcards.js",
+        "role": "Study order, boxes, scores, adding cards. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "showCard, answers, keyboard, storage. Your work."
+      }
+    ],
+    "flow": "Flip → flipped = !flipped → showCard() · Answer → cards = answerCard(cards, id, correct) → save → next card → showCard() + renderStats()"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "show-and-flip",
+      "title": "Show and flip a card",
+      "lessons": [
+        "lesson-066",
+        "lesson-053",
+        "lesson-060"
+      ],
+      "goal": "Pick the study order and show one card that flips.",
+      "concepts": [
+        "sorting by two keys",
+        "rendering from state",
+        "aria-pressed toggle buttons"
+      ],
+      "steps": [
+        "Discover the problem: weak cards should come first.",
+        "Implement studyOrder and progressLabel in flashcards.js.",
+        "Implement showCard and bindCard in app.js.",
+        "Run the tests, then press Run App and flip the card."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "flashcards.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-show-and-flip",
+      "starterFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "answers-and-keyboard",
+      "title": "Answers, boxes and the keyboard",
+      "lessons": [
+        "lesson-056",
+        "lesson-057",
+        "lesson-073"
+      ],
+      "goal": "Record answers, move cards between boxes and add keyboard shortcuts.",
+      "concepts": [
+        "Leitner boxes",
+        "immutable updates",
+        "keydown events",
+        "ignoring keys while typing"
+      ],
+      "steps": [
+        "Implement answerCard, boxCounts and sessionStats.",
+        "Implement answer, renderStats and bindAnswers.",
+        "Study a whole session with only the keyboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "flashcards.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-answers-and-keyboard",
+      "starterFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "add-and-save",
+      "title": "Add cards and save progress",
+      "lessons": [
+        "lesson-064",
+        "lesson-068",
+        "lesson-069"
+      ],
+      "goal": "Add your own cards and keep every box between visits.",
+      "concepts": [
+        "custom validation",
+        "aria-invalid",
+        "localStorage",
+        "validating saved data"
+      ],
+      "steps": [
+        "Implement addCard.",
+        "Implement bindAddForm, saveCards and loadCards.",
+        "Run all the tests.",
+        "Download the project and add cards for something you are learning."
+      ],
+      "env": "dom",
+      "level": 3,
+      "scripts": [
+        "flashcards.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-add-and-save",
+      "starterFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "flashcards.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "flashcards.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "flashcards.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/flashcards.test.js"
+  },
+  "sampleData": [
+    "sample-data/cards.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Pressing N while typing a card marks an answer.",
+      "fix": "Return early from the keydown listener when event.target is inside an input."
+    },
+    {
+      "problem": "The same card keeps coming back.",
+      "fix": "Increase index after each answer; the order is fixed at the start of a session."
+    },
+    {
+      "problem": "A card shows undefined.",
+      "fix": "order holds ids. Find the card with cards.find((c) => c.id === order[index])."
+    }
+  ],
+  "extensions": [
+    "Add a fourth box and only show box 3 cards every other session.",
+    "Shuffle cards that share a box.",
+    "Edit or delete a card."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Flashcard Learning Application. Task: explain how the Leitner box system decides the study order. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Flashcard Learning Application passes the visible tests. Task: check my keyboard handling for keys that fire while typing. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Flashcard Learning Application. Task: help me plan this extension: add a shuffle that keeps the box order. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#flip').click();"
+}

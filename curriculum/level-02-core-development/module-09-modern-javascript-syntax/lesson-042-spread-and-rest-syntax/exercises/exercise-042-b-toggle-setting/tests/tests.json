@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-042-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints light dark",
+      "kind": "output",
+      "expect": [
+        "light dark"
+      ]
+    },
+    {
+      "name": "Keeps other settings",
+      "kind": "value",
+      "expr": "next.alerts",
+      "expect": true
+    },
+    {
+      "name": "A new object",
+      "kind": "value",
+      "expr": "next !== settings",
+      "expect": true
+    }
+  ]
+}

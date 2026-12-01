@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Fix the greeting",
+  "objective": "Turn a + chain into a template literal and fix the missing spaces.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Welcome back, Sam you have 120 points",
+      "Welcome back,Samyou have120points",
+      "An error",
+      "Welcome back, firstName"
+    ],
+    "answer": 1,
+    "explanation": "+ joins exactly what it is given; there are no spaces between the parts."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Rewrite the message as a template literal.",
+    "It must print exactly `Welcome back, Sam! You have 120 points.`",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "firstName Sam, points 120",
+  "expectedOutput": "Welcome back, Sam! You have 120 points.",
+  "hints": [
+    "A template literal uses backticks and `${ }` for each value.",
+    "Write the whole sentence once, with ${firstName} and ${points} where the values go.",
+    "console.log(`Welcome back, ${firstName}! You have ...`);"
+  ],
+  "id": "exercise-007-a",
+  "dir": "exercises/exercise-007-a-fix-the-greeting"
+}

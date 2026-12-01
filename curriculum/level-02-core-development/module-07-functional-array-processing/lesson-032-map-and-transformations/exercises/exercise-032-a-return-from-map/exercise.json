@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Return from the callback",
+  "objective": "Fix a map callback that returns nothing.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "[\"Ada\", \"Grace\"]",
+      "[undefined, undefined]",
+      "[\"ada\", \"grace\"]",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The block body has no return, so each element becomes undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the callback return the capitalised name.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[\"ada\", \"grace\"]",
+  "expectedOutput": "[\"Ada\", \"Grace\"]",
+  "hints": [
+    "What does the callback return?",
+    "Braces need an explicit return.",
+    "return n[0].toUpperCase() + n.slice(1);"
+  ],
+  "id": "exercise-032-a",
+  "dir": "exercises/exercise-032-a-return-from-map"
+}

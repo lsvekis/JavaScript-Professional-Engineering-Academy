@@ -1,0 +1,80 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Every ingredient once, sorted",
+      "kind": "value",
+      "expr": "allIngredients(RECIPES)",
+      "expect": [
+        "bread",
+        "cheese",
+        "egg",
+        "garlic",
+        "olive oil",
+        "pasta",
+        "pepper",
+        "rice",
+        "tomato"
+      ]
+    },
+    {
+      "name": "Recipes with garlic",
+      "kind": "value",
+      "expr": "recipesWith(RECIPES, 'garlic').map((r) => r.name)",
+      "expect": [
+        "Tomato Pasta",
+        "Garlic Rice",
+        "Pepper Stir-fry"
+      ]
+    },
+    {
+      "name": "Quick recipes",
+      "kind": "value",
+      "expr": "[quickRecipes(RECIPES, 15).map((r) => r.id), quickRecipes(RECIPES, 18).length]",
+      "expect": [
+        [
+          "r2",
+          "r4"
+        ],
+        3
+      ]
+    },
+    {
+      "name": "Missing ingredients",
+      "kind": "value",
+      "expr": "[missingFor(RECIPES[0], ['egg', 'cheese', 'bread', 'garlic', 'rice']), missingFor(RECIPES[3], ['bread', 'cheese'])]",
+      "expect": [
+        [
+          "pasta",
+          "tomato",
+          "olive oil"
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Makeable recipes",
+      "kind": "value",
+      "expr": "[makeable(RECIPES, ['egg', 'cheese', 'bread', 'garlic', 'rice']), makeable(RECIPES, ['egg', 'cheese', 'bread', 'garlic', 'rice', 'pepper'])]",
+      "expect": [
+        [
+          "Cheese Toast"
+        ],
+        [
+          "Veggie Omelette",
+          "Cheese Toast",
+          "Pepper Stir-fry"
+        ]
+      ]
+    },
+    {
+      "name": "An empty pantry makes nothing",
+      "kind": "value",
+      "expr": "makeable(RECIPES, [])",
+      "expect": [],
+      "hidden": true
+    }
+  ]
+}

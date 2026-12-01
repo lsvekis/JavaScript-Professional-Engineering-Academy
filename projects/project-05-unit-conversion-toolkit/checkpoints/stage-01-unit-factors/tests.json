@@ -1,0 +1,48 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Metric length factors",
+      "kind": "value",
+      "expr": "[metresPer('mm'), metresPer('cm'), metresPer('m'), metresPer('km')]",
+      "expect": [
+        0.001,
+        0.01,
+        1,
+        1000
+      ]
+    },
+    {
+      "name": "Imperial length factors",
+      "kind": "value",
+      "expr": "[metresPer('in'), metresPer('ft'), metresPer('mi')]",
+      "expect": [
+        0.0254,
+        0.3048,
+        1609.344
+      ]
+    },
+    {
+      "name": "Weight factors",
+      "kind": "value",
+      "expr": "[kilogramsPer('g'), kilogramsPer('kg'), kilogramsPer('lb')]",
+      "expect": [
+        0.001,
+        1,
+        0.45359237
+      ]
+    },
+    {
+      "name": "Unknown units are 0",
+      "kind": "value",
+      "expr": "[metresPer('kg'), kilogramsPer('km'), metresPer('')]",
+      "expect": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

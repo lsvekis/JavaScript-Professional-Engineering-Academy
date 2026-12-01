@@ -1,0 +1,32 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Simple interest",
+      "kind": "value",
+      "expr": "simpleInterest(5000, 4, 10)",
+      "expect": 2000
+    },
+    {
+      "name": "Compound interest, monthly",
+      "kind": "value",
+      "expr": "compoundBalance(5000, 4, 10, 12)",
+      "expect": 7454.16
+    },
+    {
+      "name": "Compound interest, yearly",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 10, 2, 1)",
+      "expect": 1210
+    },
+    {
+      "name": "Zero years leaves the principal",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 5, 0, 12)",
+      "expect": 1000,
+      "hidden": true
+    }
+  ]
+}

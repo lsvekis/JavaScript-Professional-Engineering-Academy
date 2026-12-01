@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-070-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints saved: yes",
+      "kind": "output",
+      "expect": [
+        "saved: yes"
+      ]
+    },
+    {
+      "name": "Uses readwrite",
+      "kind": "check",
+      "code": "return /[\\\"']readwrite[\\\"']/.test(__jspa.source)",
+      "expectText": "a readwrite transaction"
+    }
+  ]
+}

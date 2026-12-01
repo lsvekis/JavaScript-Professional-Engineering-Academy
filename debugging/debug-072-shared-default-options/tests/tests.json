@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-072",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Only Red is selected",
+      "kind": "output",
+      "expect": [
+        "true false"
+      ]
+    },
+    {
+      "name": "New chips start unselected",
+      "kind": "value",
+      "expr": "Chip(\"Green\").isSelected()",
+      "expect": false
+    }
+  ]
+}

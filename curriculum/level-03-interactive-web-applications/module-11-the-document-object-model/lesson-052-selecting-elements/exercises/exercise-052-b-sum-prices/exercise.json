@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Sum the prices",
+  "objective": "Collect values from every matching element.",
+  "env": "dom",
+  "html": "<ul>\n  <li>Tea <span class=\"price\">4</span></li>\n  <li>Cake <span class=\"price\">6</span></li>\n  <li>Soup <span class=\"price\">25</span></li>\n</ul>\n",
+  "instructions": [
+    "Use querySelectorAll to read every `.price` and print `Sum: 35`.",
+    "Do not type the total.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three prices",
+  "expectedOutput": "Sum: 35",
+  "hints": [
+    "querySelectorAll(\".price\") gives all three.",
+    "Convert each textContent with Number.",
+    "let sum = 0; document.querySelectorAll(\".price\").forEach((el) => sum += Number(el.textContent));"
+  ],
+  "id": "exercise-052-b",
+  "dir": "exercises/exercise-052-b-sum-prices"
+}

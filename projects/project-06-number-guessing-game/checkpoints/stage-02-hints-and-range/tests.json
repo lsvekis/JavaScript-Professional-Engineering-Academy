@@ -1,0 +1,80 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Guess comparisons",
+      "kind": "value",
+      "expr": "[checkGuess(30, 42), checkGuess(50, 42), checkGuess(42, 42)]",
+      "expect": [
+        "Too low",
+        "Too high",
+        "Correct!"
+      ]
+    },
+    {
+      "name": "Valid guesses",
+      "kind": "value",
+      "expr": "parseGuess(' 7 ', 1, 100)",
+      "expect": {
+        "ok": true,
+        "value": 7
+      }
+    },
+    {
+      "name": "Invalid guesses",
+      "kind": "value",
+      "expr": "[parseGuess('abc', 1, 100).error, parseGuess('4.5', 1, 100).error, parseGuess('101', 1, 100).error, parseGuess('', 1, 100).ok]",
+      "expect": [
+        "Enter a whole number.",
+        "Enter a whole number.",
+        "Guess a number from 1 to 100.",
+        false
+      ]
+    },
+    {
+      "name": "The range limits are allowed",
+      "kind": "value",
+      "expr": "[parseGuess('1', 1, 100).ok, parseGuess('100', 1, 100).ok]",
+      "expect": [
+        true,
+        true
+      ],
+      "hidden": true
+    },
+    {
+      "name": "Hints by distance",
+      "kind": "value",
+      "expr": "[hint(45, 42), hint(39, 42), hint(52, 42), hint(53, 42), hint(42, 42)]",
+      "expect": [
+        "Very close",
+        "Very close",
+        "Close",
+        "Far",
+        ""
+      ]
+    },
+    {
+      "name": "The range narrows",
+      "kind": "value",
+      "expr": "[narrowLow(1, 30, 'Too low'), narrowHigh(100, 50, 'Too high'), narrowLow(31, 50, 'Too high'), narrowHigh(49, 30, 'Too low')]",
+      "expect": [
+        31,
+        49,
+        31,
+        49
+      ]
+    },
+    {
+      "name": "A careless guess outside the range does not widen it",
+      "kind": "value",
+      "expr": "[narrowLow(40, 10, 'Too low'), narrowHigh(45, 90, 'Too high')]",
+      "expect": [
+        40,
+        45
+      ],
+      "hidden": true
+    }
+  ]
+}

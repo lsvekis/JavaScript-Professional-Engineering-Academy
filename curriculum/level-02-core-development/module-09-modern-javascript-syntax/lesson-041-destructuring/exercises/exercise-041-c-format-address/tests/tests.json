@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-041-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both addresses",
+      "kind": "output",
+      "expect": [
+        "1 High St, Leeds, UK",
+        "Unknown address"
+      ]
+    },
+    {
+      "name": "Country can be given",
+      "kind": "value",
+      "expr": "formatAddress({ street: \"5 Rue\", city: \"Lyon\", country: \"FR\" })",
+      "expect": "5 Rue, Lyon, FR"
+    },
+    {
+      "name": "No argument does not throw",
+      "kind": "noError",
+      "expr": "formatAddress()"
+    }
+  ]
+}

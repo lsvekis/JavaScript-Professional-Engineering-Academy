@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Read the measurements",
+  "objective": "Choose parseInt or parseFloat for text with units.",
+  "instructions": [
+    "Complete both TODOs.",
+    "Use `parseInt(..., 10)` for the width and `parseFloat` for the weight.",
+    "The output must be `Width 120, weight 2.5` and `number number`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"120cm\", \"2.5kg\"",
+  "expectedOutput": "Width 120, weight 2.5\nnumber number",
+  "hints": [
+    "Number(\"120cm\") is NaN because of the letters.",
+    "parseInt stops at the first letter; parseFloat keeps the decimals.",
+    "const weight = parseFloat(weightText);"
+  ],
+  "id": "exercise-010-b",
+  "dir": "exercises/exercise-010-b-read-the-measurements"
+}

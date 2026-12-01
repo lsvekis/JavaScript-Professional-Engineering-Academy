@@ -1,0 +1,113 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Columns render with counts and buttons",
+      "kind": "check",
+      "code": "const hs = [...document.querySelectorAll('.column h2')].map((h) => h.textContent).join(); return hs === 'To do (3),Doing (2),Done (1)' && !document.querySelector('[aria-label=\"Move Plan the sprint to Done\"]') && document.querySelector('[aria-label=\"Move Plan the sprint to Doing\"]') && !document.querySelector('.column:last-child [data-action=\"right\"]')",
+      "expectText": "To do (3), Doing (2), Done (1); no ▶ in Done"
+    },
+    {
+      "name": "Adding a card",
+      "kind": "check",
+      "code": "document.querySelector('#card-title').value = 'Write tests'; document.querySelector('#card-form').requestSubmit(); return document.querySelector('.column h2').textContent === 'To do (4)' && document.querySelector('#announce').textContent === 'Card added to To do.'",
+      "expectText": "To do (4)"
+    },
+    {
+      "name": "Moving a card to Doing",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Move Plan the sprint to Doing\"]').click(); return document.querySelectorAll('.column h2')[1].textContent === 'Doing (3)' && document.querySelector('#announce').textContent === 'Moved to Doing.'",
+      "expectText": "Doing (3), announced"
+    },
+    {
+      "name": "The WIP limit is enforced",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Move Fix login bug to Doing\"]').click(); return document.querySelectorAll('.column h2')[1].textContent === 'Doing (3)' && document.querySelector('#announce').textContent === 'Doing already has 3 cards.'",
+      "expectText": "refused with a message"
+    },
+    {
+      "name": "Deleting a card",
+      "kind": "check",
+      "code": "document.querySelector('[aria-label=\"Delete Update README\"]').click(); return document.querySelector('.column h2').textContent === 'To do (2)'",
+      "expectText": "To do (2)"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Which column holds a card",
+      "kind": "value",
+      "expr": "[columnOf(SAMPLE_BOARD, 2), columnOf(SAMPLE_BOARD, 6), columnOf(SAMPLE_BOARD, 99)]",
+      "expect": [
+        "todo",
+        "done",
+        null
+      ]
+    },
+    {
+      "name": "Counts",
+      "kind": "value",
+      "expr": "counts(SAMPLE_BOARD)",
+      "expect": {
+        "todo": 3,
+        "doing": 2,
+        "done": 1
+      }
+    },
+    {
+      "name": "Adding a card",
+      "kind": "value",
+      "expr": "(() => { const r = addCard(SAMPLE_BOARD, ' Write tests '); return [r.ok, r.board.todo.at(-1), SAMPLE_BOARD.todo.length]; })()",
+      "expect": [
+        true,
+        {
+          "id": 7,
+          "title": "Write tests"
+        },
+        3
+      ]
+    },
+    {
+      "name": "An empty title is refused",
+      "kind": "value",
+      "expr": "addCard(SAMPLE_BOARD, '  ').error",
+      "expect": "Enter a title for the card."
+    },
+    {
+      "name": "Moving right and left",
+      "kind": "value",
+      "expr": "(() => { const a = moveCard(SAMPLE_BOARD, 1, 1); const b = moveCard(SAMPLE_BOARD, 6, -1); return [a.board.doing.map((c) => c.id), a.board.todo.length, b.board.doing.length, SAMPLE_BOARD.doing.length]; })()",
+      "expect": [
+        [
+          4,
+          5,
+          1
+        ],
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "name": "Moves that are refused",
+      "kind": "value",
+      "expr": "(() => { const full = moveCard(SAMPLE_BOARD, 1, 1).board; return [moveCard(full, 2, 1).error, moveCard(SAMPLE_BOARD, 1, -1).error, moveCard(SAMPLE_BOARD, 6, 1).error, moveCard(SAMPLE_BOARD, 42, 1).error]; })()",
+      "expect": [
+        "Doing already has 3 cards.",
+        "The card cannot move further.",
+        "The card cannot move further.",
+        "That card does not exist."
+      ]
+    },
+    {
+      "name": "Removing a card",
+      "kind": "value",
+      "expr": "counts(removeCard(SAMPLE_BOARD, 4))",
+      "expect": {
+        "todo": 3,
+        "doing": 1,
+        "done": 1
+      }
+    }
+  ]
+}

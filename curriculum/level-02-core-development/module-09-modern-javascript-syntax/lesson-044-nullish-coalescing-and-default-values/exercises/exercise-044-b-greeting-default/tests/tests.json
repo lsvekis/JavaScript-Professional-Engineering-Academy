@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-044-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both",
+      "kind": "output",
+      "expect": [
+        "Hello, Ada!",
+        "Hei, Linus!"
+      ]
+    },
+    {
+      "name": "No arguments",
+      "kind": "value",
+      "expr": "greet()",
+      "expect": "Hello, friend!"
+    }
+  ]
+}

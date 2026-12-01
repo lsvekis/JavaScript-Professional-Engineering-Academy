@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-065-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Reports one error and focuses email",
+      "kind": "output",
+      "expect": [
+        "1 error(s) m"
+      ]
+    },
+    {
+      "name": "Email error says Required",
+      "kind": "value",
+      "expr": "[document.querySelector(\"#m-error\").textContent, document.querySelector(\"#m\").getAttribute(\"aria-invalid\")]",
+      "expect": [
+        "Required",
+        "true"
+      ]
+    },
+    {
+      "name": "Valid form says Thanks!",
+      "kind": "value",
+      "expr": "(form.elements.email.value = \"ana@example.com\", form.requestSubmit(), [status.textContent, form.elements.email.hasAttribute(\"aria-invalid\")])",
+      "expect": [
+        "Thanks!",
+        false
+      ]
+    }
+  ]
+}

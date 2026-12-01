@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Cart total from objects",
+  "objective": "Reduce an array of objects to a number.",
+  "instructions": [
+    "Create `total` with reduce, adding qty × price for each line, starting from 0.",
+    "Print `Total: $12.00`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two lines",
+  "expectedOutput": "Total: $12.00",
+  "hints": [
+    "The accumulator is a number.",
+    "Add line.qty * line.price each time.",
+    "cart.reduce((sum, l) => sum + l.qty * l.price, 0)"
+  ],
+  "id": "exercise-034-b",
+  "dir": "exercises/exercise-034-b-cart-total"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Fix the destructuring",
+  "objective": "Match destructured names to the object's keys.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Dune by Frank Herbert",
+      "undefined by undefined",
+      "An error",
+      "name by writer"
+    ],
+    "answer": 1,
+    "explanation": "There are no name or writer properties, so both variables are undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Keep the variable names `name` and `writer` but rename from the real keys so it prints `Dune by Frank Herbert`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one book",
+  "expectedOutput": "Dune by Frank Herbert",
+  "hints": [
+    "Which keys does book actually have?",
+    "Rename with key: newName.",
+    "const { title: name, author: writer } = book;"
+  ],
+  "id": "exercise-041-a",
+  "dir": "exercises/exercise-041-a-fix-the-destructuring"
+}

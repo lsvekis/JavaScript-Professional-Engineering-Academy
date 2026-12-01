@@ -1,0 +1,334 @@
+{
+  "number": 31,
+  "openingQuestion": "Instead of writing a loop, can you hand an array a function and say \"do this for every item\"?",
+  "objective": "Use forEach with its element, index and array parameters, write callbacks inline or by name, and know when forEach is the wrong tool.",
+  "prerequisites": [
+    "lesson-024",
+    "lesson-029"
+  ],
+  "estimatedMinutes": 35,
+  "skills": [
+    "functional",
+    "callbacks"
+  ],
+  "starter": {
+    "code": "const names = [\"Ada\", \"Grace\", \"Linus\"];\nnames.forEach((name, i) => {\n  console.log(i + 1, name);\n});\n",
+    "note": "forEach calls your function once per element, passing the element and its index."
+  },
+  "beginner": [
+    "`list.forEach(callback)` calls the callback once for every element, in order. The callback receives the element, its index and the whole array.",
+    "You can pass an arrow function inline, `list.forEach((x) => console.log(x))`, or a named function, `list.forEach(printItem)`. Do not add brackets when passing a named function: `printItem()` would call it immediately.",
+    "forEach always returns `undefined`. It is for **side effects** such as printing, updating a total outside the callback, or changing the page.",
+    "You cannot stop forEach early with break. If you need to stop, use for...of, or methods such as find and some."
+  ],
+  "professional": [
+    "forEach skips holes in sparse arrays and reads `length` once at the start; elements appended during iteration are not visited.",
+    "async callbacks are not awaited: `list.forEach(async (x) => await save(x))` starts all saves and continues immediately. Use for...of with await, or Promise.all with map.",
+    "Prefer map, filter and reduce when the goal is a new value. forEach with an outer accumulator works, but expresses intent less clearly and invites accidental mutation.",
+    "The optional second argument `thisArg` sets `this` inside a regular-function callback; arrow callbacks ignore it."
+  ],
+  "definitions": [
+    {
+      "term": "forEach",
+      "definition": "Calls a function once for each element of an array."
+    },
+    {
+      "term": "Callback",
+      "definition": "A function you pass to another function, which calls it for you."
+    },
+    {
+      "term": "Side effect",
+      "definition": "An effect outside a function, such as printing or changing a variable."
+    },
+    {
+      "term": "Inline function",
+      "definition": "A function written directly where it is passed as an argument."
+    },
+    {
+      "term": "Higher-order function",
+      "definition": "A function that takes or returns another function."
+    }
+  ],
+  "visual": {
+    "object": "object-020",
+    "title": "Callback visualizer",
+    "caption": "See each call of the callback with its element, index and result, for forEach, map, filter and reduce."
+  },
+  "prediction": {
+    "code": "let s = 0;\nconst r = [1, 2, 3].forEach((n) => { s += n; return n * 2; });\nconsole.log(s, r);\n",
+    "question": "What is printed?",
+    "options": [
+      "6 undefined",
+      "6 [2, 4, 6]",
+      "0 undefined",
+      "12 undefined"
+    ],
+    "answer": 0,
+    "explanation": "The callback's return value is ignored; forEach always returns undefined."
+  },
+  "debugging": "debug-031",
+  "scenario": {
+    "title": "Sending reminders",
+    "text": "A booking system sends one reminder per appointment. forEach fits: nothing is returned, each appointment just triggers an action.",
+    "code": "const appts = [{ who: \"Ada\", at: \"9:00\" }, { who: \"Linus\", at: \"10:30\" }];\nappts.forEach((a) => console.log(`Reminder to ${a.who}: ${a.at}`));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-031-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "undefined",
+        "[2, 4]",
+        "2 4",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: forEach returns undefined.",
+        "That would be map.",
+        "Nothing is logged in the callback.",
+        "No error."
+      ],
+      "code": "console.log([1, 2].forEach((n) => n * 2));"
+    },
+    {
+      "id": "q-031-2",
+      "typeLabel": "Concept",
+      "question": "What arguments does forEach pass to the callback?",
+      "options": [
+        "Only the element",
+        "Element, index, array",
+        "Index only",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It passes more.",
+        "Correct.",
+        "It passes more.",
+        "It passes three."
+      ]
+    },
+    {
+      "id": "q-031-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this throw a TypeError?",
+      "options": [
+        "log is wrong",
+        "show() is called instead of passed",
+        "forEach needs an index",
+        "The array is empty"
+      ],
+      "answer": 1,
+      "explanations": [
+        "log is fine.",
+        "Correct.",
+        "Not required.",
+        "It has values."
+      ],
+      "code": "function show(x) { console.log(x); }\n[1, 2].forEach(show());"
+    },
+    {
+      "id": "q-031-4",
+      "typeLabel": "Concept",
+      "question": "How can you stop a forEach loop early?",
+      "options": [
+        "break",
+        "return",
+        "You cannot; use for...of or find/some",
+        "continue"
+      ],
+      "answer": 2,
+      "explanations": [
+        "SyntaxError inside a callback.",
+        "return only ends that one call.",
+        "Correct.",
+        "SyntaxError too."
+      ]
+    },
+    {
+      "id": "q-031-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "6"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It runs three times.",
+        "Correct.",
+        "count is incremented.",
+        "It counts calls, not values."
+      ],
+      "code": "let count = 0;\n[5, 6, 7].forEach(() => count++);\nconsole.log(count);"
+    },
+    {
+      "id": "q-031-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You need a new array of doubled prices. Which is best?",
+      "options": [
+        "forEach pushing into a new array",
+        "map",
+        "for...in",
+        "sort"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works, but map states the intent directly.",
+        "Correct (next lesson).",
+        "Gives keys.",
+        "Not a transformation."
+      ]
+    }
+  ],
+  "summary": [
+    "forEach calls a function for every element.",
+    "The callback receives element, index and array.",
+    "forEach returns undefined: use it for side effects.",
+    "It cannot be stopped early."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-032",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "forEach and callbacks",
+      "prompt": "Context: I am learning forEach and callbacks in JavaScript.\nTask: Explain callbacks and forEach with a reminder-sending example, including what forEach returns.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "forEach and callbacks drill",
+      "prompt": "Context: I have practised forEach and callbacks.\nTask: Give me six forEach snippets and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "forEach and callbacks bug",
+      "prompt": "Context: My forEach throws TypeError: undefined is not a function.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "forEach and callbacks practice",
+      "prompt": "Context: I finished the forEach and callbacks exercises.\nTask: Create three forEach exercises that print and total data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "forEach and callbacks review",
+      "prompt": "Context: Here is my code that uses forEach and callbacks.\nTask: Review my forEach calls and tell me which would be clearer as map, filter or for...of.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-031",
+  "title": "forEach and iteration",
+  "slug": "lesson-031-foreach-and-iteration",
+  "module": "M07",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Doing something for each element",
+      "explanation": "The callback runs once per element.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Serving Tea",
+        "Serving Cake",
+        "undefined"
+      ],
+      "mistakes": [
+        "Expecting forEach to return a new array."
+      ],
+      "challenge": "Print each item in capitals.",
+      "concepts": [
+        "forEach"
+      ],
+      "difficulty": "beginner",
+      "feature": "forEach",
+      "appType": "café orders",
+      "id": "ex-031-01",
+      "files": {
+        "js": "examples/ex-031-01-print-each.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Passing a named function",
+      "explanation": "Pass the function itself, without brackets.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Now serving #1: Ada",
+        "Now serving #2: Grace"
+      ],
+      "mistakes": [
+        "Writing forEach(announce()), which calls announce once with no arguments."
+      ],
+      "challenge": "Write a second named callback and use it.",
+      "concepts": [
+        "callbacks"
+      ],
+      "difficulty": "intermediate",
+      "feature": "named callbacks",
+      "appType": "queue display",
+      "id": "ex-031-02",
+      "files": {
+        "js": "examples/ex-031-02-named-callback.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Updating an outer variable",
+      "explanation": "A side effect: the callback adds to a total declared outside.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Total: 9.75"
+      ],
+      "mistakes": [
+        "Declaring total inside the callback, which resets it each time."
+      ],
+      "challenge": "Also count the prices above 3.",
+      "concepts": [
+        "side effects",
+        "accumulator"
+      ],
+      "difficulty": "beginner",
+      "feature": "accumulating",
+      "appType": "receipt",
+      "id": "ex-031-03",
+      "files": {
+        "js": "examples/ex-031-03-outer-total.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Element, index and array",
+      "explanation": "The third argument is the array itself.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "cart →",
+        "address →",
+        "payment (final)"
+      ],
+      "mistakes": [
+        "Reading steps.length inside a reusable callback instead of the all parameter."
+      ],
+      "challenge": "Show \"(first)\" on the first step.",
+      "concepts": [
+        "callback parameters"
+      ],
+      "difficulty": "intermediate",
+      "feature": "callback arguments",
+      "appType": "checkout progress",
+      "id": "ex-031-04",
+      "files": {
+        "js": "examples/ex-031-04-all-three-args.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-031-a",
+    "exercise-031-b",
+    "exercise-031-c"
+  ]
+}

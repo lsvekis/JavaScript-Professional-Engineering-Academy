@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-012-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Can check out: true",
+      "kind": "output",
+      "expect": [
+        "Can check out: true"
+      ]
+    },
+    {
+      "name": "Uses && and !",
+      "kind": "check",
+      "code": "return /&&/.test(__jspa.source) && /!\\s*paymentDeclined/.test(__jspa.source)",
+      "expectText": "&& and !paymentDeclined"
+    }
+  ]
+}

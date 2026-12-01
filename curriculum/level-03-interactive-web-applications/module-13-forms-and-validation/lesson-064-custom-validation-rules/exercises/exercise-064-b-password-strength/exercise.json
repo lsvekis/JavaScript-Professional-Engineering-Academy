@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Password rules",
+  "objective": "Write a pure validator with several rules.",
+  "env": "dom",
+  "html": "<input id=\"pw\" type=\"password\">\n",
+  "instructions": [
+    "Complete `checkPassword(pw)`. Check, in order: at least 10 characters, contains a digit, contains a capital letter.",
+    "Return the first failing message, or `\"\"` if all pass.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four passwords",
+  "expectedOutput": "At least 10 characters\nAdd a number\nAdd a capital letter\nOK",
+  "hints": [
+    "pw.length < 10",
+    "/\\d/.test(pw)",
+    "/[A-Z]/.test(pw)"
+  ],
+  "id": "exercise-064-b",
+  "dir": "exercises/exercise-064-b-password-strength"
+}

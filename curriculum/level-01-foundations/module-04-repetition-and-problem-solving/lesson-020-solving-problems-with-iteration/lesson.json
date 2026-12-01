@@ -1,0 +1,333 @@
+{
+  "number": 20,
+  "openingQuestion": "Given a month of daily sales, how would you find the best day, the average and how many days beat a target, using only loops?",
+  "objective": "Solve problems with the accumulator, counter, maximum/minimum and search patterns, plan a loop before writing it, and test it with edge cases.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-017",
+    "lesson-018",
+    "lesson-019"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "problem-solving",
+    "loops",
+    "algorithms"
+  ],
+  "starter": {
+    "code": "const sales = [120, 340, 90, 410, 260];\nlet best = sales[0];\nfor (const value of sales) {\n  if (value > best) best = value;\n}\nconsole.log(\"Best day:\", best);\n",
+    "note": "This is the maximum pattern: start with the first value and replace it whenever a bigger one appears."
+  },
+  "beginner": [
+    "Most loop problems use a small set of **patterns**. Learn them and you can combine them for new problems.",
+    "**Accumulator**: start at 0 (or \"\" or []) and add to it each pass, e.g. a total. **Counter**: start at 0 and add 1 when a condition is true, e.g. days over target.",
+    "**Maximum/minimum**: start with the first value and replace it when a bigger (or smaller) one appears. **Search**: loop until you find a match, then stop with break.",
+    "Plan before coding: write the input, the output, the variables you need before the loop, what changes inside it, and what you print after it. Then test with normal data, an empty list and a single item."
+  ],
+  "professional": [
+    "Starting a maximum at 0 is a classic bug when all values can be negative. Start at the first element, or `-Infinity`, and decide explicitly what an empty input returns.",
+    "Several statistics can be computed in a single pass (sum, count, min and max together), which matters for large data or streams.",
+    "Array methods encode these patterns: `reduce` (accumulator), `filter(...).length` (counter), `Math.max(...arr)` (maximum, limited by argument count), `find`/`some` (search). Knowing the loop version helps you understand and debug them.",
+    "Write the edge cases as tests first: empty array, one element, all equal, negative numbers, ties. Problem solving is as much about defining behaviour at the edges as about the main loop."
+  ],
+  "definitions": [
+    {
+      "term": "Accumulator pattern",
+      "definition": "A variable that collects a result, such as a sum, across iterations."
+    },
+    {
+      "term": "Counter pattern",
+      "definition": "A variable that counts how many items meet a condition."
+    },
+    {
+      "term": "Maximum pattern",
+      "definition": "Keeping the largest value seen so far and replacing it when a larger one appears."
+    },
+    {
+      "term": "Linear search",
+      "definition": "Checking items one by one until a match is found."
+    },
+    {
+      "term": "Edge case",
+      "definition": "An unusual input, such as an empty list, that a solution must still handle."
+    }
+  ],
+  "visual": {
+    "object": "object-012",
+    "title": "Algorithm state tracker",
+    "caption": "Step through an accumulator, counter and maximum in one loop and watch each variable change."
+  },
+  "prediction": {
+    "code": "const nums = [3, 8, 2, 8];\nlet count = 0;\nlet max = nums[0];\nfor (const n of nums) {\n  if (n > max) { max = n; count = 1; }\n  else if (n === max) count++;\n}\nconsole.log(max, count);\n",
+    "question": "What is printed?",
+    "options": [
+      "8 2",
+      "8 1",
+      "3 1",
+      "8 3"
+    ],
+    "answer": 0,
+    "explanation": "The first 3 sets count to 1 (equal to the start), 8 resets count to 1, the second 8 makes it 2."
+  },
+  "debugging": "debug-020",
+  "scenario": {
+    "title": "Fitness summary",
+    "text": "A step-counter app shows weekly total, average, best day and how many days hit 10,000 steps. Every figure comes from the same loop patterns.",
+    "code": "const steps = [8000, 12000, 9500];\nlet total = 0;\nlet goalDays = 0;\nfor (const s of steps) {\n  total += s;\n  if (s >= 10000) goalDays++;\n}\nconsole.log(total, goalDays);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-020-1",
+      "typeLabel": "Concept",
+      "question": "Which pattern finds how many items meet a condition?",
+      "options": [
+        "Accumulator",
+        "Counter",
+        "Maximum",
+        "Search"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That collects a total.",
+        "Correct.",
+        "That keeps the largest.",
+        "That finds one item."
+      ]
+    },
+    {
+      "id": "q-020-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "0",
+        "-2",
+        "-9",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: no value beats the starting 0, which is the bug.",
+        "max started at 0.",
+        "That is the minimum.",
+        "max is defined."
+      ],
+      "code": "const a = [-9, -2];\nlet max = 0;\nfor (const v of a) if (v > max) max = v;\nconsole.log(max);"
+    },
+    {
+      "id": "q-020-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the average wrong?",
+      "options": [
+        "sum should start at 1",
+        "It divides inside the loop",
+        "length is wrong",
+        "for...of cannot add"
+      ],
+      "answer": 1,
+      "explanations": [
+        "0 is correct.",
+        "Correct: divide once after the loop.",
+        "length is fine.",
+        "It can."
+      ],
+      "code": "let sum = 0;\nfor (const v of [2, 4]) {\n  sum += v;\n  sum = sum / 2;\n}"
+    },
+    {
+      "id": "q-020-4",
+      "typeLabel": "Concept",
+      "question": "Which is an important edge case for an average?",
+      "options": [
+        "A list of 100 items",
+        "An empty list",
+        "A list of positive numbers",
+        "Sorted numbers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Normal case.",
+        "Correct: dividing by 0 gives NaN.",
+        "Normal case.",
+        "Order does not matter."
+      ]
+    },
+    {
+      "id": "q-020-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "6",
+        "123",
+        "321",
+        "0"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 3 + 2 + 1.",
+        "It adds digits.",
+        "It adds, not reverses.",
+        "n starts at 123."
+      ],
+      "code": "let n = 123, s = 0;\nwhile (n > 0) { s += n % 10; n = Math.floor(n / 10); }\nconsole.log(s);"
+    },
+    {
+      "id": "q-020-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Total, count and max are needed. Which is better for large data?",
+      "options": [
+        "Three separate loops",
+        "One loop updating all three",
+        "They are identical",
+        "Nested loops"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It reads the data three times.",
+        "Correct: one pass.",
+        "One pass does less work.",
+        "Not needed."
+      ]
+    }
+  ],
+  "summary": [
+    "Accumulator, counter, maximum/minimum and search are the core loop patterns.",
+    "Start a maximum from the data, not from 0.",
+    "Plan input, variables, loop body and output first.",
+    "Test empty, single and negative inputs."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-021",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Loop patterns",
+      "prompt": "Context: I can write loops.\nTask: Explain the accumulator, counter, maximum and search patterns with one example each.\nConstraints: Beginner level.\nExpected behaviour: I can name the pattern a problem needs.\nTesting: Give me five problems to classify."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Pattern tracing",
+      "prompt": "Context: I know the four patterns.\nTask: Give me five short programs combining them and ask what each prints.\nConstraints: Wait for my answers.\nExpected behaviour: Include negative numbers.\nTesting: Explain with a trace table."
+    },
+    {
+      "category": "Debugging",
+      "title": "Wrong maximum",
+      "prompt": "Context: My maximum is 0 when all values are negative.\nTask: Help me find the starting value problem with questions.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest edge-case tests."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Data problems",
+      "prompt": "Context: I finished the sales summary.\nTask: Create three problems that need two or more loop patterns.\nConstraints: Fictional data, exact output.\nExpected behaviour: Include an empty-list edge case.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Planning",
+      "prompt": "Context: Here is my plan and my loop for a weekly report.\nTask: Check that my plan and code match and that edge cases are handled.\nConstraints: Do not rewrite everything.\nExpected behaviour: Every edge case has a defined result.\nTesting: List missing tests."
+    }
+  ],
+  "id": "lesson-020",
+  "title": "Solving problems with iteration",
+  "slug": "lesson-020-solving-problems-with-iteration",
+  "module": "M04",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Total and average",
+      "explanation": "An accumulator gives the total; dividing by the count gives the average.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Sum: 311 Average: 77.75"
+      ],
+      "mistakes": [
+        "Dividing inside the loop instead of after it."
+      ],
+      "challenge": "Round the average to one decimal place with toFixed.",
+      "concepts": [
+        "accumulator"
+      ],
+      "difficulty": "beginner",
+      "feature": "accumulator",
+      "appType": "grade book",
+      "id": "ex-020-01",
+      "files": {
+        "js": "examples/ex-020-01-accumulator-average.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Counting matches",
+      "explanation": "A counter only increases when the condition is true.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2 warm days out of 6"
+      ],
+      "mistakes": [
+        "Counting with warmDays = 1 instead of adding one."
+      ],
+      "challenge": "Also count cold days below 20.",
+      "concepts": [
+        "counter"
+      ],
+      "difficulty": "beginner",
+      "feature": "counter",
+      "appType": "weather",
+      "id": "ex-020-02",
+      "files": {
+        "js": "examples/ex-020-02-counter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Minimum and maximum together",
+      "explanation": "Start from the first value so negative data works.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lowest: -12 Highest: -1"
+      ],
+      "mistakes": [
+        "Starting highest at 0, which reports 0 though no value is 0."
+      ],
+      "challenge": "Track the index of the lowest value too.",
+      "concepts": [
+        "min",
+        "max"
+      ],
+      "difficulty": "intermediate",
+      "feature": "maximum pattern",
+      "appType": "stock prices",
+      "id": "ex-020-03",
+      "files": {
+        "js": "examples/ex-020-03-min-max.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A number problem",
+      "explanation": "A while loop takes digits off a number one at a time.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Digit sum: 19"
+      ],
+      "mistakes": [
+        "Forgetting Math.floor, which leaves decimals and never reaches 0 cleanly."
+      ],
+      "challenge": "Count the digits instead of adding them.",
+      "concepts": [
+        "%",
+        "while loop"
+      ],
+      "difficulty": "intermediate",
+      "feature": "digit processing",
+      "appType": "checksum",
+      "id": "ex-020-04",
+      "files": {
+        "js": "examples/ex-020-04-digit-sum.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-020-a",
+    "exercise-020-b",
+    "exercise-020-c"
+  ]
+}

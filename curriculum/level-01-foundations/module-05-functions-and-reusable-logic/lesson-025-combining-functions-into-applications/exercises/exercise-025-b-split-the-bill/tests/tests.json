@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-025-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 23.00",
+      "kind": "output",
+      "expect": [
+        "23.00"
+      ]
+    },
+    {
+      "name": "tipAmount works",
+      "kind": "value",
+      "expr": "tipAmount(100, 20)",
+      "expect": 20
+    },
+    {
+      "name": "perPerson uses tipAmount",
+      "kind": "check",
+      "code": "const i = __jspa.source.indexOf('perPerson'); return /tipAmount\\s*\\(/.test(__jspa.source.slice(i))",
+      "expectText": "perPerson calls tipAmount"
+    }
+  ]
+}

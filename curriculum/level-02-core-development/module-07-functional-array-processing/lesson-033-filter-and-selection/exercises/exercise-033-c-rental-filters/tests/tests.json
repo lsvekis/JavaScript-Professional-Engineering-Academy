@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-033-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints matches and checks",
+      "kind": "output",
+      "expect": [
+        "A, D",
+        "true true"
+      ]
+    },
+    {
+      "name": "hasBeds returns a predicate",
+      "kind": "value",
+      "expr": "hasBeds(3)({ beds: 3 })",
+      "expect": true
+    },
+    {
+      "name": "underBudget is strict",
+      "kind": "value",
+      "expr": "underBudget(1400)({ price: 1400 })",
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "number": 42,
+  "openingQuestion": "You want a copy of a cart with one more item, without changing the original. How do you spread the old items into a new list?",
+  "objective": "Use spread syntax to copy and combine arrays and objects, pass array elements as arguments, and collect remaining values with rest syntax.",
+  "prerequisites": [
+    "lesson-039",
+    "lesson-041"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "spread-rest"
+  ],
+  "starter": {
+    "code": "const cart = [\"apple\", \"bread\"];\nconst bigger = [...cart, \"milk\"];\nconsole.log(cart, bigger);\nconst user = { name: \"Ada\", plan: \"free\" };\nconsole.log({ ...user, plan: \"pro\" });\n",
+    "note": "The three dots spread values out of an array or object into a new one."
+  },
+  "beginner": [
+    "**Spread** (`...`) expands an array's items or an object's properties into a new array, object or argument list: `[...a, ...b]` joins two arrays.",
+    "Spread makes a new array or object, so changing the copy does not change the original's top level.",
+    "In objects, later properties win: `{ ...user, plan: \"pro\" }` copies user and then replaces plan.",
+    "**Rest** uses the same dots on the receiving side to collect what is left: `function sum(...numbers)` gathers all arguments into an array, and `const [first, ...others] = list;` collects the remaining items."
+  ],
+  "professional": [
+    "Spread copies are shallow: nested objects and arrays are still shared. Use `structuredClone` when you need a deep copy of plain data.",
+    "A rest element must be last: `const [...a, b] = list` is a SyntaxError.",
+    "`Math.max(...numbers)` passes each element as an argument. With very large arrays (hundreds of thousands of items) this can exceed argument limits; `reduce` is safer there.",
+    "Object rest (`const { password, ...safe } = user;`) is a clean way to omit fields before sending or logging data."
+  ],
+  "definitions": [
+    {
+      "term": "Spread syntax",
+      "definition": "... used to expand an array or object into individual elements or properties."
+    },
+    {
+      "term": "Rest parameter",
+      "definition": "...name in a parameter list, collecting remaining arguments into an array."
+    },
+    {
+      "term": "Rest element",
+      "definition": "...name in a destructuring pattern, collecting the remaining items or properties."
+    },
+    {
+      "term": "Shallow copy",
+      "definition": "A new top-level array or object whose nested values are still shared with the original."
+    }
+  ],
+  "visual": {
+    "object": "object-029",
+    "title": "Spread and rest explorer",
+    "caption": "Step through spreading arrays and objects and collecting the rest, and see which values are new and which are shared."
+  },
+  "prediction": {
+    "code": "const a = { x: 1, y: 2 };\nconst b = { y: 9, ...a };\nconsole.log(b.y);\n",
+    "question": "What is printed?",
+    "options": [
+      "9",
+      "2",
+      "undefined",
+      "[9, 2]"
+    ],
+    "answer": 1,
+    "explanation": "...a comes after y: 9, so a's y (2) overwrites it."
+  },
+  "debugging": "debug-042",
+  "scenario": {
+    "title": "Immutable state updates",
+    "text": "Interface frameworks compare old and new state objects to decide what to redraw. Updating with spread produces a new object each time, so the change is easy to detect and the old state is kept for undo.",
+    "code": "const state = { count: 1, history: [] };\nconst next = { ...state, count: state.count + 1, history: [...state.history, state.count] };\nconsole.log(state, next);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-042-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "[1, 2, 3]",
+        "[[1, 2], 3]",
+        "[1, 2, [3]]",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Spread flattens one level.",
+        "3 is not an array.",
+        "Valid."
+      ],
+      "code": "const a = [1, 2];\nconsole.log([...a, 3]);"
+    },
+    {
+      "id": "q-042-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "1",
+        "[2, 3]",
+        "[1, 2, 3]"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Rest collects the remaining items.",
+        "That is first.",
+        "Correct.",
+        "first took 1."
+      ],
+      "code": "const [first, ...rest] = [1, 2, 3];\nconsole.log(rest);"
+    },
+    {
+      "id": "q-042-3",
+      "typeLabel": "Concept",
+      "question": "What kind of copy does { ...obj } make?",
+      "options": [
+        "Deep",
+        "Shallow",
+        "None, it is the same object",
+        "A string"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Nested values are shared.",
+        "Correct.",
+        "It is a new object.",
+        "It is an object."
+      ]
+    },
+    {
+      "id": "q-042-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is this a SyntaxError?",
+      "options": [
+        "Rest must be last",
+        "Arrays cannot be destructured",
+        "last is reserved",
+        "Missing semicolon"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "They can.",
+        "It is not reserved.",
+        "Not the cause."
+      ],
+      "code": "const [...items, last] = [1, 2, 3];"
+    },
+    {
+      "id": "q-042-5",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "3",
+        "[1, 5, 3]",
+        "5",
+        "NaN"
+      ],
+      "answer": 2,
+      "explanations": [
+        "The largest is 5.",
+        "max returns one number.",
+        "Correct.",
+        "Spread passes numbers."
+      ],
+      "code": "console.log(Math.max(...[1, 5, 3]));"
+    },
+    {
+      "id": "q-042-6",
+      "typeLabel": "Compare two solutions",
+      "question": "To add an item to a cart stored in state, which is safer?",
+      "options": [
+        "state.cart.push(item)",
+        "state = { ...state, cart: [...state.cart, item] }",
+        "state.cart[state.cart.length] = item",
+        "delete state.cart"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Mutates shared state.",
+        "Correct: new objects, old state untouched.",
+        "Still mutates.",
+        "Removes data."
+      ]
+    }
+  ],
+  "summary": [
+    "Spread expands arrays and objects into new ones.",
+    "Later object properties win.",
+    "Rest collects remaining arguments, items or properties.",
+    "Spread copies are shallow."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-043",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "spread and rest syntax",
+      "prompt": "Context: I am learning spread and rest syntax in JavaScript.\nTask: Explain the difference between spread and rest with shopping cart examples.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "spread and rest syntax drill",
+      "prompt": "Context: I have practised spread and rest syntax.\nTask: Give me six snippets mixing spread, rest and property order and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "spread and rest syntax bug",
+      "prompt": "Context: My copy made with spread still changes the original.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "spread and rest syntax practice",
+      "prompt": "Context: I finished the spread and rest syntax exercises.\nTask: Create three exercises that update state immutably with spread.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "spread and rest syntax review",
+      "prompt": "Context: Here is my code that uses spread and rest syntax.\nTask: Review my code for mutations that spread could replace, and for shallow-copy mistakes.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-042",
+  "title": "Spread and rest syntax",
+  "slug": "lesson-042-spread-and-rest-syntax",
+  "module": "M09",
+  "level": 2,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Combine arrays",
+      "explanation": "Spread places each item of each array into the new array.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"apple\", \"pear\", \"leek\", \"bread\"]",
+        "2 4"
+      ],
+      "mistakes": [
+        "Writing [fruit, veg], which nests the arrays instead of combining them."
+      ],
+      "challenge": "Put bread at the start instead.",
+      "concepts": [
+        "spread",
+        "arrays"
+      ],
+      "difficulty": "beginner",
+      "feature": "combining arrays",
+      "appType": "shopping list",
+      "id": "ex-042-01",
+      "files": {
+        "js": "examples/ex-042-01-combine-arrays.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Copy and update an object",
+      "explanation": "Later properties override earlier ones.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{name: \"Grace\", plan: \"free\", seats: 1}",
+        "{name: \"Grace\", plan: \"team\", seats: 5}"
+      ],
+      "mistakes": [
+        "Putting ...account last, which overwrites the new values with the old ones."
+      ],
+      "challenge": "Swap the order and predict the result.",
+      "concepts": [
+        "spread",
+        "objects",
+        "immutability"
+      ],
+      "difficulty": "beginner",
+      "feature": "updating objects",
+      "appType": "billing",
+      "id": "ex-042-02",
+      "files": {
+        "js": "examples/ex-042-02-update-object.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Rest parameters",
+      "explanation": "Rest collects any number of arguments into a real array.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lunch: 12 (3 items)",
+        "Nothing: 0 (0 items)"
+      ],
+      "mistakes": [
+        "Putting the rest parameter first; it must be last."
+      ],
+      "challenge": "Add an average to the label.",
+      "concepts": [
+        "rest parameters"
+      ],
+      "difficulty": "intermediate",
+      "feature": "rest parameters",
+      "appType": "expense tracker",
+      "id": "ex-042-03",
+      "files": {
+        "js": "examples/ex-042-03-rest-parameter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Omit fields with object rest",
+      "explanation": "Destructure the fields to drop and keep the rest.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{id: 3, name: \"Linus\", email: \"linus@example.com\"}"
+      ],
+      "mistakes": [
+        "Deleting the property from the original object, which mutates data other code may need."
+      ],
+      "challenge": "Also omit email.",
+      "concepts": [
+        "object rest"
+      ],
+      "difficulty": "intermediate",
+      "feature": "omitting properties",
+      "appType": "user API",
+      "id": "ex-042-04",
+      "files": {
+        "js": "examples/ex-042-04-omit-fields.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Spread is shallow",
+      "explanation": "Nested objects are shared between the original and the copy.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{name: \"Plan A\", tags: [\"new\", \"edited\"]}"
+      ],
+      "mistakes": [
+        "Assuming spread makes a deep copy."
+      ],
+      "challenge": "Fix it by also spreading tags: { ...original, tags: [...original.tags] }.",
+      "concepts": [
+        "shallow copy"
+      ],
+      "difficulty": "advanced",
+      "feature": "shallow copies",
+      "appType": "plan editor",
+      "id": "ex-042-05",
+      "files": {
+        "js": "examples/ex-042-05-shallow.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-042-a",
+    "exercise-042-b",
+    "exercise-042-c"
+  ]
+}

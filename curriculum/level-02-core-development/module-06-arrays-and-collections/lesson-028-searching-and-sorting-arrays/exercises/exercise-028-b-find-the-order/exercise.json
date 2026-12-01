@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Find the order",
+  "objective": "Use find with an object property.",
+  "instructions": [
+    "Use `find` to get the order whose id is \"B7\" and store it in `order`.",
+    "Print `B7 total: 55`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three orders",
+  "expectedOutput": "B7 total: 55",
+  "hints": [
+    "find takes a function that receives one order.",
+    "Return true when order.id is \"B7\".",
+    "const order = orders.find((o) => o.id === \"B7\");"
+  ],
+  "id": "exercise-028-b",
+  "dir": "exercises/exercise-028-b-find-the-order"
+}

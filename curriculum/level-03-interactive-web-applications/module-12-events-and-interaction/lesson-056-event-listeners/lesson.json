@@ -1,0 +1,348 @@
+{
+  "number": 56,
+  "openingQuestion": "A page sits still until someone clicks, types or scrolls. How does your code find out that it happened?",
+  "objective": "Attach event listeners with addEventListener, respond to clicks and key presses, and remove listeners you no longer need.",
+  "prerequisites": [
+    "lesson-055",
+    "lesson-046"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "events",
+    "event-listeners"
+  ],
+  "starter": {
+    "code": "const button = document.querySelector(\"#hello\");\nbutton.addEventListener(\"click\", () => {\n  console.log(\"Hello!\");\n});\nbutton.click();\nbutton.click();\n",
+    "html": "<button id=\"hello\" type=\"button\">Say hello</button>\n",
+    "note": "addEventListener stores a function and the browser calls it every time the event happens. Here click() fires the event from code so you can see it in the console; in the preview you can click the button yourself.",
+    "env": "dom"
+  },
+  "beginner": [
+    "An **event** is a signal that something happened: a click, a key press, text typed into a field, a page finishing loading.",
+    "`element.addEventListener(\"click\", handler)` asks the browser to call `handler` every time that element is clicked. The function is called a **listener** or **handler**.",
+    "You pass the function itself, without calling it: `addEventListener(\"click\", save)`, not `addEventListener(\"click\", save())`.",
+    "The same element can have many listeners, and the same function can listen on many elements. `removeEventListener` with the same function stops listening."
+  ],
+  "professional": [
+    "Prefer `addEventListener` over `onclick = ...` properties: properties hold only one handler, so a second assignment silently replaces the first.",
+    "Removing a listener needs the same function reference. An inline arrow function cannot be removed later, so keep a named reference when you plan to remove it, or pass `{ once: true }`.",
+    "An `AbortController` signal (`{ signal }`) removes every listener registered with it in one `abort()` call, which is the cleanest teardown for components.",
+    "`element.click()` and `dispatchEvent(new Event(\"input\"))` fire events from code. Tests use them to simulate users; listeners run synchronously during dispatch."
+  ],
+  "definitions": [
+    {
+      "term": "Event",
+      "definition": "A signal from the browser that something happened, such as a click or a key press."
+    },
+    {
+      "term": "Event listener",
+      "definition": "A function registered with addEventListener that runs when a given event happens on an element."
+    },
+    {
+      "term": "Event type",
+      "definition": "The name of an event, such as \"click\", \"input\" or \"keydown\"."
+    },
+    {
+      "term": "removeEventListener",
+      "definition": "Stops a listener; it needs the same event type and the same function reference that was added."
+    },
+    {
+      "term": "once option",
+      "definition": "{ once: true } makes a listener remove itself after it runs one time."
+    }
+  ],
+  "visual": {
+    "object": "object-040",
+    "title": "Event listener laboratory",
+    "caption": "Attach, trigger and remove listeners on a live preview and watch which handlers run, in order."
+  },
+  "prediction": {
+    "code": "// HTML: <button id=\"b\">Go</button>\nconst b = document.getElementById(\"b\");\nfunction go() { console.log(\"go\"); }\nb.addEventListener(\"click\", go);\nb.addEventListener(\"click\", go);\nb.click();\n",
+    "question": "How many times is go printed?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Adding the same function for the same event type twice is ignored the second time, so it runs once."
+  },
+  "debugging": "debug-056",
+  "scenario": {
+    "title": "Keyboard shortcuts in a web app",
+    "text": "An email app listens for keydown on the document. Pressing c opens a new message, / focuses search, and Escape closes dialogs. One listener checks event.key and calls the right function.",
+    "code": "const shortcuts = { c: \"compose\", \"/\": \"search\", Escape: \"close\" };\nfor (const key of [\"c\", \"/\", \"x\"]) console.log(key, \"->\", shortcuts[key] ?? \"ignored\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-056-1",
+      "typeLabel": "Concept",
+      "question": "What does addEventListener do?",
+      "options": [
+        "Runs a function immediately",
+        "Registers a function to run when an event happens",
+        "Creates a new button",
+        "Fires a click event"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It only registers.",
+        "Correct.",
+        "It creates nothing.",
+        "click() fires an event."
+      ]
+    },
+    {
+      "id": "q-056-2",
+      "typeLabel": "Identify the bug",
+      "question": "Why does nothing happen when the button is clicked?",
+      "options": [
+        "save() is called once and its result (undefined) is registered",
+        "click is the wrong event name",
+        "Buttons cannot have listeners",
+        "The function must be async"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: pass save, not save().",
+        "click is correct.",
+        "They can.",
+        "Not required."
+      ],
+      "code": "button.addEventListener(\"click\", save());"
+    },
+    {
+      "id": "q-056-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "A then B",
+        "B only",
+        "A only",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The second assignment replaced the first.",
+        "Correct: onclick holds one handler.",
+        "It was replaced.",
+        "B runs."
+      ],
+      "code": "btn.onclick = () => console.log(\"A\");\nbtn.onclick = () => console.log(\"B\");\nbtn.click();"
+    },
+    {
+      "id": "q-056-4",
+      "typeLabel": "Concept",
+      "question": "Why does this removeEventListener call not work?",
+      "options": [
+        "The arrow function is a new function, not the one that was added",
+        "removeEventListener does not exist",
+        "It needs a third argument",
+        "click listeners cannot be removed"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It exists.",
+        "Not required here.",
+        "They can."
+      ],
+      "code": "el.addEventListener(\"click\", () => go());\nel.removeEventListener(\"click\", () => go());"
+    },
+    {
+      "id": "q-056-5",
+      "typeLabel": "Concept",
+      "question": "Which option makes a listener run at most once?",
+      "options": [
+        "{ single: true }",
+        "{ once: true }",
+        "{ capture: true }",
+        "{ passive: true }"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No such option.",
+        "Correct.",
+        "Changes the phase.",
+        "Promises not to call preventDefault."
+      ]
+    },
+    {
+      "id": "q-056-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is better for a component that may be removed later?",
+      "options": [
+        "Inline anonymous listeners everywhere",
+        "Listeners registered with an AbortController signal, aborted on teardown",
+        "onclick properties",
+        "Never removing listeners"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Cannot be removed.",
+        "Correct: one abort removes them all.",
+        "Only one per element.",
+        "Leaks work and memory."
+      ]
+    }
+  ],
+  "summary": [
+    "Events tell your code that something happened.",
+    "addEventListener registers a function; pass it without calling it.",
+    "Several listeners can run for one event, in registration order.",
+    "Remove listeners with the same function reference, { once: true } or an AbortController."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-057",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "event listeners",
+      "prompt": "Context: I am learning event listeners in JavaScript.\nTask: Explain addEventListener and removeEventListener with a small HTML page and buttons.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "event listeners drill",
+      "prompt": "Context: I have practised event listeners.\nTask: Give me six short listener programs that use click() and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "event listeners bug",
+      "prompt": "Context: My click handler runs once when the page loads and never again.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "event listeners practice",
+      "prompt": "Context: I finished the event listeners exercises.\nTask: Create three exercises with buttons and keyboard events, each with exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "event listeners review",
+      "prompt": "Context: Here is my code that uses event listeners.\nTask: Review my event listener code for listeners that can never be removed or that replace each other.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-056",
+  "title": "Event listeners",
+  "slug": "lesson-056-event-listeners",
+  "module": "M12",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A click counter",
+      "explanation": "Each click runs the listener, which updates a variable and the page.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3"
+      ],
+      "mistakes": [
+        "Writing addEventListener(\"click\", update()) which calls update once immediately and registers undefined."
+      ],
+      "challenge": "Add a Reset button that sets the count back to 0.",
+      "concepts": [
+        "addEventListener",
+        "click"
+      ],
+      "difficulty": "beginner",
+      "feature": "click handling",
+      "appType": "counter",
+      "env": "dom",
+      "browserApi": "EventTarget.addEventListener",
+      "expectedPreview": "A button and a paragraph showing 3",
+      "id": "ex-056-01",
+      "files": {
+        "js": "examples/ex-056-01-counter-button.js",
+        "html": "examples/ex-056-01-counter-button.html"
+      }
+    },
+    {
+      "title": "Two listeners on one button",
+      "explanation": "Listeners run in the order they were added, and both run.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "validate",
+        "store",
+        "property B"
+      ],
+      "mistakes": [
+        "Using the onclick property in two places and losing the first handler."
+      ],
+      "challenge": "Swap the order of the two addEventListener calls and predict the output.",
+      "concepts": [
+        "multiple listeners",
+        "onclick"
+      ],
+      "difficulty": "beginner",
+      "feature": "click handling",
+      "appType": "editor",
+      "env": "dom",
+      "browserApi": "EventTarget.addEventListener",
+      "id": "ex-056-02",
+      "files": {
+        "js": "examples/ex-056-02-two-listeners.js",
+        "html": "examples/ex-056-02-two-listeners.html"
+      }
+    },
+    {
+      "title": "Removing a listener",
+      "explanation": "removeEventListener needs the same function, so give it a name.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Tip: press / to search",
+        "done"
+      ],
+      "mistakes": [
+        "Calling removeEventListener with a new arrow function, which never matches the one that was added."
+      ],
+      "challenge": "Use { once: true } instead of removeEventListener.",
+      "concepts": [
+        "removeEventListener",
+        "function references"
+      ],
+      "difficulty": "intermediate",
+      "feature": "listener cleanup",
+      "appType": "onboarding tips",
+      "env": "dom",
+      "browserApi": "EventTarget.removeEventListener",
+      "id": "ex-056-03",
+      "files": {
+        "js": "examples/ex-056-03-remove-listener.js",
+        "html": "examples/ex-056-03-remove-listener.html"
+      }
+    },
+    {
+      "title": "Responding to keys",
+      "explanation": "keydown listeners receive the key that was pressed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Search for: lamps",
+        "Cleared",
+        "\"\""
+      ],
+      "mistakes": [
+        "Comparing event.key with \"enter\"; key names are case-sensitive (\"Enter\")."
+      ],
+      "challenge": "Also handle the ArrowDown key.",
+      "concepts": [
+        "keydown",
+        "event.key"
+      ],
+      "difficulty": "intermediate",
+      "feature": "keyboard shortcuts",
+      "appType": "search box",
+      "env": "dom",
+      "browserApi": "KeyboardEvent.key",
+      "id": "ex-056-04",
+      "files": {
+        "js": "examples/ex-056-04-keyboard.js",
+        "html": "examples/ex-056-04-keyboard.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-056-a",
+    "exercise-056-b",
+    "exercise-056-c"
+  ]
+}

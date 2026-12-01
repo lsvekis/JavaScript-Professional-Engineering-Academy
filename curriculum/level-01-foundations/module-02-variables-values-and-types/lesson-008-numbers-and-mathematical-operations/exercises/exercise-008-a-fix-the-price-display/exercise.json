@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Fix the price display",
+  "objective": "Format a floating-point result for display.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: $0.3",
+      "Total: $0.30000000000000004",
+      "Total: $0.30",
+      "Total: $NaN"
+    ],
+    "answer": 1,
+    "explanation": "0.1 × 3 is not exact in binary floating point."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use `toFixed(2)` so the output is `Total: $0.30`.",
+    "Do not change price or quantity.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "price 0.1, quantity 3",
+  "expectedOutput": "Total: $0.30",
+  "hints": [
+    "Rounding should happen when the value is shown.",
+    "toFixed(2) returns a string with two decimals.",
+    "console.log(\"Total: $\" + total.toFixed(2));"
+  ],
+  "id": "exercise-008-a",
+  "dir": "exercises/exercise-008-a-fix-the-price-display"
+}

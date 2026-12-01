@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-033-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 2 closed",
+      "kind": "output",
+      "expect": [
+        "2 closed"
+      ]
+    }
+  ]
+}

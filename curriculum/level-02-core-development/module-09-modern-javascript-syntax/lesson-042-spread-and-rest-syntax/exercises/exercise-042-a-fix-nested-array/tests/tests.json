@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-042-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 3",
+      "kind": "output",
+      "expect": [
+        "3"
+      ]
+    },
+    {
+      "name": "day is flat",
+      "kind": "value",
+      "expr": "day",
+      "expect": [
+        "email",
+        "standup",
+        "review"
+      ]
+    }
+  ]
+}

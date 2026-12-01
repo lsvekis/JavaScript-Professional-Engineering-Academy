@@ -1,0 +1,27 @@
+{
+  "id": "debug-032",
+  "slug": "sale-prices-change-catalogue",
+  "lesson": "lesson-032",
+  "level": 2,
+  "category": "Mutation bug",
+  "title": "Showing sale prices changes the catalogue",
+  "problem": "After showing a 50% sale view, the normal catalogue also shows half prices.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log catalogue[0].price after the sale view is built.",
+    "Look at what the map callback does to each object."
+  ],
+  "expected": "Sale: 10 / Normal: 20",
+  "actual": "Sale: 10 / Normal: 10",
+  "hints": [
+    "map creates a new array, but are the objects new?",
+    "The callback changes p, which is the same object that catalogue holds.",
+    "Return a new object: ({ ...p, price: p.price / 2 })."
+  ],
+  "rootCause": "map creates a new array, but the callback mutated and returned the original objects, so both arrays held the same changed objects.",
+  "prevention": [
+    "Never mutate the element inside map; return a new value.",
+    "Use spread to copy objects when changing a property.",
+    "Test that the source data is unchanged after a transformation."
+  ]
+}

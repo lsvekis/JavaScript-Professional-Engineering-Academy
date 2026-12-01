@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Product label maker",
+  "objective": "Combine arrow functions and callbacks.",
+  "instructions": [
+    "Write an arrow function `toLabel` that takes a product and returns `\"Tea: $3.50\"`.",
+    "Use `products.map(toLabel)` and print the labels joined with ` | `.",
+    "Expected: `Tea: $3.50 | Coffee: $4.00 | Juice: $2.75`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three products",
+  "expectedOutput": "Tea: $3.50 | Coffee: $4.00 | Juice: $2.75",
+  "hints": [
+    "toLabel receives one product object.",
+    "Use a template literal with product.price.toFixed(2).",
+    "const toLabel = (p) => `${p.name}: $${p.price.toFixed(2)}`;"
+  ],
+  "id": "exercise-024-c",
+  "dir": "exercises/exercise-024-c-label-maker"
+}

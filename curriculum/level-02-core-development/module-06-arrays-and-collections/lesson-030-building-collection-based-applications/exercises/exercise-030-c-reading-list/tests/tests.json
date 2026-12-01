@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-030-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the stats",
+      "kind": "output",
+      "expect": [
+        "2 books, 2 finished, 732 pages read"
+      ]
+    },
+    {
+      "name": "Unknown id is rejected",
+      "kind": "value",
+      "expr": "[finishBook(99), removeBook(99)]",
+      "expect": [
+        false,
+        false
+      ]
+    },
+    {
+      "name": "stats returns an object",
+      "kind": "value",
+      "expr": "stats()",
+      "expect": {
+        "count": 2,
+        "finished": 2,
+        "pagesRead": 732
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Return, do not log",
+  "objective": "Change a printing function into a returning one.",
+  "prediction": {
+    "question": "What does the last line print?",
+    "options": [
+      "Total area: 22",
+      "Total area: NaN",
+      "Total area: undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "areaOf returns undefined, and undefined + undefined is NaN."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make areaOf return the area instead of printing it.",
+    "Only `Total area: 22` should print.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "3×4 and 2×5",
+  "expectedOutput": "Total area: 22",
+  "hints": [
+    "What does a function without return give back?",
+    "Replace console.log with return.",
+    "return width * height;"
+  ],
+  "id": "exercise-023-a",
+  "dir": "exercises/exercise-023-a-return-not-log"
+}

@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-002-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints area and perimeter",
+      "kind": "output",
+      "expect": [
+        "Area: 40",
+        "Perimeter: 26"
+      ]
+    },
+    {
+      "name": "width is 8 and height is 5",
+      "kind": "value",
+      "expr": "[width, height]",
+      "expect": [
+        8,
+        5
+      ],
+      "explain": "Declare constants named width and height."
+    },
+    {
+      "name": "Values are calculated from width and height",
+      "kind": "check",
+      "code": "return !/Area:\"?,?\\s*\"?\\s*40|Perimeter:\"?,?\\s*\"?\\s*26/.test(__jspa.source)",
+      "expectText": "40 and 26 are not typed directly",
+      "explain": "Calculate the results from width and height."
+    }
+  ]
+}

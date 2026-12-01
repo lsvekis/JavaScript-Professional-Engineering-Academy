@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Streamly",
+    "price": 12.99,
+    "cycle": "monthly",
+    "monthly": 12.99
+  },
+  {
+    "name": "NewsDaily",
+    "price": 2.5,
+    "cycle": "weekly",
+    "monthly": 10.83
+  }
+]

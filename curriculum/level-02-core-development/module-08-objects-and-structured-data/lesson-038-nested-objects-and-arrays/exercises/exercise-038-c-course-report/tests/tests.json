@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-038-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "JS Basics: 2/3 done, 15 min left",
+        "DOM: 0/2 done, 35 min left"
+      ]
+    },
+    {
+      "name": "courseSummary works alone",
+      "kind": "value",
+      "expr": "courseSummary({ title: \"X\", lessons: [] })",
+      "expect": {
+        "title": "X",
+        "total": 0,
+        "done": 0,
+        "minutesLeft": 0
+      }
+    }
+  ]
+}

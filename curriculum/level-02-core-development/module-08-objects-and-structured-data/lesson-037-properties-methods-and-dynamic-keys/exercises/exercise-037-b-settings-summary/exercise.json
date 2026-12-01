@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Settings summary",
+  "objective": "Loop over an object with Object.entries.",
+  "instructions": [
+    "Use `for (const [key, value] of Object.entries(settings))`.",
+    "Print three lines: `theme = dark`, `fontSize = 16`, `sounds = false`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three settings",
+  "expectedOutput": "theme = dark\nfontSize = 16\nsounds = false",
+  "hints": [
+    "entries gives pairs.",
+    "Destructure each pair into key and value.",
+    "console.log(`${key} = ${value}`);"
+  ],
+  "id": "exercise-037-b",
+  "dir": "exercises/exercise-037-b-settings-summary"
+}

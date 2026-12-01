@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Fix the form total",
+  "objective": "Convert text input before calculating.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Tickets: 5",
+      "Tickets: 23",
+      "Tickets: NaN",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Two strings joined with + give \"23\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Convert both values with `Number()` so the program prints `Tickets: 5`.",
+    "Leave the two string constants unchanged.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "\"2\" and \"3\"",
+  "expectedOutput": "Tickets: 5",
+  "hints": [
+    "+ joins strings. Make both sides numbers first.",
+    "Number(adults) gives 2.",
+    "const tickets = Number(adults) + Number(children);"
+  ],
+  "id": "exercise-010-a",
+  "dir": "exercises/exercise-010-a-fix-the-form-total"
+}

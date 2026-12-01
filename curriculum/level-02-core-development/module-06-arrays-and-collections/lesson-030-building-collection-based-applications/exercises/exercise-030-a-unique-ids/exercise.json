@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Unique ids",
+  "objective": "Generate ids that stay unique after removals.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "2,3",
+      "2,2",
+      "1,2",
+      "1,3"
+    ],
+    "answer": 1,
+    "explanation": "After removing one note, length is 1, so the new note also gets id 2."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use a `let nextId = 1` counter so ids never repeat.",
+    "The output must be `2,3`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "add, add, remove, add",
+  "expectedOutput": "2,3",
+  "hints": [
+    "length changes when items are removed.",
+    "Keep a separate counter that only goes up.",
+    "id: nextId++"
+  ],
+  "id": "exercise-030-a",
+  "dir": "exercises/exercise-030-a-unique-ids"
+}

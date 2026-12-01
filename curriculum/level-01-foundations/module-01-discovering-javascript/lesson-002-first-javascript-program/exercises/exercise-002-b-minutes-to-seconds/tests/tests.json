@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-002-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the sentence",
+      "kind": "output",
+      "expect": [
+        "7 minutes = 420 seconds"
+      ],
+      "explain": "Spaces matter: check the spaces around = and before seconds."
+    },
+    {
+      "name": "seconds holds 420",
+      "kind": "value",
+      "expr": "seconds",
+      "expect": 420,
+      "hidden": true,
+      "explain": "Create a constant named seconds (lower case) holding minutes * 60."
+    }
+  ]
+}

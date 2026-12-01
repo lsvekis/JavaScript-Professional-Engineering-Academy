@@ -1,0 +1,3859 @@
+{
+ "schema": "jspa-curriculum/1",
+ "product": "JavaScript Professional Engineering Academy",
+ "version": "0.1.0",
+ "levels": [
+  {
+   "id": "L1",
+   "number": 1,
+   "title": "JavaScript Foundations",
+   "shortTitle": "Foundations",
+   "slug": "level-01-foundations",
+   "color": "#2f7d4f",
+   "modules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "projects": [
+    "project-01",
+    "project-02",
+    "project-03",
+    "project-04",
+    "project-05",
+    "project-06",
+    "project-07",
+    "project-08",
+    "project-09",
+    "project-10"
+   ]
+  },
+  {
+   "id": "L2",
+   "number": 2,
+   "title": "Core JavaScript Development",
+   "shortTitle": "Core Development",
+   "slug": "level-02-core-development",
+   "color": "#2563a6",
+   "modules": [
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "projects": [
+    "project-11",
+    "project-12",
+    "project-13",
+    "project-14",
+    "project-15",
+    "project-16",
+    "project-17",
+    "project-18",
+    "project-19",
+    "project-20"
+   ]
+  },
+  {
+   "id": "L3",
+   "number": 3,
+   "title": "Interactive Web Applications",
+   "shortTitle": "Interactive Web Applications",
+   "slug": "level-03-interactive-web-applications",
+   "color": "#7a4cc2",
+   "modules": [
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15"
+   ],
+   "projects": [
+    "project-21",
+    "project-22",
+    "project-23",
+    "project-24",
+    "project-25",
+    "project-26",
+    "project-27",
+    "project-28",
+    "project-29",
+    "project-30"
+   ]
+  },
+  {
+   "id": "L4",
+   "number": 4,
+   "title": "Advanced JavaScript",
+   "shortTitle": "Advanced JavaScript",
+   "slug": "level-04-advanced-javascript",
+   "color": "#b4532a",
+   "modules": [
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20"
+   ],
+   "projects": [
+    "project-31",
+    "project-32",
+    "project-33",
+    "project-34",
+    "project-35",
+    "project-36",
+    "project-37",
+    "project-38",
+    "project-39",
+    "project-40"
+   ]
+  },
+  {
+   "id": "L5",
+   "number": 5,
+   "title": "Professional JavaScript Engineering",
+   "shortTitle": "Professional Engineering",
+   "slug": "level-05-professional-engineering",
+   "color": "#0f766e",
+   "modules": [
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25"
+   ],
+   "projects": [
+    "project-41",
+    "project-42",
+    "project-43",
+    "project-44",
+    "project-45",
+    "project-46",
+    "project-47",
+    "project-48",
+    "project-49",
+    "project-50"
+   ]
+  },
+  {
+   "id": "L6",
+   "number": 6,
+   "title": "Application Development Mastery",
+   "shortTitle": "Application Mastery",
+   "slug": "level-06-application-mastery",
+   "color": "#a3245e",
+   "modules": [
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30"
+   ],
+   "projects": [
+    "project-51",
+    "project-52",
+    "project-53",
+    "project-54",
+    "project-55",
+    "project-56",
+    "project-57",
+    "project-58",
+    "project-59",
+    "project-60"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "M01",
+   "number": 1,
+   "level": 1,
+   "title": "Discovering JavaScript",
+   "slug": "module-01-discovering-javascript",
+   "lessons": [
+    "lesson-001",
+    "lesson-002",
+    "lesson-003",
+    "lesson-004",
+    "lesson-005"
+   ]
+  },
+  {
+   "id": "M02",
+   "number": 2,
+   "level": 1,
+   "title": "Variables, Values and Types",
+   "slug": "module-02-variables-values-and-types",
+   "lessons": [
+    "lesson-006",
+    "lesson-007",
+    "lesson-008",
+    "lesson-009",
+    "lesson-010"
+   ]
+  },
+  {
+   "id": "M03",
+   "number": 3,
+   "level": 1,
+   "title": "Decisions and Logic",
+   "slug": "module-03-decisions-and-logic",
+   "lessons": [
+    "lesson-011",
+    "lesson-012",
+    "lesson-013",
+    "lesson-014",
+    "lesson-015"
+   ]
+  },
+  {
+   "id": "M04",
+   "number": 4,
+   "level": 1,
+   "title": "Repetition and Problem-Solving",
+   "slug": "module-04-repetition-and-problem-solving",
+   "lessons": [
+    "lesson-016",
+    "lesson-017",
+    "lesson-018",
+    "lesson-019",
+    "lesson-020"
+   ]
+  },
+  {
+   "id": "M05",
+   "number": 5,
+   "level": 1,
+   "title": "Functions and Reusable Logic",
+   "slug": "module-05-functions-and-reusable-logic",
+   "lessons": [
+    "lesson-021",
+    "lesson-022",
+    "lesson-023",
+    "lesson-024",
+    "lesson-025"
+   ]
+  },
+  {
+   "id": "M06",
+   "number": 6,
+   "level": 2,
+   "title": "Arrays and Collections",
+   "slug": "module-06-arrays-and-collections",
+   "lessons": [
+    "lesson-026",
+    "lesson-027",
+    "lesson-028",
+    "lesson-029",
+    "lesson-030"
+   ]
+  },
+  {
+   "id": "M07",
+   "number": 7,
+   "level": 2,
+   "title": "Functional Array Processing",
+   "slug": "module-07-functional-array-processing",
+   "lessons": [
+    "lesson-031",
+    "lesson-032",
+    "lesson-033",
+    "lesson-034",
+    "lesson-035"
+   ]
+  },
+  {
+   "id": "M08",
+   "number": 8,
+   "level": 2,
+   "title": "Objects and Structured Data",
+   "slug": "module-08-objects-and-structured-data",
+   "lessons": [
+    "lesson-036",
+    "lesson-037",
+    "lesson-038",
+    "lesson-039",
+    "lesson-040"
+   ]
+  },
+  {
+   "id": "M09",
+   "number": 9,
+   "level": 2,
+   "title": "Modern JavaScript Syntax",
+   "slug": "module-09-modern-javascript-syntax",
+   "lessons": [
+    "lesson-041",
+    "lesson-042",
+    "lesson-043",
+    "lesson-044",
+    "lesson-045"
+   ]
+  },
+  {
+   "id": "M10",
+   "number": 10,
+   "level": 2,
+   "title": "Scope and JavaScript Behavior",
+   "slug": "module-10-scope-and-javascript-behavior",
+   "lessons": [
+    "lesson-046",
+    "lesson-047",
+    "lesson-048",
+    "lesson-049",
+    "lesson-050"
+   ]
+  },
+  {
+   "id": "M11",
+   "number": 11,
+   "level": 3,
+   "title": "The Document Object Model",
+   "slug": "module-11-the-document-object-model",
+   "lessons": [
+    "lesson-051",
+    "lesson-052",
+    "lesson-053",
+    "lesson-054",
+    "lesson-055"
+   ]
+  },
+  {
+   "id": "M12",
+   "number": 12,
+   "level": 3,
+   "title": "Events and Interaction",
+   "slug": "module-12-events-and-interaction",
+   "lessons": [
+    "lesson-056",
+    "lesson-057",
+    "lesson-058",
+    "lesson-059",
+    "lesson-060"
+   ]
+  },
+  {
+   "id": "M13",
+   "number": 13,
+   "level": 3,
+   "title": "Forms and Validation",
+   "slug": "module-13-forms-and-validation",
+   "lessons": [
+    "lesson-061",
+    "lesson-062",
+    "lesson-063",
+    "lesson-064",
+    "lesson-065"
+   ]
+  },
+  {
+   "id": "M14",
+   "number": 14,
+   "level": 3,
+   "title": "State and Persistence",
+   "slug": "module-14-state-and-persistence",
+   "lessons": [
+    "lesson-066",
+    "lesson-067",
+    "lesson-068",
+    "lesson-069",
+    "lesson-070"
+   ]
+  },
+  {
+   "id": "M15",
+   "number": 15,
+   "level": 3,
+   "title": "Interactive Application Architecture",
+   "slug": "module-15-interactive-application-architecture",
+   "lessons": [
+    "lesson-071",
+    "lesson-072",
+    "lesson-073",
+    "lesson-074",
+    "lesson-075"
+   ]
+  },
+  {
+   "id": "M16",
+   "number": 16,
+   "level": 4,
+   "title": "Asynchronous Programming",
+   "slug": "module-16-asynchronous-programming",
+   "lessons": [
+    "lesson-076",
+    "lesson-077",
+    "lesson-078",
+    "lesson-079",
+    "lesson-080"
+   ]
+  },
+  {
+   "id": "M17",
+   "number": 17,
+   "level": 4,
+   "title": "APIs and Network Communication",
+   "slug": "module-17-apis-and-network-communication",
+   "lessons": [
+    "lesson-081",
+    "lesson-082",
+    "lesson-083",
+    "lesson-084",
+    "lesson-085"
+   ]
+  },
+  {
+   "id": "M18",
+   "number": 18,
+   "level": 4,
+   "title": "Advanced Objects and Language Features",
+   "slug": "module-18-advanced-objects-and-language-features",
+   "lessons": [
+    "lesson-086",
+    "lesson-087",
+    "lesson-088",
+    "lesson-089",
+    "lesson-090"
+   ]
+  },
+  {
+   "id": "M19",
+   "number": 19,
+   "level": 4,
+   "title": "Modules and Application Architecture",
+   "slug": "module-19-modules-and-application-architecture",
+   "lessons": [
+    "lesson-091",
+    "lesson-092",
+    "lesson-093",
+    "lesson-094",
+    "lesson-095"
+   ]
+  },
+  {
+   "id": "M20",
+   "number": 20,
+   "level": 4,
+   "title": "Advanced Browser Capabilities",
+   "slug": "module-20-advanced-browser-capabilities",
+   "lessons": [
+    "lesson-096",
+    "lesson-097",
+    "lesson-098",
+    "lesson-099",
+    "lesson-100"
+   ]
+  },
+  {
+   "id": "M21",
+   "number": 21,
+   "level": 5,
+   "title": "Professional Development Tools",
+   "slug": "module-21-professional-development-tools",
+   "lessons": [
+    "lesson-101",
+    "lesson-102",
+    "lesson-103",
+    "lesson-104",
+    "lesson-105"
+   ]
+  },
+  {
+   "id": "M22",
+   "number": 22,
+   "level": 5,
+   "title": "Node.js Development",
+   "slug": "module-22-node-js-development",
+   "lessons": [
+    "lesson-106",
+    "lesson-107",
+    "lesson-108",
+    "lesson-109",
+    "lesson-110"
+   ]
+  },
+  {
+   "id": "M23",
+   "number": 23,
+   "level": 5,
+   "title": "Server-Side JavaScript",
+   "slug": "module-23-server-side-javascript",
+   "lessons": [
+    "lesson-111",
+    "lesson-112",
+    "lesson-113",
+    "lesson-114",
+    "lesson-115"
+   ]
+  },
+  {
+   "id": "M24",
+   "number": 24,
+   "level": 5,
+   "title": "Testing and Software Quality",
+   "slug": "module-24-testing-and-software-quality",
+   "lessons": [
+    "lesson-116",
+    "lesson-117",
+    "lesson-118",
+    "lesson-119",
+    "lesson-120"
+   ]
+  },
+  {
+   "id": "M25",
+   "number": 25,
+   "level": 5,
+   "title": "Security and Performance",
+   "slug": "module-25-security-and-performance",
+   "lessons": [
+    "lesson-121",
+    "lesson-122",
+    "lesson-123",
+    "lesson-124",
+    "lesson-125"
+   ]
+  },
+  {
+   "id": "M26",
+   "number": 26,
+   "level": 6,
+   "title": "Professional Application Design",
+   "slug": "module-26-professional-application-design",
+   "lessons": [
+    "lesson-126",
+    "lesson-127",
+    "lesson-128",
+    "lesson-129",
+    "lesson-130"
+   ]
+  },
+  {
+   "id": "M27",
+   "number": 27,
+   "level": 6,
+   "title": "Advanced Engineering Patterns",
+   "slug": "module-27-advanced-engineering-patterns",
+   "lessons": [
+    "lesson-131",
+    "lesson-132",
+    "lesson-133",
+    "lesson-134",
+    "lesson-135"
+   ]
+  },
+  {
+   "id": "M28",
+   "number": 28,
+   "level": 6,
+   "title": "AI-Assisted JavaScript Development",
+   "slug": "module-28-ai-assisted-javascript-development",
+   "lessons": [
+    "lesson-136",
+    "lesson-137",
+    "lesson-138",
+    "lesson-139",
+    "lesson-140"
+   ]
+  },
+  {
+   "id": "M29",
+   "number": 29,
+   "level": 6,
+   "title": "Production Readiness",
+   "slug": "module-29-production-readiness",
+   "lessons": [
+    "lesson-141",
+    "lesson-142",
+    "lesson-143",
+    "lesson-144",
+    "lesson-145"
+   ]
+  },
+  {
+   "id": "M30",
+   "number": 30,
+   "level": 6,
+   "title": "Professional Portfolio Development",
+   "slug": "module-30-professional-portfolio-development",
+   "lessons": [
+    "lesson-146",
+    "lesson-147",
+    "lesson-148",
+    "lesson-149",
+    "lesson-150"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "lesson-001",
+   "number": 1,
+   "title": "What JavaScript is and where it runs",
+   "slug": "lesson-001-what-is-javascript",
+   "module": "M01",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-01-discovering-javascript/lesson-001-what-is-javascript",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-002",
+   "number": 2,
+   "title": "Your first JavaScript program",
+   "slug": "lesson-002-first-javascript-program",
+   "module": "M01",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-01-discovering-javascript/lesson-002-first-javascript-program",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-003",
+   "number": 3,
+   "title": "Statements, expressions and comments",
+   "slug": "lesson-003-statements-expressions-and-comments",
+   "module": "M01",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-01-discovering-javascript/lesson-003-statements-expressions-and-comments",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-004",
+   "number": 4,
+   "title": "Using the console and understanding output",
+   "slug": "lesson-004-using-the-console-and-understanding-output",
+   "module": "M01",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-01-discovering-javascript/lesson-004-using-the-console-and-understanding-output",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-005",
+   "number": 5,
+   "title": "Reading errors and developing a programming mindset",
+   "slug": "lesson-005-reading-errors-and-developing-a-programming-mindset",
+   "module": "M01",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-01-discovering-javascript/lesson-005-reading-errors-and-developing-a-programming-mindset",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-006",
+   "number": 6,
+   "title": "Variables with let and const",
+   "slug": "lesson-006-variables-with-let-and-const",
+   "module": "M02",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-02-variables-values-and-types/lesson-006-variables-with-let-and-const",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-007",
+   "number": 7,
+   "title": "Strings and template literals",
+   "slug": "lesson-007-strings-and-template-literals",
+   "module": "M02",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-02-variables-values-and-types/lesson-007-strings-and-template-literals",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-008",
+   "number": 8,
+   "title": "Numbers and mathematical operations",
+   "slug": "lesson-008-numbers-and-mathematical-operations",
+   "module": "M02",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-02-variables-values-and-types/lesson-008-numbers-and-mathematical-operations",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-009",
+   "number": 9,
+   "title": "Booleans, null and undefined",
+   "slug": "lesson-009-booleans-null-and-undefined",
+   "module": "M02",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-02-variables-values-and-types/lesson-009-booleans-null-and-undefined",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-010",
+   "number": 10,
+   "title": "Type conversion and type checking",
+   "slug": "lesson-010-type-conversion-and-type-checking",
+   "module": "M02",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-02-variables-values-and-types/lesson-010-type-conversion-and-type-checking",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-011",
+   "number": 11,
+   "title": "Comparison operators",
+   "slug": "lesson-011-comparison-operators",
+   "module": "M03",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-03-decisions-and-logic/lesson-011-comparison-operators",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-012",
+   "number": 12,
+   "title": "Logical operators",
+   "slug": "lesson-012-logical-operators",
+   "module": "M03",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-03-decisions-and-logic/lesson-012-logical-operators",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-013",
+   "number": 13,
+   "title": "If, else if and else",
+   "slug": "lesson-013-if-else-if-and-else",
+   "module": "M03",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-03-decisions-and-logic/lesson-013-if-else-if-and-else",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-014",
+   "number": 14,
+   "title": "Switch statements and conditional expressions",
+   "slug": "lesson-014-switch-statements-and-conditional-expressions",
+   "module": "M03",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-03-decisions-and-logic/lesson-014-switch-statements-and-conditional-expressions",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-015",
+   "number": 15,
+   "title": "Building decision-making applications",
+   "slug": "lesson-015-building-decision-making-applications",
+   "module": "M03",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-03-decisions-and-logic/lesson-015-building-decision-making-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-016",
+   "number": 16,
+   "title": "For loops",
+   "slug": "lesson-016-for-loops",
+   "module": "M04",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-04-repetition-and-problem-solving/lesson-016-for-loops",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-017",
+   "number": 17,
+   "title": "While and do-while loops",
+   "slug": "lesson-017-while-and-do-while-loops",
+   "module": "M04",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-04-repetition-and-problem-solving/lesson-017-while-and-do-while-loops",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-018",
+   "number": 18,
+   "title": "Break and continue",
+   "slug": "lesson-018-break-and-continue",
+   "module": "M04",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-04-repetition-and-problem-solving/lesson-018-break-and-continue",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-019",
+   "number": 19,
+   "title": "Nested loops and patterns",
+   "slug": "lesson-019-nested-loops-and-patterns",
+   "module": "M04",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-04-repetition-and-problem-solving/lesson-019-nested-loops-and-patterns",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-020",
+   "number": 20,
+   "title": "Solving problems with iteration",
+   "slug": "lesson-020-solving-problems-with-iteration",
+   "module": "M04",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-04-repetition-and-problem-solving/lesson-020-solving-problems-with-iteration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-021",
+   "number": 21,
+   "title": "Function declarations and expressions",
+   "slug": "lesson-021-function-declarations-and-expressions",
+   "module": "M05",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-05-functions-and-reusable-logic/lesson-021-function-declarations-and-expressions",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-022",
+   "number": 22,
+   "title": "Parameters and arguments",
+   "slug": "lesson-022-parameters-and-arguments",
+   "module": "M05",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-05-functions-and-reusable-logic/lesson-022-parameters-and-arguments",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-023",
+   "number": 23,
+   "title": "Return values",
+   "slug": "lesson-023-return-values",
+   "module": "M05",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-05-functions-and-reusable-logic/lesson-023-return-values",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-024",
+   "number": 24,
+   "title": "Arrow functions",
+   "slug": "lesson-024-arrow-functions",
+   "module": "M05",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-05-functions-and-reusable-logic/lesson-024-arrow-functions",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-025",
+   "number": 25,
+   "title": "Combining functions into applications",
+   "slug": "lesson-025-combining-functions-into-applications",
+   "module": "M05",
+   "level": 1,
+   "path": "curriculum/level-01-foundations/module-05-functions-and-reusable-logic/lesson-025-combining-functions-into-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-026",
+   "number": 26,
+   "title": "Creating and accessing arrays",
+   "slug": "lesson-026-creating-and-accessing-arrays",
+   "module": "M06",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-06-arrays-and-collections/lesson-026-creating-and-accessing-arrays",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-027",
+   "number": 27,
+   "title": "Adding and removing elements",
+   "slug": "lesson-027-adding-and-removing-elements",
+   "module": "M06",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-06-arrays-and-collections/lesson-027-adding-and-removing-elements",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-028",
+   "number": 28,
+   "title": "Searching and sorting arrays",
+   "slug": "lesson-028-searching-and-sorting-arrays",
+   "module": "M06",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-06-arrays-and-collections/lesson-028-searching-and-sorting-arrays",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-029",
+   "number": 29,
+   "title": "Iterating over collections",
+   "slug": "lesson-029-iterating-over-collections",
+   "module": "M06",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-06-arrays-and-collections/lesson-029-iterating-over-collections",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-030",
+   "number": 30,
+   "title": "Building collection-based applications",
+   "slug": "lesson-030-building-collection-based-applications",
+   "module": "M06",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-06-arrays-and-collections/lesson-030-building-collection-based-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-031",
+   "number": 31,
+   "title": "forEach and iteration",
+   "slug": "lesson-031-foreach-and-iteration",
+   "module": "M07",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-07-functional-array-processing/lesson-031-foreach-and-iteration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-032",
+   "number": 32,
+   "title": "map and transformations",
+   "slug": "lesson-032-map-and-transformations",
+   "module": "M07",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-07-functional-array-processing/lesson-032-map-and-transformations",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-033",
+   "number": 33,
+   "title": "filter and selection",
+   "slug": "lesson-033-filter-and-selection",
+   "module": "M07",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-07-functional-array-processing/lesson-033-filter-and-selection",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-034",
+   "number": 34,
+   "title": "reduce and aggregation",
+   "slug": "lesson-034-reduce-and-aggregation",
+   "module": "M07",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-07-functional-array-processing/lesson-034-reduce-and-aggregation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-035",
+   "number": 35,
+   "title": "Combining array methods into processing pipelines",
+   "slug": "lesson-035-combining-array-methods-into-processing-pipelines",
+   "module": "M07",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-07-functional-array-processing/lesson-035-combining-array-methods-into-processing-pipelines",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-036",
+   "number": 36,
+   "title": "Creating JavaScript objects",
+   "slug": "lesson-036-creating-javascript-objects",
+   "module": "M08",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-08-objects-and-structured-data/lesson-036-creating-javascript-objects",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-037",
+   "number": 37,
+   "title": "Properties, methods and dynamic keys",
+   "slug": "lesson-037-properties-methods-and-dynamic-keys",
+   "module": "M08",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-08-objects-and-structured-data/lesson-037-properties-methods-and-dynamic-keys",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-038",
+   "number": 38,
+   "title": "Nested objects and arrays",
+   "slug": "lesson-038-nested-objects-and-arrays",
+   "module": "M08",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-08-objects-and-structured-data/lesson-038-nested-objects-and-arrays",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-039",
+   "number": 39,
+   "title": "Object copying and reference behavior",
+   "slug": "lesson-039-object-copying-and-reference-behavior",
+   "module": "M08",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-08-objects-and-structured-data/lesson-039-object-copying-and-reference-behavior",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-040",
+   "number": 40,
+   "title": "Modeling real-world information",
+   "slug": "lesson-040-modeling-real-world-information",
+   "module": "M08",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-08-objects-and-structured-data/lesson-040-modeling-real-world-information",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-041",
+   "number": 41,
+   "title": "Destructuring",
+   "slug": "lesson-041-destructuring",
+   "module": "M09",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-09-modern-javascript-syntax/lesson-041-destructuring",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-042",
+   "number": 42,
+   "title": "Spread and rest syntax",
+   "slug": "lesson-042-spread-and-rest-syntax",
+   "module": "M09",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-09-modern-javascript-syntax/lesson-042-spread-and-rest-syntax",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-043",
+   "number": 43,
+   "title": "Optional chaining",
+   "slug": "lesson-043-optional-chaining",
+   "module": "M09",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-09-modern-javascript-syntax/lesson-043-optional-chaining",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-044",
+   "number": 44,
+   "title": "Nullish coalescing and default values",
+   "slug": "lesson-044-nullish-coalescing-and-default-values",
+   "module": "M09",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-09-modern-javascript-syntax/lesson-044-nullish-coalescing-and-default-values",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-045",
+   "number": 45,
+   "title": "Sets, Maps and modern collection patterns",
+   "slug": "lesson-045-sets-maps-and-modern-collection-patterns",
+   "module": "M09",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-09-modern-javascript-syntax/lesson-045-sets-maps-and-modern-collection-patterns",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-046",
+   "number": 46,
+   "title": "Global, function and block scope",
+   "slug": "lesson-046-global-function-and-block-scope",
+   "module": "M10",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-10-scope-and-javascript-behavior/lesson-046-global-function-and-block-scope",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-047",
+   "number": 47,
+   "title": "Lexical environments",
+   "slug": "lesson-047-lexical-environments",
+   "module": "M10",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-10-scope-and-javascript-behavior/lesson-047-lexical-environments",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-048",
+   "number": 48,
+   "title": "Closures",
+   "slug": "lesson-048-closures",
+   "module": "M10",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-10-scope-and-javascript-behavior/lesson-048-closures",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-049",
+   "number": 49,
+   "title": "Hoisting and the temporal dead zone",
+   "slug": "lesson-049-hoisting-and-the-temporal-dead-zone",
+   "module": "M10",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-10-scope-and-javascript-behavior/lesson-049-hoisting-and-the-temporal-dead-zone",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-050",
+   "number": 50,
+   "title": "Understanding execution contexts",
+   "slug": "lesson-050-understanding-execution-contexts",
+   "module": "M10",
+   "level": 2,
+   "path": "curriculum/level-02-core-development/module-10-scope-and-javascript-behavior/lesson-050-understanding-execution-contexts",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-051",
+   "number": 51,
+   "title": "Understanding the DOM tree",
+   "slug": "lesson-051-understanding-the-dom-tree",
+   "module": "M11",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-11-the-document-object-model/lesson-051-understanding-the-dom-tree",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-052",
+   "number": 52,
+   "title": "Selecting elements",
+   "slug": "lesson-052-selecting-elements",
+   "module": "M11",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-11-the-document-object-model/lesson-052-selecting-elements",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-053",
+   "number": 53,
+   "title": "Reading and changing content",
+   "slug": "lesson-053-reading-and-changing-content",
+   "module": "M11",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-11-the-document-object-model/lesson-053-reading-and-changing-content",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-054",
+   "number": 54,
+   "title": "Creating and removing elements",
+   "slug": "lesson-054-creating-and-removing-elements",
+   "module": "M11",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-11-the-document-object-model/lesson-054-creating-and-removing-elements",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-055",
+   "number": 55,
+   "title": "Updating styles, attributes and classes",
+   "slug": "lesson-055-updating-styles-attributes-and-classes",
+   "module": "M11",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-11-the-document-object-model/lesson-055-updating-styles-attributes-and-classes",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-056",
+   "number": 56,
+   "title": "Event listeners",
+   "slug": "lesson-056-event-listeners",
+   "module": "M12",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-12-events-and-interaction/lesson-056-event-listeners",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-057",
+   "number": 57,
+   "title": "Event objects",
+   "slug": "lesson-057-event-objects",
+   "module": "M12",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-12-events-and-interaction/lesson-057-event-objects",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-058",
+   "number": 58,
+   "title": "Event bubbling and capturing",
+   "slug": "lesson-058-event-bubbling-and-capturing",
+   "module": "M12",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-12-events-and-interaction/lesson-058-event-bubbling-and-capturing",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-059",
+   "number": 59,
+   "title": "Event delegation",
+   "slug": "lesson-059-event-delegation",
+   "module": "M12",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-12-events-and-interaction/lesson-059-event-delegation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-060",
+   "number": 60,
+   "title": "Building interactive components",
+   "slug": "lesson-060-building-interactive-components",
+   "module": "M12",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-12-events-and-interaction/lesson-060-building-interactive-components",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-061",
+   "number": 61,
+   "title": "Reading form values",
+   "slug": "lesson-061-reading-form-values",
+   "module": "M13",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-13-forms-and-validation/lesson-061-reading-form-values",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-062",
+   "number": 62,
+   "title": "Input events and form submission",
+   "slug": "lesson-062-input-events-and-form-submission",
+   "module": "M13",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-13-forms-and-validation/lesson-062-input-events-and-form-submission",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-063",
+   "number": 63,
+   "title": "Native browser validation",
+   "slug": "lesson-063-native-browser-validation",
+   "module": "M13",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-13-forms-and-validation/lesson-063-native-browser-validation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-064",
+   "number": 64,
+   "title": "Custom validation rules",
+   "slug": "lesson-064-custom-validation-rules",
+   "module": "M13",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-13-forms-and-validation/lesson-064-custom-validation-rules",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-065",
+   "number": 65,
+   "title": "Accessible form feedback",
+   "slug": "lesson-065-accessible-form-feedback",
+   "module": "M13",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-13-forms-and-validation/lesson-065-accessible-form-feedback",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-066",
+   "number": 66,
+   "title": "Understanding application state",
+   "slug": "lesson-066-understanding-application-state",
+   "module": "M14",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-14-state-and-persistence/lesson-066-understanding-application-state",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-067",
+   "number": 67,
+   "title": "Rendering interfaces from state",
+   "slug": "lesson-067-rendering-interfaces-from-state",
+   "module": "M14",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-14-state-and-persistence/lesson-067-rendering-interfaces-from-state",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-068",
+   "number": 68,
+   "title": "Local storage and session storage",
+   "slug": "lesson-068-local-storage-and-session-storage",
+   "module": "M14",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-14-state-and-persistence/lesson-068-local-storage-and-session-storage",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-069",
+   "number": 69,
+   "title": "JSON serialization",
+   "slug": "lesson-069-json-serialization",
+   "module": "M14",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-14-state-and-persistence/lesson-069-json-serialization",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-070",
+   "number": 70,
+   "title": "IndexedDB fundamentals",
+   "slug": "lesson-070-indexeddb-fundamentals",
+   "module": "M14",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-14-state-and-persistence/lesson-070-indexeddb-fundamentals",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-071",
+   "number": 71,
+   "title": "Separating data, logic and presentation",
+   "slug": "lesson-071-separating-data-logic-and-presentation",
+   "module": "M15",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-15-interactive-application-architecture/lesson-071-separating-data-logic-and-presentation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-072",
+   "number": 72,
+   "title": "Reusable UI components",
+   "slug": "lesson-072-reusable-ui-components",
+   "module": "M15",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-15-interactive-application-architecture/lesson-072-reusable-ui-components",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-073",
+   "number": 73,
+   "title": "State-driven rendering",
+   "slug": "lesson-073-state-driven-rendering",
+   "module": "M15",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-15-interactive-application-architecture/lesson-073-state-driven-rendering",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-074",
+   "number": 74,
+   "title": "Filtering, searching and pagination",
+   "slug": "lesson-074-filtering-searching-and-pagination",
+   "module": "M15",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-15-interactive-application-architecture/lesson-074-filtering-searching-and-pagination",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-075",
+   "number": 75,
+   "title": "Building maintainable browser applications",
+   "slug": "lesson-075-building-maintainable-browser-applications",
+   "module": "M15",
+   "level": 3,
+   "path": "curriculum/level-03-interactive-web-applications/module-15-interactive-application-architecture/lesson-075-building-maintainable-browser-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-076",
+   "number": 76,
+   "title": "Synchronous and asynchronous execution",
+   "slug": "lesson-076-synchronous-and-asynchronous-execution",
+   "module": "M16",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-16-asynchronous-programming/lesson-076-synchronous-and-asynchronous-execution",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-077",
+   "number": 77,
+   "title": "Callbacks and timers",
+   "slug": "lesson-077-callbacks-and-timers",
+   "module": "M16",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-16-asynchronous-programming/lesson-077-callbacks-and-timers",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-078",
+   "number": 78,
+   "title": "Promises",
+   "slug": "lesson-078-promises",
+   "module": "M16",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-16-asynchronous-programming/lesson-078-promises",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-079",
+   "number": 79,
+   "title": "Async and await",
+   "slug": "lesson-079-async-and-await",
+   "module": "M16",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-16-asynchronous-programming/lesson-079-async-and-await",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-080",
+   "number": 80,
+   "title": "The event loop and task queues",
+   "slug": "lesson-080-the-event-loop-and-task-queues",
+   "module": "M16",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-16-asynchronous-programming/lesson-080-the-event-loop-and-task-queues",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-081",
+   "number": 81,
+   "title": "HTTP fundamentals",
+   "slug": "lesson-081-http-fundamentals",
+   "module": "M17",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-17-apis-and-network-communication/lesson-081-http-fundamentals",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-082",
+   "number": 82,
+   "title": "Fetch and JSON",
+   "slug": "lesson-082-fetch-and-json",
+   "module": "M17",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-17-apis-and-network-communication/lesson-082-fetch-and-json",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-083",
+   "number": 83,
+   "title": "Query parameters and request headers",
+   "slug": "lesson-083-query-parameters-and-request-headers",
+   "module": "M17",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-17-apis-and-network-communication/lesson-083-query-parameters-and-request-headers",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-084",
+   "number": 84,
+   "title": "POST requests and data submission",
+   "slug": "lesson-084-post-requests-and-data-submission",
+   "module": "M17",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-17-apis-and-network-communication/lesson-084-post-requests-and-data-submission",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-085",
+   "number": 85,
+   "title": "Network failures, cancellation and retries",
+   "slug": "lesson-085-network-failures-cancellation-and-retries",
+   "module": "M17",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-17-apis-and-network-communication/lesson-085-network-failures-cancellation-and-retries",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-086",
+   "number": 86,
+   "title": "Prototypes and inheritance",
+   "slug": "lesson-086-prototypes-and-inheritance",
+   "module": "M18",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-18-advanced-objects-and-language-features/lesson-086-prototypes-and-inheritance",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-087",
+   "number": 87,
+   "title": "Classes and constructors",
+   "slug": "lesson-087-classes-and-constructors",
+   "module": "M18",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-18-advanced-objects-and-language-features/lesson-087-classes-and-constructors",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-088",
+   "number": 88,
+   "title": "Private fields and encapsulation",
+   "slug": "lesson-088-private-fields-and-encapsulation",
+   "module": "M18",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-18-advanced-objects-and-language-features/lesson-088-private-fields-and-encapsulation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-089",
+   "number": 89,
+   "title": "Composition versus inheritance",
+   "slug": "lesson-089-composition-versus-inheritance",
+   "module": "M18",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-18-advanced-objects-and-language-features/lesson-089-composition-versus-inheritance",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-090",
+   "number": 90,
+   "title": "Iterators, generators and iterable objects",
+   "slug": "lesson-090-iterators-generators-and-iterable-objects",
+   "module": "M18",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-18-advanced-objects-and-language-features/lesson-090-iterators-generators-and-iterable-objects",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-091",
+   "number": 91,
+   "title": "ES module imports and exports",
+   "slug": "lesson-091-es-module-imports-and-exports",
+   "module": "M19",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-19-modules-and-application-architecture/lesson-091-es-module-imports-and-exports",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-092",
+   "number": 92,
+   "title": "Organizing multi-file applications",
+   "slug": "lesson-092-organizing-multi-file-applications",
+   "module": "M19",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-19-modules-and-application-architecture/lesson-092-organizing-multi-file-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-093",
+   "number": 93,
+   "title": "Dependency management",
+   "slug": "lesson-093-dependency-management",
+   "module": "M19",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-19-modules-and-application-architecture/lesson-093-dependency-management",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-094",
+   "number": 94,
+   "title": "Design patterns and reusable services",
+   "slug": "lesson-094-design-patterns-and-reusable-services",
+   "module": "M19",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-19-modules-and-application-architecture/lesson-094-design-patterns-and-reusable-services",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-095",
+   "number": 95,
+   "title": "Refactoring and separation of concerns",
+   "slug": "lesson-095-refactoring-and-separation-of-concerns",
+   "module": "M19",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-19-modules-and-application-architecture/lesson-095-refactoring-and-separation-of-concerns",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-096",
+   "number": 96,
+   "title": "Canvas and graphical applications",
+   "slug": "lesson-096-canvas-and-graphical-applications",
+   "module": "M20",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-20-advanced-browser-capabilities/lesson-096-canvas-and-graphical-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-097",
+   "number": 97,
+   "title": "Web Workers",
+   "slug": "lesson-097-web-workers",
+   "module": "M20",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-20-advanced-browser-capabilities/lesson-097-web-workers",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-098",
+   "number": 98,
+   "title": "File and Blob APIs",
+   "slug": "lesson-098-file-and-blob-apis",
+   "module": "M20",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-20-advanced-browser-capabilities/lesson-098-file-and-blob-apis",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-099",
+   "number": 99,
+   "title": "Service workers and offline applications",
+   "slug": "lesson-099-service-workers-and-offline-applications",
+   "module": "M20",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-20-advanced-browser-capabilities/lesson-099-service-workers-and-offline-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-100",
+   "number": 100,
+   "title": "Advanced browser application development",
+   "slug": "lesson-100-advanced-browser-application-development",
+   "module": "M20",
+   "level": 4,
+   "path": "curriculum/level-04-advanced-javascript/module-20-advanced-browser-capabilities/lesson-100-advanced-browser-application-development",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-101",
+   "number": 101,
+   "title": "Working with VS Code",
+   "slug": "lesson-101-working-with-vs-code",
+   "module": "M21",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-21-professional-development-tools/lesson-101-working-with-vs-code",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-102",
+   "number": 102,
+   "title": "Browser developer tools",
+   "slug": "lesson-102-browser-developer-tools",
+   "module": "M21",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-21-professional-development-tools/lesson-102-browser-developer-tools",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-103",
+   "number": 103,
+   "title": "Git fundamentals",
+   "slug": "lesson-103-git-fundamentals",
+   "module": "M21",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-21-professional-development-tools/lesson-103-git-fundamentals",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-104",
+   "number": 104,
+   "title": "GitHub repositories and collaboration",
+   "slug": "lesson-104-github-repositories-and-collaboration",
+   "module": "M21",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-21-professional-development-tools/lesson-104-github-repositories-and-collaboration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-105",
+   "number": 105,
+   "title": "npm, package.json and project dependencies",
+   "slug": "lesson-105-npm-package-json-and-project-dependencies",
+   "module": "M21",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-21-professional-development-tools/lesson-105-npm-package-json-and-project-dependencies",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-106",
+   "number": 106,
+   "title": "Understanding Node.js",
+   "slug": "lesson-106-understanding-node-js",
+   "module": "M22",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-22-node-js-development/lesson-106-understanding-node-js",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-107",
+   "number": 107,
+   "title": "Node.js modules and runtime behavior",
+   "slug": "lesson-107-node-js-modules-and-runtime-behavior",
+   "module": "M22",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-22-node-js-development/lesson-107-node-js-modules-and-runtime-behavior",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-108",
+   "number": 108,
+   "title": "Working with files and directories",
+   "slug": "lesson-108-working-with-files-and-directories",
+   "module": "M22",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-22-node-js-development/lesson-108-working-with-files-and-directories",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-109",
+   "number": 109,
+   "title": "Environment variables and configuration",
+   "slug": "lesson-109-environment-variables-and-configuration",
+   "module": "M22",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-22-node-js-development/lesson-109-environment-variables-and-configuration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-110",
+   "number": 110,
+   "title": "Building command-line applications",
+   "slug": "lesson-110-building-command-line-applications",
+   "module": "M22",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-22-node-js-development/lesson-110-building-command-line-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-111",
+   "number": 111,
+   "title": "Creating HTTP servers",
+   "slug": "lesson-111-creating-http-servers",
+   "module": "M23",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-23-server-side-javascript/lesson-111-creating-http-servers",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-112",
+   "number": 112,
+   "title": "REST API design",
+   "slug": "lesson-112-rest-api-design",
+   "module": "M23",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-23-server-side-javascript/lesson-112-rest-api-design",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-113",
+   "number": 113,
+   "title": "Routing and middleware",
+   "slug": "lesson-113-routing-and-middleware",
+   "module": "M23",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-23-server-side-javascript/lesson-113-routing-and-middleware",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-114",
+   "number": 114,
+   "title": "Database integration fundamentals",
+   "slug": "lesson-114-database-integration-fundamentals",
+   "module": "M23",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-23-server-side-javascript/lesson-114-database-integration-fundamentals",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-115",
+   "number": 115,
+   "title": "Authentication and authorization concepts",
+   "slug": "lesson-115-authentication-and-authorization-concepts",
+   "module": "M23",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-23-server-side-javascript/lesson-115-authentication-and-authorization-concepts",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-116",
+   "number": 116,
+   "title": "Unit testing",
+   "slug": "lesson-116-unit-testing",
+   "module": "M24",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-24-testing-and-software-quality/lesson-116-unit-testing",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-117",
+   "number": 117,
+   "title": "Integration testing",
+   "slug": "lesson-117-integration-testing",
+   "module": "M24",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-24-testing-and-software-quality/lesson-117-integration-testing",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-118",
+   "number": 118,
+   "title": "Test-driven development",
+   "slug": "lesson-118-test-driven-development",
+   "module": "M24",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-24-testing-and-software-quality/lesson-118-test-driven-development",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-119",
+   "number": 119,
+   "title": "Mocking and test fixtures",
+   "slug": "lesson-119-mocking-and-test-fixtures",
+   "module": "M24",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-24-testing-and-software-quality/lesson-119-mocking-and-test-fixtures",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-120",
+   "number": 120,
+   "title": "Regression testing and continuous integration",
+   "slug": "lesson-120-regression-testing-and-continuous-integration",
+   "module": "M24",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-24-testing-and-software-quality/lesson-120-regression-testing-and-continuous-integration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-121",
+   "number": 121,
+   "title": "Input validation and output encoding",
+   "slug": "lesson-121-input-validation-and-output-encoding",
+   "module": "M25",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-25-security-and-performance/lesson-121-input-validation-and-output-encoding",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-122",
+   "number": 122,
+   "title": "Cross-site scripting and unsafe DOM operations",
+   "slug": "lesson-122-cross-site-scripting-and-unsafe-dom-operations",
+   "module": "M25",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-25-security-and-performance/lesson-122-cross-site-scripting-and-unsafe-dom-operations",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-123",
+   "number": 123,
+   "title": "Secrets, permissions and dependency security",
+   "slug": "lesson-123-secrets-permissions-and-dependency-security",
+   "module": "M25",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-25-security-and-performance/lesson-123-secrets-permissions-and-dependency-security",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-124",
+   "number": 124,
+   "title": "Measuring JavaScript performance",
+   "slug": "lesson-124-measuring-javascript-performance",
+   "module": "M25",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-25-security-and-performance/lesson-124-measuring-javascript-performance",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-125",
+   "number": 125,
+   "title": "Profiling, optimization and memory management",
+   "slug": "lesson-125-profiling-optimization-and-memory-management",
+   "module": "M25",
+   "level": 5,
+   "path": "curriculum/level-05-professional-engineering/module-25-security-and-performance/lesson-125-profiling-optimization-and-memory-management",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-126",
+   "number": 126,
+   "title": "Gathering requirements",
+   "slug": "lesson-126-gathering-requirements",
+   "module": "M26",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-26-professional-application-design/lesson-126-gathering-requirements",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-127",
+   "number": 127,
+   "title": "Defining acceptance criteria",
+   "slug": "lesson-127-defining-acceptance-criteria",
+   "module": "M26",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-26-professional-application-design/lesson-127-defining-acceptance-criteria",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-128",
+   "number": 128,
+   "title": "Designing application architecture",
+   "slug": "lesson-128-designing-application-architecture",
+   "module": "M26",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-26-professional-application-design/lesson-128-designing-application-architecture",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-129",
+   "number": 129,
+   "title": "Modeling application data",
+   "slug": "lesson-129-modeling-application-data",
+   "module": "M26",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-26-professional-application-design/lesson-129-modeling-application-data",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-130",
+   "number": 130,
+   "title": "Planning implementation milestones",
+   "slug": "lesson-130-planning-implementation-milestones",
+   "module": "M26",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-26-professional-application-design/lesson-130-planning-implementation-milestones",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-131",
+   "number": 131,
+   "title": "Observer and publish-subscribe patterns",
+   "slug": "lesson-131-observer-and-publish-subscribe-patterns",
+   "module": "M27",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-131-observer-and-publish-subscribe-patterns",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-132",
+   "number": 132,
+   "title": "Strategy and factory patterns",
+   "slug": "lesson-132-strategy-and-factory-patterns",
+   "module": "M27",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-132-strategy-and-factory-patterns",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-133",
+   "number": 133,
+   "title": "Repository and service layers",
+   "slug": "lesson-133-repository-and-service-layers",
+   "module": "M27",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-133-repository-and-service-layers",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-134",
+   "number": 134,
+   "title": "Dependency injection",
+   "slug": "lesson-134-dependency-injection",
+   "module": "M27",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-134-dependency-injection",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-135",
+   "number": 135,
+   "title": "Error boundaries and failure recovery",
+   "slug": "lesson-135-error-boundaries-and-failure-recovery",
+   "module": "M27",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-135-error-boundaries-and-failure-recovery",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-136",
+   "number": 136,
+   "title": "Using AI as a coding partner",
+   "slug": "lesson-136-using-ai-as-a-coding-partner",
+   "module": "M28",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-136-using-ai-as-a-coding-partner",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-137",
+   "number": 137,
+   "title": "Creating precise development prompts",
+   "slug": "lesson-137-creating-precise-development-prompts",
+   "module": "M28",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-137-creating-precise-development-prompts",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-138",
+   "number": 138,
+   "title": "Reviewing and verifying AI-generated code",
+   "slug": "lesson-138-reviewing-and-verifying-ai-generated-code",
+   "module": "M28",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-138-reviewing-and-verifying-ai-generated-code",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-139",
+   "number": 139,
+   "title": "Debugging and refactoring with AI",
+   "slug": "lesson-139-debugging-and-refactoring-with-ai",
+   "module": "M28",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-139-debugging-and-refactoring-with-ai",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-140",
+   "number": 140,
+   "title": "Integrating AI into JavaScript applications",
+   "slug": "lesson-140-integrating-ai-into-javascript-applications",
+   "module": "M28",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-140-integrating-ai-into-javascript-applications",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-141",
+   "number": 141,
+   "title": "Accessibility engineering",
+   "slug": "lesson-141-accessibility-engineering",
+   "module": "M29",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-29-production-readiness/lesson-141-accessibility-engineering",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-142",
+   "number": 142,
+   "title": "Responsive application interfaces",
+   "slug": "lesson-142-responsive-application-interfaces",
+   "module": "M29",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-29-production-readiness/lesson-142-responsive-application-interfaces",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-143",
+   "number": 143,
+   "title": "Build tools and production bundles",
+   "slug": "lesson-143-build-tools-and-production-bundles",
+   "module": "M29",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-29-production-readiness/lesson-143-build-tools-and-production-bundles",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-144",
+   "number": 144,
+   "title": "Deployment and continuous integration",
+   "slug": "lesson-144-deployment-and-continuous-integration",
+   "module": "M29",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-29-production-readiness/lesson-144-deployment-and-continuous-integration",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-145",
+   "number": 145,
+   "title": "Monitoring, maintenance and documentation",
+   "slug": "lesson-145-monitoring-maintenance-and-documentation",
+   "module": "M29",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-29-production-readiness/lesson-145-monitoring-maintenance-and-documentation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-146",
+   "number": 146,
+   "title": "Selecting a portfolio project",
+   "slug": "lesson-146-selecting-a-portfolio-project",
+   "module": "M30",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-30-professional-portfolio-development/lesson-146-selecting-a-portfolio-project",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-147",
+   "number": 147,
+   "title": "Building a complete application",
+   "slug": "lesson-147-building-a-complete-application",
+   "module": "M30",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-30-professional-portfolio-development/lesson-147-building-a-complete-application",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-148",
+   "number": 148,
+   "title": "Testing and reviewing the implementation",
+   "slug": "lesson-148-testing-and-reviewing-the-implementation",
+   "module": "M30",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-30-professional-portfolio-development/lesson-148-testing-and-reviewing-the-implementation",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-149",
+   "number": 149,
+   "title": "Documenting and publishing the project",
+   "slug": "lesson-149-documenting-and-publishing-the-project",
+   "module": "M30",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-30-professional-portfolio-development/lesson-149-documenting-and-publishing-the-project",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "lesson-150",
+   "number": 150,
+   "title": "Presenting and extending the finished application",
+   "slug": "lesson-150-presenting-and-extending-the-finished-application",
+   "module": "M30",
+   "level": 6,
+   "path": "curriculum/level-06-application-mastery/module-30-professional-portfolio-development/lesson-150-presenting-and-extending-the-finished-application",
+   "status": "planned",
+   "version": "0.0.0"
+  }
+ ],
+ "projects": [
+  {
+   "id": "project-01",
+   "number": 1,
+   "title": "Interactive Tip Calculator",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-01-interactive-tip-calculator",
+   "path": "projects/project-01-interactive-tip-calculator",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-02",
+   "number": 2,
+   "title": "Temperature Conversion Studio",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-02-temperature-conversion-studio",
+   "path": "projects/project-02-temperature-conversion-studio",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-03",
+   "number": 3,
+   "title": "Personal Budget Calculator",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-03-personal-budget-calculator",
+   "path": "projects/project-03-personal-budget-calculator",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-04",
+   "number": 4,
+   "title": "Grade and Assessment Calculator",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-04-grade-and-assessment-calculator",
+   "path": "projects/project-04-grade-and-assessment-calculator",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-05",
+   "number": 5,
+   "title": "Unit Conversion Toolkit",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-05-unit-conversion-toolkit",
+   "path": "projects/project-05-unit-conversion-toolkit",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-06",
+   "number": 6,
+   "title": "Number Guessing Game",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-06-number-guessing-game",
+   "path": "projects/project-06-number-guessing-game",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-07",
+   "number": 7,
+   "title": "Password Strength Explorer",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-07-password-strength-explorer",
+   "path": "projects/project-07-password-strength-explorer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-08",
+   "number": 8,
+   "title": "Interactive Quiz Game",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-08-interactive-quiz-game",
+   "path": "projects/project-08-interactive-quiz-game",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-09",
+   "number": 9,
+   "title": "Shopping Cart Price Calculator",
+   "capstone": null,
+   "level": 1,
+   "slug": "project-09-shopping-cart-price-calculator",
+   "path": "projects/project-09-shopping-cart-price-calculator",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-10",
+   "number": 10,
+   "title": "Personal Finance Toolkit",
+   "capstone": "Level 1 Capstone",
+   "level": 1,
+   "slug": "project-10-personal-finance-toolkit",
+   "path": "projects/project-10-personal-finance-toolkit",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-11",
+   "number": 11,
+   "title": "Contact Management System",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-11-contact-management-system",
+   "path": "projects/project-11-contact-management-system",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-12",
+   "number": 12,
+   "title": "Product Catalogue Explorer",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-12-product-catalogue-explorer",
+   "path": "projects/project-12-product-catalogue-explorer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-13",
+   "number": 13,
+   "title": "Student Performance Analyzer",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-13-student-performance-analyzer",
+   "path": "projects/project-13-student-performance-analyzer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-14",
+   "number": 14,
+   "title": "Expense Categorization Engine",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-14-expense-categorization-engine",
+   "path": "projects/project-14-expense-categorization-engine",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-15",
+   "number": 15,
+   "title": "Inventory Management System",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-15-inventory-management-system",
+   "path": "projects/project-15-inventory-management-system",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-16",
+   "number": 16,
+   "title": "Recipe and Ingredient Organizer",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-16-recipe-and-ingredient-organizer",
+   "path": "projects/project-16-recipe-and-ingredient-organizer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-17",
+   "number": 17,
+   "title": "Subscription Cost Analyzer",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-17-subscription-cost-analyzer",
+   "path": "projects/project-17-subscription-cost-analyzer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-18",
+   "number": 18,
+   "title": "Sales Data Processing Engine",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-18-sales-data-processing-engine",
+   "path": "projects/project-18-sales-data-processing-engine",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-19",
+   "number": 19,
+   "title": "Survey Results Analyzer",
+   "capstone": null,
+   "level": 2,
+   "slug": "project-19-survey-results-analyzer",
+   "path": "projects/project-19-survey-results-analyzer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-20",
+   "number": 20,
+   "title": "Business Data Analytics Toolkit",
+   "capstone": "Level 2 Capstone",
+   "level": 2,
+   "slug": "project-20-business-data-analytics-toolkit",
+   "path": "projects/project-20-business-data-analytics-toolkit",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-21",
+   "number": 21,
+   "title": "Interactive To-Do List",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-21-interactive-to-do-list",
+   "path": "projects/project-21-interactive-to-do-list",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-22",
+   "number": 22,
+   "title": "Personal Notes Application",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-22-personal-notes-application",
+   "path": "projects/project-22-personal-notes-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-23",
+   "number": 23,
+   "title": "Expense Tracking Dashboard",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-23-expense-tracking-dashboard",
+   "path": "projects/project-23-expense-tracking-dashboard",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-24",
+   "number": 24,
+   "title": "Interactive Form Builder",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-24-interactive-form-builder",
+   "path": "projects/project-24-interactive-form-builder",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-25",
+   "number": 25,
+   "title": "Kanban Task Board",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-25-kanban-task-board",
+   "path": "projects/project-25-kanban-task-board",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-26",
+   "number": 26,
+   "title": "Flashcard Learning Application",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-26-flashcard-learning-application",
+   "path": "projects/project-26-flashcard-learning-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-27",
+   "number": 27,
+   "title": "Habit Tracking Application",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-27-habit-tracking-application",
+   "path": "projects/project-27-habit-tracking-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-28",
+   "number": 28,
+   "title": "Interactive Shopping Cart",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-28-interactive-shopping-cart",
+   "path": "projects/project-28-interactive-shopping-cart",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-29",
+   "number": 29,
+   "title": "Personal Productivity Dashboard",
+   "capstone": null,
+   "level": 3,
+   "slug": "project-29-personal-productivity-dashboard",
+   "path": "projects/project-29-personal-productivity-dashboard",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-30",
+   "number": 30,
+   "title": "Personal Workspace Application",
+   "capstone": "Level 3 Capstone",
+   "level": 3,
+   "slug": "project-30-personal-workspace-application",
+   "path": "projects/project-30-personal-workspace-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-31",
+   "number": 31,
+   "title": "Weather Data Dashboard",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-31-weather-data-dashboard",
+   "path": "projects/project-31-weather-data-dashboard",
+   "runtime": "browser+external-api",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-32",
+   "number": 32,
+   "title": "Public API Explorer",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-32-public-api-explorer",
+   "path": "projects/project-32-public-api-explorer",
+   "runtime": "browser+external-api",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-33",
+   "number": 33,
+   "title": "Interactive Data Visualization Studio",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-33-interactive-data-visualization-studio",
+   "path": "projects/project-33-interactive-data-visualization-studio",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-34",
+   "number": 34,
+   "title": "Multi-Source Information Dashboard",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-34-multi-source-information-dashboard",
+   "path": "projects/project-34-multi-source-information-dashboard",
+   "runtime": "browser+external-api",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-35",
+   "number": 35,
+   "title": "Real-Time Search Interface",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-35-real-time-search-interface",
+   "path": "projects/project-35-real-time-search-interface",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-36",
+   "number": 36,
+   "title": "Interactive Canvas Game",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-36-interactive-canvas-game",
+   "path": "projects/project-36-interactive-canvas-game",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-37",
+   "number": 37,
+   "title": "Image Processing Playground",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-37-image-processing-playground",
+   "path": "projects/project-37-image-processing-playground",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-38",
+   "number": 38,
+   "title": "Offline-First Notes Application",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-38-offline-first-notes-application",
+   "path": "projects/project-38-offline-first-notes-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-39",
+   "number": 39,
+   "title": "Modular Component Library",
+   "capstone": null,
+   "level": 4,
+   "slug": "project-39-modular-component-library",
+   "path": "projects/project-39-modular-component-library",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-40",
+   "number": 40,
+   "title": "Multi-Service Data Dashboard",
+   "capstone": "Level 4 Capstone",
+   "level": 4,
+   "slug": "project-40-multi-service-data-dashboard",
+   "path": "projects/project-40-multi-service-data-dashboard",
+   "runtime": "browser+external-api",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-41",
+   "number": 41,
+   "title": "Command-Line Task Manager",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-41-command-line-task-manager",
+   "path": "projects/project-41-command-line-task-manager",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-42",
+   "number": 42,
+   "title": "File Organization Utility",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-42-file-organization-utility",
+   "path": "projects/project-42-file-organization-utility",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-43",
+   "number": 43,
+   "title": "CSV and JSON Data Converter",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-43-csv-and-json-data-converter",
+   "path": "projects/project-43-csv-and-json-data-converter",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-44",
+   "number": 44,
+   "title": "Automated Report Generator",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-44-automated-report-generator",
+   "path": "projects/project-44-automated-report-generator",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-45",
+   "number": 45,
+   "title": "REST API for Product Management",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-45-rest-api-for-product-management",
+   "path": "projects/project-45-rest-api-for-product-management",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-46",
+   "number": 46,
+   "title": "Database-Backed Contact Manager",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-46-database-backed-contact-manager",
+   "path": "projects/project-46-database-backed-contact-manager",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-47",
+   "number": 47,
+   "title": "Tested Shopping Cart Service",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-47-tested-shopping-cart-service",
+   "path": "projects/project-47-tested-shopping-cart-service",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-48",
+   "number": 48,
+   "title": "Secure Form Processing Application",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-48-secure-form-processing-application",
+   "path": "projects/project-48-secure-form-processing-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-49",
+   "number": 49,
+   "title": "Web Performance Diagnostics Toolkit",
+   "capstone": null,
+   "level": 5,
+   "slug": "project-49-web-performance-diagnostics-toolkit",
+   "path": "projects/project-49-web-performance-diagnostics-toolkit",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-50",
+   "number": 50,
+   "title": "Professional REST API and Client Application",
+   "capstone": "Level 5 Capstone",
+   "level": 5,
+   "slug": "project-50-professional-rest-api-and-client-application",
+   "path": "projects/project-50-professional-rest-api-and-client-application",
+   "runtime": "node",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-51",
+   "number": 51,
+   "title": "Personal Learning Management System",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-51-personal-learning-management-system",
+   "path": "projects/project-51-personal-learning-management-system",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-52",
+   "number": 52,
+   "title": "Workflow Automation Designer",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-52-workflow-automation-designer",
+   "path": "projects/project-52-workflow-automation-designer",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-53",
+   "number": 53,
+   "title": "AI-Assisted Document Analysis Application",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-53-ai-assisted-document-analysis-application",
+   "path": "projects/project-53-ai-assisted-document-analysis-application",
+   "runtime": "browser+optional-ai",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-54",
+   "number": 54,
+   "title": "Interactive Code Review Dashboard",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-54-interactive-code-review-dashboard",
+   "path": "projects/project-54-interactive-code-review-dashboard",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-55",
+   "number": 55,
+   "title": "Project Management Application",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-55-project-management-application",
+   "path": "projects/project-55-project-management-application",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-56",
+   "number": 56,
+   "title": "Customer Relationship Management System",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-56-customer-relationship-management-system",
+   "path": "projects/project-56-customer-relationship-management-system",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-57",
+   "number": 57,
+   "title": "E-Commerce Management Platform",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-57-e-commerce-management-platform",
+   "path": "projects/project-57-e-commerce-management-platform",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-58",
+   "number": 58,
+   "title": "Developer Productivity Toolkit",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-58-developer-productivity-toolkit",
+   "path": "projects/project-58-developer-productivity-toolkit",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-59",
+   "number": 59,
+   "title": "AI-Powered Knowledge Management Application",
+   "capstone": null,
+   "level": 6,
+   "slug": "project-59-ai-powered-knowledge-management-application",
+   "path": "projects/project-59-ai-powered-knowledge-management-application",
+   "runtime": "browser+optional-ai",
+   "status": "planned",
+   "version": "0.0.0"
+  },
+  {
+   "id": "project-60",
+   "number": 60,
+   "title": "Professional Application Engineering Portfolio",
+   "capstone": "Final Capstone",
+   "level": 6,
+   "slug": "project-60-professional-application-engineering-portfolio",
+   "path": "projects/project-60-professional-application-engineering-portfolio",
+   "runtime": "browser",
+   "status": "planned",
+   "version": "0.0.0"
+  }
+ ],
+ "learningObjects": [
+  {
+   "id": "object-001",
+   "number": 1,
+   "title": "Variable value explorer",
+   "group": "Foundations",
+   "slug": "001-variable-value-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-002",
+   "number": 2,
+   "title": "Data type inspector",
+   "group": "Foundations",
+   "slug": "002-data-type-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-003",
+   "number": 3,
+   "title": "String manipulation laboratory",
+   "group": "Foundations",
+   "slug": "003-string-manipulation-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-004",
+   "number": 4,
+   "title": "Template literal builder",
+   "group": "Foundations",
+   "slug": "004-template-literal-builder",
+   "status": "planned"
+  },
+  {
+   "id": "object-005",
+   "number": 5,
+   "title": "Mathematical expression evaluator",
+   "group": "Foundations",
+   "slug": "005-mathematical-expression-evaluator",
+   "status": "planned"
+  },
+  {
+   "id": "object-006",
+   "number": 6,
+   "title": "Type conversion explorer",
+   "group": "Foundations",
+   "slug": "006-type-conversion-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-007",
+   "number": 7,
+   "title": "Equality comparison laboratory",
+   "group": "Foundations",
+   "slug": "007-equality-comparison-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-008",
+   "number": 8,
+   "title": "Logical operator explorer",
+   "group": "Foundations",
+   "slug": "008-logical-operator-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-009",
+   "number": 9,
+   "title": "Conditional decision tree",
+   "group": "Foundations",
+   "slug": "009-conditional-decision-tree",
+   "status": "planned"
+  },
+  {
+   "id": "object-010",
+   "number": 10,
+   "title": "Switch statement visualizer",
+   "group": "Foundations",
+   "slug": "010-switch-statement-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-011",
+   "number": 11,
+   "title": "For-loop execution explorer",
+   "group": "Foundations",
+   "slug": "011-for-loop-execution-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-012",
+   "number": 12,
+   "title": "While-loop visualizer",
+   "group": "Foundations",
+   "slug": "012-while-loop-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-013",
+   "number": 13,
+   "title": "Nested-loop pattern builder",
+   "group": "Foundations",
+   "slug": "013-nested-loop-pattern-builder",
+   "status": "planned"
+  },
+  {
+   "id": "object-014",
+   "number": 14,
+   "title": "Function argument explorer",
+   "group": "Foundations",
+   "slug": "014-function-argument-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-015",
+   "number": 15,
+   "title": "Function return-value visualizer",
+   "group": "Foundations",
+   "slug": "015-function-return-value-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-016",
+   "number": 16,
+   "title": "Array operation explorer",
+   "group": "Data and Language Behavior",
+   "slug": "016-array-operation-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-017",
+   "number": 17,
+   "title": "Array indexing visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "017-array-indexing-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-018",
+   "number": 18,
+   "title": "Array sorting laboratory",
+   "group": "Data and Language Behavior",
+   "slug": "018-array-sorting-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-019",
+   "number": 19,
+   "title": "Array search explorer",
+   "group": "Data and Language Behavior",
+   "slug": "019-array-search-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-020",
+   "number": 20,
+   "title": "Map transformation visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "020-map-transformation-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-021",
+   "number": 21,
+   "title": "Filter selection visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "021-filter-selection-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-022",
+   "number": 22,
+   "title": "Reduce accumulator explorer",
+   "group": "Data and Language Behavior",
+   "slug": "022-reduce-accumulator-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-023",
+   "number": 23,
+   "title": "Data pipeline builder",
+   "group": "Data and Language Behavior",
+   "slug": "023-data-pipeline-builder",
+   "status": "planned"
+  },
+  {
+   "id": "object-024",
+   "number": 24,
+   "title": "Object property inspector",
+   "group": "Data and Language Behavior",
+   "slug": "024-object-property-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-025",
+   "number": 25,
+   "title": "Nested object explorer",
+   "group": "Data and Language Behavior",
+   "slug": "025-nested-object-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-026",
+   "number": 26,
+   "title": "Reference versus value laboratory",
+   "group": "Data and Language Behavior",
+   "slug": "026-reference-versus-value-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-027",
+   "number": 27,
+   "title": "Shallow versus deep copy explorer",
+   "group": "Data and Language Behavior",
+   "slug": "027-shallow-versus-deep-copy-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-028",
+   "number": 28,
+   "title": "Destructuring visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "028-destructuring-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-029",
+   "number": 29,
+   "title": "Spread and rest explorer",
+   "group": "Data and Language Behavior",
+   "slug": "029-spread-and-rest-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-030",
+   "number": 30,
+   "title": "Optional chaining laboratory",
+   "group": "Data and Language Behavior",
+   "slug": "030-optional-chaining-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-031",
+   "number": 31,
+   "title": "Set operations explorer",
+   "group": "Data and Language Behavior",
+   "slug": "031-set-operations-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-032",
+   "number": 32,
+   "title": "Map collection visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "032-map-collection-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-033",
+   "number": 33,
+   "title": "Scope chain explorer",
+   "group": "Data and Language Behavior",
+   "slug": "033-scope-chain-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-034",
+   "number": 34,
+   "title": "Closure visualizer",
+   "group": "Data and Language Behavior",
+   "slug": "034-closure-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-035",
+   "number": 35,
+   "title": "Hoisting and temporal dead zone explorer",
+   "group": "Data and Language Behavior",
+   "slug": "035-hoisting-and-temporal-dead-zone-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-036",
+   "number": 36,
+   "title": "DOM tree inspector",
+   "group": "Browser Development",
+   "slug": "036-dom-tree-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-037",
+   "number": 37,
+   "title": "CSS selector explorer",
+   "group": "Browser Development",
+   "slug": "037-css-selector-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-038",
+   "number": 38,
+   "title": "Element creation laboratory",
+   "group": "Browser Development",
+   "slug": "038-element-creation-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-039",
+   "number": 39,
+   "title": "DOM update visualizer",
+   "group": "Browser Development",
+   "slug": "039-dom-update-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-040",
+   "number": 40,
+   "title": "Event listener laboratory",
+   "group": "Browser Development",
+   "slug": "040-event-listener-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-041",
+   "number": 41,
+   "title": "Event propagation visualizer",
+   "group": "Browser Development",
+   "slug": "041-event-propagation-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-042",
+   "number": 42,
+   "title": "Event delegation explorer",
+   "group": "Browser Development",
+   "slug": "042-event-delegation-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-043",
+   "number": 43,
+   "title": "Form data inspector",
+   "group": "Browser Development",
+   "slug": "043-form-data-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-044",
+   "number": 44,
+   "title": "Input validation laboratory",
+   "group": "Browser Development",
+   "slug": "044-input-validation-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-045",
+   "number": 45,
+   "title": "Application state visualizer",
+   "group": "Browser Development",
+   "slug": "045-application-state-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-046",
+   "number": 46,
+   "title": "State-to-interface rendering explorer",
+   "group": "Browser Development",
+   "slug": "046-state-to-interface-rendering-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-047",
+   "number": 47,
+   "title": "Local storage inspector",
+   "group": "Browser Development",
+   "slug": "047-local-storage-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-048",
+   "number": 48,
+   "title": "JSON serialization laboratory",
+   "group": "Browser Development",
+   "slug": "048-json-serialization-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-049",
+   "number": 49,
+   "title": "IndexedDB data explorer",
+   "group": "Browser Development",
+   "slug": "049-indexeddb-data-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-050",
+   "number": 50,
+   "title": "Dynamic list rendering laboratory",
+   "group": "Browser Development",
+   "slug": "050-dynamic-list-rendering-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-051",
+   "number": 51,
+   "title": "Search and filter interface",
+   "group": "Browser Development",
+   "slug": "051-search-and-filter-interface",
+   "status": "planned"
+  },
+  {
+   "id": "object-052",
+   "number": 52,
+   "title": "Pagination explorer",
+   "group": "Browser Development",
+   "slug": "052-pagination-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-053",
+   "number": 53,
+   "title": "Component lifecycle model",
+   "group": "Browser Development",
+   "slug": "053-component-lifecycle-model",
+   "status": "planned"
+  },
+  {
+   "id": "object-054",
+   "number": 54,
+   "title": "Accessible interaction laboratory",
+   "group": "Browser Development",
+   "slug": "054-accessible-interaction-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-055",
+   "number": 55,
+   "title": "Responsive application preview",
+   "group": "Browser Development",
+   "slug": "055-responsive-application-preview",
+   "status": "planned"
+  },
+  {
+   "id": "object-056",
+   "number": 56,
+   "title": "Call stack visualizer",
+   "group": "Advanced JavaScript",
+   "slug": "056-call-stack-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-057",
+   "number": 57,
+   "title": "Callback execution explorer",
+   "group": "Advanced JavaScript",
+   "slug": "057-callback-execution-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-058",
+   "number": 58,
+   "title": "Promise state visualizer",
+   "group": "Advanced JavaScript",
+   "slug": "058-promise-state-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-059",
+   "number": 59,
+   "title": "Promise chaining laboratory",
+   "group": "Advanced JavaScript",
+   "slug": "059-promise-chaining-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-060",
+   "number": 60,
+   "title": "Async/await execution explorer",
+   "group": "Advanced JavaScript",
+   "slug": "060-async-await-execution-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-061",
+   "number": 61,
+   "title": "Event loop laboratory",
+   "group": "Advanced JavaScript",
+   "slug": "061-event-loop-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-062",
+   "number": 62,
+   "title": "Microtask and task queue explorer",
+   "group": "Advanced JavaScript",
+   "slug": "062-microtask-and-task-queue-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-063",
+   "number": 63,
+   "title": "Promise combinator explorer",
+   "group": "Advanced JavaScript",
+   "slug": "063-promise-combinator-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-064",
+   "number": 64,
+   "title": "Fetch request inspector",
+   "group": "Advanced JavaScript",
+   "slug": "064-fetch-request-inspector",
+   "status": "planned"
+  },
+  {
+   "id": "object-065",
+   "number": 65,
+   "title": "HTTP response explorer",
+   "group": "Advanced JavaScript",
+   "slug": "065-http-response-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-066",
+   "number": 66,
+   "title": "JSON response validator",
+   "group": "Advanced JavaScript",
+   "slug": "066-json-response-validator",
+   "status": "planned"
+  },
+  {
+   "id": "object-067",
+   "number": 67,
+   "title": "Network failure simulator",
+   "group": "Advanced JavaScript",
+   "slug": "067-network-failure-simulator",
+   "status": "planned"
+  },
+  {
+   "id": "object-068",
+   "number": 68,
+   "title": "Request cancellation laboratory",
+   "group": "Advanced JavaScript",
+   "slug": "068-request-cancellation-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-069",
+   "number": 69,
+   "title": "Retry and backoff explorer",
+   "group": "Advanced JavaScript",
+   "slug": "069-retry-and-backoff-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-070",
+   "number": 70,
+   "title": "Prototype chain visualizer",
+   "group": "Advanced JavaScript",
+   "slug": "070-prototype-chain-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-071",
+   "number": 71,
+   "title": "Class instance explorer",
+   "group": "Advanced JavaScript",
+   "slug": "071-class-instance-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-072",
+   "number": 72,
+   "title": "Composition laboratory",
+   "group": "Advanced JavaScript",
+   "slug": "072-composition-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-073",
+   "number": 73,
+   "title": "Iterator visualizer",
+   "group": "Advanced JavaScript",
+   "slug": "073-iterator-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-074",
+   "number": 74,
+   "title": "Generator execution explorer",
+   "group": "Advanced JavaScript",
+   "slug": "074-generator-execution-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-075",
+   "number": 75,
+   "title": "Module dependency graph",
+   "group": "Advanced JavaScript",
+   "slug": "075-module-dependency-graph",
+   "status": "planned"
+  },
+  {
+   "id": "object-076",
+   "number": 76,
+   "title": "Canvas coordinate explorer",
+   "group": "Professional Engineering",
+   "slug": "076-canvas-coordinate-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-077",
+   "number": 77,
+   "title": "Animation frame visualizer",
+   "group": "Professional Engineering",
+   "slug": "077-animation-frame-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-078",
+   "number": 78,
+   "title": "Web Worker communication explorer",
+   "group": "Professional Engineering",
+   "slug": "078-web-worker-communication-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-079",
+   "number": 79,
+   "title": "File processing laboratory",
+   "group": "Professional Engineering",
+   "slug": "079-file-processing-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-080",
+   "number": 80,
+   "title": "Offline cache explorer",
+   "group": "Professional Engineering",
+   "slug": "080-offline-cache-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-081",
+   "number": 81,
+   "title": "Git commit history visualizer",
+   "group": "Professional Engineering",
+   "slug": "081-git-commit-history-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-082",
+   "number": 82,
+   "title": "Git branch and merge laboratory",
+   "group": "Professional Engineering",
+   "slug": "082-git-branch-and-merge-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-083",
+   "number": 83,
+   "title": "Npm dependency graph",
+   "group": "Professional Engineering",
+   "slug": "083-npm-dependency-graph",
+   "status": "planned"
+  },
+  {
+   "id": "object-084",
+   "number": 84,
+   "title": "Node.js runtime explorer",
+   "group": "Professional Engineering",
+   "slug": "084-node-js-runtime-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-085",
+   "number": 85,
+   "title": "REST API route builder",
+   "group": "Professional Engineering",
+   "slug": "085-rest-api-route-builder",
+   "status": "planned"
+  },
+  {
+   "id": "object-086",
+   "number": 86,
+   "title": "Request-response lifecycle visualizer",
+   "group": "Professional Engineering",
+   "slug": "086-request-response-lifecycle-visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "object-087",
+   "number": 87,
+   "title": "Middleware execution explorer",
+   "group": "Professional Engineering",
+   "slug": "087-middleware-execution-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-088",
+   "number": 88,
+   "title": "Database query explorer",
+   "group": "Professional Engineering",
+   "slug": "088-database-query-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-089",
+   "number": 89,
+   "title": "Unit test assertion laboratory",
+   "group": "Professional Engineering",
+   "slug": "089-unit-test-assertion-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-090",
+   "number": 90,
+   "title": "Integration test explorer",
+   "group": "Professional Engineering",
+   "slug": "090-integration-test-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-091",
+   "number": 91,
+   "title": "Mock and fixture laboratory",
+   "group": "Professional Engineering",
+   "slug": "091-mock-and-fixture-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-092",
+   "number": 92,
+   "title": "Test coverage explorer",
+   "group": "Professional Engineering",
+   "slug": "092-test-coverage-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-093",
+   "number": 93,
+   "title": "Regression investigation studio",
+   "group": "Professional Engineering",
+   "slug": "093-regression-investigation-studio",
+   "status": "planned"
+  },
+  {
+   "id": "object-094",
+   "number": 94,
+   "title": "Input sanitization laboratory",
+   "group": "Professional Engineering",
+   "slug": "094-input-sanitization-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-095",
+   "number": 95,
+   "title": "Cross-site scripting prevention explorer",
+   "group": "Professional Engineering",
+   "slug": "095-cross-site-scripting-prevention-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-096",
+   "number": 96,
+   "title": "Performance measurement laboratory",
+   "group": "Professional Engineering",
+   "slug": "096-performance-measurement-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-097",
+   "number": 97,
+   "title": "Memory and reference explorer",
+   "group": "Professional Engineering",
+   "slug": "097-memory-and-reference-explorer",
+   "status": "planned"
+  },
+  {
+   "id": "object-098",
+   "number": 98,
+   "title": "Application architecture designer",
+   "group": "Professional Engineering",
+   "slug": "098-application-architecture-designer",
+   "status": "planned"
+  },
+  {
+   "id": "object-099",
+   "number": 99,
+   "title": "AI-generated code verification laboratory",
+   "group": "Professional Engineering",
+   "slug": "099-ai-generated-code-verification-laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "object-100",
+   "number": 100,
+   "title": "Production readiness assessment",
+   "group": "Professional Engineering",
+   "slug": "100-production-readiness-assessment",
+   "status": "planned"
+  }
+ ],
+ "workspaces": [
+  {
+   "id": "workspace-01",
+   "number": 1,
+   "title": "Learning Roadmap",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-02",
+   "number": 2,
+   "title": "JavaScript Playground",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-03",
+   "number": 3,
+   "title": "Guided Exercise Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-04",
+   "number": 4,
+   "title": "JavaScript Execution Visualizer",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-05",
+   "number": 5,
+   "title": "Data Engineering Laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-06",
+   "number": 6,
+   "title": "DOM and Events Laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-07",
+   "number": 7,
+   "title": "Application State Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-08",
+   "number": 8,
+   "title": "Asynchronous JavaScript Laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-09",
+   "number": 9,
+   "title": "API Engineering Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-10",
+   "number": 10,
+   "title": "Application Build Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-11",
+   "number": 11,
+   "title": "Debugging Detective Laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-12",
+   "number": 12,
+   "title": "Testing and Quality Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-13",
+   "number": 13,
+   "title": "Professional Development Laboratory",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-14",
+   "number": 14,
+   "title": "AI Engineering Studio",
+   "status": "planned"
+  },
+  {
+   "id": "workspace-15",
+   "number": 15,
+   "title": "Portfolio and Capstone Studio",
+   "status": "planned"
+  }
+ ]
+}

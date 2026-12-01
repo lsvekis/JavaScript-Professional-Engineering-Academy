@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Product factory",
+  "objective": "Create objects with a consistent shape from a function.",
+  "instructions": [
+    "`createProduct` returns `{ name, price, stock, inStock }` where inStock is stock > 0. Use shorthand properties.",
+    "Trim the name and throw an Error \"Price must be a positive number\" when price is not a number above 0.",
+    "Print `createProduct(\" Mug \", 8, 4)` and `createProduct(\"Jar\", 5)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two products",
+  "expectedOutput": "{name: \"Mug\", price: 8, stock: 4, inStock: true}\n{name: \"Jar\", price: 5, stock: 0, inStock: false}",
+  "hints": [
+    "Validate first, then build the object.",
+    "typeof price !== \"number\" || price <= 0",
+    "return { name: name.trim(), price, stock, inStock: stock > 0 };"
+  ],
+  "id": "exercise-036-c",
+  "dir": "exercises/exercise-036-c-make-product"
+}

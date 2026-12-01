@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Render a cart",
+  "objective": "Render rows and a derived total.",
+  "env": "dom",
+  "html": "<table><tbody id=\"rows\"></tbody></table>\n<p id=\"total\"></p>\n",
+  "instructions": [
+    "Complete `render()`: one row per line with the name and the line total, and `#total` showing `Total: $` plus the sum.",
+    "Use textContent, not innerHTML.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two lines",
+  "expectedOutput": "2 Total: $75",
+  "hints": [
+    "Create tr and td elements in a map.",
+    "tr.append(td1, td2)",
+    "reduce for the sum."
+  ],
+  "id": "exercise-067-b",
+  "dir": "exercises/exercise-067-b-render-cart"
+}

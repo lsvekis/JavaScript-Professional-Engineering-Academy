@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-028-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the total",
+      "kind": "output",
+      "expect": [
+        "B7 total: 55"
+      ]
+    },
+    {
+      "name": "Uses find",
+      "kind": "check",
+      "code": "return /\\.find\\(/.test(__jspa.source)",
+      "expectText": "find()"
+    }
+  ]
+}

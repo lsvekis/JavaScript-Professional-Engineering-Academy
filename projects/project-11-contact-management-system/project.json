@@ -1,0 +1,233 @@
+{
+  "id": "project-11",
+  "title": "Contact Management System",
+  "level": 2,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Add, search, sort, group and validate contacts with array methods, without ever changing the original data.",
+  "problem": "A small team keeps its contacts in a spreadsheet and loses track of duplicates and typos. They want a contact list they can search, sort by any column, group by company and add to, with checks that stop a contact without a valid email or with an email that is already used.",
+  "scope": "Level 2 covers arrays, objects, array methods, modern syntax and scope, so you write the logic file. The data file is fictional sample data and the page code (app.js) is provided; you will write page code yourself in Level 3.",
+  "requirements": [
+    "Add a contact with the next id, returning a new array.",
+    "Find a contact by email (ignoring capitals) and remove one by id.",
+    "Search name, email and company, ignoring capitals.",
+    "Sort by name or company without changing the original array.",
+    "Count contacts per company.",
+    "Validate name and email, reject duplicate emails, and tidy the input (trim, lower-case email)."
+  ],
+  "userStories": [
+    "As a team member, I want to type 'north' and see everyone at Northwind.",
+    "As a team member, I want to be told when an email is already in the list.",
+    "As a developer, I want functions that never mutate their inputs so the page cannot get out of sync."
+  ],
+  "acceptance": [
+    "Searching 'contoso' shows Ben Liu and Elena Rossi.",
+    "Adding 'Fay Ito, fay@tailspin.example' shows 6 contacts.",
+    "Adding a contact with amara@northwind.example shows 'That email is already in your contacts.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Data",
+        "file": "data.js",
+        "role": "Fictional contacts. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "contacts.js",
+        "role": "Add, find, remove, search, sort, group, validate. Your work."
+      },
+      {
+        "name": "Wiring",
+        "file": "app.js",
+        "role": "Keeps the current list, renders it and handles the form. Provided."
+      }
+    ],
+    "flow": "Form → normalizeContact → validateContact(list) → errors? show : addContact → searchContacts → sortContacts → render; counts → companyCounts"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "add-find-remove",
+      "title": "Add, find and remove",
+      "lessons": [
+        "lesson-026",
+        "lesson-027",
+        "lesson-028"
+      ],
+      "goal": "Change the list immutably and find contacts.",
+      "concepts": [
+        "arrays of objects",
+        "spread",
+        "find",
+        "filter",
+        "reduce for a maximum"
+      ],
+      "steps": [
+        "Discover the problem: a contact list that stays in sync.",
+        "Look at data.js: an array of contact objects.",
+        "Implement addContact (new array, next id), findByEmail and removeById.",
+        "Run the tests; one checks the original array is unchanged."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-add-find-remove",
+      "starterFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "search-sort-group",
+      "title": "Search, sort and group",
+      "lessons": [
+        "lesson-033",
+        "lesson-034",
+        "lesson-035"
+      ],
+      "goal": "Search, sort and count contacts with array methods.",
+      "concepts": [
+        "filter and some",
+        "sort with localeCompare",
+        "reduce into an object"
+      ],
+      "steps": [
+        "Implement searchContacts over three fields.",
+        "Implement sortContacts on a copy.",
+        "Implement companyCounts with reduce.",
+        "Press Run App, search and change the sort."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-search-sort-group",
+      "starterFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "validate-and-tidy",
+      "title": "Validate and tidy",
+      "lessons": [
+        "lesson-041",
+        "lesson-044",
+        "lesson-040"
+      ],
+      "goal": "Tidy form input and refuse invalid or duplicate contacts.",
+      "concepts": [
+        "destructuring parameters",
+        "nullish coalescing",
+        "error objects",
+        "acceptance tests"
+      ],
+      "steps": [
+        "Implement normalizeContact with destructuring and ??.",
+        "Implement validateContact using findByEmail.",
+        "Run the logic and acceptance tests.",
+        "Try an extension challenge."
+      ],
+      "env": "dom",
+      "level": 2,
+      "scripts": [
+        "data.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-validate-and-tidy",
+      "starterFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "contacts.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "contacts.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "contacts.js",
+      "data.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/contacts.test.js"
+  },
+  "sampleData": [
+    "sample-data/contacts.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Deleting a contact also removes it from data.js's CONTACTS.",
+      "fix": "That would only happen with splice. Use filter, which returns a new array."
+    },
+    {
+      "problem": "Sorting changes the order everywhere.",
+      "fix": "sort mutates; sort a copy made with [...list]."
+    },
+    {
+      "problem": "A duplicate with capitals gets through.",
+      "fix": "Normalize the email to lower case before validating, and compare in lower case in findByEmail."
+    }
+  ],
+  "extensions": [
+    "Edit a contact in place (a new array with one contact replaced).",
+    "Mark favourites and show them first.",
+    "Export the list as CSV text."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Contact Management System. Task: explain why returning new arrays instead of changing the old one keeps the page in sync. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Contact Management System passes the visible tests. Task: check my validation and duplicate rules. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Contact Management System. Task: help me plan this extension: edit a contact immutably. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const s = document.querySelector('#search'); s.value = 'north'; s.dispatchEvent(new Event('input'));"
+}

@@ -1,0 +1,335 @@
+{
+  "number": 19,
+  "openingQuestion": "A cinema has 3 rows of 4 seats. How would a program label every seat A1 to C4 without 12 separate lines?",
+  "objective": "Write nested loops, predict how many times the inner body runs, build text patterns and grids, and recognise when nesting becomes slow.",
+  "prerequisites": [
+    "lesson-016",
+    "lesson-018"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "loops",
+    "nested-loops"
+  ],
+  "starter": {
+    "code": "const rows = [\"A\", \"B\"];\nfor (const row of rows) {\n  let line = \"\";\n  for (let seat = 1; seat <= 3; seat++) {\n    line += row + seat + \" \";\n  }\n  console.log(line.trim());\n}\n",
+    "note": "The inner loop runs completely for every pass of the outer loop."
+  },
+  "beginner": [
+    "A **nested loop** is a loop inside another loop. For every iteration of the outer loop, the inner loop runs from start to finish.",
+    "If the outer loop runs 3 times and the inner loop runs 4 times, the inner body runs 3 × 4 = 12 times.",
+    "Use different counter names (`row` and `col`, or `i` and `j`) so you can tell the loops apart.",
+    "Build each row as a string in the outer loop, add to it in the inner loop, and print it after the inner loop ends. This is how grids and star patterns are made."
+  ],
+  "professional": [
+    "Nested loops over the same data are O(n²): 1,000 items means 1,000,000 inner iterations. For lookups, a Set or Map built once usually replaces the inner loop.",
+    "An inner loop that starts at the outer index (`for (let j = i + 1; ...)`) visits each pair once, halving the work for pair comparisons and avoiding comparing an item with itself.",
+    "Deep nesting hurts readability. Extract the inner loop into a well-named function such as `buildRow(row)` once a pattern is understood.",
+    "Two-dimensional data is commonly stored as arrays of arrays: `grid[row][col]`. Keep the row/column order consistent across your code."
+  ],
+  "definitions": [
+    {
+      "term": "Nested loop",
+      "definition": "A loop placed inside the body of another loop."
+    },
+    {
+      "term": "Outer loop",
+      "definition": "The loop that contains another loop."
+    },
+    {
+      "term": "Inner loop",
+      "definition": "The loop inside; it runs fully for each outer iteration."
+    },
+    {
+      "term": "Grid (2D array)",
+      "definition": "An array of arrays, read with grid[row][col]."
+    },
+    {
+      "term": "Quadratic time",
+      "definition": "Work that grows with the square of the input size, typical of nested loops over the same list."
+    }
+  ],
+  "visual": {
+    "object": "object-013",
+    "title": "Nested-loop pattern builder",
+    "caption": "Choose rows, columns and a pattern and watch the outer and inner counters build it."
+  },
+  "prediction": {
+    "code": "let out = \"\";\nfor (let i = 1; i <= 2; i++) {\n  for (let j = 1; j <= 2; j++) {\n    out += i * j;\n  }\n}\nconsole.log(out);\n",
+    "question": "What is printed?",
+    "options": [
+      "1224",
+      "1234",
+      "9",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The products are 1, 2, 2, 4 in that order, joined as text."
+  },
+  "debugging": "debug-019",
+  "scenario": {
+    "title": "Seat map",
+    "text": "A booking page draws a seat map from a number of rows and seats per row. Nested loops produce every label, and changing the hall size needs no new code.",
+    "code": "for (const r of [\"A\", \"B\"]) {\n  const seats = [];\n  for (let n = 1; n <= 3; n++) seats.push(r + n);\n  console.log(seats.join(\" \"));\n}\n"
+  },
+  "quiz": [
+    {
+      "id": "q-019-1",
+      "typeLabel": "Predict the output",
+      "question": "How many times does the inner body run?",
+      "options": [
+        "7",
+        "12",
+        "4",
+        "3"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Multiply, do not add.",
+        "Correct: 4 × 3.",
+        "That is the outer count.",
+        "That is the inner count."
+      ],
+      "code": "for (let i = 0; i < 4; i++) {\n  for (let j = 0; j < 3; j++) {\n    // body\n  }\n}"
+    },
+    {
+      "id": "q-019-2",
+      "typeLabel": "Concept",
+      "question": "When does the inner loop restart from its first value?",
+      "options": [
+        "Never",
+        "On every outer iteration",
+        "Only once",
+        "When break runs"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It restarts each outer pass.",
+        "Correct.",
+        "It runs fully each outer pass.",
+        "Not required."
+      ]
+    },
+    {
+      "id": "q-019-3",
+      "typeLabel": "Predict the output",
+      "question": "What is the last line?",
+      "options": [
+        "***",
+        "**",
+        "*",
+        "****"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: row 3 has three stars.",
+        "That is row 2.",
+        "That is row 1.",
+        "There are only 3 rows."
+      ],
+      "code": "for (let r = 1; r <= 3; r++) console.log(\"*\".repeat(r));"
+    },
+    {
+      "id": "q-019-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why is each row's total too high?",
+      "options": [
+        "rowTotal is declared outside the outer loop",
+        "The inner loop is wrong",
+        "+= cannot add numbers",
+        "The grid is empty"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: it is never reset for the next row.",
+        "The inner loop is fine.",
+        "It can.",
+        "It has values."
+      ],
+      "code": "let rowTotal = 0;\nfor (const row of grid) {\n  for (const v of row) rowTotal += v;\n  console.log(rowTotal);\n}"
+    },
+    {
+      "id": "q-019-5",
+      "typeLabel": "Concept",
+      "question": "Why start the inner loop at j = i + 1 when comparing pairs?",
+      "options": [
+        "It is faster and avoids self- and duplicate pairs",
+        "It is required syntax",
+        "It sorts the data",
+        "It prevents errors"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is a choice.",
+        "It does not sort.",
+        "It changes which pairs are checked."
+      ]
+    },
+    {
+      "id": "q-019-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Checking 10,000 emails against 10,000 others: which scales better?",
+      "options": [
+        "Nested loops",
+        "Build a Set once, then one loop",
+        "They are equal",
+        "Neither works"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is 100 million checks.",
+        "Correct.",
+        "The Set approach is about 20,000 operations.",
+        "Both work; one is far faster."
+      ]
+    }
+  ],
+  "summary": [
+    "The inner loop runs fully for each outer iteration.",
+    "Total inner runs = outer × inner.",
+    "Build a row in the outer loop, print it after the inner loop.",
+    "Nested loops over the same data grow quadratically."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-020",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Nested loops",
+      "prompt": "Context: I know single loops.\nTask: Explain nested loops with a seat map and a trace table of both counters.\nConstraints: Beginner level.\nExpected behaviour: I can predict how many times the inner body runs.\nTesting: Ask me three counting questions."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Pattern drill",
+      "prompt": "Context: I understand nested loops.\nTask: Show me five pattern programs and ask what each prints.\nConstraints: Wait for answers.\nExpected behaviour: Include triangles and grids.\nTesting: Explain the inner limit each time."
+    },
+    {
+      "category": "Debugging",
+      "title": "Pattern looks wrong",
+      "prompt": "Context: My triangle prints as a rectangle.\nTask: Help me find why with questions about the inner limit.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest logging both counters."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Grid problems",
+      "prompt": "Context: I finished the multiplication grid.\nTask: Create three grid exercises with arrays of arrays.\nConstraints: Fictional data, exact output.\nExpected behaviour: Include row and column totals.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Slow nested loops",
+      "prompt": "Context: My code compares two lists with nested loops.\nTask: Show me a faster approach and explain why.\nConstraints: Keep the result identical.\nExpected behaviour: Explain the number of operations before and after.\nTesting: Compare readability."
+    }
+  ],
+  "id": "lesson-019",
+  "title": "Nested loops and patterns",
+  "slug": "lesson-019-nested-loops-and-patterns",
+  "module": "M04",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Labelling seats",
+      "explanation": "The outer loop picks the row; the inner loop picks the seat number.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "A1 A2 A3 A4",
+        "B1 B2 B3 B4",
+        "C1 C2 C3 C4"
+      ],
+      "mistakes": [
+        "Printing inside the inner loop, which gives one seat per line."
+      ],
+      "challenge": "Add a fourth row D.",
+      "concepts": [
+        "nested loop"
+      ],
+      "difficulty": "beginner",
+      "feature": "nested loops",
+      "appType": "cinema booking",
+      "id": "ex-019-01",
+      "files": {
+        "js": "examples/ex-019-01-seat-labels.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A star triangle",
+      "explanation": "The inner loop's length depends on the outer counter.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "*",
+        "**",
+        "***",
+        "****"
+      ],
+      "mistakes": [
+        "Using a fixed inner limit, which prints a rectangle."
+      ],
+      "challenge": "Turn the triangle upside down.",
+      "concepts": [
+        "nested loop",
+        "pattern"
+      ],
+      "difficulty": "beginner",
+      "feature": "patterns",
+      "appType": "console program",
+      "id": "ex-019-02",
+      "files": {
+        "js": "examples/ex-019-02-triangle.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Counting inner iterations",
+      "explanation": "The inner body runs outer × inner times.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Inner body ran 15 times"
+      ],
+      "mistakes": [
+        "Adding the counts (3 + 5) instead of multiplying."
+      ],
+      "challenge": "Predict the count for 10 by 10, then run it.",
+      "concepts": [
+        "complexity"
+      ],
+      "difficulty": "intermediate",
+      "feature": "iteration count",
+      "appType": "performance",
+      "id": "ex-019-03",
+      "files": {
+        "js": "examples/ex-019-03-count-iterations.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading a grid",
+      "explanation": "grid[row][col] reaches each cell of an array of arrays.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Store 1: 8",
+        "Store 2: 14"
+      ],
+      "mistakes": [
+        "Using sales.length for the inner loop, which counts rows instead of columns."
+      ],
+      "challenge": "Also print the grand total of all stores.",
+      "concepts": [
+        "2D array"
+      ],
+      "difficulty": "intermediate",
+      "feature": "2D arrays",
+      "appType": "sales report",
+      "id": "ex-019-04",
+      "files": {
+        "js": "examples/ex-019-04-grid-sum.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-019-a",
+    "exercise-019-b",
+    "exercise-019-c"
+  ]
+}

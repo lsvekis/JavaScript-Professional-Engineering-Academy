@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-034",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Average: 4.00",
+      "kind": "output",
+      "expect": [
+        "Average: 4.00"
+      ]
+    },
+    {
+      "name": "sum is 12",
+      "kind": "value",
+      "expr": "sum",
+      "expect": 12
+    }
+  ]
+}

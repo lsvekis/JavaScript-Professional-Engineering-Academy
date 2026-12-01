@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "An error summary",
+  "objective": "Collect every invalid field on submit.",
+  "env": "dom",
+  "html": "<form id=\"signup\" novalidate>\n  <input name=\"user\" required minlength=\"3\">\n  <input name=\"email\" type=\"email\" required>\n  <input name=\"age\" type=\"number\" min=\"13\">\n  <button>Create account</button>\n</form>\n",
+  "instructions": [
+    "Write `invalidNames(form)` that returns the `name` of every control in `form.elements` whose `validity.valid` is false.",
+    "Set user to `Al`, email to `al@example.com` and age to `9`, then log the names joined with `, `.",
+    "Note: minlength is only checked after a person edits a field, so `Al` counts as valid here. Press **Run Tests**."
+  ],
+  "sampleInput": "Al, al@example.com, 9",
+  "expectedOutput": "age",
+  "hints": [
+    "[...form.elements] gives every control, including the button.",
+    "Filter by !el.validity.valid and keep only those with a name.",
+    "map((el) => el.name)"
+  ],
+  "id": "exercise-063-c",
+  "dir": "exercises/exercise-063-c-error-summary"
+}

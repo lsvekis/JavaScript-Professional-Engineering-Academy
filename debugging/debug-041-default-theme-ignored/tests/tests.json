@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-041",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Theme: light",
+      "kind": "output",
+      "expect": [
+        "Theme: light"
+      ]
+    },
+    {
+      "name": "theme is light",
+      "kind": "value",
+      "expr": "theme",
+      "expect": "light"
+    }
+  ]
+}

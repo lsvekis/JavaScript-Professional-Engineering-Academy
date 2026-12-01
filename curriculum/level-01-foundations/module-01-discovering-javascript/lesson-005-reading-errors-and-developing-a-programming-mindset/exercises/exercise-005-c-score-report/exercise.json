@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "An error-free score report",
+  "objective": "Build a small program and verify it runs cleanly.",
+  "instructions": [
+    "Print `Average: 84` (the average of the three scores, calculated).",
+    "Print `Highest: 89` using `Math.max(...)`.",
+    "Store the scores in three constants named `score1`, `score2` and `score3`.",
+    "Run your code until there are no errors, then press **Run Tests**."
+  ],
+  "sampleInput": "78, 85, 89",
+  "expectedOutput": "Average: 84\nHighest: 89",
+  "hints": [
+    "Add the three scores together, then divide by 3. Remember precedence from Lesson 3.",
+    "Math.max(a, b, c) returns the largest of the values you give it.",
+    "const average = (score1 + score2 + score3) / 3;\nconsole.log(\"Highest:\", Math.max(...));"
+  ],
+  "id": "exercise-005-c",
+  "dir": "exercises/exercise-005-c-score-report"
+}

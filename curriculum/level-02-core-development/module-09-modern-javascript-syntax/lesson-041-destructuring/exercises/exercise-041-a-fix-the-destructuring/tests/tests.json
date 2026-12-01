@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-041-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints title and author",
+      "kind": "output",
+      "expect": [
+        "Dune by Frank Herbert"
+      ]
+    },
+    {
+      "name": "Uses renaming",
+      "kind": "check",
+      "code": "return /title\\s*:\\s*name/.test(__jspa.source) && /author\\s*:\\s*writer/.test(__jspa.source)"
+    }
+  ]
+}

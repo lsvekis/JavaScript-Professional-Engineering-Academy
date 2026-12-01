@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-011-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three true values",
+      "kind": "output",
+      "expect": [
+        "true true true"
+      ]
+    },
+    {
+      "name": "The booleans are correct",
+      "kind": "value",
+      "expr": "[withinBudget, meetsMinimum, isRoundAmount]",
+      "expect": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Uses comparisons, not literals",
+      "kind": "check",
+      "code": "return /<=/.test(__jspa.source) && />=/.test(__jspa.source) && /%\\s*10\\s*===\\s*0/.test(__jspa.source)",
+      "expectText": "<=, >= and % 10 === 0"
+    }
+  ]
+}

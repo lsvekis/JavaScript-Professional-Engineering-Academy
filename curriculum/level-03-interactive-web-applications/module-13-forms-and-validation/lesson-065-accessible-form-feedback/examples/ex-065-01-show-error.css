@@ -1,0 +1,2 @@
+.error { color: #b00020; }
+[aria-invalid="true"] { border: 2px solid #b00020; }

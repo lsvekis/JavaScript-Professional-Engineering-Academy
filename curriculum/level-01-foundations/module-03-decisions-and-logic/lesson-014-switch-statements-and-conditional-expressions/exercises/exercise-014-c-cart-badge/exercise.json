@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Cart badge text",
+  "objective": "Use ternaries for small two-way choices.",
+  "instructions": [
+    "Create `badge`: `\"1 item\"` when count is 1, otherwise `\"N items\"` (use a ternary inside a template literal).",
+    "Create `totalLabel`: `\"Free\"` when total is 0, otherwise `\"$\"` + total.",
+    "Print `1 item | Free`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "count 1, total 0",
+  "expectedOutput": "1 item | Free",
+  "hints": [
+    "condition ? a : b gives one of two values.",
+    "`${count} ${count === 1 ? \"item\" : \"items\"}`",
+    "const totalLabel = total === 0 ? \"Free\" : \"$\" + total;"
+  ],
+  "id": "exercise-014-c",
+  "dir": "exercises/exercise-014-c-cart-badge"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Keep a zero quantity",
+  "objective": "Replace || with ?? where 0 is valid.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Pen x0",
+      "Pen x1",
+      "Pen xundefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "0 is falsy, so || falls back to 1."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Keep the fallback of 1 for missing quantities, but print `Pen x0` here.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "qty 0",
+  "expectedOutput": "Pen x0",
+  "hints": [
+    "Which values does || replace?",
+    "?? replaces only null and undefined.",
+    "item.qty ?? 1"
+  ],
+  "id": "exercise-044-a",
+  "dir": "exercises/exercise-044-a-keep-zero-quantity"
+}

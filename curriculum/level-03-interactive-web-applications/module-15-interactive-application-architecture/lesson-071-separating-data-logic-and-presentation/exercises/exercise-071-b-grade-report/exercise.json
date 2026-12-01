@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Three layers for a grade report",
+  "objective": "Write the logic and presentation separately.",
+  "env": "dom",
+  "html": "<ul id=\"report\"></ul>\n",
+  "instructions": [
+    "Complete `grade(score)` (pure) and `render(list)` (DOM only, calling grade).",
+    "Each li reads `Name: Grade`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three students",
+  "expectedOutput": "Ana: ABen: CCy: B",
+  "hints": [
+    "if (score >= 90) return \"A\";",
+    "replaceChildren with a map of li elements.",
+    "li.textContent = s.name + \": \" + grade(s.score);"
+  ],
+  "id": "exercise-071-b",
+  "dir": "exercises/exercise-071-b-grade-report"
+}

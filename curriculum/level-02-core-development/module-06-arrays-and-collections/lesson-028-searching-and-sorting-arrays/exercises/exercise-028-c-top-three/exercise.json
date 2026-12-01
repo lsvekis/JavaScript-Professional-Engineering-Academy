@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "Top three without changing the data",
+  "objective": "Sort a copy by a property and take the first elements.",
+  "instructions": [
+    "Write `topThree(list)` that returns the names of the three highest scores, highest first.",
+    "It must not change `players` (sort a copy).",
+    "Print `Grace, Margaret, Ada`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four players",
+  "expectedOutput": "Grace, Margaret, Ada",
+  "hints": [
+    "Copy with [...list] before sorting.",
+    "Sort with (a, b) => b.score - a.score, then slice(0, 3).",
+    "return [...list].sort((a, b) => b.score - a.score).slice(0, 3).map((p) => p.name);"
+  ],
+  "id": "exercise-028-c",
+  "dir": "exercises/exercise-028-c-top-three"
+}

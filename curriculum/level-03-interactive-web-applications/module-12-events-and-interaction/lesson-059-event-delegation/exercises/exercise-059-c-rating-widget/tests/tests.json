@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-059-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints three filled stars",
+      "kind": "output",
+      "expect": [
+        "\u2605\u2605\u2605\u2606\u2606"
+      ]
+    },
+    {
+      "name": "rating is the number 3",
+      "kind": "value",
+      "expr": "rating",
+      "expect": 3
+    },
+    {
+      "name": "Clicking star 5 fills all",
+      "kind": "value",
+      "expr": "(stars.children[4].click(), [...stars.children].map((s) => s.textContent).join(\"\"))",
+      "expect": "\u2605\u2605\u2605\u2605\u2605"
+    }
+  ]
+}

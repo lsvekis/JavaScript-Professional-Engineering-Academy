@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Fix the selector",
+  "objective": "Use the right selector syntax for an id.",
+  "env": "dom",
+  "html": "<p id=\"total\">$42</p>\n",
+  "prediction": {
+    "question": "What happens with the starter?",
+    "options": [
+      "Total: $42",
+      "A TypeError because querySelector returned null",
+      "Total: undefined",
+      "Total: total"
+    ],
+    "answer": 1,
+    "explanation": "\"total\" is a tag selector; there is no <total> element, so the result is null."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the selector so it prints `Total: $42`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one paragraph",
+  "expectedOutput": "Total: $42",
+  "hints": [
+    "Which character marks an id in CSS?",
+    "A selector without # or . matches tag names.",
+    "document.querySelector(\"#total\")"
+  ],
+  "id": "exercise-052-a",
+  "dir": "exercises/exercise-052-a-fix-selector"
+}

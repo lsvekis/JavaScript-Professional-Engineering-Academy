@@ -1,0 +1,12 @@
+[
+  {
+    "options": {
+      "category": "outdoor",
+      "maxPrice": 50,
+      "inStockOnly": true
+    },
+    "result": [
+      "Water Bottle"
+    ]
+  }
+]

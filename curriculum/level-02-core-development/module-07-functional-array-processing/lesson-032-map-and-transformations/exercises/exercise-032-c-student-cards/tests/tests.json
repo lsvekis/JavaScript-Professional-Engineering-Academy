@@ -1,0 +1,33 @@
+{
+  "exercise": "exercise-032-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the cards",
+      "kind": "output",
+      "expect": [
+        "Ada: 90 (passed)",
+        "Linus: 71.7 (not passed)"
+      ]
+    },
+    {
+      "name": "toCard works alone",
+      "kind": "value",
+      "expr": "toCard({ name: \"X\", scores: [75, 75] })",
+      "expect": {
+        "name": "X",
+        "average": 75,
+        "passed": true
+      }
+    },
+    {
+      "name": "students unchanged",
+      "kind": "value",
+      "expr": "Object.keys(students[0])",
+      "expect": [
+        "name",
+        "scores"
+      ]
+    }
+  ]
+}

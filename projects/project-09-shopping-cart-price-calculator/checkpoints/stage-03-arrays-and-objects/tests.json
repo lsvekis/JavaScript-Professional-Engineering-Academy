@@ -1,0 +1,62 @@
+{
+  "stage": 3,
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "findProduct finds Product B",
+      "kind": "value",
+      "expr": "findProduct(PRODUCTS, 'B')",
+      "expect": {
+        "id": "B",
+        "name": "Product B",
+        "price": 40
+      }
+    },
+    {
+      "name": "findProduct returns undefined for an unknown id",
+      "kind": "check",
+      "code": "return findProduct(PRODUCTS, 'Z') === undefined",
+      "expectText": "findProduct(PRODUCTS, 'Z') === undefined",
+      "hidden": true
+    },
+    {
+      "name": "Adding A twice merges the line",
+      "kind": "value",
+      "expr": "addItem(addItem([], 'A', 1), 'A', 1)",
+      "expect": [
+        {
+          "id": "A",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "The example cart is A \u00d7 2 and B \u00d7 1",
+      "kind": "value",
+      "expr": "cart",
+      "expect": [
+        {
+          "id": "A",
+          "quantity": 2
+        },
+        {
+          "id": "B",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "name": "Subtotal of the example cart is 90",
+      "kind": "value",
+      "expr": "cartSubtotal(cart, PRODUCTS)",
+      "expect": 90
+    },
+    {
+      "name": "Subtotal with Product C",
+      "kind": "value",
+      "expr": "cartSubtotal([{ id: 'C', quantity: 3 }], PRODUCTS)",
+      "expect": 45,
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Rectangle report",
+  "objective": "Write a program from requirements, using named values.",
+  "instructions": [
+    "Store the width (8) and height (5) in constants named `width` and `height`.",
+    "Print `Area: 40` and `Perimeter: 26`, calculated from width and height.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "width 8, height 5",
+  "expectedOutput": "Area: 40\nPerimeter: 26",
+  "hints": [
+    "Area is width times height. Perimeter is the distance all the way round.",
+    "Perimeter = width * 2 + height * 2, or (width + height) * 2.",
+    "const width = 8;\nconst height = 5;\nconsole.log(\"Area:\", width * height);\nconsole.log(\"Perimeter:\", ...);"
+  ],
+  "id": "exercise-002-c",
+  "dir": "exercises/exercise-002-c-rectangle-report"
+}

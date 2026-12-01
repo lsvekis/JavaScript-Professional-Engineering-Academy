@@ -1,0 +1,352 @@
+{
+  "number": 7,
+  "openingQuestion": "How does a website turn a first name and an order number into a message like \"Thanks, Ada! Order 1042 is on its way\"?",
+  "objective": "Create strings, join them with + and template literals, use common string properties and methods (length, toUpperCase, trim, includes, slice) and escape special characters.",
+  "prerequisites": [
+    "lesson-006"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "values",
+    "strings"
+  ],
+  "starter": {
+    "code": "const name = \"Ada\";\nconst order = 1042;\nconsole.log(`Thanks, ${name}! Order ${order} is on its way.`);\n",
+    "note": "The backticks make a template literal. Each `${ }` inserts a value into the text."
+  },
+  "beginner": [
+    "A **string** is text. Write it between double quotes, single quotes or backticks: `\"hello\"`, `'hello'` or `` `hello` ``. The quotes are not part of the text; they only mark where it starts and ends.",
+    "You can join strings with `+`: `\"Hello, \" + name`. You add the spaces yourself. A **template literal** (backticks) is easier: write the text and drop values in with `${ }`, as in `` `Hello, ${name}` ``.",
+    "Strings know things about themselves. `text.length` is the number of characters. **Methods** do work: `text.toUpperCase()`, `text.trim()` (removes spaces at both ends), `text.includes(\"cart\")` and `text.slice(0, 3)` (the first three characters).",
+    "Methods return a *new* string; the original never changes. To keep the result, store it: `const shout = text.toUpperCase();`."
+  ],
+  "professional": [
+    "Strings are immutable primitive values. Property access such as `str.length` or `str.toUpperCase()` temporarily wraps the primitive in a String object; methods always return new strings.",
+    "`length` counts UTF-16 code units, not visible characters: many emoji have length 2. Use `[...str].length` or `Intl.Segmenter` when you need user-perceived characters.",
+    "Template literals support multi-line text, embedded expressions and tagged templates (a function processes the parts), which libraries use for HTML escaping, SQL and styling.",
+    "Index positions start at 0. `slice(start, end)` excludes end and accepts negative indices; `at(-1)` reads the last character. Comparing strings with `<` uses code-unit order; use `localeCompare` for human sorting."
+  ],
+  "definitions": [
+    {
+      "term": "String",
+      "definition": "A text value written between quotes or backticks."
+    },
+    {
+      "term": "Template literal",
+      "definition": "A string in backticks that can insert values with `${ }` and span several lines."
+    },
+    {
+      "term": "Concatenation",
+      "definition": "Joining strings with `+`."
+    },
+    {
+      "term": "Method",
+      "definition": "A function that belongs to a value, called with a dot: `text.trim()`."
+    },
+    {
+      "term": "Index",
+      "definition": "The position of a character, starting at 0."
+    },
+    {
+      "term": "Escape sequence",
+      "definition": "A backslash code for a special character, such as `\\n` (new line) or `\\\"` (a quote)."
+    }
+  ],
+  "visual": {
+    "object": "object-003",
+    "title": "String manipulation laboratory",
+    "caption": "Type a string, apply methods one at a time and see the new string each method returns."
+  },
+  "prediction": {
+    "code": "const word = \"Cart\";\nconsole.log(word.length);\nconsole.log(word.toUpperCase());\nconsole.log(word);\nconsole.log(\"1\" + 1);\n",
+    "question": "What four lines are printed?",
+    "options": [
+      "4, CART, Cart, 11",
+      "4, CART, CART, 2",
+      "3, CART, Cart, 11",
+      "4, Cart, Cart, 2"
+    ],
+    "answer": 0,
+    "explanation": "length is 4; toUpperCase returns a new string without changing word; \"1\" + 1 joins to \"11\"."
+  },
+  "debugging": "debug-007",
+  "scenario": {
+    "title": "Order confirmation",
+    "text": "Every online order confirmation is built from strings: the customer's name, the items and the total. A missing space or an unescaped quote shows up in front of every customer, so it pays to build messages with template literals.",
+    "code": "const name = \"Ada\";\nconst items = 3;\nconsole.log(`Thanks, ${name}! ${items} items are on their way.`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-007-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "JS",
+        "js",
+        "Js",
+        "An error"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: toUpperCase returns capitals.",
+        "That is the original.",
+        "Only the first letter would need a different method.",
+        "Strings have this method."
+      ],
+      "code": "console.log(\"js\".toUpperCase());"
+    },
+    {
+      "id": "q-007-2",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Count every character, including the space.",
+        "Correct: h, i, space, y, o, u.",
+        "Spaces count.",
+        "There are six characters."
+      ],
+      "code": "console.log(\"hi you\".length);"
+    },
+    {
+      "id": "q-007-3",
+      "typeLabel": "Concept",
+      "question": "What does `` `Total: ${2 * 3}` `` produce?",
+      "options": [
+        "Total: ${2 * 3}",
+        "Total: 6",
+        "Total: 2 * 3",
+        "Total:6"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The ${ } part is evaluated in backticks.",
+        "Correct.",
+        "The expression is calculated.",
+        "The space before ${ } is kept."
+      ]
+    },
+    {
+      "id": "q-007-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this not change name?",
+      "options": [
+        "trim only works on numbers",
+        "trim returns a new string that is not stored",
+        "name must be let",
+        "trim removes all spaces"
+      ],
+      "answer": 1,
+      "explanations": [
+        "trim works on strings.",
+        "Correct: store the result.",
+        "Even with let, the result must be assigned.",
+        "Only spaces at the ends are removed."
+      ],
+      "code": "let name = \"  Ada \";\nname.trim();\nconsole.log(name.length);"
+    },
+    {
+      "id": "q-007-5",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "Shop",
+        "Shopp",
+        "hop",
+        "Sho"
+      ],
+      "answer": 3,
+      "explanations": [
+        "slice(0, 3) stops before index 3.",
+        "Too many characters.",
+        "Index 0 is S.",
+        "Correct: indices 0, 1 and 2."
+      ],
+      "code": "console.log(\"Shopping\".slice(0, 3));"
+    },
+    {
+      "id": "q-007-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Both lines print the same text. Which is less error-prone for longer messages?",
+      "options": [
+        "\"Hi \" + name + \", you have \" + n + \" items\"",
+        "`Hi ${name}, you have ${n} items`",
+        "Both are equal",
+        "Neither works"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Every space must be managed by hand.",
+        "Correct: the template reads like the final text.",
+        "The template avoids spacing mistakes.",
+        "Both work."
+      ]
+    }
+  ],
+  "summary": [
+    "Strings are text in quotes or backticks.",
+    "Template literals insert values with ${ } and can span lines.",
+    "length, trim, toUpperCase, includes and slice return new values; strings never change.",
+    "If either side of + is a string, + joins text."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-008",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Template literals",
+      "prompt": "Context: I know how to join strings with +.\nTask: Explain template literals by converting four + expressions into template literals.\nConstraints: Beginner level; include one multi-line example.\nExpected behaviour: I can rewrite any + chain as a template literal.\nTesting: Give me two + chains to convert, with answers hidden."
+    },
+    {
+      "category": "Code prediction",
+      "title": "String method drill",
+      "prompt": "Context: I know length, trim, toUpperCase, includes and slice.\nTask: Ask me eight short questions about what each call returns.\nConstraints: Use product names as data; wait for my answers.\nExpected behaviour: Each question has one exact answer.\nTesting: Explain any I get wrong with the index positions."
+    },
+    {
+      "category": "Debugging",
+      "title": "Text joined wrong",
+      "prompt": "Context: My total prints as \"Total: 105\" instead of \"Total: 15\".\nTask: Help me understand why + joined the numbers.\nConstraints: Ask questions; do not give the fix straight away.\nExpected behaviour: I can explain left-to-right evaluation of + with strings.\nTesting: Suggest a console.log that shows the type of each part."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Formatting challenges",
+      "prompt": "Context: I finished the shipping label exercise.\nTask: Create two exercises that format receipts or labels with template literals and string methods.\nConstraints: Exact expected output, fictional data.\nExpected behaviour: Each needs at least two string methods.\nTesting: Include the expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Message builder review",
+      "prompt": "Context: I wrote a function-free script that builds five customer messages.\nTask: Review it for missing spaces, inconsistent quotes and repeated code.\nConstraints: Keep it beginner level, no functions yet.\nExpected behaviour: The messages are consistent and readable.\nTesting: Point to line numbers."
+    }
+  ],
+  "id": "lesson-007",
+  "title": "Strings and template literals",
+  "slug": "lesson-007-strings-and-template-literals",
+  "module": "M02",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Three ways to build a message",
+      "explanation": "+ needs explicit spaces; a template literal reads like the final text.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Item: Backpack, price: 39.99",
+        "Item: Backpack, price: 39.99",
+        "Two of them cost 79.98"
+      ],
+      "mistakes": [
+        "Forgetting the spaces inside the quotes when joining with +."
+      ],
+      "challenge": "Add a line that prints the item name in capital letters inside a template literal.",
+      "concepts": [
+        "strings",
+        "template literals",
+        "concatenation"
+      ],
+      "difficulty": "beginner",
+      "feature": "template literals",
+      "appType": "shopping",
+      "id": "ex-007-01",
+      "files": {
+        "js": "examples/ex-007-01-three-ways.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Useful string methods",
+      "explanation": "Each method returns a new string or a value about the string. The original stays the same.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Blue T-Shirt",
+        "12",
+        "BLUE T-SHIRT",
+        "true",
+        "Blue",
+        "16"
+      ],
+      "mistakes": [
+        "Expecting `raw.trim()` to change raw. Store the result in a new variable."
+      ],
+      "challenge": "Print the last five characters with slice(-5).",
+      "concepts": [
+        "string methods",
+        "length",
+        "immutability"
+      ],
+      "difficulty": "beginner",
+      "feature": "string methods",
+      "appType": "product catalogue",
+      "id": "ex-007-02",
+      "files": {
+        "js": "examples/ex-007-02-string-methods.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Quotes, new lines and multi-line text",
+      "explanation": "A backslash lets you put special characters inside a string. Template literals can also span lines.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "She said \"hello\"",
+        "It's ready",
+        "Line one\nLine two",
+        "Receipt\nTotal: 12"
+      ],
+      "mistakes": [
+        "Closing the string early by using the same quote inside it without a backslash."
+      ],
+      "challenge": "Rewrite the first line with single quotes so no backslashes are needed.",
+      "concepts": [
+        "escape sequences",
+        "multi-line strings"
+      ],
+      "difficulty": "beginner",
+      "feature": "escape sequences",
+      "appType": "receipt",
+      "id": "ex-007-03",
+      "files": {
+        "js": "examples/ex-007-03-escapes-and-lines.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "When + joins instead of adds",
+      "explanation": "If either side of + is a string, JavaScript joins text. This is the source of many \"123\" bugs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "5",
+        "23",
+        "Total: 23",
+        "Total: 5",
+        "Total: 5"
+      ],
+      "mistakes": [
+        "Adding numbers inside a + chain that already started with a string."
+      ],
+      "challenge": "Predict what `1 + 2 + \"3\"` prints, then run it.",
+      "concepts": [
+        "concatenation",
+        "type coercion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "concatenation",
+      "appType": "console program",
+      "id": "ex-007-04",
+      "files": {
+        "js": "examples/ex-007-04-numbers-and-strings.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-007-a",
+    "exercise-007-b",
+    "exercise-007-c"
+  ]
+}

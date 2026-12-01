@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-032-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints euros",
+      "kind": "output",
+      "expect": [
+        "\u20ac9.00, \u20ac40.95, \u20ac2.70"
+      ]
+    },
+    {
+      "name": "usd unchanged",
+      "kind": "value",
+      "expr": "usd",
+      "expect": [
+        10,
+        45.5,
+        3
+      ]
+    },
+    {
+      "name": "Uses map",
+      "kind": "check",
+      "code": "return /\\.map\\(/.test(__jspa.source)",
+      "expectText": "map"
+    }
+  ]
+}

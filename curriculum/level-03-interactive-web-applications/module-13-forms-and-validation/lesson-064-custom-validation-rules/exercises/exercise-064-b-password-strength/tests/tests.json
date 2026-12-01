@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-064-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints each result",
+      "kind": "output",
+      "expect": [
+        "At least 10 characters",
+        "Add a number",
+        "Add a capital letter",
+        "OK"
+      ]
+    },
+    {
+      "name": "Returns empty string when valid",
+      "kind": "value",
+      "expr": "checkPassword(\"Abcdefghi9\")",
+      "expect": ""
+    }
+  ]
+}

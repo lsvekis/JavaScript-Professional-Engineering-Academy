@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Search box",
+  "objective": "Filter by text, ignoring case.",
+  "instructions": [
+    "Create `results` with filter, using toLowerCase and includes.",
+    "Print `Emma, Middlemarch, Moby Dick`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "query \"m\"",
+  "expectedOutput": "Emma, Middlemarch, Moby Dick",
+  "hints": [
+    "Lower-case both the title and the query.",
+    "includes returns true or false: ideal for a predicate.",
+    "books.filter((b) => b.toLowerCase().includes(query.toLowerCase()))"
+  ],
+  "id": "exercise-033-b",
+  "dir": "exercises/exercise-033-b-search-box"
+}

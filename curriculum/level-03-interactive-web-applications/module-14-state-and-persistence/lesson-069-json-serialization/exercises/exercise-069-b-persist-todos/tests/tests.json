@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-069-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 0 then 2 true",
+      "kind": "output",
+      "expect": [
+        "0",
+        "2 true"
+      ]
+    },
+    {
+      "name": "Loaded data is a copy",
+      "kind": "value",
+      "expr": "(() => { const a = loadTodos(); a.push(1); return loadTodos().length; })()",
+      "expect": 2
+    }
+  ]
+}

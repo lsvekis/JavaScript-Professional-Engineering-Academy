@@ -1,0 +1,20 @@
+{
+  "type": "B",
+  "title": "Render the team",
+  "objective": "Create one element per array item.",
+  "env": "dom",
+  "html": "<ul id=\"team\"></ul>\n",
+  "instructions": [
+    "Add an `li` for each name, in order, using createElement and textContent (not innerHTML).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three names",
+  "expectedOutput": "#team has Ada, Grace, Linus",
+  "hints": [
+    "Loop over names.",
+    "Create, set textContent, append.",
+    "for (const n of names) { const li = document.createElement(\"li\"); li.textContent = n; team.append(li); }"
+  ],
+  "id": "exercise-054-b",
+  "dir": "exercises/exercise-054-b-render-names"
+}

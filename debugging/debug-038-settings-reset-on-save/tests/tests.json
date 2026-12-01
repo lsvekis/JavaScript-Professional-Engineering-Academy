@@ -1,0 +1,22 @@
+{
+  "investigation": "debug-038",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Alerts kept",
+      "kind": "output",
+      "expect": [
+        "dark true"
+      ]
+    },
+    {
+      "name": "prefs complete",
+      "kind": "value",
+      "expr": "settings.prefs",
+      "expect": {
+        "theme": "dark",
+        "alerts": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-017-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Unlocks on attempt 3",
+      "kind": "output",
+      "expect": [
+        "Unlocked after 3 attempts"
+      ]
+    },
+    {
+      "name": "unlocked is true",
+      "kind": "value",
+      "expr": "unlocked",
+      "expect": true
+    },
+    {
+      "name": "Uses the guard",
+      "kind": "check",
+      "code": "return /MAX_ATTEMPTS/.test(__jspa.source.split('const MAX_ATTEMPTS')[1] || '')",
+      "expectText": "the loop condition uses MAX_ATTEMPTS"
+    }
+  ]
+}

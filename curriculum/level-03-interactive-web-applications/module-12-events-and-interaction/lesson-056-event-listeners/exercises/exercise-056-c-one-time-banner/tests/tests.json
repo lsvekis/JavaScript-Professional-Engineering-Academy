@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-056-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Logs once after two clicks",
+      "kind": "output",
+      "expect": [
+        "Banner closed"
+      ]
+    },
+    {
+      "name": "The banner is gone",
+      "kind": "value",
+      "expr": "document.querySelector(\"#banner\")",
+      "expect": null
+    }
+  ]
+}

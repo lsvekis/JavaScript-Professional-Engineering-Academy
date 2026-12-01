@@ -1,0 +1,334 @@
+{
+  "number": 12,
+  "openingQuestion": "Free shipping applies to members OR orders over $50, but only AND when the item is in stock. How do programs combine conditions like these?",
+  "objective": "Combine conditions with &&, || and !, predict short-circuit evaluation, and use logical operators to choose values.",
+  "prerequisites": [
+    "lesson-011"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "logic",
+    "logical-operators"
+  ],
+  "starter": {
+    "code": "const isMember = false;\nconst total = 62;\nconst inStock = true;\nconst freeShipping = (isMember || total > 50) && inStock;\nconsole.log(freeShipping);\n",
+    "note": "Parentheses make the rule read like the sentence: (member OR over 50) AND in stock."
+  },
+  "beginner": [
+    "`&&` (AND) is true only when both sides are true. `||` (OR) is true when at least one side is true. `!` (NOT) flips true and false.",
+    "Combine comparisons to express real rules: `age >= 18 && hasTicket`, `isAdmin || isOwner`, `!isBanned`.",
+    "`&&` is evaluated before `||`, just as * comes before +. Add parentheses whenever you mix them so the rule is obvious to readers.",
+    "JavaScript stops as soon as it knows the answer (**short-circuit**). With `false && anything`, the right side never runs; with `true || anything`, it never runs either."
+  ],
+  "professional": [
+    "`&&` and `||` return one of their operands, not necessarily a boolean: `a || b` returns a if a is truthy, otherwise b; `a && b` returns a if a is falsy, otherwise b. This is why `name || \"Guest\"` works as a default.",
+    "Short-circuiting enables guards such as `user && user.name`, though optional chaining (`user?.name`) is now clearer. `??` differs from `||` by only treating null and undefined as missing; mixing `??` with `&&`/`||` requires parentheses.",
+    "De Morgan's laws help simplify conditions: `!(a && b)` equals `!a || !b`, and `!(a || b)` equals `!a && !b`.",
+    "Logical assignment operators (`||=`, `&&=`, `??=`) assign only when the short-circuit condition allows it."
+  ],
+  "definitions": [
+    {
+      "term": "Logical AND (&&)",
+      "definition": "True when both conditions are true."
+    },
+    {
+      "term": "Logical OR (||)",
+      "definition": "True when at least one condition is true."
+    },
+    {
+      "term": "Logical NOT (!)",
+      "definition": "Turns true into false and false into true."
+    },
+    {
+      "term": "Short-circuit evaluation",
+      "definition": "Stopping a logical expression as soon as its result is known."
+    },
+    {
+      "term": "Truth table",
+      "definition": "A table listing the result of a logical operator for every combination of inputs."
+    }
+  ],
+  "visual": {
+    "object": "object-008",
+    "title": "Logical operator explorer",
+    "caption": "Choose two values and see what &&, ||, ?? and ! return, and which side was used."
+  },
+  "prediction": {
+    "code": "const a = true, b = false;\nconsole.log(a && b);\nconsole.log(a || b);\nconsole.log(!a || b);\nconsole.log(\"\" || \"none\");\n",
+    "question": "What four lines are printed?",
+    "options": [
+      "false, true, false, none",
+      "false, true, true, none",
+      "true, true, false, \"\"",
+      "false, false, false, none"
+    ],
+    "answer": 0,
+    "explanation": "AND needs both; OR needs one; !a is false and b is false; \"\" is falsy so || returns \"none\"."
+  },
+  "debugging": "debug-012",
+  "scenario": {
+    "title": "Shipping eligibility",
+    "text": "Shipping rules combine membership, totals, stock and destination. Teams write such rules with explicit parentheses and test every combination, because one misplaced || can give free shipping to everyone.",
+    "code": "const ok = (true || false) && false;\nconsole.log(ok);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-012-1",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Both sides must be true for &&.",
+        "Correct."
+      ],
+      "code": "console.log(true && false);"
+    },
+    {
+      "id": "q-012-2",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "false"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: && runs first, giving false, then true || false.",
+        "Remember && binds tighter."
+      ],
+      "code": "console.log(true || true && false);"
+    },
+    {
+      "id": "q-012-3",
+      "typeLabel": "Concept",
+      "question": "When does the right side of `a && b` NOT run?",
+      "options": [
+        "When a is truthy",
+        "When a is falsy",
+        "Always runs",
+        "Never runs"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Then b decides the result, so it runs.",
+        "Correct: the result is already known.",
+        "Short-circuit skips it sometimes.",
+        "It runs when a is truthy."
+      ]
+    },
+    {
+      "id": "q-012-4",
+      "typeLabel": "Predict the output",
+      "question": "What does this print?",
+      "options": [
+        "true",
+        "Guest",
+        "\"\"",
+        "false"
+      ],
+      "answer": 1,
+      "explanations": [
+        "|| returns an operand, not always a boolean.",
+        "Correct.",
+        "\"\" is falsy, so || moves on.",
+        "Not a boolean here."
+      ],
+      "code": "console.log(\"\" || \"Guest\");"
+    },
+    {
+      "id": "q-012-5",
+      "typeLabel": "Identify the bug",
+      "question": "Everyone gets free shipping. Why?",
+      "options": [
+        "&& should be ||",
+        "Missing parentheses make it isMember || (total > 50 && inStock)... and isMember is true",
+        "total must be a string",
+        "inStock is undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The operators are right; the grouping is not.",
+        "Correct: group the OR.",
+        "Types are fine.",
+        "inStock is defined."
+      ],
+      "code": "const isMember = true, total = 10, inStock = false;\nconst free = isMember || total > 50 && inStock;"
+    },
+    {
+      "id": "q-012-6",
+      "typeLabel": "Concept",
+      "question": "Which is equivalent to `!(a || b)`?",
+      "options": [
+        "!a || !b",
+        "!a && !b",
+        "a && b",
+        "!a && b"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is !(a && b).",
+        "Correct: De Morgan's law.",
+        "Not equivalent.",
+        "Not equivalent."
+      ]
+    }
+  ],
+  "summary": [
+    "&& needs both, || needs one, ! flips.",
+    "&& binds tighter than ||; use parentheses for mixed rules.",
+    "Evaluation short-circuits once the result is known.",
+    "|| and && return an operand, which makes || useful for defaults (?? when 0 is valid)."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-013",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Logical operators with stories",
+      "prompt": "Context: I am learning &&, || and !.\nTask: Explain each with a real-world rule from shopping or travel.\nConstraints: Beginner level; include a truth table.\nExpected behaviour: I can translate a sentence into a logical expression.\nTesting: Give me three sentences to translate."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Short-circuit puzzles",
+      "prompt": "Context: I know short-circuit evaluation.\nTask: Give me six expressions with console.log calls on both sides and ask what prints.\nConstraints: Wait for answers.\nExpected behaviour: Each has an exact output.\nTesting: Explain the order of evaluation."
+    },
+    {
+      "category": "Debugging",
+      "title": "Rule too generous",
+      "prompt": "Context: My discount rule gives discounts on weekends too.\nTask: Help me find the grouping problem.\nConstraints: Ask me to print each part of the condition.\nExpected behaviour: I fix it myself.\nTesting: Suggest all combinations to test."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Rules to code",
+      "prompt": "Context: I finished the library rules exercise.\nTask: Create two exercises that turn policies into logical expressions.\nConstraints: Exact expected output for given inputs.\nExpected behaviour: Each uses &&, || and !.\nTesting: Include expected output."
+    },
+    {
+      "category": "Code review",
+      "title": "Condition readability",
+      "prompt": "Context: I have a long condition with five parts.\nTask: Suggest how to split it into named booleans.\nConstraints: Keep behaviour identical.\nExpected behaviour: Each part has a clear name.\nTesting: Provide test cases proving it still behaves the same."
+    }
+  ],
+  "id": "lesson-012",
+  "title": "Logical operators",
+  "slug": "lesson-012-logical-operators",
+  "module": "M03",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A truth table",
+      "explanation": "Every combination of two booleans with && and ||.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false false",
+        "true false true",
+        "false true"
+      ],
+      "mistakes": [
+        "Thinking || means \"exactly one\". It is true when both are true too."
+      ],
+      "challenge": "Add the line `console.log(!(true && false))` and predict it.",
+      "concepts": [
+        "&&",
+        "||",
+        "!"
+      ],
+      "difficulty": "beginner",
+      "feature": "logical operators",
+      "appType": "console program",
+      "id": "ex-012-01",
+      "files": {
+        "js": "examples/ex-012-01-truth-table.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Combining real rules",
+      "explanation": "Parentheses make mixed && and || rules match the sentence.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "false",
+        "true"
+      ],
+      "mistakes": [
+        "Omitting parentheses: a || b && c is a || (b && c)."
+      ],
+      "challenge": "Change total to 55 and predict both lines.",
+      "concepts": [
+        "conditions",
+        "precedence"
+      ],
+      "difficulty": "beginner",
+      "feature": "conditions",
+      "appType": "shopping",
+      "id": "ex-012-02",
+      "files": {
+        "js": "examples/ex-012-02-shipping-rule.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Short-circuit evaluation",
+      "explanation": "The right side runs only when needed. Here the log inside the function shows when it is called.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "checking A",
+        "false",
+        "checking C",
+        "true"
+      ],
+      "mistakes": [
+        "Putting important work on the right side of && and expecting it to always run."
+      ],
+      "challenge": "Swap the two calls on the first line and predict the output.",
+      "concepts": [
+        "short-circuit"
+      ],
+      "difficulty": "intermediate",
+      "feature": "short-circuit",
+      "appType": "console program",
+      "id": "ex-012-03",
+      "files": {
+        "js": "examples/ex-012-03-short-circuit.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "&& and || return a value",
+      "explanation": "|| returns the first truthy operand; && returns the first falsy one (or the last).",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Guest",
+        "Ada",
+        "0",
+        "five",
+        "default"
+      ],
+      "mistakes": [
+        "Expecting || to always return true or false."
+      ],
+      "challenge": "What does `0 || null || \"x\"` print?",
+      "concepts": [
+        "operands",
+        "defaults"
+      ],
+      "difficulty": "intermediate",
+      "feature": "defaults",
+      "appType": "user profile",
+      "id": "ex-012-04",
+      "files": {
+        "js": "examples/ex-012-04-operands-returned.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-012-a",
+    "exercise-012-b",
+    "exercise-012-c"
+  ]
+}

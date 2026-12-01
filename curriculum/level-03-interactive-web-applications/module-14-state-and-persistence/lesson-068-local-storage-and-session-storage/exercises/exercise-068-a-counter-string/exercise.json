@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The counter shows 11",
+  "objective": "Convert stored strings.",
+  "env": "dom",
+  "html": "<p id=\"n\"></p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "2",
+      "11",
+      "NaN",
+      "null"
+    ],
+    "answer": 1,
+    "explanation": "getItem returns the string \"1\", so + 1 joins strings."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Convert the stored value so the count becomes 2.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "stored \"1\"",
+  "expectedOutput": "2",
+  "hints": [
+    "getItem always returns a string or null.",
+    "Number(...)",
+    "let count = Number(localStorage.getItem(\"count\"));"
+  ],
+  "id": "exercise-068-a",
+  "dir": "exercises/exercise-068-a-counter-string"
+}

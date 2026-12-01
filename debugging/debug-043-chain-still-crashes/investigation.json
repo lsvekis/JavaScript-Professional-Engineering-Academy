@@ -1,0 +1,27 @@
+{
+  "id": "debug-043",
+  "slug": "chain-still-crashes",
+  "lesson": "lesson-043",
+  "level": 2,
+  "category": "Optional chaining",
+  "title": "Optional chaining in the wrong place",
+  "problem": "The team added ?. to stop a crash for guests, but the receipt still throws a TypeError for guest orders.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error message.",
+    "Work out which value is undefined and where the ?. sits."
+  ],
+  "expected": "Receipt for Guest",
+  "actual": "TypeError: Cannot read properties of undefined (reading 'name')",
+  "hints": [
+    "Is order missing, or is order.customer missing?",
+    "?. protects only the access directly after it.",
+    "Move ?. to after customer."
+  ],
+  "rootCause": "The ?. guarded order, which exists. The missing value was order.customer, and reading .name from it still threw.",
+  "prevention": [
+    "Put ?. directly after the value that may be missing.",
+    "Read the error message: it names the property being read.",
+    "Do not add ?. to values that must exist."
+  ]
+}

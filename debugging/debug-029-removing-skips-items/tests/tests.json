@@ -1,0 +1,22 @@
+{
+  "investigation": "debug-029",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only active coupons",
+      "kind": "output",
+      "expect": [
+        "Active: SAVE5, FREESHIP"
+      ]
+    },
+    {
+      "name": "active is correct",
+      "kind": "value",
+      "expr": "active",
+      "expect": [
+        "SAVE5",
+        "FREESHIP"
+      ]
+    }
+  ]
+}

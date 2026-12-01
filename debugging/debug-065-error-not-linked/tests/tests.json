@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-065",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The message is linked",
+      "kind": "output",
+      "expect": [
+        "phone-msg true Use digits only"
+      ]
+    },
+    {
+      "name": "Clearing removes aria-invalid",
+      "kind": "value",
+      "expr": "(report(phone, \"\"), phone.hasAttribute(\"aria-invalid\"))",
+      "expect": false
+    }
+  ]
+}

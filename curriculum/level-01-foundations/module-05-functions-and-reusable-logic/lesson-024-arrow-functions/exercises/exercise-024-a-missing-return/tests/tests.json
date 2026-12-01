@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-024-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 40",
+      "kind": "output",
+      "expect": [
+        "40"
+      ]
+    },
+    {
+      "name": "Returns a value",
+      "kind": "value",
+      "expr": "discounted(100)",
+      "expect": 80
+    }
+  ]
+}

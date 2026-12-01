@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-011-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Correct: true",
+      "kind": "output",
+      "expect": [
+        "Correct: true"
+      ]
+    },
+    {
+      "name": "Still uses ===",
+      "kind": "check",
+      "code": "return /===/.test(__jspa.source) && !/[^=!]==[^=]/.test(__jspa.source)",
+      "expectText": "=== and no =="
+    }
+  ]
+}

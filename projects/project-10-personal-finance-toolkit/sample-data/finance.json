@@ -1,0 +1,24 @@
+[
+  {
+    "calculator": "savings",
+    "amount": 5000,
+    "rate": 4,
+    "years": 10,
+    "result": 7454.16
+  },
+  {
+    "calculator": "loan",
+    "amount": 20000,
+    "rate": 6,
+    "months": 60,
+    "payment": 386.66,
+    "interest": 3199.6
+  },
+  {
+    "calculator": "payoff",
+    "balance": 3000,
+    "rate": 19.99,
+    "payment": 150,
+    "months": 25
+  }
+]

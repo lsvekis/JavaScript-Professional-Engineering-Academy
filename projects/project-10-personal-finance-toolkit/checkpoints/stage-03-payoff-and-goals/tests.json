@@ -1,0 +1,81 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Simple interest",
+      "kind": "value",
+      "expr": "simpleInterest(5000, 4, 10)",
+      "expect": 2000
+    },
+    {
+      "name": "Compound interest, monthly",
+      "kind": "value",
+      "expr": "compoundBalance(5000, 4, 10, 12)",
+      "expect": 7454.16
+    },
+    {
+      "name": "Compound interest, yearly",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 10, 2, 1)",
+      "expect": 1210
+    },
+    {
+      "name": "Zero years leaves the principal",
+      "kind": "value",
+      "expr": "compoundBalance(1000, 5, 0, 12)",
+      "expect": 1000,
+      "hidden": true
+    },
+    {
+      "name": "Monthly payment",
+      "kind": "value",
+      "expr": "monthlyPayment(20000, 6, 60)",
+      "expect": 386.66
+    },
+    {
+      "name": "A 0% loan divides evenly",
+      "kind": "value",
+      "expr": "monthlyPayment(1200, 0, 12)",
+      "expect": 100
+    },
+    {
+      "name": "Total interest",
+      "kind": "value",
+      "expr": "totalInterest(386.66, 60, 20000)",
+      "expect": 3199.6
+    },
+    {
+      "name": "Months to pay off a card balance",
+      "kind": "value",
+      "expr": "monthsToPayOff(3000, 19.99, 150)",
+      "expect": 25
+    },
+    {
+      "name": "A payment that does not cover the interest never finishes",
+      "kind": "value",
+      "expr": "[monthsToPayOff(3000, 19.99, 40), monthsToPayOff(3000, 19.99, 0)]",
+      "expect": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "name": "A 0% balance",
+      "kind": "value",
+      "expr": "monthsToPayOff(1000, 0, 250)",
+      "expect": 4
+    },
+    {
+      "name": "Months to save with interest",
+      "kind": "value",
+      "expr": "[monthsToSave(1000, 250, 0), monthsToSave(1000, 0, 5), monthsToSave(6000, 500, 6)]",
+      "expect": [
+        4,
+        -1,
+        12
+      ]
+    }
+  ]
+}

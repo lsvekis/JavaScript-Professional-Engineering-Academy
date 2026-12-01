@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-019",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Correct totals",
+      "kind": "output",
+      "expect": [
+        "Store 1: 10",
+        "Store 2: 6"
+      ]
+    }
+  ]
+}

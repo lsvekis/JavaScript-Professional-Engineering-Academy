@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-002",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the correct total",
+      "kind": "output",
+      "expect": [
+        "Order total: 65"
+      ]
+    },
+    {
+      "name": "total is a number",
+      "kind": "value",
+      "expr": "typeof total",
+      "expect": "number"
+    }
+  ]
+}

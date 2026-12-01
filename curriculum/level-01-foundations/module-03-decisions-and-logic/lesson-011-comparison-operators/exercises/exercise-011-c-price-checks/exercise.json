@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Price rule checks",
+  "objective": "Express business rules as comparisons.",
+  "instructions": [
+    "Create three booleans: `withinBudget` (price at most budget), `meetsMinimum` (price at least minimumOrder) and `isRoundAmount` (price divisible by 10, using %).",
+    "Print `true true true` with one console.log.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "price 120, budget 150, minimum 25",
+  "expectedOutput": "true true true",
+  "hints": [
+    "At most is <=, at least is >=.",
+    "A number is divisible by 10 when the remainder is 0.",
+    "const isRoundAmount = price % 10 === 0;"
+  ],
+  "id": "exercise-011-c",
+  "dir": "exercises/exercise-011-c-price-checks"
+}

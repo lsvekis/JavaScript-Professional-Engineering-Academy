@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "A disclosure widget",
+  "objective": "Keep state, visuals and ARIA in sync.",
+  "env": "dom",
+  "html": "<button id=\"more\" type=\"button\" aria-expanded=\"false\" aria-controls=\"details\">Show details</button>\n<div id=\"details\" hidden>Batteries included.</div>\n",
+  "instructions": [
+    "Complete `render()` so that `details.hidden`, `aria-expanded` and the button text follow `open`.",
+    "The text is `Hide details` when open and `Show details` when closed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one click",
+  "expectedOutput": "false true Hide details",
+  "hints": [
+    "details.hidden = !open",
+    "setAttribute needs a string: String(open)",
+    "button.textContent = open ? \"Hide details\" : \"Show details\";"
+  ],
+  "id": "exercise-060-b",
+  "dir": "exercises/exercise-060-b-disclosure"
+}

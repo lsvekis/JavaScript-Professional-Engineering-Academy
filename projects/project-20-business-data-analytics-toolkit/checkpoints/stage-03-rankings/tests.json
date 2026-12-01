@@ -1,0 +1,109 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [],
+  "logicTests": [
+    {
+      "name": "Order totals",
+      "kind": "value",
+      "expr": "ORDERS.map(orderTotal)",
+      "expect": [
+        140,
+        70,
+        144,
+        120,
+        85,
+        105,
+        136,
+        25
+      ]
+    },
+    {
+      "name": "Join with customers",
+      "kind": "value",
+      "expr": "(() => { const e = enrichOrders(ORDERS, CUSTOMERS); return [e[0].customer, e[0].country, e[0].total, e[7].customer, e[7].country]; })()",
+      "expect": [
+        "Aurora Cafe",
+        "CA",
+        140,
+        "Unknown",
+        "?"
+      ]
+    },
+    {
+      "name": "Joining does not change the orders",
+      "kind": "value",
+      "expr": "(enrichOrders(ORDERS, CUSTOMERS), 'total' in ORDERS[0])",
+      "expect": false,
+      "hidden": true
+    },
+    {
+      "name": "Revenue by month",
+      "kind": "value",
+      "expr": "revenueBy(enrichOrders(ORDERS, CUSTOMERS), (o) => o.date.slice(0, 7))",
+      "expect": {
+        "2026-07": 210,
+        "2026-08": 349,
+        "2026-09": 266
+      }
+    },
+    {
+      "name": "Revenue by country",
+      "kind": "value",
+      "expr": "revenueBy(enrichOrders(ORDERS, CUSTOMERS), (o) => o.country)",
+      "expect": {
+        "CA": 540,
+        "US": 175,
+        "UK": 85,
+        "?": 25
+      }
+    },
+    {
+      "name": "Average order value",
+      "kind": "value",
+      "expr": "[averageOrderValue(enrichOrders(ORDERS, CUSTOMERS)), averageOrderValue([])]",
+      "expect": [
+        103.13,
+        0
+      ]
+    },
+    {
+      "name": "Customer ranking",
+      "kind": "value",
+      "expr": "customerStats(enrichOrders(ORDERS, CUSTOMERS)).slice(0, 2)",
+      "expect": [
+        {
+          "customer": "Aurora Cafe",
+          "orders": 3,
+          "revenue": 420
+        },
+        {
+          "customer": "Birch Books",
+          "orders": 2,
+          "revenue": 175
+        }
+      ]
+    },
+    {
+      "name": "Product ranking",
+      "kind": "value",
+      "expr": "topProducts(ORDERS).map((p) => p.sku + ' ' + p.revenue)",
+      "expect": [
+        "BEAN 360",
+        "PAPER 210",
+        "TOWEL 120",
+        "INK 75",
+        "CUP 60"
+      ]
+    },
+    {
+      "name": "Repeat-customer rate",
+      "kind": "value",
+      "expr": "[repeatRate(ORDERS), repeatRate([])]",
+      "expect": [
+        40,
+        0
+      ]
+    }
+  ]
+}

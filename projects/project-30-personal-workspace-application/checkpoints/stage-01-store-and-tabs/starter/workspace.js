@@ -1,0 +1,78 @@
+// workspace.js · workspace state and a tiny store. Pure functions plus createStore, which keeps the state in a closure and tells subscribers about changes.
+
+const TABS = ["notes", "tasks", "links"];
+const LABELS = { notes: "Notes", tasks: "Tasks", links: "Links" };
+// Fictional sample workspace. nextId gives every item a unique id across all three lists.
+const SAMPLE_STATE = {
+  tab: "notes",
+  nextId: 6,
+  notes: [{ id: 1, text: "Ideas for the newsletter" }, { id: 2, text: "Gift list: books, tea" }],
+  tasks: [{ id: 3, text: "Renew library card", done: false }, { id: 4, text: "Back up photos", done: true }],
+  links: [{ id: 5, text: "https://developer.mozilla.org" }],
+};
+
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+
+// A tiny store: one state object, change notifications.
+function createStore(initial) {
+  // TODO (stage 1): keep state in a closure and a Set of listeners; setState ignores the same object, otherwise stores it and calls every listener; subscribe returns a function that removes the listener
+  return { getState: () => initial, setState() {}, subscribe() { return () => {}; } };
+}
+
+// Selects a tab.
+function selectTab(state, tab) {
+  // TODO (stage 1): a copy with tab set, or the same state when the tab is not in TABS or already selected
+  return state;
+}
+
+// The tab a key press leads to.
+function nextTab(tab, key) {
+  // TODO (stage 1): ArrowRight / ArrowLeft move and wrap around, Home is the first tab, End the last; any other key keeps the tab
+  return tab;
+}
+
+// Adds a note, task or link. Returns { state, error }.
+function addItem(state, kind, text) {
+  // TODO (stage 2): trim; empty → error 'Enter some text.'; a link not starting with https:// → error; otherwise { state: new state with the item (id nextId) and nextId + 1, error: null }. On error return the same state
+  return { state, error: "Not written yet." };
+}
+
+// Removes an item from one list.
+function removeItem(state, kind, id) {
+  // TODO (stage 2): a copy of state without that item
+  return state;
+}
+
+// Ticks or unticks a task.
+function toggleTask(state, id) {
+  // TODO (stage 2): a copy of state where that task's done is flipped
+  return state;
+}
+
+// The status line.
+function summary(state) {
+  // TODO (stage 2): 'n notes, n open tasks, n links' using plural()
+  return "";
+}
+
+// Searches all three lists.
+function search(state, query) {
+  // TODO (stage 3): empty query → []; otherwise every item in TABS order whose text includes the query, ignoring capitals, as { kind, id, text }
+  return [];
+}
+
+// The workspace as a JSON backup.
+function exportData(state) {
+  // TODO (stage 4): JSON.stringify({ version: 1, notes, tasks, links }, null, 2)
+  return "";
+}
+
+// Reads a JSON backup. Returns { ok: true, data } or { ok: false, error }.
+function importData(text) {
+  // TODO (stage 4): parse in try/catch (error: not valid JSON); require version 1 and three arrays (error: not a workspace export); return { ok: true, data } where data is a full state with tab 'notes' and nextId = highest id + 1
+  return { ok: false, error: "Not written yet." };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { TABS, LABELS, SAMPLE_STATE, plural, createStore, selectTab, nextTab, addItem, removeItem, toggleTask, summary, search, exportData, importData };
+}

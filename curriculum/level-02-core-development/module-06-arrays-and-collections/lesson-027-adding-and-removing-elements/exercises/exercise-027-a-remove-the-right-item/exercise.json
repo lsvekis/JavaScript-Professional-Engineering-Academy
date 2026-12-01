@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Remove the right item",
+  "objective": "Use splice with an index and a count.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "[\"Intro\", \"Sunrise\", \"Outro\"]",
+      "[\"Intro\", \"Sunrise\"]",
+      "[\"Drive\", \"Outro\"]",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "splice(2) with no count removes everything from index 2 to the end."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the call so only \"Drive\" is removed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four songs",
+  "expectedOutput": "[\"Intro\", \"Sunrise\", \"Outro\"]",
+  "hints": [
+    "The second argument of splice is how many to remove.",
+    "Without it, splice removes to the end.",
+    "playlist.splice(2, 1);"
+  ],
+  "id": "exercise-027-a",
+  "dir": "exercises/exercise-027-a-remove-the-right-item"
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-064",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints valid: true",
+      "kind": "output",
+      "expect": [
+        "valid: true"
+      ]
+    },
+    {
+      "name": "A new mismatch is caught",
+      "kind": "value",
+      "expr": "(pw.value = \"oak\", pw.dispatchEvent(new Event(\"input\")), form.checkValidity())",
+      "expect": false
+    }
+  ]
+}

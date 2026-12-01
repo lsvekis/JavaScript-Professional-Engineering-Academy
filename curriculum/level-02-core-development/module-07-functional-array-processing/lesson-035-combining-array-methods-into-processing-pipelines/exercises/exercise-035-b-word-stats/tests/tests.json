@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-035-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the words and count",
+      "kind": "output",
+      "expect": [
+        "QUICK BROWN JUMPS OVER LAZY",
+        "5"
+      ]
+    },
+    {
+      "name": "Uses filter and map",
+      "kind": "check",
+      "code": "return /\\.filter\\(/.test(__jspa.source) && /\\.map\\(/.test(__jspa.source)",
+      "expectText": "filter and map"
+    }
+  ]
+}

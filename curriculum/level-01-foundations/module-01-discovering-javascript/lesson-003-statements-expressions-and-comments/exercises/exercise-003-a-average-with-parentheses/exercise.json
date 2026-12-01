@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Fix the average with parentheses",
+  "objective": "Use parentheses to change the order of evaluation.",
+  "prediction": {
+    "question": "What will this print?",
+    "options": [
+      "Average: 85",
+      "Average: 125",
+      "Average: 170",
+      "Average: 42.5"
+    ],
+    "answer": 1,
+    "explanation": "Division happens first: 90 / 2 is 45, then 80 + 45 is 125."
+  },
+  "instructions": [
+    "Predict, then press **Run Code**.",
+    "Add parentheses so the program prints the true average of 80 and 90: `Average: 85`.",
+    "Keep the numbers 80, 90 and 2 in the calculation.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Scores 80 and 90",
+  "expectedOutput": "Average: 85",
+  "hints": [
+    "The average adds the scores first, then divides by how many there are.",
+    "Wrap the addition in parentheses so it happens before the division.",
+    "const average = (80 + ...) / 2;"
+  ],
+  "id": "exercise-003-a",
+  "dir": "exercises/exercise-003-a-average-with-parentheses"
+}

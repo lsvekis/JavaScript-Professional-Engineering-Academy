@@ -1,0 +1,330 @@
+{
+  "number": 23,
+  "openingQuestion": "A function prints a total, but the checkout needs that total to add shipping. How does a function hand a value back?",
+  "objective": "Return values from functions, use the result in expressions, explain that return ends the function, and choose between printing and returning.",
+  "prerequisites": [
+    "lesson-022"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "functions",
+    "return-values"
+  ],
+  "starter": {
+    "code": "function addTax(amount) {\n  return amount * 1.2;\n}\nconst withTax = addTax(50);\nconsole.log(withTax + 5);\n",
+    "note": "return sends a value back to the place the function was called. The call addTax(50) becomes 60."
+  },
+  "beginner": [
+    "`return value;` sends a value back to the caller. The call expression, such as `addTax(50)`, is replaced by that value, so you can store it, print it or use it in a calculation.",
+    "`return` also stops the function. Lines after a `return` in the same path never run.",
+    "A function without `return` (or with `return;` alone) gives back `undefined`.",
+    "Printing and returning are different. `console.log` shows a value to a person; `return` gives a value to the program. Reusable calculation functions should return, and let the caller decide whether to print."
+  ],
+  "professional": [
+    "Pure functions return a result based only on their inputs and have no side effects. They are easy to test, cache and reason about; push printing and DOM updates to the edges of the program.",
+    "Early returns (guard clauses) handle invalid input first and keep the main path unindented: `if (!items.length) return 0;`.",
+    "Return one consistent type. A function that sometimes returns a number and sometimes a string forces every caller to check. Return an object for multiple values: `return { subtotal, tax, total };`.",
+    "Automatic semicolon insertion means `return` followed by a line break returns undefined. Keep the returned expression on the same line as return, or wrap it in parentheses that start on that line."
+  ],
+  "definitions": [
+    {
+      "term": "Return value",
+      "definition": "The value a function sends back to its caller."
+    },
+    {
+      "term": "return statement",
+      "definition": "Ends the function and gives back a value."
+    },
+    {
+      "term": "Side effect",
+      "definition": "A change outside the function, such as printing or modifying a global."
+    },
+    {
+      "term": "Pure function",
+      "definition": "A function whose result depends only on its inputs and that has no side effects."
+    },
+    {
+      "term": "Early return",
+      "definition": "Returning at the start of a function when input is invalid or a simple case applies."
+    }
+  ],
+  "visual": {
+    "object": "object-015",
+    "title": "Function call stack and return-value tracer",
+    "caption": "Watch each call push a frame, and each return replace the call with its value."
+  },
+  "prediction": {
+    "code": "function f(n) {\n  if (n > 5) return \"big\";\n  console.log(\"checking\");\n  return \"small\";\n}\nconsole.log(f(9));\nconsole.log(f(2));\n",
+    "question": "What lines are printed?",
+    "options": [
+      "big, checking, small",
+      "checking, big, checking, small",
+      "big, small",
+      "big, checking"
+    ],
+    "answer": 0,
+    "explanation": "f(9) returns early without logging; f(2) logs checking and returns small."
+  },
+  "debugging": "debug-023",
+  "scenario": {
+    "title": "Reusable price logic",
+    "text": "The same total function feeds the cart page, the receipt and the analytics report. Because it returns a number instead of printing, each part of the app can use the value its own way.",
+    "code": "function cartTotal(prices) {\n  let t = 0;\n  for (const p of prices) t += p;\n  return t;\n}\nconsole.log(`Pay $${cartTotal([3, 4])}`);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-023-1",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "5",
+        "undefined",
+        "NaN",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The function returns nothing.",
+        "Correct.",
+        "Nothing is added.",
+        "It runs fine."
+      ],
+      "code": "function f() { 2 + 3; }\nconsole.log(f());"
+    },
+    {
+      "id": "q-023-2",
+      "typeLabel": "Concept",
+      "question": "What happens to code after return in the same path?",
+      "options": [
+        "It runs last",
+        "It never runs",
+        "It runs first",
+        "It causes an error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "return stops the function.",
+        "Correct.",
+        "No.",
+        "It is just unreachable."
+      ]
+    },
+    {
+      "id": "q-023-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "8",
+        "16",
+        "4",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "double is applied twice.",
+        "Correct: double(8).",
+        "That is the input.",
+        "Both calls return."
+      ],
+      "code": "const double = function (n) { return n * 2; };\nconsole.log(double(double(4)));"
+    },
+    {
+      "id": "q-023-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this return undefined?",
+      "options": [
+        "return cannot return numbers",
+        "A line break after return",
+        "total is not defined",
+        "The function is not called"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It can.",
+        "Correct: automatic semicolon insertion ends the return.",
+        "It is defined.",
+        "It is called."
+      ],
+      "code": "function total() {\n  return\n    10 + 5;\n}"
+    },
+    {
+      "id": "q-023-5",
+      "typeLabel": "Concept",
+      "question": "Which is a pure function?",
+      "options": [
+        "One that prints a receipt",
+        "One that returns a + b and changes nothing else",
+        "One that edits a global",
+        "One that reads the clock"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Printing is a side effect.",
+        "Correct.",
+        "That is a side effect.",
+        "Its output changes over time."
+      ]
+    },
+    {
+      "id": "q-023-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A tax function will be used by several pages. What should it do?",
+      "options": [
+        "Print the tax",
+        "Return the tax",
+        "Store it in a global",
+        "Show an alert"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Callers cannot use a printed value.",
+        "Correct.",
+        "Hidden coupling.",
+        "Not reusable."
+      ]
+    }
+  ],
+  "summary": [
+    "return gives a value back to the caller and ends the function.",
+    "No return means undefined.",
+    "Print for people; return for programs.",
+    "Return objects for several values and use early returns for simple cases."
+  ],
+  "relatedProject": "project-01",
+  "next": "lesson-024",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Return values",
+      "prompt": "Context: I know parameters.\nTask: Explain return versus console.log with a checkout example.\nConstraints: Beginner level.\nExpected behaviour: I can say when to return.\nTesting: Give me three functions to convert."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Return drill",
+      "prompt": "Context: I understand return.\nTask: Give me six programs with early returns and missing returns and ask what is printed.\nConstraints: Wait for answers.\nExpected behaviour: Each has one answer.\nTesting: Explain with the call stack."
+    },
+    {
+      "category": "Debugging",
+      "title": "NaN totals",
+      "prompt": "Context: My total is NaN when I add two function results.\nTask: Help me find why with questions.\nConstraints: No direct answer.\nExpected behaviour: I fix it myself.\nTesting: Suggest a quick check of the return value."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Pure functions",
+      "prompt": "Context: I finished the invoice summary.\nTask: Create three pure-function exercises with exact tests.\nConstraints: Fictional data.\nExpected behaviour: Each returns a value or object.\nTesting: Include expected outputs."
+    },
+    {
+      "category": "Code review",
+      "title": "Side effects",
+      "prompt": "Context: My calculation functions print and update globals.\nTask: Show me how to make them pure.\nConstraints: Keep behaviour identical.\nExpected behaviour: Printing happens in one place.\nTesting: Explain the benefits."
+    }
+  ],
+  "id": "lesson-023",
+  "title": "Return values",
+  "slug": "lesson-023-return-values",
+  "module": "M05",
+  "level": 1,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Use the returned value",
+      "explanation": "The call becomes its return value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "12 9 21"
+      ],
+      "mistakes": [
+        "Printing inside the function, then getting undefined when using the call in a sum."
+      ],
+      "challenge": "Add a third line and a grand total.",
+      "concepts": [
+        "return"
+      ],
+      "difficulty": "beginner",
+      "feature": "return values",
+      "appType": "checkout",
+      "id": "ex-023-01",
+      "files": {
+        "js": "examples/ex-023-01-return-and-use.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Printing is not returning",
+      "explanation": "A function that only logs gives back undefined.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "8",
+        "undefined 8"
+      ],
+      "mistakes": [
+        "Expecting x to be 8 because 8 was printed."
+      ],
+      "challenge": "Use double(double(3)) and predict the result.",
+      "concepts": [
+        "return",
+        "side effect"
+      ],
+      "difficulty": "intermediate",
+      "feature": "print vs return",
+      "appType": "calculator",
+      "id": "ex-023-02",
+      "files": {
+        "js": "examples/ex-023-02-print-vs-return.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Early return",
+      "explanation": "return stops the function, so later lines do not run.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "0 4.99 9.99"
+      ],
+      "mistakes": [
+        "Adding else after each return, which is unnecessary."
+      ],
+      "challenge": "Add a rule: totals of 0 return 0.",
+      "concepts": [
+        "early return"
+      ],
+      "difficulty": "intermediate",
+      "feature": "guard clauses",
+      "appType": "shipping",
+      "id": "ex-023-03",
+      "files": {
+        "js": "examples/ex-023-03-early-return.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Returning several values",
+      "explanation": "An object groups related results into one return value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "40 2 42"
+      ],
+      "mistakes": [
+        "Writing two return statements and expecting both values."
+      ],
+      "challenge": "Add a shipping property to the returned object.",
+      "concepts": [
+        "objects",
+        "return"
+      ],
+      "difficulty": "intermediate",
+      "feature": "returning objects",
+      "appType": "invoice",
+      "id": "ex-023-04",
+      "files": {
+        "js": "examples/ex-023-04-return-object.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-023-a",
+    "exercise-023-b",
+    "exercise-023-c"
+  ]
+}

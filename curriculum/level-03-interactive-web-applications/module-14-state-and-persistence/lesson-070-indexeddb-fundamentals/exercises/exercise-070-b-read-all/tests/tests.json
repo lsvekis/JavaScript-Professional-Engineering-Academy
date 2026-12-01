@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-070-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the cities in key order",
+      "kind": "output",
+      "expect": [
+        "Accra, Lima, Oslo"
+      ]
+    },
+    {
+      "name": "Uses getAll",
+      "kind": "check",
+      "code": "return /getAll\\(/.test(__jspa.source)",
+      "expectText": "a getAll request"
+    }
+  ]
+}

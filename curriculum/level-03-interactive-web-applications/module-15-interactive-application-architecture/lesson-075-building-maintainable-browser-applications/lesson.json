@@ -1,0 +1,340 @@
+{
+  "number": 75,
+  "openingQuestion": "Your browser app works today. Will you, or a teammate, still understand and safely change it in six months?",
+  "objective": "Organise a complete browser application with configuration, a store, pure logic, components, persistence and error handling, and apply a maintainability checklist.",
+  "prerequisites": [
+    "lesson-074",
+    "lesson-071",
+    "lesson-072",
+    "lesson-073"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "architecture",
+    "maintainable-apps"
+  ],
+  "starter": {
+    "code": "const App = {\n  config: { storageKey: \"notes:v1\", pageSize: 5 },\n  logic: { count: (notes) => notes.length },\n  start(root) {\n    root.textContent = \"Notes app ready (\" + this.logic.count([]) + \" notes)\";\n  }\n};\nApp.start(document.querySelector(\"#app\"));\nconsole.log(document.querySelector(\"#app\").textContent);\n",
+    "html": "<div id=\"app\"></div>\n",
+    "note": "A maintainable app has a clear shape: configuration in one place, logic separate from views, and a single start-up function.",
+    "env": "dom"
+  },
+  "beginner": [
+    "Maintainable code is code that is easy to **read**, **change** and **check**. It matters more than clever code, because most time is spent changing existing programs.",
+    "Give the app a clear structure: **config** (constants), **state/store**, **logic** (pure rules), **components** (views), **persistence** (storage) and a **start** function that wires them together.",
+    "Use descriptive names, small functions with one job, and no \"magic numbers\": put values like the page size or storage key in config.",
+    "Handle failure: storage may be unavailable, saved data may be invalid, and user input may be odd. The app should keep working and tell the person what happened."
+  ],
+  "professional": [
+    "Make dependencies explicit: pass the store, storage and root element into the parts that need them. That keeps modules testable with fakes (a memory storage object, a detached element).",
+    "Version persisted data and migrate it on load. Validate everything that crosses a boundary: storage, URL parameters, network responses and form input.",
+    "Write quick checks for the logic layer now, and a real test runner later (Level 5 covers automated testing). Keep a short README describing structure, commands and decisions.",
+    "Consistency beats preference: one way to render, one way to name events, one place for configuration. Linters and formatters enforce this automatically in a team."
+  ],
+  "definitions": [
+    {
+      "term": "Maintainability",
+      "definition": "How easily code can be understood, changed and verified over time."
+    },
+    {
+      "term": "Configuration",
+      "definition": "Named constants and settings kept in one place instead of scattered literal values."
+    },
+    {
+      "term": "Dependency injection",
+      "definition": "Passing the things a function or module needs as parameters instead of reaching for globals."
+    },
+    {
+      "term": "Data migration",
+      "definition": "Converting saved data from an older format to the current one when it is loaded."
+    },
+    {
+      "term": "Magic number",
+      "definition": "An unexplained literal value in code whose meaning is not obvious from its context."
+    }
+  ],
+  "visual": {
+    "object": "object-055",
+    "title": "Responsive application preview",
+    "caption": "Run a small complete app at phone, tablet and desktop widths and inspect its layers: config, store, logic, components and storage."
+  },
+  "prediction": {
+    "code": "const config = Object.freeze({ pageSize: 10 });\ntry {\n  config.pageSize = 50;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(config.pageSize);\n",
+    "question": "What is printed (the code runs in strict mode)?",
+    "options": [
+      "50",
+      "TypeError, then 10",
+      "10 only",
+      "undefined"
+    ],
+    "answer": 1,
+    "explanation": "In strict mode, assigning to a frozen object's property throws a TypeError, and the value stays 10."
+  },
+  "debugging": "debug-075",
+  "scenario": {
+    "title": "Handing over a project",
+    "text": "A developer leaves a team. Because the app has a README, a config file, pure logic with checks, components that receive their dependencies, and versioned storage with migrations, the next developer ships a new feature in their first week instead of rewriting the app.",
+    "code": "const checklist = [\"README\", \"config\", \"pure logic + checks\", \"components\", \"injected deps\", \"versioned storage\", \"error handling\"];\nconsole.log(checklist.map((c, i) => i + 1 + \". \" + c).join(\"\\n\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-075-1",
+      "typeLabel": "Concept",
+      "question": "What does maintainability mean?",
+      "options": [
+        "Code runs fast",
+        "Code is easy to understand, change and verify over time",
+        "Code is short",
+        "Code uses many libraries"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the definition.",
+        "Correct.",
+        "Short can be cryptic.",
+        "Not related."
+      ]
+    },
+    {
+      "id": "q-075-2",
+      "typeLabel": "Concept",
+      "question": "Why pass storage into a module instead of using localStorage directly?",
+      "options": [
+        "localStorage is slow",
+        "It allows fakes in tests and other storage later",
+        "It is required",
+        "It saves memory"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the point.",
+        "Correct.",
+        "It is not required.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-075-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the app crash for people who used the old version?",
+      "options": [
+        "Saved data is in an old format and is not migrated",
+        "JSON.parse is broken",
+        "The key is too long",
+        "Storage is full"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: version and migrate.",
+        "It works.",
+        "Not a problem.",
+        "Not indicated."
+      ],
+      "code": "const notes = JSON.parse(localStorage.getItem(\"notes\"));\nnotes.items.forEach(render); // old versions saved a plain array"
+    },
+    {
+      "id": "q-075-4",
+      "typeLabel": "Concept",
+      "question": "What is a magic number?",
+      "options": [
+        "A random number",
+        "An unexplained literal value whose meaning is not obvious",
+        "A constant in CONFIG",
+        "A large number"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not about randomness.",
+        "Correct.",
+        "Named values are the fix.",
+        "Not about size."
+      ]
+    },
+    {
+      "id": "q-075-5",
+      "typeLabel": "Predict the output",
+      "question": "safely(fn, onError) wraps a function that throws TypeError. What happens when it is called?",
+      "options": [
+        "The page crashes",
+        "onError receives the error and the app keeps running",
+        "Nothing is logged",
+        "The error is rethrown"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is caught.",
+        "Correct.",
+        "onError can log it.",
+        "Not in this wrapper."
+      ]
+    },
+    {
+      "id": "q-075-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is easier for a new teammate?",
+      "options": [
+        "One 900-line script with globals",
+        "Config, logic, components, persistence and a start function, with a README",
+        "Many files with copied code",
+        "Code with no comments or names"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to change safely.",
+        "Correct.",
+        "Duplication causes drift.",
+        "Hard to read."
+      ]
+    }
+  ],
+  "summary": [
+    "Structure apps into config, state, logic, components, persistence and start-up.",
+    "Inject dependencies so parts can be tested and replaced.",
+    "Version stored data and fail gracefully.",
+    "Names, small functions and one consistent style make code easy to change."
+  ],
+  "relatedProject": "project-09",
+  "next": "lesson-076",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "maintainable browser applications",
+      "prompt": "Context: I am learning maintainable browser applications in JavaScript.\nTask: Explain how to structure a small browser app into config, logic, components, persistence and start-up.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "maintainable browser applications drill",
+      "prompt": "Context: I have practised maintainable browser applications.\nTask: Give me six code snippets and ask what makes each easy or hard to maintain.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "maintainable browser applications bug",
+      "prompt": "Context: My app breaks for returning users after I changed the saved data format.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "maintainable browser applications practice",
+      "prompt": "Context: I finished the maintainable browser applications exercises.\nTask: Create three exercises that refactor a small app for maintainability.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "maintainable browser applications review",
+      "prompt": "Context: Here is my code that uses maintainable browser applications.\nTask: Review my browser app's structure and give me a prioritised maintainability checklist.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-075",
+  "title": "Building maintainable browser applications",
+  "slug": "lesson-075-building-maintainable-browser-applications",
+  "module": "M15",
+  "level": 3,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The shape of a small app",
+      "explanation": "Each part has one job; start wires them together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 remaining [{\"id\":1,\"title\":\"Write README\",\"done\":false}]"
+      ],
+      "mistakes": [
+        "Reaching for localStorage directly inside every function, which makes testing and changing storage hard."
+      ],
+      "challenge": "Pass a fake storage object into start and check what it saved.",
+      "concepts": [
+        "structure",
+        "dependency injection"
+      ],
+      "difficulty": "intermediate",
+      "feature": "maintainable apps",
+      "appType": "task manager",
+      "env": "dom",
+      "id": "ex-075-01",
+      "files": {
+        "js": "examples/ex-075-01-structure.js",
+        "html": "examples/ex-075-01-structure.html"
+      }
+    },
+    {
+      "title": "Testing with fake dependencies",
+      "explanation": "Because storage is passed in, a memory fake can stand in for it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Count: 2 2 0"
+      ],
+      "mistakes": [
+        "Hard-coding document.querySelector and localStorage inside the app, so the only way to test it is a real page."
+      ],
+      "challenge": "Create two independent apps with two fake storages.",
+      "concepts": [
+        "fakes",
+        "testability"
+      ],
+      "difficulty": "advanced",
+      "feature": "maintainable apps",
+      "appType": "counter widget",
+      "env": "dom",
+      "id": "ex-075-02",
+      "files": {
+        "js": "examples/ex-075-02-fake-deps.js",
+        "html": "examples/ex-075-02-fake-deps.html"
+      }
+    },
+    {
+      "title": "Versioned data and migration",
+      "explanation": "Old saved data is upgraded on load instead of breaking the app.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"version\":2,\"notes\":[{\"text\":\"Buy milk\",\"pinned\":false},{\"text\":\"Call Li\",\"pinned\":false}]}",
+        "{\"version\":2,\"notes\":[]}"
+      ],
+      "mistakes": [
+        "Changing the saved format in a new release without handling data saved by the old one."
+      ],
+      "challenge": "Add version 3, which adds a createdAt field.",
+      "concepts": [
+        "migrations",
+        "versioning"
+      ],
+      "difficulty": "advanced",
+      "feature": "maintainable apps",
+      "appType": "notes app",
+      "env": "dom",
+      "id": "ex-075-03",
+      "files": {
+        "js": "examples/ex-075-03-migration.js",
+        "html": "examples/ex-075-03-migration.html"
+      }
+    },
+    {
+      "title": "Failing gracefully",
+      "explanation": "One error boundary keeps the app usable and tells the person what happened.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "logged: TypeError",
+        "Lamp: $30.00 | Something went wrong: Cannot read properties of undefined (reading 'toFixed')"
+      ],
+      "mistakes": [
+        "Letting one bad record throw and leave the whole page blank."
+      ],
+      "challenge": "Validate the product before rendering instead of relying on the catch.",
+      "concepts": [
+        "error handling",
+        "resilience"
+      ],
+      "difficulty": "intermediate",
+      "feature": "maintainable apps",
+      "appType": "product page",
+      "env": "dom",
+      "id": "ex-075-04",
+      "files": {
+        "js": "examples/ex-075-04-errors.js",
+        "html": "examples/ex-075-04-errors.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-075-a",
+    "exercise-075-b",
+    "exercise-075-c"
+  ]
+}

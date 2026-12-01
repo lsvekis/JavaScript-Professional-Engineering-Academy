@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-038-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the label",
+      "kind": "output",
+      "expect": [
+        "Grace Hopper",
+        "1 Navy Way",
+        "Arlington 22201 (2 items)"
+      ]
+    },
+    {
+      "name": "Not hard-coded",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/Arlington/g) || []).length === 1",
+      "expectText": "the city appears only in the data"
+    }
+  ]
+}

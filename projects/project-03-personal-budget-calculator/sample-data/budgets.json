@@ -1,0 +1,24 @@
+[
+  {
+    "rate": 18,
+    "hours": 20,
+    "rent": 700,
+    "food": 300,
+    "transport": 100,
+    "other": 150,
+    "income": 1560,
+    "left": 310,
+    "status": "Healthy"
+  },
+  {
+    "rate": 16,
+    "hours": 15,
+    "rent": 900,
+    "food": 250,
+    "transport": 0,
+    "other": 0,
+    "income": 1040,
+    "left": -110,
+    "status": "Over budget"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Skip blank lines",
+  "objective": "Use continue as a guard clause.",
+  "instructions": [
+    "At the top of the loop body, `continue` when the trimmed line is empty.",
+    "The output is three numbered lines.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five lines, two blank",
+  "expectedOutput": "1. milk\n2. eggs\n3. bread",
+  "hints": [
+    "A line of spaces becomes \"\" after trim().",
+    "if (line.trim() === \"\") ...",
+    "if (line.trim() === \"\") continue;"
+  ],
+  "id": "exercise-018-b",
+  "dir": "exercises/exercise-018-b-skip-blank-lines"
+}

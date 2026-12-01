@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Can the shopper check out?",
+  "objective": "Combine several conditions with && and !.",
+  "instructions": [
+    "Replace `false` with one expression using `>`, `&&` and `!`.",
+    "The output must be `Can check out: true`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "3 items, address yes, declined no",
+  "expectedOutput": "Can check out: true",
+  "hints": [
+    "Three conditions joined by &&.",
+    "\"NOT declined\" is !paymentDeclined.",
+    "itemCount > 0 && hasAddress && !paymentDeclined"
+  ],
+  "id": "exercise-012-b",
+  "dir": "exercises/exercise-012-b-can-checkout"
+}

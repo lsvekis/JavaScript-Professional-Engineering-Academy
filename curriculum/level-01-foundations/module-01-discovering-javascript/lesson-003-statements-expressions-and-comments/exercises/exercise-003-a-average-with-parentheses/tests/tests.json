@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-003-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Average: 85",
+      "kind": "output",
+      "expect": [
+        "Average: 85"
+      ]
+    },
+    {
+      "name": "average holds 85",
+      "kind": "value",
+      "expr": "average",
+      "expect": 85
+    },
+    {
+      "name": "Uses parentheses",
+      "kind": "check",
+      "code": "return /\\(\\s*80\\s*\\+\\s*90\\s*\\)/.test(__jspa.source)",
+      "expectText": "The addition is inside parentheses",
+      "explain": "Group 80 + 90 with parentheses."
+    }
+  ]
+}
