@@ -87,8 +87,8 @@
     "id": "github-downloads",
     "title": "GitHub and downloads",
     "body": [
-      "Every lesson, exercise and project is also stored as plain files in the companion repository folder (JavaScript-Professional-Academy).",
-      "The repository has not been published yet. Until it is, use the ZIP downloads on each page.",
+      "Every lesson, exercise and project is also stored as plain files in the companion GitHub repository, JavaScript-Professional-Engineering-Academy (https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy).",
+      "You can download the whole repository from GitHub, or use the ZIP downloads on each page.",
       "Downloaded browser projects open directly from index.html; Node.js tests run with `node --test`."
     ]
   },
@@ -120,7 +120,18 @@
       "The preview is a separate frame, and browsers ignore element.focus() there until you click inside it. The sandbox remembers the element your code focused and reports it as document.activeElement (with focus and focusin events), so focus management code behaves as on a real page; the visible focus ring may not appear until you click the preview.",
       "If a form is submitted without event.preventDefault(), a real page would load a new page. The preview stops that navigation and prints a note in the console instead.",
       "The Execution Visualizer shows instrumented runs of your code (each statement and the variables in scope). It is an educational model, not the engine's internal debugger; async functions and generators are run but not drawn on the call stack.",
-      "Column numbers are not shown for runtime errors because the code is instrumented for loop protection; line numbers are accurate."
+      "Column numbers are not shown for runtime errors because the code is instrumented for loop protection; line numbers are accurate.",
+      "The sandbox has no service workers or Cache Storage, so the offline lessons use a small stand-in cache with the same methods. Workers, canvas, files and Blob URLs work normally."
+    ]
+  },
+  {
+    "id": "practice-api",
+    "title": "The practice API",
+    "body": [
+      "Lessons from Module 17 on call `fetch(\"https://api.example.com/...\")`. The code runner answers these requests itself with fictional data, so they work offline and never reach a real server.",
+      "Endpoints: `/products` (filters `category`, `q`, `maxPrice`, `inStock`, `sort=price`, `limit`, `page`), `/products/:id`, `/users`, `/weather?city=` (Toronto, Lisbon, Oslo), `POST /orders`, `POST /feedback`, `/todos` (GET, POST, PATCH, DELETE), `/echo`, `/profile` (needs `Authorization: Bearer demo-token`).",
+      "Testing endpoints: `/status/:code`, `/slow?ms=`, `/flaky?key=&fails=`, `/text`, `/broken-json`, `/network-error`. Add `?delay=ms` to any request to slow it down.",
+      "The data resets on every run. Requests to any other host are refused; download an example to call real APIs from your own browser."
     ]
   },
   {

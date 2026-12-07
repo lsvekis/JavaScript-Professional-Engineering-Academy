@@ -279,6 +279,9 @@ data = [
  {"id": "assessment-module-14", "slug": "module-14-mastery", "kind": "mastery", "module": "M14", "title": "Module 14 mastery assessment", "description": "Eight questions and a browser practical covering Lessons 66 to 70: application state, rendering from state, local and session storage, JSON and IndexedDB.", "passMark": 80, "questions": m14, "practical": p14},
  {"id": "assessment-module-15", "slug": "module-15-mastery", "kind": "mastery", "module": "M15", "title": "Module 15 mastery assessment", "description": "Eight questions and a browser practical covering Lessons 71 to 75: separating data, logic and presentation, reusable components, state-driven rendering, search and pagination, and maintainable applications.", "passMark": 80, "questions": m15, "practical": p15},
 ]
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from assessments_l4 import ASSESS4
+data += ASSESS4
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assessments", "assessments.json")
 json.dump(data, open(out, "w"), indent=1, ensure_ascii=False)
 print("assessments", len(data))

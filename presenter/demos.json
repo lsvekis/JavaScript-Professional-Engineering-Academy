@@ -671,5 +671,80 @@
     }
    }
   ]
+ },
+ {
+  "id": "demo-26",
+  "title": "Microtasks before timers",
+  "page": "objects/061-event-loop-laboratory/",
+  "minutes": 4,
+  "objective": "Show the order of script, microtasks and timers, and how a busy loop delays a timer.",
+  "steps": [
+   {
+    "say": "Synchronous code runs first, then every microtask, then the timer.",
+    "do": "Point at the console for Classic order.",
+    "expect": "Lines appear in the order 1 to 5.",
+    "target": {
+     "selector": ".console"
+    }
+   },
+   {
+    "say": "A long loop blocks the main thread, so even a 0 ms timer waits.",
+    "do": "Click Blocking.",
+    "expect": "The timer reports it ran after 100+ ms.",
+    "target": {
+     "text": "Blocking"
+    }
+   }
+  ]
+ },
+ {
+  "id": "demo-27",
+  "title": "Request, response and retry",
+  "page": "objects/069-retry-and-backoff-explorer/",
+  "minutes": 4,
+  "objective": "Show retrying a temporary 503 with backoff and stopping on a 404.",
+  "steps": [
+   {
+    "say": "The practice API fails twice with 503, then succeeds. Each wait doubles.",
+    "do": "Point at the console.",
+    "expect": "Two waits, then attempt 3: ok.",
+    "target": {
+     "selector": ".console"
+    }
+   },
+   {
+    "say": "A 404 is permanent, so the client gives up at once instead of retrying.",
+    "do": "Read the last console line.",
+    "expect": "attempt 1: giving up with 404.",
+    "target": {
+     "selector": ".console"
+    }
+   }
+  ]
+ },
+ {
+  "id": "demo-28",
+  "title": "Heavy work off the main thread",
+  "page": "objects/078-web-worker-communication-explorer/",
+  "minutes": 4,
+  "objective": "Show a worker round trip and the page staying responsive.",
+  "steps": [
+   {
+    "say": "The page sends an array to a worker and gets the squares back as a message.",
+    "do": "Point at the console.",
+    "expect": "squares from the worker: [1, 4, 9, 16].",
+    "target": {
+     "selector": ".console"
+    }
+   },
+   {
+    "say": "While the worker is busy for 300 ms, timers on the page keep ticking.",
+    "do": "Click Main thread stays free.",
+    "expect": "The console says the page stayed responsive.",
+    "target": {
+     "text": "Main thread stays free"
+    }
+   }
+  ]
  }
 ]

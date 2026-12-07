@@ -1,44 +1,44 @@
 {
- "generated": "2026-12-01T06:21:01.917Z",
+ "generated": "2026-12-07T19:28:09.780Z",
  "version": "0.1.0",
  "items": [
   {
    "name": "Levels with at least one lesson",
    "target": 6,
-   "implemented": 3
+   "implemented": 4
   },
   {
    "name": "Modules (all lessons complete)",
    "target": 30,
-   "implemented": 15,
-   "note": "Module 1: Discovering JavaScript; Module 2: Variables, Values and Types; Module 3: Decisions and Logic; Module 4: Repetition and Problem-Solving; Module 5: Functions and Reusable Logic; Module 6: Arrays and Collections; Module 7: Functional Array Processing; Module 8: Objects and Structured Data; Module 9: Modern JavaScript Syntax; Module 10: Scope and JavaScript Behavior; Module 11: The Document Object Model; Module 12: Events and Interaction; Module 13: Forms and Validation; Module 14: State and Persistence; Module 15: Interactive Application Architecture"
+   "implemented": 20,
+   "note": "Module 1: Discovering JavaScript; Module 2: Variables, Values and Types; Module 3: Decisions and Logic; Module 4: Repetition and Problem-Solving; Module 5: Functions and Reusable Logic; Module 6: Arrays and Collections; Module 7: Functional Array Processing; Module 8: Objects and Structured Data; Module 9: Modern JavaScript Syntax; Module 10: Scope and JavaScript Behavior; Module 11: The Document Object Model; Module 12: Events and Interaction; Module 13: Forms and Validation; Module 14: State and Persistence; Module 15: Interactive Application Architecture; Module 16: Asynchronous Programming; Module 17: APIs and Network Communication; Module 18: Advanced Objects and Language Features; Module 19: Modules and Application Architecture; Module 20: Advanced Browser Capabilities"
   },
   {
    "name": "Lessons (all 16 sections)",
    "target": 150,
-   "implemented": 75,
-   "tested": 75,
-   "note": "Lessons 1–75"
+   "implemented": 100,
+   "tested": 100,
+   "note": "Lessons 1–100"
   },
   {
    "name": "Runnable code examples",
    "target": 600,
-   "implemented": 310,
-   "tested": 310,
+   "implemented": 410,
+   "tested": 410,
    "note": "Every example runs in Node during validation; browser-page examples also run in Chromium"
   },
   {
    "name": "Guided exercises (A/B/C, tests, 3 hints)",
    "target": 450,
-   "implemented": 225,
-   "tested": 225,
+   "implemented": 300,
+   "tested": 300,
    "note": "Starter fails and solution passes, in Node and through the browser UI"
   },
   {
    "name": "Debugging investigations",
    "target": 200,
-   "implemented": 75,
-   "tested": 75
+   "implemented": 100,
+   "tested": 100
   },
   {
    "name": "Application projects",
@@ -56,19 +56,19 @@
   {
    "name": "Interactive learning objects (catalogue of 100)",
    "target": 100,
-   "implemented": 55,
-   "tested": 55,
+   "implemented": 80,
+   "tested": 80,
    "note": "Plus 2 lesson-specific visuals (host sorter, error decoder). Every implemented object has a browser test."
   },
   {
    "name": "Knowledge-check and assessment questions",
    "target": 500,
-   "implemented": 584
+   "implemented": 774
   },
   {
    "name": "Glossary terms",
    "target": 300,
-   "implemented": 365
+   "implemented": 476
   },
   {
    "name": "Reference entries (JavaScript + browser APIs)",
@@ -78,25 +78,25 @@
   {
    "name": "Help Center articles",
    "target": null,
-   "implemented": 21
+   "implemented": 22
   },
   {
    "name": "Presenter demonstrations",
    "target": 50,
-   "implemented": 25,
-   "tested": 25,
+   "implemented": 28,
+   "tested": 28,
    "note": "Every named control is checked against the live page"
   },
   {
    "name": "AI learning and development prompts",
    "target": 500,
-   "implemented": 465
+   "implemented": 590
   },
   {
    "name": "Assessments",
    "target": 32,
-   "implemented": 16,
-   "note": "Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 (30 module assessments + diagnostic + final planned)"
+   "implemented": 21,
+   "note": "Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (30 module assessments + diagnostic + final planned)"
   },
   {
    "name": "Interactive workspaces (fully implemented)",
@@ -108,7 +108,7 @@
  "tests": [
   {
    "suite": "Content validation (scripts/validate.mjs)",
-   "passed": 998,
+   "passed": 1382,
    "failed": 0
   },
   {
@@ -124,15 +124,15 @@
   },
   {
    "suite": "Browser smoke test: every page loads and hydrates (Chromium)",
-   "passed": 213,
+   "passed": 273,
    "failed": 0,
-   "note": "2026-12-01T06:07:31.583Z"
+   "note": "2026-12-07T19:19:46.025Z"
   },
   {
    "suite": "Browser functional tests (Chromium)",
-   "passed": 1432,
+   "passed": 1810,
    "failed": 0,
-   "note": "2026-12-01T06:19:00.822Z"
+   "note": "2026-12-07T19:27:00.550Z"
   }
  ],
  "status": [
@@ -143,12 +143,12 @@
   {
    "area": "Lessons, examples, exercises, hints, Explain Error, solutions, downloads",
    "state": "implemented and tested",
-   "note": "75 of 150 lessons"
+   "note": "100 of 150 lessons"
   },
   {
    "area": "Debugging investigations",
    "state": "implemented and tested",
-   "note": "75 of 200"
+   "note": "100 of 200"
   },
   {
    "area": "Project Studio with preserved stages, preview, logic and acceptance tests",
@@ -166,12 +166,12 @@
   {
    "area": "Diagnostic and module mastery assessments",
    "state": "implemented and tested",
-   "note": "15 of 30 module assessments"
+   "note": "20 of 30 module assessments"
   },
   {
    "area": "Presenter Mode with CSV export",
    "state": "implemented and tested",
-   "note": "25 of 50 demonstrations"
+   "note": "28 of 50 demonstrations"
   },
   {
    "area": "Instructor mode (lesson plans, timing, discussion questions)",
@@ -183,12 +183,12 @@
    "note": "No AI service is connected. All prompts are copy-and-paste."
   },
   {
-   "area": "External API projects",
-   "state": "planned",
-   "note": "Will use recorded fixtures by default"
+   "area": "Practice API for network lessons (fetch to api.example.com answered with fictional data)",
+   "state": "simulated",
+   "note": "Works offline; no real server is contacted"
   },
   {
-   "area": "Levels 2–6 lessons, Modules 2–30",
+   "area": "Levels 5–6 lessons (Modules 21–30) and Projects 31–60",
    "state": "planned"
   }
  ],
@@ -198,7 +198,7 @@
   "Learner code runs in sandboxed frames with an opaque origin. A determined learner can still run expensive code; runs are stopped after 5 seconds (worker) or 8 seconds (browser preview).",
   "Progress is stored only in the learner's browser. Clearing site data removes it; the portfolio page can export and import it.",
   "Pages for planned lessons and projects are listed with a planned badge and are not counted as implemented.",
-  "The companion GitHub repository is prepared but not published, and no licence has been chosen yet: both wait for the owner's approval.",
+  "The companion GitHub repository is published at https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy. No licence has been chosen yet; that waits for the owner's decision.",
   "Accessibility is checked automatically (labels, names, headings, keyboard entry, 375 px layout, dark mode) but has not yet had a manual screen-reader review."
  ]
 }

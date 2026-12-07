@@ -246,7 +246,8 @@
   "callbacks": {
     "title": "Callbacks",
     "lessons": [
-      "lesson-031"
+      "lesson-031",
+      "lesson-077"
     ]
   },
   "map": {
@@ -280,7 +281,8 @@
       "lesson-037",
       "lesson-038",
       "lesson-039",
-      "lesson-040"
+      "lesson-040",
+      "lesson-086"
     ]
   },
   "methods": {
@@ -539,7 +541,11 @@
       "lesson-072",
       "lesson-073",
       "lesson-074",
-      "lesson-075"
+      "lesson-075",
+      "lesson-091",
+      "lesson-092",
+      "lesson-094",
+      "lesson-095"
     ]
   },
   "separation-of-concerns": {
@@ -570,6 +576,210 @@
     "title": "Maintainable applications",
     "lessons": [
       "lesson-075"
+    ]
+  },
+  "async": {
+    "title": "Asynchronous programming",
+    "lessons": [
+      "lesson-076",
+      "lesson-077",
+      "lesson-078",
+      "lesson-079",
+      "lesson-080"
+    ]
+  },
+  "execution-order": {
+    "title": "Execution order",
+    "lessons": [
+      "lesson-076"
+    ]
+  },
+  "promises": {
+    "title": "Promises",
+    "lessons": [
+      "lesson-078"
+    ]
+  },
+  "async-await": {
+    "title": "async and await",
+    "lessons": [
+      "lesson-079"
+    ]
+  },
+  "event-loop": {
+    "title": "The event loop",
+    "lessons": [
+      "lesson-080"
+    ]
+  },
+  "http": {
+    "title": "HTTP fundamentals",
+    "lessons": [
+      "lesson-081",
+      "lesson-082",
+      "lesson-083",
+      "lesson-084",
+      "lesson-085"
+    ]
+  },
+  "networking": {
+    "title": "Networking",
+    "lessons": [
+      "lesson-081"
+    ]
+  },
+  "fetch": {
+    "title": "The Fetch API",
+    "lessons": [
+      "lesson-082"
+    ]
+  },
+  "query-parameters": {
+    "title": "Query parameters and headers",
+    "lessons": [
+      "lesson-083"
+    ]
+  },
+  "post-requests": {
+    "title": "Sending data with POST",
+    "lessons": [
+      "lesson-084"
+    ]
+  },
+  "resilience": {
+    "title": "Failures, cancellation and retries",
+    "lessons": [
+      "lesson-085"
+    ]
+  },
+  "prototypes": {
+    "title": "Prototypes",
+    "lessons": [
+      "lesson-086"
+    ]
+  },
+  "classes": {
+    "title": "Classes",
+    "lessons": [
+      "lesson-087",
+      "lesson-088"
+    ]
+  },
+  "oop": {
+    "title": "Object-oriented design",
+    "lessons": [
+      "lesson-087",
+      "lesson-089"
+    ]
+  },
+  "encapsulation": {
+    "title": "Encapsulation and private fields",
+    "lessons": [
+      "lesson-088"
+    ]
+  },
+  "composition": {
+    "title": "Composition",
+    "lessons": [
+      "lesson-089"
+    ]
+  },
+  "iterators": {
+    "title": "Iterators",
+    "lessons": [
+      "lesson-090"
+    ]
+  },
+  "generators": {
+    "title": "Generators",
+    "lessons": [
+      "lesson-090"
+    ]
+  },
+  "modules": {
+    "title": "ES modules",
+    "lessons": [
+      "lesson-091",
+      "lesson-092"
+    ]
+  },
+  "dependencies": {
+    "title": "Dependency management",
+    "lessons": [
+      "lesson-093"
+    ]
+  },
+  "tooling": {
+    "title": "Tooling and npm",
+    "lessons": [
+      "lesson-093"
+    ]
+  },
+  "design-patterns": {
+    "title": "Design patterns and services",
+    "lessons": [
+      "lesson-094"
+    ]
+  },
+  "refactoring": {
+    "title": "Refactoring",
+    "lessons": [
+      "lesson-095"
+    ]
+  },
+  "canvas": {
+    "title": "Canvas",
+    "lessons": [
+      "lesson-096"
+    ]
+  },
+  "graphics": {
+    "title": "Graphics and animation",
+    "lessons": [
+      "lesson-096"
+    ]
+  },
+  "web-workers": {
+    "title": "Web Workers",
+    "lessons": [
+      "lesson-097"
+    ]
+  },
+  "performance": {
+    "title": "Performance",
+    "lessons": [
+      "lesson-097",
+      "lesson-100"
+    ]
+  },
+  "files": {
+    "title": "Files",
+    "lessons": [
+      "lesson-098"
+    ]
+  },
+  "blobs": {
+    "title": "Blobs and downloads",
+    "lessons": [
+      "lesson-098"
+    ]
+  },
+  "offline": {
+    "title": "Offline applications",
+    "lessons": [
+      "lesson-099"
+    ]
+  },
+  "service-workers": {
+    "title": "Service workers",
+    "lessons": [
+      "lesson-099"
+    ]
+  },
+  "browser-apps": {
+    "title": "Robust browser applications",
+    "lessons": [
+      "lesson-100"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
- "when": "2026-12-01T06:19:00.822Z",
- "passed": 1432,
+ "when": "2026-12-07T19:27:00.550Z",
+ "passed": 1810,
  "failed": 0,
  "results": [
   {
@@ -2677,6 +2677,881 @@
    "group": "Lesson examples run in the browser",
    "ok": true,
    "msg": "lesson-075-building-maintainable-browser-applications: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-076-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-076-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-076-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-076-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-076-start (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-076-scenario (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-076-synchronous-and-asynchronous-execution: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-077-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-077-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-077-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-077-04 (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-077-start (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-077-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-077-callbacks-and-timers: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-078-01 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-078-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-078-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-078-04 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-078-start (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-078-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-078-promises: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-079-01 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-079-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-079-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-079-04 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-079-start (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-079-scenario (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-079-async-and-await: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-080-01 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-080-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-080-03 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-080-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-080-start (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-080-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-080-the-event-loop-and-task-queues: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-081-01 (worker) runs: 6 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-081-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-081-03 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-081-04 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-081-start (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-081-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-081-http-fundamentals: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-082-01 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-082-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-082-03 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-082-04 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-082-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-082-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-082-fetch-and-json: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-083-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-083-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-083-03 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-083-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-083-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-083-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-083-query-parameters-and-request-headers: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-084-01 (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-084-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-084-03 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-084-04 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-084-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-084-scenario (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-084-post-requests-and-data-submission: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-085-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-085-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-085-03 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-085-04 (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-085-start (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-085-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-085-network-failures-cancellation-and-retries: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-086-01 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-086-02 (worker) runs: 6 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-086-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-086-04 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-086-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-086-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-086-prototypes-and-inheritance: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-087-01 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-087-02 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-087-03 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-087-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-087-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-087-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-087-classes-and-constructors: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-088-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-088-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-088-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-088-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-088-start (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-088-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-088-private-fields-and-encapsulation: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-089-01 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-089-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-089-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-089-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-089-start (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-089-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-089-composition-versus-inheritance: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-090-01 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-090-02 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-090-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-090-04 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-090-start (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-090-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-090-iterators-generators-and-iterable-objects: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-091-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-091-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-091-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-091-04 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-091-start (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-091-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-091-es-module-imports-and-exports: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-092-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-092-02 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-092-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-092-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-092-start (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-092-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-092-organizing-multi-file-applications: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-093-01 (worker) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-093-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-093-03 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-093-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-093-start (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-093-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-093-dependency-management: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-094-01 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-094-02 (worker) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-094-03 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-094-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-094-start (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-094-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-094-design-patterns-and-reusable-services: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-095-01 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-095-02 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-095-03 (worker) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-095-04 (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-095-start (worker) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-095-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-095-refactoring-and-separation-of-concerns: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-096-01 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-096-02 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-096-03 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-096-04 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-096-start (dom) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-096-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-096-canvas-and-graphical-applications: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-097-01 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-097-02 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-097-03 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-097-04 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-097-start (dom) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-097-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-097-web-workers: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-098-01 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-098-02 (dom) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-098-03 (dom) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-098-04 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-098-start (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-098-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-098-file-and-blob-apis: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-099-01 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-099-02 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-099-03 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-099-04 (dom) runs: 6 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-099-start (dom) runs: 4 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-099-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-099-service-workers-and-offline-applications: no page errors"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-100-01 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-100-02 (dom) runs: 3 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-100-03 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "ex-100-04 (dom) runs: 2 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-100-start (dom) runs: 5 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-100-scenario (worker) runs: 1 console lines"
+  },
+  {
+   "group": "Lesson examples run in the browser",
+   "ok": true,
+   "msg": "lesson-100-advanced-browser-application-development: no page errors"
   },
   {
    "group": "Exercises: starter fails, solution passes, state persists",
@@ -5681,7 +6556,1007 @@
   {
    "group": "Exercises: starter fails, solution passes, state persists",
    "ok": true,
-   "msg": "Roadmap shows progress states for 75 lessons"
+   "msg": "exercise-076-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-076-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-076-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-076-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-076-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-076-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-076: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-076-synchronous-and-asynchronous-execution: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-b: starter \"Tests: 1 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-077-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-077: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-077-callbacks-and-timers: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-078-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-078: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-078-promises: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-c: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-079-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-079: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-079-async-and-await: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-b: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-080-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-080: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-080-the-event-loop-and-task-queues: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-081-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-081: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-081-http-fundamentals: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-082-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-082: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-082-fetch-and-json: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-b: starter \"Tests: 1 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-083-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-083: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-083-query-parameters-and-request-headers: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-b: starter \"Tests: 1 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-084-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-084: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-084-post-requests-and-data-submission: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-085-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-085: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-085-network-failures-cancellation-and-retries: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-086-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-086: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-086-prototypes-and-inheritance: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-c: starter \"Tests: 1 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-087-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-087: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-087-classes-and-constructors: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-b: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-c: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-088-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-088: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-088-private-fields-and-encapsulation: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-089-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-089: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-089-composition-versus-inheritance: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-b: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-c: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-090-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-090: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-090-iterators-generators-and-iterable-objects: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-c: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-091-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-091: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-091-es-module-imports-and-exports: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-092-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-092: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-092-organizing-multi-file-applications: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-b: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-c: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-093-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-093: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-093-dependency-management: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-a: starter \"Tests: 1 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-094-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-094: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-094-design-patterns-and-reusable-services: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-b: starter \"Tests: 0 of 4 passed\" → solution \"Tests: 4 of 4 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-c: starter \"Tests: 1 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-095-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-095: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-095-refactoring-and-separation-of-concerns: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-a: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-b: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-c: starter \"Tests: 0 of 3 passed\" → solution \"Tests: 3 of 3 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-096-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-096: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-096-canvas-and-graphical-applications: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-097-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-097: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-097-web-workers: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-c: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-098-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-098: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-098-file-and-blob-apis: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-099-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-099: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-099-service-workers-and-offline-applications: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-a: starter \"Tests: 0 of 1 passed\" → solution \"Tests: 1 of 1 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-a: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-b: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-b: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-c: starter \"Tests: 0 of 2 passed\" → solution \"Tests: 2 of 2 passed\""
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "exercise-100-c: first hint opens"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "debug-100: broken fails, fixed passes"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "lesson-100-advanced-browser-application-development: 3 exercises still show Passed after reload (IndexedDB)"
+  },
+  {
+   "group": "Exercises: starter fails, solution passes, state persists",
+   "ok": true,
+   "msg": "Roadmap shows progress states for 100 lessons"
   },
   {
    "group": "Project Studio: every stage",
@@ -7086,6 +8961,21 @@
   {
    "group": "Assessments, presenter, portfolio",
    "ok": true,
+   "msg": "demo-26 \"Microtasks before timers\": 2/2 named controls exist"
+  },
+  {
+   "group": "Assessments, presenter, portfolio",
+   "ok": true,
+   "msg": "demo-27 \"Request, response and retry\": 2/2 named controls exist"
+  },
+  {
+   "group": "Assessments, presenter, portfolio",
+   "ok": true,
+   "msg": "demo-28 \"Heavy work off the main thread\": 2/2 named controls exist"
+  },
+  {
+   "group": "Assessments, presenter, portfolio",
+   "ok": true,
    "msg": "Presenter view verifies the live page beside the script"
   },
   {
@@ -7096,7 +8986,7 @@
   {
    "group": "Assessments, presenter, portfolio",
    "ok": true,
-   "msg": "Portfolio counts 225 passed exercises (Lessons demonstrated0 / 75Exercises passed225 / 225Investigations solved75 / 75Project stages passed100)"
+   "msg": "Portfolio counts 300 passed exercises (Lessons demonstrated0 / 100Exercises passed300 / 300Investigations solved100 / 100Project stages passed100)"
   },
   {
    "group": "Assessments, presenter, portfolio",
@@ -7106,7 +8996,7 @@
   {
    "group": "Assessments, presenter, portfolio",
    "ok": true,
-   "msg": "Progress export is a valid JSON file (900 entries)"
+   "msg": "Progress export is a valid JSON file (1175 entries)"
   },
   {
    "group": "Accessibility and layout",

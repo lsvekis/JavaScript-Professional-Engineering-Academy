@@ -77,8 +77,8 @@ const status = [
   { area: "Presenter Mode with CSV export", state: "implemented and tested", note: demos.length + " of 50 demonstrations" },
   { area: "Instructor mode (lesson plans, timing, discussion questions)", state: "planned" },
   { area: "Optional live AI (projects with browser+optional-ai runtime)", state: "planned", note: "No AI service is connected. All prompts are copy-and-paste." },
-  { area: "External API projects", state: "planned", note: "Will use recorded fixtures by default" },
-  { area: "Levels 2–6 lessons, Modules 2–30", state: "planned" },
+  { area: "Practice API for network lessons (fetch to api.example.com answered with fictional data)", state: "simulated", note: "Works offline; no real server is contacted" },
+  { area: "Levels 5–6 lessons (Modules 21–30) and Projects 31–60", state: "planned" },
 ];
 const limitations = [
   "Client-side tests help learners; they are not secret and cannot prevent tampering. Hidden cases are labelled as extra cases and readable in the downloads.",
@@ -86,7 +86,7 @@ const limitations = [
   "Learner code runs in sandboxed frames with an opaque origin. A determined learner can still run expensive code; runs are stopped after 5 seconds (worker) or 8 seconds (browser preview).",
   "Progress is stored only in the learner's browser. Clearing site data removes it; the portfolio page can export and import it.",
   "Pages for planned lessons and projects are listed with a planned badge and are not counted as implemented.",
-  "The companion GitHub repository is prepared but not published, and no licence has been chosen yet: both wait for the owner's approval.",
+  "The companion GitHub repository is published at https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy. No licence has been chosen yet; that waits for the owner's decision.",
   "Accessibility is checked automatically (labels, names, headings, keyboard entry, 375 px layout, dark mode) but has not yet had a manual screen-reader review.",
 ];
 const issues = [

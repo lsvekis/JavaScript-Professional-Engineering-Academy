@@ -2349,5 +2349,1229 @@
         "css": ".cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }\n.card { padding: 16px; font-size: 16px; border-radius: 8px; border: 1px solid #99a; background: #f4f6fb; text-align: left; }\n.card[aria-pressed=\"true\"] { background: #dff3e4; }\n@media (max-width: 400px) { h2 { font-size: 18px; } }"
       }
     ]
+  },
+  {
+    "id": "object-056",
+    "module": "object-056",
+    "title": "Call stack visualizer",
+    "slug": "056-call-stack-visualizer",
+    "lessons": [
+      "lesson-076",
+      "lesson-080"
+    ],
+    "projects": [
+      "project-35"
+    ],
+    "intro": "Run nested function calls and see the call stack grow and shrink, including what happens when an error is thrown deep inside.",
+    "explanation": "JavaScript runs one function at a time. Each call pushes a frame onto the call stack, and returning pops it off. Synchronous code runs to completion before anything else; an error unwinds the stack until a try/catch handles it. console.trace and error.stack show the current stack.",
+    "experiment": [
+      "Run Nested calls and match each enter/leave line to the stack depth.",
+      "In Unwinding, move the try/catch into middle(). Which lines still run?",
+      "In Stack trace, read the order of the function names."
+    ],
+    "prediction": {
+      "question": "a() calls b(), and b() calls c(). Which function finishes first?",
+      "options": [
+        "a",
+        "b",
+        "c",
+        "They finish together"
+      ],
+      "answer": 2,
+      "explanation": "The last call pushed is the first popped."
+    },
+    "programs": [
+      {
+        "label": "Nested calls",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const depth = [];\nfunction enter(name) { depth.push(name); console.log(\"  \".repeat(depth.length - 1) + \"enter \" + name + \"  stack: \" + depth.join(\" > \")); }\nfunction leave() { const name = depth.pop(); console.log(\"  \".repeat(depth.length) + \"leave \" + name); }\nfunction inner() { enter(\"inner\"); leave(); }\nfunction middle() { enter(\"middle\"); inner(); leave(); }\nfunction outer() { enter(\"outer\"); middle(); leave(); }\nouter();\n",
+        "note": "Each call adds a frame; each return removes the most recent one."
+      },
+      {
+        "label": "Unwinding",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function inner() { throw new Error(\"Disk full\"); }\nfunction middle() { inner(); console.log(\"middle: after inner (never printed)\"); }\nfunction outer() {\n  try { middle(); }\n  catch (e) { console.log(\"outer caught: \" + e.message); }\n  console.log(\"outer continues\");\n}\nouter();\n",
+        "note": "The error skips the rest of middle and is caught in outer."
+      },
+      {
+        "label": "Stack trace",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function c() { return new Error(\"where am I?\").stack.split(\"\\n\").filter((l) => /\\b(a|b|c)\\b/.test(l)).length; }\nfunction b() { return c(); }\nfunction a() { return b(); }\nconsole.log(\"frames named a, b or c in the stack:\", a());\n",
+        "note": "error.stack lists the frames that were active when the error was created."
+      }
+    ]
+  },
+  {
+    "id": "object-057",
+    "module": "object-057",
+    "title": "Callback execution explorer",
+    "slug": "057-callback-execution-explorer",
+    "lessons": [
+      "lesson-077"
+    ],
+    "projects": [
+      "project-35"
+    ],
+    "intro": "Compare synchronous callbacks, timer callbacks and event callbacks and see exactly when each one runs.",
+    "explanation": "A callback is a function you hand to other code to call later. Array methods call callbacks immediately (synchronously); setTimeout and event listeners call them later, after the current code finishes. Nesting callbacks for steps that depend on each other quickly becomes hard to read and to handle errors in, which is why promises were introduced.",
+    "experiment": [
+      "Run Sync vs async and predict the order before reading the console.",
+      "In Timers, change 0 ms to 50 ms. Does anything change in the order?",
+      "In Callback chain, add a fourth step. How deep does the nesting get?"
+    ],
+    "prediction": {
+      "question": "`setTimeout(f, 0); console.log(\"x\");` Which runs first?",
+      "options": [
+        "f",
+        "console.log(\"x\")",
+        "Random",
+        "Both at once"
+      ],
+      "answer": 1,
+      "explanation": "Timer callbacks wait for the current script to finish."
+    },
+    "programs": [
+      {
+        "label": "Sync vs async",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "console.log(\"1 start\");\n[10, 20].forEach((n) => console.log(\"2 forEach callback\", n));\nsetTimeout(() => console.log(\"4 timer callback\"), 0);\ndocument.querySelector(\"#out\").addEventListener(\"click\", () => console.log(\"3 click callback\"));\ndocument.querySelector(\"#out\").click();\nconsole.log(\"3b end of script\");\n",
+        "note": "forEach and dispatched clicks call back immediately; timers wait."
+      },
+      {
+        "label": "Timers",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "setTimeout(() => console.log(\"B after 30 ms\"), 30);\nsetTimeout(() => console.log(\"A after 0 ms\"), 0);\nsetTimeout(() => console.log(\"C after 60 ms\"), 60);\nconsole.log(\"timers scheduled\");\n",
+        "note": "Timers run in order of their delay, after the script finishes."
+      },
+      {
+        "label": "Callback chain",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function step(name, next) { setTimeout(() => { console.log(\"done: \" + name); next(); }, 20); }\nstep(\"load user\", () => {\n  step(\"load orders\", () => {\n    step(\"render\", () => console.log(\"all steps finished\"));\n  });\n});\n",
+        "note": "Each step can only start inside the previous callback: the pyramid grows."
+      }
+    ]
+  },
+  {
+    "id": "object-058",
+    "module": "object-058",
+    "title": "Promise state visualizer",
+    "slug": "058-promise-state-visualizer",
+    "lessons": [
+      "lesson-078"
+    ],
+    "projects": [
+      "project-34"
+    ],
+    "intro": "Create promises that fulfil, reject or stay pending and watch their state and value change over time.",
+    "explanation": "A promise is always in one of three states: pending, fulfilled with a value, or rejected with a reason. It settles once and never changes again. then runs when it fulfils, catch when it rejects, and finally either way. The handlers always run asynchronously, after the current code.",
+    "experiment": [
+      "Run States and note the order of the printed lines.",
+      "In Settles once, call resolve twice. Which value wins?",
+      "In finally, make the promise reject and check what finally receives."
+    ],
+    "prediction": {
+      "question": "A promise calls resolve(1) and then reject(new Error()). What is its state?",
+      "options": [
+        "Rejected",
+        "Fulfilled with 1",
+        "Pending",
+        "Both"
+      ],
+      "answer": 1,
+      "explanation": "The first settlement wins; later calls are ignored."
+    },
+    "programs": [
+      {
+        "label": "States",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const track = (name, p) => p.then((v) => console.log(name + \": fulfilled with \" + v), (e) => console.log(name + \": rejected with \" + e.message));\ntrack(\"fast\", new Promise((resolve) => setTimeout(() => resolve(\"data\"), 20)));\ntrack(\"failing\", new Promise((_, reject) => setTimeout(() => reject(new Error(\"timeout\")), 40)));\ntrack(\"instant\", Promise.resolve(42));\nconsole.log(\"all three are pending right now\");\n",
+        "note": "Handlers run when each promise settles, in settlement order."
+      },
+      {
+        "label": "Settles once",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const p = new Promise((resolve, reject) => {\n  resolve(\"first\");\n  resolve(\"second\");\n  reject(new Error(\"too late\"));\n});\np.then((v) => console.log(\"value:\", v));\n",
+        "note": "Only the first resolve or reject counts."
+      },
+      {
+        "label": "finally",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "Promise.resolve(\"ok\")\n  .finally(() => console.log(\"finally runs (no value given)\"))\n  .then((v) => console.log(\"then still receives:\", v));\n",
+        "note": "finally is for cleanup; it passes the result through unchanged."
+      }
+    ]
+  },
+  {
+    "id": "object-059",
+    "module": "object-059",
+    "title": "Promise chaining laboratory",
+    "slug": "059-promise-chaining-laboratory",
+    "lessons": [
+      "lesson-078"
+    ],
+    "projects": [
+      "project-34"
+    ],
+    "intro": "Build promise chains step by step and see how values, returned promises and errors flow from one then to the next.",
+    "explanation": "Each then returns a new promise. Whatever its callback returns becomes the next value; if it returns a promise, the chain waits for it. A thrown error or rejected promise skips the following then callbacks until a catch handles it, and after catch the chain continues normally.",
+    "experiment": [
+      "Run Passing values and change one return value.",
+      "In Skipping to catch, move the throw to the first step.",
+      "In Forgotten return, add the missing return and compare."
+    ],
+    "prediction": {
+      "question": "`Promise.resolve(2).then((n) => n * 3).then((n) => n + 1)` resolves to?",
+      "options": [
+        "6",
+        "7",
+        "9",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "2 × 3 = 6, then 6 + 1 = 7."
+    },
+    "programs": [
+      {
+        "label": "Passing values",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "Promise.resolve(2)\n  .then((n) => { console.log(\"step 1 got\", n); return n * 3; })\n  .then((n) => { console.log(\"step 2 got\", n); return new Promise((r) => setTimeout(() => r(n + 1), 30)); })\n  .then((n) => console.log(\"step 3 got\", n, \"(waited for the returned promise)\"));\n",
+        "note": "Returning a promise makes the next step wait for it."
+      },
+      {
+        "label": "Skipping to catch",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "Promise.resolve(\"order\")\n  .then((v) => { console.log(\"validate\", v); throw new Error(\"Out of stock\"); })\n  .then(() => console.log(\"charge card (skipped)\"))\n  .catch((e) => { console.log(\"caught:\", e.message); return \"fallback\"; })\n  .then((v) => console.log(\"continues with\", v));\n",
+        "note": "Errors jump to the nearest catch; the chain then carries on."
+      },
+      {
+        "label": "Forgotten return",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const load = () => new Promise((r) => setTimeout(() => r(\"user data\"), 30));\nPromise.resolve()\n  .then(() => { load(); })\n  .then((v) => console.log(\"without return:\", v));\nPromise.resolve()\n  .then(() => load())\n  .then((v) => console.log(\"with return:\", v));\n",
+        "note": "Without return, the next step gets undefined immediately."
+      }
+    ]
+  },
+  {
+    "id": "object-060",
+    "module": "object-060",
+    "title": "Async/await execution explorer",
+    "slug": "060-async-await-execution-explorer",
+    "lessons": [
+      "lesson-079"
+    ],
+    "projects": [
+      "project-31"
+    ],
+    "intro": "Step through async functions and see where each await pauses the function and what the caller does in the meantime.",
+    "explanation": "An async function always returns a promise. await pauses only that function until the promise settles, while the rest of the program continues. Use try/catch around await for errors. Awaiting in a loop runs steps one after another; Promise.all runs independent work at the same time.",
+    "experiment": [
+      "Run Pausing and find where the caller continues.",
+      "In Sequential vs parallel, compare the two timings.",
+      "In try/catch, make the second request fail instead."
+    ],
+    "prediction": {
+      "question": "What does an async function return?",
+      "options": [
+        "Its value directly",
+        "A promise",
+        "undefined",
+        "A callback"
+      ],
+      "answer": 1,
+      "explanation": "Even return 5 becomes a promise fulfilled with 5."
+    },
+    "programs": [
+      {
+        "label": "Pausing",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "async function brew() {\n  console.log(\"2 brew: start\");\n  await new Promise((r) => setTimeout(r, 30));\n  console.log(\"4 brew: after await\");\n  return \"coffee\";\n}\nconsole.log(\"1 before call\");\nconst p = brew();\nconsole.log(\"3 caller continues; p is a\", p.constructor.name);\np.then((v) => console.log(\"5 result:\", v));\n",
+        "note": "The caller keeps going while brew is paused."
+      },
+      {
+        "label": "Sequential vs parallel",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const wait = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));\nlet t = performance.now();\nawait wait(60, \"a\"); await wait(60, \"b\");\nconsole.log(\"sequential about\", Math.round((performance.now() - t) / 60) * 60, \"ms\");\nt = performance.now();\nawait Promise.all([wait(60, \"a\"), wait(60, \"b\")]);\nconsole.log(\"parallel about\", Math.round((performance.now() - t) / 60) * 60, \"ms\");\n",
+        "note": "Independent work is faster with Promise.all."
+      },
+      {
+        "label": "try/catch",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "async function load(id) {\n  const res = await fetch(\"https://api.example.com/products/\" + id);\n  if (!res.ok) throw new Error(\"Product \" + id + \": HTTP \" + res.status);\n  return (await res.json()).name;\n}\nfor (const id of [1, 99]) {\n  try { console.log(await load(id)); }\n  catch (e) { console.log(\"caught:\", e.message); }\n}\n",
+        "note": "await plus try/catch reads like ordinary error handling."
+      }
+    ]
+  },
+  {
+    "id": "object-061",
+    "module": "object-061",
+    "title": "Event loop laboratory",
+    "slug": "061-event-loop-laboratory",
+    "lessons": [
+      "lesson-080"
+    ],
+    "projects": [
+      "project-35"
+    ],
+    "intro": "Mix synchronous code, microtasks, timers and rendering, then compare your predicted order with the real one.",
+    "explanation": "The event loop runs one task at a time. After each task it empties the microtask queue (promise callbacks, queueMicrotask) before taking the next task (timers, events) and before rendering. Long synchronous work blocks everything, including clicks and drawing.",
+    "experiment": [
+      "Predict the order in Classic order, then run it.",
+      "In Blocking, increase the loop size and watch the timer delay grow.",
+      "In Chunking, compare how often the page could respond."
+    ],
+    "prediction": {
+      "question": "Which runs first: a resolved promise's then or a setTimeout(…, 0)?",
+      "options": [
+        "setTimeout",
+        "The promise callback",
+        "Random",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Microtasks run before the next task."
+    },
+    "programs": [
+      {
+        "label": "Classic order",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "console.log(\"1 script\");\nsetTimeout(() => console.log(\"5 timer (task)\"), 0);\nPromise.resolve().then(() => console.log(\"3 promise (microtask)\"));\nqueueMicrotask(() => console.log(\"4 queueMicrotask\"));\nconsole.log(\"2 script end\");\n",
+        "note": "Script, then all microtasks, then the timer."
+      },
+      {
+        "label": "Blocking",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const start = performance.now();\nsetTimeout(() => console.log(\"timer wanted 0 ms, ran after\", Math.round(performance.now() - start) >= 100 ? \"100+ ms\" : \"under 100 ms\"), 0);\nwhile (performance.now() - start < 120) { /* busy for 120 ms */ }\nconsole.log(\"busy loop finished\");\n",
+        "note": "A busy main thread delays every task."
+      },
+      {
+        "label": "Chunking",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "let processed = 0, breaks = 0;\nasync function work() {\n  for (let i = 0; i < 5; i++) {\n    for (let j = 0; j < 1000; j++) processed++;\n    breaks++;\n    await new Promise((r) => setTimeout(r, 0));\n  }\n  console.log(processed + \" items in \" + breaks + \" chunks; the page could respond between chunks\");\n}\nwork();\n",
+        "note": "Yielding with a timer lets clicks and rendering happen between chunks."
+      }
+    ]
+  },
+  {
+    "id": "object-062",
+    "module": "object-062",
+    "title": "Microtask and task queue explorer",
+    "slug": "062-microtask-and-task-queue-explorer",
+    "lessons": [
+      "lesson-080"
+    ],
+    "projects": [
+      "project-35"
+    ],
+    "intro": "See the microtask queue and the task queue separately, and how microtasks added by microtasks still run before the next task.",
+    "explanation": "Microtasks include promise reactions, await continuations and queueMicrotask. The engine drains the whole microtask queue, even new microtasks added during draining, before the next task. Tasks include timers, messages and events. An endless chain of microtasks can starve the page just like a long loop.",
+    "experiment": [
+      "Run Nested microtasks and count how many run before the timer.",
+      "In await steps, add another await and predict the new order.",
+      "In Two timers, add a promise inside the first timer."
+    ],
+    "prediction": {
+      "question": "A microtask schedules another microtask. When does the second one run?",
+      "options": [
+        "After the next timer",
+        "Before the next task",
+        "Never",
+        "After rendering"
+      ],
+      "answer": 1,
+      "explanation": "The microtask queue is drained completely."
+    },
+    "programs": [
+      {
+        "label": "Nested microtasks",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "setTimeout(() => console.log(\"task: timer\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"micro 1\");\n  Promise.resolve().then(() => console.log(\"micro 2 (added by micro 1)\"));\n});\n",
+        "note": "New microtasks still run before the timer."
+      },
+      {
+        "label": "await steps",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "async function f() { console.log(\"f start\"); await null; console.log(\"f after await\"); }\nf();\nPromise.resolve().then(() => console.log(\"other microtask\"));\nconsole.log(\"sync end\");\n",
+        "note": "Code after await continues as a microtask."
+      },
+      {
+        "label": "Two timers",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "setTimeout(() => {\n  console.log(\"timer 1\");\n  Promise.resolve().then(() => console.log(\"microtask from timer 1\"));\n}, 0);\nsetTimeout(() => console.log(\"timer 2\"), 0);\n",
+        "note": "Microtasks run between tasks."
+      }
+    ]
+  },
+  {
+    "id": "object-063",
+    "module": "object-063",
+    "title": "Promise combinator explorer",
+    "slug": "063-promise-combinator-explorer",
+    "lessons": [
+      "lesson-078",
+      "lesson-079"
+    ],
+    "projects": [
+      "project-34"
+    ],
+    "intro": "Run Promise.all, allSettled, race and any on the same set of fast, slow and failing promises and compare the results.",
+    "explanation": "Promise.all waits for every promise and rejects on the first failure. allSettled always waits for all and reports each outcome. race settles with whichever finishes first, success or failure. any fulfils with the first success and rejects only if all fail (with an AggregateError).",
+    "experiment": [
+      "Run all four combinators and match each result to the rules.",
+      "Make the failing promise succeed and rerun.",
+      "Make every promise fail and check what any reports."
+    ],
+    "prediction": {
+      "question": "Which combinator never rejects?",
+      "options": [
+        "all",
+        "race",
+        "allSettled",
+        "any"
+      ],
+      "answer": 2,
+      "explanation": "allSettled reports every outcome instead of rejecting."
+    },
+    "programs": [
+      {
+        "label": "Compare combinators",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const make = () => [\n  new Promise((r) => setTimeout(() => r(\"fast\"), 20)),\n  new Promise((_, x) => setTimeout(() => x(new Error(\"failed\")), 40)),\n  new Promise((r) => setTimeout(() => r(\"slow\"), 60))\n];\nconst show = (name, p) => p.then((v) => console.log(name + \" ->\", JSON.stringify(v)), (e) => console.log(name + \" -> rejected:\", e.message));\nawait show(\"all\", Promise.all(make()));\nawait show(\"allSettled\", Promise.allSettled(make()).then((r) => r.map((x) => x.status)));\nawait show(\"race\", Promise.race(make()));\nawait show(\"any\", Promise.any(make()));\n",
+        "note": "Same inputs, four different questions."
+      },
+      {
+        "label": "Timeout with race",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const timeout = (ms) => new Promise((_, x) => setTimeout(() => x(new Error(\"Timed out after \" + ms + \" ms\")), ms));\nconst slow = fetch(\"https://api.example.com/slow?ms=300\").then(() => \"loaded\");\ntry { console.log(await Promise.race([slow, timeout(100)])); }\ncatch (e) { console.log(e.message); }\n",
+        "note": "race is the classic way to add a timeout."
+      }
+    ]
+  },
+  {
+    "id": "object-064",
+    "module": "object-064",
+    "title": "Fetch request inspector",
+    "slug": "064-fetch-request-inspector",
+    "lessons": [
+      "lesson-082",
+      "lesson-083",
+      "lesson-084"
+    ],
+    "projects": [
+      "project-32"
+    ],
+    "intro": "Build fetch requests to the practice API with different methods, query parameters, headers and bodies, and see exactly what the server received.",
+    "explanation": "fetch(url, options) sends a request. The options set the method, headers and body; query parameters belong in the URL, best built with URL and URLSearchParams. The practice API's /echo endpoint sends back what it received, which makes the request visible.",
+    "experiment": [
+      "Run Echo a request and change a header.",
+      "In Query parameters, add maxPrice=10 and compare the results.",
+      "In POST JSON, remove the Content-Type header and read the error."
+    ],
+    "prediction": {
+      "question": "Where should a search term go in a GET request?",
+      "options": [
+        "The body",
+        "A query parameter in the URL",
+        "A cookie",
+        "The method"
+      ],
+      "answer": 1,
+      "explanation": "GET requests carry their inputs in the URL."
+    },
+    "programs": [
+      {
+        "label": "Echo a request",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const res = await fetch(\"https://api.example.com/echo?view=compact\", {\n  method: \"PUT\",\n  headers: { \"Content-Type\": \"application/json\", \"X-Client\": \"academy\" },\n  body: JSON.stringify({ title: \"Hello\" })\n});\nconst seen = await res.json();\nconsole.log(seen.method, seen.path, JSON.stringify(seen.query));\nconsole.log(\"headers:\", seen.headers[\"x-client\"], seen.headers[\"content-type\"]);\nconsole.log(\"body:\", seen.body);\n",
+        "note": "The echo endpoint reflects your request back."
+      },
+      {
+        "label": "Query parameters",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const url = new URL(\"https://api.example.com/products\");\nurl.searchParams.set(\"category\", \"office\");\nurl.searchParams.set(\"sort\", \"price\");\nconsole.log(url.href);\nconst list = await (await fetch(url)).json();\nconsole.log(list.map((p) => p.name + \" $\" + p.price).join(\", \"));\n",
+        "note": "URLSearchParams handles encoding for you."
+      },
+      {
+        "label": "POST JSON",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "for (const headers of [{ \"Content-Type\": \"application/json\" }, {}]) {\n  const res = await fetch(\"https://api.example.com/orders\", { method: \"POST\", headers, body: JSON.stringify({ items: [{ id: 2, qty: 2 }] }) });\n  const body = await res.json();\n  console.log(res.status, body.error || (\"order \" + body.id + \" total \" + body.total));\n}\n",
+        "note": "Without the header, the server cannot tell the body is JSON."
+      }
+    ]
+  },
+  {
+    "id": "object-065",
+    "module": "object-065",
+    "title": "HTTP response explorer",
+    "slug": "065-http-response-explorer",
+    "lessons": [
+      "lesson-081"
+    ],
+    "projects": [
+      "project-32"
+    ],
+    "intro": "Request different endpoints and inspect each response's status, status text, ok flag, headers and body.",
+    "explanation": "Every response has a status code: 2xx success, 3xx redirect, 4xx client error, 5xx server error. res.ok is true for 200–299. fetch only rejects when no response arrives at all, so a 404 or 500 must be checked with res.ok. Headers describe the body, such as Content-Type.",
+    "experiment": [
+      "Run Status codes and find the first response with ok false.",
+      "In Headers, read X-Total-Count and explain what it tells a client.",
+      "In Body types, compare json() and text()."
+    ],
+    "prediction": {
+      "question": "fetch receives a 500 response. What happens?",
+      "options": [
+        "fetch rejects",
+        "It resolves with ok false",
+        "It retries",
+        "It returns null"
+      ],
+      "answer": 1,
+      "explanation": "Only network failures reject."
+    },
+    "programs": [
+      {
+        "label": "Status codes",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "for (const path of [\"/products/1\", \"/orders\", \"/products/99\", \"/status/500\", \"/text\"]) {\n  const res = await fetch(\"https://api.example.com\" + path);\n  console.log(path.padEnd(14), res.status, res.statusText.padEnd(22), \"ok:\", res.ok);\n}\n",
+        "note": "Read status and ok before using the body."
+      },
+      {
+        "label": "Headers",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const res = await fetch(\"https://api.example.com/products?limit=2&page=1\");\nconsole.log(\"content-type:\", res.headers.get(\"content-type\"));\nconsole.log(\"x-total-count:\", res.headers.get(\"x-total-count\"));\nconsole.log(\"items on this page:\", (await res.json()).length);\n",
+        "note": "Headers carry information about the response."
+      },
+      {
+        "label": "Body types",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const a = await fetch(\"https://api.example.com/text\");\nconsole.log(\"text():\", await a.text());\nconst b = await fetch(\"https://api.example.com/users/1\");\nconsole.log(\"json():\", (await b.json()).name);\ntry { await b.json(); } catch (e) { console.log(\"reading twice:\", e.name); }\n",
+        "note": "A body can be read once, as text or JSON."
+      }
+    ]
+  },
+  {
+    "id": "object-066",
+    "module": "object-066",
+    "title": "JSON response validator",
+    "slug": "066-json-response-validator",
+    "lessons": [
+      "lesson-082"
+    ],
+    "projects": [
+      "project-32"
+    ],
+    "intro": "Check API responses before using them: invalid JSON, error bodies, missing fields and wrong types.",
+    "explanation": "Never assume a response has the shape you expect. Check res.ok, read the body safely (invalid JSON throws a SyntaxError), and validate required fields and types before rendering. Clear validation messages turn mysterious undefined errors into fixable reports.",
+    "experiment": [
+      "Run Validate products and break one field in the sample.",
+      "In Invalid JSON, compare the parse error with an HTTP error.",
+      "Write a rule that requires price to be positive."
+    ],
+    "prediction": {
+      "question": "res.json() is called on a body that is not valid JSON. What happens?",
+      "options": [
+        "It returns null",
+        "It rejects with a SyntaxError",
+        "It returns the text",
+        "fetch rejects"
+      ],
+      "answer": 1,
+      "explanation": "Parsing fails, so the promise rejects."
+    },
+    "programs": [
+      {
+        "label": "Validate products",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const rules = { id: \"number\", name: \"string\", price: \"number\" };\nfunction validate(item) {\n  return Object.entries(rules).filter(([k, type]) => typeof item[k] !== type).map(([k, type]) => k + \" should be a \" + type);\n}\nconst good = await (await fetch(\"https://api.example.com/products/1\")).json();\nconst bad = { id: \"7\", name: \"Mystery\", price: null };\nconsole.log(\"product 1:\", validate(good).length ? validate(good) : \"valid\");\nconsole.log(\"bad item:\", validate(bad));\n",
+        "note": "A small schema catches surprises early."
+      },
+      {
+        "label": "Invalid JSON",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "async function getJSON(path) {\n  const res = await fetch(\"https://api.example.com\" + path);\n  const text = await res.text();\n  let data;\n  try { data = JSON.parse(text); } catch { throw new Error(path + \": response is not valid JSON\"); }\n  if (!res.ok) throw new Error(path + \": HTTP \" + res.status + \" \" + (data.error || \"\"));\n  return data;\n}\nfor (const p of [\"/broken-json\", \"/products/42\", \"/users/2\"]) {\n  try { console.log(\"ok:\", (await getJSON(p)).name); } catch (e) { console.log(e.message); }\n}\n",
+        "note": "Separate parse errors from HTTP errors."
+      }
+    ]
+  },
+  {
+    "id": "object-067",
+    "module": "object-067",
+    "title": "Network failure simulator",
+    "slug": "067-network-failure-simulator",
+    "lessons": [
+      "lesson-085"
+    ],
+    "projects": [
+      "project-34"
+    ],
+    "intro": "Trigger network errors, server errors, slow responses and invalid bodies, and see how a careful client reports each one.",
+    "explanation": "Requests fail in different ways: no connection (fetch rejects with TypeError), server errors (5xx), client errors (4xx), slow servers and broken bodies. Each needs a different message and a different decision about retrying. Classify failures first, then decide.",
+    "experiment": [
+      "Run Failure types and match each line to a kind of failure.",
+      "In User messages, change the wording for a 503.",
+      "Add a timeout case using AbortSignal.timeout(100) against /slow."
+    ],
+    "prediction": {
+      "question": "Which failure makes fetch reject?",
+      "options": [
+        "404",
+        "500",
+        "No network connection",
+        "Invalid JSON"
+      ],
+      "answer": 2,
+      "explanation": "Everything else is a response."
+    },
+    "programs": [
+      {
+        "label": "Failure types",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "async function classify(path, opts) {\n  try {\n    const res = await fetch(\"https://api.example.com\" + path, opts);\n    if (res.status >= 500) return \"server error \" + res.status + \" (temporary, may retry)\";\n    if (!res.ok) return \"client error \" + res.status + \" (fix the request)\";\n    await res.json();\n    return \"success\";\n  } catch (e) {\n    if (e.name === \"AbortError\" || e.name === \"TimeoutError\") return \"timed out\";\n    if (e.name === \"SyntaxError\") return \"invalid response body\";\n    return \"network error: \" + e.message;\n  }\n}\nfor (const p of [\"/users/1\", \"/network-error\", \"/status/503\", \"/products/99\", \"/broken-json\"]) console.log(p.padEnd(15), classify.name && await classify(p));\nconsole.log(\"/slow?ms=800\".padEnd(15), await classify(\"/slow?ms=800\", { signal: AbortSignal.timeout(100) }));\n",
+        "note": "Different failures need different handling."
+      },
+      {
+        "label": "User messages",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const messages = { network: \"You seem to be offline. Check your connection.\", 503: \"The service is busy. Trying again shortly.\", 404: \"We couldn't find that item.\" };\nasync function friendly(path) {\n  try { const r = await fetch(\"https://api.example.com\" + path); return r.ok ? \"Loaded.\" : messages[r.status] || \"Something went wrong (\" + r.status + \").\"; }\n  catch { return messages.network; }\n}\nfor (const p of [\"/network-error\", \"/status/503\", \"/products/77\", \"/status/418\"]) console.log(await friendly(p));\n",
+        "note": "Tell users what happened and what to do."
+      }
+    ]
+  },
+  {
+    "id": "object-068",
+    "module": "object-068",
+    "title": "Request cancellation laboratory",
+    "slug": "068-request-cancellation-laboratory",
+    "lessons": [
+      "lesson-085"
+    ],
+    "projects": [
+      "project-35"
+    ],
+    "intro": "Cancel requests with AbortController, add timeouts, and see how cancelled requests are reported.",
+    "explanation": "An AbortController's signal can be passed to fetch. Calling abort() rejects the request with an AbortError, which you usually ignore rather than show as a failure. AbortSignal.timeout(ms) cancels automatically. Cancelling outdated searches prevents stale results.",
+    "experiment": [
+      "Run Abort a slow request and change when abort is called.",
+      "In Timeout, give the request enough time to finish.",
+      "In Latest search wins, add a fourth search."
+    ],
+    "prediction": {
+      "question": "What does fetch do when its signal is aborted?",
+      "options": [
+        "Resolves with null",
+        "Rejects with an AbortError",
+        "Keeps going",
+        "Retries"
+      ],
+      "answer": 1,
+      "explanation": "Catch it and check e.name === \"AbortError\"."
+    },
+    "programs": [
+      {
+        "label": "Abort a slow request",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const controller = new AbortController();\nconst request = fetch(\"https://api.example.com/slow?ms=500\", { signal: controller.signal });\nsetTimeout(() => controller.abort(), 50);\ntry { await request; console.log(\"finished\"); }\ncatch (e) { console.log(\"cancelled:\", e.name); }\n",
+        "note": "abort() rejects the pending request."
+      },
+      {
+        "label": "Timeout",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "for (const ms of [50, 300]) {\n  try {\n    const res = await fetch(\"https://api.example.com/slow?ms=\" + ms, { signal: AbortSignal.timeout(150) });\n    console.log(ms + \" ms server:\", (await res.json()).waited !== undefined ? \"loaded\" : \"loaded\");\n  } catch (e) { console.log(ms + \" ms server:\", e.name); }\n}\n",
+        "note": "AbortSignal.timeout cancels automatically."
+      },
+      {
+        "label": "Latest search wins",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "let controller;\nasync function search(term, delay) {\n  controller?.abort();\n  controller = new AbortController();\n  try {\n    const res = await fetch(\"https://api.example.com/products?q=\" + term + \"&delay=\" + delay, { signal: controller.signal });\n    console.log(\"showing results for\", term, \"->\", (await res.json()).map((p) => p.name).join(\", \"));\n  } catch (e) { console.log(\"dropped\", term, \"(\" + e.name + \")\"); }\n}\nawait Promise.all([search(\"l\", 150), search(\"la\", 100), search(\"lamp\", 20)]);\n",
+        "note": "Only the newest search reaches the screen."
+      }
+    ]
+  },
+  {
+    "id": "object-069",
+    "module": "object-069",
+    "title": "Retry and backoff explorer",
+    "slug": "069-retry-and-backoff-explorer",
+    "lessons": [
+      "lesson-085"
+    ],
+    "projects": [
+      "project-34"
+    ],
+    "intro": "Retry a flaky endpoint with different attempt limits and delays and see which failures are worth retrying.",
+    "explanation": "Retry only temporary failures: network errors, 408, 429 and 5xx. Wait longer between attempts (exponential backoff, often with random jitter) so a struggling server can recover, respect a Retry-After header, and stop after a limit. Never retry 4xx errors such as 404 or 422, and be careful retrying non-idempotent POSTs.",
+    "experiment": [
+      "Run Backoff and change fails=2 to fails=4.",
+      "Lower the attempt limit to 2 and read the final error.",
+      "Point the retry at /products/99 and check that it stops at once."
+    ],
+    "prediction": {
+      "question": "Which response should be retried?",
+      "options": [
+        "404 Not Found",
+        "422 Unprocessable",
+        "503 Service Unavailable",
+        "401 Unauthorized"
+      ],
+      "answer": 2,
+      "explanation": "503 is temporary; the others need a different request."
+    },
+    "programs": [
+      {
+        "label": "Backoff",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const retryable = (status) => status === 408 || status === 429 || status >= 500;\nasync function getWithRetry(url, { attempts = 4, base = 20 } = {}) {\n  for (let i = 1; i <= attempts; i++) {\n    const res = await fetch(url);\n    if (res.ok) return \"attempt \" + i + \": ok\";\n    if (!retryable(res.status) || i === attempts) return \"attempt \" + i + \": giving up with \" + res.status;\n    const wait = base * 2 ** (i - 1);\n    console.log(\"attempt \" + i + \": \" + res.status + \", waiting \" + wait + \" ms\");\n    await new Promise((r) => setTimeout(r, wait));\n  }\n}\nconsole.log(await getWithRetry(\"https://api.example.com/flaky?key=lab&fails=2\"));\nconsole.log(await getWithRetry(\"https://api.example.com/products/99\"));\n",
+        "note": "Wait longer after each failure; stop on permanent errors."
+      }
+    ]
+  },
+  {
+    "id": "object-070",
+    "module": "object-070",
+    "title": "Prototype chain visualizer",
+    "slug": "070-prototype-chain-visualizer",
+    "lessons": [
+      "lesson-086"
+    ],
+    "projects": [
+      "project-39"
+    ],
+    "intro": "Build objects with Object.create and classes and print each object's prototype chain and where a property is found.",
+    "explanation": "When a property is missing on an object, JavaScript looks at its prototype, then that object's prototype, up to Object.prototype and finally null. Writes always create own properties. Object.getPrototypeOf walks the chain and Object.hasOwn tells own properties from inherited ones.",
+    "experiment": [
+      "Run Show the chain and add a fourth level.",
+      "In Where is it found?, look up toString and explain the answer.",
+      "In Classes, compare the chain of an instance with a plain object."
+    ],
+    "prediction": {
+      "question": "Where is `[].map` defined?",
+      "options": [
+        "On the array",
+        "On Array.prototype",
+        "On Object.prototype",
+        "On window"
+      ],
+      "answer": 1,
+      "explanation": "Arrays inherit map from Array.prototype."
+    },
+    "programs": [
+      {
+        "label": "Show the chain",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const animal = { kind: \"animal\", describe() { return \"I am a \" + this.kind; } };\nconst dog = Object.create(animal); dog.kind = \"dog\";\nconst puppy = Object.create(dog); puppy.age = 1;\nconst names = new Map([[animal, \"animal\"], [dog, \"dog\"], [puppy, \"puppy\"], [Object.prototype, \"Object.prototype\"]]);\nconst chain = [];\nfor (let o = puppy; o; o = Object.getPrototypeOf(o)) chain.push(names.get(o));\nconsole.log(chain.join(\" -> \") + \" -> null\");\nconsole.log(puppy.describe());\n",
+        "note": "Lookups walk this chain from left to right."
+      },
+      {
+        "label": "Where is it found?",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const base = { a: 1, shared: \"base\" };\nconst child = Object.create(base); child.b = 2; child.shared = \"child\";\nfunction owner(obj, key) {\n  let depth = 0;\n  for (let o = obj; o; o = Object.getPrototypeOf(o), depth++) if (Object.hasOwn(o, key)) return key + \" found \" + depth + \" step(s) up\";\n  return key + \" not found\";\n}\nfor (const key of [\"b\", \"a\", \"shared\", \"toString\", \"missing\"]) console.log(owner(child, key));\n",
+        "note": "Shadowed properties are found on the closer object."
+      },
+      {
+        "label": "Classes",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Shape { area() { return 0; } }\nclass Square extends Shape { constructor(s) { super(); this.s = s; } area() { return this.s ** 2; } }\nconst sq = new Square(3);\nconsole.log(Object.getPrototypeOf(sq) === Square.prototype, Object.getPrototypeOf(Square.prototype) === Shape.prototype);\nconsole.log(Object.keys(sq), Object.getOwnPropertyNames(Square.prototype));\n",
+        "note": "Classes build the same prototype chain."
+      }
+    ]
+  },
+  {
+    "id": "object-071",
+    "module": "object-071",
+    "title": "Class instance explorer",
+    "slug": "071-class-instance-explorer",
+    "lessons": [
+      "lesson-087",
+      "lesson-088"
+    ],
+    "projects": [
+      "project-39"
+    ],
+    "intro": "Create class instances and see which data lives on the instance, which methods live on the prototype, and what private fields hide.",
+    "explanation": "A class's constructor sets per-instance data; methods are stored once on the prototype and shared. Static members live on the class itself. Private #fields exist on each instance but are invisible to outside code, Object.keys and JSON.",
+    "experiment": [
+      "Run Instances and prototypes and add a method.",
+      "In Private fields, try to read the field from outside (and read the error).",
+      "In Static members, call the static method on an instance."
+    ],
+    "prediction": {
+      "question": "Where does a class method live?",
+      "options": [
+        "On every instance",
+        "On the class prototype",
+        "On the global object",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanation": "All instances share it through the prototype."
+    },
+    "programs": [
+      {
+        "label": "Instances and prototypes",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Counter { constructor(name) { this.name = name; this.count = 0; } inc() { this.count++; return this; } }\nconst a = new Counter(\"a\").inc().inc(), b = new Counter(\"b\");\nconsole.log(\"a own keys:\", Object.keys(a), \"count:\", a.count);\nconsole.log(\"b count:\", b.count);\nconsole.log(\"shared method:\", a.inc === b.inc, Object.hasOwn(a, \"inc\"));\n",
+        "note": "Data per instance, methods shared."
+      },
+      {
+        "label": "Private fields",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Account {\n  #balance = 0;\n  deposit(n) { if (n <= 0) throw new RangeError(\"positive amounts only\"); this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst acc = new Account();\nacc.deposit(25);\nconsole.log(\"balance:\", acc.balance, \"| keys:\", Object.keys(acc), \"| JSON:\", JSON.stringify(acc));\ntry { acc.deposit(-5); } catch (e) { console.log(e.name + \": \" + e.message); }\n",
+        "note": "Private state can only change through the class's methods."
+      },
+      {
+        "label": "Static members",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Temperature {\n  static fromF(f) { return new Temperature(Math.round((f - 32) * 5 / 9)); }\n  constructor(c) { this.c = c; }\n}\nconsole.log(Temperature.fromF(212).c, typeof Temperature.fromF, typeof new Temperature(1).fromF);\n",
+        "note": "Static methods belong to the class, not instances."
+      }
+    ]
+  },
+  {
+    "id": "object-072",
+    "module": "object-072",
+    "title": "Composition laboratory",
+    "slug": "072-composition-laboratory",
+    "lessons": [
+      "lesson-089",
+      "lesson-094",
+      "lesson-095"
+    ],
+    "projects": [
+      "project-39"
+    ],
+    "intro": "Assemble objects from small behaviours and swap collaborators, then compare with an inheritance tree.",
+    "explanation": "Composition builds objects from parts they have or abilities they can use, instead of inheriting everything from a parent. Collaborators passed in from outside (dependency injection) can be replaced, for example with a fake in tests. Small parts are easier to reuse and to change than deep class hierarchies.",
+    "experiment": [
+      "Run Abilities and give the robot a new ability.",
+      "In Swap a collaborator, write a logger that counts messages.",
+      "In Inheritance trouble, add a Penguin to both versions."
+    ],
+    "prediction": {
+      "question": "A Car uses an Engine. Which relationship is that?",
+      "options": [
+        "is-a (inheritance)",
+        "has-a (composition)",
+        "Neither",
+        "Both"
+      ],
+      "answer": 1,
+      "explanation": "A car has an engine; it is not one."
+    },
+    "programs": [
+      {
+        "label": "Abilities",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const walker = (self) => ({ walk: () => self.name + \" walks\" });\nconst talker = (self) => ({ talk: () => self.name + \" says hi\" });\nconst flyer = (self) => ({ fly: () => self.name + \" flies\" });\nconst make = (name, ...abilities) => abilities.reduce((obj, a) => Object.assign(obj, a(obj)), { name });\nconst robot = make(\"Robo\", walker, talker);\nconst drone = make(\"Zip\", flyer);\nconsole.log(robot.walk(), \"|\", robot.talk(), \"|\", typeof robot.fly);\nconsole.log(drone.fly(), \"|\", typeof drone.walk);\n",
+        "note": "Each object gets only the abilities it needs."
+      },
+      {
+        "label": "Swap a collaborator",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Checkout { constructor(logger) { this.logger = logger; } pay(n) { this.logger.log(\"paid \" + n); return n; } }\nconst consoleLogger = { log: (m) => console.log(\"[console] \" + m) };\nconst memory = { lines: [], log(m) { this.lines.push(m); } };\nnew Checkout(consoleLogger).pay(10);\nnew Checkout(memory).pay(20);\nconsole.log(\"memory logger kept:\", memory.lines);\n",
+        "note": "The checkout never knows which logger it has."
+      },
+      {
+        "label": "Inheritance trouble",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "class Bird { fly() { return \"flies\"; } }\nclass Penguin extends Bird { fly() { throw new Error(\"Penguins cannot fly\"); } }\ntry { new Penguin().fly(); } catch (e) { console.log(\"inheritance:\", e.message); }\nconst canSwim = { swim: () => \"swims\" };\nconst penguin = Object.assign({ name: \"Pip\" }, canSwim);\nconsole.log(\"composition:\", penguin.name, penguin.swim(), typeof penguin.fly);\n",
+        "note": "Composition avoids inheriting abilities that do not fit."
+      }
+    ]
+  },
+  {
+    "id": "object-073",
+    "module": "object-073",
+    "title": "Iterator visualizer",
+    "slug": "073-iterator-visualizer",
+    "lessons": [
+      "lesson-090"
+    ],
+    "projects": [
+      "project-33"
+    ],
+    "intro": "Call next() on iterators one step at a time and see the { value, done } results that for...of and spread use behind the scenes.",
+    "explanation": "An iterable has a Symbol.iterator method that returns an iterator; an iterator has next(), which returns { value, done }. for...of, spread, destructuring and Array.from all use this protocol. Adding Symbol.iterator to your own objects makes them work with all of these.",
+    "experiment": [
+      "Run Step by step and add another next() call.",
+      "In Custom iterable, change the range and spread it.",
+      "In One-shot iterators, explain why the second loop prints nothing."
+    ],
+    "prediction": {
+      "question": "What does next() return when an iterator is finished?",
+      "options": [
+        "null",
+        "{ value: undefined, done: true }",
+        "It throws",
+        "false"
+      ],
+      "answer": 1,
+      "explanation": "done: true tells loops to stop."
+    },
+    "programs": [
+      {
+        "label": "Step by step",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const it = [\"red\", \"green\"][Symbol.iterator]();\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconst map = new Map([[\"a\", 1]]);\nconsole.log(JSON.stringify(map.entries().next()));\n",
+        "note": "Every iterable hands out values through next()."
+      },
+      {
+        "label": "Custom iterable",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const range = { from: 3, to: 6, [Symbol.iterator]() { let n = this.from, to = this.to; return { next: () => n <= to ? { value: n++, done: false } : { value: undefined, done: true } }; } };\nconsole.log([...range]);\nfor (const n of range) if (n % 2 === 0) console.log(\"even:\", n);\nconst [first, second] = range;\nconsole.log(first, second);\n",
+        "note": "One method makes the object work everywhere."
+      },
+      {
+        "label": "One-shot iterators",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const it = [1, 2, 3].values();\nconsole.log(\"first pass:\", [...it]);\nconsole.log(\"second pass:\", [...it]);\nconst arr = [1, 2, 3];\nconsole.log(\"arrays restart:\", [...arr], [...arr]);\n",
+        "note": "An iterator is used up; an iterable makes fresh ones."
+      }
+    ]
+  },
+  {
+    "id": "object-074",
+    "module": "object-074",
+    "title": "Generator execution explorer",
+    "slug": "074-generator-execution-explorer",
+    "lessons": [
+      "lesson-090"
+    ],
+    "projects": [
+      "project-33"
+    ],
+    "intro": "Step through a generator with next() and watch it pause at each yield, resume, and finish.",
+    "explanation": "A generator function (function*) does not run when called; it returns a generator object. Each next() runs it until the next yield, which hands out a value and pauses. return ends it. Generators make lazy and infinite sequences easy, and yield* delegates to another iterable.",
+    "experiment": [
+      "Run Pausing and count how many next() calls are needed.",
+      "In Lazy pipeline, change take(5) to take(2) and count the reads.",
+      "In yield*, add another level to the tree."
+    ],
+    "prediction": {
+      "question": "When does a generator function's body start running?",
+      "options": [
+        "When it is called",
+        "On the first next()",
+        "On import",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Calling it only creates the generator object."
+    },
+    "programs": [
+      {
+        "label": "Pausing",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function* steps() {\n  console.log(\"  (running until the first yield)\");\n  yield \"boil water\";\n  console.log(\"  (resumed)\");\n  yield \"add tea\";\n  return \"done\";\n}\nconst g = steps();\nconsole.log(\"created; nothing ran yet\");\nconsole.log(JSON.stringify(g.next()));\nconsole.log(JSON.stringify(g.next()));\nconsole.log(JSON.stringify(g.next()));\n",
+        "note": "Each next() resumes the generator where it paused."
+      },
+      {
+        "label": "Lazy pipeline",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "let reads = 0;\nfunction* naturals() { for (let n = 1; ; n++) { reads++; yield n; } }\nfunction* filter(it, fn) { for (const x of it) if (fn(x)) yield x; }\nfunction* take(it, k) { if (k <= 0) return; for (const x of it) { yield x; if (--k === 0) return; } }\nconsole.log([...take(filter(naturals(), (n) => n % 3 === 0), 5)]);\nconsole.log(\"numbers read:\", reads);\n",
+        "note": "Only the values that are needed are computed."
+      },
+      {
+        "label": "yield*",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const tree = { name: \"src\", kids: [{ name: \"app.js\", kids: [] }, { name: \"ui\", kids: [{ name: \"button.js\", kids: [] }] }] };\nfunction* walk(node, depth = 0) { yield \"  \".repeat(depth) + node.name; for (const k of node.kids) yield* walk(k, depth + 1); }\nfor (const line of walk(tree)) console.log(line);\n",
+        "note": "yield* hands over to a nested generator."
+      }
+    ]
+  },
+  {
+    "id": "object-075",
+    "module": "object-075",
+    "title": "Module dependency graph",
+    "slug": "075-module-dependency-graph",
+    "lessons": [
+      "lesson-091",
+      "lesson-092",
+      "lesson-093"
+    ],
+    "projects": [
+      "project-39"
+    ],
+    "intro": "Load small modules that import each other and see the evaluation order, shared module state and how to find cycles in an import graph.",
+    "explanation": "Each module is evaluated once, after the modules it imports. Importers share the same instance, and imports are live, read-only bindings. A clear graph has dependencies pointing one way (UI to logic, never back) and no cycles; tools sort the graph to decide load order.",
+    "experiment": [
+      "Run Evaluation order and add a third module.",
+      "In Shared instance, import the store a third time.",
+      "In Load order, add a cycle and read the error."
+    ],
+    "prediction": {
+      "question": "Two modules import store.js and each adds an item. How many items does the store hold?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "It depends on the browser"
+      ],
+      "answer": 1,
+      "explanation": "There is one shared module instance."
+    },
+    "programs": [
+      {
+        "label": "Evaluation order",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const mod = (code) => \"data:text/javascript,\" + encodeURIComponent(code + \"\\n// \" + Math.random());\nglobalThis.__order = [];\nconst a = mod(\"globalThis.__order.push('a evaluated'); export const a = 1;\");\nconst b = mod(`import { a } from \"${a}\"; globalThis.__order.push(\"b evaluated (imports a)\"); export const b = a + 1;`);\nconst main = await import(mod(`import { b } from \"${b}\"; globalThis.__order.push(\"main evaluated (imports b)\"); export const result = b * 10;`));\nconsole.log(globalThis.__order.join(\" -> \"));\nconsole.log(\"result:\", main.result);\n",
+        "note": "Dependencies are evaluated before the modules that import them."
+      },
+      {
+        "label": "Shared instance",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const mod = (code) => \"data:text/javascript,\" + encodeURIComponent(code + \"\\n// \" + Math.random());\nconst store = mod(\"const items = []; export const add = (x) => items.push(x); export const size = () => items.length;\");\nconst first = await import(store), second = await import(store);\nfirst.add(\"lamp\"); second.add(\"pen\");\nconsole.log(\"same instance:\", first === second, \"| size:\", first.size());\n",
+        "note": "A module is a natural singleton."
+      },
+      {
+        "label": "Load order",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function loadOrder(graph) {\n  const done = new Set(), visiting = new Set(), order = [];\n  const visit = (f, path) => {\n    if (done.has(f)) return;\n    if (visiting.has(f)) throw new Error(\"Circular import: \" + [...path.slice(path.indexOf(f)), f].join(\" -> \"));\n    visiting.add(f); (graph[f] || []).forEach((d) => visit(d, [...path, f])); visiting.delete(f); done.add(f); order.push(f);\n  };\n  Object.keys(graph).forEach((f) => visit(f, []));\n  return order;\n}\nconsole.log(loadOrder({ \"main.js\": [\"ui.js\", \"api.js\"], \"ui.js\": [\"logic.js\"], \"api.js\": [], \"logic.js\": [] }).join(\", \"));\ntry { loadOrder({ \"a.js\": [\"b.js\"], \"b.js\": [\"a.js\"] }); } catch (e) { console.log(e.message); }\n",
+        "note": "A topological sort gives a safe order and finds cycles."
+      }
+    ]
+  },
+  {
+    "id": "object-076",
+    "module": "object-076",
+    "title": "Canvas coordinate explorer",
+    "slug": "076-canvas-coordinate-explorer",
+    "lessons": [
+      "lesson-096"
+    ],
+    "projects": [
+      "project-36"
+    ],
+    "intro": "Click on a canvas and compare page, element and canvas coordinates, with and without CSS scaling.",
+    "explanation": "Canvas coordinates start at the top-left and y grows downwards. Mouse events report positions relative to the viewport (clientX, clientY). Subtract the canvas's bounding rectangle and border, then scale by canvas.width / clientWidth when CSS resizes the canvas, to get drawing coordinates.",
+    "experiment": [
+      "Run Coordinates and click around the canvas in the preview.",
+      "In Scaled canvas, compare the raw and corrected positions.",
+      "In Grid, change the spacing and click again."
+    ],
+    "prediction": {
+      "question": "A canvas is 200 pixels wide but displayed at 400 CSS pixels. A click is 100 CSS pixels from its left edge. What is the canvas x?",
+      "options": [
+        "100",
+        "50",
+        "200",
+        "400"
+      ],
+      "answer": 1,
+      "explanation": "Scale by 200 / 400."
+    },
+    "programs": [
+      {
+        "label": "Coordinates",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"140\" style=\"border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const canvas = document.querySelector(\"#c\"), ctx = canvas.getContext(\"2d\");\nctx.fillStyle = \"#e0f2fe\"; ctx.fillRect(0, 0, canvas.width, canvas.height);\nctx.fillStyle = \"#0f172a\"; ctx.font = \"12px sans-serif\"; ctx.fillText(\"(0, 0) is here\", 4, 14);\ncanvas.addEventListener(\"click\", (e) => {\n  const r = canvas.getBoundingClientRect();\n  const x = Math.round((e.clientX - r.left - canvas.clientLeft) * canvas.width / canvas.clientWidth);\n  const y = Math.round((e.clientY - r.top - canvas.clientTop) * canvas.height / canvas.clientHeight);\n  ctx.fillStyle = \"#dc2626\"; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();\n  document.querySelector(\"#out\").textContent = \"client (\" + Math.round(e.clientX) + \", \" + Math.round(e.clientY) + \") -> canvas (\" + x + \", \" + y + \")\";\n});\nconsole.log(\"Click the canvas in the preview.\");\n",
+        "note": "Click to plot points; the text shows both coordinate systems."
+      },
+      {
+        "label": "Scaled canvas",
+        "html": "<canvas id=\"c\" width=\"120\" height=\"60\" style=\"width:240px;height:120px;border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const canvas = document.querySelector(\"#c\");\nconst r = canvas.getBoundingClientRect();\nconst clientX = r.left + canvas.clientLeft + 120, clientY = r.top + canvas.clientTop + 60;\nconsole.log(\"drawing size:\", canvas.width + \"x\" + canvas.height, \"| shown at:\", canvas.clientWidth + \"x\" + canvas.clientHeight);\nconsole.log(\"raw offset:\", Math.round(clientX - r.left - canvas.clientLeft), \"-> corrected x:\", Math.round((clientX - r.left - canvas.clientLeft) * canvas.width / canvas.clientWidth));\n",
+        "note": "CSS size and drawing size can differ."
+      },
+      {
+        "label": "Grid",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"140\" style=\"border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const canvas = document.querySelector(\"#c\"), ctx = canvas.getContext(\"2d\");\nconst step = 40;\nctx.strokeStyle = \"#cbd5e1\"; ctx.fillStyle = \"#475569\"; ctx.font = \"10px sans-serif\";\nfor (let x = 0; x <= canvas.width; x += step) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, canvas.height); ctx.stroke(); ctx.fillText(x, x + 2, 10); }\nfor (let y = step; y <= canvas.height; y += step) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(canvas.width, y + 0.5); ctx.stroke(); ctx.fillText(y, 2, y - 2); }\nconsole.log(\"grid every \" + step + \" px; y grows downwards\");\n",
+        "note": "A labelled grid makes coordinates visible."
+      }
+    ]
+  },
+  {
+    "id": "object-077",
+    "module": "object-077",
+    "title": "Animation frame visualizer",
+    "slug": "077-animation-frame-visualizer",
+    "lessons": [
+      "lesson-096",
+      "lesson-100"
+    ],
+    "projects": [
+      "project-36"
+    ],
+    "intro": "Run requestAnimationFrame loops, measure frame times, and see how long tasks cause dropped frames.",
+    "explanation": "requestAnimationFrame runs your callback before the next repaint, usually about every 16.7 ms at 60 Hz. Move objects by elapsed time so speed is the same on every display. Any task longer than a frame delays drawing and makes animation stutter; split work up or move it to a worker.",
+    "experiment": [
+      "Run Frame timing and read the average frame time.",
+      "In Time-based movement, compare positions after the same time on different frame counts.",
+      "In Dropped frames, change the busy time from 60 to 5 ms."
+    ],
+    "prediction": {
+      "question": "Why move animation by elapsed time instead of a fixed amount per frame?",
+      "options": [
+        "It uses less memory",
+        "Speed stays the same at any frame rate",
+        "It is required",
+        "It avoids clearRect"
+      ],
+      "answer": 1,
+      "explanation": "High-refresh screens call you more often."
+    },
+    "programs": [
+      {
+        "label": "Frame timing",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"140\" style=\"border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const times = [];\nawait new Promise((done) => { const f = (t) => { times.push(t); times.length < 31 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });\nconst gaps = times.slice(1).map((t, i) => t - times[i]);\nconst avg = gaps.reduce((s, g) => s + g, 0) / gaps.length;\nconsole.log(\"frames:\", gaps.length, \"| average gap:\", avg.toFixed(1), \"ms | about\", Math.round(1000 / avg), \"frames per second\");\n",
+        "note": "Your display's refresh rate decides how often frames run."
+      },
+      {
+        "label": "Time-based movement",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"140\" style=\"border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const canvas = document.querySelector(\"#c\"), ctx = canvas.getContext(\"2d\");\nconst ball = { x: 10, speed: 100 };\nlet last = null;\nawait new Promise((done) => {\n  const frame = (t) => {\n    if (last !== null) ball.x += ball.speed * (t - last) / 1000;\n    last = t;\n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n    ctx.beginPath(); ctx.arc(ball.x, 70, 10, 0, Math.PI * 2); ctx.fillStyle = \"#f97316\"; ctx.fill();\n    ball.x < 200 ? requestAnimationFrame(frame) : done();\n  };\n  requestAnimationFrame(frame);\n});\nconsole.log(\"ball reached x =\", Math.round(ball.x), \"moving 100 px per second\");\n",
+        "note": "Clear, update by elapsed time, draw."
+      },
+      {
+        "label": "Dropped frames",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"140\" style=\"border:1px solid #94a3b8\"></canvas>\n<p id=\"out\"></p>\n",
+        "js": "const gaps = [];\nlet last = null, frames = 0;\nawait new Promise((done) => {\n  const f = (t) => {\n    if (last !== null) gaps.push(t - last);\n    last = t;\n    if (++frames === 5) { const s = performance.now(); while (performance.now() - s < 60) {} }\n    frames < 15 ? requestAnimationFrame(f) : done();\n  };\n  requestAnimationFrame(f);\n});\nconst longest = Math.max(...gaps);\nconsole.log(\"longest gap between frames:\", Math.round(longest) >= 50 ? \"50+ ms (frames were dropped)\" : Math.round(longest) + \" ms\");\n",
+        "note": "A 60 ms task blocks several frames."
+      }
+    ]
+  },
+  {
+    "id": "object-078",
+    "module": "object-078",
+    "title": "Web Worker communication explorer",
+    "slug": "078-web-worker-communication-explorer",
+    "lessons": [
+      "lesson-097"
+    ],
+    "projects": [
+      "project-37"
+    ],
+    "intro": "Send messages to a worker and back, compare the main thread's responsiveness, and see copying versus transferring data.",
+    "explanation": "Workers run on another thread and communicate only through postMessage. Messages are copied with structured clone; ArrayBuffers can be transferred instead, which moves them without copying and empties the sender's copy. Workers have no DOM, so the page renders the results.",
+    "experiment": [
+      "Run Round trip and change the number sent.",
+      "In Main thread stays free, count the ticks during the work.",
+      "In Copy or transfer, compare the byte lengths afterwards."
+    ],
+    "prediction": {
+      "question": "Can a worker change document.body?",
+      "options": [
+        "Yes",
+        "No: workers have no DOM",
+        "Only with permission",
+        "Only in Chrome"
+      ],
+      "answer": 1,
+      "explanation": "Send results back and let the page update."
+    },
+    "programs": [
+      {
+        "label": "Round trip",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const worker = new Worker(URL.createObjectURL(new Blob([\"onmessage = (e) => postMessage(e.data.map((n) => n * n));\"], { type: \"text/javascript\" })));\nconst result = await new Promise((resolve) => { worker.onmessage = (e) => resolve(e.data); worker.postMessage([1, 2, 3, 4]); });\nconsole.log(\"squares from the worker:\", result);\nworker.terminate();\n",
+        "note": "postMessage out, message event back."
+      },
+      {
+        "label": "Main thread stays free",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const worker = new Worker(URL.createObjectURL(new Blob([`onmessage = () => { const s = performance.now(); while (performance.now() - s < 300) {} postMessage(\"done\"); };`], { type: \"text/javascript\" })));\nlet ticks = 0;\nconst timer = setInterval(() => ticks++, 20);\nawait new Promise((resolve) => { worker.onmessage = resolve; worker.postMessage(\"go\"); });\nclearInterval(timer);\nconsole.log(\"timer ticks while the worker was busy:\", ticks > 5 ? \"many (page stayed responsive)\" : ticks);\nworker.terminate();\n",
+        "note": "The page keeps running while the worker works."
+      },
+      {
+        "label": "Copy or transfer",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const worker = new Worker(URL.createObjectURL(new Blob([\"onmessage = (e) => postMessage(e.data.byteLength);\"], { type: \"text/javascript\" })));\nconst ask = (data, transfer) => new Promise((r) => { worker.onmessage = (e) => r(e.data); worker.postMessage(data, transfer || []); });\nconst a = new ArrayBuffer(1024), b = new ArrayBuffer(1024);\nconsole.log(\"copied: worker saw\", await ask(a), \"bytes; page still has\", a.byteLength);\nconsole.log(\"transferred: worker saw\", await ask(b, [b]), \"bytes; page now has\", b.byteLength);\nworker.terminate();\n",
+        "note": "Transfer moves the memory instead of copying it."
+      }
+    ]
+  },
+  {
+    "id": "object-079",
+    "module": "object-079",
+    "title": "File processing laboratory",
+    "slug": "079-file-processing-laboratory",
+    "lessons": [
+      "lesson-098"
+    ],
+    "projects": [
+      "project-37"
+    ],
+    "intro": "Inspect File and Blob objects, read them as text or bytes, slice them, and build downloadable results.",
+    "explanation": "A File is a Blob with a name. Read it with await file.text() or arrayBuffer(); slice reads only part. Check size and content before trusting it. new Blob([...]) creates data, and URL.createObjectURL makes a temporary link for downloads or previews, which should be revoked afterwards.",
+    "experiment": [
+      "Run Inspect a file and pick your own file in the preview's input.",
+      "In Identify by bytes, add the JPEG signature.",
+      "In Build a download, change the CSV and click the link in the preview."
+    ],
+    "prediction": {
+      "question": "How many bytes is `new Blob([\"abc\"])`?",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "One byte per ASCII character."
+    },
+    "programs": [
+      {
+        "label": "Inspect a file",
+        "html": "<input type=\"file\" id=\"f\">\n<p id=\"out\"></p>\n",
+        "js": "async function describe(file) {\n  const head = await file.slice(0, 40).text();\n  return file.name + \" | \" + (file.type || \"unknown type\") + \" | \" + file.size + \" bytes | starts with: \" + JSON.stringify(head);\n}\nconst input = document.querySelector(\"#f\");\ninput.addEventListener(\"change\", async () => { document.querySelector(\"#out\").textContent = await describe(input.files[0]); });\nconsole.log(await describe(new File([\"city,temp\\nOslo,-3\\n\"], \"sample.csv\", { type: \"text/csv\" })));\nconsole.log(\"Choose a file in the preview to inspect it.\");\n",
+        "note": "Your file never leaves the browser."
+      },
+      {
+        "label": "Identify by bytes",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const signatures = { \"89504e47\": \"PNG\", \"25504446\": \"PDF\", \"47494638\": \"GIF\" };\nasync function kind(blob) {\n  const bytes = new Uint8Array(await blob.slice(0, 4).arrayBuffer());\n  return signatures[Array.from(bytes, (b) => b.toString(16).padStart(2, \"0\")).join(\"\")] || \"unknown\";\n}\nconsole.log(await kind(new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47])])), await kind(new Blob([\"%PDF-1.7\"])), await kind(new File([\"hi\"], \"x.png\")));\n",
+        "note": "The first bytes reveal the real format."
+      },
+      {
+        "label": "Build a download",
+        "html": "<a id=\"dl\">Download CSV</a>\n",
+        "js": "const csv = \"product,price\\nDesk lamp,24.99\\nNotebook,4.50\\n\";\nconst url = URL.createObjectURL(new Blob([csv], { type: \"text/csv\" }));\nconst link = document.querySelector(\"#dl\");\nlink.href = url; link.download = \"products.csv\";\nconsole.log(\"link ready:\", link.download, url.slice(0, 5));\n",
+        "note": "Click the link in the preview to save the file."
+      }
+    ]
+  },
+  {
+    "id": "object-080",
+    "module": "object-080",
+    "title": "Offline cache explorer",
+    "slug": "080-offline-cache-explorer",
+    "lessons": [
+      "lesson-099"
+    ],
+    "projects": [
+      "project-38"
+    ],
+    "intro": "Switch a simulated network on and off and watch cache-first, network-first and stale-while-revalidate strategies answer requests.",
+    "explanation": "A service worker can answer requests from Cache Storage. Cache first is fast and works offline but can be stale; network first is fresh but slow offline; stale-while-revalidate answers from the cache and refreshes in the background. The sandboxed runner has no service workers, so this lab uses a stand-in cache with the same methods.",
+    "experiment": [
+      "Run Strategies and read which source answered each request.",
+      "In Versioned caches, add a v4 and rerun the cleanup.",
+      "Change a strategy so errors are never cached."
+    ],
+    "prediction": {
+      "question": "Which strategy shows the cached copy immediately and updates it in the background?",
+      "options": [
+        "Cache first",
+        "Network first",
+        "Stale-while-revalidate",
+        "Network only"
+      ],
+      "answer": 2,
+      "explanation": "Fast now, fresh next time."
+    },
+    "programs": [
+      {
+        "label": "Strategies",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const store = new Map();\nconst cache = { match: async (u) => store.get(u), put: async (u, v) => { store.set(u, v); } };\nlet online = true;\nconst net = async (u) => { if (!online) throw new TypeError(\"offline\"); return (await (await fetch(u)).json()).name; };\nconst strategies = {\n  \"cache first\": async (u) => (await cache.match(u)) ? \"cache: \" + await cache.match(u) : (await cache.put(u, await net(u)), \"network: \" + await cache.match(u)),\n  \"network first\": async (u) => { try { const v = await net(u); await cache.put(u, v); return \"network: \" + v; } catch { const v = await cache.match(u); return v ? \"cache: \" + v : \"failed\"; } }\n};\nconst url = \"https://api.example.com/products/5\";\nfor (const state of [true, false]) {\n  online = state;\n  for (const [name, run] of Object.entries(strategies)) console.log((state ? \"online \" : \"offline\") + \" | \" + name.padEnd(13) + \" | \" + await run(url));\n}\n",
+        "note": "Each strategy trades freshness against speed and resilience."
+      },
+      {
+        "label": "Versioned caches",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const keys = [\"notes-v1\", \"notes-v2\", \"notes-v3\", \"fonts-v1\"];\nconst CURRENT = \"notes-v3\";\nconst stale = keys.filter((k) => k.startsWith(\"notes-v\") && k !== CURRENT);\nconsole.log(\"activate step deletes:\", stale.join(\", \"));\nconsole.log(\"kept:\", keys.filter((k) => !stale.includes(k)).join(\", \"));\n",
+        "note": "Clean up old versions when a new service worker activates."
+      }
+    ]
   }
 ]

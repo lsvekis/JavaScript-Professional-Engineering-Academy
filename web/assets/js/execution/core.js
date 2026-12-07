@@ -133,6 +133,217 @@ function JSPA_CORE_FACTORY(scope) {
     return { name: e.name || "Error", message: String(e.message), line, col };
   }
 
+  // ---------- practice API (Level 4 networking lessons) ----------
+  // fetch() to https://api.example.com is answered here with fictional data, so network lessons run the same way
+  // everywhere (worker, page preview, Node validation) and never reach the internet. Other hosts are refused with
+  // an explanation; downloaded files use the browser's real fetch. State (orders, todos, flaky counters) resets per run.
+  const API = "https://api.example.com";
+  const NET = { installed: false, state: null };
+  function netState() {
+    return {
+      orders: 1000, todoId: 3, flaky: {},
+      todos: [{ id: 1, title: "Read the fetch chapter", done: true }, { id: 2, title: "Build the weather widget", done: false }, { id: 3, title: "Write retry tests", done: false }],
+    };
+  }
+  const PRODUCTS = [
+    { id: 1, name: "Desk lamp", price: 24.99, category: "home", stock: 12 },
+    { id: 2, name: "Notebook", price: 4.5, category: "office", stock: 40 },
+    { id: 3, name: "Water bottle", price: 12, category: "outdoor", stock: 0 },
+    { id: 4, name: "Gel pens", price: 3.25, category: "office", stock: 25 },
+    { id: 5, name: "Camping mug", price: 9.75, category: "outdoor", stock: 7 },
+    { id: 6, name: "Plant pot", price: 15, category: "home", stock: 3 },
+  ];
+  const USERS = [
+    { id: 1, name: "Ada Park", email: "ada@example.com", role: "admin" },
+    { id: 2, name: "Ben Ito", email: "ben@example.com", role: "editor" },
+    { id: 3, name: "Cy Moreau", email: "cy@example.com", role: "viewer" },
+  ];
+  const WEATHER = { toronto: { city: "Toronto", tempC: 4, condition: "Cloudy" }, lisbon: { city: "Lisbon", tempC: 19, condition: "Sunny" }, oslo: { city: "Oslo", tempC: -3, condition: "Snow" } };
+  const STATUS_TEXT = { 200: "OK", 201: "Created", 204: "No Content", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed", 415: "Unsupported Media Type", 422: "Unprocessable Content", 429: "Too Many Requests", 500: "Internal Server Error", 503: "Service Unavailable" };
+  function abortError(signal) {
+    if (signal && signal.reason !== undefined) return signal.reason;
+    try { return new DOMException("This operation was aborted", "AbortError"); } catch (e) { const x = new Error("This operation was aborted"); x.name = "AbortError"; return x; }
+  }
+  function route(method, url, headers, body) {
+    const p = url.pathname.replace(/\/+$/, "") || "/";
+    const q = url.searchParams;
+    const json = (status, data, extra) => ({ status, body: data === undefined ? null : JSON.stringify(data), type: "application/json", headers: extra || {} });
+    const parts = p.split("/").filter(Boolean);
+    const S = NET.state;
+    const parseBody = () => {
+      const ct = headers.get("content-type") || "";
+      if (ct.includes("application/json")) { try { return { ok: true, value: JSON.parse(body || "null") }; } catch (e) { return { ok: false, error: "The body is not valid JSON." }; } }
+      if (ct.includes("application/x-www-form-urlencoded")) return { ok: true, value: Object.fromEntries(new URLSearchParams(body || "")) };
+      return { ok: false, unsupported: true, error: "Send JSON with the header Content-Type: application/json." };
+    };
+    if (parts[0] === "products") {
+      if (method !== "GET") return json(405, { error: "Products are read-only." });
+      if (parts[1]) { const item = PRODUCTS.find((x) => String(x.id) === parts[1]); return item ? json(200, item) : json(404, { error: "Product " + parts[1] + " not found" }); }
+      let list = PRODUCTS.slice();
+      if (q.get("category")) list = list.filter((x) => x.category === q.get("category"));
+      if (q.get("q")) list = list.filter((x) => x.name.toLowerCase().includes(q.get("q").toLowerCase()));
+      if (q.get("maxPrice")) list = list.filter((x) => x.price <= Number(q.get("maxPrice")));
+      if (q.get("inStock") === "true") list = list.filter((x) => x.stock > 0);
+      if (q.get("sort") === "price") list.sort((a, b) => a.price - b.price);
+      const total = list.length;
+      if (q.get("limit")) { const limit = Math.max(1, Number(q.get("limit")) || 1), page = Math.max(1, Number(q.get("page")) || 1); list = list.slice((page - 1) * limit, page * limit); }
+      return json(200, list, { "X-Total-Count": String(total) });
+    }
+    if (parts[0] === "users") {
+      if (parts[1]) { const u = USERS.find((x) => String(x.id) === parts[1]); return u ? json(200, u) : json(404, { error: "User " + parts[1] + " not found" }); }
+      return json(200, USERS);
+    }
+    if (parts[0] === "weather") {
+      const city = (q.get("city") || "").trim();
+      if (!city) return json(400, { error: "The city parameter is required." });
+      const w = WEATHER[city.toLowerCase()];
+      return w ? json(200, Object.assign({}, w, { units: q.get("units") === "f" ? "F" : "C", temp: q.get("units") === "f" ? Math.round(w.tempC * 9 / 5 + 32) : w.tempC })) : json(404, { error: "No weather for " + city });
+    }
+    if (parts[0] === "orders") {
+      if (method !== "POST") return json(405, { error: "Use POST to create an order." });
+      const b = parseBody();
+      if (!b.ok) return json(b.unsupported ? 415 : 400, { error: b.error });
+      const items = b.value && b.value.items;
+      if (!Array.isArray(items) || items.length === 0) return json(422, { error: "An order needs at least one item." });
+      let total = 0;
+      for (const it of items) {
+        const prod = PRODUCTS.find((x) => x.id === it.id);
+        if (!prod) return json(422, { error: "Unknown product " + it.id });
+        if (!Number.isInteger(it.qty) || it.qty < 1) return json(422, { error: "Quantity must be a whole number of at least 1." });
+        total += prod.price * it.qty;
+      }
+      const id = "ord-" + ++S.orders;
+      return json(201, { id, items, total: Math.round(total * 100) / 100, status: "received" }, { Location: "/orders/" + id });
+    }
+    if (parts[0] === "feedback") {
+      if (method !== "POST") return json(405, { error: "Use POST to send feedback." });
+      const b = parseBody();
+      if (!b.ok) return json(b.unsupported ? 415 : 400, { error: b.error });
+      const v = b.value || {};
+      const errors = {};
+      if (!v.name || !String(v.name).trim()) errors.name = "Name is required.";
+      if (!v.message || String(v.message).trim().length < 10) errors.message = "Message must be at least 10 characters.";
+      if (Object.keys(errors).length) return json(422, { error: "Please fix the highlighted fields.", errors });
+      return json(201, { received: true, name: String(v.name).trim() });
+    }
+    if (parts[0] === "todos") {
+      const id = parts[1] ? Number(parts[1]) : null;
+      const found = id === null ? null : S.todos.find((t) => t.id === id);
+      if (id !== null && !found) return json(404, { error: "Todo " + parts[1] + " not found" });
+      if (method === "GET") return json(200, id === null ? S.todos : found);
+      if (method === "DELETE" && found) { S.todos = S.todos.filter((t) => t !== found); return { status: 204, body: null, type: null, headers: {} }; }
+      const b = parseBody();
+      if (!b.ok) return json(b.unsupported ? 415 : 400, { error: b.error });
+      if (method === "POST" && id === null) {
+        const title = b.value && typeof b.value.title === "string" ? b.value.title.trim() : "";
+        if (!title) return json(422, { error: "A todo needs a title." });
+        const t = { id: ++S.todoId, title, done: false }; S.todos.push(t); return json(201, t, { Location: "/todos/" + t.id });
+      }
+      if ((method === "PATCH" || method === "PUT") && found) { Object.assign(found, b.value || {}, { id: found.id }); return json(200, found); }
+      return json(405, { error: method + " is not supported here." });
+    }
+    if (parts[0] === "echo") {
+      const h = {}; headers.forEach((v, k) => { h[k] = v; });
+      return json(200, { method, path: p, query: Object.fromEntries(q), headers: h, body: body || null });
+    }
+    if (parts[0] === "profile") {
+      if ((headers.get("authorization") || "") !== "Bearer demo-token") return json(401, { error: "Sign in required. Send the header Authorization: Bearer demo-token (a fictional practice token)." });
+      return json(200, { id: 1, name: "Ada Park", plan: "Pro" });
+    }
+    if (parts[0] === "status" && parts[1]) { const code = Number(parts[1]); if (code >= 200 && code <= 599) return json(code, code === 204 ? undefined : { status: code, message: STATUS_TEXT[code] || "Status " + code }); }
+    if (parts[0] === "slow") return Object.assign(json(200, { ok: true, waited: Math.min(Number(q.get("ms")) || 1000, 4000) }), { wait: Math.min(Number(q.get("ms")) || 1000, 4000) });
+    if (parts[0] === "flaky") {
+      const key = q.get("key") || "default", fails = Number(q.get("fails") ?? 2);
+      S.flaky[key] = (S.flaky[key] || 0) + 1;
+      return S.flaky[key] <= fails ? json(503, { error: "Temporarily unavailable, try again", attempt: S.flaky[key] }, { "Retry-After": "1" }) : json(200, { ok: true, attempt: S.flaky[key] });
+    }
+    if (parts[0] === "text") return { status: 200, body: "Hello from the practice API", type: "text/plain", headers: {} };
+    if (parts[0] === "broken-json") return { status: 200, body: "{\"name\": \"Lamp\", price: }", type: "application/json", headers: {} };
+    if (parts[0] === "network-error") return { fail: true };
+    return json(404, { error: "No such endpoint: " + p });
+  }
+  // requestAnimationFrame callbacks and Web Worker replies keep a run open (until the settle deadline) like timers do.
+  const TRACK = { state: { raf: new Set(), workers: 0 }, installed: false };
+  function installTracking() {
+    TRACK.state = { raf: new Set(), workers: 0 };
+    if (TRACK.installed) return;
+    TRACK.installed = true;
+    if (typeof scope.requestAnimationFrame === "function") {
+      const realRaf = scope.requestAnimationFrame.bind(scope), realCancel = scope.cancelAnimationFrame.bind(scope);
+      scope.requestAnimationFrame = function requestAnimationFrame(fn) {
+        const st = TRACK.state;
+        const id = realRaf((t) => { st.raf.delete(id); fn(t); });
+        st.raf.add(id);
+        return id;
+      };
+      scope.cancelAnimationFrame = function cancelAnimationFrame(id) { TRACK.state.raf.delete(id); realCancel(id); };
+    }
+    if (typeof scope.Worker === "function") {
+      const RealWorker = scope.Worker;
+      scope.Worker = class Worker extends RealWorker {
+        constructor(...args) {
+          super(...args);
+          const st = TRACK.state;
+          let waiting = 0;
+          const done = (n) => { const k = Math.min(n, waiting); waiting -= k; st.workers -= k; };
+          this.__jspaDone = done;
+          this.__jspaWait = () => { waiting++; st.workers++; };
+          super.addEventListener("message", () => done(1));
+          super.addEventListener("error", () => done(Infinity));
+        }
+        postMessage(...args) { this.__jspaWait(); return super.postMessage(...args); }
+        terminate() { this.__jspaDone(Infinity); return super.terminate(); }
+      };
+    }
+  }
+  const trackedPending = () => TRACK.state.raf.size + TRACK.state.workers;
+  function installNet() {
+    installTracking();
+    NET.state = netState();
+    if (NET.installed || typeof scope.Response !== "function" || typeof scope.Headers !== "function") return;
+    NET.installed = true;
+    const realFetch = typeof scope.fetch === "function" ? scope.fetch.bind(scope) : null;
+    const realSet = scope.setTimeout.bind(scope), realClear = scope.clearTimeout.bind(scope);
+    scope.__jspaRealFetch = realFetch;
+    scope.fetch = async function fetch(input, init) {
+      init = init || {};
+      let urlText = input, method = init.method, headers = init.headers, body = init.body, signal = init.signal;
+      if (scope.Request && input instanceof scope.Request) {
+        urlText = input.url; method = method || input.method; headers = headers || input.headers; signal = signal || input.signal;
+        if (body === undefined && input.method !== "GET" && input.method !== "HEAD") body = await input.clone().text();
+      }
+      let url;
+      try { url = new URL(String(urlText), API + "/"); } catch (e) { throw new TypeError("Failed to fetch: \"" + urlText + "\" is not a valid URL."); }
+      if ((url.protocol === "blob:" || url.protocol === "data:") && realFetch) return realFetch(input, init);
+      if (url.origin !== API) throw new TypeError("Failed to fetch " + url.href + ": the academy's code runner only connects to the practice API at " + API + ". Download the example to call other APIs from your own browser.");
+      method = String(method || "GET").toUpperCase();
+      const h = new scope.Headers(headers || {});
+      if (body != null && typeof body !== "string") {
+        if (scope.URLSearchParams && body instanceof scope.URLSearchParams) { if (!h.has("content-type")) h.set("content-type", "application/x-www-form-urlencoded;charset=UTF-8"); body = body.toString(); }
+        else if (scope.FormData && body instanceof scope.FormData) { if (!h.has("content-type")) h.set("content-type", "application/x-www-form-urlencoded"); body = new URLSearchParams([...body].filter((e) => typeof e[1] === "string")).toString(); }
+        else if (scope.Blob && body instanceof scope.Blob) body = await body.text();
+        else body = String(body);
+      } else if (typeof body === "string" && !h.has("content-type")) h.set("content-type", "text/plain;charset=UTF-8");
+      if ((method === "GET" || method === "HEAD") && body != null) throw new TypeError("Failed to execute 'fetch': Request with GET/HEAD method cannot have body.");
+      if (signal && signal.aborted) throw abortError(signal);
+      const res = route(method, url, h, body == null ? null : body);
+      const wait = url.searchParams.has("delay") ? Math.min(Number(url.searchParams.get("delay")) || 0, 4000) : (res.wait || 20);
+      scope.__jspaBusy = (scope.__jspaBusy || 0) + 1;
+      try {
+        await new Promise((resolve, reject) => {
+          const t = realSet(resolve, wait);
+          if (signal) signal.addEventListener("abort", () => { realClear(t); reject(abortError(signal)); }, { once: true });
+        });
+      } finally { scope.__jspaBusy--; }
+      if (res.fail) throw new TypeError("Failed to fetch");
+      const rh = new scope.Headers(res.headers);
+      if (res.type) rh.set("content-type", res.type + (res.type.startsWith("text/") || res.type.endsWith("json") ? "; charset=utf-8" : ""));
+      const response = new scope.Response(res.status === 204 || method === "HEAD" ? null : res.body, { status: res.status, statusText: STATUS_TEXT[res.status] || "", headers: rh });
+      try { Object.defineProperty(response, "url", { value: url.href }); } catch (e) { /* read-only in some engines */ }
+      return response;
+    };
+  }
+
   // ---------- run ----------
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   function compileTests(tests) {
@@ -147,6 +358,7 @@ function JSPA_CORE_FACTORY(scope) {
   async function execute(req, env) {
     // req: { code (already prepared by JSPAInstrument), tests, settleMs, traceEnabled }
     env = env || {};
+    installNet();
     const out = [], trace = [], stack = [];
     const started = now();
     const con = makeConsole(out, env.onLine);
@@ -161,6 +373,7 @@ function JSPA_CORE_FACTORY(scope) {
       clearInterval: (id) => { if (timerIds.has(id)) { timerIds.delete(id); pendingTimers--; } realClearInterval(id); },
     };
     const lateErrors = [];
+    NET.onRejection = (reason) => { const d = describeError(reason); con.error("Uncaught (in promise) " + d.name + ": " + d.message); };
     function record(e) { const d = describeError(e); lateErrors.push(d); con.error("Uncaught " + d.name + ": " + d.message); }
     const api = {
       t: [], loops: 0, maxLoops: req.maxLoops || 2000000, source: req.source || "", inspect: null,
@@ -203,7 +416,7 @@ function JSPA_CORE_FACTORY(scope) {
       const settle = req.settleMs == null ? 1500 : req.settleMs;
       const deadline = now() + settle;
       // scope.__jspaBusy is raised by sandbox stand-ins (such as the IndexedDB shim) while they have callbacks queued.
-      while ((pendingTimers > 0 || (scope.__jspaBusy || 0) > 0) && now() < deadline) await new Promise((r) => realSetTimeout(r, 10));
+      while ((pendingTimers > 0 || (scope.__jspaBusy || 0) > 0 || trackedPending() > 0) && now() < deadline) await new Promise((r) => realSetTimeout(r, 10));
       if (pendingTimers > 0) { timerIds.forEach((id) => { realClearTimeout(id); realClearInterval(id); }); out.push({ level: "system", text: "Stopped " + pendingTimers + " timer(s) still running after " + settle + " ms." }); }
     } catch (e) {
       result.ok = false; result.error = describeError(e);
@@ -269,6 +482,8 @@ function JSPA_CORE_FACTORY(scope) {
   }
 
   function listen() {
+    // In the worker, report promises that reject with nobody handling them, as browser consoles do.
+    scope.addEventListener("unhandledrejection", (ev) => { ev.preventDefault(); if (NET.onRejection) NET.onRejection(ev.reason); });
     scope.onmessage = async (ev) => {
       const msg = ev.data || {};
       if (msg.type !== "run") return;

@@ -118,6 +118,18 @@ demos = [
    S("23 items at 5 per page need Math.ceil(23 / 5) = 5 pages; the last page is partial.", "Click Next until the last page.", "Page 5 shows items 21 to 23.", text="Next"),
    S("A page number that does not exist is clamped to the last page.", "Type 9 in the Page field.", "The message says page 9 was clamped to 5.", selector=".feedback"),
  ]},
+ {"id": "demo-26", "title": "Microtasks before timers", "page": "objects/061-event-loop-laboratory/", "minutes": 4, "objective": "Show the order of script, microtasks and timers, and how a busy loop delays a timer.", "steps": [
+   S("Synchronous code runs first, then every microtask, then the timer.", "Point at the console for Classic order.", "Lines appear in the order 1 to 5.", selector=".console"),
+   S("A long loop blocks the main thread, so even a 0 ms timer waits.", "Click Blocking.", "The timer reports it ran after 100+ ms.", text="Blocking"),
+ ]},
+ {"id": "demo-27", "title": "Request, response and retry", "page": "objects/069-retry-and-backoff-explorer/", "minutes": 4, "objective": "Show retrying a temporary 503 with backoff and stopping on a 404.", "steps": [
+   S("The practice API fails twice with 503, then succeeds. Each wait doubles.", "Point at the console.", "Two waits, then attempt 3: ok.", selector=".console"),
+   S("A 404 is permanent, so the client gives up at once instead of retrying.", "Read the last console line.", "attempt 1: giving up with 404.", selector=".console"),
+ ]},
+ {"id": "demo-28", "title": "Heavy work off the main thread", "page": "objects/078-web-worker-communication-explorer/", "minutes": 4, "objective": "Show a worker round trip and the page staying responsive.", "steps": [
+   S("The page sends an array to a worker and gets the squares back as a message.", "Point at the console.", "squares from the worker: [1, 4, 9, 16].", selector=".console"),
+   S("While the worker is busy for 300 ms, timers on the page keep ticking.", "Click Main thread stays free.", "The console says the page stayed responsive.", text="Main thread stays free"),
+ ]},
 ]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "presenter", "demos.json")
 json.dump(demos, open(out, "w"), indent=1, ensure_ascii=False)

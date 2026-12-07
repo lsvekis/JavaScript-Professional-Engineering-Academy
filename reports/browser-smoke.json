@@ -1,6 +1,6 @@
 {
- "when": "2026-12-01T06:07:31.583Z",
- "pages": 213,
+ "when": "2026-12-07T19:19:46.025Z",
+ "pages": 273,
  "failed": 0,
  "results": [
   {
@@ -80,6 +80,31 @@
   },
   {
    "page": "assessments/module-15-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-16-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-17-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-18-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-19-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-20-mastery/",
    "ok": true,
    "errs": []
   },
@@ -499,6 +524,131 @@
    "errs": []
   },
   {
+   "page": "lessons/lesson-076-synchronous-and-asynchronous-execution/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-077-callbacks-and-timers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-078-promises/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-079-async-and-await/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-080-the-event-loop-and-task-queues/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-081-http-fundamentals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-082-fetch-and-json/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-083-query-parameters-and-request-headers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-084-post-requests-and-data-submission/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-085-network-failures-cancellation-and-retries/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-086-prototypes-and-inheritance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-087-classes-and-constructors/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-088-private-fields-and-encapsulation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-089-composition-versus-inheritance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-090-iterators-generators-and-iterable-objects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-091-es-module-imports-and-exports/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-092-organizing-multi-file-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-093-dependency-management/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-094-design-patterns-and-reusable-services/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-095-refactoring-and-separation-of-concerns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-096-canvas-and-graphical-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-097-web-workers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-098-file-and-blob-apis/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-099-service-workers-and-offline-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-100-advanced-browser-application-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
    "page": "levels/level-01-foundations/",
    "ok": true,
    "errs": []
@@ -600,6 +750,31 @@
   },
   {
    "page": "modules/module-15-interactive-application-architecture/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-16-asynchronous-programming/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-17-apis-and-network-communication/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-18-advanced-objects-and-language-features/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-19-modules-and-application-architecture/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-20-advanced-browser-capabilities/",
    "ok": true,
    "errs": []
   },
@@ -875,6 +1050,131 @@
   },
   {
    "page": "objects/055-responsive-application-preview/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/056-call-stack-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/057-callback-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/058-promise-state-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/059-promise-chaining-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/060-async-await-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/061-event-loop-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/062-microtask-and-task-queue-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/063-promise-combinator-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/064-fetch-request-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/065-http-response-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/066-json-response-validator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/067-network-failure-simulator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/068-request-cancellation-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/069-retry-and-backoff-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/070-prototype-chain-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/071-class-instance-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/072-composition-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/073-iterator-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/074-generator-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/075-module-dependency-graph/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/076-canvas-coordinate-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/077-animation-frame-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/078-web-worker-communication-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/079-file-processing-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/080-offline-cache-explorer/",
    "ok": true,
    "errs": []
   },
