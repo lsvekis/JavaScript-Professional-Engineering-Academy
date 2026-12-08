@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Assisted Document Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Document Analysis</h1>
+    <div class="row">
+      <div class="field"><label for="doc">Document</label><select id="doc"></select></div>
+      <div class="field"><label for="provider">AI provider</label><select id="provider"><option value="fixture">Offline fixture</option><option value="practice">Practice AI (academy website only)</option></select></div>
+      <label class="check"><input type="checkbox" id="outage"> Simulate an AI outage</label>
+    </div>
+    <label for="text">Text</label>
+    <textarea id="text" rows="6"></textarea>
+    <p><button type="button" id="analyze">Analyze with AI</button></p>
+    <p id="status" role="status"></p>
+    <section aria-labelledby="local-h"><h2 id="local-h">Local analysis</h2>
+      <p id="stats"></p>
+      <h3>Keywords</h3><ul id="keywords" class="chips"></ul>
+      <h3>Facts found</h3><ul id="entities"></ul>
+    </section>
+    <section id="ai" aria-labelledby="ai-h" aria-live="polite"><h2 id="ai-h">AI results</h2>
+      <p id="summary"></p>
+      <p id="summary-by" class="muted small"></p>
+      <p id="summary-check"></p>
+      <p id="sentiment"></p>
+    </section>
+  </main>
+  <script src="analysis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

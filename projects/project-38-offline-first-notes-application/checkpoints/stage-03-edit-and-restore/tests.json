@@ -1,0 +1,131 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Adding a note",
+      "kind": "check",
+      "code": "document.querySelector('#text').value = 'Buy milk'; document.querySelector('#note-form').requestSubmit(); return document.querySelectorAll('#notes li').length === 1 && document.querySelector('#notes li span').textContent === 'Buy milk' && document.querySelector('#pending').textContent === '1 waiting'",
+      "expectText": "1 note, '1 waiting'"
+    },
+    {
+      "name": "An empty note is refused",
+      "kind": "check",
+      "code": "document.querySelector('#text').value = '   '; document.querySelector('#note-form').requestSubmit(); return document.querySelector('#note-error').textContent === 'Write something first.' && document.querySelectorAll('#notes li').length === 1",
+      "expectText": "'Write something first.'"
+    },
+    {
+      "name": "Offline sync keeps the changes",
+      "kind": "check",
+      "code": "const on = document.querySelector('#online'); on.checked = false; on.dispatchEvent(new Event('change', { bubbles: true })); document.querySelector('#text').value = 'Call Ana'; document.querySelector('#note-form').requestSubmit(); document.querySelector('#sync').click(); await ready; return document.querySelector('#sync-status').textContent === 'Offline: 2 changes waiting.' && document.querySelector('#pending').textContent === '2 waiting'",
+      "expectText": "'Offline: 2 changes waiting.'"
+    },
+    {
+      "name": "Going online syncs automatically",
+      "kind": "check",
+      "code": "const on = document.querySelector('#online'); on.checked = true; on.dispatchEvent(new Event('change', { bubbles: true })); await ready; return document.querySelector('#sync-status').textContent === 'Synced 2 changes.' && document.querySelector('#pending').textContent === '0 waiting' && server.all().length === 2",
+      "expectText": "'Synced 2 changes.', '0 waiting'"
+    },
+    {
+      "name": "Three edits are one change",
+      "kind": "check",
+      "code": "for (const t of ['Buy oat milk', 'Buy oat milk x2', 'Buy oat milk x3']) { document.querySelector('[data-edit=\"n1\"]').click(); document.querySelector('#text').value = t; document.querySelector('#note-form').requestSubmit(); } document.querySelector('#sync').click(); await ready; return document.querySelector('#sync-status').textContent === 'Synced 1 change.' && server.all().find((n) => n.id === 'n1').text === 'Buy oat milk x3' && document.querySelector('#save').textContent === 'Add note'",
+      "expectText": "'Synced 1 change.'"
+    },
+    {
+      "name": "State is saved locally",
+      "kind": "check",
+      "code": "document.querySelector('[data-delete=\"n2\"]').click(); const saved = restore(localStorage.getItem('jspa-offline-notes')); return saved.notes.length === 1 && saved.outbox.length === 1 && saved.nextId === 3",
+      "expectText": "1 note, 1 queued delete, nextId 3"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Adding queues an upsert",
+      "kind": "value",
+      "expr": "(() => { const r = addNote(emptyState(), '  Buy milk ', 100); return [r.state.notes, r.state.outbox.map((c) => c.type), r.state.nextId]; })()",
+      "expect": [
+        [
+          {
+            "id": "n1",
+            "text": "Buy milk",
+            "updated": 100
+          }
+        ],
+        [
+          "upsert"
+        ],
+        2
+      ]
+    },
+    {
+      "name": "Empty notes are refused; deletes are queued",
+      "kind": "value",
+      "expr": "(() => { const s = addNote(emptyState(), 'A', 1).state; const d = deleteNote(s, 'n1'); return [addNote(s, '  ', 2).error, d.notes.length, d.outbox.at(-1)]; })()",
+      "expect": [
+        "Write something first.",
+        0,
+        {
+          "type": "delete",
+          "id": "n1"
+        }
+      ]
+    },
+    {
+      "name": "Compacting the outbox",
+      "kind": "value",
+      "expr": "compactOutbox([{ type: 'upsert', note: { id: 'n1', text: 'a' } }, { type: 'upsert', note: { id: 'n2', text: 'b' } }, { type: 'upsert', note: { id: 'n1', text: 'c' } }, { type: 'delete', id: 'n2' }]).map((c) => c.type + ':' + (c.id || c.note.id + '=' + c.note.text))",
+      "expect": [
+        "upsert:n1=c",
+        "delete:n2"
+      ]
+    },
+    {
+      "name": "Sync success empties the outbox",
+      "kind": "value",
+      "expr": "(async () => { const server = createFakeServer(); let s = addNote(emptyState(), 'A', 1).state; s = addNote(s, 'B', 2).state; const r = await sync(s, server); const again = await sync(r.state, server); return [r.message, r.state.outbox.length, server.all().length, again.message]; })()",
+      "expect": [
+        "Synced 2 changes.",
+        0,
+        2,
+        "Everything is synced."
+      ]
+    },
+    {
+      "name": "Sync failure keeps every change",
+      "kind": "value",
+      "expr": "(async () => { const server = createFakeServer(); server.online = false; const s = addNote(emptyState(), 'A', 1).state; const r = await sync(s, server); return [r.message, r.state.outbox.length, server.pushes]; })()",
+      "expect": [
+        "Offline: 1 change waiting.",
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Editing",
+      "kind": "value",
+      "expr": "(() => { const s = addNote(emptyState(), 'A', 1).state; const r = editNote(s, 'n1', ' B ', 5); return [r.state.notes[0], r.state.outbox.length, editNote(s, 'n9', 'x', 1).error, editNote(s, 'n1', '', 1).error]; })()",
+      "expect": [
+        {
+          "id": "n1",
+          "text": "B",
+          "updated": 5
+        },
+        2,
+        "Note not found.",
+        "Write something first."
+      ]
+    },
+    {
+      "name": "Restoring saved state",
+      "kind": "value",
+      "expr": "[restore(JSON.stringify({ notes: [], outbox: [], nextId: 4 })).nextId, restore('{oops').nextId, restore(null).notes.length, restore('{\"notes\":5}').nextId]",
+      "expect": [
+        4,
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+// app.js · connects the models to accessible markup: a switch, tabs and an accordion, mounted from data-component attributes. You write this file.
+
+const bus = new Emitter();
+// Adds a line to the event log.
+function log(text) {
+  document.querySelector("#log").append(Object.assign(document.createElement("li"), { textContent: text }));
+}
+
+// A toggle switch.
+function mountSwitch(el) {
+  bus.on("log", log);
+  el.addEventListener("click", () => {
+    const on = el.getAttribute("aria-checked") !== "true";
+    el.setAttribute("aria-checked", String(on));
+    bus.emit("log", el.textContent + (on ? " on" : " off"));
+  });
+}
+
+// Accessible tabs driven by a TabsModel.
+function mountTabs(root, n) {
+  // TODO (stage 2): model = new TabsModel(tabs.length); give tabs and panels ids and aria links; render sets aria-selected, tabindex 0/-1 and hidden panels; clicks select; ArrowRight/ArrowLeft/Home/End call next/prev/first/last; on change render, focus the tab and log 'Tab: <name>'
+}
+
+// An accordion driven by a DisclosureGroup.
+function mountAccordion(root, n) {
+  // TODO (stage 3): each h2 button controls the div after it: ids, aria-controls, aria-expanded; model = new DisclosureGroup(n, { multiple: root.dataset.multiple === 'true' }); on toggle update the button and panel and log 'Open: <q>' / 'Closed: <q>'
+}
+
+// Mounts every [data-component] element. Returns the created models by name.
+const MOUNTERS = { switch: mountSwitch, tabs: mountTabs, accordion: mountAccordion };
+const mounted = {};
+document.querySelectorAll("[data-component]").forEach((el, n) => {
+  mounted[el.dataset.component] = MOUNTERS[el.dataset.component](el, n);
+});

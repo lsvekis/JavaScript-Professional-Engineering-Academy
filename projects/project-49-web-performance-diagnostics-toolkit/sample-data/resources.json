@@ -1,0 +1,58 @@
+[
+  {
+    "name": "index.html",
+    "type": "document",
+    "sizeKB": 18,
+    "durationMs": 120,
+    "renderBlocking": false
+  },
+  {
+    "name": "styles.css",
+    "type": "css",
+    "sizeKB": 64,
+    "durationMs": 210,
+    "renderBlocking": true
+  },
+  {
+    "name": "app-vendor.js",
+    "type": "script",
+    "sizeKB": 310,
+    "durationMs": 640,
+    "renderBlocking": true
+  },
+  {
+    "name": "app.js",
+    "type": "script",
+    "sizeKB": 95,
+    "durationMs": 180,
+    "renderBlocking": false
+  },
+  {
+    "name": "hero.jpg",
+    "type": "image",
+    "sizeKB": 480,
+    "durationMs": 900,
+    "renderBlocking": false
+  },
+  {
+    "name": "logo.svg",
+    "type": "image",
+    "sizeKB": 6,
+    "durationMs": 40,
+    "renderBlocking": false
+  },
+  {
+    "name": "inter.woff2",
+    "type": "font",
+    "sizeKB": 48,
+    "durationMs": 160,
+    "renderBlocking": false
+  },
+  {
+    "name": "analytics.js",
+    "type": "script",
+    "sizeKB": 42,
+    "durationMs": 1240,
+    "renderBlocking": false
+  }
+]

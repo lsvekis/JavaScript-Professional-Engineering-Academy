@@ -1,0 +1,115 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Bad lines are listed",
+      "kind": "check",
+      "code": "const d = document.querySelector('#data'); d.value = SAMPLE_TEXT + '\\nSat,lots'; d.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('#errors').textContent === 'Line 6: value must be a number'",
+      "expectText": "'Line 6: value must be a number'"
+    },
+    {
+      "name": "Five bars with titles",
+      "kind": "check",
+      "code": "const rects = document.querySelectorAll('#chart rect'); return rects.length === 5 && rects[1].getAttribute('height') === '180' && rects[1].querySelector('title').textContent === 'Tue: 18' && document.querySelector('#chart .axis').textContent === 'max 20'",
+      "expectText": "5 bars, Tue 180 high, axis 'max 20'"
+    },
+    {
+      "name": "The chart is described for screen readers",
+      "kind": "check",
+      "code": "return document.querySelector('#chart').getAttribute('aria-label') === 'Bar chart: Mon 12, Tue 18, Wed 9, Thu 20, Fri 15'",
+      "expectText": "aria-label lists the data"
+    },
+    {
+      "name": "Line chart and summary",
+      "kind": "check",
+      "code": "const t = document.querySelector('#type'); t.value = 'line'; t.dispatchEvent(new Event('change', { bubbles: true })); return document.querySelectorAll('#chart polyline').length === 1 && document.querySelectorAll('#chart rect').length === 0 && document.querySelector('#summary').textContent === 'Total 74 · average 14.8 · highest Thu'",
+      "expectText": "one polyline; 'Total 74 · average 14.8 · highest Thu'"
+    },
+    {
+      "name": "Empty data",
+      "kind": "check",
+      "code": "const d = document.querySelector('#data'); d.value = ''; d.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('#summary').textContent === 'No data yet.' && document.querySelector('#chart').children.length === 0",
+      "expectText": "'No data yet.', empty SVG"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing rows",
+      "kind": "value",
+      "expr": "parseData(SAMPLE_TEXT).rows.map((r) => r.label + '=' + r.value)",
+      "expect": [
+        "Mon=12",
+        "Tue=18",
+        "Wed=9",
+        "Thu=20",
+        "Fri=15"
+      ]
+    },
+    {
+      "name": "Errors name the line",
+      "kind": "value",
+      "expr": "parseData('A,1\\n\\nB,two\\n,4\\nC').errors",
+      "expect": [
+        "Line 3: value must be a number",
+        "Line 4: label is missing",
+        "Line 5: value must be a number"
+      ]
+    },
+    {
+      "name": "Nice axis maximum",
+      "kind": "value",
+      "expr": "[37, 20, 120, 4, 0.3, 0].map(niceMax)",
+      "expect": [
+        50,
+        20,
+        200,
+        5,
+        0.5,
+        1
+      ]
+    },
+    {
+      "name": "Bar layout",
+      "kind": "value",
+      "expr": "barLayout(parseData(SAMPLE_TEXT).rows, 300, 200).slice(0, 2)",
+      "expect": [
+        {
+          "label": "Mon",
+          "value": 12,
+          "x": 6,
+          "y": 80,
+          "w": 48,
+          "h": 120
+        },
+        {
+          "label": "Tue",
+          "value": 18,
+          "x": 66,
+          "y": 20,
+          "w": 48,
+          "h": 180
+        }
+      ]
+    },
+    {
+      "name": "Line points",
+      "kind": "value",
+      "expr": "linePoints(parseData(SAMPLE_TEXT).rows, 300, 200)",
+      "expect": "30,80 90,20 150,110 210,0 270,50"
+    },
+    {
+      "name": "Summary",
+      "kind": "value",
+      "expr": "[summarize(parseData(SAMPLE_TEXT).rows), summarize([])]",
+      "expect": [
+        {
+          "total": 74,
+          "average": 14.8,
+          "highest": "Thu"
+        },
+        null
+      ]
+    }
+  ]
+}

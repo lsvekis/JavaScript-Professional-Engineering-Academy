@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c1",
+    "name": "Mira Chen",
+    "company": "Northwind Studio",
+    "email": "mira@example.com"
+  },
+  {
+    "id": "c2",
+    "name": "Tom Alvarez",
+    "company": "Blue Harbor Cafe",
+    "email": "tom@example.com"
+  },
+  {
+    "id": "c3",
+    "name": "Priya Nair",
+    "company": "Greenleaf Clinic",
+    "email": "priya@example.com"
+  },
+  {
+    "id": "c4",
+    "name": "Sam Okafor",
+    "company": "Atlas Bikes",
+    "email": "sam@example.com"
+  }
+]

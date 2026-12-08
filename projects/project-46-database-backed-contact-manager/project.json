@@ -1,0 +1,248 @@
+{
+  "id": "project-46",
+  "title": "Database-Backed Contact Manager",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A contact manager built the way back-end services are: validation, a JSON-file database with read-modify-write updates, a repository for the queries and a service for the business rules (no duplicate emails), driven from the command line.",
+  "problem": "When storage code, rules and command handling are mixed together, changing the database means rewriting everything. Layering fixes that: the database layer only reads and writes, the repository knows how to find contacts, and the service decides what is allowed. Each layer is passed the one below it, so tests can swap any of them.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project: plain CommonJS with no page code. `cli.js` (provided) runs it in Node.js with the real file system: `node cli.js help`. On the website, `app.js` (provided) is a browser terminal that runs the same commands against `memory-fs.js`, an in-memory stand-in for `node:fs/promises`. Passing the file system in (dependency injection) is what makes the tool testable.",
+  "requirements": [
+    "A contact has a name (2–60 characters), an email (stored in lower case) and an optional phone of 7–15 digits.",
+    "contacts.json holds { contacts, nextId }; a missing file is an empty database.",
+    "The repository lists contacts by name, finds by email, searches name and email, inserts with the next id and removes by id.",
+    "The service refuses a second contact with the same email (ignoring case).",
+    "Commands: add \"Name\" email [phone], list, find <text>, remove <id>, help; failures exit with code 1."
+  ],
+  "userStories": [
+    "As a user, I want to keep contacts in a file I can back up.",
+    "As a user, I want to be stopped from adding the same person twice.",
+    "As a developer, I want to replace the JSON file with a real database without touching the rules."
+  ],
+  "acceptance": [
+    "add \"Dana Lee\" DANA@example.com prints 'Added #3 Dana Lee <dana@example.com>'.",
+    "Adding ada@example.com again prints 'A contact with that email already exists.'",
+    "find example prints every contact; find ben prints one."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Entry point",
+        "file": "cli.js",
+        "role": "Passes node:fs/promises. Provided."
+      },
+      {
+        "name": "Validation",
+        "file": "contacts.js",
+        "role": "validateContact. Your work."
+      },
+      {
+        "name": "Database",
+        "file": "contacts.js",
+        "role": "createJsonDb(fs, file): read, write, update. Your work."
+      },
+      {
+        "name": "Repository",
+        "file": "contacts.js",
+        "role": "createContactRepo(db): queries. Your work."
+      },
+      {
+        "name": "Service",
+        "file": "contacts.js",
+        "role": "createContactService(repo): rules. Your work."
+      },
+      {
+        "name": "Browser terminal",
+        "file": "index.html + app.js",
+        "role": "Provided."
+      }
+    ],
+    "flow": "add → service.add(input) → validateContact → repo.findByEmail → repo.insert → db.update(read → change → write contacts.json)"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "validation",
+      "title": "Validate contacts",
+      "lessons": [
+        "lesson-121",
+        "lesson-116"
+      ],
+      "goal": "Check and clean contact data before it is stored.",
+      "concepts": [
+        "normalizing data",
+        "collecting every error",
+        "regular expressions"
+      ],
+      "steps": [
+        "Implement validateContact.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-validation",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "database-and-repository",
+      "title": "Database and repository",
+      "lessons": [
+        "lesson-114",
+        "lesson-133"
+      ],
+      "goal": "Store contacts in a JSON file and put every query in a repository.",
+      "concepts": [
+        "read-modify-write",
+        "the repository pattern",
+        "passing the layer below in"
+      ],
+      "steps": [
+        "Implement createJsonDb.",
+        "Implement createContactRepo.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-database-and-repository",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "service-and-cli",
+      "title": "Service and commands",
+      "lessons": [
+        "lesson-133",
+        "lesson-134",
+        "lesson-110"
+      ],
+      "goal": "Add the business rules and the commands.",
+      "concepts": [
+        "service layer",
+        "dependency injection",
+        "exit codes"
+      ],
+      "steps": [
+        "Implement createContactService and runCli.",
+        "Add and find contacts in the browser terminal.",
+        "Run node cli.js list on your computer.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "contacts.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-service-and-cli",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "contacts.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cli.js",
+      "contacts.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "cli.js",
+      "contacts.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/contacts.test.js"
+  },
+  "sampleData": [
+    "sample-data/contacts.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Two quick adds lose one contact.",
+      "fix": "Use db.update so each change reads the latest file before writing."
+    },
+    {
+      "problem": "ADA@example.com slips past the duplicate check.",
+      "fix": "Store and compare emails in lower case."
+    },
+    {
+      "problem": "The service reads the file itself.",
+      "fix": "Only the database layer touches fs; the service talks to the repository."
+    }
+  ],
+  "extensions": [
+    "Add an edit <id> command that re-validates.",
+    "Swap createJsonDb for SQLite (node:sqlite) without changing the service.",
+    "Export contacts to CSV."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Database-Backed Contact Manager. Task: explain what each layer (db, repository, service) is responsible for in my code. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Database-Backed Contact Manager passes the visible tests. Task: check my db.update for lost updates. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Database-Backed Contact Manager. Task: help me plan this extension: replace the JSON database with SQLite behind the same repository. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-run=\"list\"]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node cli.js add \"Dana Lee\" dana@example.com`."
+}

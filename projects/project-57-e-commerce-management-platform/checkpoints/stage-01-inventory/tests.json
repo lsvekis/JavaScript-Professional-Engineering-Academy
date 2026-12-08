@@ -1,0 +1,56 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Inventory with low-stock flags",
+      "kind": "check",
+      "code": "const low = [...document.querySelectorAll('#inventory .badge')].map((b) => b.closest('tr').dataset.sku).join(); document.querySelector('[data-restock=POT]').click(); const pot = document.querySelector('#inventory tr[data-sku=POT]'); return low === 'MUG,POT' && pot.cells[3].textContent === '13' && !pot.querySelector('.badge') && document.querySelector('#inventory tr[data-sku=LAMP]').cells[2].textContent === '$24.99'",
+      "expectText": "MUG and POT flagged; POT restocked to 13"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Low stock and restocking",
+      "kind": "value",
+      "expr": "(() => { let err = ''; try { restock(PRODUCTS, 'MUG', 1.5); } catch (e) { err = e.message; } const r = restock(PRODUCTS, 'MUG', 10); return [lowStock(PRODUCTS), lowStock(r).map((p) => p.sku), PRODUCTS[2].stock, err]; })()",
+      "expect": [
+        [
+          {
+            "sku": "MUG",
+            "name": "Camping mug",
+            "stock": 4
+          },
+          {
+            "sku": "POT",
+            "name": "Plant pot",
+            "stock": 3
+          }
+        ],
+        [
+          "POT"
+        ],
+        4,
+        "Restock with a whole number above 0."
+      ]
+    },
+    {
+      "name": "Reserving stock is all or nothing",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { f(); return 'ok'; } catch (e) { return e.message; } }; const r = reserveStock(PRODUCTS, [{ sku: 'LAMP', qty: 1 }, { sku: 'NOTE', qty: 2 }, { sku: 'NOTE', qty: 1 }]); return [r.map((p) => p.stock), reserveStock(r, [{ sku: 'LAMP', qty: 1 }], -1)[0].stock, msg(() => reserveStock(PRODUCTS, [{ sku: 'LAMP', qty: 1 }, { sku: 'MUG', qty: 6 }])), msg(() => reserveStock(PRODUCTS, [{ sku: 'HAT', qty: 1 }])), PRODUCTS[0].stock]; })()",
+      "expect": [
+        [
+          11,
+          37,
+          4,
+          25,
+          3
+        ],
+        12,
+        "Only 4 left of Camping mug.",
+        "Unknown product HAT.",
+        12
+      ]
+    }
+  ]
+}

@@ -63,10 +63,10 @@ L126 = {
       const days = group.reduce((s, r) => s + r.days, 0);
       const fits = p !== "wont" && used + days <= budget;
       if (fits) used += days;
-      console.log(p.toUpperCase().padEnd(6), group.map((r) => r.id).join(", ").padEnd(7), days + " days", p === "wont" ? "(not this release)" : fits ? "planned" : "does not fit");
+      console.log(p.toUpperCase().padEnd(6), group.map((r) => r.id).join(", ").padEnd(7), days + " days", p === "wont" ? "(not this release)" : fits ? "scheduled" : "does not fit");
     }
-    console.log("planned:", used, "of", budget, "days");
-   """, ["MUST   R1, R2  6 days planned", "SHOULD R3      3 days planned", "COULD  R4      5 days does not fit", "WONT   R5      30 days (not this release)", "planned: 9 of 10 days"], ["Treating every requirement as a must, so nothing can be cut when time runs short."], "Move R4 to should and see what no longer fits.", ["MoSCoW", "scope"], "planning", "fitness studio"),
+    console.log("scheduled:", used, "of", budget, "days");
+   """, ["MUST   R1, R2  6 days scheduled", "SHOULD R3      3 days scheduled", "COULD  R4      5 days does not fit", "WONT   R5      30 days (not this release)", "scheduled: 9 of 10 days"], ["Treating every requirement as a must, so nothing can be cut when time runs short."], "Move R4 to should and see what no longer fits.", ["MoSCoW", "scope"], "planning", "fitness studio"),
   EX("traceability", "Tracing requirements to tests", "Each requirement should be covered by at least one test; the matrix shows gaps.", """
     const requirements = ["R1", "R2", "R3", "R4"];
     const tests = [
@@ -207,7 +207,7 @@ D126 = {"id": "debug-126", "slug": "priority-typo", "lesson": "lesson-126", "lev
   console.log("release plan: " + plan.join(", "));
  """,
  "hints": ["Print JSON.stringify(r.priority) for R3.", "It has a capital letter and a trailing space.", "Normalise with trim().toLowerCase() (and validate priorities when they are entered)."],
- "tests": [{"name": "All musts planned", "kind": "output", "expect": ["release plan: R1, R3, R4"]}],
+ "tests": [{"name": "All musts scheduled", "kind": "output", "expect": ["release plan: R1, R3, R4"]}],
  "rootCause": "R3's priority was typed as \"Must \" (capital letter, trailing space), so the strict comparison with \"must\" excluded it.",
  "prevention": ["Validate priorities against an allowed list when requirements are recorded.", "Normalise text before comparing.", "Count requirements per priority and compare with the client's list."]}
 
@@ -1035,7 +1035,7 @@ L130 = {
   {"type": "C", "slug": "milestones", "title": "Plan milestones", "objective": "Group ordered tasks into milestones that fit a capacity and report which one each feature lands in.",
    "starter": """
     // planMilestones(tasks, capacityDays) where tasks is an array already in dependency order [{ id, days, priority }].
-    //  - "must" tasks are planned first (in their order), then "should", then "could"; a task never goes before its listed dependencies
+    //  - "must" tasks are scheduled first (in their order), then "should", then "could"; a task never goes before its listed dependencies
     //    (tasks are already ordered so that keeping the original order within each priority is enough here).
     //  - Fill milestone 1 until adding the next task would exceed capacityDays, then start milestone 2, and so on.
     //  - Return an array of { milestone, tasks: [ids], days }.
@@ -1081,7 +1081,7 @@ L130 = {
  ],
  "prediction": {"code": "const b = 2, m = 4, w = 12;\nconsole.log((b + 4 * m + w) / 6, m);\n", "question": "What is printed?", "options": ["4 4", "5 4", "6 4", "3 4"], "answer": 1, "explanation": "(2 + 16 + 12) / 6 = 5: the long worst case pulls the expected value above the likely guess."},
  "debugging": "debug-130",
- "scenario": {"title": "A five-week plan that held", "text": "The studio team planned three milestones: a walking skeleton deployed in week 1, booking and cancelling in week 3, reminders and the waiting list in week 5. When payments integration slipped, the burndown showed it on day 6, and they moved gift cards to the next release instead of working weekends.", "code": "const milestones = [\"skeleton (week 1)\", \"book and cancel (week 3)\", \"reminders and waiting list (week 5)\"];\nmilestones.forEach((m, i) => console.log(\"M\" + (i + 1), m));\n"},
+ "scenario": {"title": "A five-week plan that held", "text": "The studio team set three milestones: a walking skeleton deployed in week 1, booking and cancelling in week 3, reminders and the waiting list in week 5. When payments integration slipped, the burndown showed it on day 6, and they moved gift cards to the next release instead of working weekends.", "code": "const milestones = [\"skeleton (week 1)\", \"book and cancel (week 3)\", \"reminders and waiting list (week 5)\"];\nmilestones.forEach((m, i) => console.log(\"M\" + (i + 1), m));\n"},
  "quiz": [
   Q("q-130-1", "Concept", "What is a milestone?", ["Any task", "A demonstrable point of progress", "A deadline only", "A bug"], 1, ["No.", "Correct.", "Not just a date.", "No."]),
   Q("q-130-2", "Concept", "What determines the earliest finish of a project?", ["The shortest task", "The critical path", "The number of developers", "The first task"], 1, ["No.", "Correct.", "Not directly.", "No."]),

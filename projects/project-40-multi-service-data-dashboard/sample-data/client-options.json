@@ -1,0 +1,6 @@
+{
+  "ttlMs": 30000,
+  "retries": 2,
+  "delayMs": 20,
+  "timeoutMs": 2000
+}

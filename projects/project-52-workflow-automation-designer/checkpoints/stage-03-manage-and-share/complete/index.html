@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Automation Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Workflow Designer</h1>
+    <h2>Rules (run top to bottom)</h2>
+    <ol id="rules" class="list"></ol>
+    <form id="rule-form" novalidate aria-describedby="rule-errors">
+      <fieldset>
+        <legend>New rule</legend>
+        <div class="field"><label for="rule-name">Name</label><input id="rule-name" autocomplete="off"></div>
+        <div class="row">
+          <div class="field"><label for="cond-field">When</label><select id="cond-field"><option>subject</option><option>priority</option><option>channel</option><option>amount</option><option>assignee</option></select></div>
+          <div class="field"><label for="cond-op">Operator</label><select id="cond-op"><option value="contains">contains</option><option value="equals">is</option><option value="notEquals">is not</option><option value="gt">is more than</option><option value="lt">is less than</option></select></div>
+          <div class="field"><label for="cond-value">Value</label><input id="cond-value" autocomplete="off"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="act-type">Then</label><select id="act-type"><option value="tag">tag</option><option value="assign">assign</option><option value="priority">set priority</option></select></div>
+          <div class="field"><label for="act-value">Value</label><input id="act-value" autocomplete="off"></div>
+          <label class="check"><input type="checkbox" id="rule-stop"> Stop after this rule</label>
+        </div>
+        <button type="submit">Add rule</button>
+      </fieldset>
+      <ul id="rule-errors" class="errors" aria-live="polite"></ul>
+    </form>
+    <p><button type="button" id="run">Run workflow</button></p>
+    <p id="summary" role="status"></p>
+    <table class="data">
+      <caption>Tickets</caption>
+      <thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Priority</th><th scope="col">Assignee</th><th scope="col">Tags</th></tr></thead>
+      <tbody id="tickets"></tbody>
+    </table>
+    <h2>Run log</h2>
+    <ol id="log" class="list small"></ol>
+    <h2>Import and export</h2>
+    <label for="io">Rules as JSON</label>
+    <textarea id="io" rows="6"></textarea>
+    <p class="row"><button type="button" id="export">Export</button><button type="button" id="import">Import</button></p>
+    <p id="io-status" role="status"></p>
+  </main>
+  <script src="workflow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

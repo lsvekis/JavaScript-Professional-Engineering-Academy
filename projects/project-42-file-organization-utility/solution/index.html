@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Organization Utility</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>File Organizer</h1>
+    <p class="small muted">Sort the inbox folder by file type, then undo it. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='plan'>plan</button>
+      <button type="button" data-run='apply'>apply</button>
+      <button type="button" data-run='undo'>undo</button>
+      <button type="button" data-run='plan photos'>plan photos</button>
+      <button type="button" data-run='help'>help</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="organize.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -13,6 +13,6 @@ for (const p of order) {
   const days = group.reduce((s, r) => s + r.days, 0);
   const fits = p !== "wont" && used + days <= budget;
   if (fits) used += days;
-  console.log(p.toUpperCase().padEnd(6), group.map((r) => r.id).join(", ").padEnd(7), days + " days", p === "wont" ? "(not this release)" : fits ? "planned" : "does not fit");
+  console.log(p.toUpperCase().padEnd(6), group.map((r) => r.id).join(", ").padEnd(7), days + " days", p === "wont" ? "(not this release)" : fits ? "scheduled" : "does not fit");
 }
-console.log("planned:", used, "of", budget, "days");
+console.log("scheduled:", used, "of", budget, "days");

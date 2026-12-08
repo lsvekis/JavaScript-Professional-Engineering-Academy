@@ -1,0 +1,68 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal shows the untidy inbox",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('inbox/holiday.JPG')",
+      "expectText": "inbox files listed"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Categories",
+      "kind": "value",
+      "expr": "['holiday.JPG', 'notes.txt', 'song.mp3', 'backup.zip', 'data.csv', 'README', '.DS_Store'].map(categoryFor)",
+      "expect": [
+        "images",
+        "documents",
+        "audio",
+        "archives",
+        "other",
+        "other",
+        null
+      ]
+    },
+    {
+      "name": "Planning moves",
+      "kind": "value",
+      "expr": "planMoves('inbox', ['a.png', '.env', 'b.pdf'])",
+      "expect": [
+        {
+          "from": "inbox/a.png",
+          "to": "inbox/images/a.png"
+        },
+        {
+          "from": "inbox/b.pdf",
+          "to": "inbox/documents/b.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Scanning skips folders",
+      "kind": "value",
+      "expr": "await scan(memoryFs({ 'in/a.txt': '1', 'in/sub/b.txt': '2', 'in/c.png': '3' }), 'in')",
+      "expect": [
+        "a.txt",
+        "c.png"
+      ]
+    },
+    {
+      "name": "Moving never overwrites",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'in/a.txt': 'new', 'in/b.png': 'img', 'in/documents/a.txt': 'old' }); const r = await applyMoves(fs, planMoves('in', ['a.txt', 'b.png'])); return [r.moved.length, r.skipped, fs.snapshot()]; })()",
+      "expect": [
+        1,
+        [
+          "in/documents/a.txt"
+        ],
+        {
+          "in/a.txt": "new",
+          "in/documents/a.txt": "old",
+          "in/images/b.png": "img"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "weather",
+    "path": "/weather?city=Toronto"
+  },
+  {
+    "id": "stock",
+    "path": "/products?inStock=true&sort=price"
+  },
+  {
+    "id": "team",
+    "path": "/users"
+  },
+  {
+    "id": "tasks",
+    "path": "/todos"
+  }
+]

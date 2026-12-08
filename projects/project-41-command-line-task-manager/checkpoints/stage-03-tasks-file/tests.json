@@ -1,0 +1,150 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#screen').textContent.startsWith('Type help') && document.querySelector('#files').textContent.includes('Plan the sprint')",
+      "expectText": "welcome line and tasks.json shown"
+    },
+    {
+      "name": "add and list in the terminal",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'add \"Write report\" --priority high'; document.querySelector('#prompt').requestSubmit(); await ready; const added = [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent; document.querySelector('#cmd').value = 'list'; document.querySelector('#prompt').requestSubmit(); await ready; const lines = [...document.querySelectorAll('#screen div')].slice(-3).map((d) => d.textContent); return added === 'Added task 3: Write report' && lines.join('|') === '[ ] 3 Write report (high)|[ ] 1 Plan the sprint (normal)|[ ] 2 Book the venue (low)' && document.querySelector('#files').textContent.includes('Write report')",
+      "expectText": "'Added task 3…', then high, normal, low"
+    },
+    {
+      "name": "Errors are shown in red",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'done 9'; document.querySelector('#prompt').requestSubmit(); await ready; const last = [...document.querySelectorAll('#screen div')].slice(-1)[0]; return last.textContent === 'No task with id 9' && last.className === 'err'",
+      "expectText": "'No task with id 9' as an error"
+    },
+    {
+      "name": "Example buttons run commands",
+      "kind": "check",
+      "code": "document.querySelector('[data-run=\"stats\"]').click(); await ready; return [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === '3 tasks: 3 open, 0 done'",
+      "expectText": "'3 tasks: 3 open, 0 done'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing options",
+      "kind": "value",
+      "expr": "[parseOptions(['add', 'Write', 'report', '--priority', 'high', '--all']), parseOptions(['--due', '--all'])]",
+      "expect": [
+        {
+          "_": [
+            "add",
+            "Write",
+            "report"
+          ],
+          "flags": {
+            "priority": "high",
+            "all": true
+          }
+        },
+        {
+          "_": [],
+          "flags": {
+            "due": true,
+            "all": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Formatting tasks",
+      "kind": "value",
+      "expr": "[formatTask({ id: 3, text: 'Write report', priority: 'high', due: '2026-03-12', done: false }), formatTask({ id: 1, text: 'Plan', done: true })]",
+      "expect": [
+        "[ ] 3 Write report (high, due 2026-03-12)",
+        "[x] 1 Plan"
+      ]
+    },
+    {
+      "name": "Adding with validation",
+      "kind": "value",
+      "expr": "(() => { const a = applyCommand([], ['add', 'Write report', '--priority', 'high']); return [a.output, a.tasks, applyCommand([], ['add']).output[0], applyCommand([], ['add', 'x', '--priority', 'urgent']).code, applyCommand([], ['add', 'x', '--due', 'friday']).output[0]]; })()",
+      "expect": [
+        [
+          "Added task 1: Write report"
+        ],
+        [
+          {
+            "id": 1,
+            "text": "Write report",
+            "priority": "high",
+            "done": false
+          }
+        ],
+        "Usage: add \"text\" [--priority low|normal|high] [--due YYYY-MM-DD]",
+        1,
+        "Due dates look like 2026-03-12."
+      ]
+    },
+    {
+      "name": "Listing sorts by priority",
+      "kind": "value",
+      "expr": "(() => { const t = [{ id: 1, text: 'A', priority: 'low', done: false }, { id: 2, text: 'B', priority: 'high', done: false }, { id: 3, text: 'C', priority: 'normal', done: true }]; return [applyCommand(t, ['list']).output, applyCommand(t, ['list', '--all']).output.length, applyCommand(t, ['list', '--priority', 'low']).output, applyCommand([], ['list']).output]; })()",
+      "expect": [
+        [
+          "[ ] 2 B (high)",
+          "[ ] 1 A (low)"
+        ],
+        3,
+        [
+          "[ ] 1 A (low)"
+        ],
+        [
+          "No tasks."
+        ]
+      ]
+    },
+    {
+      "name": "done, remove, stats and errors",
+      "kind": "value",
+      "expr": "(() => { const t = [{ id: 1, text: 'A', priority: 'low', done: false }, { id: 2, text: 'B', priority: 'high', done: false }]; const d = applyCommand(t, ['done', '2']); return [d.output[0], d.tasks[1].done, t[1].done, applyCommand(t, ['remove', '1']).tasks.length, applyCommand(d.tasks, ['stats']).output[0], applyCommand(t, ['done', '9']).output[0], applyCommand(t, ['fly']).code]; })()",
+      "expect": [
+        "Completed task 2",
+        true,
+        false,
+        1,
+        "2 tasks: 1 open, 1 done",
+        "No task with id 9",
+        1
+      ]
+    },
+    {
+      "name": "runCli saves to tasks.json",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs(); const a = await runCli(['add', 'Ship it'], { fs }); const b = await runCli(['list'], { fs }); return [a, b.output, JSON.parse(fs.snapshot()['tasks.json'])[0].text]; })()",
+      "expect": [
+        {
+          "output": [
+            "Added task 1: Ship it"
+          ],
+          "code": 0
+        },
+        [
+          "[ ] 1 Ship it (normal)"
+        ],
+        "Ship it"
+      ]
+    },
+    {
+      "name": "A broken file is reported and kept",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'tasks.json': '[{oops' }); const r = await runCli(['add', 'x'], { fs }); return [r, fs.snapshot()['tasks.json']]; })()",
+      "expect": [
+        {
+          "output": [
+            "tasks.json is not valid JSON. Fix or delete it."
+          ],
+          "code": 1
+        },
+        "[{oops"
+      ]
+    }
+  ]
+}

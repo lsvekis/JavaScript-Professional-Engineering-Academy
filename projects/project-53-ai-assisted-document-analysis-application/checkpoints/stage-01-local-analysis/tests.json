@@ -1,0 +1,105 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Local analysis on load",
+      "kind": "check",
+      "code": "const chips = [...document.querySelectorAll('#keywords li')].map((li) => li.textContent); const facts = [...document.querySelectorAll('#entities li')].map((li) => li.textContent); return document.querySelector('#stats').textContent === '45 words · 5 sentences · 1 min read · 9 words per sentence' && chips[0] === 'onboarding (3)' && facts.join('|') === 'Email: mira@example.com|Date: 2026-03-12|Date: 2026-04-30|Amount: $4,500.00'",
+      "expectText": "stats, 'onboarding (3)' and four facts"
+    },
+    {
+      "name": "Switching documents",
+      "kind": "check",
+      "code": "const select = document.querySelector('#doc'); select.value = 'complaint'; select.dispatchEvent(new Event('change')); const facts = [...document.querySelectorAll('#entities li')].map((li) => li.textContent).join('|'); select.value = 'notes'; select.dispatchEvent(new Event('change')); return facts === 'Email: ken@example.com|Date: 2026-02-02|Amount: $89.99'",
+      "expectText": "the complaint's facts"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Sentences and stats",
+      "kind": "value",
+      "expr": "[splitSentences('One. Two? Version 3.5 is out! Done'), wordStats(DOCUMENTS[0].text), wordStats('')]",
+      "expect": [
+        [
+          "One.",
+          "Two?",
+          "Version 3.5 is out!",
+          "Done"
+        ],
+        {
+          "words": 45,
+          "sentences": 5,
+          "readingMinutes": 1,
+          "avgSentence": 9
+        },
+        {
+          "words": 0,
+          "sentences": 0,
+          "readingMinutes": 0,
+          "avgSentence": 0
+        }
+      ]
+    },
+    {
+      "name": "Keywords",
+      "kind": "value",
+      "expr": "[keywords(DOCUMENTS[0].text, 3), keywords(DOCUMENTS[2].text, 2)]",
+      "expect": [
+        [
+          {
+            "word": "onboarding",
+            "count": 3
+          },
+          {
+            "word": "pilot",
+            "count": 3
+          },
+          {
+            "word": "approved",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "word": "search",
+            "count": 3
+          },
+          {
+            "word": "sync",
+            "count": 3
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Entities",
+      "kind": "value",
+      "expr": "[extractEntities(DOCUMENTS[1].text), extractEntities('Pay $1,200.50 to a.b@example.co.uk by 2026-01-31.')]",
+      "expect": [
+        {
+          "emails": [
+            "ken@example.com"
+          ],
+          "dates": [
+            "2026-02-02"
+          ],
+          "amounts": [
+            89.99
+          ]
+        },
+        {
+          "emails": [
+            "a.b@example.co.uk"
+          ],
+          "dates": [
+            "2026-01-31"
+          ],
+          "amounts": [
+            1200.5
+          ]
+        }
+      ]
+    }
+  ]
+}

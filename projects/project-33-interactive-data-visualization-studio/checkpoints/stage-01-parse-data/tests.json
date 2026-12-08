@@ -1,0 +1,49 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Bad lines are listed",
+      "kind": "check",
+      "code": "const d = document.querySelector('#data'); d.value = SAMPLE_TEXT + '\\nSat,lots'; d.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('#errors').textContent === 'Line 6: value must be a number'",
+      "expectText": "'Line 6: value must be a number'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing rows",
+      "kind": "value",
+      "expr": "parseData(SAMPLE_TEXT).rows.map((r) => r.label + '=' + r.value)",
+      "expect": [
+        "Mon=12",
+        "Tue=18",
+        "Wed=9",
+        "Thu=20",
+        "Fri=15"
+      ]
+    },
+    {
+      "name": "Errors name the line",
+      "kind": "value",
+      "expr": "parseData('A,1\\n\\nB,two\\n,4\\nC').errors",
+      "expect": [
+        "Line 3: value must be a number",
+        "Line 4: label is missing",
+        "Line 5: value must be a number"
+      ]
+    },
+    {
+      "name": "Nice axis maximum",
+      "kind": "value",
+      "expr": "[37, 20, 120, 4, 0.3, 0].map(niceMax)",
+      "expect": [
+        50,
+        20,
+        200,
+        5,
+        0.5,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Every widget starts in a loading state",
+      "kind": "check",
+      "code": "const cards = [...document.querySelectorAll('#widgets .widget')]; return cards.length === 4 && cards.every((c) => c.getAttribute('aria-busy') === 'true') && cards[0].textContent === 'WeatherLoading…'",
+      "expectText": "4 cards, aria-busy true, 'Loading…'"
+    },
+    {
+      "name": "Widgets show their data",
+      "kind": "check",
+      "code": "await ready; const w = (id) => document.querySelector('[data-id=\"' + id + '\"]'); return w('weather').querySelector('.headline').textContent === '4 °C' && w('stock').querySelector('.detail').textContent === 'Cheapest: Gel pens ($3.25)' && w('team').querySelector('.detail').textContent === '1 admin, 1 editor, 1 viewer' && w('tasks').querySelector('.headline').textContent === '2 open' && w('tasks').getAttribute('aria-busy') === 'false'",
+      "expectText": "weather 4 °C, Gel pens, 3 roles, 2 open"
+    },
+    {
+      "name": "Health line",
+      "kind": "check",
+      "code": "await ready; return document.querySelector('#health').textContent === '4 of 4 sources up' && /^Updated \\d\\d:\\d\\d:\\d\\d UTC$/.test(document.querySelector('#updated').textContent)",
+      "expectText": "'4 of 4 sources up', 'Updated hh:mm:ss UTC'"
+    },
+    {
+      "name": "One outage stays contained",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#outage').value = 'tasks'; document.querySelector('#refresh').click(); await ready; const t = document.querySelector('[data-id=\"tasks\"]'); return t.classList.contains('error') && t.textContent.includes('HTTP 503') && document.querySelector('[data-id=\"weather\"] .headline').textContent === '4 °C' && document.querySelector('#health').textContent === '3 of 4 sources up · down: Tasks'",
+      "expectText": "Tasks shows HTTP 503; the others still load"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Weather and stock widgets",
+      "kind": "value",
+      "expr": "[toWidget('weather', { city: 'Toronto', temp: 4, units: 'C', condition: 'Cloudy' }), toWidget('stock', [{ name: 'Gel pens', price: 3.25 }, { name: 'Notebook', price: 4.5 }])]",
+      "expect": [
+        {
+          "headline": "4 °C",
+          "detail": "Toronto, Cloudy"
+        },
+        {
+          "headline": "2 in stock",
+          "detail": "Cheapest: Gel pens ($3.25)"
+        }
+      ]
+    },
+    {
+      "name": "Team and tasks widgets",
+      "kind": "value",
+      "expr": "[toWidget('team', [{ role: 'admin' }, { role: 'viewer' }, { role: 'viewer' }]).detail, toWidget('tasks', [{ done: true }, { done: false }, { done: false }])]",
+      "expect": [
+        "1 admin, 2 viewer",
+        {
+          "headline": "2 open",
+          "detail": "1 of 3 done"
+        }
+      ]
+    },
+    {
+      "name": "fetchJson reads JSON and reports HTTP errors",
+      "kind": "value",
+      "expr": "[(await fetchJson(API_BASE + '/users')).length, await fetchJson(API_BASE + '/status/503').catch((e) => e.message)]",
+      "expect": [
+        3,
+        "HTTP 503"
+      ]
+    },
+    {
+      "name": "fetchJson gives up after the timeout",
+      "kind": "value",
+      "expr": "await fetchJson(API_BASE + '/slow?ms=1500', { timeoutMs: 50 }).catch((e) => e.message)",
+      "expect": "Timed out after 50 ms"
+    },
+    {
+      "name": "loadAll keeps going when one source fails",
+      "kind": "value",
+      "expr": "(await loadAll([SOURCES[0], { id: 'tasks', title: 'Tasks', path: '/status/503' }])).map((r) => r.state + ':' + (r.headline || r.message))",
+      "expect": [
+        "ok:4 °C",
+        "error:HTTP 503"
+      ]
+    },
+    {
+      "name": "Outage switch",
+      "kind": "value",
+      "expr": "[withOutage(SOURCES, 'team')[2].path, withOutage(SOURCES, 'team')[0].path, SOURCES[2].path, withOutage(SOURCES, '').every((s, i) => s.path === SOURCES[i].path)]",
+      "expect": [
+        "/status/503",
+        "/weather?city=Toronto",
+        "/users",
+        true
+      ]
+    },
+    {
+      "name": "Health line and time",
+      "kind": "value",
+      "expr": "[healthLine([{ state: 'ok' }, { state: 'ok' }]), healthLine([{ state: 'ok' }, { state: 'error', title: 'Tasks' }]), updatedLabel(new Date(Date.UTC(2026, 2, 10, 9, 5, 3)))]",
+      "expect": [
+        "2 of 2 sources up",
+        "1 of 2 sources up · down: Tasks",
+        "Updated 09:05:03 UTC"
+      ]
+    }
+  ]
+}

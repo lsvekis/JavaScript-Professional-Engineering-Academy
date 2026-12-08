@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Report Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Report Generator</h1>
+    <p class="small muted">Generate a monthly Markdown report from sales.json. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='months'>months</button>
+      <button type="button" data-run='generate --month 2026-03'>generate --month 2026-03</button>
+      <button type="button" data-run='generate --month 2026-02'>generate --month 2026-02</button>
+      <button type="button" data-run='generate --month 2026-04'>generate --month 2026-04</button>
+      <button type="button" data-run='help'>help</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files (reports appear here)</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="report.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

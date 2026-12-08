@@ -1,0 +1,217 @@
+{
+  "id": "project-36",
+  "title": "Interactive Canvas Game",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "An original arcade game on a canvas: move a basket to catch falling stars and dodge rocks. The rules are pure functions over a state object, the loop uses requestAnimationFrame, and high scores are saved.",
+  "problem": "Games look like drawing problems but are mostly state problems. Keeping the rules (movement, spawning, collisions, scoring) in pure functions makes them testable and lets the page do one job: draw the current state and turn keys into actions. A seeded random generator makes every game reproducible.",
+  "scope": "Level 4 adds asynchronous code, classes, modules and browser APIs such as canvas, so you write both files. The logic file never touches the page, which is why it can be tested in Node.js.",
+  "requirements": [
+    "The state holds the player, falling items, score, lives, tick, a random seed and an over flag.",
+    "Arrow keys (or A/D) move the basket 12 px, never off the 320 px world.",
+    "Every 20 ticks a new item appears: a rock one time in four, otherwise a star, at a seeded random x.",
+    "Items fall 2 px per tick plus the level; a caught star scores 1, a caught rock costs a life; at 0 lives the game is over.",
+    "The level is 1 + score ÷ 5 (rounded down).",
+    "Start/Pause runs the loop with requestAnimationFrame; game over shows the score and keeps the top 3 scores."
+  ],
+  "userStories": [
+    "As a player, I want the basket to respond instantly to the keys.",
+    "As a player, I want the game to get faster as I score.",
+    "As a developer, I want to replay the same game from a seed to find a bug."
+  ],
+  "acceptance": [
+    "ArrowRight moves the basket from x 140 to 152.",
+    "A star landing in the basket shows 'Score 1 · Lives 3 · Level 1'.",
+    "A rock on the last life shows 'Game over. Score 1.' and saves the score."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Canvas, HUD, buttons, high scores."
+      },
+      {
+        "name": "Rules",
+        "file": "game.js",
+        "role": "State, movement, collisions, step, levels, high scores. Your work."
+      },
+      {
+        "name": "Loop and drawing",
+        "file": "app.js",
+        "role": "draw, keys, requestAnimationFrame loop, game over. Your work."
+      }
+    ],
+    "flow": "Key → game = movePlayer(game, dir) → draw · Frame → game = step(game) → draw → over? endGame : requestAnimationFrame(loop)"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "state-and-drawing",
+      "title": "State, drawing and movement",
+      "lessons": [
+        "lesson-096",
+        "lesson-073"
+      ],
+      "goal": "Draw the game state on a canvas and move the basket with the keys.",
+      "concepts": [
+        "state objects",
+        "canvas 2D drawing",
+        "clamping values",
+        "keyboard events"
+      ],
+      "steps": [
+        "Read createGame and WORLD.",
+        "Implement movePlayer and caught.",
+        "Implement draw and bindKeys.",
+        "Run the tests and move the basket."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-state-and-drawing",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "game-loop",
+      "title": "The game loop",
+      "lessons": [
+        "lesson-080",
+        "lesson-096"
+      ],
+      "goal": "Spawn, move and catch items frame by frame.",
+      "concepts": [
+        "pure step functions",
+        "seeded randomness",
+        "requestAnimationFrame"
+      ],
+      "steps": [
+        "Implement step.",
+        "Implement advance, loop and bindStart.",
+        "Press Start and play.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-game-loop",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "levels-and-scores",
+      "title": "Levels and high scores",
+      "lessons": [
+        "lesson-069",
+        "lesson-095"
+      ],
+      "goal": "Speed up as the score grows and keep the best scores.",
+      "concepts": [
+        "derived values",
+        "sorting and slicing",
+        "localStorage"
+      ],
+      "steps": [
+        "Implement levelFor and highScores.",
+        "Implement endGame, loadScores and renderScores.",
+        "Play until the game ends.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "game.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-levels-and-scores",
+      "starterFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "game.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "game.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "game.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/game.test.js"
+  },
+  "sampleData": [
+    "sample-data/scores.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The canvas stays black.",
+      "fix": "Call draw() after every change; the canvas only shows what you paint."
+    },
+    {
+      "problem": "Holding a key does nothing after Pause.",
+      "fix": "Movement works while paused; the loop only runs while running is true."
+    },
+    {
+      "problem": "Every game is identical.",
+      "fix": "That is the seed. Start a new game with a different seed for variety."
+    }
+  ],
+  "extensions": [
+    "Add a power-up that widens the basket for 5 seconds.",
+    "Pause automatically when the page is hidden (visibilitychange).",
+    "Add touch buttons for phones."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Star Catcher game. Task: explain why my step function returns a new state instead of changing the old one. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Star Catcher game passes the visible tests. Task: check my collision test for items that move more than one pixel per frame. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Star Catcher game. Task: help me plan this extension: add a power-up item. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#start').click();"
+}

@@ -1,0 +1,55 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Products, stats and team",
+      "kind": "check",
+      "code": "await ready; return document.querySelectorAll('#products tbody tr').length === 6 && document.querySelector('#stats').textContent === '6 products · 5 in stock · stock value $674.38' && document.querySelector('#team').textContent === '3 people: Ada Park (admin), Ben Ito (editor), Cy Moreau (viewer)'",
+      "expectText": "6 rows, stats line, team line"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "requestJson reads JSON",
+      "kind": "value",
+      "expr": "(await requestJson('/users')).map((u) => u.role)",
+      "expect": [
+        "admin",
+        "editor",
+        "viewer"
+      ]
+    },
+    {
+      "name": "Typed errors: HTTP and timeout",
+      "kind": "value",
+      "expr": "[await requestJson('/users/9').catch((e) => [e.name, e.status, e.message]), await requestJson('/slow?ms=1500', { timeoutMs: 50 }).catch((e) => [e.name, e.message])]",
+      "expect": [
+        [
+          "HttpError",
+          404,
+          "User 9 not found"
+        ],
+        [
+          "TimeoutError",
+          "Timed out after 50 ms"
+        ]
+      ]
+    },
+    {
+      "name": "Product statistics",
+      "kind": "value",
+      "expr": "productStats(PRACTICE_DATA.products)",
+      "expect": {
+        "count": 6,
+        "inStock": 5,
+        "stockValue": 674.38,
+        "byCategory": {
+          "home": 2,
+          "office": 2,
+          "outdoor": 2
+        }
+      }
+    }
+  ]
+}

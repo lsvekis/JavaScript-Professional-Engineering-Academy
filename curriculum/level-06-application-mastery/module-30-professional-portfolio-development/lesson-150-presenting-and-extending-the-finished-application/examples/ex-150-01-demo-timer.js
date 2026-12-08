@@ -8,7 +8,7 @@ const plan = [
 ];
 const limit = 300;
 let total = plan.reduce((s, p) => s + p.seconds, 0);
-console.log("planned:", total, "s");
+console.log("total:", total, "s");
 const cut = [];
 for (const p of [...plan].sort((a, b) => b.priority - a.priority)) {
   if (total <= limit) break;

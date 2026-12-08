@@ -1,0 +1,17 @@
+[
+  {
+    "id": "notes",
+    "title": "Design review notes",
+    "text": "The design review on 2026-03-12 approved the new onboarding flow. The onboarding pilot has a budget of $4,500 and ends on 2026-04-30. The pilot team will test onboarding with twelve customers. Questions about the pilot go to mira@example.com. Everyone was happy with the fast prototype."
+  },
+  {
+    "id": "complaint",
+    "title": "Customer complaint",
+    "text": "My order arrived late and the desk lamp was broken. I paid $89.99 on 2026-02-02 and I would like a refund for the lamp. Please reply to ken@example.com. This is the second slow delivery this year, and the delivery tracking never updated."
+  },
+  {
+    "id": "release",
+    "title": "Release note",
+    "text": "Version 3 adds offline search and faster sync. Sync is now 40% faster on large projects, and search works without a connection. The update ships on 2026-05-06 for every plan. Send feedback about search or sync to support@example.com."
+  }
+]

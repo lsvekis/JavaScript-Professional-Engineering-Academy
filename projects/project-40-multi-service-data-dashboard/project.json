@@ -1,0 +1,236 @@
+{
+  "id": "project-40",
+  "title": "Multi-Service Data Dashboard",
+  "level": 4,
+  "runtime": "browser+external-api",
+  "version": "1.0.0",
+  "summary": "The Level 4 capstone: a dashboard built on your own API client. Requests time out, temporary failures are retried with backoff, answers are cached for 30 seconds, and a request log shows whether each answer came from the network, a retry or the cache.",
+  "problem": "Real applications talk to services that are slow, flaky or briefly down. Instead of scattering fetch calls, professional code puts that knowledge in one client: it knows how long to wait, which errors are worth retrying, how long an answer stays fresh, and it records what happened so problems can be diagnosed. This capstone brings together promises, async/await, error handling, classes with private fields and the separation of logic from the page.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "requestJson(path) returns parsed JSON; a non-OK response throws an HttpError with status and the API's message; a timeout throws an error named TimeoutError.",
+    "withRetry retries only timeouts and 5xx errors, up to a limit, waiting delay × 2^(attempt − 1) and reporting each retry.",
+    "createCache(ttl, now) forgets entries older than ttl; the clock is passed in so tests control time.",
+    "ApiClient keeps its cache and log in private fields and logs network, retry, cache and error entries.",
+    "The dashboard shows the products table, stock statistics and the team.",
+    "A service check calls a flaky endpoint and lists every retry; Refresh shows cache hits in the request log."
+  ],
+  "userStories": [
+    "As a user, I want the dashboard to ride out a brief outage.",
+    "As a developer, I want one place that decides about timeouts, retries and caching.",
+    "As a support engineer, I want a log that explains where each answer came from."
+  ],
+  "acceptance": [
+    "The stats read '6 products · 5 in stock · stock value $674.38'.",
+    "Check service lists two retries and ends with 'Service OK after 3 attempts'.",
+    "After Refresh the log adds 'cache /products' and 'cache /users'.",
+    "A 404 is not retried."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Stats, products table, team, service check, request log."
+      },
+      {
+        "name": "Data",
+        "file": "practice-api.js",
+        "role": "API_BASE, PRACTICE_DATA and apiFetch. Provided."
+      },
+      {
+        "name": "Client",
+        "file": "dashboard.js",
+        "role": "HttpError, requestJson, withRetry, createCache, ApiClient, productStats. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Rendering, buttons, request log. Your work."
+      }
+    ],
+    "flow": "Load → client.getJson(path) → cache? → withRetry(requestJson) → cache.set + log → render · Check → withRetry(flaky, onRetry → list) → result"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "typed-requests",
+      "title": "Typed requests",
+      "lessons": [
+        "lesson-082",
+        "lesson-085",
+        "lesson-087"
+      ],
+      "goal": "Fetch with a timeout, turn failures into typed errors and show the dashboard.",
+      "concepts": [
+        "custom Error classes",
+        "AbortController timeouts",
+        "statistics with reduce"
+      ],
+      "steps": [
+        "Read HttpError and the practice API.",
+        "Implement requestJson and productStats.",
+        "Implement renderProducts and loadDashboard.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-typed-requests",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "retries",
+      "title": "Retries with backoff",
+      "lessons": [
+        "lesson-085",
+        "lesson-079"
+      ],
+      "goal": "Retry only the failures that might succeed next time, and show each attempt.",
+      "concepts": [
+        "retryable versus permanent errors",
+        "exponential backoff",
+        "callbacks for progress"
+      ],
+      "steps": [
+        "Implement withRetry.",
+        "Implement checkService.",
+        "Press Check service.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-retries",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "client-and-cache",
+      "title": "The client and its cache",
+      "lessons": [
+        "lesson-088",
+        "lesson-094",
+        "lesson-095"
+      ],
+      "goal": "Combine everything in an ApiClient with a cache and a log.",
+      "concepts": [
+        "private fields",
+        "injecting a clock",
+        "composition",
+        "observability"
+      ],
+      "steps": [
+        "Implement createCache and ApiClient.",
+        "Implement createClient and renderLog.",
+        "Press Refresh and read the log.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "dashboard.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-client-and-cache",
+      "starterFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "dashboard.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "dashboard.js",
+      "index.html",
+      "practice-api.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "dashboard.js",
+      "index.html",
+      "practice-api.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/dashboard.test.js"
+  },
+  "sampleData": [
+    "sample-data/client-options.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "A 404 is retried three times.",
+      "fix": "Retry only TimeoutError and status >= 500; a missing resource will still be missing."
+    },
+    {
+      "problem": "The cache never expires in tests.",
+      "fix": "Pass a now() function and move the fake clock forward."
+    },
+    {
+      "problem": "The log can be changed from outside.",
+      "fix": "Return copies from the log getter; keep the array in a private field."
+    }
+  ],
+  "extensions": [
+    "Add a circuit breaker: after three failures, stop calling a service for 10 seconds.",
+    "Show how old each cached answer is.",
+    "Let the user choose the cache time."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Multi-Service Data Dashboard. Task: explain which errors my withRetry should retry and why. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Multi-Service Data Dashboard passes the visible tests. Task: review my ApiClient for state that leaks out of its private fields. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Multi-Service Data Dashboard. Task: help me plan this extension: add a circuit breaker to ApiClient. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#check').click();"
+}

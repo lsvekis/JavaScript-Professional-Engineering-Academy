@@ -1,0 +1,138 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Course cards with progress bars",
+      "kind": "check",
+      "code": "const cards = document.querySelectorAll('#courses .card'); const bar = cards[0].querySelector('[role=progressbar]'); return cards.length === 2 && cards[0].querySelector('.progress-text').textContent === '0 of 3 lessons · 45 min left' && bar.getAttribute('aria-valuenow') === '0' && cards[0].querySelector('button').textContent === 'Enroll'",
+      "expectText": "2 cards; '0 of 3 lessons · 45 min left'"
+    },
+    {
+      "name": "Enrol and complete a lesson",
+      "kind": "check",
+      "code": "document.querySelector('[data-action=enroll][data-course=\"js-basics\"]').click(); document.querySelector('[data-lesson=vars]').click(); const notes = [...document.querySelectorAll('#notices li')].map((li) => li.textContent); return notes.join('|') === 'Completed Variables (33%)|Enrolled in JavaScript Basics' && document.querySelector('[data-course=\"js-basics\"] .progress-text').textContent === '1 of 3 lessons · 35 min left' && document.querySelector('[data-lesson=vars]').disabled",
+      "expectText": "two notices; '1 of 3 lessons · 35 min left'"
+    },
+    {
+      "name": "A failed quiz lists what to review",
+      "kind": "check",
+      "code": "document.querySelector('#quiz input[name=q1][value=\"1\"]').checked = true; document.querySelector('#quiz').requestSubmit(); return document.querySelector('#quiz-result').textContent === 'Quiz: 1 of 3 (33%). Not passed yet. Review q2, q3.'",
+      "expectText": "'Quiz: 1 of 3 (33%). Not passed yet. Review q2, q3.'"
+    },
+    {
+      "name": "Finishing the course earns a certificate",
+      "kind": "check",
+      "code": "const overviewBefore = document.querySelector('#overview').textContent; document.querySelector('[data-lesson=funcs]').click(); document.querySelector('[data-lesson=arrays]').click(); for (const [q, v] of [['q1', '1'], ['q2', '1'], ['q3', '0']]) document.querySelector('#quiz input[name=' + q + '][value=\"' + v + '\"]').checked = true; document.querySelector('#quiz').requestSubmit(); const cert = document.querySelector('#certificate'); return overviewBefore === '1 enrolled · 0 completed · 35 min left' && !cert.hidden && cert.textContent.startsWith('Certificate of completion: Dana Lee completed JavaScript Basics on ') && document.activeElement === cert && document.querySelector('#overview').textContent === '1 enrolled · 1 completed · 0 min left' && document.querySelector('#next-up').textContent === 'All lessons done.'",
+      "expectText": "certificate shown and focused"
+    },
+    {
+      "name": "Progress is saved",
+      "kind": "check",
+      "code": "const s = JSON.parse(localStorage.getItem('jspa-lms')); return s.enrolled.join() === 'js-basics' && s.done['js-basics'].length === 3 && s.quiz['js-basics'] === 100",
+      "expectText": "saved: 3 lessons, quiz 100"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The event bus",
+      "kind": "value",
+      "expr": "(() => { const bus = createBus(); const seen = []; const off = bus.on('x', (p) => seen.push('a' + p)); bus.on('x', (p) => seen.push('b' + p)); bus.emit('x', 1); off(); bus.emit('x', 2); bus.emit('none', 3); return seen; })()",
+      "expect": [
+        "a1",
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "name": "Completing lessons",
+      "kind": "value",
+      "expr": "(() => { const s = { enrolled: ['js-basics'], done: {}, quiz: {} }; const a = completeLesson(s, 'js-basics', 'vars'); let err = ''; try { completeLesson(s, 'web-a11y', 'labels'); } catch (e) { err = e.message; } return [a.done, completeLesson(a, 'js-basics', 'vars') === a, s.done, err]; })()",
+      "expect": [
+        {
+          "js-basics": [
+            "vars"
+          ]
+        },
+        true,
+        {},
+        "Enroll in the course first."
+      ]
+    },
+    {
+      "name": "Progress",
+      "kind": "value",
+      "expr": "[courseProgress(COURSES[0], { done: { 'js-basics': ['vars'] } }), courseProgress(COURSES[1], { done: {} })]",
+      "expect": [
+        {
+          "done": 1,
+          "total": 3,
+          "percent": 33,
+          "minutesLeft": 35
+        },
+        {
+          "done": 0,
+          "total": 2,
+          "percent": 0,
+          "minutesLeft": 30
+        }
+      ]
+    },
+    {
+      "name": "Grading",
+      "kind": "value",
+      "expr": "[gradeQuiz(COURSES[0].quiz, { q1: 1, q2: 0 }), gradeQuiz(COURSES[1].quiz, { q1: 0, q2: 1 }).passed]",
+      "expect": [
+        {
+          "correct": 1,
+          "total": 3,
+          "percent": 33,
+          "passed": false,
+          "wrong": [
+            "q2",
+            "q3"
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "name": "The service emits events, and course:completed once",
+      "kind": "value",
+      "expr": "(() => { const bus = createBus(); const events = []; for (const n of ['enrolled', 'lesson:completed', 'quiz:graded', 'course:completed']) bus.on(n, (e) => events.push(n + ':' + (e.percent ?? e.title))); const lms = createLms({ courses: COURSES, bus }); lms.enroll('web-a11y'); lms.complete('web-a11y', 'labels'); lms.submitQuiz('web-a11y', { q1: 0, q2: 1 }); lms.complete('web-a11y', 'focus'); lms.complete('web-a11y', 'focus'); lms.submitQuiz('web-a11y', { q1: 0, q2: 1 }); return [events, lms.enroll('web-a11y'), lms.state.quiz]; })()",
+      "expect": [
+        [
+          "enrolled:Accessible Interfaces",
+          "lesson:completed:50",
+          "quiz:graded:100",
+          "lesson:completed:100",
+          "course:completed:Accessible Interfaces",
+          "quiz:graded:100"
+        ],
+        false,
+        {
+          "web-a11y": 100
+        }
+      ]
+    },
+    {
+      "name": "Next lesson and certificate",
+      "kind": "value",
+      "expr": "[nextLesson(COURSES[0], { done: { 'js-basics': ['vars'] } }).title, nextLesson(COURSES[1], { done: { 'web-a11y': ['labels', 'focus'] } }), certificate('Dana Lee', COURSES[0], '2026-03-10')]",
+      "expect": [
+        "Functions",
+        null,
+        "Certificate of completion: Dana Lee completed JavaScript Basics on 10 March 2026."
+      ]
+    },
+    {
+      "name": "Overview",
+      "kind": "value",
+      "expr": "[overview(COURSES, { enrolled: ['js-basics', 'web-a11y'], done: { 'web-a11y': ['labels', 'focus'] }, quiz: { 'web-a11y': 100 } }), overview(COURSES, emptyState())]",
+      "expect": [
+        "2 enrolled · 1 completed · 45 min left",
+        "0 enrolled · 0 completed · 0 min left"
+      ]
+    }
+  ]
+}

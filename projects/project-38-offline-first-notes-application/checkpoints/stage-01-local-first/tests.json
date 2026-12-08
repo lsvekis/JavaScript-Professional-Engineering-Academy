@@ -1,0 +1,51 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Adding a note",
+      "kind": "check",
+      "code": "document.querySelector('#text').value = 'Buy milk'; document.querySelector('#note-form').requestSubmit(); return document.querySelectorAll('#notes li').length === 1 && document.querySelector('#notes li span').textContent === 'Buy milk' && document.querySelector('#pending').textContent === '1 waiting'",
+      "expectText": "1 note, '1 waiting'"
+    },
+    {
+      "name": "An empty note is refused",
+      "kind": "check",
+      "code": "document.querySelector('#text').value = '   '; document.querySelector('#note-form').requestSubmit(); return document.querySelector('#note-error').textContent === 'Write something first.' && document.querySelectorAll('#notes li').length === 1",
+      "expectText": "'Write something first.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Adding queues an upsert",
+      "kind": "value",
+      "expr": "(() => { const r = addNote(emptyState(), '  Buy milk ', 100); return [r.state.notes, r.state.outbox.map((c) => c.type), r.state.nextId]; })()",
+      "expect": [
+        [
+          {
+            "id": "n1",
+            "text": "Buy milk",
+            "updated": 100
+          }
+        ],
+        [
+          "upsert"
+        ],
+        2
+      ]
+    },
+    {
+      "name": "Empty notes are refused; deletes are queued",
+      "kind": "value",
+      "expr": "(() => { const s = addNote(emptyState(), 'A', 1).state; const d = deleteNote(s, 'n1'); return [addNote(s, '  ', 2).error, d.notes.length, d.outbox.at(-1)]; })()",
+      "expect": [
+        "Write something first.",
+        0,
+        {
+          "type": "delete",
+          "id": "n1"
+        }
+      ]
+    }
+  ]
+}

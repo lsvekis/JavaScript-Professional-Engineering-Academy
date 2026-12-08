@@ -1,0 +1,230 @@
+{
+  "id": "project-50",
+  "title": "Professional REST API and Client Application",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "The Level 5 capstone: a complete API and its client. The API has a middleware pipeline (error boundary, request log, JSON parsing), bearer-token authentication, role-based permissions, validation and correct status codes; the client signs in, lists, filters, creates and deletes projects and turns 401, 403 and 422 responses into clear messages. node server.js serves both.",
+  "problem": "Real applications are two programs that must agree: a server that protects data and a client that people use. The server must refuse requests without a valid token (401), refuse actions a role may not take (403), reject bad data with field messages (422) and never leak internal errors (500). The client must show each of those in the right place instead of failing silently.",
+  "scope": "This capstone brings Level 5 together. `api.js` is plain CommonJS that runs in Node.js; `server.js` (provided) serves it and the client with node:http, so `node server.js` gives you a working site at http://localhost:3000. On the academy website the client calls the API in the same page instead of over HTTP. The tokens are fictional practice tokens.",
+  "requirements": [
+    "compose(middleware) runs functions (ctx, next) in order; each can answer or call next().",
+    "authenticate reads 'Authorization: Bearer <token>'; unknown or missing tokens get 401 with WWW-Authenticate: Bearer.",
+    "Roles: viewer reads, editor creates and updates, admin also deletes; a forbidden action is 403 'Your role (viewer) cannot do this.'",
+    "Projects need a name of 3–80 characters and a status of active, paused or done.",
+    "Routes: GET /api/health (public), GET /api/me, GET/POST /api/projects (?status=), PATCH/DELETE /api/projects/:id; 404, 405 with Allow, 400 for bad JSON.",
+    "Every request is logged as method, path, status and user; a thrown error becomes 500 with a generic message and is logged.",
+    "The client shows who is signed in, the filtered list, field errors next to the form and permission errors in an alert."
+  ],
+  "userStories": [
+    "As a team member, I want to see and add projects.",
+    "As an admin, I want only admins to delete projects.",
+    "As an operator, I want a log of who did what, and no internal details leaked to clients."
+  ],
+  "acceptance": [
+    "Signed in as Cy (viewer), creating a project shows 'Your role (viewer) cannot do this.'",
+    "As Ben (editor), the name 'Go' shows 'Name must be 3–80 characters.' next to the field.",
+    "As Ada (admin), deleting project 3 logs 'DELETE /api/projects/3 → 204 (Ada Park)'.",
+    "Without a token the page says 'Not signed in.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "HTTP server",
+        "file": "server.js",
+        "role": "Serves /api/* with handle() and the client files. Provided."
+      },
+      {
+        "name": "API",
+        "file": "api.js",
+        "role": "compose, authenticate, requireRole, validateProject, createProjectStore, createApp. Your work."
+      },
+      {
+        "name": "Client",
+        "file": "index.html + app.js",
+        "role": "Sign-in menu, list, filter, create form, delete buttons, log. Your work (the transport is provided)."
+      }
+    ],
+    "flow": "client → api(method, path, body) → handle(req) → errorBoundary → logger → parseBody → router → [authenticate → requireRole] → route → { status, body } → client shows list, field errors or alert"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "middleware-and-auth",
+      "title": "Middleware and authentication",
+      "lessons": [
+        "lesson-113",
+        "lesson-115"
+      ],
+      "goal": "Chain middleware and protect routes with tokens and roles.",
+      "concepts": [
+        "the middleware pattern",
+        "bearer tokens",
+        "401 versus 403",
+        "role ranks"
+      ],
+      "steps": [
+        "Read the practice tokens and roles.",
+        "Implement compose, authenticate and requireRole.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-middleware-and-auth",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "data",
+      "title": "Validation and storage",
+      "lessons": [
+        "lesson-121",
+        "lesson-114",
+        "lesson-133"
+      ],
+      "goal": "Validate projects and keep them in a store.",
+      "concepts": [
+        "field errors",
+        "partial updates",
+        "copies out of the store"
+      ],
+      "steps": [
+        "Implement validateProject and createProjectStore.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-data",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "app-and-client",
+      "title": "The API and its client",
+      "lessons": [
+        "lesson-111",
+        "lesson-117",
+        "lesson-135"
+      ],
+      "goal": "Assemble the pipeline and build the client that uses it.",
+      "concepts": [
+        "error boundaries",
+        "request logging",
+        "mapping status codes to UI",
+        "integration tests"
+      ],
+      "steps": [
+        "Implement createApp.",
+        "Implement the client functions in app.js.",
+        "Switch users and try every action.",
+        "Download the project, run node server.js and open http://localhost:3000.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-app-and-client",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "api.js",
+      "app.js",
+      "index.html",
+      "server.js",
+      "style.css"
+    ],
+    "solution": [
+      "api.js",
+      "app.js",
+      "index.html",
+      "server.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/api.test.js"
+  },
+  "sampleData": [
+    "sample-data/projects.json",
+    "sample-data/users.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Everything is 401 in the browser.",
+      "fix": "The token travels in the Authorization header as 'Bearer token-ada'; check the header name in api()."
+    },
+    {
+      "problem": "A viewer can delete.",
+      "fix": "Put requireRole('admin') in the DELETE route's middleware list."
+    },
+    {
+      "problem": "Internal error text reaches the client.",
+      "fix": "The error boundary logs e.message and answers with a generic message."
+    }
+  ],
+  "extensions": [
+    "Add a rate limit middleware (from Project 48) to the pipeline.",
+    "Store projects in a JSON file with the database layer from Project 46.",
+    "Add an audit endpoint, admin only, that returns the log."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Project Tracker API and client. Task: explain the order of my middleware and why the error boundary comes first. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Project Tracker API and client passes the visible tests. Task: review my API for any route that skips authentication or leaks internal errors. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Project Tracker API and client. Task: help me plan this extension: add a rate-limit middleware with tests. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#user').value = 'token-cy'; document.querySelector('#user').dispatchEvent(new Event('change'));",
+  "recurring": "Runs in Node.js 18 or later: `node server.js`, then open http://localhost:3000. The tokens are fictional practice values."
+}

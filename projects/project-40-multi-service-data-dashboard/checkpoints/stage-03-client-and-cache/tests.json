@@ -1,0 +1,115 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Products, stats and team",
+      "kind": "check",
+      "code": "await ready; return document.querySelectorAll('#products tbody tr').length === 6 && document.querySelector('#stats').textContent === '6 products · 5 in stock · stock value $674.38' && document.querySelector('#team').textContent === '3 people: Ada Park (admin), Ben Ito (editor), Cy Moreau (viewer)'",
+      "expectText": "6 rows, stats line, team line"
+    },
+    {
+      "name": "The service check retries",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#check').click(); await ready; const items = [...document.querySelectorAll('#retries li')].map((li) => li.textContent); return document.querySelector('#service').textContent === 'Service OK after 3 attempts' && items.length === 2 && items[1] === 'Attempt 2 failed: Temporarily unavailable, try again. Retrying in 40 ms.'",
+      "expectText": "two retries, 'Service OK after 3 attempts'"
+    },
+    {
+      "name": "Refresh is served from the cache",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#refresh').click(); await ready; const log = [...document.querySelectorAll('#log li')].map((li) => li.textContent); return log.join('|') === 'network /products|network /users|cache /products|cache /users'",
+      "expectText": "network, network, cache, cache"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "requestJson reads JSON",
+      "kind": "value",
+      "expr": "(await requestJson('/users')).map((u) => u.role)",
+      "expect": [
+        "admin",
+        "editor",
+        "viewer"
+      ]
+    },
+    {
+      "name": "Typed errors: HTTP and timeout",
+      "kind": "value",
+      "expr": "[await requestJson('/users/9').catch((e) => [e.name, e.status, e.message]), await requestJson('/slow?ms=1500', { timeoutMs: 50 }).catch((e) => [e.name, e.message])]",
+      "expect": [
+        [
+          "HttpError",
+          404,
+          "User 9 not found"
+        ],
+        [
+          "TimeoutError",
+          "Timed out after 50 ms"
+        ]
+      ]
+    },
+    {
+      "name": "Product statistics",
+      "kind": "value",
+      "expr": "productStats(PRACTICE_DATA.products)",
+      "expect": {
+        "count": 6,
+        "inStock": 5,
+        "stockValue": 674.38,
+        "byCategory": {
+          "home": 2,
+          "office": 2,
+          "outdoor": 2
+        }
+      }
+    },
+    {
+      "name": "Retrying a flaky service",
+      "kind": "value",
+      "expr": "(async () => { const seen = []; const r = await withRetry(() => requestJson('/flaky?key=t1&fails=2'), { delayMs: 1, onRetry: (x) => seen.push(x.attempt + ':' + x.waitMs) }); return [r.attempt, seen]; })()",
+      "expect": [
+        3,
+        [
+          "1:1",
+          "2:2"
+        ]
+      ]
+    },
+    {
+      "name": "Giving up, and not retrying a 404",
+      "kind": "value",
+      "expr": "(async () => { let calls = 0; const a = await withRetry(() => { calls++; return requestJson('/flaky?key=t2&fails=5'); }, { delayMs: 1 }).catch((e) => e.status); const first = calls; calls = 0; const b = await withRetry(() => { calls++; return requestJson('/users/9'); }, { delayMs: 1 }).catch((e) => e.status); return [a, first, b, calls]; })()",
+      "expect": [
+        503,
+        3,
+        404,
+        1
+      ]
+    },
+    {
+      "name": "The cache expires",
+      "kind": "value",
+      "expr": "(() => { let t = 0; const c = createCache(100, () => t); c.set('a', 1); t = 50; const fresh = c.get('a'); t = 151; return [fresh, c.get('a') === undefined, c.size]; })()",
+      "expect": [
+        1,
+        true,
+        0
+      ]
+    },
+    {
+      "name": "ApiClient logs network, cache and retries",
+      "kind": "value",
+      "expr": "(async () => { const c = new ApiClient({ now: () => 0, delayMs: 1 }); await c.getJson('/users'); await c.getJson('/users'); await c.getJson('/flaky?key=t3&fails=1'); await c.getJson('/users/9').catch(() => {}); return [c.log.map((e) => e.source), Object.keys(c)]; })()",
+      "expect": [
+        [
+          "network",
+          "cache",
+          "retry",
+          "network",
+          "error"
+        ],
+        []
+      ]
+    }
+  ]
+}

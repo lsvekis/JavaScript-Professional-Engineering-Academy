@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/products",
+    "query": "category=office&sort=price"
+  },
+  {
+    "path": "/users/9",
+    "query": ""
+  }
+]

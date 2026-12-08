@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.0 · 2026-12-08 (Projects 31–60 complete: the whole academy is built)
+
+- Projects 31–40 (Level 4): weather dashboard, public API explorer, SVG data visualization studio, multi-source dashboard with timeouts and an outage switch, real-time search with debounce and AbortController, a canvas game, an image processing playground, offline-first notes with an outbox, a component library with private fields, and the Multi-Service Data Dashboard capstone (typed HTTP errors, retries, caching). Network projects use the practice API on the website and an offline copy after download.
+- Projects 41–50 (Level 5): command-line task manager, file organizer with undo, CSV/JSON converter, report generator, product REST API, database-backed contacts, a tested shopping cart service, secure form processing, a performance diagnostics toolkit, and the Professional REST API and Client capstone with roles. Each runs in the browser through an in-memory file system and request stand-ins, and with `node cli.js` or `node server.js` after download.
+- Projects 51–60 (Level 6): learning management system (event bus), workflow automation designer (strategies and factories), AI-assisted document analysis (injected providers, fallback, summary checks), code review dashboard (diff parser, rules, risk, decisions), project management (dependency order, cycles, critical path), CRM (repositories, pipeline service, forecast, follow-ups with an injected date), e-commerce management (stock, promotions, order state machine, sales report), developer toolkit (tool registry, pipelines, share codes), AI knowledge base (wiki links, TF-IDF search, cited and verified answers) and the Professional Application Engineering Portfolio as the final capstone.
+- Every project has three stages with starter and complete code, Node tests, page tests, acceptance criteria, troubleshooting, extensions and AI prompts. All data is fictional; the only keys are the academy's fictional practice keys.
+- No page shows a "not built" status any more, and lesson examples no longer use that wording: the projects page, level pages, learning objects, Presenter Mode, coverage report, roadmap and manifest describe what is built, and the few remaining targets are listed honestly in `reports/COVERAGE.md`.
+
+## 0.8.0 · 2026-12-07 (Level 6 complete: all 150 lessons)
+
+- Modules 26–30 (Lessons 126–150): requirements, user stories and acceptance criteria, application architecture, data modeling, planning and estimation; observer and publish-subscribe, strategy and factory, repository and service layers, dependency injection, error boundaries and failure recovery; using AI as a coding partner, precise prompts, verifying AI-generated code, debugging and refactoring with AI, integrating AI into applications; accessibility engineering, responsive interfaces, build tools and bundles, deployment and CI, monitoring, maintenance and documentation; and the portfolio capstone (selecting, building, testing, documenting, publishing and presenting an application). Level 6 · Application Mastery now has all 25 lessons, so every lesson in the curriculum is available.
+- 100 new runnable examples, 75 new guided exercises and 25 new debugging investigations (610 examples, 450 exercises, 150 investigations in total).
+- Module 28 uses the practice AI endpoint (`POST https://api.example.com/ai/chat`, fictional key `Bearer demo-ai-key`): a deterministic, rule-based stand-in that never contacts a real AI service.
+- The last three learning objects (98–100): application architecture designer, AI-generated code verification laboratory and production readiness assessment. The catalogue of 100 objects is complete.
+- Mastery assessments for Modules 26–30 with practical tasks (all 30 modules now have one), three new Presenter demonstrations, skills-map titles for every Level 6 skill, and the help page describes the practice AI endpoint.
+
 ## 0.7.0 · 2026-12-07 (Level 5 complete)
 
 - Modules 21–25 (Lessons 101–125): editors, DevTools, Git, GitHub collaboration and npm; the Node.js runtime, modules, the file system, configuration and command-line tools; HTTP servers, REST API design, middleware, databases and authentication; unit and integration testing, test-driven development, mocks and continuous integration; input validation, XSS prevention, secrets and dependency safety, performance measurement and optimisation. Level 5 · Professional Engineering now has all 25 lessons.
@@ -55,7 +71,7 @@
 
 ## 0.1.0 · 2026-11-30 (first working vertical slice, not yet published)
 
-- Curriculum manifest: 6 levels, 30 modules, 150 lessons, 60 projects, 100 learning objects and 15 workspaces (planned items marked planned).
+- Curriculum manifest: 6 levels, 30 modules, 150 lessons, 60 projects, 100 learning objects and 15 workspaces (items not yet built were marked as such).
 - Secure execution: worker inside a sandboxed iframe for JavaScript, sandboxed srcdoc frame for browser pages, time and loop limits, tracing for the visualizer.
 - Module 1 (Lessons 1–5): 20 examples, 15 guided exercises with tests and three-level hints, 5 debugging investigations, knowledge checks, predictions and AI prompts.
 - Projects: Interactive Tip Calculator (3 stages) and Shopping Cart Price Calculator (10 preserved stages, logic and acceptance tests).

@@ -1,0 +1,215 @@
+{
+  "id": "project-38",
+  "title": "Offline-First Notes Application",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A notes app that never waits for the network: changes are saved locally and queued in an outbox, the queue is compacted, and sync sends it when you are back online, with a clear status at every step.",
+  "problem": "Apps that need the network for every click break on trains, in basements and on bad Wi-Fi. Offline-first apps write to local storage immediately, remember what still has to reach the server, and sync later. The hard parts are keeping the queue small (three edits to one note are one change), reporting honestly what is waiting, and never losing a change when a sync fails.",
+  "scope": "Level 4 adds asynchronous code, classes, modules and browser APIs such as canvas, so you write both files. The logic file never touches the page, which is why it can be tested in Node.js. The sync server here is a fake that lives in memory, so you can switch it offline; in a real app it would be an HTTP API.",
+  "requirements": [
+    "Add, edit and delete notes; empty text is refused with 'Write something first.'",
+    "Each change goes into an outbox: { type: 'upsert', note } or { type: 'delete', id }.",
+    "Before sending, compact the outbox to the last change per note.",
+    "Sync sends the compacted changes; success empties the outbox ('Synced 2 changes.'), failure keeps it ('Offline: 2 changes waiting.').",
+    "Turning the connection back on syncs automatically.",
+    "Save the whole state in localStorage and restore it safely."
+  ],
+  "userStories": [
+    "As a commuter, I want to write notes with no signal.",
+    "As a user, I want to know which changes have not reached the server.",
+    "As a developer, I want a failed sync to lose nothing."
+  ],
+  "acceptance": [
+    "Adding a note while offline and pressing Sync shows 'Offline: 2 changes waiting.'",
+    "Going online shows 'Synced 2 changes.' and '0 waiting'.",
+    "Editing a note three times queues one change."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Form, connection switch, sync status, notes list."
+      },
+      {
+        "name": "State and sync",
+        "file": "notes.js",
+        "role": "Notes, outbox, compaction, sync, restore. Your work (the fake server is provided)."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "List, status, form, connection, storage. Your work."
+      }
+    ],
+    "flow": "Change → state = addNote/editNote/deleteNote(state…) → save locally → render · Sync / online → sync(state, server) → compactOutbox → server.push → outbox cleared or kept"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "local-first",
+      "title": "Local first",
+      "lessons": [
+        "lesson-069",
+        "lesson-099"
+      ],
+      "goal": "Write every change locally and queue it in an outbox.",
+      "concepts": [
+        "immutable updates",
+        "an outbox queue",
+        "event delegation"
+      ],
+      "steps": [
+        "Read createFakeServer and emptyState.",
+        "Implement addNote and deleteNote.",
+        "Implement render and bindNotes.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-local-first",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "sync",
+      "title": "Sync and compaction",
+      "lessons": [
+        "lesson-079",
+        "lesson-085",
+        "lesson-099"
+      ],
+      "goal": "Send the queue when online, compacted, and lose nothing when it fails.",
+      "concepts": [
+        "Map keeps insertion order",
+        "try/catch around await",
+        "online and offline states"
+      ],
+      "steps": [
+        "Implement compactOutbox and sync.",
+        "Implement runSync and bindSync.",
+        "Untick Connected, add a note, then reconnect.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-sync",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "edit-and-restore",
+      "title": "Edit and restore",
+      "lessons": [
+        "lesson-069",
+        "lesson-121"
+      ],
+      "goal": "Edit notes and restore saved state safely.",
+      "concepts": [
+        "validating stored data",
+        "edit modes in forms"
+      ],
+      "steps": [
+        "Implement editNote and restore.",
+        "Edit a note three times, then sync.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "notes.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-edit-and-restore",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "notes.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "notes.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "notes.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/notes.test.js"
+  },
+  "sampleData": [
+    "sample-data/state.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "A failed sync loses changes.",
+      "fix": "Only clear the outbox after server.push succeeds."
+    },
+    {
+      "problem": "Three edits send three changes.",
+      "fix": "Compact the outbox first: keep the last change per note id."
+    },
+    {
+      "problem": "The page breaks after editing localStorage by hand.",
+      "fix": "restore() must check the shape and fall back to emptyState()."
+    }
+  ],
+  "extensions": [
+    "Listen for the browser's online and offline events instead of the checkbox.",
+    "Retry a failed sync after 5 seconds.",
+    "Store notes in IndexedDB instead of localStorage."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Offline-First Notes. Task: explain why my sync only clears the outbox after the push succeeds. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Offline-First Notes passes the visible tests. Task: check my compactOutbox for a note that is created and deleted while offline. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Offline-First Notes. Task: help me plan this extension: replace the fake server with a real HTTP API. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#online').click();"
+}

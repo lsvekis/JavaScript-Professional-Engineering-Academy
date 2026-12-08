@@ -1,0 +1,51 @@
+[
+  {
+    "id": "deploy-checklist",
+    "title": "Deploy checklist",
+    "tags": [
+      "process"
+    ],
+    "body": "Run the tests before every release. Deploys happen on Tuesdays after the [[Release calendar]] is checked. If a deploy fails, follow the [[Rollback guide]]."
+  },
+  {
+    "id": "rollback-guide",
+    "title": "Rollback guide",
+    "tags": [
+      "process",
+      "incidents"
+    ],
+    "body": "A rollback restores the previous build in about five minutes. Announce the rollback in the team channel. Write a short note in the [[Incident log]]."
+  },
+  {
+    "id": "release-calendar",
+    "title": "Release calendar",
+    "tags": [
+      "process"
+    ],
+    "body": "Releases go out every second Tuesday. Freeze weeks are listed for December. See the [[Deploy checklist]] for the steps."
+  },
+  {
+    "id": "incident-log",
+    "title": "Incident log",
+    "tags": [
+      "incidents"
+    ],
+    "body": "Every incident gets a date, an owner and a summary. Review open incidents on Fridays. Link the related [[Rollback guide]] steps."
+  },
+  {
+    "id": "code-review-rules",
+    "title": "Code review rules",
+    "tags": [
+      "quality"
+    ],
+    "body": "Every pull request needs one approval. Reviewers check tests, naming and accessibility. Large changes are split before review. See the [[Testing handbook]]."
+  },
+  {
+    "id": "onboarding",
+    "title": "Onboarding",
+    "tags": [
+      "people"
+    ],
+    "body": "New developers read the [[Deploy checklist]] and the [[Code review rules]] in their first week. Ask questions in the team channel."
+  }
+]

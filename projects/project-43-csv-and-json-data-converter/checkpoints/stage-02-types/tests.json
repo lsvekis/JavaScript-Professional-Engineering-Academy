@@ -1,0 +1,68 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The sample files are listed",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('── people.csv')",
+      "expectText": "people.csv listed"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Quotes, commas and line breaks",
+      "kind": "value",
+      "expr": "parseCsv('name,note\\r\\n\"Lee, Ana\",\"Say \"\"hi\"\"\"\\r\\nBo,\"two\\nlines\"\\r\\n\\r\\n').records",
+      "expect": [
+        {
+          "name": "Lee, Ana",
+          "note": "Say \"hi\""
+        },
+        {
+          "name": "Bo",
+          "note": "two\nlines"
+        }
+      ]
+    },
+    {
+      "name": "Rows of the wrong length",
+      "kind": "value",
+      "expr": "(() => { try { parseCsv('a,b,c\\n1,2,3\\n4,5'); } catch (e) { return e.message; } })()",
+      "expect": "Row 3 has 2 values but the header has 3."
+    },
+    {
+      "name": "Writing CSV",
+      "kind": "value",
+      "expr": "toCsv([{ name: 'Lee, Ana', age: 34 }, { name: 'Bo \"B\"', note: null }])",
+      "expect": "name,age,note\n\"Lee, Ana\",34,\n\"Bo \"\"B\"\"\",,\n"
+    },
+    {
+      "name": "Type inference",
+      "kind": "value",
+      "expr": "['', 'true', 'false', '42', '-3.5', '007', '1e3', '12a', 'TRUE'].map(inferValue)",
+      "expect": [
+        null,
+        true,
+        false,
+        42,
+        -3.5,
+        "007",
+        "1e3",
+        "12a",
+        "TRUE"
+      ]
+    },
+    {
+      "name": "Column types",
+      "kind": "value",
+      "expr": "(() => { const { headers, records } = parseCsv('a,b,c,d\\n1,x,,true\\n2,3,,false'); return columnTypes(headers, typeRecords(records)); })()",
+      "expect": {
+        "a": "number",
+        "b": "mixed",
+        "c": "empty",
+        "d": "boolean"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "d1",
+    "contactId": "c1",
+    "title": "Website redesign",
+    "value": 12000,
+    "stage": "proposal",
+    "lastContact": "2026-06-10",
+    "history": []
+  },
+  {
+    "id": "d2",
+    "contactId": "c2",
+    "title": "Online ordering",
+    "value": 4500,
+    "stage": "qualified",
+    "lastContact": "2026-05-20",
+    "history": []
+  },
+  {
+    "id": "d3",
+    "contactId": "c3",
+    "title": "Booking system",
+    "value": 8000,
+    "stage": "lead",
+    "lastContact": "2026-06-01",
+    "history": []
+  },
+  {
+    "id": "d4",
+    "contactId": "c4",
+    "title": "Spare-parts shop",
+    "value": 6000,
+    "stage": "won",
+    "lastContact": "2026-05-02",
+    "history": []
+  },
+  {
+    "id": "d5",
+    "contactId": "c1",
+    "title": "Support plan",
+    "value": 2400,
+    "stage": "lead",
+    "lastContact": "2026-04-28",
+    "history": []
+  },
+  {
+    "id": "d6",
+    "contactId": "c2",
+    "title": "Loyalty app",
+    "value": 3000,
+    "stage": "lost",
+    "lastContact": "2026-03-15",
+    "history": []
+  }
+]

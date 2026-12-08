@@ -1,0 +1,85 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tools and options come from the registry",
+      "kind": "check",
+      "code": "const tools = [...document.querySelectorAll('#tool option')].map((o) => o.value).join(); const style = document.querySelector('#opt-style'); const first = document.querySelector('#output').textContent; style.value = 'snake'; style.dispatchEvent(new Event('change', { bubbles: true })); return tools === 'case,base64,json,regex,diff' && first === 'helloWorldFromTheToolkit' && document.querySelector('#output').textContent === 'hello_world_from_the_toolkit' && document.querySelector('#info').textContent === '5 words' && document.querySelector('label[for=opt-style]').textContent === 'Style'",
+      "expectText": "5 tools; snake case output"
+    },
+    {
+      "name": "Switching tools rebuilds the options",
+      "kind": "check",
+      "code": "const tool = document.querySelector('#tool'); tool.value = 'base64'; tool.dispatchEvent(new Event('change')); const input = document.querySelector('#input'); input.value = 'héllo'; input.dispatchEvent(new Event('input')); const encoded = document.querySelector('#output').textContent; document.querySelector('#opt-mode').value = 'decode'; document.querySelector('#opt-mode').dispatchEvent(new Event('change', { bubbles: true })); const err = document.querySelector('#tool-error').textContent; return encoded === 'aMOpbGxv' && err === 'Not valid Base64.' && document.querySelector('#output').textContent === '' && !document.querySelector('#opt-style')",
+      "expectText": "'aMOpbGxv', then 'Not valid Base64.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The registry",
+      "kind": "value",
+      "expr": "(() => { const r = createRegistry(); const msg = (f) => { try { f(); return 'ok'; } catch (e) { return e.message; } }; r.register({ id: 'upper', name: 'Upper', description: 'Upper case', run: (i) => ({ output: i.toUpperCase() }) }); r.register({ id: 'boom', name: 'Boom', run: () => { throw new Error('Exploded.'); } }); return [msg(() => r.register({ id: 'Bad Id', run() {} })), msg(() => r.register({ id: 'upper', run() {} })), msg(() => r.register({ id: 'x' })), r.list().map((t) => t.id), r.run('upper', 'hi'), r.run('boom', 'x'), r.run('nope', 'x')]; })()",
+      "expect": [
+        "A tool needs an id like 'json' or 'line-diff'.",
+        "A tool called \"upper\" is already registered.",
+        "Tool \"x\" needs a run function.",
+        [
+          "upper",
+          "boom"
+        ],
+        {
+          "ok": true,
+          "output": "HI",
+          "info": ""
+        },
+        {
+          "ok": false,
+          "error": "Exploded."
+        },
+        {
+          "ok": false,
+          "error": "No tool called \"nope\"."
+        }
+      ]
+    },
+    {
+      "name": "Case conversion",
+      "kind": "value",
+      "expr": "(() => { let err = ''; try { convertCase('a', 'sponge'); } catch (e) { err = e.message; } return [splitWords('parseHTTPResponse v2-final_copy'), ['camel', 'pascal', 'snake', 'kebab', 'constant', 'title'].map((s) => convertCase('Hello world from the toolkit', s)), err]; })()",
+      "expect": [
+        [
+          "parse",
+          "http",
+          "response",
+          "v2",
+          "final",
+          "copy"
+        ],
+        [
+          "helloWorldFromTheToolkit",
+          "HelloWorldFromTheToolkit",
+          "hello_world_from_the_toolkit",
+          "hello-world-from-the-toolkit",
+          "HELLO_WORLD_FROM_THE_TOOLKIT",
+          "Hello World From The Toolkit"
+        ],
+        "Unknown style \"sponge\"."
+      ]
+    },
+    {
+      "name": "Base64 with UTF-8",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { return f(); } catch (e) { return e.message; } }; return [toBase64('Hello'), toBase64('héllo'), fromBase64('aMOpbGxv'), fromBase64(' SGVs\\nbG8= '), msg(() => fromBase64('abc')), msg(() => fromBase64('/w==')), fromBase64(toBase64('✓ done'))]; })()",
+      "expect": [
+        "SGVsbG8=",
+        "aMOpbGxv",
+        "héllo",
+        "Hello",
+        "Not valid Base64.",
+        "The decoded bytes are not UTF-8 text.",
+        "✓ done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "sku": "LAMP",
+    "name": "Desk lamp",
+    "price": 2499,
+    "stock": 12,
+    "category": "home",
+    "reorderAt": 5
+  },
+  {
+    "sku": "NOTE",
+    "name": "Notebook",
+    "price": 450,
+    "stock": 40,
+    "category": "office",
+    "reorderAt": 15
+  },
+  {
+    "sku": "MUG",
+    "name": "Camping mug",
+    "price": 975,
+    "stock": 4,
+    "category": "outdoor",
+    "reorderAt": 5
+  },
+  {
+    "sku": "PENS",
+    "name": "Gel pens",
+    "price": 325,
+    "stock": 25,
+    "category": "office",
+    "reorderAt": 10
+  },
+  {
+    "sku": "POT",
+    "name": "Plant pot",
+    "price": 1500,
+    "stock": 3,
+    "category": "home",
+    "reorderAt": 3
+  }
+]

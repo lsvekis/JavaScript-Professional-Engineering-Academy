@@ -1,0 +1,4 @@
+[
+  "case:kebab > base64:encode",
+  "base64:decode > json:format"
+]

@@ -1,0 +1,125 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The data file is listed",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('── sales.json')",
+      "expectText": "sales.json listed"
+    },
+    {
+      "name": "Generating the March report",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'generate --month 2026-03'; document.querySelector('#prompt').requestSubmit(); await ready; const md = disk.snapshot()['reports/2026-03-sales.md']; return [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === 'Wrote reports/2026-03-sales.md (19 lines)' && md.startsWith('# Northwind Stationery sales: March 2026') && document.querySelector('#files').textContent.includes('## Top products')",
+      "expectText": "report written with the environment title"
+    },
+    {
+      "name": "An empty month is an error",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'generate --month 2026-04'; document.querySelector('#prompt').requestSubmit(); await ready; const last = [...document.querySelectorAll('#screen div')].slice(-1)[0]; return last.textContent === 'No sales in 2026-04.' && last.className === 'err'",
+      "expectText": "'No sales in 2026-04.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Filtering by month",
+      "kind": "value",
+      "expr": "filterMonth([{\"date\": \"2026-02-10\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 3, \"price\": 24.99}, {\"date\": \"2026-02-18\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 10, \"price\": 4.5}, {\"date\": \"2026-03-02\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 4, \"price\": 24.99}, {\"date\": \"2026-03-05\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 20, \"price\": 4.5}, {\"date\": \"2026-03-09\", \"region\": \"North\", \"product\": \"Gel pens\", \"units\": 12, \"price\": 3.25}, {\"date\": \"2026-03-15\", \"region\": \"West\", \"product\": \"Plant pot\", \"units\": 5, \"price\": 15}, {\"date\": \"2026-03-21\", \"region\": \"South\", \"product\": \"Desk lamp\", \"units\": 2, \"price\": 24.99}, {\"date\": \"2026-03-28\", \"region\": \"West\", \"product\": \"Notebook\", \"units\": 6, \"price\": 4.5}], '2026-02').map((s) => s.product)",
+      "expect": [
+        "Desk lamp",
+        "Notebook"
+      ]
+    },
+    {
+      "name": "Totals by region",
+      "kind": "value",
+      "expr": "totalsBy(filterMonth([{\"date\": \"2026-02-10\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 3, \"price\": 24.99}, {\"date\": \"2026-02-18\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 10, \"price\": 4.5}, {\"date\": \"2026-03-02\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 4, \"price\": 24.99}, {\"date\": \"2026-03-05\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 20, \"price\": 4.5}, {\"date\": \"2026-03-09\", \"region\": \"North\", \"product\": \"Gel pens\", \"units\": 12, \"price\": 3.25}, {\"date\": \"2026-03-15\", \"region\": \"West\", \"product\": \"Plant pot\", \"units\": 5, \"price\": 15}, {\"date\": \"2026-03-21\", \"region\": \"South\", \"product\": \"Desk lamp\", \"units\": 2, \"price\": 24.99}, {\"date\": \"2026-03-28\", \"region\": \"West\", \"product\": \"Notebook\", \"units\": 6, \"price\": 4.5}], '2026-03'), 'region')",
+      "expect": [
+        {
+          "key": "South",
+          "units": 22,
+          "revenue": 139.98
+        },
+        {
+          "key": "North",
+          "units": 16,
+          "revenue": 138.96
+        },
+        {
+          "key": "West",
+          "units": 11,
+          "revenue": 102
+        }
+      ]
+    },
+    {
+      "name": "Money and tables",
+      "kind": "value",
+      "expr": "[money(1234.5), money(0), mdTable(['Region', 'Units'], [['North', '16']])]",
+      "expect": [
+        "$1,234.50",
+        "$0.00",
+        [
+          "| Region | Units |",
+          "| --- | ---: |",
+          "| North | 16 |"
+        ]
+      ]
+    },
+    {
+      "name": "The report",
+      "kind": "value",
+      "expr": "buildReport([{\"date\": \"2026-02-10\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 3, \"price\": 24.99}, {\"date\": \"2026-02-18\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 10, \"price\": 4.5}, {\"date\": \"2026-03-02\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 4, \"price\": 24.99}, {\"date\": \"2026-03-05\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 20, \"price\": 4.5}, {\"date\": \"2026-03-09\", \"region\": \"North\", \"product\": \"Gel pens\", \"units\": 12, \"price\": 3.25}, {\"date\": \"2026-03-15\", \"region\": \"West\", \"product\": \"Plant pot\", \"units\": 5, \"price\": 15}, {\"date\": \"2026-03-21\", \"region\": \"South\", \"product\": \"Desk lamp\", \"units\": 2, \"price\": 24.99}, {\"date\": \"2026-03-28\", \"region\": \"West\", \"product\": \"Notebook\", \"units\": 6, \"price\": 4.5}], { month: '2026-03' }).split('\\n').filter((l, i) => [0, 2, 8, 18].includes(i))",
+      "expect": [
+        "# Sales report: March 2026",
+        "Total revenue $380.94 from 6 sales (49 units). Revenue is up 218% on February 2026.",
+        "| South | 22 | $139.98 |",
+        "| Plant pot | 5 | $75.00 |"
+      ]
+    },
+    {
+      "name": "Comparisons",
+      "kind": "value",
+      "expr": "[buildReport([{ date: '2026-01-05', region: 'N', product: 'A', units: 1, price: 10 }], { month: '2026-01', title: 'T' }).split('\\n')[2], buildReport([{ date: '2025-12-05', region: 'N', product: 'A', units: 2, price: 10 }, { date: '2026-01-05', region: 'N', product: 'A', units: 1, price: 10 }], { month: '2026-01' }).split('\\n')[2]]",
+      "expect": [
+        "Total revenue $10.00 from 1 sales (1 units). No sales in December 2025 to compare.",
+        "Total revenue $10.00 from 1 sales (1 units). Revenue is down 50% on December 2025."
+      ]
+    },
+    {
+      "name": "generate writes the file",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'sales.json': JSON.stringify([{\"date\": \"2026-02-10\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 3, \"price\": 24.99}, {\"date\": \"2026-02-18\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 10, \"price\": 4.5}, {\"date\": \"2026-03-02\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 4, \"price\": 24.99}, {\"date\": \"2026-03-05\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 20, \"price\": 4.5}, {\"date\": \"2026-03-09\", \"region\": \"North\", \"product\": \"Gel pens\", \"units\": 12, \"price\": 3.25}, {\"date\": \"2026-03-15\", \"region\": \"West\", \"product\": \"Plant pot\", \"units\": 5, \"price\": 15}, {\"date\": \"2026-03-21\", \"region\": \"South\", \"product\": \"Desk lamp\", \"units\": 2, \"price\": 24.99}, {\"date\": \"2026-03-28\", \"region\": \"West\", \"product\": \"Notebook\", \"units\": 6, \"price\": 4.5}]) }); const r = await runCli(['generate', '--month', '2026-03'], { fs, env: { REPORT_TITLE: 'Team sales' } }); return [r, fs.snapshot()['reports/2026-03-sales.md'].split('\\n')[0]]; })()",
+      "expect": [
+        {
+          "output": [
+            "Wrote reports/2026-03-sales.md (19 lines)"
+          ],
+          "code": 0
+        },
+        "# Team sales: March 2026"
+      ]
+    },
+    {
+      "name": "Errors and months",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'sales.json': JSON.stringify([{\"date\": \"2026-02-10\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 3, \"price\": 24.99}, {\"date\": \"2026-02-18\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 10, \"price\": 4.5}, {\"date\": \"2026-03-02\", \"region\": \"North\", \"product\": \"Desk lamp\", \"units\": 4, \"price\": 24.99}, {\"date\": \"2026-03-05\", \"region\": \"South\", \"product\": \"Notebook\", \"units\": 20, \"price\": 4.5}, {\"date\": \"2026-03-09\", \"region\": \"North\", \"product\": \"Gel pens\", \"units\": 12, \"price\": 3.25}, {\"date\": \"2026-03-15\", \"region\": \"West\", \"product\": \"Plant pot\", \"units\": 5, \"price\": 15}, {\"date\": \"2026-03-21\", \"region\": \"South\", \"product\": \"Desk lamp\", \"units\": 2, \"price\": 24.99}, {\"date\": \"2026-03-28\", \"region\": \"West\", \"product\": \"Notebook\", \"units\": 6, \"price\": 4.5}]) }); const o = async (a) => (await runCli(a, { fs })).output; return [await o(['generate', '--month', '2026-04']), await o(['generate', '--month', 'March']), await o(['generate', '--month', '2026-03', '--data', 'x.json']), await o(['months'])]; })()",
+      "expect": [
+        [
+          "No sales in 2026-04."
+        ],
+        [
+          "Usage: generate --month YYYY-MM [--data sales.json]"
+        ],
+        [
+          "Data file not found: x.json"
+        ],
+        [
+          "2026-02: 2 sales",
+          "2026-03: 6 sales"
+        ]
+      ]
+    }
+  ]
+}

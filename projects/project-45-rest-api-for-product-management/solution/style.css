@@ -1,0 +1,29 @@
+.app { max-width: 640px; margin: 0 auto; font: 16px/1.5 system-ui, sans-serif; color: #1b1f2a; }
+h1 { font-size: 1.55rem; margin: .2em 0 .5em; }
+h2 { font-size: 1.15rem; margin: 1em 0 .4em; }
+.field { display: grid; gap: 4px; margin-bottom: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+label { font-weight: 600; }
+input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid #b9c1cf; border-radius: 8px; background: #fff; color: inherit; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b3261e; }
+.error { color: #b3261e; margin: 0; min-height: 1.2em; font-size: .9rem; }
+button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 0; background: #2f5bd3; color: #fff; cursor: pointer; }
+button.secondary { background: #e7ebf3; color: #1b1f2a; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #2f5bd3; outline-offset: 2px; }
+.result { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.result dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #dde2ea; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.list li { border: 1px solid #dde2ea; border-radius: 8px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.muted { color: #5b6475; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #e7ebf3; font-size: .85rem; }
+.ok { color: #1f7a3a; } .warn { color: #a05a00; } .bad { color: #b3261e; }
+[hidden] { display: none !important; }
+
+.app.wide { max-width: 900px; }
+pre { background: #f4f6fa; padding: 10px; border-radius: 8px; overflow: auto; max-height: 300px; font-size: 13px; }
+#path, #body { font-family: ui-monospace, monospace; }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.examples button { font: 12px ui-monospace, monospace; background: #e7ebf3; color: #1b1f2a; padding: 4px 8px; }

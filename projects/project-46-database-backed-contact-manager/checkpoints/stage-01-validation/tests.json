@@ -1,0 +1,40 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The database file is listed",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('── contacts.json')",
+      "expectText": "contacts.json listed"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Valid contacts are cleaned",
+      "kind": "value",
+      "expr": "validateContact({ name: '  Dana Lee ', email: 'DANA@Example.com ', phone: '+1 (555) 014-2' })",
+      "expect": {
+        "ok": true,
+        "value": {
+          "name": "Dana Lee",
+          "email": "dana@example.com",
+          "phone": "+1 (555) 014-2"
+        }
+      }
+    },
+    {
+      "name": "Every problem is reported",
+      "kind": "value",
+      "expr": "[validateContact({ name: 'A', email: 'nope', phone: '12' }).errors, validateContact({ name: 'Bo', email: 'bo@x.io' }).ok]",
+      "expect": [
+        [
+          "Name must be 2–60 characters.",
+          "Email must look like name@example.com.",
+          "Phone must have 7–15 digits."
+        ],
+        true
+      ]
+    }
+  ]
+}

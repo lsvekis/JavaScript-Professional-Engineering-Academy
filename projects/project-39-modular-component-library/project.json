@@ -1,0 +1,220 @@
+{
+  "id": "project-39",
+  "title": "Modular Component Library",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A small, accessible component library: an event emitter, a tabs model and a disclosure group written as classes with private fields, and DOM adapters that mount a switch, tabs and an accordion from HTML attributes.",
+  "problem": "Component libraries separate what a component knows (which tab is selected, which panels are open) from how it looks. Models written as classes with private fields cannot be put into an invalid state from outside, and an event emitter lets the page react to changes. The DOM adapters then add the ARIA roles and keyboard behaviour that make each component accessible.",
+  "scope": "Level 4 adds asynchronous code, classes, modules and browser APIs such as canvas, so you write both files. The logic file never touches the page, which is why it can be tested in Node.js.",
+  "requirements": [
+    "Emitter: on(type, handler) returns an unsubscribe function; emit(type, detail) calls every handler and returns how many ran.",
+    "TabsModel(count, start): private index; select wraps around; next, prev, first, last; emits 'change' { index, previous } only when the index changes; fewer than 1 tab throws RangeError.",
+    "DisclosureGroup(count, { multiple }): toggle(i) opens or closes a panel; single mode closes the others; emits 'toggle' { index, open }.",
+    "Switch: role='switch' with aria-checked.",
+    "Tabs: role=tablist/tab/tabpanel, aria-selected, roving tabindex, ArrowLeft/ArrowRight/Home/End.",
+    "Accordion: buttons with aria-expanded and aria-controls; panels hidden when closed.",
+    "Every component writes to a shared event log."
+  ],
+  "userStories": [
+    "As a developer, I want to add a component by writing data-component in HTML.",
+    "As a keyboard user, I want tabs that follow the arrow keys.",
+    "As a maintainer, I want component state that cannot be corrupted from outside."
+  ],
+  "acceptance": [
+    "Pressing ArrowLeft on the first tab selects the last tab.",
+    "Opening a second accordion item closes the first.",
+    "Object.keys(new TabsModel(3)) is [] because the state is private."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Markup with data-component attributes and an event log."
+      },
+      {
+        "name": "Models",
+        "file": "components.js",
+        "role": "Emitter, TabsModel, DisclosureGroup. Your work."
+      },
+      {
+        "name": "Adapters",
+        "file": "app.js",
+        "role": "mountSwitch, mountTabs, mountAccordion. Your work."
+      }
+    ],
+    "flow": "mount(root) → MOUNTERS[data-component](el) → model = new …Model → model.on('change' / 'toggle', render) · Click / key → model.select / toggle → event → render + bus.emit('log')"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "emitter",
+      "title": "An event emitter",
+      "lessons": [
+        "lesson-087",
+        "lesson-088",
+        "lesson-131"
+      ],
+      "goal": "Write the Emitter class and use it for a switch and the event log.",
+      "concepts": [
+        "classes",
+        "private fields",
+        "returning an unsubscribe function"
+      ],
+      "steps": [
+        "Implement the Emitter class.",
+        "Implement mountSwitch.",
+        "Click the switch and read the log.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "components.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-emitter",
+      "starterFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "tabs",
+      "title": "Tabs",
+      "lessons": [
+        "lesson-086",
+        "lesson-087",
+        "lesson-141"
+      ],
+      "goal": "Model tabs with a class and connect it to accessible markup.",
+      "concepts": [
+        "extends and super",
+        "getters",
+        "roving tabindex",
+        "keyboard patterns"
+      ],
+      "steps": [
+        "Implement TabsModel.",
+        "Implement mountTabs.",
+        "Use the arrow keys on the tabs.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "components.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-tabs",
+      "starterFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "accordion",
+      "title": "Accordion",
+      "lessons": [
+        "lesson-089",
+        "lesson-094"
+      ],
+      "goal": "Add a disclosure group with single and multiple modes.",
+      "concepts": [
+        "Set for open items",
+        "options objects",
+        "composition of model and view"
+      ],
+      "steps": [
+        "Implement DisclosureGroup.",
+        "Implement mountAccordion.",
+        "Add data-multiple=\"true\" to the accordion and compare.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "components.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-accordion",
+      "starterFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "components.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "components.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "components.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/components.test.js"
+  },
+  "sampleData": [
+    "sample-data/components.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "this.#index is undefined in a subclass.",
+      "fix": "Call super() first in the constructor."
+    },
+    {
+      "problem": "Arrow keys do nothing.",
+      "fix": "Listen on the tablist and make sure a tab has focus (tabIndex 0 on the selected tab)."
+    },
+    {
+      "problem": "A handler runs twice.",
+      "fix": "Each mount adds handlers; mount every element once."
+    }
+  ],
+  "extensions": [
+    "Add a Dialog component with focus trapping and Escape to close.",
+    "Let a tab list be vertical (ArrowUp/ArrowDown).",
+    "Publish the library as ES modules with import/export."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Modular Component Library. Task: explain how private fields protect TabsModel's index. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Modular Component Library passes the visible tests. Task: check my tabs against the ARIA tabs pattern. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Modular Component Library. Task: help me plan this extension: add a Dialog component that reuses Emitter. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelectorAll('[role=tab]')[1].click();"
+}

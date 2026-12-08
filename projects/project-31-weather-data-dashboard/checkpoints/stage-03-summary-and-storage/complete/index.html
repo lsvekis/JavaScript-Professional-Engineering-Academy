@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Data Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Weather Dashboard</h1>
+    <form id="city-form" class="row" novalidate>
+      <div class="field" style="flex:1"><label for="city">City</label><input id="city" autocomplete="off" aria-describedby="city-error"></div>
+      <div class="field"><label for="units">Units</label><select id="units"><option value="c">°C</option><option value="f">°F</option></select></div>
+      <button type="submit">Add city</button>
+    </form>
+    <p id="city-error" class="error" role="alert"></p>
+    <p class="small muted">Request: <code id="request-url"></code></p>
+    <p id="summary" role="status"></p>
+    <ul id="cards" class="list"></ul>
+  </main>
+  <script src="practice-api.js"></script>
+  <script src="weather.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

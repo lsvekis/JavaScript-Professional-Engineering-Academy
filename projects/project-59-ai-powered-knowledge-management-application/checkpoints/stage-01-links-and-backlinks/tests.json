@@ -1,0 +1,57 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Notes, links and backlinks",
+      "kind": "check",
+      "code": "const titles = [...document.querySelectorAll('#results button')].map((b) => b.textContent); const first = document.querySelector('#note-title').textContent; document.querySelector('#note-body [data-open=\"rollback-guide\"]').click(); const back = [...document.querySelectorAll('#backlinks button')].map((b) => b.textContent).join('|'); return document.querySelector('#graph-info').textContent === '6 notes · 7 links · missing: Testing handbook' && titles[0] === 'Code review rules' && first === 'Deploy checklist' && document.querySelector('#note-title').textContent === 'Rollback guide' && back === 'Deploy checklist|Incident log'",
+      "expectText": "graph line; Rollback guide backlinks"
+    },
+    {
+      "name": "Missing pages are marked",
+      "kind": "check",
+      "code": "document.querySelector('#results [data-open=\"code-review-rules\"]').click(); return document.querySelector('#note-body .missing').textContent === 'Testing handbook (missing)' && document.querySelector('#backlinks').textContent.includes('Onboarding') && document.querySelector('#note-tags').textContent === '#quality'",
+      "expectText": "'Testing handbook (missing)'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Slugs and links",
+      "kind": "value",
+      "expr": "[slugify('  Deploy checklist! '), slugify('Q&A: 2026'), extractLinks('See [[Rollback guide]] and [[ Rollback guide ]] or [[Incident log]].'), extractLinks('no links')]",
+      "expect": [
+        "deploy-checklist",
+        "q-a-2026",
+        [
+          "Rollback guide",
+          "Incident log"
+        ],
+        []
+      ]
+    },
+    {
+      "name": "The link graph",
+      "kind": "value",
+      "expr": "(() => { const g = buildGraph(NOTES); return [g.links['deploy-checklist'], g.backlinks['rollback-guide'], g.backlinks['onboarding'], g.broken, g.count]; })()",
+      "expect": [
+        [
+          "release-calendar",
+          "rollback-guide"
+        ],
+        [
+          "deploy-checklist",
+          "incident-log"
+        ],
+        [],
+        [
+          {
+            "from": "code-review-rules",
+            "title": "Testing handbook"
+          }
+        ],
+        7
+      ]
+    }
+  ]
+}

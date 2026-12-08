@@ -1,0 +1,106 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tasks in dependency order",
+      "kind": "check",
+      "code": "const items = [...document.querySelectorAll('#order li')].map((li) => li.textContent); return items.length === 6 && items[0] === 'Write the brief · 2 days · Ana' && items[4] === 'Accessibility review · 2 days · Lee · after Build the site, Write the content'",
+      "expectText": "6 tasks, review after build and content"
+    },
+    {
+      "name": "Schedule, slack and the critical path",
+      "kind": "check",
+      "code": "const row = (id) => [...document.querySelector('#schedule tr[data-id=\"' + id + '\"]').cells].map((c) => c.textContent); return document.querySelector('#summary').textContent === 'Critical path: Write the brief → Design the pages → Build the site → Accessibility review → Launch · 14 days · ends 15 Mar 2026' && row('content')[3] === '4 Mar – 6 Mar' && row('content')[4] === '6 days' && row('build')[4] === '0 days (critical)'",
+      "expectText": "the critical path summary and 6 days of slack"
+    },
+    {
+      "name": "The timeline",
+      "kind": "check",
+      "code": "const bars = [...document.querySelectorAll('#gantt .gantt-bar')]; const build = bars.find((b) => b.textContent === 'Build the site'); return bars.length === 6 && document.querySelectorAll('#gantt .crit').length === 5 && build.getAttribute('aria-label') === 'Build the site: day 7 to 11' && Math.round(parseFloat(build.style.left)) === 43",
+      "expectText": "6 bars, 5 critical"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Dependency order",
+      "kind": "value",
+      "expr": "[topoSort(PLAN), topoSort([{ id: 'b', deps: ['a'] }, { id: 'a', deps: [] }])]",
+      "expect": [
+        [
+          "brief",
+          "design",
+          "content",
+          "build",
+          "review",
+          "launch"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "Cycles and unknown tasks",
+      "kind": "value",
+      "expr": "(() => { const msg = (t) => { try { topoSort(t); return 'ok'; } catch (e) { return e.message; } }; const loop = [{ id: 'a', deps: ['c'] }, { id: 'b', deps: ['a'] }, { id: 'c', deps: ['b'] }]; return [findCycle(PLAN), findCycle(loop), msg(loop), msg([{ id: 'a', deps: ['a'] }]), msg([{ id: 'a', deps: ['zz'] }])]; })()",
+      "expect": [
+        null,
+        [
+          "a",
+          "c",
+          "b",
+          "a"
+        ],
+        "Dependency cycle: a → c → b → a",
+        "Dependency cycle: a → a",
+        "Task \"a\" depends on unknown task \"zz\"."
+      ]
+    },
+    {
+      "name": "Schedule",
+      "kind": "value",
+      "expr": "schedule(PLAN, START).map((r) => r.id + ' ' + r.start + '-' + r.end + ' ' + r.startDate + '..' + r.endDate)",
+      "expect": [
+        "brief 0-2 2026-03-02..2026-03-03",
+        "design 2-6 2026-03-04..2026-03-07",
+        "content 2-5 2026-03-04..2026-03-06",
+        "build 6-11 2026-03-08..2026-03-12",
+        "review 11-13 2026-03-13..2026-03-14",
+        "launch 13-14 2026-03-15..2026-03-15"
+      ]
+    },
+    {
+      "name": "Slack and the critical path",
+      "kind": "value",
+      "expr": "[analyzeSchedule(PLAN), analyzeSchedule(PLAN.map((t) => (t.id === 'content' ? { ...t, days: 10 } : t))).critical]",
+      "expect": [
+        {
+          "finish": 14,
+          "slack": {
+            "brief": 0,
+            "design": 0,
+            "content": 6,
+            "build": 0,
+            "review": 0,
+            "launch": 0
+          },
+          "critical": [
+            "brief",
+            "design",
+            "build",
+            "review",
+            "launch"
+          ]
+        },
+        [
+          "brief",
+          "content",
+          "review",
+          "launch"
+        ]
+      ]
+    }
+  ]
+}

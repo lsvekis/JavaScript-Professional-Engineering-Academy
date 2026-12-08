@@ -1,0 +1,218 @@
+{
+  "id": "project-56",
+  "title": "Customer Relationship Management System",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Manage fictional customers and deals: contacts and deals live in repositories, a CRM service moves deals through the pipeline (lead → qualified → proposal → won or lost) and records history, and reports show the weighted forecast and who needs a follow-up call. 'Today' is a setting, so the follow-up rules can be tested on any date.",
+  "problem": "CRMs are where business rules pile up: which pipeline moves are allowed, what a deal is worth before it closes, who has gone quiet. Putting storage behind a repository, the rules in a service and the date behind an injected clock keeps each rule testable and lets the storage change later (localStorage today, an API tomorrow) without touching the rules.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "Repositories return copies, assign ids (c5, d7, …) and refuse unknown ids.",
+    "Contacts need a name and a valid, unique email.",
+    "Deals move only lead → qualified → proposal → won, with lost possible from any open stage and proposal able to go back to qualified; every move is recorded with the date.",
+    "Forecast: open pipeline, weighted forecast (lead 10%, qualified 30%, proposal 60%) and won value.",
+    "Follow-ups: open deals with no contact for 14 days or more, oldest first, relative to the chosen 'today'.",
+    "Search by deal, company or contact; everything is saved."
+  ],
+  "userStories": [
+    "As a salesperson, I want to see my pipeline as columns.",
+    "As a salesperson, I want a list of customers I have not spoken to for two weeks.",
+    "As a manager, I want a realistic forecast, not just the total of every deal."
+  ],
+  "acceptance": [
+    "The forecast shows Open $26,900, Weighted $9,590 and Won $6,000.",
+    "Follow-ups list Support plan (48 days), Online ordering (26 days) and Booking system (14 days).",
+    "Booking system can only move to qualified or lost.",
+    "A contact with the email mira@example.com is refused: 'That email is already a contact.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Board, forecast, follow-ups, contacts, forms."
+      },
+      {
+        "name": "Repositories, service, reports",
+        "file": "crm.js",
+        "role": "createRepository, validateContact, canMove, createCrm, forecast, followUps, searchDeals. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders and forwards events. Your work."
+      }
+    ],
+    "flow": "Form → validate → repository.add · Move select → crm.moveDeal (canMove? history + lastContact = clock()) → save → render board, forecast, follow-ups"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "repositories",
+      "title": "Repositories",
+      "lessons": [
+        "lesson-133",
+        "lesson-129"
+      ],
+      "goal": "Store records behind a repository that hands out copies.",
+      "concepts": [
+        "repository pattern",
+        "defensive copies",
+        "id generation"
+      ],
+      "steps": [
+        "Read CONTACTS and DEALS.",
+        "Implement createRepository and validateContact.",
+        "Implement renderContacts and bindContactForm.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "crm.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-repositories",
+      "starterFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "pipeline-service",
+      "title": "The pipeline service",
+      "lessons": [
+        "lesson-133",
+        "lesson-134"
+      ],
+      "goal": "Put the pipeline rules in a service with an injected clock.",
+      "concepts": [
+        "service layer",
+        "state machines",
+        "dependency injection"
+      ],
+      "steps": [
+        "Implement canMove and createCrm.",
+        "Implement renderBoard and bindDeals.",
+        "Move a deal and add one.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "crm.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-pipeline-service",
+      "starterFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "reports",
+      "title": "Reports and follow-ups",
+      "lessons": [
+        "lesson-128",
+        "lesson-141"
+      ],
+      "goal": "Report what the pipeline is worth and who needs a call.",
+      "concepts": [
+        "weighted forecasts",
+        "date logic with an injected today",
+        "search"
+      ],
+      "steps": [
+        "Implement forecast, followUps and searchDeals.",
+        "Implement renderForecast, renderFollowUps, bindReports, save and loadSaved.",
+        "Change 'today' and log a call.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "crm.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-reports",
+      "starterFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "crm.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "crm.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "crm.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/crm.test.js"
+  },
+  "sampleData": [
+    "sample-data/contacts.json",
+    "sample-data/deals.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Changing a deal object changes the stored deal.",
+      "fix": "The repository must return structuredClone copies."
+    },
+    {
+      "problem": "Follow-ups change every day.",
+      "fix": "Use the injected today, never new Date(), inside followUps."
+    },
+    {
+      "problem": "A deal jumps from lead to won.",
+      "fix": "moveDeal must check canMove before updating."
+    }
+  ],
+  "extensions": [
+    "Add notes to each deal's history.",
+    "Swap the repositories for ones that call a REST API; the service should not change.",
+    "Show the win rate per month from the history."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Customer Relationship Management System. Task: explain what the repository protects me from. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Customer Relationship Management System passes the visible tests. Task: check moveDeal and canMove for moves that should not be possible. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Customer Relationship Management System. Task: help me plan this extension: replace createRepository with a version backed by fetch, keeping the same methods. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const s = document.querySelector('[data-deal=d3]'); s.value = 'qualified'; s.dispatchEvent(new Event('change', { bubbles: true }));"
+}

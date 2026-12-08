@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Catcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Star Catcher</h1>
+    <canvas id="stage" width="320" height="240" aria-label="Game area: catch stars, avoid rocks"></canvas>
+    <p id="hud" role="status"></p>
+    <div class="row">
+      <button type="button" id="start">Start</button>
+      <span class="small muted">Arrow keys or A/D move the basket.</span>
+    </div>
+    <p id="status"></p>
+    <h2>High scores</h2>
+    <ol id="scores"></ol>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

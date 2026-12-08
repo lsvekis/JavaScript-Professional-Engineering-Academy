@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Powered Knowledge Base</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Team Knowledge Base</h1>
+    <p id="graph-info" class="small"></p>
+    <div class="split">
+      <aside>
+        <label for="search">Search notes</label>
+        <input id="search" type="search" autocomplete="off">
+        <ul id="results" class="list"></ul>
+      </aside>
+      <article id="note" aria-labelledby="note-title">
+        <h2 id="note-title"></h2>
+        <p id="note-tags" class="muted small"></p>
+        <p id="note-body"></p>
+        <h3>Linked from</h3>
+        <ul id="backlinks"></ul>
+      </article>
+    </div>
+    <section aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask your notes</h2>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="question">Question</label><input id="question" value="What happens when a deploy fails?" autocomplete="off"></div>
+        <div class="field"><label for="answerer">Answer with</label><select id="answerer"><option value="fixture">Offline fixture</option><option value="practice">Practice AI (academy website only)</option></select></div>
+        <button type="button" id="ask">Ask</button>
+      </div>
+      <div id="answer-box" aria-live="polite">
+        <p id="answer"></p>
+        <p id="answer-by" class="muted small"></p>
+        <p id="answer-check"></p>
+        <ol id="sources"></ol>
+      </div>
+    </section>
+    <form id="new-note" novalidate aria-describedby="new-errors">
+      <fieldset><legend>New note</legend>
+        <div class="field"><label for="new-title">Title</label><input id="new-title" autocomplete="off"></div>
+        <div class="field"><label for="new-body">Text (use [[Note title]] to link)</label><textarea id="new-body" rows="3"></textarea></div>
+        <button type="submit">Add note</button>
+      </fieldset>
+      <ul id="new-errors" class="error" aria-live="polite"></ul>
+    </form>
+  </main>
+  <script src="kb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

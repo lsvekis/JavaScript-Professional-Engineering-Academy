@@ -1,0 +1,61 @@
+[
+  {
+    "id": "brief",
+    "title": "Write the brief",
+    "days": 2,
+    "owner": "Ana",
+    "deps": [],
+    "done": false
+  },
+  {
+    "id": "design",
+    "title": "Design the pages",
+    "days": 4,
+    "owner": "Raj",
+    "deps": [
+      "brief"
+    ],
+    "done": false
+  },
+  {
+    "id": "content",
+    "title": "Write the content",
+    "days": 3,
+    "owner": "Ana",
+    "deps": [
+      "brief"
+    ],
+    "done": false
+  },
+  {
+    "id": "build",
+    "title": "Build the site",
+    "days": 5,
+    "owner": "Raj",
+    "deps": [
+      "design"
+    ],
+    "done": false
+  },
+  {
+    "id": "review",
+    "title": "Accessibility review",
+    "days": 2,
+    "owner": "Lee",
+    "deps": [
+      "build",
+      "content"
+    ],
+    "done": false
+  },
+  {
+    "id": "launch",
+    "title": "Launch",
+    "days": 1,
+    "owner": "Ana",
+    "deps": [
+      "review"
+    ],
+    "done": false
+  }
+]

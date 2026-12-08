@@ -1,0 +1,80 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal starts with an empty disk",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent === '(no files)'",
+      "expectText": "(no files)"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Formatting cents",
+      "kind": "value",
+      "expr": "[formatCents(1250), formatCents(5), formatCents(0), formatCents(-499), formatCents(123456)]",
+      "expect": [
+        "$12.50",
+        "$0.05",
+        "$0.00",
+        "-$4.99",
+        "$1234.56"
+      ]
+    },
+    {
+      "name": "Codes",
+      "kind": "value",
+      "expr": "[priceCode('save10', 6348, '2026-03-10'), priceCode('SAVE10', 6348, '2027-01-05').error, priceCode('FIVEOFF', 1999, '2026-03-10').error, priceCode('FIVEOFF', 2000, '2026-03-10').discount, priceCode('FREESHIP', 100, '2026-03-10').freeShipping, priceCode('BOGUS', 100, '2026-03-10').error, priceCode(undefined, 100, 'x').discount]",
+      "expect": [
+        {
+          "ok": true,
+          "discount": 635,
+          "freeShipping": false
+        },
+        "Code SAVE10 expired on 2026-12-31.",
+        "FIVEOFF needs a subtotal of $20.00.",
+        500,
+        true,
+        "Unknown code: BOGUS",
+        0
+      ]
+    },
+    {
+      "name": "A discount never exceeds the subtotal",
+      "kind": "value",
+      "expr": "priceCode('X', 300, '2026-01-01', { X: { type: 'fixed', value: 500 } }).discount",
+      "expect": 300
+    },
+    {
+      "name": "Adding checks the catalog (with a fake)",
+      "kind": "value",
+      "expr": "(async () => { const calls = []; const fake = { async get(id) { calls.push(id); return id === 7 ? { id: 7, name: 'Mug', price: 800, stock: 3 } : null; } }; const cart = createCart({ catalog: fake }); const a = await cart.add(7, 2); const b = await cart.add(7, 2); const c = await cart.add(9, 1); const d = await cart.add(7, 0); return [a, b.error, c.error, d.error, calls, cart.subtotal()]; })()",
+      "expect": [
+        {
+          "ok": true,
+          "qty": 2
+        },
+        "Only 3 Mug in stock.",
+        "No product with id 9.",
+        "Quantity must be a whole number from 1 to 20.",
+        [
+          7,
+          7,
+          9
+        ],
+        1600
+      ]
+    },
+    {
+      "name": "list returns copies",
+      "kind": "value",
+      "expr": "(async () => { const cart = createCart({ catalog: createCatalog(PRODUCTS) }); await cart.add(2, 1); cart.list()[0].qty = 99; return [cart.list()[0].qty, cart.remove(2), cart.remove(2)]; })()",
+      "expect": [
+        1,
+        true,
+        false
+      ]
+    }
+  ]
+}

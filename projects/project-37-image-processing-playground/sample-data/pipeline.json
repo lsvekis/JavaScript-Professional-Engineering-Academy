@@ -1,0 +1,9 @@
+[
+  {
+    "name": "grayscale"
+  },
+  {
+    "name": "brightness",
+    "amount": 20
+  }
+]

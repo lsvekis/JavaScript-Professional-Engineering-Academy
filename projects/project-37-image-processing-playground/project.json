@@ -1,0 +1,217 @@
+{
+  "id": "project-37",
+  "title": "Image Processing Playground",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Apply grayscale, invert, brightness and threshold filters to an image on a canvas, chain them into a pipeline, inspect single pixels and see a brightness histogram. Works on a generated test image or a picture you choose.",
+  "problem": "Every photo filter is a loop over pixels. Canvas gives you the pixels as a flat array of red, green, blue and alpha bytes. Writing the filters as pure functions over that array makes them easy to test, easy to chain and safe to run on any image size.",
+  "scope": "Level 4 adds asynchronous code, classes, modules and browser APIs such as canvas, so you write both files. The logic file never touches the page, which is why it can be tested in Node.js.",
+  "requirements": [
+    "Pixels are RGBA bytes in a Uint8ClampedArray; filters return a new array and never change their input.",
+    "Grayscale uses luminance 0.299 R + 0.587 G + 0.114 B (rounded); invert flips R, G and B; alpha is kept.",
+    "Brightness adds an amount to R, G and B (clamped 0–255); threshold turns each pixel black or white at a level.",
+    "A pipeline applies a list of steps in order; an unknown filter throws 'Unknown filter: <name>'.",
+    "Clicking the output shows the pixel before and after.",
+    "A histogram counts pixels in four brightness bands (dark, mid-dark, mid-light, light) as percentages."
+  ],
+  "userStories": [
+    "As a learner, I want to see how a filter changes the numbers, not only the picture.",
+    "As a user, I want to combine filters.",
+    "As a user, I want to try my own photo."
+  ],
+  "acceptance": [
+    "Grayscale turns the top-right pixel (255, 0, 128) into 91, 91, 91.",
+    "Brightness +20 shows 'Pixel (0, 0): 0, 0, 128 → 20, 20, 148'.",
+    "An unknown filter name throws 'Unknown filter: blur'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Two canvases, controls, pixel inspector, histogram."
+      },
+      {
+        "name": "Filters",
+        "file": "filters.js",
+        "role": "Pixel filters, pipeline, histogram. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Painting, controls, inspector, histogram bars. Your work."
+      }
+    ],
+    "flow": "Controls → currentSteps() → applyPipeline(source.data, steps) → paint(output) + renderHistogram · Click → inspectPixel(x, y)"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "pixels-and-pipeline",
+      "title": "Pixels and the pipeline",
+      "lessons": [
+        "lesson-096",
+        "lesson-094"
+      ],
+      "goal": "Paint the image and apply chained filters.",
+      "concepts": [
+        "ImageData and RGBA bytes",
+        "Uint8ClampedArray",
+        "filters as a strategy map",
+        "reduce as a pipeline"
+      ],
+      "steps": [
+        "Read makeTestImage and FILTERS.",
+        "Implement grayscale, invert and applyPipeline.",
+        "Implement currentSteps and render.",
+        "Run the tests and tick Grayscale."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "filters.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-pixels-and-pipeline",
+      "starterFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "more-filters",
+      "title": "Brightness, threshold and the inspector",
+      "lessons": [
+        "lesson-096",
+        "lesson-073"
+      ],
+      "goal": "Add two filters and inspect single pixels.",
+      "concepts": [
+        "clamping",
+        "luminance",
+        "mouse coordinates to pixel coordinates"
+      ],
+      "steps": [
+        "Implement brightness and threshold.",
+        "Implement inspectPixel and bindInspector.",
+        "Move the slider and click the image.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "filters.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-more-filters",
+      "starterFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "histogram",
+      "title": "Histogram",
+      "lessons": [
+        "lesson-098",
+        "lesson-141"
+      ],
+      "goal": "Summarize the image's brightness and try your own picture.",
+      "concepts": [
+        "bucketing values",
+        "accessible bar charts",
+        "createImageBitmap"
+      ],
+      "steps": [
+        "Implement histogram.",
+        "Implement renderHistogram.",
+        "Load a photo with the file picker.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "filters.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-histogram",
+      "starterFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "filters.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "filters.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "filters.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/filters.test.js"
+  },
+  "sampleData": [
+    "sample-data/pipeline.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The output is blank.",
+      "fix": "putImageData needs an ImageData of exactly 64 × 48 pixels; check W and H."
+    },
+    {
+      "problem": "Brightness wraps from 255 to 4.",
+      "fix": "Use Uint8ClampedArray, which clamps, not Uint8Array, which wraps."
+    },
+    {
+      "problem": "The original changes too.",
+      "fix": "Copy first: new Uint8ClampedArray(data)."
+    }
+  ],
+  "extensions": [
+    "Add a 3 × 3 blur filter (each pixel becomes the average of its neighbours).",
+    "Let the user reorder the pipeline steps.",
+    "Download the filtered image with canvas.toBlob."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Image Processing Playground. Task: explain how a flat RGBA array maps to x and y on the canvas. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Image Processing Playground passes the visible tests. Task: check my filters for changing the input array by accident. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Image Processing Playground. Task: help me plan this extension: add a blur filter that reads neighbouring pixels. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#gray').click();"
+}

@@ -1,0 +1,236 @@
+{
+  "id": "project-31",
+  "title": "Weather Data Dashboard",
+  "level": 4,
+  "runtime": "browser+external-api",
+  "version": "1.0.0",
+  "summary": "A weather dashboard that requests several cities at once, shows a card per city, survives a city that fails, switches units and remembers your cities.",
+  "problem": "A dashboard that calls a weather service has to build correct request URLs, wait for several requests at once, show the cities that worked even when one fails, and explain errors in words. The practice API answers for Toronto, Lisbon and Oslo and returns 404 for other cities, which is exactly the failure the dashboard must handle.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "Build request URLs with URL and URLSearchParams: /weather?city=<name>&units=c|f.",
+    "Show the request URL as you type.",
+    "Load all saved cities in parallel with Promise.allSettled; one failure must not hide the others.",
+    "Turn a non-OK response into an Error that carries the API's message.",
+    "Label each reading Freezing, Cold, Mild, Warm or Hot (from °C).",
+    "Show a summary: how many loaded, how many failed and the warmest city.",
+    "Add a city from the form, refuse empty or duplicate names, switch °C/°F and save the city list."
+  ],
+  "userStories": [
+    "As a traveller, I want to compare several cities on one screen.",
+    "As a user, I want a clear message when a city cannot be found.",
+    "As a user, I want my cities back when I return."
+  ],
+  "acceptance": [
+    "The dashboard opens with Toronto, Lisbon and Oslo and 'Loaded 3 of 3 cities. Warmest: Lisbon (19 °C).'",
+    "Adding Paris shows 'No weather for Paris' and keeps the other cards.",
+    "Switching to °F shows 'Oslo: 27 °F, Snow'.",
+    "An empty city shows 'Enter a city.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Form, request preview, cards, summary."
+      },
+      {
+        "name": "Data",
+        "file": "practice-api.js",
+        "role": "API_BASE and apiFetch (an offline copy of the practice API for downloads). Provided."
+      },
+      {
+        "name": "Requests",
+        "file": "weather.js",
+        "role": "URLs, fetching, error handling, summaries. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Cards, summary, form, units, storage. Your work."
+      }
+    ],
+    "flow": "Load → getMany(cities, units) → Promise.allSettled(getWeather…) → renderCards(results) + summary · Add → getWeather(city) → ok? add card + save : show error"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "request-urls",
+      "title": "Build the requests",
+      "lessons": [
+        "lesson-081",
+        "lesson-083"
+      ],
+      "goal": "Build correct request URLs and show them as you type.",
+      "concepts": [
+        "URL and URLSearchParams",
+        "query parameters",
+        "encoding"
+      ],
+      "steps": [
+        "Read the practice API's /weather endpoint in practice-api.js.",
+        "Implement weatherUrl and formatReading in weather.js.",
+        "Implement showRequest in app.js.",
+        "Run the tests and type a city to watch the URL change."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "weather.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-request-urls",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "parallel-requests",
+      "title": "Fetch cities in parallel",
+      "lessons": [
+        "lesson-082",
+        "lesson-079",
+        "lesson-085"
+      ],
+      "goal": "Fetch every city at once and keep going when one fails.",
+      "concepts": [
+        "fetch and response.ok",
+        "async/await",
+        "Promise.allSettled",
+        "errors with readable messages"
+      ],
+      "steps": [
+        "Implement getWeather and getMany.",
+        "Implement renderCards, loadDashboard and bindForm.",
+        "Add Paris and confirm the other cards stay.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "weather.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-parallel-requests",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "summary-and-storage",
+      "title": "Summary, units and storage",
+      "lessons": [
+        "lesson-085",
+        "lesson-095"
+      ],
+      "goal": "Summarize the load, switch units and remember the cities.",
+      "concepts": [
+        "reduce to the maximum",
+        "reloading on change",
+        "localStorage with validation"
+      ],
+      "steps": [
+        "Implement comfortLabel, summarize and addCity.",
+        "Implement renderSummary, saveCities and loadCities.",
+        "Switch to °F and reload the page preview.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "weather.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-summary-and-storage",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "style.css",
+        "weather.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "practice-api.js",
+      "style.css",
+      "weather.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "practice-api.js",
+      "style.css",
+      "weather.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/weather.test.js"
+  },
+  "sampleData": [
+    "sample-data/cities.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Every card says 'Failed to fetch'.",
+      "fix": "On the website only https://api.example.com is reachable. Check API_BASE and the path /weather."
+    },
+    {
+      "problem": "One bad city hides all the others.",
+      "fix": "Promise.all rejects on the first failure. Use Promise.allSettled and map each outcome."
+    },
+    {
+      "problem": "The error message is 'Request failed with status 404'.",
+      "fix": "Read the body first: the API puts its explanation in data.error."
+    }
+  ],
+  "extensions": [
+    "Cache each reading for 60 seconds so switching units back is instant.",
+    "Add a Remove button to each card.",
+    "Show a five-day forecast from a second endpoint you design."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Weather Data Dashboard. Task: explain the difference between Promise.all and Promise.allSettled for my getMany. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Weather Data Dashboard passes the visible tests. Task: check how my getWeather handles non-OK responses and bad JSON. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Weather Data Dashboard. Task: help me plan this extension: add a cache with a time limit for each city. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#city').value = 'Paris'; document.querySelector('#city-form').requestSubmit();"
+}

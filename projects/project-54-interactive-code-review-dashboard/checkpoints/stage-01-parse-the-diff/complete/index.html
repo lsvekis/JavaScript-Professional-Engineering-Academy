@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Review Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Code Review: Add discount codes</h1>
+    <p id="diff-stats"></p>
+    <p><label for="risk">Risk</label> <meter id="risk" min="0" max="100" low="10" high="30" optimum="0"></meter> <span id="risk-text"></span></p>
+    <div class="split">
+      <nav aria-label="Changed files"><ul id="files" class="list"></ul></nav>
+      <pre id="code" tabindex="0" aria-label="Added lines"></pre>
+    </div>
+    <h2>Findings</h2>
+    <div class="row">
+      <div class="field"><label for="filter">Show</label><select id="filter"><option value="all">All</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="info">Notes</option></select></div>
+      <div class="field" style="flex:1"><label for="reason">Reason for dismissing</label><input id="reason" autocomplete="off" aria-describedby="dismiss-error"></div>
+    </div>
+    <p id="dismiss-error" class="error" role="alert"></p>
+    <table class="data">
+      <thead><tr><th scope="col">Severity</th><th scope="col">Where</th><th scope="col">Finding</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody id="findings"></tbody>
+    </table>
+    <h2>Decision</h2>
+    <p id="decision" role="status"></p>
+    <label for="markdown">Review comment (Markdown)</label>
+    <textarea id="markdown" rows="8" readonly></textarea>
+  </main>
+  <script src="review.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

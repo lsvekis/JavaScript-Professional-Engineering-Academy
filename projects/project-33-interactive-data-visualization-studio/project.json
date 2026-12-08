@@ -1,0 +1,217 @@
+{
+  "id": "project-33",
+  "title": "Interactive Data Visualization Studio",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Type or paste label,value rows and get a bar or line chart drawn as accessible SVG, with a nice axis, error messages per line and a summary.",
+  "problem": "Charts are maths plus drawing. Separating them makes both easier: the logic file turns rows into numbers (positions, heights, a rounded axis maximum) and the page turns those numbers into SVG elements. Bad input lines must be reported by line number without breaking the chart.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "Parse lines of 'label,value'; skip blank lines; report 'Line n: value must be a number' or 'Line n: label is missing'.",
+    "Round the axis maximum up to 1, 2 or 5 × a power of ten.",
+    "Lay out bars with a 20% gap, scaled to the nice maximum.",
+    "Draw a line chart through the centre of each slot.",
+    "The SVG has role='img' and an aria-label describing the data; each bar has a <title>.",
+    "Show total, average (one decimal) and the highest label."
+  ],
+  "userStories": [
+    "As an analyst, I want to paste numbers and see a chart at once.",
+    "As a screen-reader user, I want the chart described in words.",
+    "As a user, I want to know which line of my data is wrong."
+  ],
+  "acceptance": [
+    "The sample week draws 5 bars; the axis top is 20.",
+    "Tue's bar is 180 high in a 200-high chart.",
+    "'Sat,lots' shows 'Line 6: value must be a number' and still draws 5 bars.",
+    "Switching to Line draws one polyline with 5 points."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Data editor, chart type, SVG, summary."
+      },
+      {
+        "name": "Chart maths",
+        "file": "chart.js",
+        "role": "Parsing, scales, layout, summary. Your work."
+      },
+      {
+        "name": "Drawing",
+        "file": "app.js",
+        "role": "SVG elements from the layout. Your work."
+      }
+    ],
+    "flow": "Input → parseData(text) → rows + errors → niceMax → barLayout / linePoints → SVG elements + summary"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "parse-data",
+      "title": "Parse the data",
+      "lessons": [
+        "lesson-095",
+        "lesson-062"
+      ],
+      "goal": "Turn text into rows, report bad lines and pick a nice axis maximum.",
+      "concepts": [
+        "parsing line by line",
+        "Number.isFinite",
+        "powers of ten"
+      ],
+      "steps": [
+        "Implement parseData and niceMax.",
+        "Implement update in app.js.",
+        "Type a bad line and read the error.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "chart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-parse-data",
+      "starterFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "bar-chart",
+      "title": "Draw the bar chart",
+      "lessons": [
+        "lesson-096",
+        "lesson-141"
+      ],
+      "goal": "Compute bar positions and draw them as accessible SVG.",
+      "concepts": [
+        "scales",
+        "createElementNS",
+        "role='img' and aria-label",
+        "<title> tooltips"
+      ],
+      "steps": [
+        "Implement barLayout.",
+        "Implement drawChart.",
+        "Hover a bar to read its title.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "chart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-bar-chart",
+      "starterFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "line-and-summary",
+      "title": "Line chart and summary",
+      "lessons": [
+        "lesson-094",
+        "lesson-089"
+      ],
+      "goal": "Add a second chart type and a summary.",
+      "concepts": [
+        "one layout, two renderers",
+        "reduce for totals"
+      ],
+      "steps": [
+        "Implement linePoints and summarize.",
+        "Implement renderSummary.",
+        "Switch between Bar and Line.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "chart.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-line-and-summary",
+      "starterFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "chart.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "chart.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "chart.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/chart.test.js"
+  },
+  "sampleData": [
+    "sample-data/visitors.csv.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Nothing appears in the SVG.",
+      "fix": "SVG elements need document.createElementNS with the SVG namespace, not createElement."
+    },
+    {
+      "problem": "Bars hang from the top.",
+      "fix": "SVG y grows downwards: y = height − h."
+    },
+    {
+      "problem": "The axis says max 0.30000000000000004.",
+      "fix": "Round with the r1 helper or pick from the 1, 2, 5 steps."
+    }
+  ],
+  "extensions": [
+    "Add horizontal grid lines at quarters of the axis maximum.",
+    "Support negative values with a zero line.",
+    "Download the chart as an .svg file with a Blob."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Data Visualization Studio. Task: explain how barLayout turns values into SVG coordinates. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Data Visualization Studio passes the visible tests. Task: check my parseData for lines with extra commas or spaces. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Data Visualization Studio. Task: help me plan this extension: add a pie chart that reuses parseData and summarize. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#type').value = 'line'; document.querySelector('#type').dispatchEvent(new Event('change'));"
+}

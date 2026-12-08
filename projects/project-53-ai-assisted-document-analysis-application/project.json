@@ -1,0 +1,218 @@
+{
+  "id": "project-53",
+  "title": "AI-Assisted Document Analysis Application",
+  "level": 6,
+  "runtime": "browser+optional-ai",
+  "version": "1.0.0",
+  "summary": "Analyse fictional documents: word counts, keywords, emails, dates and amounts are computed locally; a summary and a sentiment come from an AI provider. The provider is injected (an offline fixture by default, the academy's practice AI on the website), failures fall back to the fixture, and every summary is checked against the document before it is trusted.",
+  "problem": "Adding AI to an application raises engineering questions, not only prompt questions: the code must work without the AI, a failed or rate-limited request must not break the page, the provider must be swappable for tests, and AI output must be checked before it is shown as fact. This project answers each one with ordinary JavaScript: dependency injection, a fallback runner and a verification function.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview). The AI part uses an offline fixture provider by default. On the academy website you can switch to the practice AI (a rule-based stand-in at https://api.example.com/ai/chat with the fictional key demo-ai-key, five requests per run). Never put a real API key in browser code: a real application calls the AI from its server.",
+  "requirements": [
+    "Local analysis with no AI: words, sentences, reading time, average sentence length, top keywords, emails, dates and amounts.",
+    "Providers share one interface: { name, complete(task, text) }; the fixture works offline and the practice AI uses fetch with an Authorization header.",
+    "Prompts are built in one place and long documents are trimmed at a word boundary.",
+    "runTask tries providers in order and records every failure.",
+    "Summaries are verified: not empty, shorter than the document, and every number and email in them appears in the document.",
+    "The page shows which provider answered, the verification result and any fallback, and stays usable while waiting."
+  ],
+  "userStories": [
+    "As a reader, I want a quick summary and the key facts of a document.",
+    "As a user, I want the page to keep working when the AI is down.",
+    "As an engineer, I want to test the analysis without calling an AI service."
+  ],
+  "acceptance": [
+    "The design notes show '45 words · 5 sentences · 1 min read · 9 words per sentence' and the keyword 'onboarding (3)'.",
+    "The summary says 'By Offline fixture' and 'Checked: every number and email appears in the document.'",
+    "With the outage switch on, the result says 'Used Offline fixture after: AI service unavailable (simulated).'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Picker, text, analysis panels, provider controls."
+      },
+      {
+        "name": "Analysis and providers",
+        "file": "analysis.js",
+        "role": "Local analysis, providers, prompts, fallback, verification. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders results, chooses providers, shows progress. Your work."
+      }
+    ],
+    "flow": "Pick a document → local analysis (instant) · Analyze → analyzeDocument(doc, providers) → runTask(summarize) + runTask(classify) → first provider that answers → verifySummary → render with 'By …' and the check"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "local-analysis",
+      "title": "Local analysis first",
+      "lessons": [
+        "lesson-140",
+        "lesson-129"
+      ],
+      "goal": "Compute everything that does not need AI: counts, keywords and facts.",
+      "concepts": [
+        "features that work without AI",
+        "regular expressions",
+        "frequency counts"
+      ],
+      "steps": [
+        "Read DOCUMENTS.",
+        "Implement splitSentences, wordStats, keywords and extractEntities.",
+        "Implement bindDocuments and renderLocal.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "analysis.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-local-analysis",
+      "starterFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "providers-and-fallback",
+      "title": "Providers and fallback",
+      "lessons": [
+        "lesson-134",
+        "lesson-137",
+        "lesson-140"
+      ],
+      "goal": "Call AI through injected providers and fall back when one fails.",
+      "concepts": [
+        "dependency injection",
+        "one interface, two providers",
+        "fallback chains",
+        "loading states"
+      ],
+      "steps": [
+        "Implement buildPrompt, createFixtureProvider, createPracticeAiProvider, runTask and analyzeDocument.",
+        "Implement analyze and bindAnalyze.",
+        "Analyze a document.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "analysis.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-providers-and-fallback",
+      "starterFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "verify-and-recover",
+      "title": "Verify and recover",
+      "lessons": [
+        "lesson-138",
+        "lesson-135"
+      ],
+      "goal": "Check AI output against the source and show recovery to the user.",
+      "concepts": [
+        "verifying AI output",
+        "error boundaries",
+        "honest labels"
+      ],
+      "steps": [
+        "Implement verifySummary.",
+        "Implement chooseProviders and renderCheck.",
+        "Turn on the outage switch and analyze.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "analysis.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-verify-and-recover",
+      "starterFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ],
+      "completeFiles": [
+        "analysis.js",
+        "app.js",
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "analysis.js",
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "solution": [
+      "analysis.js",
+      "app.js",
+      "index.html",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/analysis.test.js"
+  },
+  "sampleData": [
+    "sample-data/documents.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The practice AI option is disabled.",
+      "fix": "It only works on the academy website, where the sandbox answers https://api.example.com. The fixture works everywhere."
+    },
+    {
+      "problem": "A 429 error after a few clicks.",
+      "fix": "The practice AI allows five requests per run; runTask falls back to the fixture."
+    },
+    {
+      "problem": "A correct summary fails the check.",
+      "fix": "Compare numbers without commas: $4,500 and 4500 are the same number."
+    }
+  ],
+  "extensions": [
+    "Add a 'tags' panel that uses runTask(…, 'tags').",
+    "Cache AI results per document text so repeated clicks make no request.",
+    "Show the check problems next to the words they refer to."
+  ],
+  "prompts": [
+    "Context: I am building the academy's AI-Assisted Document Analysis. Task: explain why the provider is injected instead of calling fetch inside analyzeDocument. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My AI-Assisted Document Analysis passes the visible tests. Task: check verifySummary for cases it would wrongly accept. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the AI-Assisted Document Analysis. Task: help me plan this extension: add a provider that calls my own server endpoint instead of the practice AI. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#analyze').click();"
+}

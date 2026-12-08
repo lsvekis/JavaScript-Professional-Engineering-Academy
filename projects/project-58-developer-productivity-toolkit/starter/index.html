@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Productivity Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Developer Toolkit</h1>
+    <div class="row">
+      <div class="field"><label for="tool">Tool</label><select id="tool"></select></div>
+      <p id="tool-desc" class="muted small"></p>
+    </div>
+    <div id="options" class="row"></div>
+    <label for="input">Input</label>
+    <textarea id="input" rows="5">Hello world from the toolkit</textarea>
+    <p><button type="button" id="run">Run</button></p>
+    <p id="tool-error" class="error" role="alert"></p>
+    <p id="info" class="small"></p>
+    <pre id="output" aria-live="polite" aria-label="Output"></pre>
+    <h2>History</h2>
+    <ol id="history" class="list small"></ol>
+    <h2>Pipeline</h2>
+    <div class="row">
+      <div class="field" style="flex:1"><label for="pipeline">Steps (tool:option &gt; tool:option)</label><input id="pipeline" value="case:kebab &gt; base64:encode" autocomplete="off"></div>
+      <button type="button" id="run-pipeline">Run pipeline</button>
+    </div>
+    <ol id="pipeline-steps" class="list small"></ol>
+    <h2>Share</h2>
+    <div class="row">
+      <button type="button" id="share">Create share code</button>
+      <div class="field" style="flex:1"><label for="share-code">Share code</label><input id="share-code" readonly></div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1"><label for="load-code">Open a share code</label><input id="load-code" autocomplete="off"></div>
+      <button type="button" id="load">Open</button>
+    </div>
+    <p id="share-status" role="status"></p>
+  </main>
+  <script src="toolkit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

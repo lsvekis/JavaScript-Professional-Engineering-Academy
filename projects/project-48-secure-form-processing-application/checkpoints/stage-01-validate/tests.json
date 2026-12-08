@@ -1,0 +1,62 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Empty submit marks every field",
+      "kind": "check",
+      "code": "document.querySelector('#signup').requestSubmit(); return document.querySelector('#name-error').textContent === 'Enter your name.' && document.querySelector('#name').getAttribute('aria-invalid') === 'true' && document.querySelector('#form-status').textContent === 'Please fix 5 field(s).' && document.activeElement === document.querySelector('#name')",
+      "expectText": "5 errors, focus on Name"
+    },
+    {
+      "name": "The strength meter",
+      "kind": "check",
+      "code": "const p = document.querySelector('#password'); p.value = 'password'; p.dispatchEvent(new Event('input', { bubbles: true })); const common = document.querySelector('#strength').textContent; p.value = 'Tr0ub4dor&3x!'; p.dispatchEvent(new Event('input', { bubbles: true })); return common === 'Too common: Attackers try this password first.' && document.querySelector('#strength').textContent === 'Strong' && document.querySelector('#strength-meter').value === 4",
+      "expectText": "'Too common…', then 'Strong'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Escaping HTML",
+      "kind": "value",
+      "expr": "escapeHtml('<a href=\"x\">Tom & Jerry\\'s</a>')",
+      "expect": "&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;"
+    },
+    {
+      "name": "Password strength",
+      "kind": "value",
+      "expr": "['', 'Password', 'longpassword12', 'Tr0ub4dor&3x!', 'short'].map((p) => passwordStrength(p).label + ':' + passwordStrength(p).score)",
+      "expect": [
+        "Empty:0",
+        "Too common:0",
+        "Fair:2",
+        "Strong:4",
+        "Weak:0"
+      ]
+    },
+    {
+      "name": "Validation by field",
+      "kind": "value",
+      "expr": "[validateSignup({}).errors, validateSignup({ name: ' Dana Lee ', email: 'DANA@example.com', password: 'Tr0ub4dor&3x!', confirm: 'Tr0ub4dor&3x!', age: '34' })]",
+      "expect": [
+        {
+          "name": "Enter your name.",
+          "email": "Enter an email like name@example.com.",
+          "password": "Choose a stronger password (at least Good).",
+          "confirm": "Passwords do not match.",
+          "age": "Age must be a whole number from 13 to 120."
+        },
+        {
+          "ok": true,
+          "errors": {},
+          "value": {
+            "name": "Dana Lee",
+            "email": "dana@example.com",
+            "password": "Tr0ub4dor&3x!",
+            "age": 34
+          }
+        }
+      ]
+    }
+  ]
+}

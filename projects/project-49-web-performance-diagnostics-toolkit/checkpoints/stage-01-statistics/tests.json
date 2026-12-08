@@ -1,0 +1,42 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Resource table and timing line",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#resources tbody tr').length === 8 && document.querySelector('#timing').textContent === '8 requests · median 195.0 ms · p95 1.24 s' && document.querySelector('#resources tbody tr:last-child').textContent === 'analytics.jsscript42 KB1.24 sNo'",
+      "expectText": "8 rows; '8 requests · median 195.0 ms · p95 1.24 s'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Statistics",
+      "kind": "value",
+      "expr": "[stats([120, 210, 640, 180, 900, 40, 160, 1240]), stats([3, 1, 2]).median, stats([])]",
+      "expect": [
+        {
+          "count": 8,
+          "min": 40,
+          "max": 1240,
+          "mean": 436.25,
+          "median": 195,
+          "p95": 1240
+        },
+        2,
+        null
+      ]
+    },
+    {
+      "name": "Formatting times",
+      "kind": "value",
+      "expr": "[formatMs(0.4213), formatMs(195), formatMs(1240), formatMs(999.96)]",
+      "expect": [
+        "0.42 ms",
+        "195.0 ms",
+        "1.24 s",
+        "1000.0 ms"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The request preview follows the form",
+      "kind": "check",
+      "code": "const c = document.querySelector('#city'); c.value = 'Oslo'; c.dispatchEvent(new Event('input', { bubbles: true })); const ok = document.querySelector('#request-url').textContent === 'https://api.example.com/weather?city=Oslo&units=c'; c.value = ''; c.dispatchEvent(new Event('input', { bubbles: true })); return ok",
+      "expectText": "…/weather?city=Oslo&units=c"
+    },
+    {
+      "name": "Three cards load in parallel",
+      "kind": "check",
+      "code": "await ready; const cards = [...document.querySelectorAll('#cards li')]; return cards.length === 3 && cards[1].querySelector('.reading').textContent === 'Lisbon: 19 °C, Sunny'",
+      "expectText": "3 cards, 'Lisbon: 19 °C, Sunny'"
+    },
+    {
+      "name": "A city that fails gets its own card",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#city').value = 'Paris'; document.querySelector('#city-form').requestSubmit(); await ready; const last = document.querySelector('#cards li:last-child'); return document.querySelectorAll('#cards li').length === 4 && last.classList.contains('failed') && last.textContent === 'Paris: No weather for Paris'",
+      "expectText": "4 cards, the last says 'Paris: No weather for Paris'"
+    },
+    {
+      "name": "Summary and comfort badges",
+      "kind": "check",
+      "code": "await ready; return document.querySelector('#summary').textContent === 'Loaded 3 of 4 cities. Warmest: Lisbon (19 °C).' && document.querySelector('#cards li .badge').textContent === 'Cold'",
+      "expectText": "'Loaded 3 of 4 cities. Warmest: Lisbon (19 °C).'"
+    },
+    {
+      "name": "Switching units reloads every city",
+      "kind": "check",
+      "code": "await ready; const u = document.querySelector('#units'); u.value = 'f'; u.dispatchEvent(new Event('change', { bubbles: true })); await ready; return document.querySelector('[data-city=\"Oslo\"] .reading').textContent === 'Oslo: 27 °F, Snow' && document.querySelector('#request-url').textContent.endsWith('units=f')",
+      "expectText": "'Oslo: 27 °F, Snow'"
+    },
+    {
+      "name": "Duplicates are refused and cities are saved",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#city').value = 'toronto'; document.querySelector('#city-form').requestSubmit(); return document.querySelector('#city-error').textContent === 'That city is already on the dashboard.' && JSON.parse(localStorage.getItem('jspa-weather-cities')).join() === 'Toronto,Lisbon,Oslo,Paris'",
+      "expectText": "duplicate refused; 4 cities saved"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Request URLs",
+      "kind": "value",
+      "expr": "[weatherUrl('Lisbon', 'c'), weatherUrl(' New York ', 'f')]",
+      "expect": [
+        "https://api.example.com/weather?city=Lisbon&units=c",
+        "https://api.example.com/weather?city=New+York&units=f"
+      ]
+    },
+    {
+      "name": "Formatting a reading",
+      "kind": "value",
+      "expr": "formatReading({ city: 'Lisbon', temp: 19, units: 'C', condition: 'Sunny' })",
+      "expect": "Lisbon: 19 °C, Sunny"
+    },
+    {
+      "name": "Fetching one city",
+      "kind": "value",
+      "expr": "await getWeather('oslo', 'f')",
+      "expect": {
+        "city": "Oslo",
+        "tempC": -3,
+        "condition": "Snow",
+        "units": "F",
+        "temp": 27
+      }
+    },
+    {
+      "name": "Errors carry the API's message",
+      "kind": "value",
+      "expr": "[await getWeather('Paris', 'c').catch((e) => e.message), await getWeather('  ', 'c').catch((e) => e.message)]",
+      "expect": [
+        "No weather for Paris",
+        "Enter a city."
+      ]
+    },
+    {
+      "name": "One failure does not hide the others",
+      "kind": "value",
+      "expr": "(await getMany(['Toronto', 'Paris'], 'c')).map((r) => r.ok ? formatReading(r.reading) : r.city + ' failed: ' + r.error)",
+      "expect": [
+        "Toronto: 4 °C, Cloudy",
+        "Paris failed: No weather for Paris"
+      ]
+    },
+    {
+      "name": "Comfort labels",
+      "kind": "value",
+      "expr": "[-3, 4, 19, 25, 31].map(comfortLabel)",
+      "expect": [
+        "Freezing",
+        "Cold",
+        "Mild",
+        "Warm",
+        "Hot"
+      ]
+    },
+    {
+      "name": "Summary",
+      "kind": "value",
+      "expr": "(() => { const s = summarize([{ ok: true, reading: { city: 'Oslo', tempC: -3 } }, { ok: false }, { ok: true, reading: { city: 'Lisbon', tempC: 19 } }]); return [s.loaded, s.failed, s.warmest.city, summarize([]).warmest]; })()",
+      "expect": [
+        2,
+        1,
+        "Lisbon",
+        null
+      ]
+    },
+    {
+      "name": "Adding cities",
+      "kind": "value",
+      "expr": "[addCity(['Oslo'], ' Lisbon ').cities, addCity(['Oslo'], 'oslo').error, addCity([], ' ').error]",
+      "expect": [
+        [
+          "Oslo",
+          "Lisbon"
+        ],
+        "That city is already on the dashboard.",
+        "Enter a city."
+      ]
+    }
+  ]
+}

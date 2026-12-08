@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Service Data Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Operations Dashboard</h1>
+    <div class="row"><button type="button" id="refresh">Refresh</button><button type="button" id="check" class="secondary">Check service</button></div>
+    <p id="error" class="error" role="alert"></p>
+    <p id="stats" role="status"></p>
+    <div class="table-wrap"><table id="products"><thead><tr><th>Product</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th></tr></thead><tbody></tbody></table></div>
+    <h2>Team</h2>
+    <p id="team"></p>
+    <h2>Service check</h2>
+    <p id="service" class="muted">Not checked yet.</p>
+    <ul id="retries" class="small"></ul>
+    <h2>Request log</h2>
+    <ol id="log" class="small"></ol>
+  </main>
+  <script src="practice-api.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

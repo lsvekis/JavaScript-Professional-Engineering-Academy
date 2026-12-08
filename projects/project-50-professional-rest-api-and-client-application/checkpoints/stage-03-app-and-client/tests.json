@@ -1,0 +1,169 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The sign-in menu lists the practice users",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#user option').length === 4 && document.querySelector('#user').value === 'token-ada'",
+      "expectText": "4 options, Ada selected"
+    },
+    {
+      "name": "Signed in as Ada",
+      "kind": "check",
+      "code": "await ready; return document.querySelector('#who').textContent === 'Signed in as Ada Park (admin)' && [...document.querySelectorAll('#projects li span')].map((s) => s.textContent).join('|') === 'Website refresh · active · Ada Park|Mobile app · paused · Ben Ito'",
+      "expectText": "2 projects for Ada"
+    },
+    {
+      "name": "A viewer cannot create",
+      "kind": "check",
+      "code": "await ready; const u = document.querySelector('#user'); u.value = 'token-cy'; u.dispatchEvent(new Event('change', { bubbles: true })); await ready; document.querySelector('#name').value = 'Docs site'; document.querySelector('#create').requestSubmit(); await ready; return document.querySelector('#error').textContent === 'Your role (viewer) cannot do this.' && document.querySelectorAll('#projects li').length === 2",
+      "expectText": "403 shown in the alert"
+    },
+    {
+      "name": "An editor gets field errors, then creates",
+      "kind": "check",
+      "code": "await ready; const u = document.querySelector('#user'); u.value = 'token-ben'; u.dispatchEvent(new Event('change', { bubbles: true })); await ready; document.querySelector('#name').value = 'Go'; document.querySelector('#create').requestSubmit(); await ready; const fieldError = document.querySelector('#name-error').textContent; const invalid = document.querySelector('#name').getAttribute('aria-invalid'); document.querySelector('#name').value = 'Docs site'; document.querySelector('#create').requestSubmit(); await ready; return fieldError === 'Name must be 3–80 characters.' && invalid === 'true' && document.querySelectorAll('#projects li').length === 3 && document.querySelector('#projects li:last-child span').textContent === 'Docs site · active · Ben Ito' && document.querySelector('#name').value === ''",
+      "expectText": "field error, then 'Docs site · active · Ben Ito'"
+    },
+    {
+      "name": "Only an admin can delete",
+      "kind": "check",
+      "code": "await ready; document.querySelector('#projects li:last-child button').click(); await ready; const denied = document.querySelector('#error').textContent; const u = document.querySelector('#user'); u.value = 'token-ada'; u.dispatchEvent(new Event('change', { bubbles: true })); await ready; document.querySelector('[data-id=\"3\"]').click(); await ready; return denied === 'Your role (editor) cannot do this.' && document.querySelectorAll('#projects li').length === 2 && [...document.querySelectorAll('#log li')].map((li) => li.textContent).includes('DELETE /api/projects/3 → 204 (Ada Park)')",
+      "expectText": "editor refused; admin deletes; logged"
+    },
+    {
+      "name": "No token means not signed in",
+      "kind": "check",
+      "code": "await ready; const u = document.querySelector('#user'); u.value = ''; u.dispatchEvent(new Event('change', { bubbles: true })); await ready; return document.querySelector('#who').textContent === 'Not signed in.' && document.querySelector('#error').textContent === 'Sign in with a valid token.' && document.querySelector('#projects').textContent === 'No projects.'",
+      "expectText": "'Not signed in.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "compose runs middleware in order",
+      "kind": "value",
+      "expr": "(() => { const ctx = { trail: [] }; const r = compose([(c, next) => { c.trail.push('a'); const res = next(); c.trail.push('a2'); return res; }, (c) => { c.trail.push('b'); return reply(200, 'ok'); }])(ctx); return [r.status, ctx.trail, compose([])({}).status]; })()",
+      "expect": [
+        200,
+        [
+          "a",
+          "b",
+          "a2"
+        ],
+        404
+      ]
+    },
+    {
+      "name": "authenticate",
+      "kind": "value",
+      "expr": "(() => { const ok = { req: { headers: { authorization: 'Bearer token-cy' } } }; const r1 = authenticate(ok, () => 'next'); const r2 = authenticate({ req: { headers: {} } }, () => 'next'); const r3 = authenticate({ req: { headers: { authorization: 'Bearer nope' } } }, () => 'next'); return [r1, ok.user.name, r2.status, r2.headers['WWW-Authenticate'], r3.body.error]; })()",
+      "expect": [
+        "next",
+        "Cy Moreau",
+        401,
+        "Bearer",
+        "Sign in with a valid token."
+      ]
+    },
+    {
+      "name": "requireRole",
+      "kind": "value",
+      "expr": "[requireRole('editor')({ user: { role: 'admin' } }, () => 'next'), requireRole('admin')({ user: { role: 'editor' } }, () => 'next').body.error]",
+      "expect": [
+        "next",
+        "Your role (editor) cannot do this."
+      ]
+    },
+    {
+      "name": "Validating projects",
+      "kind": "value",
+      "expr": "[validateProject({ name: ' Docs site ' }), validateProject({ name: 'Go', status: 'later' }).errors, validateProject({ status: 'done' }, { partial: true }), validateProject(null).ok]",
+      "expect": [
+        {
+          "ok": true,
+          "value": {
+            "name": "Docs site",
+            "status": "active"
+          }
+        },
+        {
+          "name": "Name must be 3–80 characters.",
+          "status": "Status must be active, paused or done."
+        },
+        {
+          "ok": true,
+          "value": {
+            "status": "done"
+          }
+        },
+        false
+      ]
+    },
+    {
+      "name": "The project store",
+      "kind": "value",
+      "expr": "(() => { const s = createProjectStore(SEED); const p = s.create({ name: 'Docs', status: 'done', owner: 'Ben Ito' }); s.update(1, { status: 'done' }); return [p.id, s.list({ status: 'done' }).map((x) => x.id), s.remove(2), s.remove(2), s.update(9, {}), SEED[0].status]; })()",
+      "expect": [
+        3,
+        [
+          1,
+          3
+        ],
+        true,
+        false,
+        null,
+        "active"
+      ]
+    },
+    {
+      "name": "Authentication and roles end to end",
+      "kind": "value",
+      "expr": "(() => { const app = createApp({ store: createProjectStore(SEED) }); const as = (token, method, url, body) => app.handle({ method, url, headers: token ? { authorization: 'Bearer ' + token } : {}, body: body === undefined ? null : JSON.stringify(body) }); return [as(null, 'GET', '/api/health').status, as(null, 'GET', '/api/projects').status, as('token-cy', 'GET', '/api/projects?status=paused').body.length, as('token-cy', 'POST', '/api/projects', { name: 'Docs' }).status, as('token-ben', 'POST', '/api/projects', { name: 'Docs' }).body, as('token-ben', 'DELETE', '/api/projects/3').status, as('token-ada', 'DELETE', '/api/projects/3').status]; })()",
+      "expect": [
+        200,
+        401,
+        1,
+        403,
+        {
+          "id": 3,
+          "name": "Docs",
+          "status": "active",
+          "owner": "Ben Ito"
+        },
+        403,
+        204
+      ]
+    },
+    {
+      "name": "Errors: 400, 404, 405, 422 and the log",
+      "kind": "value",
+      "expr": "(() => { const app = createApp({ store: createProjectStore(SEED) }); const h = { authorization: 'Bearer token-ada' }; const r = [app.handle({ method: 'POST', url: '/api/projects', headers: h, body: '{' }).status, app.handle({ method: 'PATCH', url: '/api/projects/1', headers: h, body: '{\"status\":\"later\"}' }).status, app.handle({ method: 'GET', url: '/api/nothing', headers: h }).status, app.handle({ method: 'PUT', url: '/api/projects/1', headers: h }).headers.Allow, app.handle({ method: 'DELETE', url: '/api/projects/7', headers: h }).body.error]; return [r, app.log.at(-1)]; })()",
+      "expect": [
+        [
+          400,
+          422,
+          404,
+          "PATCH, DELETE",
+          "Project 7 not found"
+        ],
+        {
+          "method": "DELETE",
+          "path": "/api/projects/7",
+          "status": 404,
+          "user": "Ada Park"
+        }
+      ]
+    },
+    {
+      "name": "A crash becomes a safe 500",
+      "kind": "value",
+      "expr": "(() => { const app = createApp({ store: { list() { throw new Error('disk on fire'); } } }); const r = app.handle({ method: 'GET', url: '/api/projects', headers: { authorization: 'Bearer token-ada' } }); return [r.status, r.body.error.includes('disk'), app.log[0].error]; })()",
+      "expect": [
+        500,
+        false,
+        "disk on fire"
+      ]
+    }
+  ]
+}

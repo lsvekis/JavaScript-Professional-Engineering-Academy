@@ -1,0 +1,129 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Files and code",
+      "kind": "check",
+      "code": "const buttons = [...document.querySelectorAll('#files button')]; return document.querySelector('#diff-stats').textContent === '3 files · +14 −3' && buttons.map((b) => b.textContent).join('|') === 'src/cart.js +8 −1|src/api.js +3 −1|src/view.js +3 −1' && buttons[0].getAttribute('aria-current') === 'true' && document.querySelector('#code').textContent.split('\\n')[0] === ' 11 +   console.log(\"subtotal\", subtotal);'",
+      "expectText": "'3 files · +14 −3'"
+    },
+    {
+      "name": "Findings, filter and risk",
+      "kind": "check",
+      "code": "const rows = document.querySelectorAll('#findings tr'); const first = rows[0].cells; const filter = document.querySelector('#filter'); filter.value = 'warning'; filter.dispatchEvent(new Event('change')); const warnings = document.querySelectorAll('#findings tr').length; filter.value = 'all'; filter.dispatchEvent(new Event('change')); return rows.length === 6 && first[1].textContent === 'src/api.js:2' && first[2].textContent === 'Possible secret in code.' && warnings === 2 && document.querySelector('#risk-text').textContent === 'Risk 37/100 (high)' && document.querySelector('#code').textContent.includes('↳ warning: Remove debugging output.')",
+      "expectText": "6 findings, 2 warnings, 'Risk 37/100 (high)'"
+    },
+    {
+      "name": "Choosing a file",
+      "kind": "check",
+      "code": "document.querySelector('[data-file=\"src/view.js\"]').click(); const code = document.querySelector('#code').textContent; document.querySelector('[data-file=\"src/cart.js\"]').click(); return code.startsWith(' 20 +   el.innerHTML') && code.includes('↳ error: innerHTML with data can allow XSS; use textContent.')",
+      "expectText": "view.js lines with the XSS finding"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing the diff",
+      "kind": "value",
+      "expr": "(() => { const f = parseDiff(DIFF); return [f.map((x) => x.file + ' +' + x.added.length + ' -' + x.removed), f[0].added.map((a) => a.line), f[1].added[0]]; })()",
+      "expect": [
+        [
+          "src/cart.js +8 -1",
+          "src/api.js +3 -1",
+          "src/view.js +3 -1"
+        ],
+        [
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        {
+          "line": 2,
+          "text": "const API_KEY = \"demo-123-not-real\";"
+        }
+      ]
+    },
+    {
+      "name": "Totals",
+      "kind": "value",
+      "expr": "[diffStats(parseDiff(DIFF)), diffStats(parseDiff('')), parseDiff('+++ b/a.js\\n@@ -0,0 +1,2 @@\\n+one\\n+two')[0].added]",
+      "expect": [
+        {
+          "files": 3,
+          "added": 14,
+          "removed": 3
+        },
+        {
+          "files": 0,
+          "added": 0,
+          "removed": 0
+        },
+        [
+          {
+            "line": 1,
+            "text": "one"
+          },
+          {
+            "line": 2,
+            "text": "two"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "The rule factory",
+      "kind": "value",
+      "expr": "(() => { const r = createRule('x', 'info', /foo/, 'Found foo.'); return [r.id, r.severity, r.message, r.check('a foo b'), r.check('bar'), RULES.find((x) => x.id === 'loose-equality').check('if (a === b)'), RULES.find((x) => x.id === 'loose-equality').check('if (a == b)')]; })()",
+      "expect": [
+        "x",
+        "info",
+        "Found foo.",
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "Findings in order",
+      "kind": "value",
+      "expr": "reviewDiff(parseDiff(DIFF), RULES).map((f) => f.id)",
+      "expect": [
+        "src/api.js:2:secret",
+        "src/view.js:20:inner-html",
+        "src/view.js:22:inner-html",
+        "src/cart.js:11:console-log",
+        "src/cart.js:16:loose-equality",
+        "src/cart.js:17:todo"
+      ]
+    },
+    {
+      "name": "Risk",
+      "kind": "value",
+      "expr": "(() => { const files = parseDiff(DIFF); const f = reviewDiff(files, RULES); return [riskScore(f, diffStats(files)), riskScore(f.filter((x) => x.severity !== 'error'), diffStats(files)), riskScore([], { added: 120 }), riskScore(Array(12).fill({ severity: 'error' }), { added: 0 })]; })()",
+      "expect": [
+        {
+          "score": 37,
+          "level": "high"
+        },
+        {
+          "score": 7,
+          "level": "low"
+        },
+        {
+          "score": 2,
+          "level": "low"
+        },
+        {
+          "score": 100,
+          "level": "high"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "r1",
+      "name": "Money questions to Billing",
+      "match": "any",
+      "conditions": [
+        {
+          "field": "subject",
+          "op": "contains",
+          "value": "refund"
+        },
+        {
+          "field": "subject",
+          "op": "contains",
+          "value": "invoice"
+        }
+      ],
+      "actions": [
+        {
+          "type": "assign",
+          "value": "Billing"
+        },
+        {
+          "type": "tag",
+          "value": "money"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Large amounts need review",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "amount",
+          "op": "gt",
+          "value": "100"
+        }
+      ],
+      "actions": [
+        {
+          "type": "tag",
+          "value": "review"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Outages go on-call",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "subject",
+          "op": "contains",
+          "value": "down"
+        }
+      ],
+      "actions": [
+        {
+          "type": "priority",
+          "value": "urgent"
+        },
+        {
+          "type": "assign",
+          "value": "On-call"
+        }
+      ],
+      "stop": true
+    },
+    {
+      "id": "r4",
+      "name": "Everything else to Support",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "assignee",
+          "op": "equals",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "type": "assign",
+          "value": "Support"
+        }
+      ]
+    }
+  ]
+}

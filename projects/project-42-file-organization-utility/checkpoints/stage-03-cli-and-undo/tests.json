@@ -1,0 +1,129 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal shows the untidy inbox",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('inbox/holiday.JPG')",
+      "expectText": "inbox files listed"
+    },
+    {
+      "name": "plan changes nothing",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'plan'; document.querySelector('#prompt').requestSubmit(); await ready; return document.querySelector('#screen').textContent.includes('inbox/holiday.JPG → inbox/images/holiday.JPG') && [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === 'Plan: 6 files (archives: 1, audio: 1, documents: 2, images: 1, other: 1). Run apply to move them.' && document.querySelector('#files').textContent.includes('── inbox/holiday.JPG')",
+      "expectText": "6 moves in the plan, nothing moved"
+    },
+    {
+      "name": "apply skips the clash",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'apply'; document.querySelector('#prompt').requestSubmit(); await ready; return document.querySelector('#screen').textContent.includes('Moved 5 files (archives: 1, audio: 1, documents: 1, images: 1, other: 1).') && document.querySelector('#screen').textContent.includes('Skipped 1: inbox/documents/notes.txt already exists.') && document.querySelector('#files').textContent.includes('── inbox/images/holiday.JPG')",
+      "expectText": "5 moved, 1 skipped"
+    },
+    {
+      "name": "undo restores",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'undo'; document.querySelector('#prompt').requestSubmit(); await ready; return [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === 'Restored 5 files.' && document.querySelector('#files').textContent.includes('── inbox/holiday.JPG') && !document.querySelector('#files').textContent.includes('organize-log.json')",
+      "expectText": "'Restored 5 files.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Categories",
+      "kind": "value",
+      "expr": "['holiday.JPG', 'notes.txt', 'song.mp3', 'backup.zip', 'data.csv', 'README', '.DS_Store'].map(categoryFor)",
+      "expect": [
+        "images",
+        "documents",
+        "audio",
+        "archives",
+        "other",
+        "other",
+        null
+      ]
+    },
+    {
+      "name": "Planning moves",
+      "kind": "value",
+      "expr": "planMoves('inbox', ['a.png', '.env', 'b.pdf'])",
+      "expect": [
+        {
+          "from": "inbox/a.png",
+          "to": "inbox/images/a.png"
+        },
+        {
+          "from": "inbox/b.pdf",
+          "to": "inbox/documents/b.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Scanning skips folders",
+      "kind": "value",
+      "expr": "await scan(memoryFs({ 'in/a.txt': '1', 'in/sub/b.txt': '2', 'in/c.png': '3' }), 'in')",
+      "expect": [
+        "a.txt",
+        "c.png"
+      ]
+    },
+    {
+      "name": "Moving never overwrites",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'in/a.txt': 'new', 'in/b.png': 'img', 'in/documents/a.txt': 'old' }); const r = await applyMoves(fs, planMoves('in', ['a.txt', 'b.png'])); return [r.moved.length, r.skipped, fs.snapshot()]; })()",
+      "expect": [
+        1,
+        [
+          "in/documents/a.txt"
+        ],
+        {
+          "in/a.txt": "new",
+          "in/documents/a.txt": "old",
+          "in/images/b.png": "img"
+        }
+      ]
+    },
+    {
+      "name": "Summaries",
+      "kind": "value",
+      "expr": "[summarize(planMoves('in', ['a.png', 'b.pdf', 'c.png'])), summarize([])]",
+      "expect": [
+        "documents: 1, images: 2",
+        ""
+      ]
+    },
+    {
+      "name": "plan, apply and undo",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'in/a.png': '1', 'in/b.md': '2' }); const p = await runCli(['plan', 'in'], { fs }); const a = await runCli(['apply', 'in'], { fs }); const files = Object.keys(fs.snapshot()); const u = await runCli(['undo'], { fs }); return [p.output.at(-1), a.output[0], files, u.output[0], Object.keys(fs.snapshot())]; })()",
+      "expect": [
+        "Plan: 2 files (documents: 1, images: 1). Run apply to move them.",
+        "Moved 2 files (documents: 1, images: 1).",
+        [
+          "in/documents/b.md",
+          "in/images/a.png",
+          "organize-log.json"
+        ],
+        "Restored 2 files.",
+        [
+          "in/a.png",
+          "in/b.md"
+        ]
+      ]
+    },
+    {
+      "name": "Errors",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs({ 'empty/': '' }); return [await runCli(['plan', 'nope'], { fs }), (await runCli(['plan', 'empty'], { fs })).output[0], (await runCli(['undo'], { fs })).code]; })()",
+      "expect": [
+        {
+          "output": [
+            "Folder not found: nope"
+          ],
+          "code": 1
+        },
+        "Nothing to organize in empty.",
+        1
+      ]
+    }
+  ]
+}

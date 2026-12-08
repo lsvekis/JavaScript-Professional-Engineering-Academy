@@ -1,6 +1,6 @@
 {
- "when": "2026-12-07T22:16:19.197Z",
- "passed": 2567,
+ "when": "2026-12-08T01:39:25.693Z",
+ "passed": 2747,
  "failed": 0,
  "results": [
   {
@@ -4926,7 +4926,7 @@
   {
    "group": "Lesson examples run in the browser",
    "ok": true,
-   "msg": "ex-140-02 (worker) runs: 2 console lines"
+   "msg": "ex-140-02 (worker) runs: 3 console lines"
   },
   {
    "group": "Lesson examples run in the browser",
@@ -12259,6 +12259,906 @@
    "msg": "project-30-personal-workspace-application: no page errors "
   },
   {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard stage 2 (dom): complete 9/9, starter 3/9"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard stage 3 (dom): complete 14/14, starter 10/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-31-weather-data-dashboard: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer stage 2 (dom): complete 8/8, starter 3/8"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer stage 3 (dom): complete 12/12, starter 8/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-32-public-api-explorer: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio stage 2 (dom): complete 7/7, starter 4/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio stage 3 (dom): complete 11/11, starter 7/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-33-interactive-data-visualization-studio: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard stage 3 (dom): complete 11/11, starter 7/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-34-multi-source-information-dashboard: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface stage 3 (dom): complete 12/12, starter 8/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-35-real-time-search-interface: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game stage 2 (dom): complete 8/8, starter 3/8"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game stage 3 (dom): complete 11/11, starter 8/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-36-interactive-canvas-game: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground stage 1 (dom): complete 5/5, starter 0/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground stage 2 (dom): complete 8/8, starter 5/8"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground stage 3 (dom): complete 10/10, starter 8/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-37-image-processing-playground: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application stage 2 (dom): complete 9/9, starter 4/9"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application stage 3 (dom): complete 13/13, starter 9/13"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-38-offline-first-notes-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library stage 1 (dom): complete 2/2, starter 0/2"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library stage 2 (dom): complete 6/6, starter 2/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library stage 3 (dom): complete 10/10, starter 6/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-39-modular-component-library: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard stage 2 (dom): complete 7/7, starter 4/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard stage 3 (dom): complete 10/10, starter 7/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-40-multi-service-data-dashboard: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager stage 2 (dom): complete 6/6, starter 3/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager stage 3 (dom): complete 11/11, starter 6/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-41-command-line-task-manager: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility stage 2 (dom): complete 5/5, starter 3/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility stage 3 (dom): complete 11/11, starter 5/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-42-file-organization-utility: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter stage 1 (dom): complete 4/4, starter 1/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter stage 2 (dom): complete 6/6, starter 4/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter stage 3 (dom): complete 11/11, starter 6/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-43-csv-and-json-data-converter: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator stage 2 (dom): complete 6/6, starter 3/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator stage 3 (dom): complete 10/10, starter 6/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-44-automated-report-generator: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management stage 2 (dom): complete 5/5, starter 3/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management stage 3 (dom): complete 12/12, starter 5/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-45-rest-api-for-product-management: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager stage 1 (dom): complete 3/3, starter 1/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager stage 2 (dom): complete 5/5, starter 3/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager stage 3 (dom): complete 10/10, starter 5/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-46-database-backed-contact-manager: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service stage 1 (dom): complete 4/4, starter 1/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service stage 2 (dom): complete 6/6, starter 4/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service stage 3 (dom): complete 11/11, starter 6/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-47-tested-shopping-cart-service: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application stage 1 (dom): complete 5/5, starter 0/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application stage 2 (dom): complete 9/9, starter 5/9"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application stage 3 (dom): complete 13/13, starter 9/13"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-48-secure-form-processing-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit stage 3 (dom): complete 10/10, starter 7/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-49-web-performance-diagnostics-toolkit: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application stage 1 (dom): complete 4/4, starter 1/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application stage 2 (dom): complete 6/6, starter 4/6"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application stage 3 (dom): complete 14/14, starter 6/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-50-professional-rest-api-and-client-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system stage 2 (dom): complete 8/8, starter 4/8"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system stage 3 (dom): complete 12/12, starter 8/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-51-personal-learning-management-system: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer stage 1 (dom): complete 5/5, starter 0/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer stage 2 (dom): complete 10/10, starter 5/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer stage 3 (dom): complete 14/14, starter 10/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-52-workflow-automation-designer: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application stage 1 (dom): complete 5/5, starter 0/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application stage 2 (dom): complete 10/10, starter 5/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application stage 3 (dom): complete 14/14, starter 11/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-53-ai-assisted-document-analysis-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard stage 2 (dom): complete 8/8, starter 3/8"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard stage 3 (dom): complete 13/13, starter 8/13"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-54-interactive-code-review-dashboard: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application stage 3 (dom): complete 12/12, starter 7/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-55-project-management-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system stage 3 (dom): complete 12/12, starter 7/12"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-56-customer-relationship-management-system: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform stage 1 (dom): complete 3/3, starter 0/3"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform stage 2 (dom): complete 7/7, starter 3/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform stage 3 (dom): complete 11/11, starter 7/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-57-e-commerce-management-platform: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit stage 1 (dom): complete 5/5, starter 0/5"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit stage 2 (dom): complete 10/10, starter 5/10"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit stage 3 (dom): complete 14/14, starter 10/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-58-developer-productivity-toolkit: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application stage 2 (dom): complete 9/9, starter 4/9"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application stage 3 (dom): complete 14/14, starter 9/14"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-59-ai-powered-knowledge-management-application: no page errors "
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio stage 1 (dom): complete 4/4, starter 0/4"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio stage 2 (dom): complete 7/7, starter 4/7"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio stage 3 (dom): complete 11/11, starter 7/11"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio: edits to stage 1 survive switching stages"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio: screenshot saved"
+  },
+  {
+   "group": "Project Studio: every stage",
+   "ok": true,
+   "msg": "project-60-professional-application-engineering-portfolio: no page errors "
+  },
+  {
    "group": "Learning objects and workspaces",
    "ok": true,
    "msg": "Data type inspector: \"\" is a string that converts to 0"
@@ -12771,7 +13671,7 @@
   {
    "group": "Assessments, presenter, portfolio",
    "ok": true,
-   "msg": "Portfolio counts 450 passed exercises (Lessons demonstrated0 / 150Exercises passed450 / 450Investigations solved150 / 150Project stages passed100)"
+   "msg": "Portfolio counts 450 passed exercises (Lessons demonstrated0 / 150Exercises passed450 / 450Investigations solved150 / 150Project stages passed190)"
   },
   {
    "group": "Assessments, presenter, portfolio",
@@ -12781,7 +13681,7 @@
   {
    "group": "Assessments, presenter, portfolio",
    "ok": true,
-   "msg": "Progress export is a valid JSON file (1724 entries)"
+   "msg": "Progress export is a valid JSON file (1784 entries)"
   },
   {
    "group": "Accessibility and layout",

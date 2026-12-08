@@ -1,0 +1,226 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tools and options come from the registry",
+      "kind": "check",
+      "code": "const tools = [...document.querySelectorAll('#tool option')].map((o) => o.value).join(); const style = document.querySelector('#opt-style'); const first = document.querySelector('#output').textContent; style.value = 'snake'; style.dispatchEvent(new Event('change', { bubbles: true })); return tools === 'case,base64,json,regex,diff' && first === 'helloWorldFromTheToolkit' && document.querySelector('#output').textContent === 'hello_world_from_the_toolkit' && document.querySelector('#info').textContent === '5 words' && document.querySelector('label[for=opt-style]').textContent === 'Style'",
+      "expectText": "5 tools; snake case output"
+    },
+    {
+      "name": "Switching tools rebuilds the options",
+      "kind": "check",
+      "code": "const tool = document.querySelector('#tool'); tool.value = 'base64'; tool.dispatchEvent(new Event('change')); const input = document.querySelector('#input'); input.value = 'héllo'; input.dispatchEvent(new Event('input')); const encoded = document.querySelector('#output').textContent; document.querySelector('#opt-mode').value = 'decode'; document.querySelector('#opt-mode').dispatchEvent(new Event('change', { bubbles: true })); const err = document.querySelector('#tool-error').textContent; return encoded === 'aMOpbGxv' && err === 'Not valid Base64.' && document.querySelector('#output').textContent === '' && !document.querySelector('#opt-style')",
+      "expectText": "'aMOpbGxv', then 'Not valid Base64.'"
+    },
+    {
+      "name": "JSON, regex and diff tools",
+      "kind": "check",
+      "code": "const tool = document.querySelector('#tool'); const input = document.querySelector('#input'); const pick = (id) => { tool.value = id; tool.dispatchEvent(new Event('change')); }; pick('json'); input.value = '{\"b\":1,\"a\":2}'; document.querySelector('#opt-mode').value = 'sort'; document.querySelector('#run').click(); const json = document.querySelector('#output').textContent; pick('regex'); input.value = 'v1.2 and v3.4'; document.querySelector('#opt-pattern').value = 'v(\\\\d)'; document.querySelector('#run').click(); const regex = document.querySelector('#info').textContent; pick('diff'); input.value = 'one\\ntwo'; document.querySelector('#opt-compareWith').value = 'one\\nthree'; document.querySelector('#run').click(); return json === '{\\n  \"a\": 2,\\n  \"b\": 1\\n}' && regex === '2 matches' && document.querySelector('#output').textContent === '  one\\n- two\\n+ three' && document.querySelector('#opt-compareWith').tagName === 'TEXTAREA'",
+      "expectText": "sorted JSON, 2 matches, a diff"
+    },
+    {
+      "name": "History restores a run",
+      "kind": "check",
+      "code": "const items = document.querySelectorAll('#history button'); const target = [...items].find((b) => b.textContent.startsWith('json:')); target.click(); return items.length === 5 && document.querySelector('#tool').value === 'json' && document.querySelector('#opt-mode').value === 'sort' && document.querySelector('#output').textContent.startsWith('{\\n  \"a\"')",
+      "expectText": "5 entries; the JSON run comes back"
+    },
+    {
+      "name": "Pipeline",
+      "kind": "check",
+      "code": "document.querySelector('#input').value = 'parseHTTPResponse'; document.querySelector('#run-pipeline').click(); const steps = [...document.querySelectorAll('#pipeline-steps li')].map((li) => li.textContent).join('|'); document.querySelector('#pipeline').value = ' '; document.querySelector('#run-pipeline').click(); return steps === 'case: parse-http-response|base64: cGFyc2UtaHR0cC1yZXNwb25zZQ==' && document.querySelector('#output').textContent === 'cGFyc2UtaHR0cC1yZXNwb25zZQ==' && document.querySelector('#tool-error').textContent === 'Add at least one step like case:snake.'",
+      "expectText": "two steps, then a message for an empty pipeline"
+    },
+    {
+      "name": "Share codes reopen a run",
+      "kind": "check",
+      "code": "const tool = document.querySelector('#tool'); tool.value = 'case'; tool.dispatchEvent(new Event('change')); document.querySelector('#opt-style').value = 'constant'; document.querySelector('#input').value = 'max retries'; document.querySelector('#share').click(); const code = document.querySelector('#share-code').value; tool.value = 'json'; tool.dispatchEvent(new Event('change')); document.querySelector('#load-code').value = 'garbage'; document.querySelector('#load').click(); const bad = document.querySelector('#share-status').textContent; document.querySelector('#load-code').value = code; document.querySelector('#load').click(); return bad === 'This share code is not valid.' && document.querySelector('#share-status').textContent === 'Opened Case converter.' && document.querySelector('#output').textContent === 'MAX_RETRIES'",
+      "expectText": "'Opened Case converter.' and MAX_RETRIES"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The registry",
+      "kind": "value",
+      "expr": "(() => { const r = createRegistry(); const msg = (f) => { try { f(); return 'ok'; } catch (e) { return e.message; } }; r.register({ id: 'upper', name: 'Upper', description: 'Upper case', run: (i) => ({ output: i.toUpperCase() }) }); r.register({ id: 'boom', name: 'Boom', run: () => { throw new Error('Exploded.'); } }); return [msg(() => r.register({ id: 'Bad Id', run() {} })), msg(() => r.register({ id: 'upper', run() {} })), msg(() => r.register({ id: 'x' })), r.list().map((t) => t.id), r.run('upper', 'hi'), r.run('boom', 'x'), r.run('nope', 'x')]; })()",
+      "expect": [
+        "A tool needs an id like 'json' or 'line-diff'.",
+        "A tool called \"upper\" is already registered.",
+        "Tool \"x\" needs a run function.",
+        [
+          "upper",
+          "boom"
+        ],
+        {
+          "ok": true,
+          "output": "HI",
+          "info": ""
+        },
+        {
+          "ok": false,
+          "error": "Exploded."
+        },
+        {
+          "ok": false,
+          "error": "No tool called \"nope\"."
+        }
+      ]
+    },
+    {
+      "name": "Case conversion",
+      "kind": "value",
+      "expr": "(() => { let err = ''; try { convertCase('a', 'sponge'); } catch (e) { err = e.message; } return [splitWords('parseHTTPResponse v2-final_copy'), ['camel', 'pascal', 'snake', 'kebab', 'constant', 'title'].map((s) => convertCase('Hello world from the toolkit', s)), err]; })()",
+      "expect": [
+        [
+          "parse",
+          "http",
+          "response",
+          "v2",
+          "final",
+          "copy"
+        ],
+        [
+          "helloWorldFromTheToolkit",
+          "HelloWorldFromTheToolkit",
+          "hello_world_from_the_toolkit",
+          "hello-world-from-the-toolkit",
+          "HELLO_WORLD_FROM_THE_TOOLKIT",
+          "Hello World From The Toolkit"
+        ],
+        "Unknown style \"sponge\"."
+      ]
+    },
+    {
+      "name": "Base64 with UTF-8",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { return f(); } catch (e) { return e.message; } }; return [toBase64('Hello'), toBase64('héllo'), fromBase64('aMOpbGxv'), fromBase64(' SGVs\\nbG8= '), msg(() => fromBase64('abc')), msg(() => fromBase64('/w==')), fromBase64(toBase64('✓ done'))]; })()",
+      "expect": [
+        "SGVsbG8=",
+        "aMOpbGxv",
+        "héllo",
+        "Hello",
+        "Not valid Base64.",
+        "The decoded bytes are not UTF-8 text.",
+        "✓ done"
+      ]
+    },
+    {
+      "name": "JSON formatting",
+      "kind": "value",
+      "expr": "(() => { let err = ''; try { formatJson('{\"a\": 1,}'); } catch (e) { err = e.message; } return [formatJson('{\"b\":1,\"a\":[1,2]}'), formatJson('{ \"b\": 1, \"a\": { \"d\": 1, \"c\": 2 } }', 'sort').output, formatJson(' [1, 2, 3] ', 'minify'), formatJson('\"hi\"').info, err]; })()",
+      "expect": [
+        {
+          "output": "{\n  \"b\": 1,\n  \"a\": [\n    1,\n    2\n  ]\n}",
+          "info": "Object with 2 keys"
+        },
+        "{\n  \"a\": {\n    \"c\": 2,\n    \"d\": 1\n  },\n  \"b\": 1\n}",
+        {
+          "output": "[1,2,3]",
+          "info": "Array with 3 items"
+        },
+        "string",
+        "Invalid JSON: check quotes, commas and brackets."
+      ]
+    },
+    {
+      "name": "Regex matches",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { return f(); } catch (e) { return e.message; } }; return [findMatches('ada@example.com, ben@example.org', '(\\\\w+)@example\\\\.(\\\\w+)'), findMatches('A a', 'a', 'i').length, msg(() => findMatches('x', '(')), msg(() => findMatches('x', ''))]; })()",
+      "expect": [
+        [
+          {
+            "match": "ada@example.com",
+            "index": 0,
+            "groups": [
+              "ada",
+              "com"
+            ]
+          },
+          {
+            "match": "ben@example.org",
+            "index": 17,
+            "groups": [
+              "ben",
+              "org"
+            ]
+          }
+        ],
+        2,
+        "Invalid regular expression.",
+        "Enter a pattern."
+      ]
+    },
+    {
+      "name": "Line diff",
+      "kind": "value",
+      "expr": "[lineDiff('a\\nb\\nc', 'a\\nc\\nd').map((l) => l.type + l.text), lineDiff('same', 'same').length]",
+      "expect": [
+        [
+          " a",
+          "-b",
+          " c",
+          "+d"
+        ],
+        1
+      ]
+    },
+    {
+      "name": "Pipelines",
+      "kind": "value",
+      "expr": "[parsePipeline(' case:kebab > base64 '), runPipeline(registry, 'case:kebab > base64:encode', 'parseHTTPResponse'), runPipeline(registry, 'base64:decode > case:snake', 'not base64!').steps]",
+      "expect": [
+        [
+          {
+            "tool": "case",
+            "option": "kebab"
+          },
+          {
+            "tool": "base64",
+            "option": ""
+          }
+        ],
+        {
+          "ok": true,
+          "output": "cGFyc2UtaHR0cC1yZXNwb25zZQ==",
+          "steps": [
+            {
+              "tool": "case",
+              "ok": true,
+              "output": "parse-http-response"
+            },
+            {
+              "tool": "base64",
+              "ok": true,
+              "output": "cGFyc2UtaHR0cC1yZXNwb25zZQ=="
+            }
+          ]
+        },
+        [
+          {
+            "tool": "base64",
+            "ok": false,
+            "error": "Not valid Base64."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Share codes",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { return f(); } catch (e) { return e.message; } }; const code = encodeShare('case', 'héllo world', { style: 'snake' }); return [decodeShare(code, registry), msg(() => decodeShare('nonsense', registry)), msg(() => decodeShare(encodeShare('nope', '', {}), registry)), msg(() => decodeShare(toBase64('[1]'), registry))]; })()",
+      "expect": [
+        {
+          "tool": "case",
+          "input": "héllo world",
+          "options": {
+            "style": "snake"
+          }
+        },
+        "This share code is not valid.",
+        "This share code is not valid.",
+        "This share code is not valid."
+      ]
+    }
+  ]
+}

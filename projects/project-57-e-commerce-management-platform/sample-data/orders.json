@@ -1,0 +1,75 @@
+[
+  {
+    "id": "o1001",
+    "customer": "Ada Park",
+    "date": "2026-06-01",
+    "status": "pending",
+    "promo": "NONE",
+    "items": [
+      {
+        "sku": "LAMP",
+        "qty": 1
+      },
+      {
+        "sku": "NOTE",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "o1002",
+    "customer": "Ben Ito",
+    "date": "2026-06-02",
+    "status": "paid",
+    "promo": "BULK",
+    "items": [
+      {
+        "sku": "PENS",
+        "qty": 10
+      },
+      {
+        "sku": "NOTE",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "id": "o1003",
+    "customer": "Cy Moreau",
+    "date": "2026-06-03",
+    "status": "shipped",
+    "promo": "SAVE10",
+    "items": [
+      {
+        "sku": "POT",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "o1004",
+    "customer": "Dee Rao",
+    "date": "2026-06-04",
+    "status": "pending",
+    "promo": "NONE",
+    "items": [
+      {
+        "sku": "MUG",
+        "qty": 6
+      }
+    ]
+  },
+  {
+    "id": "o1005",
+    "customer": "Eli Shaw",
+    "date": "2026-06-05",
+    "status": "delivered",
+    "promo": "SHIPFREE",
+    "items": [
+      {
+        "sku": "LAMP",
+        "qty": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,219 @@
+{
+  "id": "project-35",
+  "title": "Real-Time Search Interface",
+  "level": 4,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Search-as-you-type over a fictional book catalogue: results are ranked, typing is debounced, stale requests are cancelled, matches are highlighted safely and the list works from the keyboard.",
+  "problem": "Searching on every keystroke floods a service and lets slow answers overwrite newer ones. A good search box waits for a pause (debounce), cancels the request it no longer needs (AbortController), ranks results, highlights the match without innerHTML and lets keyboard users move through the results.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "Match when every word of the query appears in the title or author, ignoring case and extra spaces.",
+    "Rank: title starts with the query, then title contains it, then author matches; ties by title.",
+    "Wait 150 ms after typing stops before searching.",
+    "The search service takes 200 ms and accepts an AbortSignal; a newer search aborts the older one.",
+    "Highlight matches with <mark> elements built from text parts (no innerHTML).",
+    "Results are a listbox: ArrowUp/ArrowDown/Home/End move the active option (with aria-activedescendant) and Enter selects it.",
+    "Announce '2 results for “java”' or 'No results for “…”'."
+  ],
+  "userStories": [
+    "As a reader, I want results while I type without the page stuttering.",
+    "As a keyboard user, I want to pick a result without the mouse.",
+    "As an operator, I want fewer wasted requests."
+  ],
+  "acceptance": [
+    "Typing 'pat' then 'patterns' quickly runs one search and lists 'Patterns for the Web' first.",
+    "Typing 'ja', pausing, then 'rina' aborts the 'ja' search.",
+    "ArrowDown, ArrowUp, Enter selects 'Practical Testing'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Search box, status, results listbox, selection."
+      },
+      {
+        "name": "Search",
+        "file": "search.js",
+        "role": "Catalogue, matching, ranking, debounce, service, highlighting. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Results, debounced input, cancellation, keyboard. Your work."
+      }
+    ],
+    "flow": "Input → debounce 150 ms → abort previous → service(query, signal) 200 ms → renderResults(list, query) · Keys → moveSelection → aria-activedescendant"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "match-and-rank",
+      "title": "Match and rank",
+      "lessons": [
+        "lesson-062",
+        "lesson-066"
+      ],
+      "goal": "Find and rank matches and draw them as a listbox.",
+      "concepts": [
+        "normalizing text",
+        "every() for all words",
+        "sorting by rank then title"
+      ],
+      "steps": [
+        "Implement searchCatalog.",
+        "Implement renderResults.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "search.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-match-and-rank",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "debounce-and-cancel",
+      "title": "Debounce and cancel",
+      "lessons": [
+        "lesson-077",
+        "lesson-085",
+        "lesson-080"
+      ],
+      "goal": "Search when typing pauses and cancel searches that are no longer needed.",
+      "concepts": [
+        "closures that keep a timer",
+        "AbortController and AbortError",
+        "races between async answers"
+      ],
+      "steps": [
+        "Implement debounce and createSearchService.",
+        "Implement search and bindInput.",
+        "Type quickly and watch the searches counter.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "search.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-debounce-and-cancel",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "highlight-and-keyboard",
+      "title": "Highlight and keyboard",
+      "lessons": [
+        "lesson-122",
+        "lesson-073",
+        "lesson-141"
+      ],
+      "goal": "Highlight matches safely and make the results keyboard friendly.",
+      "concepts": [
+        "RegExp escaping",
+        "split with a capture group",
+        "aria-activedescendant",
+        "wrapping indexes"
+      ],
+      "steps": [
+        "Implement highlightParts and moveSelection.",
+        "Implement bindKeys.",
+        "Search, then use the arrow keys and Enter.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "search.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-highlight-and-keyboard",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "search.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "search.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "search.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/search.test.js"
+  },
+  "sampleData": [
+    "sample-data/catalog.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Old results replace new ones.",
+      "fix": "Abort the previous controller before starting a search and ignore AbortError."
+    },
+    {
+      "problem": "A query like 'c++' throws 'Invalid regular expression'.",
+      "fix": "Escape special characters before building the RegExp."
+    },
+    {
+      "problem": "Arrow keys scroll the page.",
+      "fix": "Call event.preventDefault() when you handle the key."
+    }
+  ],
+  "extensions": [
+    "Cache results per query so going back is instant.",
+    "Show 'Searching…' while a search is in flight.",
+    "Remember the last five searches."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Real-Time Search Interface. Task: explain how debounce and AbortController work together in my search box. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Real-Time Search Interface passes the visible tests. Task: check my highlightParts for queries with special characters. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Real-Time Search Interface. Task: help me plan this extension: add a cache of recent queries. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const q = document.querySelector('#q'); q.value = 'rina'; q.dispatchEvent(new Event('input'));"
+}

@@ -1,0 +1,43 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal shows the untidy inbox",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('inbox/holiday.JPG')",
+      "expectText": "inbox files listed"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Categories",
+      "kind": "value",
+      "expr": "['holiday.JPG', 'notes.txt', 'song.mp3', 'backup.zip', 'data.csv', 'README', '.DS_Store'].map(categoryFor)",
+      "expect": [
+        "images",
+        "documents",
+        "audio",
+        "archives",
+        "other",
+        "other",
+        null
+      ]
+    },
+    {
+      "name": "Planning moves",
+      "kind": "value",
+      "expr": "planMoves('inbox', ['a.png', '.env', 'b.pdf'])",
+      "expect": [
+        {
+          "from": "inbox/a.png",
+          "to": "inbox/images/a.png"
+        },
+        {
+          "from": "inbox/b.pdf",
+          "to": "inbox/documents/b.pdf"
+        }
+      ]
+    }
+  ]
+}

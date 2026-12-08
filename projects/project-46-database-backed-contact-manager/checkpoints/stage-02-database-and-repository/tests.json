@@ -1,0 +1,69 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The database file is listed",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('── contacts.json')",
+      "expectText": "contacts.json listed"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Valid contacts are cleaned",
+      "kind": "value",
+      "expr": "validateContact({ name: '  Dana Lee ', email: 'DANA@Example.com ', phone: '+1 (555) 014-2' })",
+      "expect": {
+        "ok": true,
+        "value": {
+          "name": "Dana Lee",
+          "email": "dana@example.com",
+          "phone": "+1 (555) 014-2"
+        }
+      }
+    },
+    {
+      "name": "Every problem is reported",
+      "kind": "value",
+      "expr": "[validateContact({ name: 'A', email: 'nope', phone: '12' }).errors, validateContact({ name: 'Bo', email: 'bo@x.io' }).ok]",
+      "expect": [
+        [
+          "Name must be 2–60 characters.",
+          "Email must look like name@example.com.",
+          "Phone must have 7–15 digits."
+        ],
+        true
+      ]
+    },
+    {
+      "name": "The JSON database",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs(); const db = createJsonDb(fs, 'c.json'); const empty = await db.read(); const r = await db.update((d) => ({ data: { ...d, nextId: 9 }, result: 'ok' })); let err = ''; try { await createJsonDb(memoryFs({ 'b.json': '{' }), 'b.json').read(); } catch (e) { err = e.message; } return [empty, r, JSON.parse(fs.snapshot()['c.json']).nextId, err]; })()",
+      "expect": [
+        {
+          "contacts": [],
+          "nextId": 1
+        },
+        "ok",
+        9,
+        "b.json is not valid JSON."
+      ]
+    },
+    {
+      "name": "The repository",
+      "kind": "value",
+      "expr": "(async () => { const repo = createContactRepo(createJsonDb(memoryFs(), 'c.json')); await repo.insert({ name: 'Zoe', email: 'z@x.io' }); await repo.insert({ name: 'Ada', email: 'a@x.io' }); const all = (await repo.all()).map((c) => c.id + c.name); const found = await repo.findByEmail('A@X.io'); const hits = (await repo.search('ZO')).length; const gone = await repo.remove(1); return [all, found.name, hits, gone.name, await repo.remove(1)]; })()",
+      "expect": [
+        [
+          "2Ada",
+          "1Zoe"
+        ],
+        "Ada",
+        1,
+        "Zoe",
+        null
+      ]
+    }
+  ]
+}

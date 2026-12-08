@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Visualization Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Data Visualization Studio</h1>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="data">Data (label,value per line)</label><textarea id="data" rows="8" spellcheck="false"></textarea></div>
+        <div class="field"><label for="type">Chart type</label><select id="type"><option value="bar">Bar</option><option value="line">Line</option></select></div>
+        <ul id="errors" class="error" aria-live="polite"></ul>
+      </div>
+      <div>
+        <svg id="chart" width="300" height="220" viewBox="0 0 300 220" role="img" aria-label="Chart"></svg>
+        <p id="summary" role="status"></p>
+      </div>
+    </div>
+  </main>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

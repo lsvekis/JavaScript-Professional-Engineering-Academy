@@ -1,0 +1,120 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The database file is listed",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent.includes('── contacts.json')",
+      "expectText": "contacts.json listed"
+    },
+    {
+      "name": "Adding a contact",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'add \"Dana Lee\" DANA@example.com \"+1 555 0142\"'; document.querySelector('#prompt').requestSubmit(); await ready; return [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === 'Added #3 Dana Lee <dana@example.com> +1 555 0142' && document.querySelector('#files').textContent.includes('\"nextId\": 4')",
+      "expectText": "'Added #3 Dana Lee…', nextId 4"
+    },
+    {
+      "name": "Duplicates are refused",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'add \"Ada Again\" ada@example.com'; document.querySelector('#prompt').requestSubmit(); await ready; return [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent === 'A contact with that email already exists.'",
+      "expectText": "duplicate refused"
+    },
+    {
+      "name": "find and list",
+      "kind": "check",
+      "code": "document.querySelector('#cmd').value = 'find ben'; document.querySelector('#prompt').requestSubmit(); await ready; const found = [...document.querySelectorAll('#screen div')].slice(-1)[0].textContent; document.querySelector('#cmd').value = 'list'; document.querySelector('#prompt').requestSubmit(); await ready; const lines = [...document.querySelectorAll('#screen div')].slice(-3).map((d) => d.textContent); return found === '#2 Ben Ito <ben@example.com>' && lines[0].startsWith('#1 Ada Park') && lines[2].startsWith('#3 Dana Lee')",
+      "expectText": "find ben → 1 line; list sorted by name"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Valid contacts are cleaned",
+      "kind": "value",
+      "expr": "validateContact({ name: '  Dana Lee ', email: 'DANA@Example.com ', phone: '+1 (555) 014-2' })",
+      "expect": {
+        "ok": true,
+        "value": {
+          "name": "Dana Lee",
+          "email": "dana@example.com",
+          "phone": "+1 (555) 014-2"
+        }
+      }
+    },
+    {
+      "name": "Every problem is reported",
+      "kind": "value",
+      "expr": "[validateContact({ name: 'A', email: 'nope', phone: '12' }).errors, validateContact({ name: 'Bo', email: 'bo@x.io' }).ok]",
+      "expect": [
+        [
+          "Name must be 2–60 characters.",
+          "Email must look like name@example.com.",
+          "Phone must have 7–15 digits."
+        ],
+        true
+      ]
+    },
+    {
+      "name": "The JSON database",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs(); const db = createJsonDb(fs, 'c.json'); const empty = await db.read(); const r = await db.update((d) => ({ data: { ...d, nextId: 9 }, result: 'ok' })); let err = ''; try { await createJsonDb(memoryFs({ 'b.json': '{' }), 'b.json').read(); } catch (e) { err = e.message; } return [empty, r, JSON.parse(fs.snapshot()['c.json']).nextId, err]; })()",
+      "expect": [
+        {
+          "contacts": [],
+          "nextId": 1
+        },
+        "ok",
+        9,
+        "b.json is not valid JSON."
+      ]
+    },
+    {
+      "name": "The repository",
+      "kind": "value",
+      "expr": "(async () => { const repo = createContactRepo(createJsonDb(memoryFs(), 'c.json')); await repo.insert({ name: 'Zoe', email: 'z@x.io' }); await repo.insert({ name: 'Ada', email: 'a@x.io' }); const all = (await repo.all()).map((c) => c.id + c.name); const found = await repo.findByEmail('A@X.io'); const hits = (await repo.search('ZO')).length; const gone = await repo.remove(1); return [all, found.name, hits, gone.name, await repo.remove(1)]; })()",
+      "expect": [
+        [
+          "2Ada",
+          "1Zoe"
+        ],
+        "Ada",
+        1,
+        "Zoe",
+        null
+      ]
+    },
+    {
+      "name": "The service refuses duplicates",
+      "kind": "value",
+      "expr": "(async () => { const s = createContactService(createContactRepo(createJsonDb(memoryFs(), 'c.json'))); const a = await s.add({ name: 'Ada Park', email: 'ada@example.com' }); const b = await s.add({ name: 'Ada P', email: 'ADA@example.com' }); return [a.contact.id, b]; })()",
+      "expect": [
+        1,
+        {
+          "ok": false,
+          "errors": [
+            "A contact with that email already exists."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The command line",
+      "kind": "value",
+      "expr": "(async () => { const fs = memoryFs(); const run = async (a) => (await runCli(a, { fs })); const a = await run(['add', 'Dana Lee', 'DANA@example.com']); const l = await run(['list']); const r = await run(['remove', '7']); return [a.output, l.output, r]; })()",
+      "expect": [
+        [
+          "Added #1 Dana Lee <dana@example.com>"
+        ],
+        [
+          "#1 Dana Lee <dana@example.com>"
+        ],
+        {
+          "output": [
+            "No contact #7"
+          ],
+          "code": 1
+        }
+      ]
+    }
+  ]
+}

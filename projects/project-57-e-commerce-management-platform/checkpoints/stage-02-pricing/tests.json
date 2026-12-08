@@ -1,0 +1,135 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Inventory with low-stock flags",
+      "kind": "check",
+      "code": "const low = [...document.querySelectorAll('#inventory .badge')].map((b) => b.closest('tr').dataset.sku).join(); document.querySelector('[data-restock=POT]').click(); const pot = document.querySelector('#inventory tr[data-sku=POT]'); return low === 'MUG,POT' && pot.cells[3].textContent === '13' && !pot.querySelector('.badge') && document.querySelector('#inventory tr[data-sku=LAMP]').cells[2].textContent === '$24.99'",
+      "expectText": "MUG and POT flagged; POT restocked to 13"
+    },
+    {
+      "name": "Order pricing",
+      "kind": "check",
+      "code": "const dd = [...document.querySelectorAll('#totals dd')].map((d) => d.textContent).join('|'); return document.querySelector('[data-order=o1001]').textContent === 'o1001 · Ada Park · pending · $44.40' && dd === '$33.99|−$0.00|$5.99|$4.42|$44.40' && document.querySelector('#lines tr').cells[0].textContent === '1 × Desk lamp'",
+      "expectText": "o1001 totals $44.40"
+    },
+    {
+      "name": "Promotions change the total",
+      "kind": "check",
+      "code": "const promo = document.querySelector('#promo'); promo.value = 'SAVE10'; promo.dispatchEvent(new Event('change')); const dd = [...document.querySelectorAll('#totals dd')].map((d) => d.textContent); document.querySelector('[data-order=o1002]').click(); const locked = document.querySelector('#promo').disabled; document.querySelector('[data-order=o1001]').click(); return dd[1] === '−$3.40' && dd[4] === '$40.56' && locked",
+      "expectText": "SAVE10 takes $3.40 off"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Low stock and restocking",
+      "kind": "value",
+      "expr": "(() => { let err = ''; try { restock(PRODUCTS, 'MUG', 1.5); } catch (e) { err = e.message; } const r = restock(PRODUCTS, 'MUG', 10); return [lowStock(PRODUCTS), lowStock(r).map((p) => p.sku), PRODUCTS[2].stock, err]; })()",
+      "expect": [
+        [
+          {
+            "sku": "MUG",
+            "name": "Camping mug",
+            "stock": 4
+          },
+          {
+            "sku": "POT",
+            "name": "Plant pot",
+            "stock": 3
+          }
+        ],
+        [
+          "POT"
+        ],
+        4,
+        "Restock with a whole number above 0."
+      ]
+    },
+    {
+      "name": "Reserving stock is all or nothing",
+      "kind": "value",
+      "expr": "(() => { const msg = (f) => { try { f(); return 'ok'; } catch (e) { return e.message; } }; const r = reserveStock(PRODUCTS, [{ sku: 'LAMP', qty: 1 }, { sku: 'NOTE', qty: 2 }, { sku: 'NOTE', qty: 1 }]); return [r.map((p) => p.stock), reserveStock(r, [{ sku: 'LAMP', qty: 1 }], -1)[0].stock, msg(() => reserveStock(PRODUCTS, [{ sku: 'LAMP', qty: 1 }, { sku: 'MUG', qty: 6 }])), msg(() => reserveStock(PRODUCTS, [{ sku: 'HAT', qty: 1 }])), PRODUCTS[0].stock]; })()",
+      "expect": [
+        [
+          11,
+          37,
+          4,
+          25,
+          3
+        ],
+        12,
+        "Only 4 left of Camping mug.",
+        "Unknown product HAT.",
+        12
+      ]
+    },
+    {
+      "name": "Promotion strategies",
+      "kind": "value",
+      "expr": "(() => { const p = makePromos(); const lines = [{ qty: 10, total: 3250 }, { qty: 5, total: 2250 }, { qty: 1, total: 999 }]; return [Object.keys(p), p.NONE.discount(lines), p.SAVE10.discount(lines), p.BULK.discount(lines), p.SHIPFREE.freeShipping]; })()",
+      "expect": [
+        [
+          "NONE",
+          "SAVE10",
+          "BULK",
+          "SHIPFREE"
+        ],
+        0,
+        650,
+        826,
+        true
+      ]
+    },
+    {
+      "name": "Pricing orders",
+      "kind": "value",
+      "expr": "(() => { const short = (o) => { const p = priceOrder(o, PRODUCTS); return [p.subtotal, p.discount, p.shipping, p.tax, p.total]; }; let err = ''; try { priceOrder({ ...ORDERS[0], promo: 'FREE' }, PRODUCTS); } catch (e) { err = e.message; } return [...ORDERS.map(short), priceOrder(ORDERS[0], PRODUCTS).lines[1], err]; })()",
+      "expect": [
+        [
+          3399,
+          0,
+          599,
+          442,
+          4440
+        ],
+        [
+          5500,
+          826,
+          599,
+          608,
+          5881
+        ],
+        [
+          3000,
+          300,
+          599,
+          351,
+          3650
+        ],
+        [
+          5850,
+          0,
+          0,
+          761,
+          6611
+        ],
+        [
+          4998,
+          0,
+          0,
+          650,
+          5648
+        ],
+        {
+          "sku": "NOTE",
+          "name": "Notebook",
+          "qty": 2,
+          "unit": 450,
+          "total": 900
+        },
+        "Unknown promo code \"FREE\"."
+      ]
+    }
+  ]
+}

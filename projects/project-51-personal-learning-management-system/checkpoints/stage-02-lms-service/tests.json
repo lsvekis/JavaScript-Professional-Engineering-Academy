@@ -1,0 +1,107 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Course cards with progress bars",
+      "kind": "check",
+      "code": "const cards = document.querySelectorAll('#courses .card'); const bar = cards[0].querySelector('[role=progressbar]'); return cards.length === 2 && cards[0].querySelector('.progress-text').textContent === '0 of 3 lessons · 45 min left' && bar.getAttribute('aria-valuenow') === '0' && cards[0].querySelector('button').textContent === 'Enroll'",
+      "expectText": "2 cards; '0 of 3 lessons · 45 min left'"
+    },
+    {
+      "name": "Enrol and complete a lesson",
+      "kind": "check",
+      "code": "document.querySelector('[data-action=enroll][data-course=\"js-basics\"]').click(); document.querySelector('[data-lesson=vars]').click(); const notes = [...document.querySelectorAll('#notices li')].map((li) => li.textContent); return notes.join('|') === 'Completed Variables (33%)|Enrolled in JavaScript Basics' && document.querySelector('[data-course=\"js-basics\"] .progress-text').textContent === '1 of 3 lessons · 35 min left' && document.querySelector('[data-lesson=vars]').disabled",
+      "expectText": "two notices; '1 of 3 lessons · 35 min left'"
+    },
+    {
+      "name": "A failed quiz lists what to review",
+      "kind": "check",
+      "code": "document.querySelector('#quiz input[name=q1][value=\"1\"]').checked = true; document.querySelector('#quiz').requestSubmit(); return document.querySelector('#quiz-result').textContent === 'Quiz: 1 of 3 (33%). Not passed yet. Review q2, q3.'",
+      "expectText": "'Quiz: 1 of 3 (33%). Not passed yet. Review q2, q3.'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "The event bus",
+      "kind": "value",
+      "expr": "(() => { const bus = createBus(); const seen = []; const off = bus.on('x', (p) => seen.push('a' + p)); bus.on('x', (p) => seen.push('b' + p)); bus.emit('x', 1); off(); bus.emit('x', 2); bus.emit('none', 3); return seen; })()",
+      "expect": [
+        "a1",
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "name": "Completing lessons",
+      "kind": "value",
+      "expr": "(() => { const s = { enrolled: ['js-basics'], done: {}, quiz: {} }; const a = completeLesson(s, 'js-basics', 'vars'); let err = ''; try { completeLesson(s, 'web-a11y', 'labels'); } catch (e) { err = e.message; } return [a.done, completeLesson(a, 'js-basics', 'vars') === a, s.done, err]; })()",
+      "expect": [
+        {
+          "js-basics": [
+            "vars"
+          ]
+        },
+        true,
+        {},
+        "Enroll in the course first."
+      ]
+    },
+    {
+      "name": "Progress",
+      "kind": "value",
+      "expr": "[courseProgress(COURSES[0], { done: { 'js-basics': ['vars'] } }), courseProgress(COURSES[1], { done: {} })]",
+      "expect": [
+        {
+          "done": 1,
+          "total": 3,
+          "percent": 33,
+          "minutesLeft": 35
+        },
+        {
+          "done": 0,
+          "total": 2,
+          "percent": 0,
+          "minutesLeft": 30
+        }
+      ]
+    },
+    {
+      "name": "Grading",
+      "kind": "value",
+      "expr": "[gradeQuiz(COURSES[0].quiz, { q1: 1, q2: 0 }), gradeQuiz(COURSES[1].quiz, { q1: 0, q2: 1 }).passed]",
+      "expect": [
+        {
+          "correct": 1,
+          "total": 3,
+          "percent": 33,
+          "passed": false,
+          "wrong": [
+            "q2",
+            "q3"
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "name": "The service emits events, and course:completed once",
+      "kind": "value",
+      "expr": "(() => { const bus = createBus(); const events = []; for (const n of ['enrolled', 'lesson:completed', 'quiz:graded', 'course:completed']) bus.on(n, (e) => events.push(n + ':' + (e.percent ?? e.title))); const lms = createLms({ courses: COURSES, bus }); lms.enroll('web-a11y'); lms.complete('web-a11y', 'labels'); lms.submitQuiz('web-a11y', { q1: 0, q2: 1 }); lms.complete('web-a11y', 'focus'); lms.complete('web-a11y', 'focus'); lms.submitQuiz('web-a11y', { q1: 0, q2: 1 }); return [events, lms.enroll('web-a11y'), lms.state.quiz]; })()",
+      "expect": [
+        [
+          "enrolled:Accessible Interfaces",
+          "lesson:completed:50",
+          "quiz:graded:100",
+          "lesson:completed:100",
+          "course:completed:Accessible Interfaces",
+          "quiz:graded:100"
+        ],
+        false,
+        {
+          "web-a11y": 100
+        }
+      ]
+    }
+  ]
+}

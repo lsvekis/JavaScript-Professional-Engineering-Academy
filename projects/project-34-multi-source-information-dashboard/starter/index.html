@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Source Information Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Morning Dashboard</h1>
+    <div class="row">
+      <div class="field"><label for="outage">Simulate an outage</label><select id="outage"><option value="">None</option><option value="weather">Weather</option><option value="stock">Stock</option><option value="team">Team</option><option value="tasks">Tasks</option></select></div>
+      <button type="button" id="refresh">Refresh</button>
+    </div>
+    <p id="health" role="status"></p>
+    <p id="updated" class="small muted"></p>
+    <div id="widgets" class="widgets"></div>
+  </main>
+  <script src="practice-api.js"></script>
+  <script src="sources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

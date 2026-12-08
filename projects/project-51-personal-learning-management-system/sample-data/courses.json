@@ -1,0 +1,93 @@
+[
+  {
+    "id": "js-basics",
+    "title": "JavaScript Basics",
+    "lessons": [
+      {
+        "id": "vars",
+        "title": "Variables",
+        "minutes": 10
+      },
+      {
+        "id": "funcs",
+        "title": "Functions",
+        "minutes": 15
+      },
+      {
+        "id": "arrays",
+        "title": "Arrays",
+        "minutes": 20
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "text": "Which keyword declares a constant?",
+        "options": [
+          "let",
+          "const",
+          "var"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "text": "What does [1, 2, 3].length return?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "text": "Which method adds to the end of an array?",
+        "options": [
+          "push",
+          "shift",
+          "pop"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "web-a11y",
+    "title": "Accessible Interfaces",
+    "lessons": [
+      {
+        "id": "labels",
+        "title": "Labels and names",
+        "minutes": 12
+      },
+      {
+        "id": "focus",
+        "title": "Focus order",
+        "minutes": 18
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "text": "Which attribute names a control that has no visible text?",
+        "options": [
+          "aria-label",
+          "title",
+          "alt"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q2",
+        "text": "Which key moves focus forward?",
+        "options": [
+          "Enter",
+          "Tab",
+          "Escape"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+]

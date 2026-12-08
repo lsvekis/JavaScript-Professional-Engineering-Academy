@@ -1,0 +1,50 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Tasks in dependency order",
+      "kind": "check",
+      "code": "const items = [...document.querySelectorAll('#order li')].map((li) => li.textContent); return items.length === 6 && items[0] === 'Write the brief · 2 days · Ana' && items[4] === 'Accessibility review · 2 days · Lee · after Build the site, Write the content'",
+      "expectText": "6 tasks, review after build and content"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Dependency order",
+      "kind": "value",
+      "expr": "[topoSort(PLAN), topoSort([{ id: 'b', deps: ['a'] }, { id: 'a', deps: [] }])]",
+      "expect": [
+        [
+          "brief",
+          "design",
+          "content",
+          "build",
+          "review",
+          "launch"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "Cycles and unknown tasks",
+      "kind": "value",
+      "expr": "(() => { const msg = (t) => { try { topoSort(t); return 'ok'; } catch (e) { return e.message; } }; const loop = [{ id: 'a', deps: ['c'] }, { id: 'b', deps: ['a'] }, { id: 'c', deps: ['b'] }]; return [findCycle(PLAN), findCycle(loop), msg(loop), msg([{ id: 'a', deps: ['a'] }]), msg([{ id: 'a', deps: ['zz'] }])]; })()",
+      "expect": [
+        null,
+        [
+          "a",
+          "c",
+          "b",
+          "a"
+        ],
+        "Dependency cycle: a → c → b → a",
+        "Dependency cycle: a → a",
+        "Task \"a\" depends on unknown task \"zz\"."
+      ]
+    }
+  ]
+}

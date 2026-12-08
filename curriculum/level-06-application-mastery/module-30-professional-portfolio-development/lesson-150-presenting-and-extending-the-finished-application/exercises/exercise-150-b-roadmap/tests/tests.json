@@ -6,13 +6,13 @@
       "name": "Plans the release",
       "kind": "output",
       "expect": [
-        "{planned: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}"
+        "{scheduled: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}"
       ]
     },
     {
       "name": "Skips and continues",
       "kind": "value",
-      "expr": "planNext([{ name: \"Big\", reach: 100, impact: 3, confidence: 1, effort: 5 }, { name: \"Small\", reach: 10, impact: 1, confidence: 1, effort: 1 }], 2).planned.join()",
+      "expr": "planNext([{ name: \"Big\", reach: 100, impact: 3, confidence: 1, effort: 5 }, { name: \"Small\", reach: 10, impact: 1, confidence: 1, effort: 1 }], 2).scheduled.join()",
       "expect": "Small"
     }
   ]

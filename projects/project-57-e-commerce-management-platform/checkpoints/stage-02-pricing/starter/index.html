@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Commerce Management Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Shop Admin</h1>
+    <p id="error" class="error" role="alert"></p>
+    <h2>Inventory</h2>
+    <table class="data"><thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="inventory"></tbody></table>
+    <div class="split">
+      <section aria-labelledby="orders-h"><h2 id="orders-h">Orders</h2><ul id="orders" class="list"></ul></section>
+      <section id="detail" aria-labelledby="detail-h"><h2 id="detail-h">Order</h2>
+        <p id="detail-meta"></p>
+        <div class="field"><label for="promo">Promotion</label><select id="promo"><option value="NONE">None</option><option value="SAVE10">SAVE10: 10% off</option><option value="BULK">BULK: 15% off lines of 5+</option><option value="SHIPFREE">SHIPFREE: free shipping</option></select></div>
+        <table class="data"><tbody id="lines"></tbody></table>
+        <dl id="totals" class="stats"></dl>
+        <div id="actions" class="row"></div>
+      </section>
+    </div>
+    <h2>Sales report</h2>
+    <dl id="report" class="stats"></dl>
+  </main>
+  <script src="shop.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

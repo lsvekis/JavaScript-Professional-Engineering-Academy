@@ -1,0 +1,48 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#screen').textContent.startsWith('Type help') && document.querySelector('#files').textContent.includes('Plan the sprint')",
+      "expectText": "welcome line and tasks.json shown"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing options",
+      "kind": "value",
+      "expr": "[parseOptions(['add', 'Write', 'report', '--priority', 'high', '--all']), parseOptions(['--due', '--all'])]",
+      "expect": [
+        {
+          "_": [
+            "add",
+            "Write",
+            "report"
+          ],
+          "flags": {
+            "priority": "high",
+            "all": true
+          }
+        },
+        {
+          "_": [],
+          "flags": {
+            "due": true,
+            "all": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Formatting tasks",
+      "kind": "value",
+      "expr": "[formatTask({ id: 3, text: 'Write report', priority: 'high', due: '2026-03-12', done: false }), formatTask({ id: 1, text: 'Plan', done: true })]",
+      "expect": [
+        "[ ] 3 Write report (high, due 2026-03-12)",
+        "[x] 1 Plan"
+      ]
+    }
+  ]
+}

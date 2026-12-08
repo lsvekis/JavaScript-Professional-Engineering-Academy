@@ -1,0 +1,217 @@
+{
+  "id": "project-58",
+  "title": "Developer Productivity Toolkit",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A toolbox of everyday developer utilities in one page: convert identifiers between camelCase, snake_case and friends, encode and decode Base64 (UTF-8 safe), format and sort JSON, test regular expressions and compare text line by line. Tools are plugins in a registry, so the page builds its controls from each tool's description, tools can be chained ('case:snake > base64:encode') and a run can be shared as a code.",
+  "problem": "Small tools are easy; a toolkit that keeps growing is not. If every tool is wired into the page by hand, each new one means new HTML, new event code and new bugs. A registry where each tool describes its options and exposes one run(input, options) function lets the page, the history, pipelines and share codes work for every tool, including ones added later.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "A registry that refuses bad or duplicate tools and turns tool errors into { ok: false, error }.",
+    "Case conversion splits camelCase, acronyms, spaces, dashes and underscores into words.",
+    "Base64 works for any UTF-8 text and rejects invalid input.",
+    "JSON can be formatted, minified or sorted, with a clear message for invalid JSON.",
+    "The regex tester lists every match with its position and groups; the line diff marks removed and added lines.",
+    "Pipelines run tools in order and stop at the first failure; share codes reopen a tool with its input and options; the last runs are kept as history."
+  ],
+  "userStories": [
+    "As a developer, I want quick conversions without pasting code into a console.",
+    "As a developer, I want to chain conversions I do often.",
+    "As a toolkit maintainer, I want to add a tool without touching the page code."
+  ],
+  "acceptance": [
+    "'Hello world from the toolkit' in snake case is 'hello_world_from_the_toolkit'.",
+    "'héllo' encodes to 'aMOpbGxv'.",
+    "Invalid JSON shows 'Invalid JSON: check quotes, commas and brackets.'",
+    "The pipeline 'case:kebab > base64:encode' turns 'parseHTTPResponse' into 'cGFyc2UtaHR0cC1yZXNwb25zZQ=='."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Picker, generated options, input/output, history, pipeline, share."
+      },
+      {
+        "name": "Registry and tools",
+        "file": "toolkit.js",
+        "role": "createRegistry, the tool functions, pipelines, share codes. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Builds controls from tool descriptions and shows results. Your work."
+      }
+    ],
+    "flow": "Pick a tool → renderOptions(tool.options) → input/option change → registry.run(id, input, options) → { ok, output, info } or { ok: false, error } → output + history"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "registry",
+      "title": "The registry and first tools",
+      "lessons": [
+        "lesson-132",
+        "lesson-134"
+      ],
+      "goal": "Build a registry and let the page build itself from tool descriptions.",
+      "concepts": [
+        "plugin registries",
+        "describing options as data",
+        "UTF-8 and Base64"
+      ],
+      "steps": [
+        "Implement createRegistry, splitWords, convertCase, toBase64 and fromBase64.",
+        "Read the register calls at the end of toolkit.js.",
+        "Implement renderPicker, renderOptions, readOptions, runCurrent and bindTool.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "toolkit.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-registry",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "more-tools",
+      "title": "More tools and history",
+      "lessons": [
+        "lesson-139",
+        "lesson-135"
+      ],
+      "goal": "Add three tools without touching the page code, and remember runs.",
+      "concepts": [
+        "open/closed design",
+        "error isolation",
+        "LCS diff"
+      ],
+      "steps": [
+        "Implement formatJson, findMatches and lineDiff.",
+        "Implement addHistory, renderHistory, restore and bindHistory.",
+        "Use every tool once, then reopen a run from history.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "toolkit.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-more-tools",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "pipelines-and-sharing",
+      "title": "Pipelines and sharing",
+      "lessons": [
+        "lesson-136",
+        "lesson-145"
+      ],
+      "goal": "Chain tools and share a run as a code.",
+      "concepts": [
+        "composition",
+        "serialising state",
+        "validating untrusted codes"
+      ],
+      "steps": [
+        "Implement parsePipeline, runPipeline, encodeShare and decodeShare.",
+        "Implement bindPipeline and bindShare.",
+        "Run a pipeline and open a share code.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "toolkit.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-pipelines-and-sharing",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "style.css",
+        "toolkit.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "toolkit.js"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "style.css",
+      "toolkit.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/toolkit.test.js"
+  },
+  "sampleData": [
+    "sample-data/pipelines.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "btoa throws 'characters outside of the Latin1 range'.",
+      "fix": "Encode to UTF-8 bytes with TextEncoder first."
+    },
+    {
+      "problem": "A bad regex freezes the page.",
+      "fix": "Wrap new RegExp in try/catch and cap the number of matches."
+    },
+    {
+      "problem": "A new tool shows no controls.",
+      "fix": "Give it an options array; the page builds controls only from that description."
+    }
+  ],
+  "extensions": [
+    "Add a URL encode/decode tool with one register call.",
+    "Add a 'timestamp' tool that converts between ISO dates and Unix time.",
+    "Save favourite pipelines in localStorage."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Developer Productivity Toolkit. Task: explain how the registry lets me add a tool without changing app.js. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Developer Productivity Toolkit passes the visible tests. Task: check fromBase64 and decodeShare for inputs that could break the page. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Developer Productivity Toolkit. Task: help me plan this extension: add a URL encoder tool and its tests. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#run-pipeline').click();"
+}

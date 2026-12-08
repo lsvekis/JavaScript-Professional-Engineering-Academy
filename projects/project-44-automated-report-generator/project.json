@@ -1,0 +1,238 @@
+{
+  "id": "project-44",
+  "title": "Automated Report Generator",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A Node.js report generator: point it at sales.json and a month and it writes reports/2026-03-sales.md with totals, a comparison with the previous month and Markdown tables by region and product. The title comes from an environment variable.",
+  "problem": "Someone builds the same spreadsheet summary by hand every month. A script can do it in a second and never mistype a number, as long as the totals are right (money needs rounding), the Markdown is valid, the configuration lives outside the code and a month with no data is reported instead of producing an empty file.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project: plain CommonJS with no page code. `cli.js` (provided) runs it in Node.js with the real file system: `node cli.js help`. On the website, `app.js` (provided) is a browser terminal that runs the same commands against `memory-fs.js`, an in-memory stand-in for `node:fs/promises`. Passing the file system in (dependency injection) is what makes the tool testable.",
+  "requirements": [
+    "Filter sales by month (YYYY-MM) and total units and revenue by any key, highest revenue first, rounded to cents.",
+    "Format money as $1,234.50 and build Markdown tables with right-aligned number columns.",
+    "The report has a title, total revenue, sales and units, a comparison with the previous month (up/down n%), a region table and the top 3 products.",
+    "generate --month YYYY-MM [--data file] writes reports/<month>-sales.md, creating the folder; the title comes from REPORT_TITLE or defaults to 'Sales report'.",
+    "months lists the months in the data; a month without sales or a bad month format is an error with exit code 1."
+  ],
+  "userStories": [
+    "As a manager, I want the monthly summary in my inbox without anyone building it.",
+    "As an operator, I want to change the title without editing code.",
+    "As a reader, I want to see at once whether we did better than last month."
+  ],
+  "acceptance": [
+    "generate --month 2026-03 prints 'Wrote reports/2026-03-sales.md (19 lines)'.",
+    "The report says 'Total revenue $380.94 from 6 sales (49 units). Revenue is up 218% on February 2026.'",
+    "generate --month 2026-04 prints 'No sales in 2026-04.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Entry point",
+        "file": "cli.js",
+        "role": "Passes node:fs/promises and process.env. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "report.js",
+        "role": "filterMonth, totalsBy, money, mdTable, buildReport, runCli. Your work."
+      },
+      {
+        "name": "Test stand-in",
+        "file": "memory-fs.js",
+        "role": "Provided."
+      },
+      {
+        "name": "Browser terminal",
+        "file": "index.html + app.js",
+        "role": "Provided."
+      }
+    ],
+    "flow": "generate --month m → read sales.json → buildReport(sales, { month, title: env.REPORT_TITLE }) → mkdir reports → writeFile reports/m-sales.md"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "totals",
+      "title": "Filter and total",
+      "lessons": [
+        "lesson-108",
+        "lesson-116"
+      ],
+      "goal": "Pick a month's sales and total them by any field.",
+      "concepts": [
+        "grouping with Map",
+        "rounding money",
+        "sorting results"
+      ],
+      "steps": [
+        "Implement filterMonth and totalsBy.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "report.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-totals",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "markdown",
+      "title": "Build the Markdown report",
+      "lessons": [
+        "lesson-145",
+        "lesson-116"
+      ],
+      "goal": "Format money, build tables and write the report text.",
+      "concepts": [
+        "toLocaleString",
+        "Markdown tables",
+        "date arithmetic in UTC"
+      ],
+      "steps": [
+        "Implement money and mdTable.",
+        "Implement buildReport.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "report.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-markdown",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "generate",
+      "title": "Generate files with configuration",
+      "lessons": [
+        "lesson-109",
+        "lesson-110",
+        "lesson-108"
+      ],
+      "goal": "Write reports/<month>-sales.md with the title from the environment.",
+      "concepts": [
+        "environment variables",
+        "mkdir recursive",
+        "validating arguments"
+      ],
+      "steps": [
+        "Implement runCli.",
+        "Generate March and February in the browser terminal.",
+        "Run REPORT_TITLE=\"My report\" node cli.js generate --month 2026-03 on your computer.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "report.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-generate",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "report.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "report.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "report.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/report.test.js"
+  },
+  "sampleData": [
+    "sample-data/sales.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Totals show 380.94000000000005.",
+      "fix": "Round money to cents after adding (round2)."
+    },
+    {
+      "problem": "The report says 'NaN%'.",
+      "fix": "The previous month had no sales; report that instead of dividing by zero."
+    },
+    {
+      "problem": "REPORT_TITLE is ignored.",
+      "fix": "cli.js passes process.env as env; read env.REPORT_TITLE in runCli."
+    }
+  ],
+  "extensions": [
+    "Add --format html that wraps the report in a simple page.",
+    "Generate every month at once with generate --all.",
+    "Add a chart of daily revenue as a Markdown bar of █ characters."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Automated Report Generator. Task: explain how my buildReport compares with the previous month. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Automated Report Generator passes the visible tests. Task: check my totals for floating-point rounding problems. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Automated Report Generator. Task: help me plan this extension: add an --all option that writes one report per month. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-run=\"generate --month 2026-03\"]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node cli.js generate --month 2026-03`. Set REPORT_TITLE to change the title."
+}

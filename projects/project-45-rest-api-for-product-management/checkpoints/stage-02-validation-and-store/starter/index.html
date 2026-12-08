@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST API for Product Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Product API</h1>
+    <p class="small muted">Send requests to the product API. On the website the requests go straight to the handler function; the downloaded project serves the same handler with <code>node server.js</code>.</p>
+    <div class="examples" aria-label="Example requests">
+      <button type="button" data-req='["GET", "/products", ""]'>GET /products</button>
+      <button type="button" data-req='["GET", "/products/2", ""]'>GET /products/2</button>
+      <button type="button" data-req='["POST", "/products", "{\"name\": \"Mug\", \"price\": 8, \"stock\": 5}"]'>POST /products</button>
+      <button type="button" data-req='["PATCH", "/products/2", "{\"price\": -1}"]'>PATCH /products/2</button>
+      <button type="button" data-req='["DELETE", "/products/3", ""]'>DELETE /products/3</button>
+      <button type="button" data-req='["GET", "/products?limit=2&page=2", ""]'>GET /products?limit=2&amp;page=2</button>
+    </div>
+    <form id="request" novalidate>
+      <div class="row">
+        <div class="field"><label for="method">Method</label><select id="method"><option>GET</option><option>POST</option><option>PATCH</option><option>DELETE</option></select></div>
+        <div class="field" style="flex:1"><label for="path">Path</label><input id="path" value="/products" autocomplete="off" spellcheck="false"></div>
+        <button type="submit">Send</button>
+      </div>
+      <div class="field"><label for="body">JSON body</label><textarea id="body" rows="3" spellcheck="false"></textarea></div>
+    </form>
+    <p id="status" role="status" class="muted">No request yet.</p>
+    <pre id="headers"></pre>
+    <pre id="response" tabindex="0" aria-label="Response body"></pre>
+  </main>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

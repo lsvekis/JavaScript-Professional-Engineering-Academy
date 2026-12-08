@@ -1,0 +1,231 @@
+{
+  "id": "project-32",
+  "title": "Public API Explorer",
+  "level": 4,
+  "runtime": "browser+external-api",
+  "version": "1.0.0",
+  "summary": "A small API client in the browser: pick an endpoint, add query parameters, send the request and read the status, headers and JSON body, with a history of recent requests.",
+  "problem": "Before using an API in an application you explore it: which parameters does it accept, what does a 404 look like, which headers come back? This explorer makes those answers visible for the practice API, the way tools such as the Network panel or an API client do.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "Build the URL from a path and a query string with URL and URLSearchParams, ignoring empty keys.",
+    "Explain a status code: '200 OK · success', '404 · client error', '503 · server error'.",
+    "Send the request, then show status, the X-Total-Count header when present, and the body as formatted JSON.",
+    "A network failure shows status 0 and the error message instead of crashing.",
+    "Describe the body's shape: 'Array of 2 items', 'Object with 4 keys' ('1 key') or 'Text (27 characters)'.",
+    "Keep the five most recent requests (no duplicates, newest first); clicking one loads it back into the form."
+  ],
+  "userStories": [
+    "As a developer, I want to see exactly what an endpoint returns before I write code for it.",
+    "As a learner, I want error responses explained in words.",
+    "As a developer, I want to repeat a recent request with one click."
+  ],
+  "acceptance": [
+    "/products with category=office&sort=price shows '200 OK · success', 'x-total-count: 2' and 'Array of 2 items'.",
+    "/users/9 shows '404 · client error' and the API's error message.",
+    "Sending the same URL twice keeps one history entry."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Request form, preview, response panel, history."
+      },
+      {
+        "name": "Data",
+        "file": "practice-api.js",
+        "role": "API_BASE and apiFetch (offline copy for downloads). Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "explorer.js",
+        "role": "URLs, status text, sending, body shape, history. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Preview, response panel, history buttons. Your work."
+      }
+    ],
+    "flow": "Edit → buildUrl(path, query) → preview · Send → sendRequest(url) → { status, headers, body } → renderResponse + addToHistory → renderHistory"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "build-requests",
+      "title": "Build requests",
+      "lessons": [
+        "lesson-081",
+        "lesson-083"
+      ],
+      "goal": "Turn a path and a query string into a URL and explain status codes.",
+      "concepts": [
+        "URL and URLSearchParams",
+        "status code classes"
+      ],
+      "steps": [
+        "Implement buildUrl and describeStatus.",
+        "Implement showUrl and bindPreview.",
+        "Run the tests and type a query to watch the URL."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "explorer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-build-requests",
+      "starterFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "send-and-read",
+      "title": "Send and read responses",
+      "lessons": [
+        "lesson-082",
+        "lesson-085"
+      ],
+      "goal": "Send the request and show status, header and body without crashing on errors.",
+      "concepts": [
+        "response.status and ok",
+        "headers.get",
+        "text then JSON.parse",
+        "catching network failures"
+      ],
+      "steps": [
+        "Implement sendRequest.",
+        "Implement renderResponse, send and bindForm.",
+        "Try /users/9 and /status/503.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "explorer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-send-and-read",
+      "starterFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "shape-and-history",
+      "title": "Body shape and history",
+      "lessons": [
+        "lesson-090",
+        "lesson-095"
+      ],
+      "goal": "Describe the body and keep recent requests.",
+      "concepts": [
+        "type checks",
+        "immutable history updates",
+        "buttons created from data"
+      ],
+      "steps": [
+        "Implement bodyShape and addToHistory.",
+        "Implement renderHistory.",
+        "Repeat a request from the history.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "explorer.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-shape-and-history",
+      "starterFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "explorer.js",
+        "index.html",
+        "practice-api.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "explorer.js",
+      "index.html",
+      "practice-api.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "explorer.js",
+      "index.html",
+      "practice-api.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/explorer.test.js"
+  },
+  "sampleData": [
+    "sample-data/requests.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The body shows [object Object].",
+      "fix": "Use JSON.stringify(body, null, 2) for objects."
+    },
+    {
+      "problem": "A 404 crashes the app.",
+      "fix": "fetch only rejects on network failure. Check res.ok and show the body either way."
+    },
+    {
+      "problem": "The header is null.",
+      "fix": "Only list endpoints send X-Total-Count; show it only when it is not null."
+    }
+  ],
+  "extensions": [
+    "Add POST support with a JSON body editor (the practice API accepts POST /todos).",
+    "Measure and show how long each request took.",
+    "Export the history as a JSON file."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Public API Explorer. Task: explain why fetch does not reject on a 404 and what my sendRequest should do instead. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Public API Explorer passes the visible tests. Task: review my sendRequest for responses that are not JSON. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Public API Explorer. Task: help me plan this extension: add POST requests with a JSON body. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#request-form').requestSubmit();"
+}

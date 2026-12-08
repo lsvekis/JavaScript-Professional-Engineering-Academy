@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Processing Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Image Processing Playground</h1>
+    <div class="cols">
+      <figure><canvas id="source" width="64" height="48"></canvas><figcaption>Original</figcaption></figure>
+      <figure><canvas id="output" width="64" height="48"></canvas><figcaption>Filtered (click a pixel)</figcaption></figure>
+    </div>
+    <fieldset>
+      <legend>Filters, applied in this order</legend>
+      <label><input type="checkbox" id="gray"> Grayscale</label>
+      <label><input type="checkbox" id="invert"> Invert</label>
+      <label for="bright">Brightness <output id="bright-value">0</output></label>
+      <input type="range" id="bright" min="-100" max="100" step="10" value="0">
+      <label><input type="checkbox" id="threshold"> Threshold (128)</label>
+    </fieldset>
+    <div class="field"><label for="file">Use your own image</label><input type="file" id="file" accept="image/*"></div>
+    <p id="pixel" role="status" class="muted">Click the filtered image to inspect a pixel.</p>
+    <h2>Brightness histogram</h2>
+    <div id="histogram" class="bars"></div>
+  </main>
+  <script src="filters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Coverage manifest: counts what actually exists and is tested, from the content itself and the latest test
-// reports. These are implementation targets, not marketing claims: nothing planned or empty is counted.
+// reports. These are implementation targets, not marketing claims: nothing unfinished or empty is counted.
 // Usage: node scripts/coverage.mjs   (runs validate + project tests; reads reports/browser-*.json if present)
 import fs from "node:fs";
 import path from "node:path";
@@ -48,8 +48,8 @@ const items = [
   { name: "Help Center articles", target: null, implemented: help.length },
   { name: "Presenter demonstrations", target: 50, implemented: demos.length, tested: demos.length, note: "Every named control is checked against the live page" },
   { name: "AI learning and development prompts", target: 500, implemented: prompts },
-  { name: "Assessments", target: 32, implemented: assessments.length, note: "Diagnostic placement + mastery for Modules " + assessments.filter((a) => a.module).map((a) => Number(a.module.slice(1))).join(", ") + " (30 module assessments + diagnostic + final planned)" },
-  { name: "Interactive workspaces (fully implemented)", target: 15, implemented: 3, note: "Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (capstone part planned). Not started: 8" },
+  { name: "Assessments", target: 32, implemented: assessments.length, note: "Diagnostic placement + mastery for Modules " + assessments.filter((a) => a.module).map((a) => Number(a.module.slice(1))).join(", ") + " (module assessments plus the diagnostic)" },
+  { name: "Interactive workspaces (fully implemented)", target: 15, implemented: 3, note: "Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (with the Project 60 portfolio builder). Not yet built as separate workspaces: 8" },
 ];
 const tests = [
   { suite: "Content validation (scripts/validate.mjs)", passed: num(/(\d+) checks passed/, val.out), failed: num(/(\d+) failed/, val.out) },
@@ -75,19 +75,19 @@ const status = [
   { area: "Three learning modes and beginner/professional explanations", state: "implemented and tested", note: "Mode switch changes emphasis; it never resets progress" },
   { area: "Diagnostic and module mastery assessments", state: "implemented and tested", note: (assessments.length - 1) + " of 30 module assessments" },
   { area: "Presenter Mode with CSV export", state: "implemented and tested", note: demos.length + " of 50 demonstrations" },
-  { area: "Instructor mode (lesson plans, timing, discussion questions)", state: "planned" },
-  { area: "Optional live AI (projects with browser+optional-ai runtime)", state: "planned", note: "No AI service is connected. All prompts are copy-and-paste." },
+  { area: "Instructor mode (lesson plans, timing, discussion questions)", state: "not built yet" },
+  { area: "AI features in Projects 53 and 59 (browser+optional-ai runtime)", state: "simulated", note: "An offline fixture by default and the practice AI on the website, with fallback and output checks. No real AI service is connected; prompts are copy-and-paste." },
   { area: "Practice API for network lessons (fetch to api.example.com answered with fictional data)", state: "simulated", note: "Works offline; no real server is contacted" },
   { area: "Node, server, database and testing stand-ins for Level 5 (academy.fs, academy.process, academy.createServer, academy.db, academy.tests)", state: "simulated", note: "Same API shapes as node:fs/promises, node:http, SQLite drivers and node:test; everything runs in the browser sandbox and resets on each run" },
   { area: "Practice AI chat endpoint for Module 28 (POST api.example.com/ai/chat)", state: "simulated", note: "Rule-based, deterministic replies; not a real model; 5 requests per run" },
-  { area: "Projects 31–60", state: "planned" },
+  { area: "Projects 1–60", state: "implemented and tested", note: projects.length + " of 60 projects" },
 ];
 const limitations = [
   "Client-side tests help learners; they are not secret and cannot prevent tampering. Hidden cases are labelled as extra cases and readable in the downloads.",
   "The Execution Visualizer is an educational model: tracing calls are added to the code, so it does not show engine internals, and async functions and generators run without appearing on the drawn call stack. Up to 1,500 steps are recorded.",
   "Learner code runs in sandboxed frames with an opaque origin. A determined learner can still run expensive code; runs are stopped after 5 seconds (worker) or 8 seconds (browser preview).",
   "Progress is stored only in the learner's browser. Clearing site data removes it; the portfolio page can export and import it.",
-  "Pages for planned lessons and projects are listed with a planned badge and are not counted as implemented.",
+  "Every lesson, project and learning object in the catalogue is built and tested; the counts above show the remaining targets for exercises, investigations, demonstrations and workspaces.",
   "The companion GitHub repository is published at https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy. No licence has been chosen yet; that waits for the owner's decision.",
   "Accessibility is checked automatically (labels, names, headings, keyboard entry, 375 px layout, dark mode) but has not yet had a manual screen-reader review.",
 ];

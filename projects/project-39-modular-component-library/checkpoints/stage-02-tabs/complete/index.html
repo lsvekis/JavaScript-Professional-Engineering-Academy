@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modular Component Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Component Library</h1>
+    <p><button type="button" data-component="switch" role="switch" aria-checked="false" class="switch">Dark mode</button></p>
+    <section data-component="tabs" aria-label="Library guide">
+      <div role="tablist" aria-label="Guide">
+        <button type="button" role="tab">Install</button>
+        <button type="button" role="tab">Usage</button>
+        <button type="button" role="tab">Theming</button>
+      </div>
+      <div role="tabpanel"><p>Copy components.js and app.js into your project.</p></div>
+      <div role="tabpanel"><p>Add data-component="tabs" to any tab markup.</p></div>
+      <div role="tabpanel"><p>Every colour is a CSS custom property.</p></div>
+    </section>
+    <section data-component="accordion" aria-label="Questions">
+      <h2><button type="button">Is it accessible?</button></h2>
+      <div><p>Every component follows the ARIA authoring practices.</p></div>
+      <h2><button type="button">Does it need a framework?</button></h2>
+      <div><p>No. It is plain JavaScript classes.</p></div>
+    </section>
+    <h2>Event log</h2>
+    <ol id="log" aria-live="polite"></ol>
+  </main>
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

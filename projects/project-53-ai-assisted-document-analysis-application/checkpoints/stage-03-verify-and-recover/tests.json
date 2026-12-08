@@ -1,0 +1,221 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Local analysis on load",
+      "kind": "check",
+      "code": "const chips = [...document.querySelectorAll('#keywords li')].map((li) => li.textContent); const facts = [...document.querySelectorAll('#entities li')].map((li) => li.textContent); return document.querySelector('#stats').textContent === '45 words · 5 sentences · 1 min read · 9 words per sentence' && chips[0] === 'onboarding (3)' && facts.join('|') === 'Email: mira@example.com|Date: 2026-03-12|Date: 2026-04-30|Amount: $4,500.00'",
+      "expectText": "stats, 'onboarding (3)' and four facts"
+    },
+    {
+      "name": "Switching documents",
+      "kind": "check",
+      "code": "const select = document.querySelector('#doc'); select.value = 'complaint'; select.dispatchEvent(new Event('change')); const facts = [...document.querySelectorAll('#entities li')].map((li) => li.textContent).join('|'); select.value = 'notes'; select.dispatchEvent(new Event('change')); return facts === 'Email: ken@example.com|Date: 2026-02-02|Amount: $89.99'",
+      "expectText": "the complaint's facts"
+    },
+    {
+      "name": "The AI summary names its provider",
+      "kind": "check",
+      "code": "await ready; return document.querySelector('#summary').textContent === 'The design review on 2026-03-12 approved the new onboarding flow.' && document.querySelector('#summary-by').textContent === 'By Offline fixture' && document.querySelector('#sentiment').textContent === 'Sentiment: positive (by Offline fixture)' && document.querySelector('#status').textContent === 'Done.' && document.querySelector('#ai').getAttribute('aria-busy') === 'false'",
+      "expectText": "'By Offline fixture'"
+    },
+    {
+      "name": "The summary is checked",
+      "kind": "check",
+      "code": "await ready; return document.querySelector('#summary-check').textContent === 'Checked: every number and email appears in the document.' && document.querySelector('#summary-check').className === 'ok'",
+      "expectText": "'Checked: every number and email appears in the document.'"
+    },
+    {
+      "name": "An outage falls back to the fixture",
+      "kind": "check",
+      "code": "document.querySelector('#outage').checked = true; document.querySelector('#analyze').click(); const busy = document.querySelector('#analyze').disabled; await ready; document.querySelector('#outage').checked = false; return busy && document.querySelector('#summary-by').textContent === 'Used Offline fixture after: AI service unavailable (simulated).' && document.querySelector('#summary').textContent.startsWith('The design review')",
+      "expectText": "'Used Offline fixture after: AI service unavailable (simulated).'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Sentences and stats",
+      "kind": "value",
+      "expr": "[splitSentences('One. Two? Version 3.5 is out! Done'), wordStats(DOCUMENTS[0].text), wordStats('')]",
+      "expect": [
+        [
+          "One.",
+          "Two?",
+          "Version 3.5 is out!",
+          "Done"
+        ],
+        {
+          "words": 45,
+          "sentences": 5,
+          "readingMinutes": 1,
+          "avgSentence": 9
+        },
+        {
+          "words": 0,
+          "sentences": 0,
+          "readingMinutes": 0,
+          "avgSentence": 0
+        }
+      ]
+    },
+    {
+      "name": "Keywords",
+      "kind": "value",
+      "expr": "[keywords(DOCUMENTS[0].text, 3), keywords(DOCUMENTS[2].text, 2)]",
+      "expect": [
+        [
+          {
+            "word": "onboarding",
+            "count": 3
+          },
+          {
+            "word": "pilot",
+            "count": 3
+          },
+          {
+            "word": "approved",
+            "count": 1
+          }
+        ],
+        [
+          {
+            "word": "search",
+            "count": 3
+          },
+          {
+            "word": "sync",
+            "count": 3
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Entities",
+      "kind": "value",
+      "expr": "[extractEntities(DOCUMENTS[1].text), extractEntities('Pay $1,200.50 to a.b@example.co.uk by 2026-01-31.')]",
+      "expect": [
+        {
+          "emails": [
+            "ken@example.com"
+          ],
+          "dates": [
+            "2026-02-02"
+          ],
+          "amounts": [
+            89.99
+          ]
+        },
+        {
+          "emails": [
+            "a.b@example.co.uk"
+          ],
+          "dates": [
+            "2026-01-31"
+          ],
+          "amounts": [
+            1200.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prompts are trimmed at a word",
+      "kind": "value",
+      "expr": "[buildPrompt('summarize', '  Short   text. '), buildPrompt('summarize', 'alpha beta gamma delta', 14)]",
+      "expect": [
+        "summarize: Short text.",
+        "summarize: alpha beta …"
+      ]
+    },
+    {
+      "name": "The fixture provider",
+      "kind": "value",
+      "expr": "await (async () => { const f = createFixtureProvider(); let err = ''; try { await f.complete('translate', 'x'); } catch (e) { err = e.message; } return [await f.complete('summarize', DOCUMENTS[1].text), await f.complete('classify', DOCUMENTS[1].text), await f.complete('classify', DOCUMENTS[2].text), await f.complete('classify', 'The meeting is on Monday.'), await f.complete('tags', DOCUMENTS[0].text), err]; })()",
+      "expect": [
+        "My order arrived late and the desk lamp was broken.",
+        "negative",
+        "positive",
+        "neutral",
+        "Tags: onboarding, pilot, approved",
+        "The fixture cannot do translate."
+      ]
+    },
+    {
+      "name": "The practice AI provider sends a proper request",
+      "kind": "value",
+      "expr": "await (async () => { const calls = []; const fake = async (url, init) => { calls.push([url, init.method, init.headers.Authorization, JSON.parse(init.body).prompt]); return { ok: true, status: 200, json: async () => ({ reply: 'A summary.' }) }; }; const p = createPracticeAiProvider({ fetchFn: fake }); const reply = await p.complete('summarize', 'Hello there.'); const failing = createPracticeAiProvider({ fetchFn: async () => ({ ok: false, status: 429, json: async () => ({ error: 'Rate limit' }) }) }); let err = ''; try { await failing.complete('classify', 'x'); } catch (e) { err = e.message; } return [reply, calls, err]; })()",
+      "expect": [
+        "A summary.",
+        [
+          [
+            "https://api.example.com/ai/chat",
+            "POST",
+            "Bearer demo-ai-key",
+            "summarize: Hello there."
+          ]
+        ],
+        "AI request failed (429): Rate limit"
+      ]
+    },
+    {
+      "name": "Fallback across providers",
+      "kind": "value",
+      "expr": "await (async () => { const down = { name: 'Down', complete: async () => { throw new Error('offline'); } }; const r = await runTask([down, createFixtureProvider()], 'classify', 'great work'); let err = ''; try { await runTask([down], 'classify', 'x'); } catch (e) { err = e.message; } return [r, err]; })()",
+      "expect": [
+        {
+          "text": "positive",
+          "by": "Offline fixture",
+          "failures": [
+            "Down: offline"
+          ]
+        },
+        "No provider could answer: Down: offline"
+      ]
+    },
+    {
+      "name": "Verifying summaries",
+      "kind": "value",
+      "expr": "[verifySummary('The pilot budget is $4,500 and ends 2026-04-30.', DOCUMENTS[0].text), verifySummary('The pilot budget is $5,000. Ask lee@example.com.', DOCUMENTS[0].text), verifySummary('', 'abc'), verifySummary('a much longer text', 'short')]",
+      "expect": [
+        {
+          "ok": true,
+          "problems": []
+        },
+        {
+          "ok": false,
+          "problems": [
+            "Number 5000 is not in the document.",
+            "Email lee@example.com is not in the document."
+          ]
+        },
+        {
+          "ok": false,
+          "problems": [
+            "Summary is empty."
+          ]
+        },
+        {
+          "ok": false,
+          "problems": [
+            "Summary is longer than the document."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The full analysis",
+      "kind": "value",
+      "expr": "await (async () => { const r = await analyzeDocument(DOCUMENTS[0].text, [createFixtureProvider()]); return [r.summary.text, r.summary.check.ok, r.sentiment.text, r.stats.words, r.entities.amounts]; })()",
+      "expect": [
+        "The design review on 2026-03-12 approved the new onboarding flow.",
+        true,
+        "positive",
+        45,
+        [
+          4500
+        ]
+      ]
+    }
+  ]
+}

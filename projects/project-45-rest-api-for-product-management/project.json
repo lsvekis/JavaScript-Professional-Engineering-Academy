@@ -1,0 +1,226 @@
+{
+  "id": "project-45",
+  "title": "REST API for Product Management",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A product-management REST API: a router with path parameters and 404/405 handling, validation that names every bad field, an in-memory store with filtering and pagination, and correct status codes (200, 201 with Location, 204, 400, 404, 405, 422). node server.js serves it over HTTP.",
+  "problem": "An API is a contract: clients rely on its URLs, status codes and error shapes. Writing the API as a pure function from request to response means every rule (a missing product is 404, invalid data is 422 with field messages, a wrong method is 405 with an Allow header) can be tested without starting a server, and the same function can be served by node:http.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project. `server.js` (provided) serves your handler with node:http: `node server.js`. On the website, `app.js` (provided) is an API console that calls the same handler directly.",
+  "requirements": [
+    "Routes: GET /health, GET and POST /products, GET, PATCH and DELETE /products/:id.",
+    "An unknown path is 404; a known path with the wrong method is 405 with an Allow header.",
+    "Products need a name (1–60 characters), a price of at least 0 and a whole stock of at least 0; category defaults to 'other'.",
+    "POST returns 201 with a Location header; PATCH validates only the fields sent; DELETE returns 204 with no body.",
+    "A body that is not JSON is 400; invalid fields are 422 with { error, fields }.",
+    "GET /products supports ?category= and ?limit= and ?page=, with an X-Total-Count header."
+  ],
+  "userStories": [
+    "As a client developer, I want predictable status codes and error shapes.",
+    "As a shop owner, I want to add, change and remove products.",
+    "As a tester, I want to test the API without starting a server."
+  ],
+  "acceptance": [
+    "POST /products with {\"name\":\"Mug\",\"price\":8,\"stock\":5} returns 201 and Location: /products/4.",
+    "PATCH /products/2 with {\"price\":-1} returns 422 and the price message.",
+    "PUT /products/1 returns 405 with Allow: GET, PATCH, DELETE.",
+    "GET /products?limit=2&page=2 returns 1 product and X-Total-Count: 3."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "HTTP server",
+        "file": "server.js",
+        "role": "node:http adapter around handle(). Provided."
+      },
+      {
+        "name": "API",
+        "file": "api.js",
+        "role": "ROUTES, matchRoute, validateProduct, createStore, handle. Your work."
+      },
+      {
+        "name": "API console",
+        "file": "index.html + app.js",
+        "role": "Sends requests to handle() on the website. Provided."
+      }
+    ],
+    "flow": "request → matchRoute(ROUTES, method, path) → 404 / 405 / route → parse JSON body → validateProduct → store → { status, headers, body }"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "router",
+      "title": "The router",
+      "lessons": [
+        "lesson-113",
+        "lesson-112"
+      ],
+      "goal": "Match methods and paths, with parameters, 404 and 405.",
+      "concepts": [
+        "path parameters",
+        "404 versus 405",
+        "the Allow header"
+      ],
+      "steps": [
+        "Read ROUTES.",
+        "Implement matchPath and matchRoute.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-router",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "validation-and-store",
+      "title": "Validation and the store",
+      "lessons": [
+        "lesson-121",
+        "lesson-114"
+      ],
+      "goal": "Validate product data and keep products in a store.",
+      "concepts": [
+        "field-level error messages",
+        "partial updates",
+        "returning copies"
+      ],
+      "steps": [
+        "Implement validateProduct.",
+        "Implement createStore.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-validation-and-store",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "handler",
+      "title": "The request handler",
+      "lessons": [
+        "lesson-111",
+        "lesson-112",
+        "lesson-117"
+      ],
+      "goal": "Turn requests into correct responses.",
+      "concepts": [
+        "status codes",
+        "201 and Location",
+        "204 without a body",
+        "query parameters"
+      ],
+      "steps": [
+        "Implement handle.",
+        "Send the example requests in the console.",
+        "Download the project, run node server.js and call it with curl.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "api.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-handler",
+      "starterFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "api.js",
+        "app.js",
+        "index.html",
+        "server.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "api.js",
+      "app.js",
+      "index.html",
+      "server.js",
+      "style.css"
+    ],
+    "solution": [
+      "api.js",
+      "app.js",
+      "index.html",
+      "server.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/api.test.js"
+  },
+  "sampleData": [
+    "sample-data/products.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Every unknown method returns 404.",
+      "fix": "If the path matches a route with another method, return 405 with Allow."
+    },
+    {
+      "problem": "DELETE returns 'null' as the body.",
+      "fix": "A 204 has no body; leave body undefined so server.js sends nothing."
+    },
+    {
+      "problem": "Changing a returned product changes the store.",
+      "fix": "Return copies ({ ...p }) from the store."
+    }
+  ],
+  "extensions": [
+    "Add PUT /products/:id that replaces the whole product (all fields required).",
+    "Add ?sort=price and ?sort=-price.",
+    "Log each request as 'METHOD path → status in n ms' in server.js."
+  ],
+  "prompts": [
+    "Context: I am building the academy's REST API for Product Management. Task: explain when my API should answer 400, 404, 405 and 422. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My REST API for Product Management passes the visible tests. Task: review my handle() for responses that break REST conventions. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the REST API for Product Management. Task: help me plan this extension: add sorting with tests. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-req]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node server.js`, then open http://localhost:3000/products or use curl."
+}

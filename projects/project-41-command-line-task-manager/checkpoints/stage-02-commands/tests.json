@@ -1,0 +1,101 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#screen').textContent.startsWith('Type help') && document.querySelector('#files').textContent.includes('Plan the sprint')",
+      "expectText": "welcome line and tasks.json shown"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Parsing options",
+      "kind": "value",
+      "expr": "[parseOptions(['add', 'Write', 'report', '--priority', 'high', '--all']), parseOptions(['--due', '--all'])]",
+      "expect": [
+        {
+          "_": [
+            "add",
+            "Write",
+            "report"
+          ],
+          "flags": {
+            "priority": "high",
+            "all": true
+          }
+        },
+        {
+          "_": [],
+          "flags": {
+            "due": true,
+            "all": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Formatting tasks",
+      "kind": "value",
+      "expr": "[formatTask({ id: 3, text: 'Write report', priority: 'high', due: '2026-03-12', done: false }), formatTask({ id: 1, text: 'Plan', done: true })]",
+      "expect": [
+        "[ ] 3 Write report (high, due 2026-03-12)",
+        "[x] 1 Plan"
+      ]
+    },
+    {
+      "name": "Adding with validation",
+      "kind": "value",
+      "expr": "(() => { const a = applyCommand([], ['add', 'Write report', '--priority', 'high']); return [a.output, a.tasks, applyCommand([], ['add']).output[0], applyCommand([], ['add', 'x', '--priority', 'urgent']).code, applyCommand([], ['add', 'x', '--due', 'friday']).output[0]]; })()",
+      "expect": [
+        [
+          "Added task 1: Write report"
+        ],
+        [
+          {
+            "id": 1,
+            "text": "Write report",
+            "priority": "high",
+            "done": false
+          }
+        ],
+        "Usage: add \"text\" [--priority low|normal|high] [--due YYYY-MM-DD]",
+        1,
+        "Due dates look like 2026-03-12."
+      ]
+    },
+    {
+      "name": "Listing sorts by priority",
+      "kind": "value",
+      "expr": "(() => { const t = [{ id: 1, text: 'A', priority: 'low', done: false }, { id: 2, text: 'B', priority: 'high', done: false }, { id: 3, text: 'C', priority: 'normal', done: true }]; return [applyCommand(t, ['list']).output, applyCommand(t, ['list', '--all']).output.length, applyCommand(t, ['list', '--priority', 'low']).output, applyCommand([], ['list']).output]; })()",
+      "expect": [
+        [
+          "[ ] 2 B (high)",
+          "[ ] 1 A (low)"
+        ],
+        3,
+        [
+          "[ ] 1 A (low)"
+        ],
+        [
+          "No tasks."
+        ]
+      ]
+    },
+    {
+      "name": "done, remove, stats and errors",
+      "kind": "value",
+      "expr": "(() => { const t = [{ id: 1, text: 'A', priority: 'low', done: false }, { id: 2, text: 'B', priority: 'high', done: false }]; const d = applyCommand(t, ['done', '2']); return [d.output[0], d.tasks[1].done, t[1].done, applyCommand(t, ['remove', '1']).tasks.length, applyCommand(d.tasks, ['stats']).output[0], applyCommand(t, ['done', '9']).output[0], applyCommand(t, ['fly']).code]; })()",
+      "expect": [
+        "Completed task 2",
+        true,
+        false,
+        1,
+        "2 tasks: 1 open, 1 done",
+        "No task with id 9",
+        1
+      ]
+    }
+  ]
+}

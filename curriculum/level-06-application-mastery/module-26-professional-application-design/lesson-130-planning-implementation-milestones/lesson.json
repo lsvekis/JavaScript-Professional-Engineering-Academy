@@ -68,7 +68,7 @@
   "debugging": "debug-130",
   "scenario": {
     "title": "A five-week plan that held",
-    "text": "The studio team planned three milestones: a walking skeleton deployed in week 1, booking and cancelling in week 3, reminders and the waiting list in week 5. When payments integration slipped, the burndown showed it on day 6, and they moved gift cards to the next release instead of working weekends.",
+    "text": "The studio team set three milestones: a walking skeleton deployed in week 1, booking and cancelling in week 3, reminders and the waiting list in week 5. When payments integration slipped, the burndown showed it on day 6, and they moved gift cards to the next release instead of working weekends.",
     "code": "const milestones = [\"skeleton (week 1)\", \"book and cancel (week 3)\", \"reminders and waiting list (week 5)\"];\nmilestones.forEach((m, i) => console.log(\"M\" + (i + 1), m));\n"
   },
   "quiz": [

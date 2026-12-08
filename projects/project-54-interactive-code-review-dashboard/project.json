@@ -1,0 +1,218 @@
+{
+  "id": "project-54",
+  "title": "Interactive Code Review Dashboard",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Review a fictional pull request: the dashboard parses a unified diff, runs review rules over the added lines (debug output, loose equality, TODOs, secrets, innerHTML), scores the risk, lets you dismiss findings with a reason and writes the review decision as Markdown ready to paste.",
+  "problem": "Reviews go faster when the routine checks are automatic and the reviewer can focus on design. That needs a parser that knows which line number each added line will have, rules that are easy to add, a score that ranks pull requests by risk, and a record of why a finding was dismissed. It is also a reminder that AI-written and human-written code get the same review.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview). The diff and its 'key' are fictional; nothing is fetched.",
+  "requirements": [
+    "Parse files, hunks, added lines (with their new line numbers) and removed lines from a unified diff.",
+    "Rules are made by one factory and run only on added lines.",
+    "Findings are sorted errors first, then warnings, then notes, then by file and line.",
+    "Risk = 10 per error + 3 per warning + 1 per note + 1 per 50 added lines, capped at 100: low under 10, medium under 30, high otherwise.",
+    "Dismissing a finding needs a reason of at least 5 characters; dismissals are saved.",
+    "The decision is Request changes with open errors, Comment with open warnings, otherwise Approve, and is written as Markdown."
+  ],
+  "userStories": [
+    "As a reviewer, I want the routine problems listed with their line numbers.",
+    "As a reviewer, I want to dismiss a false alarm and say why.",
+    "As a lead, I want a risk score to decide which pull request to review first."
+  ],
+  "acceptance": [
+    "The dashboard shows '3 files · +14 −3' and 'Risk 37/100 (high)'.",
+    "src/api.js:2 is flagged 'Possible secret in code.'",
+    "The decision is 'Request changes: 3 errors must be fixed.'",
+    "Dismissing without a reason shows 'Explain why this finding can be dismissed (5+ characters).'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Files, code view, findings, risk, decision."
+      },
+      {
+        "name": "Review engine",
+        "file": "review.js",
+        "role": "Diff parser, rules, scoring, decisions. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders and handles filter, file and dismiss events. Your work."
+      }
+    ],
+    "flow": "DIFF → parseDiff → files · reviewDiff(files, RULES) → findings → riskScore · dismiss(id, reason) → openFindings → decide → reviewMarkdown"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "parse-the-diff",
+      "title": "Parse the diff",
+      "lessons": [
+        "lesson-129",
+        "lesson-138"
+      ],
+      "goal": "Turn a unified diff into files and numbered added lines.",
+      "concepts": [
+        "line-by-line parsing",
+        "line numbers in hunks",
+        "data modelling"
+      ],
+      "steps": [
+        "Read DIFF and find the +++ and @@ lines.",
+        "Implement parseDiff and diffStats.",
+        "Implement renderFiles and renderCode.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "review.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-parse-the-diff",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "rules-and-risk",
+      "title": "Rules and risk",
+      "lessons": [
+        "lesson-132",
+        "lesson-138"
+      ],
+      "goal": "Run review rules made by a factory and score the risk.",
+      "concepts": [
+        "factory functions",
+        "rule lists",
+        "multi-key sorting",
+        "scores and thresholds"
+      ],
+      "steps": [
+        "Implement createRule, reviewDiff and riskScore.",
+        "Implement renderFindings, renderRisk and bindView.",
+        "Filter the findings and switch files.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "review.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-rules-and-risk",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "decide",
+      "title": "Dismiss and decide",
+      "lessons": [
+        "lesson-127",
+        "lesson-145"
+      ],
+      "goal": "Record dismissals with reasons and write the review decision.",
+      "concepts": [
+        "audit trails",
+        "decision rules",
+        "Markdown output"
+      ],
+      "steps": [
+        "Implement dismiss, openFindings, decide and reviewMarkdown.",
+        "Implement bindDismiss, renderDecision and loadDismissed.",
+        "Dismiss the errors with a reason.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "review.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-decide",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "review.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "review.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "review.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/review.test.js"
+  },
+  "sampleData": [
+    "sample-data/pull-request.diff"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Line numbers are off by one.",
+      "fix": "Only '+' and ' ' lines move the new-file line number; '-' lines do not."
+    },
+    {
+      "problem": "'===' is flagged as loose equality.",
+      "fix": "The pattern must refuse a third '=' on either side."
+    },
+    {
+      "problem": "Dismissals disappear after a reload.",
+      "fix": "Save the dismissed object after every change and validate it when loading."
+    }
+  ],
+  "extensions": [
+    "Add a rule for var declarations.",
+    "Paste any diff into a textarea and review it.",
+    "Export the findings as JSON for a CI job."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Code Review Dashboard. Task: explain how parseDiff computes the new line numbers. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Code Review Dashboard passes the visible tests. Task: check my review rules for false positives on lines like `a === b`. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Code Review Dashboard. Task: help me plan this extension: add a rule that flags functions longer than 40 added lines. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-file=\"src/view.js\"]').click();"
+}

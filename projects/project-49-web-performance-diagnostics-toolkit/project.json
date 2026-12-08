@@ -1,0 +1,214 @@
+{
+  "id": "project-49",
+  "title": "Web Performance Diagnostics Toolkit",
+  "level": 5,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A diagnostics page for a fictional website's load: it summarizes request timings (median and 95th percentile), lists concrete fixes for heavy or blocking resources, checks a performance budget and benchmarks two ways of building a string on your own machine.",
+  "problem": "'The site feels slow' is not something you can fix. Numbers are: which files are biggest, which block rendering, how long the slowest requests take, and whether the page fits the budget the team agreed. Averages hide problems, so the toolkit reports the median and the 95th percentile, and its advice names the exact file to fix.",
+  "scope": "Level 5 adds security, testing and performance, so you write both files: the logic file holds the rules (pure functions you can test in Node.js) and app.js applies them to the page.",
+  "requirements": [
+    "Statistics for a list of timings: count, min, max, mean, median and 95th percentile (nearest rank).",
+    "Format times as 0.42 ms, 195.0 ms or 1.24 s.",
+    "Audit resources: total size, size by type, the 3 slowest, and advice for render-blocking scripts, scripts over 250 KB, images over 200 KB and requests over 1 s.",
+    "Check a budget (total KB, JavaScript KB, image KB, requests) and show pass or fail per row.",
+    "Benchmark two functions with an injected clock and say which is faster by how much (medians)."
+  ],
+  "userStories": [
+    "As a developer, I want to know which file to fix first.",
+    "As a team, we want a budget that fails loudly when the page grows.",
+    "As a learner, I want to measure code instead of guessing."
+  ],
+  "acceptance": [
+    "The timing line reads '8 requests · median 195.0 ms · p95 1.24 s'.",
+    "The issues include 'Compress hero.jpg (480 KB).'",
+    "The budget shows Total size 1,063 KB over 800 KB as failing.",
+    "The benchmark prints which method is faster."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Resource table, issues, budget form, benchmark."
+      },
+      {
+        "name": "Analysis",
+        "file": "perf.js",
+        "role": "stats, formatMs, analyzeResources, checkBudget, benchmark, compare. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Tables, lists, buttons. Your work."
+      }
+    ],
+    "flow": "RESOURCES → stats(durations) + analyzeResources → tables and issues · Budget form → checkBudget → pass/fail rows · Run → benchmark(a), benchmark(b) → compare"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "statistics",
+      "title": "Timing statistics",
+      "lessons": [
+        "lesson-124",
+        "lesson-102"
+      ],
+      "goal": "Summarize request times with the median and the 95th percentile.",
+      "concepts": [
+        "median versus mean",
+        "percentiles",
+        "readable units"
+      ],
+      "steps": [
+        "Implement stats and formatMs.",
+        "Implement renderResources.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "perf.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-statistics",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "audit-and-budget",
+      "title": "Audit and budget",
+      "lessons": [
+        "lesson-125",
+        "lesson-143"
+      ],
+      "goal": "Turn the resource list into advice and check it against a budget.",
+      "concepts": [
+        "render-blocking resources",
+        "size budgets",
+        "actionable messages"
+      ],
+      "steps": [
+        "Implement analyzeResources and checkBudget.",
+        "Implement renderIssues and renderBudget.",
+        "Change the budget and check again.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "perf.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-audit-and-budget",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "benchmark",
+      "title": "Measure code",
+      "lessons": [
+        "lesson-124",
+        "lesson-125"
+      ],
+      "goal": "Benchmark two implementations with an injected clock.",
+      "concepts": [
+        "warm-up runs",
+        "injecting a clock",
+        "comparing medians"
+      ],
+      "steps": [
+        "Implement benchmark and compare.",
+        "Implement runBenchmark and press Run.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "perf.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-benchmark",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "perf.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "perf.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "perf.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/perf.test.js"
+  },
+  "sampleData": [
+    "sample-data/resources.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The p95 equals the maximum.",
+      "fix": "With 8 samples the nearest-rank 95th percentile is the 8th value; that is correct for small lists."
+    },
+    {
+      "problem": "Benchmark numbers jump around.",
+      "fix": "Compare medians over many runs, and run the benchmark a few times."
+    },
+    {
+      "problem": "The budget says NaN.",
+      "fix": "Read the inputs with Number() and keep them whole numbers."
+    }
+  ],
+  "extensions": [
+    "Read real timings from performance.getEntriesByType('resource') on your own page.",
+    "Add a Largest Contentful Paint check with PerformanceObserver.",
+    "Export the audit as Markdown for a pull request."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Web Performance Diagnostics Toolkit. Task: explain why my report uses the median and the 95th percentile instead of the mean. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Web Performance Diagnostics Toolkit passes the visible tests. Task: check my benchmark for anything that makes the timings unfair. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Web Performance Diagnostics Toolkit. Task: help me plan this extension: read real resource timings from the Performance API. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#run-bench').click();"
+}

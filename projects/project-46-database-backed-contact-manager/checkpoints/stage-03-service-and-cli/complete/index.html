@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database-Backed Contact Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Contacts</h1>
+    <p class="small muted">Add, list, find and remove contacts stored in contacts.json. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='add "Dana Lee" DANA@example.com "+1 555 0142"'>add "Dana Lee" DANA@example.com "+1 555 0142"</button>
+      <button type="button" data-run='list'>list</button>
+      <button type="button" data-run='find ben'>find ben</button>
+      <button type="button" data-run='add "Ada Again" ada@example.com'>add "Ada Again" ada@example.com</button>
+      <button type="button" data-run='remove 2'>remove 2</button>
+      <button type="button" data-run='help'>help</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="contacts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

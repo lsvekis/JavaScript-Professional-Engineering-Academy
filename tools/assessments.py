@@ -21,7 +21,7 @@ diag = [
 bands = [
  {"id": "foundations", "title": "Running code, output and errors", "threshold": 0.67, "recommend": "Start with Module 1, Lesson 1. It builds the habits every later lesson relies on: running code, reading output and reading errors.", "url": "lessons/lesson-001-what-is-javascript/", "cta": "Start Lesson 1"},
  {"id": "core", "title": "Variables, types and functions", "threshold": 0.67, "recommend": "You know the basics. Continue with Module 2 (variables, strings, numbers and types), then Modules 3 to 5 on decisions, loops and functions, and build the Tip Calculator.", "url": "lessons/lesson-006-variables-with-let-and-const/", "cta": "Go to Lesson 6"},
- {"id": "intermediate", "title": "Arrays, objects and closures", "threshold": 0.67, "recommend": "Your foundations are solid. Build the Shopping Cart project, which uses arrays, objects and state; Level 2 lessons are planned and listed on the roadmap.", "url": "projects/project-09-shopping-cart-price-calculator/", "cta": "Open the Shopping Cart project"},
+ {"id": "intermediate", "title": "Arrays, objects and closures", "threshold": 0.67, "recommend": "Your foundations are solid. Build the Shopping Cart project, which uses arrays, objects and state; then continue with Level 2 on the roadmap.", "url": "projects/project-09-shopping-cart-price-calculator/", "cta": "Open the Shopping Cart project"},
  {"id": "web", "title": "DOM, events and asynchronous code", "threshold": 0.67, "recommend": "You are ready for interactive web applications. Build the later Shopping Cart stages (DOM, events, state, persistence, testing) and use the Playground's browser page mode.", "url": "projects/project-09-shopping-cart-price-calculator/#studio", "cta": "Open the Project Studio"},
 ]
 m1 = [

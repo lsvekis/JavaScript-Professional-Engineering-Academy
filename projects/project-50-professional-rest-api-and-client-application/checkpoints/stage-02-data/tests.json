@@ -1,0 +1,90 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The sign-in menu lists the practice users",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#user option').length === 4 && document.querySelector('#user').value === 'token-ada'",
+      "expectText": "4 options, Ada selected"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "compose runs middleware in order",
+      "kind": "value",
+      "expr": "(() => { const ctx = { trail: [] }; const r = compose([(c, next) => { c.trail.push('a'); const res = next(); c.trail.push('a2'); return res; }, (c) => { c.trail.push('b'); return reply(200, 'ok'); }])(ctx); return [r.status, ctx.trail, compose([])({}).status]; })()",
+      "expect": [
+        200,
+        [
+          "a",
+          "b",
+          "a2"
+        ],
+        404
+      ]
+    },
+    {
+      "name": "authenticate",
+      "kind": "value",
+      "expr": "(() => { const ok = { req: { headers: { authorization: 'Bearer token-cy' } } }; const r1 = authenticate(ok, () => 'next'); const r2 = authenticate({ req: { headers: {} } }, () => 'next'); const r3 = authenticate({ req: { headers: { authorization: 'Bearer nope' } } }, () => 'next'); return [r1, ok.user.name, r2.status, r2.headers['WWW-Authenticate'], r3.body.error]; })()",
+      "expect": [
+        "next",
+        "Cy Moreau",
+        401,
+        "Bearer",
+        "Sign in with a valid token."
+      ]
+    },
+    {
+      "name": "requireRole",
+      "kind": "value",
+      "expr": "[requireRole('editor')({ user: { role: 'admin' } }, () => 'next'), requireRole('admin')({ user: { role: 'editor' } }, () => 'next').body.error]",
+      "expect": [
+        "next",
+        "Your role (editor) cannot do this."
+      ]
+    },
+    {
+      "name": "Validating projects",
+      "kind": "value",
+      "expr": "[validateProject({ name: ' Docs site ' }), validateProject({ name: 'Go', status: 'later' }).errors, validateProject({ status: 'done' }, { partial: true }), validateProject(null).ok]",
+      "expect": [
+        {
+          "ok": true,
+          "value": {
+            "name": "Docs site",
+            "status": "active"
+          }
+        },
+        {
+          "name": "Name must be 3–80 characters.",
+          "status": "Status must be active, paused or done."
+        },
+        {
+          "ok": true,
+          "value": {
+            "status": "done"
+          }
+        },
+        false
+      ]
+    },
+    {
+      "name": "The project store",
+      "kind": "value",
+      "expr": "(() => { const s = createProjectStore(SEED); const p = s.create({ name: 'Docs', status: 'done', owner: 'Ben Ito' }); s.update(1, { status: 'done' }); return [p.id, s.list({ status: 'done' }).map((x) => x.id), s.remove(2), s.remove(2), s.update(9, {}), SEED[0].status]; })()",
+      "expect": [
+        3,
+        [
+          1,
+          3
+        ],
+        true,
+        false,
+        null,
+        "active"
+      ]
+    }
+  ]
+}

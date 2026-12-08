@@ -1,12 +1,12 @@
 function planNext(ideas, capacityWeeks) {
   const rice = (i) => (i.reach * i.impact * i.confidence) / i.effort;
-  const planned = [], deferred = [];
+  const scheduled = [], deferred = [];
   let weeks = 0;
   for (const i of [...ideas].sort((a, b) => rice(b) - rice(a))) {
-    if (weeks + i.effort <= capacityWeeks) { planned.push(i.name); weeks += i.effort; }
+    if (weeks + i.effort <= capacityWeeks) { scheduled.push(i.name); weeks += i.effort; }
     else deferred.push(i.name);
   }
-  return { planned, deferred, weeks };
+  return { scheduled, deferred, weeks };
 }
 const ideas = [
   { name: "Waiting list", reach: 300, impact: 2, confidence: 0.8, effort: 3 },

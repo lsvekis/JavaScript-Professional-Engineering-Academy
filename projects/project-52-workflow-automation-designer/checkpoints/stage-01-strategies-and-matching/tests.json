@@ -1,0 +1,68 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Rules and tickets are listed",
+      "kind": "check",
+      "code": "const items = [...document.querySelectorAll('#rules li')]; const row = document.querySelector('#tickets tr[data-id=\"T-104\"]'); return items.length === 4 && items[2].querySelector('.rule-text').textContent === 'Outages go on-call: When subject contains \"down\" → set priority urgent, assign On-call (then stop)' && document.querySelectorAll('#tickets tr').length === 5 && row.cells[3].textContent === '—'",
+      "expectText": "4 rules, 5 tickets"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Operator strategies",
+      "kind": "value",
+      "expr": "(() => { const o = makeOperators(); return [o.equals('High', 'high'), o.notEquals('a', 'A'), o.contains('Refund request', 'REFUND'), o.gt(120, '100'), o.lt('45', '10'), o.equals('', '')]; })()",
+      "expect": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "Action strategies never change the original",
+      "kind": "value",
+      "expr": "(() => { const a = makeActions(); const t = TICKETS[0]; const r = a.tag(a.tag(a.assign(t, 'Billing'), 'money'), 'money'); return [r.assignee, r.tags, t.tags, t.assignee, a.priority(t, 'low').priority]; })()",
+      "expect": [
+        "Billing",
+        [
+          "money"
+        ],
+        [],
+        "",
+        "low"
+      ]
+    },
+    {
+      "name": "Matching all and any",
+      "kind": "value",
+      "expr": "[TICKETS.filter((t) => matches(DEFAULT_RULES[0], t)).map((t) => t.id), TICKETS.filter((t) => matches(DEFAULT_RULES[1], t)).map((t) => t.id), matches({ match: 'all', conditions: [{ field: 'channel', op: 'equals', value: 'chat' }, { field: 'amount', op: 'gt', value: '10' }] }, TICKETS[4])]",
+      "expect": [
+        [
+          "T-101",
+          "T-103",
+          "T-105"
+        ],
+        [
+          "T-101",
+          "T-103"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "Applying and describing",
+      "kind": "value",
+      "expr": "[applyActions(TICKETS[3], DEFAULT_RULES[2].actions).assignee, describeRule(DEFAULT_RULES[0]), describeRule(DEFAULT_RULES[2])]",
+      "expect": [
+        "On-call",
+        "When subject contains \"refund\" or subject contains \"invoice\" → assign Billing, tag money",
+        "When subject contains \"down\" → set priority urgent, assign On-call (then stop)"
+      ]
+    }
+  ]
+}

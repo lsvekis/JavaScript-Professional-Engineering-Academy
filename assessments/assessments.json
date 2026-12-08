@@ -265,7 +265,7 @@
     "id": "intermediate",
     "title": "Arrays, objects and closures",
     "threshold": 0.67,
-    "recommend": "Your foundations are solid. Build the Shopping Cart project, which uses arrays, objects and state; Level 2 lessons are planned and listed on the roadmap.",
+    "recommend": "Your foundations are solid. Build the Shopping Cart project, which uses arrays, objects and state; then continue with Level 2 on the roadmap.",
     "url": "projects/project-09-shopping-cart-price-calculator/",
     "cta": "Open the Shopping Cart project"
    },
@@ -6186,7 +6186,7 @@
     "Write `roadmap(ideas, weeks)` where ideas are `{ name, reach, impact, confidence, effort }`.",
     "Throw `Error(\"<name>: effort must be greater than 0\")` for any idea with effort <= 0.",
     "Rank by RICE = reach × impact × confidence ÷ effort (highest first) and take ideas while their total effort fits in `weeks`, skipping ones that do not fit.",
-    "Return lines `\"<score rounded> <name>\"` for planned ideas, then `\"later: <names joined ', ' or 'none'>\"`.",
+    "Return lines `\"<score rounded> <name>\"` for scheduled ideas, then `\"later: <names joined ', ' or 'none'>\"`.",
     "Press **Run Code and Tests**."
    ],
    "starter": "// write roadmap here\n\nconsole.log(roadmap([\n  { name: \"Waiting list\", reach: 300, impact: 2, confidence: 0.8, effort: 3 },\n  { name: \"Payments\", reach: 500, impact: 3, confidence: 0.5, effort: 8 },\n  { name: \"Dark mode\", reach: 400, impact: 0.5, confidence: 1, effort: 1 }\n], 5).join(\"\\n\"));\n",

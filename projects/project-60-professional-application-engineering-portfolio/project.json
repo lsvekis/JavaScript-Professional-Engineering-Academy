@@ -1,0 +1,217 @@
+{
+  "id": "project-60",
+  "title": "Professional Application Engineering Portfolio",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "The academy's final project: a portfolio builder for the applications you made in this course. Each entry shows a readiness score and what evidence is missing (code link, tests, accessibility check), a skills matrix shows what your portfolio proves and where the gaps are, and the portfolio is written out as a Markdown README and case studies you can publish.",
+  "problem": "A portfolio is judged on evidence: working code, tests, accessibility, a clear explanation of the problem and what you learned. Collecting that by hand is easy to get wrong. This project treats the portfolio as data with rules (validation, a readiness score, a skills matrix) and generates the published text from it, so the README always matches the evidence.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "Entries are validated: title, a 40–280 character summary, known skills, an https:// code link (optional), whole-number tests and one entry per project.",
+    "Readiness gives 20 points each for a full summary, a code link, 10+ tests, an accessibility check and 2+ skills, and lists what is missing.",
+    "A skills matrix lists every skill with the projects that show it, and the gaps.",
+    "Entries sort by readiness, level or title.",
+    "The portfolio is written as a Markdown README, and each entry as a case study.",
+    "Portfolios export to JSON and import with validation; the portfolio is saved."
+  ],
+  "userStories": [
+    "As a graduate, I want to know which entries still need work before I share them.",
+    "As a graduate, I want a README generated from my entries.",
+    "As a reviewer, I want to see which skills each project demonstrates."
+  ],
+  "acceptance": [
+    "The summary reads '5 entries · 2 ready · average readiness 88% · levels 3, 4, 5, 6 · gaps: Performance'.",
+    "Weather Data Dashboard shows 80% and 'Add at least 10 tests.'",
+    "The matrix row for Testing lists projects 50, 54 and 59.",
+    "Adding an entry with a 10-character summary shows 'Summary must be 40–280 characters.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Cards, matrix, summary, previews, form, import/export."
+      },
+      {
+        "name": "Portfolio rules",
+        "file": "portfolio.js",
+        "role": "Validation, readiness, matrix, sorting, writing, import/export. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders and forwards events. Your work."
+      }
+    ],
+    "flow": "entries → readiness + skillsMatrix + portfolioSummary → cards, matrix, summary · Add → validateEntry → save · Write → toMarkdown / caseStudy · Export ↔ importPortfolio"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "entries-and-readiness",
+      "title": "Entries and readiness",
+      "lessons": [
+        "lesson-146",
+        "lesson-127"
+      ],
+      "goal": "Validate portfolio entries and score how ready each one is to share.",
+      "concepts": [
+        "validation as acceptance criteria",
+        "scores that explain themselves",
+        "evidence over claims"
+      ],
+      "steps": [
+        "Read SKILLS and ENTRIES.",
+        "Implement validateEntry and readiness.",
+        "Implement renderEntries, renderSkillChoices and bindForm.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "portfolio.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-entries-and-readiness",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "skills-and-summary",
+      "title": "Skills matrix and summary",
+      "lessons": [
+        "lesson-148",
+        "lesson-128"
+      ],
+      "goal": "Show which skills the portfolio proves, where the gaps are, and sort the entries.",
+      "concepts": [
+        "matrices from lists",
+        "derived summaries",
+        "comparator chains"
+      ],
+      "steps": [
+        "Implement skillsMatrix, sortEntries and portfolioSummary.",
+        "Implement renderMatrix, renderSummary and bindSort.",
+        "Add an entry that fills a gap.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "portfolio.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-skills-and-summary",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "publish",
+      "title": "Write and publish",
+      "lessons": [
+        "lesson-149",
+        "lesson-150"
+      ],
+      "goal": "Generate the README and case studies from the data, and move the portfolio as JSON.",
+      "concepts": [
+        "generated documentation",
+        "telling the story of a project",
+        "import with validation"
+      ],
+      "steps": [
+        "Implement toMarkdown, caseStudy, exportPortfolio and importPortfolio.",
+        "Implement renderWriting, bindWriting, save and loadEntries.",
+        "Read your README and a case study, then export them.",
+        "Run all the tests. Congratulations: this is the academy's final project."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "portfolio.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-publish",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "portfolio.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "portfolio.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "portfolio.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/portfolio.test.js"
+  },
+  "sampleData": [
+    "sample-data/portfolio.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Every entry scores 100.",
+      "fix": "readiness must check each piece of evidence separately and say what is missing."
+    },
+    {
+      "problem": "The README does not match the cards.",
+      "fix": "Generate both from the same entries and the same sort order."
+    },
+    {
+      "problem": "An import adds the same project twice.",
+      "fix": "Validate each entry against the ones already kept."
+    }
+  ],
+  "extensions": [
+    "Add screenshots (as links) to each entry and the README.",
+    "Export the case studies as a single HTML page.",
+    "Add your own projects from outside the academy."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Professional Application Engineering Portfolio. Task: review my case study text for clarity and evidence. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Professional Application Engineering Portfolio passes the visible tests. Task: check readiness and validateEntry against the acceptance criteria. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Professional Application Engineering Portfolio. Task: help me plan this extension: add a 'live demo link' field and include it in readiness and the README. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-case=e5]').click();"
+}

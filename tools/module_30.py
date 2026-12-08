@@ -935,7 +935,7 @@ L149 = {
   Q("q-149-3", "Concept", "What does publishing code with no licence mean?", ["Public domain", "All rights reserved: others may not legally reuse it", "MIT by default", "GPL by default"], 1, ["No.", "Correct.", "No.", "No."]),
   Q("q-149-4", "Identify the bug", "The demo works locally but loads no scripts on GitHub Pages. Likely?", ["Slow host", "Absolute /paths that ignore the /project/ base path", "Too many files", "Missing README"], 1, ["No.", "Correct.", "No.", "No."]),
   Q("q-149-5", "Concept", "You committed an API key last month and removed it today. Is it safe?", ["Yes", "No: it is still in Git history; rotate the key", "Only if private", "If you force-push"], 1, ["No.", "Correct.", "Still risky.", "Still copied elsewhere."]),
-  Q("q-149-6", "Compare two solutions", "Hide known limitations, or list them honestly in the README?", ["Hide them", "List them with planned fixes", "Delete the features", "Ignore"], 1, ["Reviewers notice.", "Correct.", "No.", "No."])
+  Q("q-149-6", "Compare two solutions", "Hide known limitations, or list them honestly in the README?", ["Hide them", "List them with the fixes you intend to make", "Delete the features", "Ignore"], 1, ["Reviewers notice.", "Correct.", "No.", "No."])
  ],
  "summary": ["Write a README with purpose, demo, screenshot, setup, architecture and testing.", "Choose a licence and record decisions and limitations.", "Scan for secrets; publish only example config.", "Deploy a live demo with correct base paths."],
  "relatedProject": "project-60", "next": "lesson-150",
@@ -981,7 +981,7 @@ L150 = {
   "Prioritise the roadmap with a simple model such as **RICE** (Reach × Impact × Confidence ÷ Effort), and keep the application maintainable as it grows."
  ],
  "definitions": [
-  {"term": "Demo script", "definition": "A planned, timed sequence for presenting an application."},
+  {"term": "Demo script", "definition": "A prepared, timed sequence for presenting an application."},
   {"term": "Trade-off", "definition": "A choice that gains one quality at the cost of another."},
   {"term": "STAR story", "definition": "A structured account: Situation, Task, Action, Result."},
   {"term": "Roadmap", "definition": "A prioritised plan of future work."},
@@ -1000,7 +1000,7 @@ L150 = {
     ];
     const limit = 300;
     let total = plan.reduce((s, p) => s + p.seconds, 0);
-    console.log("planned:", total, "s");
+    console.log("total:", total, "s");
     const cut = [];
     for (const p of [...plan].sort((a, b) => b.priority - a.priority)) {
       if (total <= limit) break;
@@ -1008,7 +1008,7 @@ L150 = {
     }
     console.log("cut:", cut.join(", ") || "nothing");
     console.log("final:", total, "s");
-   """, ["planned: 385 s", "cut: Admin timetable editor", "final: 295 s"], ["Showing every screen and running out of time before the interesting part."], "Lower the limit to 240 s and see what else goes.", ["demo planning", "time boxing"], "presentation", "portfolio demo", difficulty="beginner"),
+   """, ["total: 385 s", "cut: Admin timetable editor", "final: 295 s"], ["Showing every screen and running out of time before the interesting part."], "Lower the limit to 240 s and see what else goes.", ["demo planning", "time boxing"], "presentation", "portfolio demo", difficulty="beginner"),
   EX("star", "Structuring a problem-solving story", "Check a STAR story has all four parts and a measurable result.", """
     const story = {
       situation: "Members reported double bookings when the studio Wi-Fi was slow.",
@@ -1064,7 +1064,7 @@ L150 = {
    "starter": """
     // planNext(ideas, capacityWeeks): rank by RICE (reach * impact * confidence / effort, highest first),
     // then take ideas in that order while their total effort (weeks) fits; skip ones that do not fit and keep going.
-    // Return { planned: [names], deferred: [names], weeks: <used> }.
+    // Return { scheduled: [names], deferred: [names], weeks: <used> }.
     const ideas = [
       { name: "Waiting list", reach: 300, impact: 2, confidence: 0.8, effort: 3 },
       { name: "Payments", reach: 500, impact: 3, confidence: 0.5, effort: 8 },
@@ -1074,18 +1074,18 @@ L150 = {
     console.log(planNext(ideas, 6));
    """,
    "instructions": ["Write `planNext(ideas, capacityWeeks)`.", "Press **Run Tests**."],
-   "sampleInput": "four ideas, 6 weeks", "expectedOutput": "{planned: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}",
-   "hints": ["Sort a copy by RICE descending.", "Keep a running total of effort.", "Push to planned if it fits, otherwise to deferred."],
+   "sampleInput": "four ideas, 6 weeks", "expectedOutput": "{scheduled: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}",
+   "hints": ["Sort a copy by RICE descending.", "Keep a running total of effort.", "Push to scheduled if it fits, otherwise to deferred."],
    "solution": """
     function planNext(ideas, capacityWeeks) {
       const rice = (i) => (i.reach * i.impact * i.confidence) / i.effort;
-      const planned = [], deferred = [];
+      const scheduled = [], deferred = [];
       let weeks = 0;
       for (const i of [...ideas].sort((a, b) => rice(b) - rice(a))) {
-        if (weeks + i.effort <= capacityWeeks) { planned.push(i.name); weeks += i.effort; }
+        if (weeks + i.effort <= capacityWeeks) { scheduled.push(i.name); weeks += i.effort; }
         else deferred.push(i.name);
       }
-      return { planned, deferred, weeks };
+      return { scheduled, deferred, weeks };
     }
     const ideas = [
       { name: "Waiting list", reach: 300, impact: 2, confidence: 0.8, effort: 3 },
@@ -1095,8 +1095,8 @@ L150 = {
     ];
     console.log(planNext(ideas, 6));
    """,
-   "tests": [{"name": "Plans the release", "kind": "output", "expect": ["{planned: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}"]},
-             {"name": "Skips and continues", "kind": "value", "expr": "planNext([{ name: \"Big\", reach: 100, impact: 3, confidence: 1, effort: 5 }, { name: \"Small\", reach: 10, impact: 1, confidence: 1, effort: 1 }], 2).planned.join()", "expect": "Small"}]},
+   "tests": [{"name": "Plans the release", "kind": "output", "expect": ["{scheduled: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}"]},
+             {"name": "Skips and continues", "kind": "value", "expr": "planNext([{ name: \"Big\", reach: 100, impact: 3, confidence: 1, effort: 5 }, { name: \"Small\", reach: 10, impact: 1, confidence: 1, effort: 1 }], 2).scheduled.join()", "expect": "Small"}]},
   {"type": "C", "slug": "portfolio-page", "title": "A portfolio summary generator", "objective": "Produce the summary card for a finished project from its data, with checks a reviewer would make.",
    "starter": """
     // portfolioCard(p) where p = { name, tagline, demoUrl, repoUrl, stack: [], metrics: { tests, a11y, bundleKB }, stories: [{ title, result }] }

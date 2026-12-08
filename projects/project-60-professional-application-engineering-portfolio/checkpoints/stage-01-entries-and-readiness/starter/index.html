@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professional Application Engineering Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>My Engineering Portfolio</h1>
+    <p id="summary" role="status"></p>
+    <div class="row"><div class="field"><label for="sort">Sort by</label><select id="sort"><option value="readiness">Readiness</option><option value="level">Level</option><option value="title">Title</option></select></div></div>
+    <div id="entries" class="cards"></div>
+    <h2>Skills matrix</h2>
+    <table class="data"><thead><tr><th scope="col">Skill</th><th scope="col">Projects</th><th scope="col">Count</th></tr></thead><tbody id="matrix"></tbody></table>
+    <h2>Case study</h2>
+    <textarea id="case-study" rows="9" readonly aria-label="Case study"></textarea>
+    <h2>README</h2>
+    <textarea id="readme" rows="10" readonly aria-label="Portfolio README in Markdown"></textarea>
+    <form id="entry-form" novalidate aria-describedby="entry-errors">
+      <fieldset><legend>Add an entry</legend>
+        <div class="row">
+          <div class="field" style="flex:1"><label for="f-title">Title</label><input id="f-title" autocomplete="off"></div>
+          <div class="field"><label for="f-project">Project number</label><input id="f-project" type="number" min="1" max="60"></div>
+          <div class="field"><label for="f-level">Level</label><select id="f-level"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></div>
+        </div>
+        <fieldset id="f-skills"><legend>Skills shown</legend></fieldset>
+        <div class="field"><label for="f-summary">Summary (40–280 characters)</label><textarea id="f-summary" rows="2"></textarea></div>
+        <div class="row">
+          <div class="field" style="flex:1"><label for="f-repo">Code link (https://)</label><input id="f-repo" type="url" autocomplete="off"></div>
+          <div class="field"><label for="f-tests">Tests</label><input id="f-tests" type="number" min="0" value="0"></div>
+          <label class="check"><input type="checkbox" id="f-a11y"> Accessibility checked</label>
+        </div>
+        <button type="submit">Add entry</button>
+      </fieldset>
+      <ul id="entry-errors" class="error" aria-live="polite"></ul>
+    </form>
+    <h2>Import and export</h2>
+    <label for="io">Portfolio as JSON</label>
+    <textarea id="io" rows="5"></textarea>
+    <p class="row"><button type="button" id="export">Export</button><button type="button" id="import">Import</button></p>
+    <p id="io-status" role="status"></p>
+  </main>
+  <script src="portfolio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

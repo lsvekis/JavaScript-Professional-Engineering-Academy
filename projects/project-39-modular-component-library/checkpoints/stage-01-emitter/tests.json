@@ -1,0 +1,28 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The switch reports its state",
+      "kind": "check",
+      "code": "const s = document.querySelector('[role=switch]'); s.click(); return s.getAttribute('aria-checked') === 'true' && document.querySelector('#log').lastElementChild.textContent === 'Dark mode on'",
+      "expectText": "aria-checked true; log 'Dark mode on'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "on, emit and unsubscribe",
+      "kind": "value",
+      "expr": "(() => { const e = new Emitter(); const seen = []; const off = e.on('x', (d) => seen.push(d)); e.on('x', (d) => seen.push(d * 10)); const n = e.emit('x', 1); off(); e.emit('x', 2); return [n, seen, e.emit('nothing')]; })()",
+      "expect": [
+        2,
+        [
+          1,
+          10,
+          20
+        ],
+        0
+      ]
+    }
+  ]
+}

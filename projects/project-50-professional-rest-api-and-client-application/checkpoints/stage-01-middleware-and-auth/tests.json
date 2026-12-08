@@ -1,0 +1,49 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The sign-in menu lists the practice users",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#user option').length === 4 && document.querySelector('#user').value === 'token-ada'",
+      "expectText": "4 options, Ada selected"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "compose runs middleware in order",
+      "kind": "value",
+      "expr": "(() => { const ctx = { trail: [] }; const r = compose([(c, next) => { c.trail.push('a'); const res = next(); c.trail.push('a2'); return res; }, (c) => { c.trail.push('b'); return reply(200, 'ok'); }])(ctx); return [r.status, ctx.trail, compose([])({}).status]; })()",
+      "expect": [
+        200,
+        [
+          "a",
+          "b",
+          "a2"
+        ],
+        404
+      ]
+    },
+    {
+      "name": "authenticate",
+      "kind": "value",
+      "expr": "(() => { const ok = { req: { headers: { authorization: 'Bearer token-cy' } } }; const r1 = authenticate(ok, () => 'next'); const r2 = authenticate({ req: { headers: {} } }, () => 'next'); const r3 = authenticate({ req: { headers: { authorization: 'Bearer nope' } } }, () => 'next'); return [r1, ok.user.name, r2.status, r2.headers['WWW-Authenticate'], r3.body.error]; })()",
+      "expect": [
+        "next",
+        "Cy Moreau",
+        401,
+        "Bearer",
+        "Sign in with a valid token."
+      ]
+    },
+    {
+      "name": "requireRole",
+      "kind": "value",
+      "expr": "[requireRole('editor')({ user: { role: 'admin' } }, () => 'next'), requireRole('admin')({ user: { role: 'editor' } }, () => 'next').body.error]",
+      "expect": [
+        "next",
+        "Your role (editor) cannot do this."
+      ]
+    }
+  ]
+}

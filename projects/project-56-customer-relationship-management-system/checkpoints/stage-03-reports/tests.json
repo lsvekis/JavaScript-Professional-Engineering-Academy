@@ -1,0 +1,176 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Contacts and validation",
+      "kind": "check",
+      "code": "const rows = document.querySelectorAll('#contacts tr'); document.querySelector('#c-name').value = 'Mira C'; document.querySelector('#c-email').value = 'mira@example.com'; document.querySelector('#contact-form').requestSubmit(); const err = document.querySelector('#contact-errors').textContent; document.querySelector('#c-name').value = 'Lee Park'; document.querySelector('#c-company').value = 'Park Florists'; document.querySelector('#c-email').value = 'lee@example.com'; document.querySelector('#contact-form').requestSubmit(); return rows.length === 4 && rows[0].cells[3].textContent === '2' && err === 'That email is already a contact.' && document.querySelectorAll('#contacts tr').length === 5 && document.querySelectorAll('#deal-contact option').length === 5",
+      "expectText": "duplicate refused, then 5 contacts"
+    },
+    {
+      "name": "The pipeline board",
+      "kind": "check",
+      "code": "const col = (s) => document.querySelector('.column[data-stage=' + s + ']'); const options = [...document.querySelectorAll('[data-deal=d3] option')].map((o) => o.value).join(); return col('proposal').querySelector('h2').textContent === 'Proposal (1) · $12,000' && col('lead').querySelectorAll('.deal').length === 2 && options === ',qualified,lost' && !col('won').querySelector('select')",
+      "expectText": "'Proposal (1) · $12,000'; lead can go to qualified or lost"
+    },
+    {
+      "name": "Moving and adding deals",
+      "kind": "check",
+      "code": "const s = document.querySelector('[data-deal=d3]'); s.value = 'qualified'; s.dispatchEvent(new Event('change', { bubbles: true })); document.querySelector('#deal-form').requestSubmit(); const err = document.querySelector('#deal-error').textContent; document.querySelector('#deal-contact').value = 'c4'; document.querySelector('#deal-title').value = 'Repairs'; document.querySelector('#deal-value').value = '900'; document.querySelector('#deal-form').requestSubmit(); return document.querySelector('.column[data-stage=qualified] h2').textContent === 'Qualified (2) · $12,500' && err === 'Give the deal a title.' && document.querySelector('.column[data-stage=lead] h2').textContent === 'Lead (2) · $3,300'",
+      "expectText": "Booking system qualified; Repairs added"
+    },
+    {
+      "name": "Forecast and follow-ups",
+      "kind": "check",
+      "code": "const dd = [...document.querySelectorAll('#forecast dd')].map((d) => d.textContent).join('|'); const items = [...document.querySelectorAll('#followups li')].map((li) => li.querySelector('span').textContent.trim()); return dd === '$27,800|$11,280|$6,000' && items.join('|') === 'Support plan · Northwind Studio · 48 days|Online ordering · Blue Harbor Cafe · 26 days'",
+      "expectText": "'$27,800|$11,280|$6,000' after the moves"
+    },
+    {
+      "name": "Logging a call and changing today",
+      "kind": "check",
+      "code": "document.querySelector('[data-log=d5]').click(); const left = document.querySelectorAll('#followups [data-log]').length; const today = document.querySelector('#today'); today.value = '2026-05-01'; today.dispatchEvent(new Event('change')); const none = document.querySelector('#followups').textContent; today.value = '2026-06-15'; today.dispatchEvent(new Event('change')); const search = document.querySelector('#search'); search.value = 'atlas'; search.dispatchEvent(new Event('input')); const shown = [...document.querySelectorAll('.deal')].filter((d) => !d.hidden).length; search.value = ''; search.dispatchEvent(new Event('input')); return left === 1 && none === 'Everyone is up to date.' && shown === 2 && JSON.parse(localStorage.getItem('jspa-crm')).deals.find((d) => d.id === 'd5').lastContact === '2026-06-15'",
+      "expectText": "one follow-up left; search finds Atlas Bikes' deals"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Repositories return copies and assign ids",
+      "kind": "value",
+      "expr": "(() => { const r = createRepository(CONTACTS, 'c'); const a = r.get('c1'); a.name = 'Changed'; const added = r.add({ name: 'Lee Park', email: 'lee@example.com' }); const u = r.update('c2', { company: 'Harbor Cafe' }); let err = ''; try { r.update('c99', {}); } catch (e) { err = e.message; } return [r.get('c1').name, added.id, u.company, u.name, r.remove('c3'), r.remove('c3'), r.all().length, err, CONTACTS.length]; })()",
+      "expect": [
+        "Mira Chen",
+        "c5",
+        "Harbor Cafe",
+        "Tom Alvarez",
+        true,
+        false,
+        4,
+        "No record c99.",
+        4
+      ]
+    },
+    {
+      "name": "Contact validation",
+      "kind": "value",
+      "expr": "[validateContact({ name: '', email: 'nope' }, CONTACTS), validateContact({ name: 'Mira', email: 'MIRA@example.com' }, CONTACTS), validateContact({ name: 'Lee', email: 'lee@example.com' }, CONTACTS)]",
+      "expect": [
+        [
+          "Name is required.",
+          "Enter a valid email like name@example.com."
+        ],
+        [
+          "That email is already a contact."
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Allowed moves",
+      "kind": "value",
+      "expr": "[canMove('lead', 'qualified'), canMove('lead', 'won'), canMove('proposal', 'qualified'), canMove('won', 'lost'), canMove('nope', 'lead')]",
+      "expect": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "The CRM service",
+      "kind": "value",
+      "expr": "(() => { let today = '2026-06-15'; const crm = createCrm({ contacts: createRepository(CONTACTS, 'c'), deals: createRepository(DEALS, 'd'), clock: () => today }); const msg = (f) => { try { f(); return 'ok'; } catch (e) { return e.message; } }; const moved = crm.moveDeal('d3', 'qualified'); today = '2026-06-16'; const added = crm.addDeal({ contactId: 'c4', title: ' Repairs ', value: '900' }); const p = crm.pipeline(); return [moved.history, moved.lastContact, added, msg(() => crm.moveDeal('d3', 'won')), msg(() => crm.addDeal({ contactId: 'zz', title: 'x', value: 1 })), msg(() => crm.addDeal({ contactId: 'c1', title: ' ', value: 1 })), msg(() => crm.addDeal({ contactId: 'c1', title: 'x', value: 0 })), Object.values(p).map((x) => x.length), p.qualified[0].contact.name]; })()",
+      "expect": [
+        [
+          {
+            "from": "lead",
+            "to": "qualified",
+            "on": "2026-06-15"
+          }
+        ],
+        "2026-06-15",
+        {
+          "contactId": "c4",
+          "title": "Repairs",
+          "value": 900,
+          "stage": "lead",
+          "lastContact": "2026-06-16",
+          "history": [],
+          "id": "d7"
+        },
+        "Cannot move a deal from qualified to won.",
+        "Choose a contact.",
+        "Give the deal a title.",
+        "Value must be more than 0.",
+        [
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "Tom Alvarez"
+      ]
+    },
+    {
+      "name": "Forecast",
+      "kind": "value",
+      "expr": "[forecast(DEALS), forecast([])]",
+      "expect": [
+        {
+          "open": 26900,
+          "weighted": 9590,
+          "won": 6000
+        },
+        {
+          "open": 0,
+          "weighted": 0,
+          "won": 0
+        }
+      ]
+    },
+    {
+      "name": "Follow-ups depend on the date",
+      "kind": "value",
+      "expr": "[followUps(DEALS, '2026-06-15'), followUps(DEALS, '2026-05-01').length, daysBetween('2026-02-27', '2026-03-01')]",
+      "expect": [
+        [
+          {
+            "id": "d5",
+            "title": "Support plan",
+            "daysSince": 48
+          },
+          {
+            "id": "d2",
+            "title": "Online ordering",
+            "daysSince": 26
+          },
+          {
+            "id": "d3",
+            "title": "Booking system",
+            "daysSince": 14
+          }
+        ],
+        0,
+        2
+      ]
+    },
+    {
+      "name": "Search",
+      "kind": "value",
+      "expr": "[searchDeals(DEALS, CONTACTS, 'northwind'), searchDeals(DEALS, CONTACTS, 'PRIYA'), searchDeals(DEALS, CONTACTS, ' ').length, searchDeals(DEALS, CONTACTS, 'zzz')]",
+      "expect": [
+        [
+          "d1",
+          "d5"
+        ],
+        [
+          "d3"
+        ],
+        6,
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The terminal starts with an empty disk",
+      "kind": "check",
+      "code": "return document.querySelector('#files').textContent === '(no files)'",
+      "expectText": "(no files)"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Formatting cents",
+      "kind": "value",
+      "expr": "[formatCents(1250), formatCents(5), formatCents(0), formatCents(-499), formatCents(123456)]",
+      "expect": [
+        "$12.50",
+        "$0.05",
+        "$0.00",
+        "-$4.99",
+        "$1234.56"
+      ]
+    },
+    {
+      "name": "Codes",
+      "kind": "value",
+      "expr": "[priceCode('save10', 6348, '2026-03-10'), priceCode('SAVE10', 6348, '2027-01-05').error, priceCode('FIVEOFF', 1999, '2026-03-10').error, priceCode('FIVEOFF', 2000, '2026-03-10').discount, priceCode('FREESHIP', 100, '2026-03-10').freeShipping, priceCode('BOGUS', 100, '2026-03-10').error, priceCode(undefined, 100, 'x').discount]",
+      "expect": [
+        {
+          "ok": true,
+          "discount": 635,
+          "freeShipping": false
+        },
+        "Code SAVE10 expired on 2026-12-31.",
+        "FIVEOFF needs a subtotal of $20.00.",
+        500,
+        true,
+        "Unknown code: BOGUS",
+        0
+      ]
+    },
+    {
+      "name": "A discount never exceeds the subtotal",
+      "kind": "value",
+      "expr": "priceCode('X', 300, '2026-01-01', { X: { type: 'fixed', value: 500 } }).discount",
+      "expect": 300
+    }
+  ]
+}

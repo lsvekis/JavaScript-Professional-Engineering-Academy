@@ -1,6 +1,6 @@
 // planNext(ideas, capacityWeeks): rank by RICE (reach * impact * confidence / effort, highest first),
 // then take ideas in that order while their total effort (weeks) fits; skip ones that do not fit and keep going.
-// Return { planned: [names], deferred: [names], weeks: <used> }.
+// Return { scheduled: [names], deferred: [names], weeks: <used> }.
 const ideas = [
   { name: "Waiting list", reach: 300, impact: 2, confidence: 0.8, effort: 3 },
   { name: "Payments", reach: 500, impact: 3, confidence: 0.5, effort: 8 },

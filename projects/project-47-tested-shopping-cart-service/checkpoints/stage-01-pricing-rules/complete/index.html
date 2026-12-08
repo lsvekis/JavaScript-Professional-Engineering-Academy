@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tested Shopping Cart Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Cart Service</h1>
+    <p class="small muted">Fill a cart and check out with discount codes. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='products'>products</button>
+      <button type="button" data-run='add 1 2'>add 1 2</button>
+      <button type="button" data-run='add 2 3'>add 2 3</button>
+      <button type="button" data-run='show'>show</button>
+      <button type="button" data-run='checkout --code SAVE10'>checkout --code SAVE10</button>
+      <button type="button" data-run='checkout --code SAVE10 --date 2027-01-05'>checkout --code SAVE10 --date 2027-01-05</button>
+      <button type="button" data-run='add 3 1'>add 3 1</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

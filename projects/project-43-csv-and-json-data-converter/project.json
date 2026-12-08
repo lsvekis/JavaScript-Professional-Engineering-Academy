@@ -1,0 +1,237 @@
+{
+  "id": "project-43",
+  "title": "CSV and JSON Data Converter",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A Node.js converter between CSV and JSON that handles the hard parts of CSV: quoted fields, commas and line breaks inside quotes, doubled quotes, Windows line endings, numbers and booleans, and rows with the wrong number of values.",
+  "problem": "Spreadsheets export CSV, programs want JSON, and the conversion looks trivial until a name contains a comma or a note spans two lines. Splitting on commas breaks real data. This tool parses CSV character by character, infers types carefully and reports exactly which row is wrong.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project: plain CommonJS with no page code. `cli.js` (provided) runs it in Node.js with the real file system: `node cli.js help`. On the website, `app.js` (provided) is a browser terminal that runs the same commands against `memory-fs.js`, an in-memory stand-in for `node:fs/promises`. Passing the file system in (dependency injection) is what makes the tool testable.",
+  "requirements": [
+    "Parse CSV with quoted fields, \"\" for a quote, commas and line breaks inside quotes, and \\r\\n line endings.",
+    "The first row is the header; a row with a different number of values throws 'Row n has x values but the header has y.'",
+    "Write CSV, quoting fields that contain a comma, quote or line break.",
+    "Infer types: empty → null, true/false → booleans, plain decimal numbers → numbers (but not 007 or 1e3), everything else stays text.",
+    "convert <in> <out> [--pretty] picks the direction from the extensions; preview <file.csv> shows the column types.",
+    "Clear errors for missing files, unsupported extensions and JSON that is not an array of objects."
+  ],
+  "userStories": [
+    "As an analyst, I want to turn a spreadsheet export into JSON for a script.",
+    "As a developer, I want to know which row of a CSV is broken.",
+    "As a user, I want codes like 007 kept as text."
+  ],
+  "acceptance": [
+    "convert people.csv people.json prints 'Converted 3 rows: people.csv → people.json'.",
+    "\"Lee, Ana\" stays one field.",
+    "A short row prints 'Row 3 has 2 values but the header has 4.'",
+    "preview people.csv prints 'name: text, age: number, member: boolean, code: text'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Entry point",
+        "file": "cli.js",
+        "role": "Passes node:fs/promises. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "convert.js",
+        "role": "parseCsv, toCsv, inferValue, typeRecords, columnTypes, runCli. Your work."
+      },
+      {
+        "name": "Test stand-in",
+        "file": "memory-fs.js",
+        "role": "Provided."
+      },
+      {
+        "name": "Browser terminal",
+        "file": "index.html + app.js",
+        "role": "Provided."
+      }
+    ],
+    "flow": "convert a.csv b.json → readFile → parseCsv → typeRecords → JSON.stringify → writeFile · convert a.json b.csv → JSON.parse → toCsv → writeFile"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "csv-parser",
+      "title": "A real CSV parser",
+      "lessons": [
+        "lesson-108",
+        "lesson-121"
+      ],
+      "goal": "Parse and write CSV correctly, including quoted fields.",
+      "concepts": [
+        "state machines",
+        "escaping",
+        "line endings"
+      ],
+      "steps": [
+        "Implement parseCsv (start with plain rows, then add quotes).",
+        "Implement toCsv.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-csv-parser",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "types",
+      "title": "Type inference",
+      "lessons": [
+        "lesson-116",
+        "lesson-118"
+      ],
+      "goal": "Turn strings into numbers, booleans and null without damaging codes such as 007.",
+      "concepts": [
+        "regular expressions",
+        "test-first edge cases"
+      ],
+      "steps": [
+        "Implement inferValue, typeRecords and columnTypes.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-types",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "cli",
+      "title": "The command line",
+      "lessons": [
+        "lesson-110",
+        "lesson-108"
+      ],
+      "goal": "Convert files in both directions with clear errors.",
+      "concepts": [
+        "choosing behaviour from file extensions",
+        "writing only after success"
+      ],
+      "steps": [
+        "Implement runCli.",
+        "Convert the sample in the browser terminal.",
+        "Convert a real export with node cli.js.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "convert.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-cli",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "convert.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cli.js",
+      "convert.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "cli.js",
+      "convert.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/convert.test.js"
+  },
+  "sampleData": [
+    "sample-data/people.csv.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Names with commas split into two columns.",
+      "fix": "Do not use text.split(','); track whether you are inside quotes."
+    },
+    {
+      "problem": "Zip codes lose their leading zero.",
+      "fix": "Only treat plain decimals without leading zeros as numbers."
+    },
+    {
+      "problem": "Excel files show one long line.",
+      "fix": "Some tools expect \\r\\n; parseCsv already reads both."
+    }
+  ],
+  "extensions": [
+    "Add --delimiter ';' for European CSV files.",
+    "Stream large files line by line with node:readline.",
+    "Add --select name,age to keep only some columns."
+  ],
+  "prompts": [
+    "Context: I am building the academy's CSV and JSON Data Converter. Task: explain how my parser handles a quote inside a quoted field. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My CSV and JSON Data Converter passes the visible tests. Task: find CSV inputs that would break my parseCsv. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the CSV and JSON Data Converter. Task: help me plan this extension: add a --delimiter option. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-run=\"preview people.csv\"]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node cli.js convert people.csv people.json --pretty`."
+}

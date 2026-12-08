@@ -1,0 +1,67 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Cards show readiness and what is missing",
+      "kind": "check",
+      "code": "const card = document.querySelector('.card[data-id=e2]'); return document.querySelectorAll('.card').length === 5 && card.querySelector('.score').textContent === 'Readiness 80%' && card.querySelector('[role=progressbar]').getAttribute('aria-valuenow') === '80' && card.querySelector('.missing').textContent === 'Add at least 10 tests.' && document.querySelectorAll('#f-skills input').length === 9",
+      "expectText": "5 cards; Weather 80% with 'Add at least 10 tests.'"
+    },
+    {
+      "name": "Adding an entry",
+      "kind": "check",
+      "code": "const form = document.querySelector('#entry-form'); document.querySelector('#f-title').value = 'Developer Toolkit'; document.querySelector('#f-project').value = '58'; document.querySelector('#f-summary').value = 'Too short'; form.requestSubmit(); const errors = [...document.querySelectorAll('#entry-errors li')].map((li) => li.textContent).join('|'); document.querySelector('#f-summary').value = 'A registry of developer tools with pipelines and share codes, built as plugins.'; document.querySelector('#f-skills input[value=Architecture]').checked = true; document.querySelector('#f-skills input[value=Performance]').checked = true; document.querySelector('#f-tests').value = '18'; document.querySelector('#f-a11y').checked = true; form.requestSubmit(); const card = document.querySelector('.card[data-id=e100]'); return errors === 'Summary must be 40–280 characters.|Choose at least one skill.' && card && card.querySelector('.score').textContent === 'Readiness 80%' && card.querySelector('.missing').textContent === 'Add a code link.'",
+      "expectText": "two messages, then a sixth card at 80%"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Validating entries",
+      "kind": "value",
+      "expr": "[validateEntry({ title: '', project: 0, summary: 'short', skills: [], repo: 'http://x', tests: -1 }, ENTRIES), validateEntry({ ...ENTRIES[0], id: 'new', skills: ['DOM', 'Magic'] }, ENTRIES), validateEntry(ENTRIES[0], ENTRIES)]",
+      "expect": [
+        [
+          "Give the entry a title.",
+          "Project must be a number from 1 to 60.",
+          "Summary must be 40–280 characters.",
+          "Choose at least one skill.",
+          "Code link must start with https://.",
+          "Tests must be a whole number of 0 or more."
+        ],
+        [
+          "An entry for project 23 already exists.",
+          "Unknown skill \"Magic\"."
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Readiness",
+      "kind": "value",
+      "expr": "[ENTRIES.map((e) => readiness(e).score), readiness(ENTRIES[1]).missing, readiness({ summary: '', skills: [], tests: 0 })]",
+      "expect": [
+        [
+          100,
+          80,
+          80,
+          80,
+          100
+        ],
+        [
+          "Add at least 10 tests."
+        ],
+        {
+          "score": 0,
+          "missing": [
+            "Write a longer summary.",
+            "Add a code link.",
+            "Add at least 10 tests.",
+            "Run an accessibility check.",
+            "Show at least two skills."
+          ]
+        }
+      ]
+    }
+  ]
+}

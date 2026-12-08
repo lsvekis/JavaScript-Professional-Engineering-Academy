@@ -1,0 +1,218 @@
+{
+  "id": "project-57",
+  "title": "E-Commerce Management Platform",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Run a fictional online shop's back office: watch stock and restock low items, price orders with promotions, shipping and tax, move orders through pending → paid → shipped → delivered (or cancelled and refunded) with stock reserved and returned automatically, and read the sales report.",
+  "problem": "An order is more than a total. Payment must reserve stock (and fail clearly when there is not enough), a refund must put it back, promotions must be applied the same way everywhere, and money must be exact. Working in cents, keeping promotions as strategies and making status changes go through one transition function keeps all of that correct.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "Prices are whole cents; formatting happens only in the view.",
+    "Low stock = stock at or below the reorder level; restocking adds units.",
+    "Promotions are strategies: NONE, SAVE10 (10% off), BULK (15% off lines of 5 or more), SHIPFREE (no shipping).",
+    "Shipping is $5.99 under $50 after discounts; tax is 13% of the discounted subtotal.",
+    "Orders move pending → paid → shipped → delivered; pending can be cancelled; paid and delivered orders can be refunded. Paying reserves stock, refunding a paid order returns it.",
+    "The sales report counts paid, shipped and delivered orders: revenue, orders per status, average order and best seller."
+  ],
+  "userStories": [
+    "As a shop owner, I want to know what to reorder.",
+    "As a shop owner, I want payment to fail when an item is out of stock.",
+    "As a manager, I want revenue and the best seller at a glance."
+  ],
+  "acceptance": [
+    "Inventory flags Camping mug and Plant pot as low stock.",
+    "Order o1001 totals $44.40 (subtotal $33.99, shipping $5.99, tax $4.42).",
+    "Paying o1004 shows 'Only 4 left of Camping mug.'",
+    "The report shows revenue $151.79 from 3 orders and best seller Gel pens (10)."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Inventory, orders, detail, report."
+      },
+      {
+        "name": "Domain",
+        "file": "shop.js",
+        "role": "Inventory, promotions, pricing, transitions, report. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders state and forwards events. Your work."
+      }
+    ],
+    "flow": "Pay → transition(order, 'paid', products) → reserveStock (enough?) → new order + products → save → render inventory, orders, report"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "inventory",
+      "title": "Inventory",
+      "lessons": [
+        "lesson-129",
+        "lesson-135"
+      ],
+      "goal": "Track stock and reserve it all-or-nothing.",
+      "concepts": [
+        "integer money and quantities",
+        "validate before you change",
+        "pure updates"
+      ],
+      "steps": [
+        "Read PRODUCTS and ORDERS (prices in cents).",
+        "Implement lowStock, restock and reserveStock.",
+        "Implement renderInventory and bindInventory.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "shop.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-inventory",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "pricing",
+      "title": "Pricing with promotions",
+      "lessons": [
+        "lesson-132",
+        "lesson-127"
+      ],
+      "goal": "Price orders with promotion strategies, shipping and tax.",
+      "concepts": [
+        "strategy pattern",
+        "rounding in cents",
+        "formatting only in the view"
+      ],
+      "steps": [
+        "Implement makePromos and priceOrder.",
+        "Implement renderOrders, renderDetail and bindOrders.",
+        "Try each promotion on o1001.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "shop.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-pricing",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "order-lifecycle",
+      "title": "Order lifecycle and reports",
+      "lessons": [
+        "lesson-133",
+        "lesson-128"
+      ],
+      "goal": "Move orders through their states and report sales.",
+      "concepts": [
+        "state machines",
+        "side effects in one place",
+        "aggregation"
+      ],
+      "steps": [
+        "Implement transition and salesReport.",
+        "Implement renderActions, bindActions, renderReport, save and loadState.",
+        "Pay, ship and refund orders.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "shop.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-order-lifecycle",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "shop.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "shop.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "shop.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/shop.test.js"
+  },
+  "sampleData": [
+    "sample-data/products.json",
+    "sample-data/orders.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Totals are off by a cent.",
+      "fix": "Keep cents as whole numbers and round each discount and the tax once."
+    },
+    {
+      "problem": "Stock goes negative.",
+      "fix": "Check every item before changing any stock."
+    },
+    {
+      "problem": "An order skips from pending to shipped.",
+      "fix": "Every status change must go through transition, which checks FLOW."
+    }
+  ],
+  "extensions": [
+    "Add a 'buy 2, get 1 free' promotion as a new strategy.",
+    "Record who changed each order and when.",
+    "Export the sales report as CSV."
+  ],
+  "prompts": [
+    "Context: I am building the academy's E-Commerce Management Platform. Task: explain why prices are kept in cents. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My E-Commerce Management Platform passes the visible tests. Task: check transition and reserveStock for ways stock could be lost or duplicated. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the E-Commerce Management Platform. Task: help me plan this extension: add a 'returned' status for delivered orders that puts stock back. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-to=paid]').click();"
+}

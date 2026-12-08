@@ -18,14 +18,14 @@ four ideas, 6 weeks
 ## Expected output
 
 ```text
-{planned: ["Email reminders", "Dark mode", "Waiting list"], deferred: ["Payments"], weeks: 6}
+{scheduled: ["Email reminders", "Dark mode", "Waiting list"], deferred: ["Payments"], weeks: 6}
 ```
 
 ## Hints
 
 1. Sort a copy by RICE descending.
 2. Keep a running total of effort.
-3. Push to planned if it fits, otherwise to deferred.
+3. Push to scheduled if it fits, otherwise to deferred.
 
 ## Files
 

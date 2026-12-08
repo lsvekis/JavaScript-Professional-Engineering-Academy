@@ -1,0 +1,232 @@
+{
+  "id": "project-34",
+  "title": "Multi-Source Information Dashboard",
+  "level": 4,
+  "runtime": "browser+external-api",
+  "version": "1.0.0",
+  "summary": "One screen, four services: weather, stock, team and tasks load in parallel with a timeout each, show loading and error states per widget, and report overall health. An outage switch lets you watch one source fail on its own.",
+  "problem": "Dashboards depend on several services. Each one can be slow or down, and the page must not freeze or go blank when that happens. Every widget needs its own loading state, its own error message and a timeout, and the page should say plainly which sources are up.",
+  "scope": "Level 4 adds asynchronous code, networking, classes and modules, so you write both files. Network calls go to the academy's practice API at https://api.example.com (fictional data, no key). A downloaded copy uses `practice-api.js`, an offline copy of the same data, so it works with no network.",
+  "requirements": [
+    "Four sources: /weather?city=Toronto, /products?inStock=true&sort=price, /users and /todos.",
+    "Turn each source's JSON into a widget with a headline and a detail line.",
+    "Fetch with an AbortController timeout; report 'Timed out after n ms' or 'HTTP <status>'.",
+    "Load all sources with Promise.allSettled; each widget shows Loading…, its data or its own error.",
+    "Show '4 of 4 sources up' or '3 of 4 sources up · down: Tasks', and the time of the last refresh (UTC).",
+    "An outage menu points one source at /status/503 so you can see a failure; Refresh reloads everything."
+  ],
+  "userStories": [
+    "As a team lead, I want one screen with the numbers I check every morning.",
+    "As a user, I want the rest of the dashboard to work when one service is down.",
+    "As a developer, I want to simulate an outage without breaking the real services."
+  ],
+  "acceptance": [
+    "The weather widget shows '4 °C' and 'Toronto, Cloudy'.",
+    "The stock widget shows '5 in stock' and 'Cheapest: Gel pens ($3.25)'.",
+    "Choosing the Tasks outage and refreshing shows 'HTTP 503' on Tasks only and '3 of 4 sources up · down: Tasks'."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Toolbar, health line, widget grid."
+      },
+      {
+        "name": "Data",
+        "file": "practice-api.js",
+        "role": "API_BASE and apiFetch. Provided."
+      },
+      {
+        "name": "Sources",
+        "file": "sources.js",
+        "role": "SOURCES, toWidget, fetchJson with timeout, loadAll, health. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Skeleton, widgets, health, refresh. Your work."
+      }
+    ],
+    "flow": "Refresh → renderSkeleton() → loadAll(withOutage(SOURCES, choice)) → allSettled(fetchJson + toWidget) → renderWidgets + renderHealth"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "widgets",
+      "title": "Shape the widgets",
+      "lessons": [
+        "lesson-082",
+        "lesson-094"
+      ],
+      "goal": "Turn each source's JSON into a headline and a detail, and show loading cards.",
+      "concepts": [
+        "adapters for different data shapes",
+        "Map for counting",
+        "aria-busy"
+      ],
+      "steps": [
+        "Read SOURCES and the endpoints in practice-api.js.",
+        "Implement toWidget.",
+        "Implement renderSkeleton.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "sources.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-widgets",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "parallel-with-timeouts",
+      "title": "Parallel loading with timeouts",
+      "lessons": [
+        "lesson-085",
+        "lesson-079",
+        "lesson-080"
+      ],
+      "goal": "Load every source at once, each with its own timeout and error.",
+      "concepts": [
+        "AbortController",
+        "finally for clean-up",
+        "Promise.allSettled"
+      ],
+      "steps": [
+        "Implement fetchJson and loadAll.",
+        "Implement renderWidgets and refresh.",
+        "Run the tests, including the timeout test."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "sources.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-parallel-with-timeouts",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "health-and-outages",
+      "title": "Health and outages",
+      "lessons": [
+        "lesson-085",
+        "lesson-095"
+      ],
+      "goal": "Report health and simulate an outage.",
+      "concepts": [
+        "deriving status from results",
+        "UTC times",
+        "configuration over code changes"
+      ],
+      "steps": [
+        "Implement withOutage, healthLine and updatedLabel.",
+        "Implement renderHealth.",
+        "Choose an outage and press Refresh.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 4,
+      "scripts": [
+        "practice-api.js",
+        "sources.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-health-and-outages",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "practice-api.js",
+        "sources.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "practice-api.js",
+      "sources.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "practice-api.js",
+      "sources.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/sources.test.js"
+  },
+  "sampleData": [
+    "sample-data/sources.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "One failed source blanks the whole dashboard.",
+      "fix": "Use Promise.allSettled and render each result on its own."
+    },
+    {
+      "problem": "The timeout never fires.",
+      "fix": "Pass { signal: controller.signal } to fetch, and call controller.abort() from setTimeout."
+    },
+    {
+      "problem": "A timer keeps running after a fast response.",
+      "fix": "Clear it in finally so it runs on success and failure."
+    }
+  ],
+  "extensions": [
+    "Retry a failed source once before showing the error.",
+    "Refresh automatically every 60 seconds and pause when the tab is hidden.",
+    "Let the user choose the weather city."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Multi-Source Information Dashboard. Task: explain how AbortController gives my fetchJson a timeout. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Multi-Source Information Dashboard passes the visible tests. Task: check that a slow or failing source cannot block the other widgets. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Multi-Source Information Dashboard. Task: help me plan this extension: add one automatic retry per source. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#outage').value = 'tasks'; document.querySelector('#refresh').click();"
+}

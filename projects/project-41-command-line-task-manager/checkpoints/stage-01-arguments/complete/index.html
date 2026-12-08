@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command-Line Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Task Manager</h1>
+    <p class="small muted">Manage tasks with commands such as add, list, done and stats. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='add "Write report" --priority high --due 2026-03-12'>add "Write report" --priority high --due 2026-03-12</button>
+      <button type="button" data-run='list'>list</button>
+      <button type="button" data-run='list --all'>list --all</button>
+      <button type="button" data-run='done 1'>done 1</button>
+      <button type="button" data-run='stats'>stats</button>
+      <button type="button" data-run='help'>help</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The console is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#status').textContent === 'No request yet.' && document.querySelectorAll('.examples button').length === 6",
+      "expectText": "console with 6 example requests"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Matching paths",
+      "kind": "value",
+      "expr": "[matchPath('/products/:id', '/products/7'), matchPath('/products/:id', '/products'), matchPath('/products', '/users'), matchPath('/a/:x', '/a/b%20c')]",
+      "expect": [
+        {
+          "id": "7"
+        },
+        null,
+        null,
+        {
+          "x": "b c"
+        }
+      ]
+    },
+    {
+      "name": "404 and 405",
+      "kind": "value",
+      "expr": "[matchRoute(ROUTES, 'GET', '/products/3'), matchRoute(ROUTES, 'PUT', '/products/3'), matchRoute(ROUTES, 'GET', '/orders')]",
+      "expect": [
+        {
+          "status": 200,
+          "name": "read",
+          "params": {
+            "id": "3"
+          }
+        },
+        {
+          "status": 405,
+          "allow": "GET, PATCH, DELETE"
+        },
+        {
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-Time Search Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Book Search</h1>
+    <div class="field">
+      <label for="q">Search titles and authors</label>
+      <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+    </div>
+    <p id="status" role="status" class="muted"></p>
+    <ul id="results" class="list" role="listbox" aria-label="Results"></ul>
+    <p id="chosen"></p>
+  </main>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The request preview follows the form",
+      "kind": "check",
+      "code": "const c = document.querySelector('#city'); c.value = 'Oslo'; c.dispatchEvent(new Event('input', { bubbles: true })); const ok = document.querySelector('#request-url').textContent === 'https://api.example.com/weather?city=Oslo&units=c'; c.value = ''; c.dispatchEvent(new Event('input', { bubbles: true })); return ok",
+      "expectText": "…/weather?city=Oslo&units=c"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Request URLs",
+      "kind": "value",
+      "expr": "[weatherUrl('Lisbon', 'c'), weatherUrl(' New York ', 'f')]",
+      "expect": [
+        "https://api.example.com/weather?city=Lisbon&units=c",
+        "https://api.example.com/weather?city=New+York&units=f"
+      ]
+    },
+    {
+      "name": "Formatting a reading",
+      "kind": "value",
+      "expr": "formatReading({ city: 'Lisbon', temp: 19, units: 'C', condition: 'Sunny' })",
+      "expect": "Lisbon: 19 °C, Sunny"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The console is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#status').textContent === 'No request yet.' && document.querySelectorAll('.examples button').length === 6",
+      "expectText": "console with 6 example requests"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Matching paths",
+      "kind": "value",
+      "expr": "[matchPath('/products/:id', '/products/7'), matchPath('/products/:id', '/products'), matchPath('/products', '/users'), matchPath('/a/:x', '/a/b%20c')]",
+      "expect": [
+        {
+          "id": "7"
+        },
+        null,
+        null,
+        {
+          "x": "b c"
+        }
+      ]
+    },
+    {
+      "name": "404 and 405",
+      "kind": "value",
+      "expr": "[matchRoute(ROUTES, 'GET', '/products/3'), matchRoute(ROUTES, 'PUT', '/products/3'), matchRoute(ROUTES, 'GET', '/orders')]",
+      "expect": [
+        {
+          "status": 200,
+          "name": "read",
+          "params": {
+            "id": "3"
+          }
+        },
+        {
+          "status": 405,
+          "allow": "GET, PATCH, DELETE"
+        },
+        {
+          "status": 404
+        }
+      ]
+    },
+    {
+      "name": "Validation names every bad field",
+      "kind": "value",
+      "expr": "[validateProduct({ name: ' Mug ', price: 8, stock: 5 }), validateProduct({ name: '', price: -1, stock: 1.5 }).errors, validateProduct({ price: 3 }, { partial: true }), validateProduct([1]).ok]",
+      "expect": [
+        {
+          "ok": true,
+          "value": {
+            "name": "Mug",
+            "price": 8,
+            "stock": 5,
+            "category": "other"
+          }
+        },
+        {
+          "name": "Name is required (1–60 characters).",
+          "price": "Price must be a number of at least 0.",
+          "stock": "Stock must be a whole number of at least 0."
+        },
+        {
+          "ok": true,
+          "value": {
+            "price": 3
+          }
+        },
+        false
+      ]
+    },
+    {
+      "name": "The store",
+      "kind": "value",
+      "expr": "(() => { const s = createStore(SEED); const a = s.create({ name: 'Mug' }); s.update(2, { price: 5 }); const page = s.list({ limit: 2, page: 2 }); const removed = [s.remove(1), s.remove(1)]; const copy = s.get(2); copy.price = 0; return [a.id, s.get(2).price, page.items.map((p) => p.id), page.total, removed, s.list({ category: 'office' }).total, SEED[1].price]; })()",
+      "expect": [
+        4,
+        5,
+        [
+          3,
+          4
+        ],
+        4,
+        [
+          true,
+          false
+        ],
+        1,
+        4.5
+      ]
+    }
+  ]
+}

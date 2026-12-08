@@ -1,0 +1,241 @@
+{
+  "id": "project-41",
+  "title": "Command-Line Task Manager",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A to-do manager you drive from the terminal: node cli.js add \"Write report\" --priority high --due 2026-03-12, list, done, remove and stats, saved in tasks.json, with clear usage messages and exit codes.",
+  "problem": "Command-line tools are how developers automate their work. A good one parses its arguments carefully, prints helpful usage messages, returns a non-zero exit code when something goes wrong, and keeps its data in a plain file. Writing the commands as pure functions and passing the file system in makes every command testable without touching the disk.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project: plain CommonJS with no page code. `cli.js` (provided) runs it in Node.js with the real file system: `node cli.js help`. On the website, `app.js` (provided) is a browser terminal that runs the same commands against `memory-fs.js`, an in-memory stand-in for `node:fs/promises`. Passing the file system in (dependency injection) is what makes the tool testable.",
+  "requirements": [
+    "Parse arguments: positional words, --key value options and --flag switches.",
+    "add \"text\" [--priority low|normal|high] [--due YYYY-MM-DD] with validation and usage messages.",
+    "list shows open tasks sorted by priority (high first) then id; --all includes done tasks; --priority filters.",
+    "done <id> and remove <id>; an unknown id prints 'No task with id 9' and exits with code 1.",
+    "stats prints 'n tasks: n open, n done'.",
+    "Tasks live in tasks.json; a missing file means no tasks; a broken file is reported, never overwritten.",
+    "help lists the commands; an unknown command exits with code 1."
+  ],
+  "userStories": [
+    "As a developer, I want to add a task without leaving the terminal.",
+    "As a developer, I want scripts to know when a command failed.",
+    "As a user, I want my tasks in a readable JSON file."
+  ],
+  "acceptance": [
+    "add \"Write report\" --priority high prints 'Added task 3: Write report'.",
+    "list prints '[ ] 3 Write report (high)' before normal tasks.",
+    "done 9 prints 'No task with id 9' with exit code 1.",
+    "A broken tasks.json prints 'tasks.json is not valid JSON. Fix or delete it.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Entry point",
+        "file": "cli.js",
+        "role": "Reads process.argv, passes node:fs/promises, prints the output, sets process.exitCode. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "tasks.js",
+        "role": "parseOptions, formatTask, applyCommand, runCli. Your work."
+      },
+      {
+        "name": "Test stand-in",
+        "file": "memory-fs.js",
+        "role": "In-memory node:fs/promises for the browser terminal and tests. Provided."
+      },
+      {
+        "name": "Browser terminal",
+        "file": "index.html + app.js",
+        "role": "Runs the same commands on the website. Provided."
+      }
+    ],
+    "flow": "argv → runCli(argv, { fs }) → load tasks.json → applyCommand(tasks, argv) → { tasks, output, code } → save when changed → print output, exit code"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "arguments",
+      "title": "Parse the arguments",
+      "lessons": [
+        "lesson-110",
+        "lesson-106"
+      ],
+      "goal": "Turn the words after node cli.js into positional arguments and options, and format tasks.",
+      "concepts": [
+        "process.argv",
+        "options and flags",
+        "formatting output"
+      ],
+      "steps": [
+        "Read cli.js: process.argv.slice(2) is the list of words.",
+        "Implement parseOptions and formatTask.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "tasks.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-arguments",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "commands",
+      "title": "Commands as pure functions",
+      "lessons": [
+        "lesson-110",
+        "lesson-116"
+      ],
+      "goal": "Apply add, list, done, remove, stats and help to a list of tasks.",
+      "concepts": [
+        "dispatching commands",
+        "usage messages",
+        "exit codes",
+        "immutability"
+      ],
+      "steps": [
+        "Implement applyCommand one command at a time.",
+        "Run the tests after each command."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "tasks.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-commands",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "tasks-file",
+      "title": "Save to tasks.json",
+      "lessons": [
+        "lesson-108",
+        "lesson-119"
+      ],
+      "goal": "Load and save tasks.json through the file system that is passed in.",
+      "concepts": [
+        "fs/promises readFile and writeFile",
+        "ENOENT",
+        "dependency injection"
+      ],
+      "steps": [
+        "Implement runCli.",
+        "Run commands in the browser terminal.",
+        "Download the project and run node cli.js add \"Try it\" on your computer.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "tasks.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-tasks-file",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "style.css",
+        "tasks.js"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css",
+      "tasks.js"
+    ],
+    "solution": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "style.css",
+      "tasks.js"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/tasks.test.js"
+  },
+  "sampleData": [
+    "sample-data/tasks.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "node cli.js prints nothing.",
+      "fix": "runCli returns the lines; cli.js prints them. Check that every command returns output."
+    },
+    {
+      "problem": "A typo in tasks.json wipes my tasks.",
+      "fix": "Only treat ENOENT as 'no tasks'. Any other error must stop before writing."
+    },
+    {
+      "problem": "Scripts think a failed command worked.",
+      "fix": "Return code 1; cli.js puts it in process.exitCode."
+    }
+  ],
+  "extensions": [
+    "Add an edit <id> \"new text\" command.",
+    "Add --json to list for machine-readable output.",
+    "Read the file name from an environment variable TASKS_FILE."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Command-Line Task Manager. Task: explain how dependency injection of fs makes my runCli testable. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Command-Line Task Manager passes the visible tests. Task: check my parseOptions for values that start with a dash, such as negative numbers. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Command-Line Task Manager. Task: help me plan this extension: add an edit command with tests. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-run=\"list\"]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node cli.js help`. The website runs the same commands in a browser terminal."
+}

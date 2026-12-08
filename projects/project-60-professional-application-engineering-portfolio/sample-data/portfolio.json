@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "e1",
+      "title": "Expense Tracking Dashboard",
+      "project": 23,
+      "level": 3,
+      "skills": [
+        "DOM",
+        "Accessibility"
+      ],
+      "summary": "A dashboard that records expenses, filters them by month and category and draws an accessible chart.",
+      "challenge": "Keeping the chart, the totals and the filters in sync.",
+      "learned": "Render everything from one state object.",
+      "repo": "https://github.com/example/expense-dashboard",
+      "tests": 24,
+      "a11yChecked": true
+    },
+    {
+      "id": "e2",
+      "title": "Weather Data Dashboard",
+      "project": 31,
+      "level": 4,
+      "skills": [
+        "Async",
+        "DOM"
+      ],
+      "summary": "Loads several cities in parallel, survives a failing city and remembers the user's list.",
+      "challenge": "One failed request hid every other city.",
+      "learned": "Promise.allSettled keeps partial results.",
+      "repo": "https://github.com/example/weather-dashboard",
+      "tests": 8,
+      "a11yChecked": true
+    },
+    {
+      "id": "e3",
+      "title": "Professional REST API and Client",
+      "project": 50,
+      "level": 5,
+      "skills": [
+        "Node.js",
+        "Testing",
+        "Security",
+        "Architecture"
+      ],
+      "summary": "A project tracker API with roles, validation and tests, plus a browser client for it.",
+      "challenge": "Checking permissions in one place for every route.",
+      "learned": "Middleware keeps cross-cutting rules out of handlers.",
+      "repo": "https://github.com/example/project-tracker",
+      "tests": 40,
+      "a11yChecked": false
+    },
+    {
+      "id": "e4",
+      "title": "Code Review Dashboard",
+      "project": 54,
+      "level": 6,
+      "skills": [
+        "Architecture",
+        "Testing"
+      ],
+      "summary": "Parses a diff, runs review rules, scores risk and writes the review decision as Markdown.",
+      "challenge": "Getting the new line numbers right in every hunk.",
+      "learned": "Small parsers are easiest to test line by line.",
+      "repo": "",
+      "tests": 22,
+      "a11yChecked": true
+    },
+    {
+      "id": "e5",
+      "title": "AI Knowledge Base",
+      "project": 59,
+      "level": 6,
+      "skills": [
+        "AI",
+        "Architecture",
+        "Testing"
+      ],
+      "summary": "Linked notes with TF-IDF search and AI answers that cite their sources and are checked.",
+      "challenge": "Trusting AI answers without reading every note.",
+      "learned": "Retrieval and verification matter more than the model.",
+      "repo": "https://github.com/example/knowledge-base",
+      "tests": 26,
+      "a11yChecked": true
+    }
+  ]
+}

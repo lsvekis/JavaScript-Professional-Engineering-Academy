@@ -9,7 +9,7 @@ Thank you for helping improve the JavaScript Professional Engineering Academy.
 - Tests check behaviour, not exact source text, so any correct solution passes.
 - Use fictional data only. Never commit API keys, tokens or personal data.
 - Write for beginners first, then add the professional explanation.
-- Do not count planned or empty material as implemented. `npm run coverage` counts from the content itself.
+- Do not count unfinished or empty material as implemented. `npm run coverage` counts from the content itself.
 
 ## Workflow
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline-First Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Offline-First Notes</h1>
+    <div class="row">
+      <label><input type="checkbox" id="online" checked> Connected</label>
+      <button type="button" id="sync" class="secondary">Sync now</button>
+      <span id="pending" class="badge"></span>
+    </div>
+    <p id="sync-status" role="status" class="muted"></p>
+    <form id="note-form" novalidate>
+      <div class="field"><label for="text" id="text-label">New note</label><textarea id="text" rows="2"></textarea></div>
+      <p id="note-error" class="error" role="alert"></p>
+      <button type="submit" id="save">Add note</button>
+    </form>
+    <ul id="notes" class="list"></ul>
+  </main>
+  <script src="notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

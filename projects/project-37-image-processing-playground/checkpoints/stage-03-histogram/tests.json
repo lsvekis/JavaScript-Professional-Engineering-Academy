@@ -1,0 +1,133 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The test image is painted",
+      "kind": "check",
+      "code": "const p = document.querySelector('#source').getContext('2d').getImageData(63, 0, 1, 1).data; return [...p].join() === '255,0,128,255'",
+      "expectText": "top-right pixel 255, 0, 128"
+    },
+    {
+      "name": "Grayscale changes the output",
+      "kind": "check",
+      "code": "const g = document.querySelector('#gray'); g.checked = true; g.dispatchEvent(new Event('input', { bubbles: true })); const p = document.querySelector('#output').getContext('2d').getImageData(63, 0, 1, 1).data; return [...p].join() === '91,91,91,255'",
+      "expectText": "91, 91, 91"
+    },
+    {
+      "name": "Inspecting a pixel after brightness",
+      "kind": "check",
+      "code": "document.querySelector('#gray').checked = false; const b = document.querySelector('#bright'); b.value = '20'; b.dispatchEvent(new Event('input', { bubbles: true })); inspectPixel(0, 0); return document.querySelector('#pixel').textContent === 'Pixel (0, 0): 0, 0, 128 → 20, 20, 148' && document.querySelector('#bright-value').textContent === '+20'",
+      "expectText": "'Pixel (0, 0): 0, 0, 128 → 20, 20, 148'"
+    },
+    {
+      "name": "Histogram bars",
+      "kind": "check",
+      "code": "const bars = [...document.querySelectorAll('#histogram .bar')].map((b) => b.textContent); return bars.length === 4 && bars.join('|') === 'Dark 4%|Mid-dark 33%|Mid-light 42%|Light 20%' && document.querySelector('#histogram').getAttribute('aria-label').startsWith('Dark ')",
+      "expectText": "four labelled bars"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Grayscale keeps alpha",
+      "kind": "value",
+      "expr": "Array.from(grayscale(new Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 128])))",
+      "expect": [
+        76,
+        76,
+        76,
+        255,
+        29,
+        29,
+        29,
+        128
+      ]
+    },
+    {
+      "name": "Invert returns a copy",
+      "kind": "value",
+      "expr": "(() => { const d = new Uint8ClampedArray([10, 20, 30, 255]); return [Array.from(invert(d)), Array.from(d)]; })()",
+      "expect": [
+        [
+          245,
+          235,
+          225,
+          255
+        ],
+        [
+          10,
+          20,
+          30,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "A pipeline runs steps in order",
+      "kind": "value",
+      "expr": "[Array.from(applyPipeline(new Uint8ClampedArray([255, 0, 0, 255]), [{ name: 'grayscale' }, { name: 'invert' }])), (() => { try { applyPipeline(new Uint8ClampedArray(4), [{ name: 'blur' }]); } catch (e) { return e.message; } })()]",
+      "expect": [
+        [
+          179,
+          179,
+          179,
+          255
+        ],
+        "Unknown filter: blur"
+      ]
+    },
+    {
+      "name": "Brightness clamps",
+      "kind": "value",
+      "expr": "[Array.from(brightness(new Uint8ClampedArray([250, 100, 0, 255]), 10)), Array.from(brightness(new Uint8ClampedArray([250, 100, 0, 255]), -20))]",
+      "expect": [
+        [
+          255,
+          110,
+          10,
+          255
+        ],
+        [
+          230,
+          80,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "Threshold",
+      "kind": "value",
+      "expr": "Array.from(threshold(new Uint8ClampedArray([200, 200, 200, 255, 10, 10, 10, 255]), 128))",
+      "expect": [
+        255,
+        255,
+        255,
+        255,
+        0,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "name": "Histogram bands",
+      "kind": "value",
+      "expr": "[histogram(new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255, 100, 100, 100, 255, 255, 255, 255, 255])), histogram(makeTestImage(64, 48).data)]",
+      "expect": [
+        [
+          25,
+          25,
+          0,
+          50
+        ],
+        [
+          11,
+          39,
+          39,
+          11
+        ]
+      ]
+    }
+  ]
+}

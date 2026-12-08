@@ -1,0 +1,41 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Every widget starts in a loading state",
+      "kind": "check",
+      "code": "const cards = [...document.querySelectorAll('#widgets .widget')]; return cards.length === 4 && cards.every((c) => c.getAttribute('aria-busy') === 'true') && cards[0].textContent === 'WeatherLoading…'",
+      "expectText": "4 cards, aria-busy true, 'Loading…'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Weather and stock widgets",
+      "kind": "value",
+      "expr": "[toWidget('weather', { city: 'Toronto', temp: 4, units: 'C', condition: 'Cloudy' }), toWidget('stock', [{ name: 'Gel pens', price: 3.25 }, { name: 'Notebook', price: 4.5 }])]",
+      "expect": [
+        {
+          "headline": "4 °C",
+          "detail": "Toronto, Cloudy"
+        },
+        {
+          "headline": "2 in stock",
+          "detail": "Cheapest: Gel pens ($3.25)"
+        }
+      ]
+    },
+    {
+      "name": "Team and tasks widgets",
+      "kind": "value",
+      "expr": "[toWidget('team', [{ role: 'admin' }, { role: 'viewer' }, { role: 'viewer' }]).detail, toWidget('tasks', [{ done: true }, { done: false }, { done: false }])]",
+      "expect": [
+        "1 admin, 2 viewer",
+        {
+          "headline": "2 open",
+          "detail": "1 of 3 done"
+        }
+      ]
+    }
+  ]
+}

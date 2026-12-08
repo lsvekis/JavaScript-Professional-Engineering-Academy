@@ -1,0 +1,11 @@
+{
+  "notes": [
+    {
+      "id": "n1",
+      "text": "Buy milk",
+      "updated": 100
+    }
+  ],
+  "outbox": [],
+  "nextId": 2
+}

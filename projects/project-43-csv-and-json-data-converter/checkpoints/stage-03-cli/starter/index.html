@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV and JSON Data Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>CSV ⇄ JSON Converter</h1>
+    <p class="small muted">Convert people.csv to JSON and back, and preview its columns. This page is a browser terminal for the Node.js tool; the downloaded project runs the same commands with <code>node cli.js …</code>.</p>
+    <div class="examples" aria-label="Example commands">
+      <button type="button" data-run='convert people.csv people.json --pretty'>convert people.csv people.json --pretty</button>
+      <button type="button" data-run='preview people.csv'>preview people.csv</button>
+      <button type="button" data-run='convert people.json copy.csv'>convert people.json copy.csv</button>
+      <button type="button" data-run='convert broken.csv out.json'>convert broken.csv out.json</button>
+      <button type="button" data-run='help'>help</button>
+    </div>
+    <pre id="screen" class="terminal" aria-live="polite" tabindex="0"></pre>
+    <form id="prompt" class="row" novalidate>
+      <label for="cmd" class="prompt">$ node cli.js</label>
+      <input id="cmd" autocomplete="off" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+    <h2>Files</h2>
+    <pre id="files" aria-live="polite"></pre>
+  </main>
+  <script src="memory-fs.js"></script>
+  <script src="convert.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

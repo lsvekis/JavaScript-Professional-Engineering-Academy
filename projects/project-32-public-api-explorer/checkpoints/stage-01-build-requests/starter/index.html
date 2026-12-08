@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public API Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Public API Explorer</h1>
+    <form id="request-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="path">Endpoint</label><select id="path"><option>/products</option><option>/products/2</option><option>/users</option><option>/users/9</option><option>/weather</option><option>/status/503</option></select></div>
+        <div class="field" style="flex:1"><label for="query">Query string</label><input id="query" autocomplete="off" placeholder="category=office&amp;sort=price"></div>
+        <button type="submit">Send</button>
+      </div>
+    </form>
+    <p class="small">GET <code id="url"></code></p>
+    <section aria-labelledby="response-title">
+      <h2 id="response-title">Response</h2>
+      <p id="status" role="status" class="muted">No request yet.</p>
+      <p id="shape" class="muted"></p>
+      <pre id="headers"></pre>
+      <pre id="body" tabindex="0" aria-label="Response body"></pre>
+    </section>
+    <h2>History</h2>
+    <ul id="history" class="list"></ul>
+  </main>
+  <script src="practice-api.js"></script>
+  <script src="explorer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

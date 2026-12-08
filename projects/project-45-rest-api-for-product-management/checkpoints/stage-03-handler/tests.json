@@ -1,0 +1,165 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The console is ready",
+      "kind": "check",
+      "code": "return document.querySelector('#status').textContent === 'No request yet.' && document.querySelectorAll('.examples button').length === 6",
+      "expectText": "console with 6 example requests"
+    },
+    {
+      "name": "GET /products",
+      "kind": "check",
+      "code": "document.querySelector('#method').value = \"GET\"; document.querySelector('#path').value = \"/products\"; document.querySelector('#body').value = \"\"; document.querySelector('#request').requestSubmit(); await ready; return document.querySelector('#status').textContent === '200 OK' && document.querySelector('#headers').textContent === 'X-Total-Count: 3' && JSON.parse(document.querySelector('#response').textContent).length === 3",
+      "expectText": "'200 OK', X-Total-Count: 3"
+    },
+    {
+      "name": "POST creates with a Location",
+      "kind": "check",
+      "code": "document.querySelector('#method').value = \"POST\"; document.querySelector('#path').value = \"/products\"; document.querySelector('#body').value = \"{\\\"name\\\": \\\"Mug\\\", \\\"price\\\": 8, \\\"stock\\\": 5}\"; document.querySelector('#request').requestSubmit(); await ready; return document.querySelector('#status').textContent === '201 Created' && document.querySelector('#headers').textContent === 'Location: /products/4'",
+      "expectText": "'201 Created', Location: /products/4"
+    },
+    {
+      "name": "Validation errors are 422",
+      "kind": "check",
+      "code": "document.querySelector('[data-req*=\"PATCH\"]').click(); await ready; return document.querySelector('#status').textContent === '422 Unprocessable Content' && document.querySelector('#status').className === 'bad' && last.body.fields.price === 'Price must be a number of at least 0.'",
+      "expectText": "'422 Unprocessable Content'"
+    },
+    {
+      "name": "DELETE has no body",
+      "kind": "check",
+      "code": "document.querySelector('#method').value = \"DELETE\"; document.querySelector('#path').value = \"/products/3\"; document.querySelector('#body').value = \"\"; document.querySelector('#request').requestSubmit(); await ready; return document.querySelector('#status').textContent === '204 No Content' && document.querySelector('#response').textContent === '(no body)'",
+      "expectText": "'204 No Content', no body"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Matching paths",
+      "kind": "value",
+      "expr": "[matchPath('/products/:id', '/products/7'), matchPath('/products/:id', '/products'), matchPath('/products', '/users'), matchPath('/a/:x', '/a/b%20c')]",
+      "expect": [
+        {
+          "id": "7"
+        },
+        null,
+        null,
+        {
+          "x": "b c"
+        }
+      ]
+    },
+    {
+      "name": "404 and 405",
+      "kind": "value",
+      "expr": "[matchRoute(ROUTES, 'GET', '/products/3'), matchRoute(ROUTES, 'PUT', '/products/3'), matchRoute(ROUTES, 'GET', '/orders')]",
+      "expect": [
+        {
+          "status": 200,
+          "name": "read",
+          "params": {
+            "id": "3"
+          }
+        },
+        {
+          "status": 405,
+          "allow": "GET, PATCH, DELETE"
+        },
+        {
+          "status": 404
+        }
+      ]
+    },
+    {
+      "name": "Validation names every bad field",
+      "kind": "value",
+      "expr": "[validateProduct({ name: ' Mug ', price: 8, stock: 5 }), validateProduct({ name: '', price: -1, stock: 1.5 }).errors, validateProduct({ price: 3 }, { partial: true }), validateProduct([1]).ok]",
+      "expect": [
+        {
+          "ok": true,
+          "value": {
+            "name": "Mug",
+            "price": 8,
+            "stock": 5,
+            "category": "other"
+          }
+        },
+        {
+          "name": "Name is required (1–60 characters).",
+          "price": "Price must be a number of at least 0.",
+          "stock": "Stock must be a whole number of at least 0."
+        },
+        {
+          "ok": true,
+          "value": {
+            "price": 3
+          }
+        },
+        false
+      ]
+    },
+    {
+      "name": "The store",
+      "kind": "value",
+      "expr": "(() => { const s = createStore(SEED); const a = s.create({ name: 'Mug' }); s.update(2, { price: 5 }); const page = s.list({ limit: 2, page: 2 }); const removed = [s.remove(1), s.remove(1)]; const copy = s.get(2); copy.price = 0; return [a.id, s.get(2).price, page.items.map((p) => p.id), page.total, removed, s.list({ category: 'office' }).total, SEED[1].price]; })()",
+      "expect": [
+        4,
+        5,
+        [
+          3,
+          4
+        ],
+        4,
+        [
+          true,
+          false
+        ],
+        1,
+        4.5
+      ]
+    },
+    {
+      "name": "Creating and reading",
+      "kind": "value",
+      "expr": "(() => { const s = createStore(SEED); const c = handle({ method: 'POST', url: '/products', body: '{\"name\":\"Mug\",\"price\":8,\"stock\":5}' }, s); const r = handle({ method: 'GET', url: '/products/4' }, s); return [c.status, c.headers.Location, r.body.name, handle({ method: 'GET', url: '/products/99' }, s).status]; })()",
+      "expect": [
+        201,
+        "/products/4",
+        "Mug",
+        404
+      ]
+    },
+    {
+      "name": "Errors: 400, 405, 422",
+      "kind": "value",
+      "expr": "(() => { const s = createStore(SEED); const bad = handle({ method: 'POST', url: '/products', body: '{oops' }, s); const put = handle({ method: 'PUT', url: '/products/1' }, s); const inv = handle({ method: 'PATCH', url: '/products/2', body: '{\"price\":-1}' }, s); return [bad.status, put.status, put.headers.Allow, inv.status, inv.body.fields]; })()",
+      "expect": [
+        400,
+        405,
+        "GET, PATCH, DELETE",
+        422,
+        {
+          "price": "Price must be a number of at least 0."
+        }
+      ]
+    },
+    {
+      "name": "Lists, pages and deletes",
+      "kind": "value",
+      "expr": "(() => { const s = createStore(SEED); const p = handle({ method: 'GET', url: '/products?limit=2&page=2' }, s); const d = handle({ method: 'DELETE', url: '/products/3' }, s); return [p.body.map((x) => x.id), p.headers['X-Total-Count'], d.status, d.body === undefined, handle({ method: 'DELETE', url: '/products/3' }, s).status, handle({ method: 'GET', url: '/products?limit=0' }, s).status, handle({ method: 'GET', url: '/health/' }, s).body]; })()",
+      "expect": [
+        [
+          3
+        ],
+        "3",
+        204,
+        true,
+        404,
+        400,
+        {
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}

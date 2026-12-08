@@ -1,0 +1,218 @@
+{
+  "id": "project-55",
+  "title": "Project Management Application",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "Plan a fictional website launch: tasks with durations, owners and dependencies are put in a valid order, scheduled from a start date, drawn as a timeline with the critical path highlighted, and tracked to completion. Tasks cannot be finished before the work they depend on.",
+  "problem": "A task list becomes a project plan once tasks depend on each other. The plan then needs a valid order (and a clear error for circular dependencies), dates that follow from durations, the chain of tasks that decides the end date, and rules that stop people from marking work done out of order. All of it is graph logic that can be tested without a page.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "Order tasks so that every task comes after its dependencies; report unknown dependencies and cycles ('Dependency cycle: a → b → a').",
+    "Schedule each task to start when its last dependency ends, from a start date.",
+    "Compute slack for each task; zero-slack tasks form the critical path and decide the end date.",
+    "Status is done, ready (all dependencies done) or blocked.",
+    "A task can be completed only after its dependencies, and reopened only when nothing after it is done.",
+    "New tasks are validated (title, 1–60 whole days, known dependencies); the plan is saved."
+  ],
+  "userStories": [
+    "As a project lead, I want to see which tasks decide the launch date.",
+    "As a team member, I want to know which tasks I can start now.",
+    "As a lead, I want a clear error when the plan cannot be ordered."
+  ],
+  "acceptance": [
+    "The plan shows 'Critical path: Write the brief → Design the pages → Build the site → Accessibility review → Launch · 14 days · ends 15 Mar 2026'.",
+    "Write the content shows '6 days' of slack.",
+    "Completing Launch first shows 'Finish Accessibility review first.'",
+    "After completing Write the brief, progress is 12% and Design the pages is ready."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Order list, schedule table, timeline, progress, form."
+      },
+      {
+        "name": "Planning logic",
+        "file": "plan.js",
+        "role": "Graph order, schedule, critical path, status, validation. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders the plan and forwards events. Your work."
+      }
+    ],
+    "flow": "tasks → topoSort (cycle check) → schedule(start date) → analyzeSchedule → slack + critical path → table + timeline · tick → toggleDone (dependency check) → save → render"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "dependency-order",
+      "title": "Dependency order",
+      "lessons": [
+        "lesson-130",
+        "lesson-129"
+      ],
+      "goal": "Put tasks in a valid order and explain plans that cannot be ordered.",
+      "concepts": [
+        "graphs as data",
+        "depth-first search",
+        "topological order"
+      ],
+      "steps": [
+        "Read PLAN: each task lists the tasks it depends on.",
+        "Implement findCycle and topoSort.",
+        "Implement renderOrder.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "plan.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-dependency-order",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "schedule-and-critical-path",
+      "title": "Schedule and critical path",
+      "lessons": [
+        "lesson-130",
+        "lesson-128"
+      ],
+      "goal": "Turn durations into dates and find the tasks that decide the end date.",
+      "concepts": [
+        "earliest start",
+        "slack",
+        "critical path",
+        "date arithmetic in UTC"
+      ],
+      "steps": [
+        "Implement schedule and analyzeSchedule.",
+        "Implement renderSchedule and renderGantt.",
+        "Check the critical path and slack.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "plan.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-schedule-and-critical-path",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "track-and-extend",
+      "title": "Track and extend",
+      "lessons": [
+        "lesson-127",
+        "lesson-133"
+      ],
+      "goal": "Track completion safely and add new tasks.",
+      "concepts": [
+        "status rules",
+        "guarding invariants",
+        "validation"
+      ],
+      "steps": [
+        "Implement statusOf, progress, toggleDone and validateNewTask.",
+        "Implement renderProgress, bindToggle, bindForm, save and loadTasks.",
+        "Complete tasks and add one.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "plan.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-track-and-extend",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "plan.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "plan.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "plan.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/plan.test.js"
+  },
+  "sampleData": [
+    "sample-data/plan.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "topoSort never finishes.",
+      "fix": "Check for cycles before the loop; a cycle means no task can be placed."
+    },
+    {
+      "problem": "Dates are a day off.",
+      "fix": "Work in UTC: new Date(iso + 'T00:00:00Z') and getUTCDate/setUTCDate."
+    },
+    {
+      "problem": "Everything shows as critical.",
+      "fix": "Latest start must come from the tasks that depend on this one, not from its own dependencies."
+    }
+  ],
+  "extensions": [
+    "Skip weekends when turning days into dates.",
+    "Let tasks be edited, and reject edits that create a cycle with findCycle.",
+    "Show each owner's workload per week."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Project Management Application. Task: explain how analyzeSchedule computes slack. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Project Management Application passes the visible tests. Task: check toggleDone for ways to finish tasks out of order. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Project Management Application. Task: help me plan this extension: add weekend-aware dates without changing schedule's tests. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "const b = document.querySelector('[data-done=brief]'); b.checked = true; b.dispatchEvent(new Event('change', { bubbles: true }));"
+}

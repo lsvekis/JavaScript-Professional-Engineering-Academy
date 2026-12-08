@@ -1,0 +1,136 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Results and the status line",
+      "kind": "check",
+      "code": "renderResults(searchCatalog('java', CATALOG), 'java'); const items = document.querySelectorAll('#results [role=option]'); return items.length === 2 && items[0].id === 'opt-1' && document.querySelector('#status').textContent === '2 results for “java”' && document.querySelector('#q').getAttribute('aria-expanded') === 'true'",
+      "expectText": "2 options, '2 results for “java”'"
+    },
+    {
+      "name": "Typing quickly runs one search",
+      "kind": "check",
+      "code": "const q = document.querySelector('#q'); const type = (v) => { q.value = v; q.dispatchEvent(new Event('input', { bubbles: true })); }; const before = searches; type('pat'); type('patterns'); await new Promise((r) => setTimeout(r, 220)); await ready; return searches - before === 1 && document.querySelector('#results li').id === 'opt-6' && document.querySelector('#status').textContent === '2 results for “patterns”'",
+      "expectText": "1 search; 'Patterns for the Web' first"
+    },
+    {
+      "name": "A newer search cancels the older one",
+      "kind": "check",
+      "code": "const q = document.querySelector('#q'); const type = (v) => { q.value = v; q.dispatchEvent(new Event('input', { bubbles: true })); }; type('ja'); await new Promise((r) => setTimeout(r, 190)); type('rina'); await new Promise((r) => setTimeout(r, 220)); await ready; return cancelled === 1 && document.querySelector('#status').textContent === '2 results for “rina”'",
+      "expectText": "1 cancelled; results for rina"
+    },
+    {
+      "name": "Matches are highlighted with <mark>",
+      "kind": "check",
+      "code": "const marks = [...document.querySelectorAll('#results mark')].map((m) => m.textContent); return marks.join() === 'Rina,Rina' && !document.querySelector('#results').innerHTML.includes('&lt;')",
+      "expectText": "two <mark>Rina</mark>"
+    },
+    {
+      "name": "Keyboard selection",
+      "kind": "check",
+      "code": "const q = document.querySelector('#q'); const key = (k) => q.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); key('ArrowDown'); const first = q.getAttribute('aria-activedescendant'); key('ArrowDown'); key('ArrowDown'); key('Enter'); return first === 'opt-1' && q.getAttribute('aria-activedescendant') === 'opt-1' && document.querySelector('#opt-1').getAttribute('aria-selected') === 'true' && document.querySelector('#chosen').textContent === 'Selected: JavaScript Patterns in Practice'",
+      "expectText": "wraps to opt-1; 'Selected: JavaScript Patterns in Practice'"
+    },
+    {
+      "name": "Clearing the box clears the results",
+      "kind": "check",
+      "code": "const q = document.querySelector('#q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('#results li').length === 0 && document.querySelector('#status').textContent === '' && q.getAttribute('aria-expanded') === 'false'",
+      "expectText": "no results, empty status"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Ranking",
+      "kind": "value",
+      "expr": "['java', 'patterns', 'rina', '  Tomas   CANVAS '].map((q) => searchCatalog(q, CATALOG).map((b) => b.id))",
+      "expect": [
+        [
+          1,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "name": "Empty and unmatched queries",
+      "kind": "value",
+      "expr": "[searchCatalog('   ', CATALOG).length, searchCatalog('zzz', CATALOG).length]",
+      "expect": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Debounce keeps only the last call",
+      "kind": "value",
+      "expr": "await new Promise((resolve) => { const calls = []; const d = debounce((x) => calls.push(x), 20); d(1); d(2); d(3); setTimeout(() => resolve(calls), 80); })",
+      "expect": [
+        3
+      ]
+    },
+    {
+      "name": "The service answers and can be cancelled",
+      "kind": "value",
+      "expr": "(async () => { const svc = createSearchService(CATALOG, 30); const ok = (await svc('canvas')).map((b) => b.title); const c = new AbortController(); const p = svc('java', c.signal); c.abort(); return [ok, await p.catch((e) => e.name)]; })()",
+      "expect": [
+        [
+          "Learning Canvas"
+        ],
+        "AbortError"
+      ]
+    },
+    {
+      "name": "Highlight parts",
+      "kind": "value",
+      "expr": "[highlightParts('The Java Coffee Guide', 'java'), highlightParts('a+b', '+').length, highlightParts('Async', '')]",
+      "expect": [
+        [
+          {
+            "text": "The ",
+            "mark": false
+          },
+          {
+            "text": "Java",
+            "mark": true
+          },
+          {
+            "text": " Coffee Guide",
+            "mark": false
+          }
+        ],
+        3,
+        [
+          {
+            "text": "Async",
+            "mark": false
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Moving the selection",
+      "kind": "value",
+      "expr": "[moveSelection(-1, 'ArrowDown', 3), moveSelection(2, 'ArrowDown', 3), moveSelection(0, 'ArrowUp', 3), moveSelection(-1, 'ArrowUp', 3), moveSelection(1, 'End', 3), moveSelection(1, 'x', 3), moveSelection(0, 'ArrowDown', 0)]",
+      "expect": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        -1
+      ]
+    }
+  ]
+}

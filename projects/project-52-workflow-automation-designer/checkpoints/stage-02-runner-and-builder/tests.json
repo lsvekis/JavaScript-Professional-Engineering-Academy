@@ -1,0 +1,130 @@
+{
+  "stage": 2,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Rules and tickets are listed",
+      "kind": "check",
+      "code": "const items = [...document.querySelectorAll('#rules li')]; const row = document.querySelector('#tickets tr[data-id=\"T-104\"]'); return items.length === 4 && items[2].querySelector('.rule-text').textContent === 'Outages go on-call: When subject contains \"down\" → set priority urgent, assign On-call (then stop)' && document.querySelectorAll('#tickets tr').length === 5 && row.cells[3].textContent === '—'",
+      "expectText": "4 rules, 5 tickets"
+    },
+    {
+      "name": "Running assigns every ticket",
+      "kind": "check",
+      "code": "document.querySelector('#run').click(); const cell = (id, i) => document.querySelector('#tickets tr[data-id=\"' + id + '\"]').cells[i].textContent; return document.querySelector('#summary').textContent === '5 tickets · 7 rule matches · 1 stopped early' && cell('T-104', 3) === 'On-call' && cell('T-102', 3) === 'Support' && cell('T-101', 4) === 'money, review' && document.querySelectorAll('#log li').length === 7 && document.querySelector('#log li').textContent === 'T-101: Money questions to Billing'",
+      "expectText": "'5 tickets · 7 rule matches · 1 stopped early'"
+    },
+    {
+      "name": "The builder validates and adds rules",
+      "kind": "check",
+      "code": "const form = document.querySelector('#rule-form'); document.querySelector('#cond-op').value = 'gt'; document.querySelector('#cond-value').value = 'many'; form.requestSubmit(); const errors = [...document.querySelectorAll('#rule-errors li')].map((li) => li.textContent).join('|'); document.querySelector('#rule-name').value = 'Chats are quick'; document.querySelector('#cond-field').value = 'channel'; document.querySelector('#cond-op').value = 'equals'; document.querySelector('#cond-value').value = 'chat'; document.querySelector('#act-value').value = 'quick'; form.requestSubmit(); document.querySelector('#run').click(); return errors === 'Give the rule a name.|Condition 1: gt needs a number.|Action 1: needs a value.' && document.querySelectorAll('#rules li').length === 5 && document.querySelector('#tickets tr[data-id=\"T-105\"]').cells[4].textContent === 'money, quick'",
+      "expectText": "three messages, then a fifth rule"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Operator strategies",
+      "kind": "value",
+      "expr": "(() => { const o = makeOperators(); return [o.equals('High', 'high'), o.notEquals('a', 'A'), o.contains('Refund request', 'REFUND'), o.gt(120, '100'), o.lt('45', '10'), o.equals('', '')]; })()",
+      "expect": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "Action strategies never change the original",
+      "kind": "value",
+      "expr": "(() => { const a = makeActions(); const t = TICKETS[0]; const r = a.tag(a.tag(a.assign(t, 'Billing'), 'money'), 'money'); return [r.assignee, r.tags, t.tags, t.assignee, a.priority(t, 'low').priority]; })()",
+      "expect": [
+        "Billing",
+        [
+          "money"
+        ],
+        [],
+        "",
+        "low"
+      ]
+    },
+    {
+      "name": "Matching all and any",
+      "kind": "value",
+      "expr": "[TICKETS.filter((t) => matches(DEFAULT_RULES[0], t)).map((t) => t.id), TICKETS.filter((t) => matches(DEFAULT_RULES[1], t)).map((t) => t.id), matches({ match: 'all', conditions: [{ field: 'channel', op: 'equals', value: 'chat' }, { field: 'amount', op: 'gt', value: '10' }] }, TICKETS[4])]",
+      "expect": [
+        [
+          "T-101",
+          "T-103",
+          "T-105"
+        ],
+        [
+          "T-101",
+          "T-103"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "Applying and describing",
+      "kind": "value",
+      "expr": "[applyActions(TICKETS[3], DEFAULT_RULES[2].actions).assignee, describeRule(DEFAULT_RULES[0]), describeRule(DEFAULT_RULES[2])]",
+      "expect": [
+        "On-call",
+        "When subject contains \"refund\" or subject contains \"invoice\" → assign Billing, tag money",
+        "When subject contains \"down\" → set priority urgent, assign On-call (then stop)"
+      ]
+    },
+    {
+      "name": "Validation messages",
+      "kind": "value",
+      "expr": "[validateRule({ name: ' ', conditions: [], actions: [] }), validateRule({ name: 'x', conditions: [{ field: 'colour', op: 'like', value: 'a' }, { field: 'amount', op: 'gt', value: 'lots' }], actions: [{ type: 'email', value: 'a' }, { type: 'tag', value: '' }] }), validateRule(DEFAULT_RULES[3])]",
+      "expect": [
+        [
+          "Give the rule a name.",
+          "Add at least one condition.",
+          "Add at least one action."
+        ],
+        [
+          "Condition 1: unknown field \"colour\".",
+          "Condition 1: unknown operator \"like\".",
+          "Condition 2: gt needs a number.",
+          "Action 1: unknown action \"email\".",
+          "Action 2: needs a value."
+        ],
+        []
+      ]
+    },
+    {
+      "name": "Running the workflow",
+      "kind": "value",
+      "expr": "(() => { const r = runWorkflow(DEFAULT_RULES, TICKETS); return [r.records.map((t) => t.assignee + '/' + t.tags.join('+')), r.counts, r.stopped, r.log.length, summarize(r), TICKETS[0].assignee]; })()",
+      "expect": [
+        [
+          "Billing/money+review",
+          "Support/",
+          "Billing/money+review",
+          "On-call/",
+          "Billing/money"
+        ],
+        {
+          "r1": 3,
+          "r2": 2,
+          "r3": 1,
+          "r4": 1
+        },
+        1,
+        7,
+        "5 tickets · 7 rule matches · 1 stopped early",
+        ""
+      ]
+    },
+    {
+      "name": "Rule order matters",
+      "kind": "value",
+      "expr": "runWorkflow([DEFAULT_RULES[3], DEFAULT_RULES[0]], [TICKETS[0]]).records[0].assignee",
+      "expect": "Billing"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "project-48",
+  "title": "Secure Form Processing Application",
+  "level": 5,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A sign-up form and comment box that handle hostile input safely: every field validated with an accessible message, a password strength meter that rejects common passwords, comments shown as text (never HTML), a rate limit on attempts, a CSRF token check and logs that never contain a password.",
+  "problem": "Forms are the front door of an application, and attackers try every door. Input can contain script tags, passwords end up in logs, bots hammer the submit button and other sites try to post on a user's behalf. The defences are well known: validate everything, encode output, limit attempts, check a token that only your page knows, and redact secrets before logging.",
+  "scope": "Level 5 adds security, testing and performance, so you write both files: the logic file holds the rules (pure functions you can test in Node.js) and app.js applies them to the page.",
+  "requirements": [
+    "Validate name (2–60), email, password (strength Good or better), matching confirmation and age (whole number 13–120), with a message per field linked by aria-describedby and aria-invalid.",
+    "Password strength 0–4 from length ≥ 12, mixed case, a digit and a symbol; common passwords are 'Too common'.",
+    "Comments are cleaned (control characters removed, at most two blank lines, 280 characters) and always shown with textContent; an escaped HTML view shows what encoding does.",
+    "At most 3 attempts per minute: 'Too many attempts. Try again in n s.'",
+    "A hidden CSRF token from crypto.getRandomValues must match, or 'This form has expired. Reload the page and try again.'",
+    "The log shows the submission with passwords redacted and the email masked."
+  ],
+  "userStories": [
+    "As a user, I want to know exactly which field is wrong.",
+    "As a security reviewer, I want no user input to become HTML.",
+    "As an operator, I want logs I can share without leaking secrets."
+  ],
+  "acceptance": [
+    "'password' shows 'Too common'.",
+    "A comment '<img src=x onerror=alert(1)>' appears as text and creates no image.",
+    "The fourth attempt within a minute is refused.",
+    "The log shows \"password\": \"[redacted]\" and \"email\": \"d***@example.com\"."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Sign-up form, strength meter, comment box, log."
+      },
+      {
+        "name": "Rules",
+        "file": "secure.js",
+        "role": "Validation, strength, cleaning, escaping, rate limit, tokens, redaction. Your work."
+      },
+      {
+        "name": "View and events",
+        "file": "app.js",
+        "role": "Field errors, meter, preview, submission flow, log. Your work."
+      }
+    ],
+    "flow": "Submit → limiter.attempt() → verifyToken(csrf) → validateSignup → field errors or welcome → log(redact(data)) · Comment input → cleanComment → textContent + escapeHtml view"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "validate",
+      "title": "Validate and encode",
+      "lessons": [
+        "lesson-121",
+        "lesson-141"
+      ],
+      "goal": "Check every field, rate passwords and show accessible errors.",
+      "concepts": [
+        "validation at the boundary",
+        "output encoding",
+        "aria-invalid and aria-describedby"
+      ],
+      "steps": [
+        "Implement escapeHtml, passwordStrength and validateSignup.",
+        "Implement showErrors, bindStrength and bindSubmit.",
+        "Submit the empty form and read the messages.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "secure.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-validate",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "untrusted-text",
+      "title": "Untrusted text and rate limits",
+      "lessons": [
+        "lesson-122",
+        "lesson-123"
+      ],
+      "goal": "Show user text safely and slow down repeated attempts.",
+      "concepts": [
+        "textContent versus innerHTML",
+        "control characters",
+        "sliding-window rate limits"
+      ],
+      "steps": [
+        "Implement cleanComment and createRateLimiter.",
+        "Implement bindComment.",
+        "Paste an <img onerror> comment and see it stay text.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "secure.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-untrusted-text",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "tokens-and-logs",
+      "title": "Tokens and safe logs",
+      "lessons": [
+        "lesson-123",
+        "lesson-115"
+      ],
+      "goal": "Check a CSRF token and log submissions without secrets.",
+      "concepts": [
+        "crypto.getRandomValues",
+        "comparing secrets",
+        "redaction"
+      ],
+      "steps": [
+        "Implement makeToken, verifyToken and redact.",
+        "Sign up and read the log.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "secure.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-tokens-and-logs",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "secure.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "secure.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "secure.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/secure.test.js"
+  },
+  "sampleData": [
+    "sample-data/attack-strings.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The comment preview runs script.",
+      "fix": "Never assign user text to innerHTML; use textContent."
+    },
+    {
+      "problem": "The password appears in the log.",
+      "fix": "Log redact(data), never data."
+    },
+    {
+      "problem": "Screen readers do not announce errors.",
+      "fix": "Link each error with aria-describedby and set aria-invalid on the input."
+    }
+  ],
+  "extensions": [
+    "Check passwords against a larger list loaded from a file.",
+    "Show the remaining wait time counting down.",
+    "Add a honeypot field that bots fill in and people never see."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Secure Form Processing Application. Task: explain how my page stops the <img onerror> comment from running. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Secure Form Processing Application passes the visible tests. Task: review my form for any path where user input reaches HTML or logs unredacted. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Secure Form Processing Application. Task: help me plan this extension: add a honeypot field. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#signup').requestSubmit();"
+}

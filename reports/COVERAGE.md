@@ -1,6 +1,6 @@
 # Coverage report
 
-Generated 2026-12-07T22:17:46.188Z. Targets are implementation targets, not claims. Only working, tested material is counted.
+Generated 2026-12-08T01:40:52.178Z. Targets are implementation targets, not claims. Only working, tested material is counted.
 
 | Item | Target | Implemented | Tested | Note |
 | --- | --- | --- | --- | --- |
@@ -10,25 +10,25 @@ Generated 2026-12-07T22:17:46.188Z. Targets are implementation targets, not clai
 | Runnable code examples | 600 | 610 | 610 | Every example runs in Node during validation; browser-page examples also run in Chromium |
 | Guided exercises (A/B/C, tests, 3 hints) | 450 | 450 | 450 | Starter fails and solution passes, in Node and through the browser UI |
 | Debugging investigations | 200 | 150 | 150 |  |
-| Application projects | 60 | 30 | 30 | Interactive Tip Calculator (3 stages), Temperature Conversion Studio (3 stages), Personal Budget Calculator (3 stages), Grade and Assessment Calculator (3 stages), Unit Conversion Toolkit (3 stages), Number Guessing Game (3 stages), Password Strength Explorer (3 stages), Interactive Quiz Game (3 stages), Shopping Cart Price Calculator (10 stages), Personal Finance Toolkit (4 stages), Contact Management System (3 stages), Product Catalogue Explorer (3 stages), Student Performance Analyzer (3 stages), Expense Categorization Engine (3 stages), Inventory Management System (3 stages), Recipe and Ingredient Organizer (3 stages), Subscription Cost Analyzer (3 stages), Sales Data Processing Engine (3 stages), Survey Results Analyzer (3 stages), Business Data Analytics Toolkit (4 stages), Interactive To-Do List (3 stages), Personal Notes Application (3 stages), Expense Tracking Dashboard (3 stages), Interactive Form Builder (3 stages), Kanban Task Board (3 stages), Flashcard Learning Application (3 stages), Habit Tracking Application (3 stages), Interactive Shopping Cart (3 stages), Personal Productivity Dashboard (3 stages), Personal Workspace Application (4 stages) |
-| Project stages with starter, complete and tests | – | 100 | 100 |  |
+| Application projects | 60 | 60 | 60 | Interactive Tip Calculator (3 stages), Temperature Conversion Studio (3 stages), Personal Budget Calculator (3 stages), Grade and Assessment Calculator (3 stages), Unit Conversion Toolkit (3 stages), Number Guessing Game (3 stages), Password Strength Explorer (3 stages), Interactive Quiz Game (3 stages), Shopping Cart Price Calculator (10 stages), Personal Finance Toolkit (4 stages), Contact Management System (3 stages), Product Catalogue Explorer (3 stages), Student Performance Analyzer (3 stages), Expense Categorization Engine (3 stages), Inventory Management System (3 stages), Recipe and Ingredient Organizer (3 stages), Subscription Cost Analyzer (3 stages), Sales Data Processing Engine (3 stages), Survey Results Analyzer (3 stages), Business Data Analytics Toolkit (4 stages), Interactive To-Do List (3 stages), Personal Notes Application (3 stages), Expense Tracking Dashboard (3 stages), Interactive Form Builder (3 stages), Kanban Task Board (3 stages), Flashcard Learning Application (3 stages), Habit Tracking Application (3 stages), Interactive Shopping Cart (3 stages), Personal Productivity Dashboard (3 stages), Personal Workspace Application (4 stages), Weather Data Dashboard (3 stages), Public API Explorer (3 stages), Interactive Data Visualization Studio (3 stages), Multi-Source Information Dashboard (3 stages), Real-Time Search Interface (3 stages), Interactive Canvas Game (3 stages), Image Processing Playground (3 stages), Offline-First Notes Application (3 stages), Modular Component Library (3 stages), Multi-Service Data Dashboard (3 stages), Command-Line Task Manager (3 stages), File Organization Utility (3 stages), CSV and JSON Data Converter (3 stages), Automated Report Generator (3 stages), REST API for Product Management (3 stages), Database-Backed Contact Manager (3 stages), Tested Shopping Cart Service (3 stages), Secure Form Processing Application (3 stages), Web Performance Diagnostics Toolkit (3 stages), Professional REST API and Client Application (3 stages), Personal Learning Management System (3 stages), Workflow Automation Designer (3 stages), AI-Assisted Document Analysis Application (3 stages), Interactive Code Review Dashboard (3 stages), Project Management Application (3 stages), Customer Relationship Management System (3 stages), E-Commerce Management Platform (3 stages), Developer Productivity Toolkit (3 stages), AI-Powered Knowledge Management Application (3 stages), Professional Application Engineering Portfolio (3 stages) |
+| Project stages with starter, complete and tests | – | 190 | 190 |  |
 | Interactive learning objects (catalogue of 100) | 100 | 100 | 100 | Plus 2 lesson-specific visuals (host sorter, error decoder). Every implemented object has a browser test. |
 | Knowledge-check and assessment questions | 500 | 1154 | – |  |
 | Glossary terms | 300 | 689 | – |  |
 | Reference entries (JavaScript + browser APIs) | – | 21 | – |  |
 | Help Center articles | – | 23 | – |  |
 | Presenter demonstrations | 50 | 35 | 35 | Every named control is checked against the live page |
-| AI learning and development prompts | 500 | 840 | – |  |
-| Assessments | 32 | 31 | – | Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 (30 module assessments + diagnostic + final planned) |
-| Interactive workspaces (fully implemented) | 15 | 3 | – | Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (capstone part planned). Not started: 8 |
+| AI learning and development prompts | 500 | 930 | – |  |
+| Assessments | 32 | 31 | – | Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 (module assessments plus the diagnostic) |
+| Interactive workspaces (fully implemented) | 15 | 3 | – | Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (with the Project 60 portfolio builder). Not yet built as separate workspaces: 8 |
 
 ## Tests
 
 - Content validation (scripts/validate.mjs): 2047 passed, 0 failed
-- Project logic and stages in Node (scripts/test-projects.mjs): 541 passed, 0 failed
-- Node unit tests in project folders (node --test): 304 passed, 0 failed (30 project folders)
-- Browser smoke test: every page loads and hydrates (Chromium): 363 passed, 0 failed (2026-12-07T22:06:56.851Z)
-- Browser functional tests (Chromium): 2567 passed, 0 failed (2026-12-07T22:16:19.197Z)
+- Project logic and stages in Node (scripts/test-projects.mjs): 1117 passed, 0 failed
+- Node unit tests in project folders (node --test): 514 passed, 0 failed (60 project folders)
+- Browser smoke test: every page loads and hydrates (Chromium): 393 passed, 0 failed (2026-12-08T01:28:51.607Z)
+- Browser functional tests (Chromium): 2747 passed, 0 failed (2026-12-08T01:39:25.693Z)
 
 ## Status
 
@@ -40,12 +40,12 @@ Generated 2026-12-07T22:17:46.188Z. Targets are implementation targets, not clai
 - Three learning modes and beginner/professional explanations: **implemented and tested** · Mode switch changes emphasis; it never resets progress
 - Diagnostic and module mastery assessments: **implemented and tested** · 30 of 30 module assessments
 - Presenter Mode with CSV export: **implemented and tested** · 35 of 50 demonstrations
-- Instructor mode (lesson plans, timing, discussion questions): **planned**
-- Optional live AI (projects with browser+optional-ai runtime): **planned** · No AI service is connected. All prompts are copy-and-paste.
+- Instructor mode (lesson plans, timing, discussion questions): **not built yet**
+- AI features in Projects 53 and 59 (browser+optional-ai runtime): **simulated** · An offline fixture by default and the practice AI on the website, with fallback and output checks. No real AI service is connected; prompts are copy-and-paste.
 - Practice API for network lessons (fetch to api.example.com answered with fictional data): **simulated** · Works offline; no real server is contacted
 - Node, server, database and testing stand-ins for Level 5 (academy.fs, academy.process, academy.createServer, academy.db, academy.tests): **simulated** · Same API shapes as node:fs/promises, node:http, SQLite drivers and node:test; everything runs in the browser sandbox and resets on each run
 - Practice AI chat endpoint for Module 28 (POST api.example.com/ai/chat): **simulated** · Rule-based, deterministic replies; not a real model; 5 requests per run
-- Projects 31–60: **planned**
+- Projects 1–60: **implemented and tested** · 60 of 60 projects
 
 ## Known limitations
 
@@ -53,7 +53,7 @@ Generated 2026-12-07T22:17:46.188Z. Targets are implementation targets, not clai
 - The Execution Visualizer is an educational model: tracing calls are added to the code, so it does not show engine internals, and async functions and generators run without appearing on the drawn call stack. Up to 1,500 steps are recorded.
 - Learner code runs in sandboxed frames with an opaque origin. A determined learner can still run expensive code; runs are stopped after 5 seconds (worker) or 8 seconds (browser preview).
 - Progress is stored only in the learner's browser. Clearing site data removes it; the portfolio page can export and import it.
-- Pages for planned lessons and projects are listed with a planned badge and are not counted as implemented.
+- Every lesson, project and learning object in the catalogue is built and tested; the counts above show the remaining targets for exercises, investigations, demonstrations and workspaces.
 - The companion GitHub repository is published at https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy. No licence has been chosen yet; that waits for the owner's decision.
 - Accessibility is checked automatically (labels, names, headings, keyboard entry, 375 px layout, dark mode) but has not yet had a manual screen-reader review.
 

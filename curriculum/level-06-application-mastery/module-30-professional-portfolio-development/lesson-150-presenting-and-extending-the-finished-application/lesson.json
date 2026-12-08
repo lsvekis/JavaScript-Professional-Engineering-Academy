@@ -29,7 +29,7 @@
   "definitions": [
     {
       "term": "Demo script",
-      "definition": "A planned, timed sequence for presenting an application."
+      "definition": "A prepared, timed sequence for presenting an application."
     },
     {
       "term": "Trade-off",
@@ -228,7 +228,7 @@
       "explanation": "Check the plan against the time limit and trim the lowest-priority parts first.",
       "sampleInput": "None",
       "expectedOutput": [
-        "planned: 385 s",
+        "total: 385 s",
         "cut: Admin timetable editor",
         "final: 295 s"
       ],

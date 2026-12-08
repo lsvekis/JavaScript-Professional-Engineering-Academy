@@ -1,0 +1,90 @@
+// app.js · draws the city cards, the request preview and the summary, and handles the form. You write this file.
+
+const STORAGE_KEY = "jspa-weather-cities";
+const DEFAULT_CITIES = ["Toronto", "Lisbon", "Oslo"];
+const $ = (id) => document.querySelector("#" + id);
+let results = [];
+
+// Shows the URL the next request will use.
+function showRequest() {
+  $("request-url").textContent = weatherUrl($("city").value || "Toronto", $("units").value);
+}
+
+// Keeps the request preview up to date while you type.
+function bindPreview() {
+  $("city").addEventListener("input", showRequest);
+}
+
+// Draws one card per result and the summary line.
+function renderCards() {
+  $("cards").replaceChildren(...results.map((r) => {
+    const li = document.createElement("li");
+    li.dataset.city = r.city;
+    if (r.ok) {
+      const text = document.createElement("span");
+      text.className = "reading";
+      text.textContent = formatReading(r.reading);
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = comfortLabel(r.reading.tempC);
+      li.append(text, badge);
+    } else {
+      li.className = "failed";
+      li.textContent = r.city + ": " + r.error;
+    }
+    return li;
+  }));
+  renderSummary();
+}
+
+// Loads every city.
+async function loadDashboard() {
+  $("summary").textContent = "Loading…";
+  results = await getMany(cities, $("units").value);
+  renderCards();
+}
+
+// Draws the summary line.
+function renderSummary() {
+  // TODO (stage 3): #summary: 'Loaded n of m cities.' plus ' Warmest: <city> (<tempC> °C).' when there is one
+}
+
+// Connects the form and the units menu.
+function bindForm() {
+  $("units").addEventListener("change", () => {
+    showRequest();
+    ready = loadDashboard();
+  });
+  $("city-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const r = addCity(cities, $("city").value);
+    $("city-error").textContent = r.ok ? "" : r.error;
+    $("city").setAttribute("aria-invalid", String(!r.ok));
+    if (!r.ok) return;
+    cities = r.cities;
+    saveCities(cities);
+    $("city").value = "";
+    showRequest();
+    ready = getMany([cities.at(-1)], $("units").value).then((more) => {
+      results = [...results, ...more];
+      renderCards();
+    });
+  });
+}
+
+// Saves the city names.
+function saveCities(list) {
+  // TODO (stage 3): localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
+}
+
+// Loads the saved cities, or the defaults.
+function loadCities() {
+  // TODO (stage 3): parse in try/catch; accept a non-empty array of strings, otherwise DEFAULT_CITIES
+  return DEFAULT_CITIES;
+}
+
+let cities = loadCities();
+bindPreview();
+bindForm();
+showRequest();
+let ready = loadDashboard();

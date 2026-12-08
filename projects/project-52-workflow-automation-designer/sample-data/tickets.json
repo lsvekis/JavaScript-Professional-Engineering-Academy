@@ -1,0 +1,47 @@
+[
+  {
+    "id": "T-101",
+    "subject": "Refund request for order 88",
+    "priority": "high",
+    "channel": "email",
+    "amount": 120,
+    "assignee": "",
+    "tags": []
+  },
+  {
+    "id": "T-102",
+    "subject": "Password reset not arriving",
+    "priority": "normal",
+    "channel": "chat",
+    "amount": 0,
+    "assignee": "",
+    "tags": []
+  },
+  {
+    "id": "T-103",
+    "subject": "Invoice shows wrong amount",
+    "priority": "normal",
+    "channel": "email",
+    "amount": 340,
+    "assignee": "",
+    "tags": []
+  },
+  {
+    "id": "T-104",
+    "subject": "Website down for our team",
+    "priority": "urgent",
+    "channel": "phone",
+    "amount": 0,
+    "assignee": "",
+    "tags": []
+  },
+  {
+    "id": "T-105",
+    "subject": "Question about refund timing",
+    "priority": "low",
+    "channel": "chat",
+    "amount": 45,
+    "assignee": "",
+    "tags": []
+  }
+]

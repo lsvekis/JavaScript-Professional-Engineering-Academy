@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-02-10",
+    "region": "North",
+    "product": "Desk lamp",
+    "units": 3,
+    "price": 24.99
+  },
+  {
+    "date": "2026-02-18",
+    "region": "South",
+    "product": "Notebook",
+    "units": 10,
+    "price": 4.5
+  },
+  {
+    "date": "2026-03-02",
+    "region": "North",
+    "product": "Desk lamp",
+    "units": 4,
+    "price": 24.99
+  },
+  {
+    "date": "2026-03-05",
+    "region": "South",
+    "product": "Notebook",
+    "units": 20,
+    "price": 4.5
+  },
+  {
+    "date": "2026-03-09",
+    "region": "North",
+    "product": "Gel pens",
+    "units": 12,
+    "price": 3.25
+  },
+  {
+    "date": "2026-03-15",
+    "region": "West",
+    "product": "Plant pot",
+    "units": 5,
+    "price": 15
+  },
+  {
+    "date": "2026-03-21",
+    "region": "South",
+    "product": "Desk lamp",
+    "units": 2,
+    "price": 24.99
+  },
+  {
+    "date": "2026-03-28",
+    "region": "West",
+    "product": "Notebook",
+    "units": 6,
+    "price": 4.5
+  }
+]

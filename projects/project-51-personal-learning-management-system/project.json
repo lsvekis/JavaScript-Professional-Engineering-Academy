@@ -1,0 +1,217 @@
+{
+  "id": "project-51",
+  "title": "Personal Learning Management System",
+  "level": 6,
+  "runtime": "browser",
+  "version": "1.0.0",
+  "summary": "A personal learning platform: enrol in courses, complete lessons, take a graded quiz and earn a certificate. An LMS service owns the rules and announces events (enrolled, lesson completed, quiz graded, course completed) that the page listens to.",
+  "problem": "Learning platforms look like lists of lessons, but the interesting part is the rules: a course is complete only when every lesson is done and the quiz is passed, progress and time left must always agree, and many parts of the page (cards, notifications, certificate, storage) must react to the same change. An event bus lets the service announce changes once and every part of the page subscribe.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview).",
+  "requirements": [
+    "Two fictional courses with lessons (minutes) and a quiz.",
+    "Progress per course: lessons done, percent and minutes left, shown as an accessible progress bar.",
+    "Lessons can only be completed after enrolling; completing twice changes nothing.",
+    "Quizzes are graded with the wrong questions listed; 70% passes; the best score is kept.",
+    "A course is complete when every lesson is done and the quiz is passed; course:completed is emitted exactly once.",
+    "Notifications, the overview line, the certificate and storage all react to the LMS's events."
+  ],
+  "userStories": [
+    "As a learner, I want to see how much is left in each course.",
+    "As a learner, I want a certificate when I finish.",
+    "As a developer, I want new features to subscribe to events instead of changing the service."
+  ],
+  "acceptance": [
+    "Completing Variables shows 'Completed Variables (33%)' and '1 of 3 lessons · 35 min left'.",
+    "A quiz with one right answer shows 'Quiz: 1 of 3 (33%). Not passed yet. Review q2, q3.'",
+    "Finishing every lesson and passing the quiz shows the certificate for Dana Lee."
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "Cards, course page, quiz, notices, certificate."
+      },
+      {
+        "name": "Domain and service",
+        "file": "lms.js",
+        "role": "createBus, completeLesson, courseProgress, gradeQuiz, isComplete, createLms, nextLesson, certificate, overview. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders state and subscribes to events. Your work."
+      }
+    ],
+    "flow": "Click → lms.complete(course, lesson) → state changes → bus.emit('lesson:completed') → notices + cards + storage · last step → bus.emit('course:completed') → certificate"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "bus-and-progress",
+      "title": "Event bus and progress",
+      "lessons": [
+        "lesson-131",
+        "lesson-129"
+      ],
+      "goal": "Model progress and build the event bus the rest of the app will use.",
+      "concepts": [
+        "publish/subscribe",
+        "pure state updates",
+        "derived data"
+      ],
+      "steps": [
+        "Read COURSES and emptyState.",
+        "Implement createBus, completeLesson and courseProgress.",
+        "Implement renderCourses.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "lms.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-bus-and-progress",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "lms-service",
+      "title": "The LMS service",
+      "lessons": [
+        "lesson-133",
+        "lesson-131",
+        "lesson-127"
+      ],
+      "goal": "Put the rules in a service that announces every change.",
+      "concepts": [
+        "services own state",
+        "events as the contract between layers",
+        "emit exactly once"
+      ],
+      "steps": [
+        "Implement gradeQuiz, isComplete and createLms.",
+        "Implement openCourse, bindEvents and subscribe.",
+        "Enrol, complete a lesson and take the quiz.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "lms.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-lms-service",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "certificates-and-storage",
+      "title": "Certificates and storage",
+      "lessons": [
+        "lesson-135",
+        "lesson-141"
+      ],
+      "goal": "React to course completion and keep progress between visits.",
+      "concepts": [
+        "new features as new subscribers",
+        "focus management",
+        "validating saved data"
+      ],
+      "steps": [
+        "Implement nextLesson, certificate and overview.",
+        "Implement renderOverview, subscribeMore and loadState.",
+        "Finish a course.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "lms.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-certificates-and-storage",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "lms.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "lms.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "lms.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/lms.test.js"
+  },
+  "sampleData": [
+    "sample-data/courses.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "The certificate appears twice.",
+      "fix": "Emit course:completed only when the course was not complete before the action."
+    },
+    {
+      "problem": "Cards do not update after a click.",
+      "fix": "Re-render in the bus handlers; the click handler only calls the service."
+    },
+    {
+      "problem": "Progress is lost after a reload.",
+      "fix": "Save lms.state in a handler for every event."
+    }
+  ],
+  "extensions": [
+    "Add a third course loaded from JSON.",
+    "Track time spent per lesson.",
+    "Send a reminder notice when a course has not been opened for 7 days (inject the date)."
+  ],
+  "prompts": [
+    "Context: I am building the academy's Personal Learning Management System. Task: explain how the event bus keeps my LMS service independent of the page. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My Personal Learning Management System passes the visible tests. Task: check that course:completed can never be emitted twice. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the Personal Learning Management System. Task: help me plan this extension: add a streak counter as a new subscriber. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-action=enroll]').click();"
+}

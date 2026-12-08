@@ -1,0 +1,116 @@
+// app.js · draws the entry cards, the skills matrix, the summary, the Markdown and case-study previews, the add-entry form and import/export. You write this file.
+
+const KEY = "jspa-portfolio";
+const $ = (id) => document.querySelector("#" + id);
+let entries = loadEntries();
+let selectedId = entries[0] ? entries[0].id : null;
+let nextId = 100;
+
+// The entry cards.
+function renderEntries() {
+  $("entries").replaceChildren(...sortEntries(entries, $("sort").value).map((e) => {
+    const r = readiness(e);
+    const card = Object.assign(document.createElement("article"), { className: "card" });
+    card.dataset.id = e.id;
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-label", e.title + " readiness");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(r.score));
+    bar.append(Object.assign(document.createElement("span"), { style: "width:" + r.score + "%" }));
+    const missing = Object.assign(document.createElement("ul"), { className: "missing" });
+    missing.append(...r.missing.map((m) => Object.assign(document.createElement("li"), { textContent: m })));
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: "Case study" });
+    b.dataset.case = e.id;
+    b.setAttribute("aria-label", "Case study for " + e.title);
+    card.append(Object.assign(document.createElement("h3"), { textContent: e.title }), Object.assign(document.createElement("p"), { className: "small", textContent: "Project " + e.project + " · Level " + e.level + " · " + e.skills.join(", ") }), bar, Object.assign(document.createElement("p"), { className: "score", textContent: "Readiness " + r.score + "%" }), missing, b);
+    return card;
+  }));
+}
+
+// Skill choices for the form.
+function renderSkillChoices() {
+  $("f-skills").replaceChildren(Object.assign(document.createElement("legend"), { textContent: "Skills shown" }), ...SKILLS.map((s) => {
+    const label = document.createElement("label");
+    label.append(Object.assign(document.createElement("input"), { type: "checkbox", value: s }), " " + s);
+    return label;
+  }));
+}
+
+// The add-entry form.
+function bindForm() {
+  $("entry-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const entry = {
+      id: "e" + nextId,
+      title: $("f-title").value.trim(),
+      project: $("f-project").value === "" ? NaN : Number($("f-project").value),
+      level: Number($("f-level").value),
+      skills: [...$("f-skills").querySelectorAll("input:checked")].map((i) => i.value),
+      summary: $("f-summary").value.trim(),
+      challenge: "",
+      learned: "",
+      repo: $("f-repo").value.trim(),
+      tests: Number($("f-tests").value || 0),
+      a11yChecked: $("f-a11y").checked,
+    };
+    const errors = validateEntry(entry, entries);
+    $("entry-errors").replaceChildren(...errors.map((e) => Object.assign(document.createElement("li"), { textContent: e })));
+    if (errors.length) return;
+    nextId += 1;
+    entries = [...entries, entry];
+    save();
+    $("entry-form").reset();
+    render();
+  });
+}
+
+// The skills matrix.
+function renderMatrix() {
+  // TODO (stage 2): a row per skillsMatrix row: skill, project numbers ('—' and class gap when none), count
+}
+
+// The summary line.
+function renderSummary() {
+  // TODO (stage 2): '5 entries · 2 ready · average readiness 88% · levels 3, 4, 5, 6 · gaps: Performance' (or 'no gaps')
+}
+
+// Sorting.
+function bindSort() {
+  // TODO (stage 2): #sort change → renderEntries
+}
+
+// The written portfolio.
+function renderWriting() {
+  // TODO (stage 3): #readme gets toMarkdown(entries in the current sort order); #case-study gets caseStudy of the selected entry
+}
+
+// Case studies, export and import.
+function bindWriting() {
+  // TODO (stage 3): Case study buttons select an entry and render the writing; Export fills #io; Import runs importPortfolio, replaces the entries when any are valid and reports 'Imported n entries.' (or 'Nothing imported.') plus the errors
+}
+
+// Saves the portfolio.
+function save() {
+  // TODO (stage 3): write exportPortfolio(entries) to KEY
+}
+
+// Loads the portfolio.
+function loadEntries() {
+  // TODO (stage 3): read KEY with importPortfolio; fall back to a copy of ENTRIES
+  return structuredClone(ENTRIES);
+}
+
+function render() {
+  renderEntries();
+  renderMatrix();
+  renderSummary();
+  renderWriting();
+}
+renderSkillChoices();
+bindForm();
+bindSort();
+bindWriting();
+render();

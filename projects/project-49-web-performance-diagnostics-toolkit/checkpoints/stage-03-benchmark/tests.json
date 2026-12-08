@@ -1,0 +1,122 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Resource table and timing line",
+      "kind": "check",
+      "code": "return document.querySelectorAll('#resources tbody tr').length === 8 && document.querySelector('#timing').textContent === '8 requests · median 195.0 ms · p95 1.24 s' && document.querySelector('#resources tbody tr:last-child').textContent === 'analytics.jsscript42 KB1.24 sNo'",
+      "expectText": "8 rows; '8 requests · median 195.0 ms · p95 1.24 s'"
+    },
+    {
+      "name": "Advice names the files",
+      "kind": "check",
+      "code": "const items = [...document.querySelectorAll('#issues li')].map((li) => li.textContent); return items.length === 4 && items[2] === 'Compress hero.jpg (480 KB).'",
+      "expectText": "4 issues incl. 'Compress hero.jpg (480 KB).'"
+    },
+    {
+      "name": "Budget rows",
+      "kind": "check",
+      "code": "const cells = [...document.querySelectorAll('#budget tbody tr')].map((tr) => tr.lastElementChild.textContent); const first = document.querySelector('#budget tbody tr').textContent; document.querySelector('#b-total').value = '1100'; document.querySelector('#budget-form').requestSubmit(); return cells.join('|') === 'Over by 263 KB|Over by 147 KB|Over by 186 KB|Pass' && first === 'Total size1,063 KB800 KBOver by 263 KB' && document.querySelector('#budget tbody tr .pass') !== null",
+      "expectText": "3 over, 1 pass; raising the budget passes"
+    },
+    {
+      "name": "The benchmark reports medians",
+      "kind": "check",
+      "code": "document.querySelector('#run-bench').click(); const items = [...document.querySelectorAll('#bench li')].map((li) => li.textContent); return items.length === 3 && /^\\+= concatenation: median [\\d.]+ (ms|s), p95 [\\d.]+ (ms|s) \\(30 runs\\)$/.test(items[0]) && /(faster than|No clear difference)/.test(items[2])",
+      "expectText": "two result lines and a comparison"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Statistics",
+      "kind": "value",
+      "expr": "[stats([120, 210, 640, 180, 900, 40, 160, 1240]), stats([3, 1, 2]).median, stats([])]",
+      "expect": [
+        {
+          "count": 8,
+          "min": 40,
+          "max": 1240,
+          "mean": 436.25,
+          "median": 195,
+          "p95": 1240
+        },
+        2,
+        null
+      ]
+    },
+    {
+      "name": "Formatting times",
+      "kind": "value",
+      "expr": "[formatMs(0.4213), formatMs(195), formatMs(1240), formatMs(999.96)]",
+      "expect": [
+        "0.42 ms",
+        "195.0 ms",
+        "1.24 s",
+        "1000.0 ms"
+      ]
+    },
+    {
+      "name": "Resource audit",
+      "kind": "value",
+      "expr": "(() => { const a = analyzeResources(RESOURCES); return [a.totalKB, a.requests, a.byType, a.slowest, a.issues]; })()",
+      "expect": [
+        1063,
+        8,
+        {
+          "document": 18,
+          "css": 64,
+          "script": 447,
+          "image": 486,
+          "font": 48
+        },
+        [
+          "analytics.js",
+          "hero.jpg",
+          "app-vendor.js"
+        ],
+        [
+          "Load app-vendor.js with defer or async (it blocks rendering).",
+          "Split app-vendor.js (310 KB); scripts over 250 KB delay interaction.",
+          "Compress hero.jpg (480 KB).",
+          "analytics.js took 1,240 ms. Load it later or remove it."
+        ]
+      ]
+    },
+    {
+      "name": "Budget",
+      "kind": "value",
+      "expr": "checkBudget(analyzeResources(RESOURCES), { totalKB: 800, scriptKB: 450, imageKB: 300, requests: 10 }).map((r) => r.metric + ':' + r.ok)",
+      "expect": [
+        "Total size:false",
+        "JavaScript:true",
+        "Images:false",
+        "Requests:true"
+      ]
+    },
+    {
+      "name": "Benchmark with a fake clock",
+      "kind": "value",
+      "expr": "(() => { let t = 0; let calls = 0; const samples = benchmark(() => { calls++; t += 5; }, { iterations: 4, now: () => t }); return [samples, calls]; })()",
+      "expect": [
+        [
+          5,
+          5,
+          5,
+          5
+        ],
+        5
+      ]
+    },
+    {
+      "name": "Comparing",
+      "kind": "value",
+      "expr": "[compare('A', [10, 12, 11], 'B', [2, 3, 2]), compare('A', [1, 2, 3], 'B', [10, 11, 12]), compare('A', [10, 10], 'B', [10.5, 10.5])]",
+      "expect": [
+        "B is 5.5× faster than A",
+        "A is 5.5× faster than B",
+        "No clear difference between A and B"
+      ]
+    }
+  ]
+}

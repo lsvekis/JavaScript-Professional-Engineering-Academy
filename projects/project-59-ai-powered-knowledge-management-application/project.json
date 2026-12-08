@@ -1,0 +1,218 @@
+{
+  "id": "project-59",
+  "title": "AI-Powered Knowledge Management Application",
+  "level": 6,
+  "runtime": "browser+optional-ai",
+  "version": "1.0.0",
+  "summary": "A team handbook as linked notes: [[wiki links]] connect notes, every note shows its backlinks and missing pages, a TF-IDF index ranks search results, and questions are answered from the best-matching notes with numbered citations. The answer comes from an offline fixture by default or the academy's practice AI on the website, and every citation is checked before the answer is shown.",
+  "problem": "Knowledge tools are only trusted when answers can be traced back to the notes they came from. That needs links and backlinks to navigate, a search that ranks rare words above common ones, and an answer step that cites sources and is checked: a citation must point at a real source and every sentence must be backed by one. Retrieval decides what the AI sees, so most of the quality comes from ordinary JavaScript.",
+  "scope": "Level 6 is application mastery. The logic file is organised the way larger applications are (models, services, an event bus or strategies) and never touches the page; app.js is a thin view that renders state and forwards events. All data is fictional and saved in localStorage (memory-only in the website's preview). Answers use an offline fixture by default. On the academy website you can switch to the practice AI (a rule-based stand-in at https://api.example.com/ai/chat, fictional key demo-ai-key, five requests per run). Never put a real API key in browser code.",
+  "requirements": [
+    "[[Title]] links connect notes by slug; backlinks and missing pages are computed from all notes.",
+    "Search ranks notes with TF-IDF (title words count twice) and shows a snippet.",
+    "New notes need a unique title and some text.",
+    "Questions use the top three search results as numbered sources.",
+    "Answerers share one interface and fall back in order; the fixture works offline.",
+    "Answers are verified: at least one citation, every citation matches a source, every sentence has a citation."
+  ],
+  "userStories": [
+    "As a team member, I want to find the right note without knowing its title.",
+    "As a reader, I want to see which notes link to the one I am reading.",
+    "As a team lead, I want AI answers that show where they came from."
+  ],
+  "acceptance": [
+    "The graph line reads '6 notes · 7 links · missing: Testing handbook'.",
+    "Rollback guide shows backlinks from Deploy checklist and Incident log.",
+    "Searching 'rollback' lists Rollback guide first.",
+    "Asking 'What happens when a deploy fails?' gives an answer with [1] citations and 'Checked: every sentence cites a source.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Page",
+        "file": "index.html + style.css",
+        "role": "List, note view, search, ask panel, new-note form."
+      },
+      {
+        "name": "Knowledge engine",
+        "file": "kb.js",
+        "role": "Links, graph, index, search, answerers, verification. Your work."
+      },
+      {
+        "name": "View",
+        "file": "app.js",
+        "role": "Renders notes and answers and forwards events. Your work."
+      }
+    ],
+    "flow": "Question → search(index, question, 3) → numbered sources → answerer (fixture or practice AI, with fallback) → verifyAnswer → answer + sources + check"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "links-and-backlinks",
+      "title": "Links and backlinks",
+      "lessons": [
+        "lesson-129",
+        "lesson-131"
+      ],
+      "goal": "Connect notes with wiki links and show what links where.",
+      "concepts": [
+        "graphs from text",
+        "backlinks",
+        "missing pages"
+      ],
+      "steps": [
+        "Read NOTES and their [[links]].",
+        "Implement slugify, extractLinks and buildGraph.",
+        "Implement renderList, openNote, renderGraphInfo and bindNotes.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "kb.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-links-and-backlinks",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "search-index",
+      "title": "A search index",
+      "lessons": [
+        "lesson-140",
+        "lesson-128"
+      ],
+      "goal": "Rank notes with TF-IDF and add new notes.",
+      "concepts": [
+        "tokenizing",
+        "TF-IDF ranking",
+        "rebuilding derived data"
+      ],
+      "steps": [
+        "Implement tokenize, buildIndex, search, snippet and validateNote.",
+        "Implement bindSearch and bindNewNote.",
+        "Search, then add the missing Testing handbook.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "kb.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-search-index",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "answers-with-citations",
+      "title": "Answers with citations",
+      "lessons": [
+        "lesson-140",
+        "lesson-138",
+        "lesson-135"
+      ],
+      "goal": "Answer questions from the notes, cite the sources and check the citations.",
+      "concepts": [
+        "retrieval before generation",
+        "injected answerers and fallback",
+        "verifying AI output"
+      ],
+      "steps": [
+        "Implement createFixtureAnswerer, createPracticeAnswerer, verifyAnswer and askQuestion.",
+        "Implement chooseAnswerers, renderAnswer, bindAsk and loadNotes.",
+        "Ask a question and open a source.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 6,
+      "scripts": [
+        "kb.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-answers-with-citations",
+      "starterFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "index.html",
+        "kb.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "index.html",
+      "kb.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "index.html",
+      "kb.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/kb.test.js"
+  },
+  "sampleData": [
+    "sample-data/notes.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "Backlinks are empty after adding a note.",
+      "fix": "Rebuild the graph and the index after every change (refresh())."
+    },
+    {
+      "problem": "Common words dominate search.",
+      "fix": "The idf part lowers words that appear in many notes; check df and N."
+    },
+    {
+      "problem": "The answer has no citations.",
+      "fix": "verifyAnswer reports it; never show an uncited answer as fact."
+    }
+  ],
+  "extensions": [
+    "Highlight the query words in snippets.",
+    "Show a small graph of the open note and its neighbours.",
+    "Let the answerer refuse when the best search score is too low."
+  ],
+  "prompts": [
+    "Context: I am building the academy's AI-Powered Knowledge Base. Task: explain how TF-IDF ranks Rollback guide above other notes for 'rollback'. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My AI-Powered Knowledge Base passes the visible tests. Task: check verifyAnswer for answers it would wrongly accept. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the AI-Powered Knowledge Base. Task: help me plan this extension: add tag filters to the search. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('#ask').click();"
+}

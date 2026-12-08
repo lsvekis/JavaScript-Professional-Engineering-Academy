@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Learning Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app wide">
+    <h1>Learning Hub</h1>
+    <div class="field"><label for="learner">Your name (for certificates)</label><input id="learner" value="Dana Lee" autocomplete="name"></div>
+    <p id="overview" role="status"></p>
+    <div id="courses" class="cards"></div>
+    <section id="detail" hidden aria-labelledby="detail-title">
+      <h2 id="detail-title"></h2>
+      <p id="next-up" class="muted"></p>
+      <ol id="lessons" class="list"></ol>
+      <h3>Quiz</h3>
+      <form id="quiz" novalidate></form>
+      <p id="quiz-result" role="status"></p>
+    </section>
+    <div id="certificate" class="certificate" hidden tabindex="-1"></div>
+    <h2>Notifications</h2>
+    <ul id="notices" aria-live="polite"></ul>
+  </main>
+  <script src="lms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

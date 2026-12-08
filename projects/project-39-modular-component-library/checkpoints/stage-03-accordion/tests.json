@@ -1,0 +1,104 @@
+{
+  "stage": 3,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The switch reports its state",
+      "kind": "check",
+      "code": "const s = document.querySelector('[role=switch]'); s.click(); return s.getAttribute('aria-checked') === 'true' && document.querySelector('#log').lastElementChild.textContent === 'Dark mode on'",
+      "expectText": "aria-checked true; log 'Dark mode on'"
+    },
+    {
+      "name": "Tabs are wired with ARIA",
+      "kind": "check",
+      "code": "const tabs = document.querySelectorAll('[role=tab]'); const panels = document.querySelectorAll('[role=tabpanel]'); return tabs[0].getAttribute('aria-selected') === 'true' && tabs[1].tabIndex === -1 && panels[1].hidden && tabs[0].getAttribute('aria-controls') === panels[0].id && panels[0].getAttribute('aria-labelledby') === tabs[0].id",
+      "expectText": "aria-selected, roving tabindex, linked panels"
+    },
+    {
+      "name": "Arrow keys move between tabs",
+      "kind": "check",
+      "code": "const list = document.querySelector('[role=tablist]'); const key = (k) => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); document.querySelector('[role=tab]').focus(); key('ArrowLeft'); const tabs = document.querySelectorAll('[role=tab]'); return tabs[2].getAttribute('aria-selected') === 'true' && !document.querySelectorAll('[role=tabpanel]')[2].hidden && document.querySelector('#log').lastElementChild.textContent === 'Tab: Theming' && list.contains(document.activeElement)",
+      "expectText": "ArrowLeft from the first tab selects 'Theming'"
+    },
+    {
+      "name": "Accordion: one panel at a time",
+      "kind": "check",
+      "code": "const b = document.querySelectorAll('[data-component=accordion] h2 button'); b[0].click(); b[1].click(); return b[0].getAttribute('aria-expanded') === 'false' && b[1].getAttribute('aria-expanded') === 'true' && document.getElementById(b[1].getAttribute('aria-controls')).hidden === false && mounted.accordion.openItems.join() === '1'",
+      "expectText": "second open, first closed"
+    },
+    {
+      "name": "The event log records everything",
+      "kind": "check",
+      "code": "return [...document.querySelectorAll('#log li')].map((li) => li.textContent).slice(-3).join('|') === 'Open: Is it accessible?|Closed: Is it accessible?|Open: Does it need a framework?'",
+      "expectText": "Open, Closed, Open lines"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "on, emit and unsubscribe",
+      "kind": "value",
+      "expr": "(() => { const e = new Emitter(); const seen = []; const off = e.on('x', (d) => seen.push(d)); e.on('x', (d) => seen.push(d * 10)); const n = e.emit('x', 1); off(); e.emit('x', 2); return [n, seen, e.emit('nothing')]; })()",
+      "expect": [
+        2,
+        [
+          1,
+          10,
+          20
+        ],
+        0
+      ]
+    },
+    {
+      "name": "Tabs wrap around and announce changes",
+      "kind": "value",
+      "expr": "(() => { const t = new TabsModel(3); const events = []; t.on('change', (d) => events.push(d.previous + '>' + d.index)); t.prev(); t.next(); const same = t.select(0); t.last(); return [t.index, events, same]; })()",
+      "expect": [
+        2,
+        [
+          "0>2",
+          "2>0",
+          "0>2"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "State is private and validated",
+      "kind": "value",
+      "expr": "(() => { const t = new TabsModel(3, 9); let err = ''; try { new TabsModel(0); } catch (e) { err = e.name; } return [Object.keys(t), t.index, t.count, err]; })()",
+      "expect": [
+        [],
+        2,
+        3,
+        "RangeError"
+      ]
+    },
+    {
+      "name": "Single mode closes the others",
+      "kind": "value",
+      "expr": "(() => { const g = new DisclosureGroup(3); const events = []; g.on('toggle', (d) => events.push(d.index + (d.open ? '+' : '-'))); g.toggle(0); g.toggle(2); g.toggle(2); return [g.openItems, events]; })()",
+      "expect": [
+        [],
+        [
+          "0+",
+          "0-",
+          "2+",
+          "2-"
+        ]
+      ]
+    },
+    {
+      "name": "Multiple mode keeps several open",
+      "kind": "value",
+      "expr": "(() => { const g = new DisclosureGroup(3, { multiple: true }); g.toggle(2); g.toggle(0); let err = ''; try { g.toggle(5); } catch (e) { err = e.message; } return [g.openItems, g.isOpen(1), err]; })()",
+      "expect": [
+        [
+          0,
+          2
+        ],
+        false,
+        "No panel 5"
+      ]
+    }
+  ]
+}

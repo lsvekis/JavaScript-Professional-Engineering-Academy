@@ -1,0 +1,237 @@
+{
+  "id": "project-42",
+  "title": "File Organization Utility",
+  "level": 5,
+  "runtime": "node",
+  "version": "1.0.0",
+  "summary": "A Node.js utility that tidies a folder: plan shows where every file would go, apply moves them into images, documents, audio and archives folders without overwriting anything, and undo puts them back from a log.",
+  "problem": "A downloads folder fills up with hundreds of mixed files. A script can sort them, but a careless one overwrites files or moves things you cannot find again. A professional tool shows a plan first (a dry run), skips conflicts, writes a log of what it did and can undo it.",
+  "scope": "Level 5 is professional Node.js work, so the logic file is the project: plain CommonJS with no page code. `cli.js` (provided) runs it in Node.js with the real file system: `node cli.js help`. On the website, `app.js` (provided) is a browser terminal that runs the same commands against `memory-fs.js`, an in-memory stand-in for `node:fs/promises`. Passing the file system in (dependency injection) is what makes the tool testable.",
+  "requirements": [
+    "Categorize by extension, ignoring case: images, documents, audio, archives, other; hidden files (starting with .) are left alone.",
+    "plan [folder] lists every move and a summary without changing anything.",
+    "apply [folder] creates the subfolders, moves the files, skips any whose target already exists and writes organize-log.json.",
+    "undo moves the logged files back and deletes the log.",
+    "A missing folder prints 'Folder not found: <name>' with exit code 1."
+  ],
+  "userStories": [
+    "As a user, I want to see the plan before anything moves.",
+    "As a user, I want my existing files never to be overwritten.",
+    "As a user, I want to undo the last run."
+  ],
+  "acceptance": [
+    "plan prints 'inbox/holiday.JPG → inbox/images/holiday.JPG'.",
+    "apply prints 'Moved 5 files (archives: 1, audio: 1, documents: 1, images: 1, other: 1). Skipped 1: inbox/documents/notes.txt already exists.'",
+    "undo prints 'Restored 5 files.'"
+  ],
+  "architecture": {
+    "layers": [
+      {
+        "name": "Entry point",
+        "file": "cli.js",
+        "role": "Passes node:fs/promises. Provided."
+      },
+      {
+        "name": "Logic",
+        "file": "organize.js",
+        "role": "categoryFor, planMoves, scan, applyMoves, summarize, runCli. Your work."
+      },
+      {
+        "name": "Test stand-in",
+        "file": "memory-fs.js",
+        "role": "In-memory node:fs/promises. Provided."
+      },
+      {
+        "name": "Browser terminal",
+        "file": "index.html + app.js",
+        "role": "Provided."
+      }
+    ],
+    "flow": "plan → scan(fs, dir) → planMoves(dir, names) → print · apply → applyMoves(fs, moves) → { moved, skipped } → write organize-log.json · undo → read log → rename back → unlink log"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "slug": "plan",
+      "title": "Plan the moves",
+      "lessons": [
+        "lesson-108",
+        "lesson-107"
+      ],
+      "goal": "Decide where each file belongs without touching the disk.",
+      "concepts": [
+        "extensions and case",
+        "pure planning functions",
+        "dry runs"
+      ],
+      "steps": [
+        "Implement categoryFor and planMoves.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "organize.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-01-plan",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "move-safely",
+      "title": "Move files safely",
+      "lessons": [
+        "lesson-108",
+        "lesson-123"
+      ],
+      "goal": "Read a folder and move files without ever overwriting.",
+      "concepts": [
+        "readdir withFileTypes",
+        "stat to test existence",
+        "mkdir recursive",
+        "rename"
+      ],
+      "steps": [
+        "Implement scan and applyMoves.",
+        "Run the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "organize.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-02-move-safely",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "cli-and-undo",
+      "title": "Commands and undo",
+      "lessons": [
+        "lesson-110",
+        "lesson-145"
+      ],
+      "goal": "Wire plan, apply and undo, with a log file.",
+      "concepts": [
+        "writing a log",
+        "reversing operations",
+        "helpful errors"
+      ],
+      "steps": [
+        "Implement summarize and runCli.",
+        "Run plan, apply and undo in the browser terminal.",
+        "Download the project and try it on a copy of a real folder.",
+        "Run all the tests."
+      ],
+      "env": "dom",
+      "level": 5,
+      "scripts": [
+        "memory-fs.js",
+        "organize.js",
+        "app.js"
+      ],
+      "dir": "checkpoints/stage-03-cli-and-undo",
+      "starterFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ],
+      "completeFiles": [
+        "app.js",
+        "cli.js",
+        "index.html",
+        "memory-fs.js",
+        "organize.js",
+        "style.css"
+      ]
+    }
+  ],
+  "files": {
+    "starter": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "organize.js",
+      "style.css"
+    ],
+    "solution": [
+      "app.js",
+      "cli.js",
+      "index.html",
+      "memory-fs.js",
+      "organize.js",
+      "style.css"
+    ]
+  },
+  "tests": {
+    "browser": "checkpoints/stage-*/tests.json",
+    "node": "tests/organize.test.js"
+  },
+  "sampleData": [
+    "sample-data/inbox-listing.json"
+  ],
+  "troubleshooting": [
+    {
+      "problem": "A file vanished.",
+      "fix": "Never rename onto an existing path: stat the target first and skip it."
+    },
+    {
+      "problem": "rename fails with ENOENT.",
+      "fix": "Create the target folder first with mkdir(..., { recursive: true })."
+    },
+    {
+      "problem": "undo puts files in the wrong order.",
+      "fix": "Undo in reverse order of the moves."
+    }
+  ],
+  "extensions": [
+    "Add a --by-date option that sorts into YYYY-MM folders using stat().mtime.",
+    "Read extra categories from organize.config.json.",
+    "Rename clashing files to name (2).ext instead of skipping."
+  ],
+  "prompts": [
+    "Context: I am building the academy's File Organization Utility. Task: explain why my tool plans first and how applyMoves avoids overwriting. Constraints: explain the idea and point to the line that matters; do not write the whole solution. Expected behaviour: I can finish the stage myself. Testing: suggest two inputs that would show whether my code is right.",
+    "Context: My File Organization Utility passes the visible tests. Task: check my runCli for any path where files could be lost. Constraints: do not rewrite my code; list issues in order of importance. Expected behaviour: I understand each issue and can fix it. Testing: give one test case per issue.",
+    "Context: I finished the File Organization Utility. Task: help me plan this extension: add a --by-date option. Constraints: keep the logic file free of page code; existing tests must still pass. Expected behaviour: a short plan with the functions to add or change. Testing: describe the new tests I should write first."
+  ],
+  "demo": "document.querySelector('[data-run=\"plan\"]').click();",
+  "recurring": "Runs in Node.js 18 or later: `node cli.js plan ./Downloads`. Try it on a copy of a folder first."
+}

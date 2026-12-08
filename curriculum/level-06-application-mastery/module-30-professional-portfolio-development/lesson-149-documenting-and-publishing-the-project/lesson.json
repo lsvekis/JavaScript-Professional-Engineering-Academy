@@ -169,7 +169,7 @@
       "question": "Hide known limitations, or list them honestly in the README?",
       "options": [
         "Hide them",
-        "List them with planned fixes",
+        "List them with the fixes you intend to make",
         "Delete the features",
         "Ignore"
       ],

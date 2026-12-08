@@ -255,11 +255,11 @@
       "explanation": "Group requirements by priority and check that the Musts fit the time available.",
       "sampleInput": "None",
       "expectedOutput": [
-        "MUST   R1, R2  6 days planned",
-        "SHOULD R3      3 days planned",
+        "MUST   R1, R2  6 days scheduled",
+        "SHOULD R3      3 days scheduled",
         "COULD  R4      5 days does not fit",
         "WONT   R5      30 days (not this release)",
-        "planned: 9 of 10 days"
+        "scheduled: 9 of 10 days"
       ],
       "mistakes": [
         "Treating every requirement as a must, so nothing can be cut when time runs short."

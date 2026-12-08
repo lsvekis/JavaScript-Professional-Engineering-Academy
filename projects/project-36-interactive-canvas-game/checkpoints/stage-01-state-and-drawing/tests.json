@@ -1,0 +1,35 @@
+{
+  "stage": 1,
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "The arrow keys move the basket",
+      "kind": "check",
+      "code": "document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })); return game.player.x === 152 && document.querySelector('#hud').textContent === 'Score 0 · Lives 3 · Level 1'",
+      "expectText": "x 152; 'Score 0 · Lives 3 · Level 1'"
+    }
+  ],
+  "logicTests": [
+    {
+      "name": "Moving the basket",
+      "kind": "value",
+      "expr": "[movePlayer(createGame(), 1).player.x, movePlayer(createGame(), -20).player.x, movePlayer({ ...createGame(), player: { x: 275, w: 40 } }, 1).player.x, createGame().player.x]",
+      "expect": [
+        152,
+        0,
+        280,
+        140
+      ]
+    },
+    {
+      "name": "Catching",
+      "kind": "value",
+      "expr": "[caught({ x: 150, y: 212, size: 10 }, { x: 140, w: 40 }), caught({ x: 100, y: 212, size: 10 }, { x: 140, w: 40 }), caught({ x: 150, y: 100, size: 10 }, { x: 140, w: 40 })]",
+      "expect": [
+        true,
+        false,
+        false
+      ]
+    }
+  ]
+}

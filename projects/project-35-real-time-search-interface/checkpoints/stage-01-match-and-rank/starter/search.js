@@ -1,0 +1,49 @@
+// search.js · search. Matching and ranking, a debounce helper, an asynchronous search service that can be cancelled, and highlighting.
+
+// Fictional catalogue.
+const CATALOG = [
+  { id: 1, title: "JavaScript Patterns in Practice", author: "Rina Solano" },
+  { id: 2, title: "Async Adventures", author: "Tomas Berg" },
+  { id: 3, title: "The Java Coffee Guide", author: "Mei Ota" },
+  { id: 4, title: "Practical Testing", author: "Rina Solano" },
+  { id: 5, title: "Event Loops Explained", author: "Dev Kumar" },
+  { id: 6, title: "Patterns for the Web", author: "Ana Lima" },
+  { id: 7, title: "Learning Canvas", author: "Tomas Berg" },
+  { id: 8, title: "Script and Story", author: "Ola Jansen" },
+];
+// Lower case, trimmed, single spaces.
+const normalize = (text) => text.toLowerCase().trim().replace(/\s+/g, " ");
+
+// Matching items, best first.
+function searchCatalog(query, catalog) {
+  // TODO (stage 1): words = normalize(query) split on spaces; no words → []; keep items whose normalized title + author contains every word; sort by rank (title starts 0, title contains 1, otherwise 2) then title
+  return [];
+}
+
+// Calls fn only after the calls stop for ms milliseconds.
+function debounce(fn, ms) {
+  // TODO (stage 2): return a function that clears the previous timer and starts a new one; add a cancel() method
+  return fn;
+}
+
+// A pretend remote search: answers after delayMs and can be cancelled.
+function createSearchService(catalog, delayMs) {
+  // TODO (stage 2): return async (query, signal) => { wait delayMs, rejecting with an AbortError DOMException if the signal aborts; then return searchCatalog(query, catalog) }
+  return async () => [];
+}
+
+// Splits text into parts, marking the ones that match a query word.
+function highlightParts(text, query) {
+  // TODO (stage 3): escape each query word for a RegExp, split text on /(w1|w2)/i (a capture group keeps the matches) and return non-empty parts as { text, mark }
+  return [{ text, mark: false }];
+}
+
+// The next active index for a key press.
+function moveSelection(index, key, count) {
+  // TODO (stage 3): count 0 → -1; ArrowDown next (wrap to 0), ArrowUp previous (wrap to the end; from -1 too), Home 0, End last, other keys keep the index
+  return index;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { CATALOG, normalize, searchCatalog, debounce, createSearchService, highlightParts, moveSelection };
+}
