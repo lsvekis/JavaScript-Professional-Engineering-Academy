@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-147-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Loading then data",
+      "kind": "output",
+      "expect": [
+        "[\"Loading\u2026\", \"Yoga, Spin\"]"
+      ]
+    }
+  ]
+}

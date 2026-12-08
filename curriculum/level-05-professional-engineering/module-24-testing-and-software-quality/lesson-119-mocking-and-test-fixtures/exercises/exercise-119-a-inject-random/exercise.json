@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Make randomness testable",
+  "objective": "Inject the random generator so a test can choose the outcome.",
+  "prediction": {
+    "question": "Can a test check that the first roll is exactly 6?",
+    "options": [
+      "Yes, always",
+      "No, the result is random each run",
+      "Only in Node",
+      "Only with await"
+    ],
+    "answer": 1,
+    "explanation": "Math.random is called directly, so the test cannot control it."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Give rollDice a parameter `random = Math.random` and use it.",
+    "Call it with `() => 0.99` so the first roll is 6.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "random = () => 0.99",
+  "expectedOutput": "in range\nfirst roll: 6",
+  "hints": [
+    "What does the function depend on?",
+    "Pass it in with a default.",
+    "function rollDice(random = Math.random) { return Math.floor(random() * 6) + 1; }"
+  ],
+  "id": "exercise-119-a",
+  "dir": "exercises/exercise-119-a-inject-random"
+}

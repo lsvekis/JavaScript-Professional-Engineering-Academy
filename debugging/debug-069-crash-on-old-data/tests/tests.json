@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-069",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Items: 0",
+      "kind": "output",
+      "expect": [
+        "Items: 0"
+      ]
+    },
+    {
+      "name": "Valid data still loads",
+      "kind": "value",
+      "expr": "(localStorage.setItem(\"items\", \"[1,2]\"), loadItems().length)",
+      "expect": 2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-125-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Caches with a limit",
+      "kind": "output",
+      "expect": [
+        "9 9 16 25 9",
+        "calls: 4 cached: 2"
+      ]
+    },
+    {
+      "name": "Unlimited by default",
+      "kind": "value",
+      "expr": "(() => { const m = memoize((x) => x); for (let i = 0; i < 100; i++) m(i); return m.size(); })()",
+      "expect": 100
+    },
+    {
+      "name": "Caches undefined results too",
+      "kind": "value",
+      "expr": "(() => { let n = 0; const m = memoize(() => { n++; return undefined; }); m(1); m(1); return n; })()",
+      "expect": 1
+    }
+  ]
+}

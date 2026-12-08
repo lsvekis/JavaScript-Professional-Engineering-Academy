@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-117-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Harness works",
+      "kind": "output",
+      "expect": [
+        "\u2713 seeded notes are listed",
+        "\u2713 posting stores a row",
+        "2 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Each harness is fresh",
+      "kind": "value",
+      "expr": "(async () => { const a = await createHarness(buildApp, [\"INSERT INTO notes (text) VALUES ('x')\"]); const b = await createHarness(buildApp, []); return (await b.get(\"/notes\")).body.length; })()",
+      "expect": 0
+    }
+  ]
+}

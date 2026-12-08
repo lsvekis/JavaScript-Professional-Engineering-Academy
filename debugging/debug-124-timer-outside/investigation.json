@@ -1,0 +1,28 @@
+{
+  "id": "debug-124",
+  "slug": "timer-outside",
+  "lesson": "lesson-124",
+  "level": 5,
+  "category": "Performance",
+  "title": "The measurement includes the wrong work",
+  "env": "worker",
+  "problem": "The report says sorting takes as long as generating the data, because the timer starts before the data is built. Only the sort should be measured.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "See which work happens between the two timestamps.",
+    "Move the start of the measurement."
+  ],
+  "expected": "sorted 20000 items\nmeasured only the sort: true",
+  "actual": "measured only the sort: false",
+  "hints": [
+    "What runs between start and end?",
+    "Generating the data is not part of sorting.",
+    "Start the measurement after the data is ready."
+  ],
+  "rootCause": "The start mark was placed before the data was generated, so the measurement mixed setup work with the work being measured.",
+  "prevention": [
+    "Put marks tightly around the code under test.",
+    "Name marks after the phase they measure.",
+    "Measure setup separately if it matters."
+  ]
+}

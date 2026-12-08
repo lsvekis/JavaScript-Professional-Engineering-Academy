@@ -1,0 +1,35 @@
+{
+  "exercise": "exercise-111-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Handles the requests",
+      "kind": "output",
+      "expect": [
+        "POST /notes 201 {\"id\":1,\"text\":\"Buy milk\"}",
+        "POST /notes 400 {\"error\":\"text is required\"}",
+        "GET /notes 200 [{\"id\":1,\"text\":\"Buy milk\"}]",
+        "GET /notes/1 200 {\"id\":1,\"text\":\"Buy milk\"}",
+        "GET /notes/7 404 {\"error\":\"Not found\"}"
+      ]
+    },
+    {
+      "name": "Invalid JSON",
+      "kind": "value",
+      "expr": "createNotesServer().request(\"POST\", \"/notes\", { body: \"{oops\" }).then((r) => r.status + \" \" + r.body)",
+      "expect": "400 {\"error\":\"Invalid JSON\"}"
+    },
+    {
+      "name": "Too long",
+      "kind": "value",
+      "expr": "createNotesServer().request(\"POST\", \"/notes\", { body: { text: \"x\".repeat(201) } }).then((r) => r.status)",
+      "expect": 400
+    },
+    {
+      "name": "Unknown route",
+      "kind": "value",
+      "expr": "createNotesServer().request(\"DELETE\", \"/notes\").then((r) => r.status)",
+      "expect": 404
+    }
+  ]
+}

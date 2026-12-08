@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Shared module state",
+  "objective": "See how a cached module shares state, and fix it with a factory.",
+  "prediction": {
+    "question": "How many items does Bob's cart report?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Both names point to the same cached module and its single items array."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the module to export `createCart()`, a factory that makes a new items array each call.",
+    "Create one cart per user so Bob's count is 0.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two carts",
+  "expectedOutput": "bob has 0",
+  "hints": [
+    "The module body runs only once.",
+    "Move `const items = []` inside a function.",
+    "module.exports = { createCart() { const items = []; return { add: ..., count: ... }; } }"
+  ],
+  "id": "exercise-107-a",
+  "dir": "exercises/exercise-107-a-shared-state"
+}

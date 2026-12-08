@@ -1,0 +1,344 @@
+{
+  "number": 103,
+  "openingQuestion": "You changed twenty lines yesterday and today nothing works. How do you get back to the version that worked, and see exactly what changed?",
+  "objective": "Use Git's core workflow: the working tree, staging area and commits; status, diff and log; good commit messages; .gitignore; and undoing changes safely.",
+  "prerequisites": [
+    "lesson-101"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "git",
+    "version-control"
+  ],
+  "starter": {
+    "code": "// The everyday Git loop (run these in a terminal in your project folder):\nconst loop = [\n  \"git status            # what changed?\",\n  \"git diff              # show the changed lines\",\n  \"git add cart.js       # stage the change\",\n  \"git commit -m \\\"Fix cart total rounding\\\"\",\n  \"git log --oneline     # history, newest first\"\n];\nloop.forEach((step, i) => console.log(i + 1 + \". \" + step));\n",
+    "note": "The code runner cannot open your editor or terminal, so these examples model what the tools do with small, runnable JavaScript. Try the real tool alongside each example."
+  },
+  "beginner": [
+    "**Git** records snapshots of your project called **commits**. Each commit has a message, an author, a time and a link to the commit before it, so you can always go back.",
+    "Files move through three places: the **working tree** (your files), the **staging area** (`git add` chooses what goes into the next commit) and the **repository** (`git commit` saves the snapshot).",
+    "`git status` shows what changed, `git diff` shows the exact lines, and `git log` shows the history.",
+    "A `.gitignore` file lists things Git should never track, such as `node_modules/`, build output and `.env` files with secrets."
+  ],
+  "professional": [
+    "Each commit is identified by a **hash** of its content and its parent. Changing history changes the hashes, which is why you never rewrite commits others already have.",
+    "Make small commits that do one thing, with a message in the imperative mood: a short summary line (about 50 characters), a blank line, then the why. Many teams use Conventional Commits (`fix:`, `feat:`).",
+    "Undo safely: `git restore file` discards working changes, `git restore --staged file` unstages, and `git revert <commit>` adds a new commit that undoes an old one without rewriting history.",
+    "Stage parts of a file with `git add -p` to keep unrelated changes in separate commits."
+  ],
+  "definitions": [
+    {
+      "term": "Repository",
+      "definition": "A project folder whose history Git tracks, stored in its .git directory."
+    },
+    {
+      "term": "Commit",
+      "definition": "A saved snapshot of the staged files with a message and a link to its parent commit."
+    },
+    {
+      "term": "Staging area",
+      "definition": "The list of changes that will go into the next commit, filled with git add."
+    },
+    {
+      "term": "Working tree",
+      "definition": "The files as they currently are on disk."
+    },
+    {
+      "term": ".gitignore",
+      "definition": "A file of patterns for paths Git should not track."
+    }
+  ],
+  "visual": {
+    "object": "object-081",
+    "title": "Git commit history visualizer",
+    "caption": "Make commits and watch each one link to its parent with a content-based hash."
+  },
+  "prediction": {
+    "code": "// You edit app.js, run git add app.js, then edit app.js again.\n// Then you run: git commit -m \"Update app\"\n",
+    "question": "Which version of app.js is committed?",
+    "options": [
+      "The latest edit",
+      "The version you staged with git add",
+      "Both",
+      "Neither"
+    ],
+    "answer": 1,
+    "explanation": "A commit takes the staging area. The second edit stays as a modified working-tree change until you add it."
+  },
+  "debugging": "debug-103",
+  "scenario": {
+    "title": "Finding when a bug appeared",
+    "text": "A discount stopped applying sometime last week. Because the team makes small, well-described commits, a developer reads git log, runs git diff between the last good and first bad commits, and finds the one-line change in five minutes. git revert undoes it with a new commit that everyone can pull.",
+    "code": "const log = [\"a1f3c9e Apply discount before tax\", \"7be20d1 Rename discount variable\", \"c0ffee1 Add discount codes\"];\nconsole.log(log.find((l) => l.includes(\"before tax\")));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-103-1",
+      "typeLabel": "Concept",
+      "question": "What does git add do?",
+      "options": [
+        "Creates a commit",
+        "Stages changes for the next commit",
+        "Uploads to GitHub",
+        "Deletes files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is commit.",
+        "Correct.",
+        "That is push.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-103-2",
+      "typeLabel": "Concept",
+      "question": "What does a commit link to?",
+      "options": [
+        "Its child",
+        "Its parent commit",
+        "Every file on disk",
+        "The remote"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Children are not stored.",
+        "Correct.",
+        "Only the staged snapshot.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-103-3",
+      "typeLabel": "Concept",
+      "question": "Which file should be in .gitignore?",
+      "options": [
+        "package.json",
+        "README.md",
+        ".env with API keys",
+        "src/app.js"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Commit it.",
+        "Commit it.",
+        "Correct.",
+        "Commit it."
+      ]
+    },
+    {
+      "id": "q-103-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the commit say nothing to commit?",
+      "options": [
+        "The message is too short",
+        "The changes were never staged",
+        "Git is broken",
+        "The file is ignored by mistake... always"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Possible but less likely; check git status."
+      ],
+      "code": "git commit -m \"Fix totals\""
+    },
+    {
+      "id": "q-103-5",
+      "typeLabel": "Concept",
+      "question": "Safest way to undo a commit others already pulled?",
+      "options": [
+        "Delete the .git folder",
+        "git revert",
+        "Rewrite history with a force push",
+        "Edit the file and lie in the message"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Destroys history.",
+        "Correct: a new commit that undoes it.",
+        "Breaks teammates' copies.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-103-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which commit message is better?",
+      "options": [
+        "stuff",
+        "Fix rounding in cart total for 3-decimal prices",
+        "Fixed it.",
+        "WIP"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Says nothing.",
+        "Correct: specific and imperative.",
+        "Vague.",
+        "Vague."
+      ]
+    }
+  ],
+  "summary": [
+    "Git stores snapshots called commits, each linked to its parent.",
+    "git add stages; git commit saves the staged snapshot.",
+    "status, diff and log show what changed and when.",
+    "Ignore secrets and generated files; undo with restore and revert."
+  ],
+  "relatedProject": "project-41",
+  "next": "lesson-104",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Git fundamentals",
+      "prompt": "Context: I am learning Git fundamentals in JavaScript.\nTask: Explain the working tree, staging area and commits using packing boxes for a move as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Git fundamentals drill",
+      "prompt": "Context: I have practised Git fundamentals.\nTask: Give me five git command sequences and ask what git status shows after each.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Git fundamentals bug",
+      "prompt": "Context: Git says nothing to commit but I changed a file.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Git fundamentals practice",
+      "prompt": "Context: I finished the Git fundamentals exercises.\nTask: Create three exercises on staging, commit messages and .gitignore.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Git fundamentals review",
+      "prompt": "Context: Here is my code that uses Git fundamentals.\nTask: Review my last five commit messages and suggest better ones.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-103",
+  "title": "Git fundamentals",
+  "slug": "lesson-103-git-fundamentals",
+  "module": "M21",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Working tree, staging and commits",
+      "explanation": "A tiny model of Git shows why add and commit are separate steps.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"staged:    cart.js\", \"untracked: notes.txt\"]",
+        "[\"modified:  cart.js\", \"untracked: notes.txt\"]",
+        "1 commit(s)"
+      ],
+      "mistakes": [
+        "Expecting git commit to include changes you never staged with git add."
+      ],
+      "challenge": "Stage and commit the modified cart.js, then print the log.",
+      "concepts": [
+        "staging area",
+        "git status"
+      ],
+      "difficulty": "beginner",
+      "feature": "git",
+      "appType": "version control",
+      "id": "ex-103-01",
+      "files": {
+        "js": "examples/ex-103-01-model.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "History is a chain of parents",
+      "explanation": "Each commit points to the one before it; log walks that chain.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Update a\", \"Add b\", \"Add a\"]",
+        "parent of newest is the previous commit",
+        "same content, same commit? nothing to commit"
+      ],
+      "mistakes": [
+        "Thinking commits store only differences; Git stores snapshots and computes diffs."
+      ],
+      "challenge": "Print the tree (files) stored in the first commit.",
+      "concepts": [
+        "git log",
+        "parents",
+        "hashes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "git",
+      "appType": "version control",
+      "id": "ex-103-02",
+      "files": {
+        "js": "examples/ex-103-02-history.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "How git diff finds changed lines",
+      "explanation": "A line-by-line comparison using the longest common subsequence, like diff tools.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "  function total(items) {",
+        "    let sum = 0;",
+        "+   for (const i of items) sum += i.price;",
+        "    return sum;",
+        "  }"
+      ],
+      "mistakes": [
+        "Committing without reading the diff, and including debug code by accident."
+      ],
+      "challenge": "Change a line instead of adding one and compare the output.",
+      "concepts": [
+        "git diff",
+        "algorithms"
+      ],
+      "difficulty": "advanced",
+      "feature": "git",
+      "appType": "code review",
+      "id": "ex-103-03",
+      "files": {
+        "js": "examples/ex-103-03-diff.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "What .gitignore keeps out",
+      "explanation": "Patterns decide which paths Git ignores.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "tracked src/app.js",
+        "ignored node_modules/lodash/index.js",
+        "ignored .env",
+        "ignored logs/error.log",
+        "tracked important.log",
+        "ignored dist/app.min.js",
+        "tracked .env.example"
+      ],
+      "mistakes": [
+        "Committing .env with real secrets before adding it to .gitignore."
+      ],
+      "challenge": "Add a pattern that ignores every .DS_Store file.",
+      "concepts": [
+        ".gitignore",
+        "patterns"
+      ],
+      "difficulty": "intermediate",
+      "feature": "git",
+      "appType": "project setup",
+      "id": "ex-103-04",
+      "files": {
+        "js": "examples/ex-103-04-gitignore.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-103-a",
+    "exercise-103-b",
+    "exercise-103-c"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-103",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "The secret file is no longer tracked",
+      "kind": "output",
+      "expect": [
+        ".env tracked: false"
+      ]
+    }
+  ]
+}

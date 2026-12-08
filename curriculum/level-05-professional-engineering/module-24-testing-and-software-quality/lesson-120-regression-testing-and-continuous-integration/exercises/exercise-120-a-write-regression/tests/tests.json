@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-120-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both pass",
+      "kind": "output",
+      "expect": [
+        "\u2713 greets a simple name",
+        "\u2713 regression #88: keeps apostrophes",
+        "2 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Hyphens kept too",
+      "kind": "value",
+      "expr": "greet(\"Mary-Jane\")",
+      "expect": "Hello, Mary-Jane!"
+    }
+  ]
+}

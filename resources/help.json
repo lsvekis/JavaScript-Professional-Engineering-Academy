@@ -125,6 +125,17 @@
     ]
   },
   {
+    "id": "academy-runtime",
+    "title": "Node, server, database and testing stand-ins",
+    "body": [
+      "The code runner is a browser, so Level 5 lessons use `academy`, a set of small stand-ins with the same shape as the real tools.",
+      "`academy.fs(files)` works like `node:fs/promises` over in-memory files; `academy.path` like `node:path`; `academy.process({ args, env })` gives argv, env, cwd and stdout/stderr.",
+      "`academy.createServer(handler)` works like `http.createServer`; `server.request(method, url, { headers, body })` plays the client. `academy.db()` is a small SQL database with exec, run, all and get (CREATE TABLE, INSERT, SELECT with WHERE / ORDER BY / LIMIT, UPDATE, DELETE, UNIQUE and NOT NULL).",
+      "`academy.assert`, `academy.tests()` and `academy.fn()` give assertions, a describe/test runner and mock functions like node:test, Vitest and Jest.",
+      "Everything resets on every run. To use the real tools, download an example and replace the academy stand-ins with the modules named in each example's comments."
+    ]
+  },
+  {
     "id": "practice-api",
     "title": "The practice API",
     "body": [
@@ -148,7 +159,7 @@
     "body": [
       "Every lesson ends with reusable prompts that state context, task, constraints, expected behaviour and testing.",
       "Use AI to explain and review, then verify: run the code, run the tests and read the result yourself.",
-      "No AI service is connected to the academy and nothing you type is sent anywhere."
+      "No AI service is connected to the academy and nothing you type is sent anywhere. Module 28 uses a rule-based practice endpoint (`POST https://api.example.com/ai/chat` with the fictional key `Bearer demo-ai-key`) that answers inside the code runner; it is not a real model and allows 5 requests per run."
     ]
   },
   {

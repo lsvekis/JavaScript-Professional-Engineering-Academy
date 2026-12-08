@@ -1,0 +1,345 @@
+{
+  "number": 146,
+  "openingQuestion": "A reviewer spends a few minutes on your portfolio. Which single project will show them, quickly and convincingly, that you can engineer a real application?",
+  "objective": "Select a portfolio project: generate ideas from real problems, score them on value, skills shown and feasibility, define a minimum viable scope, and plan which professional skills the project will demonstrate.",
+  "prerequisites": [
+    "lesson-145"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "portfolio",
+    "project-selection"
+  ],
+  "starter": {
+    "code": "const ideas = [\n  { name: \"Another to-do app\", realUser: false, skills: 2, weeks: 1 },\n  { name: \"Booking system for a local studio\", realUser: true, skills: 7, weeks: 6 },\n  { name: \"Social network clone\", realUser: false, skills: 8, weeks: 30 }\n];\nfor (const i of ideas) console.log(i.name.padEnd(34), i.realUser ? \"real user\" : \"no user  \", i.skills + \" skills\", i.weeks + \" weeks\");\n",
+    "note": "This module is the capstone: you choose, build, test, document and present one complete application. The code here gives you working tools for each step (scoring ideas, wiring layers, checking quality, generating docs, planning a demo) that you can reuse on your own project."
+  },
+  "beginner": [
+    "A strong portfolio project solves a **real problem** for real or realistic users, not a copy of a tutorial.",
+    "It should show the **skills** employers look for: a clean interface, data handling, tests, error handling, accessibility and clear documentation.",
+    "It must be **finishable**. A complete, polished small application beats an impressive half-built one.",
+    "Write a one-paragraph **pitch**: who it is for, what problem it solves and what the first version does."
+  ],
+  "professional": [
+    "Score ideas against explicit criteria (user value, skills demonstrated, feasibility, originality) and be honest about time.",
+    "Define an **MVP** (minimum viable product): the smallest set of features that solves the core problem end to end. List what is explicitly out of scope.",
+    "Map features to skills so the project shows breadth: state management, an API or storage layer, validation, testing, accessibility, deployment.",
+    "Prefer a domain you understand or can interview users about; real constraints make better engineering stories."
+  ],
+  "definitions": [
+    {
+      "term": "Portfolio project",
+      "definition": "A complete application built to demonstrate your engineering skills to others."
+    },
+    {
+      "term": "Minimum viable product",
+      "definition": "The smallest version that solves the core problem end to end."
+    },
+    {
+      "term": "Scope",
+      "definition": "The agreed set of features in and out of a version."
+    },
+    {
+      "term": "Weighted scoring",
+      "definition": "Rating options on several criteria with weights to compare them fairly."
+    },
+    {
+      "term": "Pitch",
+      "definition": "A short statement of who a product is for, the problem and the solution."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "Sketch the components of your candidate project and see which skills each one shows."
+  },
+  "prediction": {
+    "code": "const ideas = [{ n: \"A\", s: 30 }, { n: \"B\", s: 42 }, { n: \"C\", s: 42 }];\nconst best = ideas.reduce((a, b) => (b.s > a.s ? b : a));\nconsole.log(best.n);\n",
+    "question": "What is printed?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "B,C"
+    ],
+    "answer": 1,
+    "explanation": "C's score is not greater than B's, so the first highest (B) is kept."
+  },
+  "debugging": "debug-146",
+  "scenario": {
+    "title": "Choosing a project that got an interview",
+    "text": "A learner had three ideas: a chat app clone, a weather widget and a booking tool for their parent's dance school. Scoring them showed the booking tool had a real user, covered eight skill areas and fitted six weeks. In an interview, the story of the waiting-list bug found by a real teacher was what the hiring manager asked about most.",
+    "code": "const ideas = 3, chosenSkills = 8, weeks = 6;\nconsole.log(\"chosen project shows \" + chosenSkills + \" skills in \" + weeks + \" weeks\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-146-1",
+      "typeLabel": "Concept",
+      "question": "What makes a strong portfolio project?",
+      "options": [
+        "A tutorial copy",
+        "A complete app solving a real problem that shows several engineering skills",
+        "The most features",
+        "A popular framework"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Shows little.",
+        "Correct.",
+        "Not if unfinished.",
+        "Not by itself."
+      ]
+    },
+    {
+      "id": "q-146-2",
+      "typeLabel": "Concept",
+      "question": "What is an MVP?",
+      "options": [
+        "The most valuable programmer",
+        "The smallest version that solves the core problem end to end",
+        "A prototype with no code",
+        "The final release"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-146-3",
+      "typeLabel": "Concept",
+      "question": "Why score feasibility?",
+      "options": [
+        "To pick easy projects",
+        "Because an unfinished project shows less than a finished small one",
+        "Reviewers ask",
+        "It is required"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not exactly.",
+        "Correct.",
+        "Not why.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-146-4",
+      "typeLabel": "Identify the bug",
+      "question": "Your plan's MVP has 40 days of work and you have 15. What do you do?",
+      "options": [
+        "Work faster",
+        "Cut to the core path and move the rest to 'later'",
+        "Skip tests",
+        "Start anyway"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unrealistic.",
+        "Correct.",
+        "Lowers quality.",
+        "Risky."
+      ]
+    },
+    {
+      "id": "q-146-5",
+      "typeLabel": "Compare two solutions",
+      "question": "A social network clone or a booking tool for a real local business?",
+      "options": [
+        "Clone",
+        "Booking tool with a real user",
+        "Both at once",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Huge, unoriginal.",
+        "Correct.",
+        "Too much.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-146-6",
+      "typeLabel": "Concept",
+      "question": "What should a pitch contain?",
+      "options": [
+        "The tech stack only",
+        "Who it is for, the problem and what version 1 does",
+        "Your CV",
+        "Screenshots"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not enough.",
+        "Correct.",
+        "No.",
+        "Later."
+      ]
+    }
+  ],
+  "summary": [
+    "Choose a real problem with a real or realistic user.",
+    "Score ideas on value, skills, feasibility and originality.",
+    "Define an MVP that fits the time.",
+    "Map features to the skills you want to show."
+  ],
+  "relatedProject": "project-60",
+  "next": "lesson-147",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "selecting a portfolio project",
+      "prompt": "Context: I am learning selecting a portfolio project in JavaScript.\nTask: Explain choosing a portfolio project using choosing a dish to cook for a competition, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "selecting a portfolio project drill",
+      "prompt": "Context: I have practised selecting a portfolio project.\nTask: Give me five project ideas and ask me to score and rank them.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "selecting a portfolio project bug",
+      "prompt": "Context: I keep starting projects and never finishing them.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "selecting a portfolio project practice",
+      "prompt": "Context: I finished the selecting a portfolio project exercises.\nTask: Give me three portfolio ideas with an MVP and skills map for each.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "selecting a portfolio project review",
+      "prompt": "Context: Here is my code that uses selecting a portfolio project.\nTask: Review my project plan for unrealistic scope, missing skills and a vague pitch.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-146",
+  "title": "Selecting a portfolio project",
+  "slug": "lesson-146-selecting-a-portfolio-project",
+  "module": "M30",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Weighted scoring of ideas",
+      "explanation": "Rate each idea from 1 to 5 on four criteria with weights, then rank.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "41/45 Studio booking system",
+        "39/45 Volunteer shift planner",
+        "34/45 Recipe cost calculator",
+        "24/45 Video streaming clone"
+      ],
+      "mistakes": [
+        "Picking the most impressive-sounding idea without scoring feasibility."
+      ],
+      "challenge": "Add a 'learning' criterion with weight 2 and see whether the ranking changes.",
+      "concepts": [
+        "weighted scoring",
+        "decision making"
+      ],
+      "difficulty": "beginner",
+      "feature": "portfolio",
+      "appType": "project selection",
+      "id": "ex-146-01",
+      "files": {
+        "js": "examples/ex-146-01-score.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Cutting a feature list to an MVP",
+      "explanation": "Keep features on the core path; fit them into the time budget.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "MVP: Browse classes, Book a place, Cancel a booking, Admin timetable editor",
+        "days: 14 of 15 (fits)",
+        "later: Waiting list, Payments, Mobile app"
+      ],
+      "mistakes": [
+        "Putting payments in version 1 and never finishing."
+      ],
+      "challenge": "Move the waiting list into the MVP and see whether it still fits.",
+      "concepts": [
+        "MVP",
+        "scope"
+      ],
+      "difficulty": "beginner",
+      "feature": "portfolio",
+      "appType": "planning",
+      "id": "ex-146-02",
+      "files": {
+        "js": "examples/ex-146-02-mvp.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Mapping features to skills",
+      "explanation": "Check the project demonstrates every skill area you want to show.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ ui",
+        "✓ state",
+        "✓ storage",
+        "✓ api",
+        "✓ validation",
+        "✓ testing",
+        "✓ a11y",
+        "✓ deploy",
+        "coverage: 8/8"
+      ],
+      "mistakes": [
+        "Building five UI screens and no tests, storage or deployment."
+      ],
+      "challenge": "Remove the CI pipeline and see which skills disappear.",
+      "concepts": [
+        "skills mapping",
+        "portfolio"
+      ],
+      "difficulty": "beginner",
+      "feature": "portfolio",
+      "appType": "planning",
+      "id": "ex-146-03",
+      "files": {
+        "js": "examples/ex-146-03-skills-map.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Writing and checking a pitch",
+      "explanation": "A pitch names the user, the problem and the first version, in under 60 words.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ names the user",
+        "✓ states the problem",
+        "✓ defines version 1",
+        "✓ under 60 words",
+        "42 words"
+      ],
+      "mistakes": [
+        "A pitch that lists technologies but never says who it helps."
+      ],
+      "challenge": "Write a pitch for your own idea and run the checks.",
+      "concepts": [
+        "pitch",
+        "communication"
+      ],
+      "difficulty": "beginner",
+      "feature": "portfolio",
+      "appType": "project selection",
+      "id": "ex-146-04",
+      "files": {
+        "js": "examples/ex-146-04-pitch.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-146-a",
+    "exercise-146-b",
+    "exercise-146-c"
+  ]
+}

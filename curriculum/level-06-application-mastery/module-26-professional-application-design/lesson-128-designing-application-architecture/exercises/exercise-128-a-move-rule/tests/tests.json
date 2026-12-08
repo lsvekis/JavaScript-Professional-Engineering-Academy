@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-128-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Rule extracted",
+      "kind": "output",
+      "expect": [
+        "Too far ahead",
+        "true false"
+      ]
+    },
+    {
+      "name": "Handler uses the rule",
+      "kind": "check",
+      "code": "return /canBook\\(ui\\.daysAhead\\)/.test(__jspa.source);"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A pre-publish checklist",
+  "objective": "Combine repository checks into a publish decision.",
+  "instructions": [
+    "Write `prepublish(repo)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one repository",
+  "expectedOutput": "false\n✓ README present\n✗ licence present: no LICENSE file\n✓ .env not published\n✗ example config present: add .env.example\n✗ no secrets in files: src/pay.js\n✗ demo URL uses https: http://example.github.io/app/\n✓ tests passing",
+  "hints": [
+    "Write a small check(name, ok, detail) helper that pushes the right string.",
+    "Non-ignored files: Object.keys(files).filter((p) => !gitignore.includes(p)).",
+    "ready = items.every((i) => i.startsWith(\"✓\"))."
+  ],
+  "id": "exercise-149-c",
+  "dir": "exercises/exercise-149-c-publish-check"
+}

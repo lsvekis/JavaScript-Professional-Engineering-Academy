@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "An AI code review report",
+  "objective": "Combine requirement tests, a reference comparison and a risk scan into one verdict.",
+  "instructions": [
+    "Write `verify(options)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a clamp function",
+  "expectedOutput": "{verdict: \"revise\", notes: [\"differs from reference: [15,10,0]\"]}\n{verdict: \"reject\", notes: [\"risk: innerHTML\"]}",
+  "hints": [
+    "Run the tests first, then the reference comparison, then the scan.",
+    "Compare JSON.stringify of both results.",
+    "notes.some((n) => n.startsWith(\"risk:\"))"
+  ],
+  "id": "exercise-138-c",
+  "dir": "exercises/exercise-138-c-review-report"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A debugging session tracker",
+  "objective": "Track hypotheses and experiments, and produce the summary you would give an assistant or reviewer.",
+  "instructions": [
+    "Write `createSession(bug)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three hypotheses",
+  "expectedOutput": "Bug: expected total 30, got total 1020\nh1 items list is empty: ruled out\nh2 prices are strings: confirmed\nh3 tax applied twice: untested\nNext: fix prices are strings",
+  "hints": [
+    "Keep hypotheses in an array of { id, text, result }.",
+    "experiment sets result to true or false.",
+    "find the first confirmed, else the first with result undefined."
+  ],
+  "id": "exercise-139-c",
+  "dir": "exercises/exercise-139-c-debug-session"
+}

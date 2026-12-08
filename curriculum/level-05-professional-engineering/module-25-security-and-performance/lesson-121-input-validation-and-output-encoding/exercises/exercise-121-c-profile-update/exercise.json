@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A safe profile update",
+  "objective": "Validate and filter a profile update so only allowed fields change.",
+  "instructions": [
+    "Write `updateProfile(user, body)`.",
+    "Collect all errors.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a valid and a malicious update",
+  "expectedOutput": "{\"ok\":true,\"user\":{\"id\":7,\"role\":\"member\",\"displayName\":\"Ada L.\",\"bio\":\"Engineer\",\"website\":\"https://ada.example\"}}\n{\"ok\":false,\"errors\":[\"role cannot be changed\",\"website must start with https://\"]}\nAda member",
+  "hints": [
+    "Loop over Object.entries(body) and check each key against the allowed list.",
+    "Build changes in a new object, then return { ...user, ...changes }.",
+    "Check website with startsWith(\"https://\")."
+  ],
+  "id": "exercise-121-c",
+  "dir": "exercises/exercise-121-c-profile-update"
+}

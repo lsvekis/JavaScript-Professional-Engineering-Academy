@@ -1,0 +1,28 @@
+{
+  "id": "debug-138",
+  "slug": "skipped-first",
+  "lesson": "lesson-138",
+  "level": 6,
+  "category": "AI-assisted development",
+  "title": "The generated total is too small",
+  "env": "worker",
+  "problem": "An assistant wrote sum(list). The basket total is 4 less than it should be.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Try sum([4]) on its own.",
+    "Read the loop's start value."
+  ],
+  "expected": "total: 12",
+  "actual": "total: 8",
+  "hints": [
+    "Which element is missing from the total?",
+    "The first element (index 0) is skipped.",
+    "Start the loop at 0, or use reduce."
+  ],
+  "rootCause": "The generated loop started at index 1, so the first item was never added: an off-by-one error that looks normal at a glance.",
+  "prevention": [
+    "Test single-item lists.",
+    "Prefer reduce or for...of, which cannot skip indexes.",
+    "Write tests from the requirement before reading the generated code."
+  ]
+}

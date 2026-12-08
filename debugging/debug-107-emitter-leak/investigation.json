@@ -1,0 +1,28 @@
+{
+  "id": "debug-107",
+  "slug": "emitter-leak",
+  "lesson": "lesson-107",
+  "level": 5,
+  "category": "Node runtime",
+  "title": "The log message repeats more each time",
+  "env": "worker",
+  "problem": "Each job should log `saved` once, but the third job logs it three times.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the saved lines for each job.",
+    "Find where the listener is added."
+  ],
+  "expected": "job 1 saved\njob 2 saved\njob 3 saved",
+  "actual": "job 1 saved, job 2 saved twice, job 3 saved three times",
+  "hints": [
+    "How many listeners exist after three jobs?",
+    "Each runJob call adds another listener.",
+    "Register the listener once, outside runJob."
+  ],
+  "rootCause": "A listener was registered inside a function that runs repeatedly, so listeners accumulated and each emit ran all of them.",
+  "prevention": [
+    "Register long-lived listeners once at startup.",
+    "Use once() for one-time events and off() to clean up.",
+    "Watch for Node's MaxListenersExceededWarning."
+  ]
+}

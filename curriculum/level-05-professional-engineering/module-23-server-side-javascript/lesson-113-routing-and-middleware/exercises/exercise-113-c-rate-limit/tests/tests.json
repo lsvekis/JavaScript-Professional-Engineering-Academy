@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-113-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Limits per client and window",
+      "kind": "output",
+      "expect": [
+        "200 {\"x-ratelimit-remaining\":\"1\"}",
+        "200 {\"x-ratelimit-remaining\":\"0\"}",
+        "429 {\"retry-after\":\"6\"}",
+        "200 {\"x-ratelimit-remaining\":\"1\"}",
+        "200 {\"x-ratelimit-remaining\":\"1\"}"
+      ]
+    },
+    {
+      "name": "Blocked requests do not reach the handler",
+      "kind": "value",
+      "expr": "(() => { let hits = 0; const m = rateLimit({ limit: 1, windowMs: 1000, now: () => 0 }); for (let i = 0; i < 3; i++) m({ ip: \"x\", headers: {} }, () => hits++); return hits; })()",
+      "expect": 1
+    }
+  ]
+}

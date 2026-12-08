@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-132-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Validates and rejects unknown rules",
+      "kind": "output",
+      "expect": [
+        "[\"name must be at least 2 characters\", \"email must be an email address\"]",
+        "[]",
+        "Unknown rule: between"
+      ]
+    },
+    {
+      "name": "Required",
+      "kind": "value",
+      "expr": "createValidator({ x: { required: true } })({}).join()",
+      "expect": "x is required"
+    },
+    {
+      "name": "New rule by registration",
+      "kind": "value",
+      "expr": "(() => { rules.max = (n) => (v) => (v > n ? \"is too big\" : null); return createValidator({ qty: { max: 5 } })({ qty: 9 }).join(); })()",
+      "expect": "qty is too big"
+    }
+  ]
+}

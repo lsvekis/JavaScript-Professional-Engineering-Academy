@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Compute git status",
+  "objective": "Compare three snapshots the way git status does.",
+  "instructions": [
+    "Write `status(head, index, work)`.",
+    "Check each file in the sorted union of all names, applying the rules in the order listed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three snapshots",
+  "expectedOutput": "modified:   a.js\nstaged:     b.js\ndeleted:    c.js\nnew file:   d.js\nuntracked:  e.js",
+  "hints": [
+    "const names = [...new Set([...Object.keys(head), ...Object.keys(index), ...Object.keys(work)])].sort();",
+    "Staged-side checks compare index with head; working-side checks compare work with index.",
+    "Use `in` to test whether a file exists in a snapshot."
+  ],
+  "id": "exercise-103-c",
+  "dir": "exercises/exercise-103-c-status-report"
+}

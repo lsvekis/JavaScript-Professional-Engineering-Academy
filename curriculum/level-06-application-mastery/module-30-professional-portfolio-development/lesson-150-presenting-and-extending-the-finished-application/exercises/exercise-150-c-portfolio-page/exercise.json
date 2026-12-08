@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A portfolio summary generator",
+  "objective": "Produce the summary card for a finished project from its data, with checks a reviewer would make.",
+  "instructions": [
+    "Write `portfolioCard(p)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one project",
+  "expectedOutput": "ClassBook: Book fitness classes from your phone\nDemo: https://example.github.io/classbook/ | Code: https://github.com/example/classbook\nBuilt with: JavaScript · Node test runner · GitHub Actions\nQuality: 64 tests · accessibility 96/100 · 48 KB JavaScript\nStories:\n- Double bookings on slow Wi-Fi: fixed with a pending state and a unique constraint\nWarnings: none",
+  "hints": [
+    "Build an array of lines and push stories with map.",
+    "Collect warnings in a separate array in the listed order.",
+    "warnings.join(\", \") || \"none\"."
+  ],
+  "id": "exercise-150-c",
+  "dir": "exercises/exercise-150-c-portfolio-page"
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-118",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Correct order and boundary",
+      "kind": "output",
+      "expect": [
+        "\u2713 10% off orders of 100 or more",
+        "1 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Actual comes first",
+      "kind": "check",
+      "code": "return /assert\\.equal\\(discount\\(100\\), 10\\)/.test(__jspa.source);"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "number": 108,
+  "openingQuestion": "Scripts that tidy folders, convert data or generate reports all read and write files. How do you do that safely, without losing data or crashing on a missing file?",
+  "objective": "Read, write, append, list, create, rename and delete files and folders with fs/promises, build portable paths with node:path, and handle file-system errors by code.",
+  "prerequisites": [
+    "lesson-107"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "nodejs",
+    "file-system"
+  ],
+  "starter": {
+    "code": "// In Node.js: import fs from \"node:fs/promises\"; import path from \"node:path\";\nconst fs = academy.fs({ \"data/notes.txt\": \"first note\\n\" });\nconst path = academy.path;\nasync function main() {\n  await fs.appendFile(\"data/notes.txt\", \"second note\\n\");\n  console.log(await fs.readFile(path.join(\"data\", \"notes.txt\"), \"utf8\"));\n  console.log(await fs.readdir(\"data\"));\n}\nmain();\n",
+    "note": "The code runner is a browser, so these lessons use `academy`, a small stand-in for Node.js: `academy.fs(files)` works like `node:fs/promises` over files kept in memory, `academy.path` like `node:path`, and `academy.process(options)` gives a `process` object with argv, env and stdout. The same code runs in real Node.js after you swap the stand-ins for the real modules, as each example shows in a comment."
+  },
+  "beginner": [
+    "`node:fs/promises` gives async functions: `readFile`, `writeFile` (replaces the file), `appendFile` (adds to the end), `readdir`, `mkdir`, `stat`, `rename`, `unlink` (delete a file) and `rm`.",
+    "Pass an encoding such as `\"utf8\"` to readFile to get a string; without it you get raw bytes (a Buffer).",
+    "Build paths with `path.join(\"data\", \"notes.txt\")` instead of gluing strings with `/`, so the code works on Windows too. `path.basename`, `path.extname` and `path.dirname` split a path into parts.",
+    "File operations fail for ordinary reasons: the file does not exist, the folder is missing, or permission is denied. Wrap them in try/catch and check `error.code`, such as `ENOENT` (no such file)."
+  ],
+  "professional": [
+    "To avoid half-written files, write to a temporary file and then `rename` it over the target: a rename within one disk is atomic, so readers see the old file or the new one, never a mix.",
+    "`mkdir(dir, { recursive: true })` creates missing parent folders and does not fail if the folder exists. `rm(dir, { recursive: true, force: true })` is powerful: double-check the path before calling it.",
+    "Do not check `access()` and then read: the file can change between the calls. Just read and handle `ENOENT`.",
+    "For large files use streams (`createReadStream`, readline) so memory stays flat; for many files, limit how many you process at once."
+  ],
+  "definitions": [
+    {
+      "term": "fs/promises",
+      "definition": "Node's promise-based file-system API."
+    },
+    {
+      "term": "Encoding",
+      "definition": "How bytes map to text; utf8 is the usual choice."
+    },
+    {
+      "term": "ENOENT",
+      "definition": "The error code for \"no such file or directory\"."
+    },
+    {
+      "term": "Atomic write",
+      "definition": "Writing a temporary file and renaming it into place so readers never see a partial file."
+    },
+    {
+      "term": "Absolute path",
+      "definition": "A path from the root of the file system, such as /project/data/a.txt."
+    }
+  ],
+  "visual": {
+    "object": "object-084",
+    "title": "Node runtime explorer",
+    "caption": "Watch file operations leave the JavaScript thread and their promises settle later."
+  },
+  "prediction": {
+    "code": "const path = academy.path;\nconsole.log(path.join(\"a\", \"/b\", \"../c\", \"d.txt\"));\n",
+    "question": "What is printed?",
+    "options": [
+      "a/b/../c/d.txt",
+      "a/c/d.txt",
+      "/b/c/d.txt",
+      "a//b/c/d.txt"
+    ],
+    "answer": 1,
+    "explanation": "join normalises the result: duplicate slashes collapse and .. removes b."
+  },
+  "debugging": "debug-108",
+  "scenario": {
+    "title": "A photo organiser",
+    "text": "A photographer's script sorts thousands of camera files into year and month folders by reading each file's date. It uses mkdir with recursive, rename to move files, and logs every move so a mistake can be undone.",
+    "code": "const path = academy.path;\nconsole.log(path.join(\"photos\", \"2026\", \"11\", \"IMG_2041.jpg\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-108-1",
+      "typeLabel": "Concept",
+      "question": "What is the difference between writeFile and appendFile?",
+      "options": [
+        "None",
+        "writeFile replaces the content; appendFile adds to the end",
+        "appendFile is synchronous",
+        "writeFile cannot create files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "There is one.",
+        "Correct.",
+        "No.",
+        "It can."
+      ]
+    },
+    {
+      "id": "q-108-2",
+      "typeLabel": "Concept",
+      "question": "What does error.code ENOENT mean?",
+      "options": [
+        "Permission denied",
+        "No such file or directory",
+        "Disk full",
+        "File already exists"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is EACCES.",
+        "Correct.",
+        "That is ENOSPC.",
+        "That is EEXIST."
+      ]
+    },
+    {
+      "id": "q-108-3",
+      "typeLabel": "Predict the output",
+      "question": "What does path.extname(\"archive.tar.gz\") return?",
+      "options": [
+        ".tar.gz",
+        ".gz",
+        "gz",
+        "tar.gz"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only the last extension.",
+        "Correct.",
+        "It includes the dot.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-108-4",
+      "typeLabel": "Identify the bug",
+      "question": "readFile(\"data.json\") then JSON.parse(result) fails with an odd error. Why?",
+      "options": [
+        "The file is empty",
+        "Without an encoding readFile returns bytes, not a string",
+        "JSON.parse is async",
+        "Paths need ./"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Possible, but not the usual cause here.",
+        "Correct: pass \"utf8\".",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-108-5",
+      "typeLabel": "Concept",
+      "question": "Why write to a temp file and rename it?",
+      "options": [
+        "It is faster",
+        "Readers never see a half-written file",
+        "It saves disk space",
+        "It avoids permissions"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-108-6",
+      "typeLabel": "Compare two solutions",
+      "question": "`if (exists) read()` or `try { read() } catch (ENOENT)`?",
+      "options": [
+        "Check first",
+        "Try and handle the error",
+        "Both are equally safe",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The file can change between the check and the read.",
+        "Correct.",
+        "No.",
+        "The second is right."
+      ]
+    }
+  ],
+  "summary": [
+    "Use fs/promises with await and an encoding.",
+    "Build paths with node:path.",
+    "Handle errors by code; ENOENT is common and normal.",
+    "Write atomically and be careful with recursive deletes."
+  ],
+  "relatedProject": "project-42",
+  "next": "lesson-109",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Node.js file system",
+      "prompt": "Context: I am learning Node.js file system in JavaScript.\nTask: Explain reading, writing and appending files using a notebook you can rewrite or add pages to as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Node.js file system drill",
+      "prompt": "Context: I have practised Node.js file system.\nTask: Give me five path.join and path.extname calls and ask what each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Node.js file system bug",
+      "prompt": "Context: My Node script crashes with ENOENT when the output folder does not exist.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Node.js file system practice",
+      "prompt": "Context: I finished the Node.js file system exercises.\nTask: Give me three file-processing scripts to write with fictional data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Node.js file system review",
+      "prompt": "Context: Here is my code that uses Node.js file system.\nTask: Review my file script for unsafe deletes, missing error handling and string-built paths.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-108",
+  "title": "Working with files and directories",
+  "slug": "lesson-108-working-with-files-and-directories",
+  "module": "M22",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Working with paths",
+      "explanation": "node:path joins and splits paths without string mistakes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "reports/2027/summary.csv",
+        "summary.csv | .csv | reports/2027",
+        "summary",
+        "/project/reports/a.csv",
+        "{\"root\":\"/\",\"dir\":\"/srv/app\",\"base\":\"index.html\",\"ext\":\".html\",\"name\":\"index\"}"
+      ],
+      "mistakes": [
+        "Building paths with + \"/\" + and getting double slashes or wrong separators on Windows."
+      ],
+      "challenge": "Change the extension of a path from .csv to .json.",
+      "concepts": [
+        "path.join",
+        "path.parse"
+      ],
+      "difficulty": "beginner",
+      "feature": "file system",
+      "appType": "files",
+      "id": "ex-108-01",
+      "files": {
+        "js": "examples/ex-108-01-path-parts.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Handling a missing file",
+      "explanation": "Check error.code to treat a missing file as normal while still surfacing real errors.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{theme: \"dark\"}",
+        "{theme: \"light\"}",
+        "ENOENT - ENOENT: no such file or directory, open 'missing.json'"
+      ],
+      "mistakes": [
+        "Catching every error and returning the fallback, which hides broken JSON or permission problems."
+      ],
+      "challenge": "Also return the fallback when the file is empty.",
+      "concepts": [
+        "error.code",
+        "ENOENT"
+      ],
+      "difficulty": "intermediate",
+      "feature": "file system",
+      "appType": "settings",
+      "id": "ex-108-02",
+      "files": {
+        "js": "examples/ex-108-02-read-missing.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Organise a downloads folder",
+      "explanation": "List files, create folders by extension and move each file.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "downloads/\n  jpg/\n    photo.jpg\n    scan.JPG\n  pdf/\n    report.pdf\n  txt/\n    notes.txt"
+      ],
+      "mistakes": [
+        "Forgetting that extensions differ in case (.JPG and .jpg)."
+      ],
+      "challenge": "Skip hidden files whose names start with a dot.",
+      "concepts": [
+        "readdir",
+        "mkdir",
+        "rename"
+      ],
+      "difficulty": "intermediate",
+      "feature": "file system",
+      "appType": "file organiser",
+      "id": "ex-108-03",
+      "files": {
+        "js": "examples/ex-108-03-organize.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Write safely with a temporary file",
+      "explanation": "Write the new content to a temp file, then rename it over the original.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"stock.json\"]",
+        "{ \"pens\": 7 }"
+      ],
+      "mistakes": [
+        "Writing directly over an important file, so a crash mid-write leaves it corrupted."
+      ],
+      "challenge": "Keep the previous version as stock.json.bak before renaming.",
+      "concepts": [
+        "atomic write",
+        "rename"
+      ],
+      "difficulty": "advanced",
+      "feature": "file system",
+      "appType": "inventory",
+      "id": "ex-108-04",
+      "files": {
+        "js": "examples/ex-108-04-atomic-write.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-108-a",
+    "exercise-108-b",
+    "exercise-108-c"
+  ]
+}

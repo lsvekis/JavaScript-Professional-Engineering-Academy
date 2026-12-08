@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Test-drive Roman numerals",
+  "objective": "Write the tests first, then the implementation, for a Roman numeral converter.",
+  "instructions": [
+    "Write the tests first and run them (red).",
+    "Write `toRoman(n)` (green), then tidy it (refactor).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "1 to 3999",
+  "expectedOutput": "N passed, 0 failed (at least 6 tests)",
+  "hints": [
+    "A table of [value, symbol] pairs from 1000 \"M\" down to 1 \"I\", including 900 \"CM\", 4 \"IV\" and friends.",
+    "Subtract the largest value that fits, repeatedly.",
+    "if (!Number.isInteger(n) || n < 1 || n > 3999) throw new RangeError(...)"
+  ],
+  "id": "exercise-118-c",
+  "dir": "exercises/exercise-118-c-tdd-roman"
+}

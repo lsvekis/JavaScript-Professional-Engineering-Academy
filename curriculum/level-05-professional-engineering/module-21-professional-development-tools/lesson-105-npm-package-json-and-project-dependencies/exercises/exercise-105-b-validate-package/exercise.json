@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Validate a package.json",
+  "objective": "Check package.json fields before publishing.",
+  "instructions": [
+    "Write `validatePackage(pkg)`.",
+    "Handle missing objects safely (`pkg.dependencies ?? {}`).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two packages",
+  "expectedOutput": "[]\n[\"name must be lowercase with no spaces\", \"version must be MAJOR.MINOR.PATCH\", \"missing test script\", \"eslint belongs in devDependencies\"]",
+  "hints": [
+    "/^(@[a-z0-9-._]+\\/)?[a-z0-9-._]+$/.test(pkg.name)",
+    "/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version)",
+    "\"eslint\" in (pkg.dependencies ?? {})"
+  ],
+  "id": "exercise-105-b",
+  "dir": "exercises/exercise-105-b-validate-package"
+}

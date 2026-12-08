@@ -1,0 +1,27 @@
+{
+  "id": "debug-017",
+  "slug": "savings-one-month-short",
+  "lesson": "lesson-017",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The savings plan stops one month early",
+  "problem": "The app says the $500 goal is reached, but the balance it prints is below $500.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the balance with the goal.",
+    "Trace the condition for each month."
+  ],
+  "expected": "Month 5: $500",
+  "actual": "Month 4: $400",
+  "hints": [
+    "The loop should stop when the goal is reached, not before.",
+    "What is GOAL - 100?",
+    "Loop while balance < GOAL."
+  ],
+  "rootCause": "The condition subtracted a deposit from the goal, so the loop stopped one deposit early.",
+  "prevention": [
+    "Write the condition from the stop rule: keep going while the goal is not reached.",
+    "Check the final state after the loop.",
+    "Avoid adjusting conditions by hand to fix output."
+  ]
+}

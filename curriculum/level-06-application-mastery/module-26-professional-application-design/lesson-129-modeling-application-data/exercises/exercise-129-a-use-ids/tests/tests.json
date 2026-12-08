@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-129-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Shows the new room",
+      "kind": "output",
+      "expect": [
+        "Ada: Studio B, Sam: Studio B"
+      ]
+    },
+    {
+      "name": "No copied room",
+      "kind": "value",
+      "expr": "bookings.every((b) => !(\"room\" in b) && b.classId === 10)",
+      "expect": true
+    }
+  ]
+}

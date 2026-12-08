@@ -1,0 +1,28 @@
+{
+  "id": "debug-112",
+  "slug": "page-off-by-one",
+  "lesson": "lesson-112",
+  "level": 5,
+  "category": "API design",
+  "title": "Page 1 skips the first products",
+  "env": "worker",
+  "problem": "GET /products?page=1&limit=2 should return products 1 and 2, but returns 3 and 4.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare page 1 with the full list.",
+    "Check how the start index is calculated."
+  ],
+  "expected": "page 1: 1,2\npage 2: 3,4",
+  "actual": "page 1: 3,4\npage 2: 5",
+  "hints": [
+    "Where should page 1 start?",
+    "Pages are numbered from 1 but array indexes from 0.",
+    "start = (n - 1) * limit"
+  ],
+  "rootCause": "Pages are numbered from 1, but the start index used n * limit as if pages started at 0, skipping the first page of results.",
+  "prevention": [
+    "Test page 1 and the last page explicitly.",
+    "Return meta.total and check it against the data.",
+    "Document whether pages start at 0 or 1."
+  ]
+}

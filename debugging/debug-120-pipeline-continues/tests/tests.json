@@ -1,0 +1,20 @@
+{
+  "investigation": "debug-120",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Deploy does not run",
+      "kind": "output",
+      "expect": [
+        "lint ok",
+        "test FAILED",
+        "stopped before deploy"
+      ]
+    },
+    {
+      "name": "No deploy line",
+      "kind": "check",
+      "code": "return /break/.test(__jspa.source);"
+    }
+  ]
+}

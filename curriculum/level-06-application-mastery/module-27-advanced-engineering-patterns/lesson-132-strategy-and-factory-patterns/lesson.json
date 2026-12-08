@@ -1,0 +1,338 @@
+{
+  "number": 132,
+  "openingQuestion": "A shop charges shipping differently for standard, express and pickup orders, and next month there will be a fourth option. How do you add behaviour without growing a giant if/else?",
+  "objective": "Use the strategy pattern to swap algorithms behind one interface, and the factory pattern to create the right object from data; register new variants without editing existing code.",
+  "prerequisites": [
+    "lesson-131",
+    "lesson-088"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "engineering-patterns",
+    "strategy-factory"
+  ],
+  "starter": {
+    "code": "const shipping = {\n  standard: (kg) => 4 + kg * 0.5,\n  express: (kg) => 12 + kg,\n  pickup: () => 0\n};\nfor (const method of [\"standard\", \"express\", \"pickup\"]) console.log(method, shipping[method](4));\n",
+    "note": "Patterns are named, reusable answers to problems that keep coming back. Each one here runs as plain JavaScript, so you can see exactly what it does before you use it in a larger application."
+  },
+  "beginner": [
+    "A **strategy** is one way of doing a job, packaged as a function or object with an agreed shape. Several strategies share the same shape, so they can be swapped.",
+    "Instead of `if (method === \"express\") ... else if ...`, keep a lookup object from names to strategies and call the one you need.",
+    "A **factory** is a function that creates objects for you. You tell it *what* you want (often from data, like `{ type: \"email\" }`) and it decides *how* to build it.",
+    "Both patterns help you follow the open/closed principle: open for extension (add a strategy) and closed for modification (do not edit the code that uses them)."
+  ],
+  "professional": [
+    "Define the strategy **interface** clearly: inputs, outputs and errors. Every strategy must honour it, and tests should run the same checks against each one.",
+    "Handle unknown names explicitly: throw a clear error or use a documented default. Silent `undefined` strategies cause errors far from their cause.",
+    "Registries (`register(name, factory)`) let plugins or configuration add variants at start-up. Freeze the registry afterwards if late changes would be unsafe.",
+    "Do not use a pattern for two branches that will never grow. A plain if is clearer until variation actually appears."
+  ],
+  "definitions": [
+    {
+      "term": "Strategy pattern",
+      "definition": "Interchangeable algorithms behind one interface, chosen at run time."
+    },
+    {
+      "term": "Factory",
+      "definition": "A function or object that creates other objects, hiding which concrete type is built."
+    },
+    {
+      "term": "Registry",
+      "definition": "A map from names to strategies or factories that can be extended."
+    },
+    {
+      "term": "Interface",
+      "definition": "The agreed inputs, outputs and behaviour every implementation must provide."
+    },
+    {
+      "term": "Open/closed principle",
+      "definition": "Code should be open for extension but closed for modification."
+    }
+  ],
+  "visual": {
+    "object": "object-072",
+    "title": "Composition laboratory",
+    "caption": "Swap the behaviour an object is composed with and watch the result change."
+  },
+  "prediction": {
+    "code": "const greet = { en: (n) => \"Hi \" + n, es: (n) => \"Hola \" + n };\nconst pick = (lang) => greet[lang] ?? greet.en;\nconsole.log(pick(\"fr\")(\"Ada\"));\n",
+    "question": "What is printed?",
+    "options": [
+      "Hola Ada",
+      "Hi Ada",
+      "undefined",
+      "TypeError"
+    ],
+    "answer": 1,
+    "explanation": "greet.fr is undefined, so ?? falls back to the English strategy."
+  },
+  "debugging": "debug-132",
+  "scenario": {
+    "title": "Adding a payment method in an afternoon",
+    "text": "An online shop supported cards and invoices through a 300-line if/else. After refactoring to a payment-strategy registry with one shared test suite, adding a gift-card method took one new file of 40 lines and passed the same 12 tests every other method passes.",
+    "code": "const methods = [\"card\", \"invoice\", \"gift-card\"];\nconst sharedTests = 12;\nconsole.log(methods.length * sharedTests + \" strategy tests\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-132-1",
+      "typeLabel": "Concept",
+      "question": "What do all strategies for one job have in common?",
+      "options": [
+        "The same name",
+        "The same interface (inputs and outputs)",
+        "The same code",
+        "The same file"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No: that is the point.",
+        "Not required."
+      ]
+    },
+    {
+      "id": "q-132-2",
+      "typeLabel": "Concept",
+      "question": "What does a factory hide from its callers?",
+      "options": [
+        "The result",
+        "Which concrete object is built and how",
+        "Errors",
+        "The configuration"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "It should not.",
+        "Callers pass it."
+      ]
+    },
+    {
+      "id": "q-132-3",
+      "typeLabel": "Identify the bug",
+      "question": "strategies[name](x) throws 'strategies[name] is not a function'. Most likely?",
+      "options": [
+        "A syntax error",
+        "The name is not registered (typo or missing strategy)",
+        "x is null",
+        "The map is frozen"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "That would be a different error.",
+        "Freezing allows reads."
+      ]
+    },
+    {
+      "id": "q-132-4",
+      "typeLabel": "Concept",
+      "question": "Which principle do registries support?",
+      "options": [
+        "DRY",
+        "Open/closed",
+        "YAGNI",
+        "KISS"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Related, but no.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-132-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Two branches that will never change: strategy registry or if/else?",
+      "options": [
+        "Registry",
+        "If/else: the pattern adds indirection without benefit",
+        "A class hierarchy",
+        "A factory"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Overkill.",
+        "Correct.",
+        "Overkill.",
+        "Overkill."
+      ]
+    },
+    {
+      "id": "q-132-6",
+      "typeLabel": "Concept",
+      "question": "Why run one shared test suite against every strategy?",
+      "options": [
+        "Speed",
+        "To prove each honours the same interface",
+        "Coverage numbers",
+        "It is required by Node"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not the reason.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Strategies are interchangeable algorithms with one interface.",
+    "Factories create the right object from data.",
+    "Registries let you add variants without editing callers.",
+    "Fail clearly for unknown names; do not over-apply patterns."
+  ],
+  "relatedProject": "project-52",
+  "next": "lesson-133",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "strategy and factory patterns",
+      "prompt": "Context: I am learning strategy and factory patterns in JavaScript.\nTask: Explain strategies and factories using choosing a route in a maps app as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "strategy and factory patterns drill",
+      "prompt": "Context: I have practised strategy and factory patterns.\nTask: Give me four if/else chains and ask which deserve a strategy map.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "strategy and factory patterns bug",
+      "prompt": "Context: Adding a new option means editing five files.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "strategy and factory patterns practice",
+      "prompt": "Context: I finished the strategy and factory patterns exercises.\nTask: Give me three features to design with strategies or a factory.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "strategy and factory patterns review",
+      "prompt": "Context: Here is my code that uses strategy and factory patterns.\nTask: Review my strategy registry for unclear interfaces, silent fallbacks and missing shared tests.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-132",
+  "title": "Strategy and factory patterns",
+  "slug": "lesson-132-strategy-and-factory-patterns",
+  "module": "M27",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Strategies in a lookup object",
+      "explanation": "The checkout chooses a pricing strategy by name.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "60.00",
+        "54.00",
+        "50.00",
+        "Unknown discount: vip"
+      ],
+      "mistakes": [
+        "Returning undefined for an unknown name and failing later with 'strategy is not a function'."
+      ],
+      "challenge": "Add a buy-one-get-one strategy that needs the item list, and adjust the interface.",
+      "concepts": [
+        "strategy",
+        "lookup table"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "checkout",
+      "id": "ex-132-01",
+      "files": {
+        "js": "examples/ex-132-01-strategy-map.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Strategy objects with a shared interface",
+      "explanation": "Each sorter has a label and a compare function; the list code never changes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "cheapest first: Lamp, Chair, Desk",
+        "name A-Z: Chair, Desk, Lamp",
+        "best rated: Desk, Lamp, Chair"
+      ],
+      "mistakes": [
+        "Sorting the original array in place and changing the order for everyone."
+      ],
+      "challenge": "Add a 'most expensive first' sorter without touching the loop.",
+      "concepts": [
+        "strategy",
+        "interfaces"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "product list",
+      "id": "ex-132-02",
+      "files": {
+        "js": "examples/ex-132-02-strategy-objects.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A factory for notifications",
+      "explanation": "Create the right sender from configuration data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "email to ada@example.com: Your class starts in one hour",
+        "sms to 555-0100: Your class starts in",
+        "log: Your class starts in one hour"
+      ],
+      "mistakes": [
+        "Spreading `new EmailSender()` calls across the code base, so changing the sender means editing every caller."
+      ],
+      "challenge": "Add a 'push' type that needs a deviceId and fails clearly without one.",
+      "concepts": [
+        "factory",
+        "configuration"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "notifications",
+      "id": "ex-132-03",
+      "files": {
+        "js": "examples/ex-132-03-factory.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A registry that can be extended",
+      "explanation": "New formats are registered, not added to a switch.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1,Ada\n2,Sam",
+        "[{\"id\":1,\"name\":\"Ada\"},{\"id\":2,\"name\":\"Sam\"}]",
+        "Formats: csv, json, tsv"
+      ],
+      "mistakes": [
+        "Allowing a registration to silently replace an existing one."
+      ],
+      "challenge": "Add a markdown table exporter by registering it.",
+      "concepts": [
+        "registry",
+        "open/closed"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "data export",
+      "id": "ex-132-04",
+      "files": {
+        "js": "examples/ex-132-04-registry.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-132-a",
+    "exercise-132-b",
+    "exercise-132-c"
+  ]
+}

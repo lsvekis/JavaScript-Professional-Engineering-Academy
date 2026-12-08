@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Role-based permissions",
+  "objective": "Implement a permission check with roles, ownership and clear status codes.",
+  "instructions": [
+    "Write `can(user, action, doc)`.",
+    "Deny by default: only listed combinations are allowed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "eight checks",
+  "expectedOutput": "401 200 200 403 200 403 200 403",
+  "hints": [
+    "Handle the missing user first.",
+    "Use a switch on user.role.",
+    "Return 403 at the end for anything not allowed."
+  ],
+  "id": "exercise-115-c",
+  "dir": "exercises/exercise-115-c-permissions"
+}

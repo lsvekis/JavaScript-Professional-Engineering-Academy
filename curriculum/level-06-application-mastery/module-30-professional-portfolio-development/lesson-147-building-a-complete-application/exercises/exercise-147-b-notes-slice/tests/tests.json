@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-147-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Notes slice works",
+      "kind": "output",
+      "expect": [
+        "Added #1 Note cannot be empty Added #2 Toggled #1 No note #9",
+        "[\"[ ] Book room\", \"[x] Buy chalk\"]"
+      ]
+    },
+    {
+      "name": "Independent apps",
+      "kind": "value",
+      "expr": "(() => { createNotesApp().add(\"x\"); return createNotesApp().view().length; })()",
+      "expect": 0
+    }
+  ]
+}

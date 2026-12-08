@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-137-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "All placeholders filled",
+      "kind": "output",
+      "expect": [
+        "Write sum(list). Test sum(list) with 3 cases."
+      ]
+    }
+  ]
+}

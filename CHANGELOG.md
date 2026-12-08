@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 · 2026-12-07 (Level 5 complete)
+
+- Modules 21–25 (Lessons 101–125): editors, DevTools, Git, GitHub collaboration and npm; the Node.js runtime, modules, the file system, configuration and command-line tools; HTTP servers, REST API design, middleware, databases and authentication; unit and integration testing, test-driven development, mocks and continuous integration; input validation, XSS prevention, secrets and dependency safety, performance measurement and optimisation. Level 5 · Professional Engineering now has all 25 lessons.
+- 100 new runnable examples, 75 new guided exercises and 25 new debugging investigations (510 examples, 375 exercises, 125 investigations in total).
+- An `academy` runtime in the code runner with in-browser stand-ins for Node (`fs`, `path`, `process`), an HTTP server and client, a small SQL database, `assert`, a `tests()` runner and mock functions. Nothing touches a real disk, network or database; a new help topic explains it. A practice AI chat endpoint is available for later lessons.
+- Runner fixes: promise-only programs now finish before output is collected, Web Crypto work is awaited, and server guard timers are cleared when a response ends.
+- 17 new learning objects (81–97) covering Git, Node, servers, databases, testing, security and performance.
+- Mastery assessments for Modules 21–25 with practical tasks, four new Presenter demonstrations (32 in total), and skills-map titles for every Level 5 skill.
+
 ## 0.6.0 · 2026-12-07 (Level 4 complete)
 
 - Modules 16–20 (Lessons 76–100): synchronous and asynchronous code, callbacks and timers, promises, async/await and the event loop; HTTP fundamentals, fetch and JSON, query parameters and headers, POST requests, and failures, cancellation and retries; prototypes, classes, private fields, composition versus inheritance, iterators and generators; ES modules, multi-file organization, dependency management, design patterns and services, refactoring; canvas, Web Workers, the File and Blob APIs, service workers and offline apps, and robust browser applications. Level 4 · Advanced JavaScript now has all 25 lessons.

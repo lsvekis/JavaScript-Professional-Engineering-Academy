@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-104-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reviews both",
+      "kind": "output",
+      "expect": [
+        "fix: round cart totals -> ready to merge",
+        "Update stuff -> title must start with feat:, fix:, docs: or test:; description is empty; too large: 470 lines; checks failing; needs an approval"
+      ]
+    },
+    {
+      "name": "Exactly 400 lines is fine",
+      "kind": "value",
+      "expr": "reviewPR({ title: \"docs: x\", body: \"y\", additions: 400, deletions: 0, checks: [], approvals: 2 })",
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-150-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Five minutes",
+      "kind": "output",
+      "expect": [
+        "demo length: 5 minutes"
+      ]
+    }
+  ]
+}

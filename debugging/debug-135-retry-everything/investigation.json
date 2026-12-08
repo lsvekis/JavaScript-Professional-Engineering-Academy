@@ -1,0 +1,28 @@
+{
+  "id": "debug-135",
+  "slug": "retry-everything",
+  "lesson": "lesson-135",
+  "level": 6,
+  "category": "Resilience",
+  "title": "A bad request is retried three times",
+  "env": "worker",
+  "problem": "Sending an invalid order is retried three times and takes far longer to fail than it should. Invalid input will never succeed.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the attempts for the invalid order.",
+    "Look at which errors the retry loop treats as retryable."
+  ],
+  "expected": "attempts: 1\nfailed: 400",
+  "actual": "attempts: 3\nfailed: 400",
+  "hints": [
+    "Will a 400 ever succeed on a retry?",
+    "The loop retries every error.",
+    "Only retry transient errors (503, 429, timeouts)."
+  ],
+  "rootCause": "The retry loop treated every error as retryable, including a 400 that can never succeed, wasting time and load.",
+  "prevention": [
+    "Classify errors as transient or permanent.",
+    "Retry only transient failures of idempotent operations.",
+    "Test the retry policy with both kinds of error."
+  ]
+}

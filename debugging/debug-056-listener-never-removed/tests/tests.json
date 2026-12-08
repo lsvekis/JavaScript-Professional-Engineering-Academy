@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-056",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Score: 1",
+      "kind": "output",
+      "expect": [
+        "Score: 1"
+      ]
+    },
+    {
+      "name": "score is 1",
+      "kind": "value",
+      "expr": "score",
+      "expect": 1
+    }
+  ]
+}

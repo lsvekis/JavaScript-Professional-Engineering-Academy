@@ -1,0 +1,344 @@
+{
+  "number": 122,
+  "openingQuestion": "A single comment field can let an attacker run JavaScript in every visitor's browser. Which DOM APIs open that door, and which keep it shut?",
+  "objective": "Recognise cross-site scripting (XSS), use safe DOM APIs (textContent, createElement, setAttribute with validated URLs), sanitise HTML when it is truly needed, and apply Content Security Policy.",
+  "prerequisites": [
+    "lesson-121",
+    "lesson-055"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "security",
+    "xss"
+  ],
+  "starter": {
+    "code": "const wall = document.querySelector(\"#wall\");\nconst message = document.querySelector(\"#msg\").value;\nconst li = document.createElement(\"li\");\nli.textContent = message;          // shown as text, never run\nwall.append(li);\nconsole.log(\"items:\", wall.children.length, \"| images created:\", wall.querySelectorAll(\"img\").length);\n",
+    "env": "dom",
+    "html": "<form id=\"f\"><input id=\"msg\" value=\"<img src=x onerror=&quot;window.hacked=1&quot;>Hello\"><button>Post</button></form>\n<ul id=\"wall\"></ul>\n",
+    "note": "All attack strings in these lessons are harmless practice inputs run inside the sandbox. Use them only on code you own or are authorised to test. The page here is a sandboxed preview, so nothing can escape it."
+  },
+  "beginner": [
+    "**Cross-site scripting (XSS)** happens when text from an attacker is inserted into a page as HTML, and the browser runs script inside it, for example an `onerror` attribute on an image.",
+    "The script then runs with the page's permissions: it can read what the user sees, act as the user and send data to the attacker.",
+    "`textContent` (and `createTextNode`) always treat values as plain text. `innerHTML`, `outerHTML`, `insertAdjacentHTML` and `document.write` parse HTML and are dangerous with untrusted data.",
+    "Build elements with `document.createElement` and set text with `textContent`. That one habit prevents most DOM-based XSS."
+  ],
+  "professional": [
+    "Links need care too: `a.href = userUrl` can be `javascript:...`. Parse with `new URL()` and allow only `https:` (and maybe `mailto:`).",
+    "When rich HTML is genuinely needed (a comment editor), sanitise it with a proven library such as DOMPurify, configured with an allow-list of tags and attributes. Never write your own regex sanitiser.",
+    "A **Content Security Policy** header (`script-src 'self'`) blocks inline scripts and event-handler attributes as a second line of defence. **Trusted Types** can make dangerous sinks refuse plain strings.",
+    "Frameworks (React, Vue, Svelte) escape by default; the risky escape hatches are `dangerouslySetInnerHTML`, `v-html` and `{@html}`. Search for them in code review."
+  ],
+  "definitions": [
+    {
+      "term": "XSS",
+      "definition": "Cross-site scripting: injecting script into a page that other users load."
+    },
+    {
+      "term": "Sink",
+      "definition": "An API that turns a string into code or markup, such as innerHTML or eval."
+    },
+    {
+      "term": "Sanitiser",
+      "definition": "A library that removes dangerous elements and attributes from HTML using an allow-list."
+    },
+    {
+      "term": "Content Security Policy",
+      "definition": "A response header that restricts where scripts and other resources may load from."
+    },
+    {
+      "term": "Stored XSS",
+      "definition": "XSS where the malicious input is saved (for example as a comment) and shown to other users."
+    }
+  ],
+  "visual": {
+    "object": "object-095",
+    "title": "XSS prevention explorer",
+    "caption": "Insert the same hostile string with different DOM APIs and see which ones turn it into live elements."
+  },
+  "prediction": {
+    "code": "const name = \"<i>Sam</i>\";\nconst a = \"Hello \" + name;\nconst b = `Hello ${name}`;\nconsole.log(a === b, a.includes(\"<i>\"));\n",
+    "question": "What is printed?",
+    "options": [
+      "true true",
+      "false true",
+      "true false",
+      "false false"
+    ],
+    "answer": 0,
+    "explanation": "Template literals do not escape anything; they are just string concatenation. Escaping only happens if you (or a framework) do it."
+  },
+  "debugging": "debug-122",
+  "scenario": {
+    "title": "A stored XSS in a support forum",
+    "text": "A forum displayed post titles with innerHTML. An attacker posted a title with an image whose onerror sent visitors' session cookies to another site. The fix: textContent for all user text, HttpOnly cookies, and a Content Security Policy that blocks inline handlers.",
+    "code": "const csp = \"default-src 'self'; script-src 'self'; object-src 'none'\";\nconsole.log(csp.split(\"; \").length + \" directives\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-122-1",
+      "typeLabel": "Concept",
+      "question": "Which is safe for inserting untrusted text?",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "insertAdjacentHTML",
+        "document.write"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Parses HTML.",
+        "Correct.",
+        "Parses HTML.",
+        "Parses HTML."
+      ]
+    },
+    {
+      "id": "q-122-2",
+      "typeLabel": "Concept",
+      "question": "Why is a.href = userUrl risky?",
+      "options": [
+        "It is slow",
+        "The URL could be javascript:...",
+        "href is read-only",
+        "It is not risky"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: allow only http(s).",
+        "No.",
+        "It is."
+      ]
+    },
+    {
+      "id": "q-122-3",
+      "typeLabel": "Concept",
+      "question": "What is stored XSS?",
+      "options": [
+        "XSS in localStorage",
+        "Malicious input saved on the server and shown to other users",
+        "XSS in cookies",
+        "A browser cache bug"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-122-4",
+      "typeLabel": "Identify the bug",
+      "question": "A team strips <script> tags with a regex but still gets XSS. Why?",
+      "options": [
+        "Regex is slow",
+        "Event-handler attributes like onerror also run script",
+        "Scripts are case-sensitive",
+        "The regex is fine"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: use a real sanitiser or textContent.",
+        "Not the main issue.",
+        "It is not."
+      ]
+    },
+    {
+      "id": "q-122-5",
+      "typeLabel": "Concept",
+      "question": "What does a Content Security Policy add?",
+      "options": [
+        "Encryption",
+        "A second line of defence that blocks unexpected scripts",
+        "Faster pages",
+        "Input validation"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-122-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Allow rich text in comments with innerHTML after a custom regex, or with DOMPurify and an allow-list?",
+      "options": [
+        "Custom regex",
+        "DOMPurify with an allow-list",
+        "Either",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easily bypassed.",
+        "Correct.",
+        "No.",
+        "Rich text can be done safely."
+      ]
+    }
+  ],
+  "summary": [
+    "XSS runs attacker script in your users' browsers.",
+    "Use textContent and createElement for untrusted data.",
+    "Validate URLs: only http(s).",
+    "Sanitise rich HTML with a proven library and add a CSP."
+  ],
+  "relatedProject": "project-48",
+  "next": "lesson-123",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "XSS and safe DOM updates",
+      "prompt": "Context: I am learning XSS and safe DOM updates in JavaScript.\nTask: Explain XSS using a noticeboard where someone pins a note that is secretly a remote control as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "XSS and safe DOM updates drill",
+      "prompt": "Context: I have practised XSS and safe DOM updates.\nTask: Give me five DOM update snippets and ask which are vulnerable to XSS.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "XSS and safe DOM updates bug",
+      "prompt": "Context: A user's comment broke the layout of my page and added an image.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "XSS and safe DOM updates practice",
+      "prompt": "Context: I finished the XSS and safe DOM updates exercises.\nTask: Give me three exercises that convert unsafe DOM code to safe code.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "XSS and safe DOM updates review",
+      "prompt": "Context: Here is my code that uses XSS and safe DOM updates.\nTask: Review my DOM code for innerHTML with user data, unchecked URLs and missing escaping.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-122",
+  "title": "Cross-site scripting and unsafe DOM operations",
+  "slug": "lesson-122-cross-site-scripting-and-unsafe-dom-operations",
+  "module": "M25",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "textContent versus innerHTML",
+      "explanation": "The same hostile string becomes plain text with textContent and a live image element with innerHTML.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "safe images: 0",
+        "unsafe images: 1",
+        "safe shows: <img src=\"da"
+      ],
+      "mistakes": [
+        "Using innerHTML to insert user names because it is shorter."
+      ],
+      "challenge": "Replace the innerHTML line with createElement and textContent.",
+      "concepts": [
+        "textContent",
+        "innerHTML",
+        "XSS"
+      ],
+      "difficulty": "beginner",
+      "feature": "security",
+      "appType": "comments",
+      "env": "dom",
+      "id": "ex-122-01",
+      "files": {
+        "js": "examples/ex-122-01-text-vs-html.js",
+        "html": "examples/ex-122-01-text-vs-html.html"
+      }
+    },
+    {
+      "title": "Safe links from user URLs",
+      "explanation": "Parse the URL and allow only http(s); javascript: URLs are refused.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "link -> https://ada.example/blog",
+        "blocked: javascript:alert(1)",
+        "blocked: JavaScript:alert(1)",
+        "link -> https://example.com/about",
+        "blocked: data:text/html,<b>x</b>"
+      ],
+      "mistakes": [
+        "Checking url.startsWith(\"javascript:\"), which misses upper case and leading spaces."
+      ],
+      "challenge": "Also allow mailto: links.",
+      "concepts": [
+        "URL validation",
+        "javascript: URLs"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "profiles",
+      "env": "dom",
+      "id": "ex-122-02",
+      "files": {
+        "js": "examples/ex-122-02-safe-link.js",
+        "html": "examples/ex-122-02-safe-link.html"
+      }
+    },
+    {
+      "title": "Rendering a list safely",
+      "explanation": "Build each row with elements and text nodes; no HTML strings are involved.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "rows: 2 | elements inside cells: 0",
+        "<script>Eve</script>"
+      ],
+      "mistakes": [
+        "Building rows with template strings and innerHTML."
+      ],
+      "challenge": "Add a delete button per row with a data-id attribute.",
+      "concepts": [
+        "createElement",
+        "safe rendering"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "reviews",
+      "env": "dom",
+      "id": "ex-122-03",
+      "files": {
+        "js": "examples/ex-122-03-template-safe.js",
+        "html": "examples/ex-122-03-template-safe.html"
+      }
+    },
+    {
+      "title": "How sanitisers work",
+      "explanation": "A tiny allow-list sanitiser parses HTML with DOMParser and keeps only safe tags without attributes. Real projects should use DOMPurify.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "<p>Hello <b>world</b>bad()</p>"
+      ],
+      "mistakes": [
+        "Writing a regex that removes <script> and assuming the HTML is now safe."
+      ],
+      "challenge": "Allow <a> with an https href only.",
+      "concepts": [
+        "sanitising",
+        "DOMParser",
+        "allow-list"
+      ],
+      "difficulty": "advanced",
+      "feature": "security",
+      "appType": "rich text",
+      "env": "dom",
+      "id": "ex-122-04",
+      "files": {
+        "js": "examples/ex-122-04-allow-list-sanitiser.js",
+        "html": "examples/ex-122-04-allow-list-sanitiser.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-122-a",
+    "exercise-122-b",
+    "exercise-122-c"
+  ]
+}

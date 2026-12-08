@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-125-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Reads then writes",
+      "kind": "output",
+      "expect": [
+        "120px 120px 120px 120px",
+        "switches between read and write: 1"
+      ]
+    }
+  ]
+}

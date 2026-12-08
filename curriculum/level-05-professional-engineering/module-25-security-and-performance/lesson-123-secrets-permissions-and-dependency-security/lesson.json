@@ -1,0 +1,340 @@
+{
+  "number": 123,
+  "openingQuestion": "Most breaches do not start with clever code. They start with a leaked key, an over-powered account or an outdated package. How do you close those doors?",
+  "objective": "Keep secrets out of code and logs, apply least privilege, assess and update dependencies, read audit results, and use lock files and integrity checks.",
+  "prerequisites": [
+    "lesson-122",
+    "lesson-109"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "security",
+    "dependencies"
+  ],
+  "starter": {
+    "code": "const source = `const stripe = \"sk_live_51Hx...\";\\nconst apiKey = process.env.API_KEY;\\nconst password = \"hunter2\";`;\nconst patterns = [/sk_live_[A-Za-z0-9.]+/, /password\\s*=\\s*\"[^\"]+\"/i];\nsource.split(\"\\n\").forEach((line, i) => { if (patterns.some((p) => p.test(line))) console.log(\"possible secret on line \" + (i + 1)); });\n",
+    "note": "All attack strings in these lessons are harmless practice inputs run inside the sandbox. Use them only on code you own or are authorised to test. All keys shown are fake and truncated."
+  },
+  "beginner": [
+    "A **secret** is anything that grants access: API keys, passwords, tokens, private keys. Secrets belong in environment variables or a secret manager, never in code or Git.",
+    "If a secret is ever committed, treat it as **leaked**: revoke and replace it. Deleting the line does not remove it from Git history, and bots scan public repositories within minutes.",
+    "**Least privilege** means every user, key and service gets only the permissions it needs: a read-only key for a dashboard, not an admin key.",
+    "Your app includes code written by others (**dependencies**). Run `npm audit` to list known vulnerabilities and keep packages updated."
+  ],
+  "professional": [
+    "Enable secret scanning and push protection on the repository, add a pre-commit scanner (gitleaks or similar), and keep `.env` in `.gitignore`.",
+    "Commit `package-lock.json` and install with `npm ci` so every build uses the exact same dependency versions. Review new dependencies: maintenance, download counts, install scripts and how much code they pull in.",
+    "Read audit results critically: is the vulnerable function reachable in your use? Is the package only a dev dependency? Fix by updating, replacing or, as a last resort, overriding the version.",
+    "Pin third-party scripts loaded from CDNs with Subresource Integrity (`integrity=\"sha384-...\"`), and automate update pull requests (Dependabot, Renovate) so updates arrive small and often."
+  ],
+  "definitions": [
+    {
+      "term": "Secret",
+      "definition": "A credential such as an API key or password that grants access to a system."
+    },
+    {
+      "term": "Least privilege",
+      "definition": "Granting only the minimum permissions needed for a task."
+    },
+    {
+      "term": "Lock file",
+      "definition": "A file (package-lock.json) recording the exact installed version of every dependency."
+    },
+    {
+      "term": "Supply-chain attack",
+      "definition": "An attack through a dependency or build tool rather than your own code."
+    },
+    {
+      "term": "Subresource Integrity",
+      "definition": "A hash on a script tag so the browser refuses a file that has been changed."
+    }
+  ],
+  "visual": {
+    "object": "object-083",
+    "title": "npm dependency graph",
+    "caption": "See how one vulnerable package deep in the tree reaches your app, and which update fixes it."
+  },
+  "prediction": {
+    "code": "const committed = [\"add api\", \"oops: remove key\", \"fix typo\"];\nconst keyStillInHistory = committed.indexOf(\"add api\") < committed.indexOf(\"oops: remove key\");\nconsole.log(keyStillInHistory ? \"rotate the key\" : \"safe\");\n",
+    "question": "A key was committed, then removed in a later commit. What should you do?",
+    "options": [
+      "Nothing: it is deleted",
+      "Rotate (revoke and replace) the key",
+      "Make the repo private",
+      "Force-push only"
+    ],
+    "answer": 1,
+    "explanation": "The key is still in history and may already have been copied. Revoke it."
+  },
+  "debugging": "debug-123",
+  "scenario": {
+    "title": "A leaked key caught in minutes",
+    "text": "A developer accidentally pushed a cloud API key in a config file. Push protection blocked the push and named the line. They moved the key to the deployment's secret store, revoked the old key anyway, and added the file pattern to the secret scanner.",
+    "code": "console.log([\"block push\", \"move to secret store\", \"revoke old key\", \"add scanner rule\"].join(\" → \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-123-1",
+      "typeLabel": "Concept",
+      "question": "Where should an API key live?",
+      "options": [
+        "In the source code",
+        "In an environment variable or secret manager",
+        "In the README",
+        "In a comment"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Never.",
+        "Correct.",
+        "Never.",
+        "Never."
+      ]
+    },
+    {
+      "id": "q-123-2",
+      "typeLabel": "Concept",
+      "question": "What is least privilege?",
+      "options": [
+        "Giving everyone admin",
+        "Granting only the permissions a task needs",
+        "Using fewer packages",
+        "Hiding errors"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Opposite.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-123-3",
+      "typeLabel": "Concept",
+      "question": "Why commit package-lock.json?",
+      "options": [
+        "It is required by Git",
+        "So every install gets the exact same versions",
+        "It speeds up the editor",
+        "It stores secrets"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Never."
+      ]
+    },
+    {
+      "id": "q-123-4",
+      "typeLabel": "Identify the bug",
+      "question": "A team deleted a committed password in the next commit. Why are they still exposed?",
+      "options": [
+        "They are not",
+        "The password remains in Git history",
+        "Git encrypts history",
+        "The file is cached"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They are.",
+        "Correct: rotate it.",
+        "No.",
+        "Not the main reason."
+      ]
+    },
+    {
+      "id": "q-123-5",
+      "typeLabel": "Concept",
+      "question": "What does Subresource Integrity protect against?",
+      "options": [
+        "Slow CDNs",
+        "A CDN serving a modified script",
+        "XSS in your own code",
+        "Expired certificates"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-123-6",
+      "typeLabel": "Compare two solutions",
+      "question": "npm audit fix --force on every warning, or triage by severity, reachability and dependency type?",
+      "options": [
+        "--force always",
+        "Triage first",
+        "Ignore audits",
+        "Delete node_modules"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Can break the app with major updates.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Secrets live outside code; leaked ones must be rotated.",
+    "Apply least privilege to users, keys and services.",
+    "Lock, audit and update dependencies thoughtfully.",
+    "Pin third-party scripts with integrity hashes."
+  ],
+  "relatedProject": "project-48",
+  "next": "lesson-124",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "secrets, permissions and dependency security",
+      "prompt": "Context: I am learning secrets, permissions and dependency security in JavaScript.\nTask: Explain secrets and least privilege using office key cards with different access levels as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "secrets, permissions and dependency security drill",
+      "prompt": "Context: I have practised secrets, permissions and dependency security.\nTask: Give me five code snippets and ask which ones leak secrets.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "secrets, permissions and dependency security bug",
+      "prompt": "Context: npm audit reports 30 vulnerabilities and I do not know where to start.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "secrets, permissions and dependency security practice",
+      "prompt": "Context: I finished the secrets, permissions and dependency security exercises.\nTask: Give me three exercises on secret scanning, permission scopes and dependency checks.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "secrets, permissions and dependency security review",
+      "prompt": "Context: Here is my code that uses secrets, permissions and dependency security.\nTask: Review my repository setup for committed secrets, over-powered keys and unpinned dependencies.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-123",
+  "title": "Secrets, permissions and dependency security",
+  "slug": "lesson-123-secrets-permissions-and-dependency-security",
+  "module": "M25",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Scanning for secrets",
+      "explanation": "Pattern rules catch common key formats before they are committed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "src/config.js:2 Generic API key",
+        "scripts/deploy.sh:1 AWS access key",
+        "README.md:1 Password literal"
+      ],
+      "mistakes": [
+        "Thinking a private repository makes committed secrets safe."
+      ],
+      "challenge": "Add an allow-list so the README placeholder is not reported.",
+      "concepts": [
+        "secret scanning",
+        "regular expressions"
+      ],
+      "difficulty": "beginner",
+      "feature": "security",
+      "appType": "repository hygiene",
+      "id": "ex-123-01",
+      "files": {
+        "js": "examples/ex-123-01-secret-scan.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Least privilege for API keys",
+      "explanation": "Give each key only the scopes its job needs, and check scopes on every request.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "key-dashboard  orders:read    200",
+        "key-dashboard  orders:refund  403",
+        "key-warehouse  orders:ship    200",
+        "key-unknown    orders:read    401"
+      ],
+      "mistakes": [
+        "Using one admin key for every integration, so any leak exposes everything."
+      ],
+      "challenge": "Add expiry dates to keys and reject expired ones.",
+      "concepts": [
+        "least privilege",
+        "scopes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "API keys",
+      "id": "ex-123-02",
+      "files": {
+        "js": "examples/ex-123-02-least-privilege.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading an audit report",
+      "explanation": "Group findings by severity and decide what to fix first: production dependencies with high severity.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "prod  high     express    via express",
+        "prod  moderate semver     via semver",
+        "dev   critical minimist   via mkdirp > minimist",
+        "dev   low      ansi-regex via chalk > ansi-regex  (no fix yet)"
+      ],
+      "mistakes": [
+        "Running npm audit fix --force blindly, which can install breaking major versions."
+      ],
+      "challenge": "Count findings per severity.",
+      "concepts": [
+        "npm audit",
+        "triage"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "dependencies",
+      "id": "ex-123-03",
+      "files": {
+        "js": "examples/ex-123-03-audit.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Subresource Integrity",
+      "explanation": "The browser hashes a downloaded script and refuses it if the hash differs from the one in the page.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pinned: sha256-UEBUTwkiTIumf…",
+        "original accepted: true",
+        "tampered accepted: false"
+      ],
+      "mistakes": [
+        "Loading scripts from a CDN without integrity, so a compromised CDN serves malicious code to every visitor."
+      ],
+      "challenge": "Generate the integrity attribute for a <script> tag string.",
+      "concepts": [
+        "Subresource Integrity",
+        "hashing",
+        "supply chain"
+      ],
+      "difficulty": "advanced",
+      "feature": "security",
+      "appType": "CDN scripts",
+      "id": "ex-123-04",
+      "files": {
+        "js": "examples/ex-123-04-integrity.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-123-a",
+    "exercise-123-b",
+    "exercise-123-c"
+  ]
+}

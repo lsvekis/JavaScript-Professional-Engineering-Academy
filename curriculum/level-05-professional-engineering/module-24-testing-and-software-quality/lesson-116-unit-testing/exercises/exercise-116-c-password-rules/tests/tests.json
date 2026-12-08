@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-116-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Suite passes",
+      "kind": "output",
+      "expect": [
+        "\u2713 accepts a strong password",
+        "\u2713 reports every problem",
+        "\u2713 rejects common passwords",
+        "\u2713 exactly 10 characters is enough",
+        "4 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Extra case: common password in capitals",
+      "kind": "value",
+      "expr": "checkPassword(\"QWERTYUIOP\").includes(\"not a common password\")",
+      "expect": true
+    }
+  ]
+}

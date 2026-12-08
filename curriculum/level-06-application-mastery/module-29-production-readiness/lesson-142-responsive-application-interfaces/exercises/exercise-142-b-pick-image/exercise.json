@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Choose the image",
+  "objective": "Implement srcset selection with sizes.",
+  "instructions": [
+    "Write `slotWidth` and `pickImage`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four devices",
+  "expectedOutput": "375 2 a-800.jpg\n800 1 a-400.jpg\n1400 2 a-1600.jpg\n1400 4 a-1600.jpg",
+  "hints": [
+    "Parse with parseFloat and endsWith(\"vw\").",
+    "375 at 100vw × 2 = 750 → a-800.",
+    "Sort candidates by w and find the first that is big enough."
+  ],
+  "id": "exercise-142-b",
+  "dir": "exercises/exercise-142-b-pick-image"
+}

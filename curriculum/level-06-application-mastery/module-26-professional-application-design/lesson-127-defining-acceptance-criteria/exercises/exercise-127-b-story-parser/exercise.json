@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Parse user stories",
+  "objective": "Turn story text into objects and report missing parts.",
+  "instructions": [
+    "Write `parseStory(text)` with one regular expression.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three lines",
+  "expectedOutput": "{\"who\":\"member\",\"what\":\"to rate a class\",\"why\":\"instructors get feedback\"}\n{\"who\":\"owner\",\"what\":\"a weekly summary\",\"why\":null}\nnull",
+  "hints": [
+    "/^As an? (.+?), I want (.+?)(?:, so that (.+?))?\\.?$/i",
+    "m[3] ?? null for the why.",
+    "Return null when match fails."
+  ],
+  "id": "exercise-127-b",
+  "dir": "exercises/exercise-127-b-story-parser"
+}

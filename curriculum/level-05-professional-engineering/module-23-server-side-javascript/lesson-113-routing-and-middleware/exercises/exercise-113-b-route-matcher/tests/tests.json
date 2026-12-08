@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-113-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Matches patterns",
+      "kind": "output",
+      "expect": [
+        "{\"id\":\"42\"}",
+        "{\"*\":\"docs/2026/report.pdf\"}",
+        "null"
+      ]
+    },
+    {
+      "name": "Trailing slash and decoding",
+      "kind": "value",
+      "expr": "JSON.stringify(matchRoute(\"/tags/:tag\", \"/tags/web%20dev/\"))",
+      "expect": "{\"tag\":\"web dev\"}"
+    },
+    {
+      "name": "No params",
+      "kind": "value",
+      "expr": "JSON.stringify(matchRoute(\"/health\", \"/health\"))",
+      "expect": "{}"
+    }
+  ]
+}

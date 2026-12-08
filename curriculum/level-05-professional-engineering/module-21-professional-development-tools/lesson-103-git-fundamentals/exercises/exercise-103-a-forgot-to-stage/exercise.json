@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The fix is not in the commit",
+  "objective": "Stage changes before committing.",
+  "prediction": {
+    "question": "What does the starter print first?",
+    "options": [
+      "committed",
+      "nothing to commit",
+      "An error",
+      "Fix cart rounding"
+    ],
+    "answer": 1,
+    "explanation": "The change was written but never staged, so the commit has nothing new."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Stage cart.js before committing so the output is `committed` and the status shows it clean.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one change",
+  "expectedOutput": "committed\n[\"clean:     cart.js\"]",
+  "hints": [
+    "Which step is missing between write and commit?",
+    "git add.",
+    "repo.add(\"cart.js\"); before the commit."
+  ],
+  "id": "exercise-103-a",
+  "dir": "exercises/exercise-103-a-forgot-to-stage"
+}

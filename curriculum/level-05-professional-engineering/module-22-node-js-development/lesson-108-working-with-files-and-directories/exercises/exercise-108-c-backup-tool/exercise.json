@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A backup command",
+  "objective": "Copy changed text files into a dated backup folder and report what happened.",
+  "instructions": [
+    "Write `async function backup(fs, srcDir, destDir)`.",
+    "Compare contents with readFile before copying.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "notes folder",
+  "expectedOutput": "{\"copied\":[\"b.txt\"],\"skipped\":[\"a.md\"]}",
+  "hints": [
+    "await fs.mkdir(destDir, { recursive: true });",
+    "Read the destination in try/catch: ENOENT means it is not there yet.",
+    "Filter names with /\\.(txt|md)$/."
+  ],
+  "id": "exercise-108-c",
+  "dir": "exercises/exercise-108-c-backup-tool"
+}

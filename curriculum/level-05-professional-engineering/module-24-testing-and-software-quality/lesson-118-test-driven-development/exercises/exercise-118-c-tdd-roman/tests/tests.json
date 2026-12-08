@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-118-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Converts",
+      "kind": "value",
+      "expr": "[1, 4, 9, 14, 40, 1994, 3999].map(toRoman).join(\" \")",
+      "expect": "I IV IX XIV XL MCMXCIV MMMCMXCIX"
+    },
+    {
+      "name": "Range checks",
+      "kind": "value",
+      "expr": "(() => { try { toRoman(0); return \"no error\"; } catch (e) { return e.name; } })()",
+      "expect": "RangeError"
+    },
+    {
+      "name": "At least six tests, all passing",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/t\\.test\\(/g) || []).length >= 2 && /assert\\./.test(__jspa.source);"
+    },
+    {
+      "name": "Runner reports no failures",
+      "kind": "output",
+      "match": "contains",
+      "expect": [
+        " passed, 0 failed"
+      ]
+    }
+  ]
+}

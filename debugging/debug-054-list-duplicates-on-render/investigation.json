@@ -1,0 +1,29 @@
+{
+  "id": "debug-054",
+  "slug": "list-duplicates-on-render",
+  "lesson": "lesson-054",
+  "level": 3,
+  "category": "Rendering",
+  "title": "Tasks appear twice after adding one",
+  "env": "dom",
+  "html": "<ul id=\"tasks\"></ul>\n",
+  "problem": "After adding \"Call Sam\", the list shows five items: the first two tasks appear twice.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the items in the preview.",
+    "Follow what render() does on its second call."
+  ],
+  "expected": "Items shown: 3",
+  "actual": "Items shown: 5",
+  "hints": [
+    "What is already in the list when render() runs the second time?",
+    "render() adds items but never removes the old ones.",
+    "Rebuild the list with replaceChildren (or clear it first)."
+  ],
+  "rootCause": "render() appended every task on each call without removing the items from the previous render.",
+  "prevention": [
+    "Make render functions replace the whole list from the data.",
+    "Call render twice in a test to catch duplication.",
+    "Keep the data, not the DOM, as the source of truth."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Constant-time comparison",
+  "objective": "Compare two strings without stopping at the first difference.",
+  "instructions": [
+    "Write `safeEqual(a, b)` with a single loop and no early return.",
+    "Treat different lengths as a difference too.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three pairs",
+  "expectedOutput": "true false false",
+  "hints": [
+    "let diff = a.length ^ b.length;",
+    "Loop i up to Math.max(a.length, b.length).",
+    "diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return diff === 0;"
+  ],
+  "id": "exercise-115-b",
+  "dir": "exercises/exercise-115-b-safe-equal"
+}

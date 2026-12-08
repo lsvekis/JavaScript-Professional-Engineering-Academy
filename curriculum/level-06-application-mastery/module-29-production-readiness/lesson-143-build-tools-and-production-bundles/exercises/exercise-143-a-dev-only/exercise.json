@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Development code in production",
+  "objective": "Remove development-only code by replacing an environment value.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "[dev] saving {id: 1}, then {id: 1, saved: true}",
+      "{id: 1, saved: true}",
+      "Nothing",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "MODE is development, so the debug line runs. In a production build the bundler replaces MODE and can remove the whole branch."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Set MODE to \"production\", as a production build would, so the debug line disappears.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one record",
+  "expectedOutput": "{id: 1, saved: true}",
+  "hints": [
+    "Only the first line of the file changes.",
+    "Production output has no [dev] line.",
+    "const MODE = \"production\";"
+  ],
+  "id": "exercise-143-a",
+  "dir": "exercises/exercise-143-a-dev-only"
+}

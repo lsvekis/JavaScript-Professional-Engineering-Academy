@@ -1,0 +1,29 @@
+{
+  "id": "debug-072",
+  "slug": "shared-default-options",
+  "lesson": "lesson-072",
+  "level": 3,
+  "category": "Component props",
+  "title": "Every chip turns selected",
+  "env": "dom",
+  "html": "<div id=\"chips\"></div>\n",
+  "problem": "Selecting one filter chip marks all chips as selected, including ones created later.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log each chip's options object.",
+    "Ask whether the chips share anything."
+  ],
+  "expected": "true false",
+  "actual": "true true",
+  "hints": [
+    "Which object does options point to when no options are passed?",
+    "Both chips share the single defaults object and mutate it.",
+    "Give each chip its own state variable; never mutate props."
+  ],
+  "rootCause": "Every chip without options used the same defaults object and mutated it, so they shared one selected flag.",
+  "prevention": [
+    "Treat props as read-only input.",
+    "Keep instance state in local variables.",
+    "Use destructured defaults instead of a shared default object."
+  ]
+}

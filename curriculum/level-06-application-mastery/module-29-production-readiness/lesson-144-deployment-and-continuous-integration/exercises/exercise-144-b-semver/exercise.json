@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Version bumps from commits",
+  "objective": "Compute the next semantic version from conventional commit messages.",
+  "instructions": [
+    "Write `nextVersion(current, commits)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four release candidates",
+  "expectedOutput": "1.4.3\n1.5.0\n2.0.0\n1.4.2",
+  "hints": [
+    "Get the type with /^(\\w+)(!)?:/.",
+    "Decide the bump level first, then compute the version.",
+    "const [ma, mi, pa] = current.split(\".\").map(Number)."
+  ],
+  "id": "exercise-144-b",
+  "dir": "exercises/exercise-144-b-semver"
+}

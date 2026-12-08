@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Signal failure",
+  "objective": "Set an exit code so scripts can detect an error.",
+  "prediction": {
+    "question": "What exit code is reported?",
+    "options": [
+      "1",
+      "0",
+      "undefined",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "Nothing sets process.exitCode, so the program reports success."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Write the message to stderr with `console.error` and set `process.exitCode = 1`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "data.xml",
+  "expectedOutput": "Only .csv files are supported\nexit code: 1",
+  "hints": [
+    "How does a calling script know this failed?",
+    "Set the exit code inside the if.",
+    "console.error(\"Only .csv files are supported\"); process.exitCode = 1;"
+  ],
+  "id": "exercise-110-a",
+  "dir": "exercises/exercise-110-a-exit-code"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Inject the storage",
+  "objective": "Refactor a service that creates its own storage so the storage is injected.",
+  "instructions": [
+    "Change `createCounterService` to use the injected store.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a shared Map",
+  "expectedOutput": "42\n1\n42 1",
+  "hints": [
+    "Destructure { store } from the parameter.",
+    "Remove the new Map() line.",
+    "function createCounterService({ store }) { ... }"
+  ],
+  "id": "exercise-134-b",
+  "dir": "exercises/exercise-134-b-inject-repo"
+}

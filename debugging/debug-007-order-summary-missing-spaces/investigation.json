@@ -1,0 +1,27 @@
+{
+  "id": "debug-007",
+  "slug": "order-summary-missing-spaces",
+  "lesson": "lesson-007",
+  "level": 1,
+  "category": "Formatting error",
+  "title": "The order summary runs words together",
+  "problem": "The checkout summary should read `Ada ordered 3 items for 45 dollars`. Customers see `Adaordered3itemsfor45dollars`.",
+  "reproduce": [
+    "Press **Run Code** and read the summary line.",
+    "Compare it word by word with the expected sentence.",
+    "Look at what sits between each pair of + signs."
+  ],
+  "expected": "Ada ordered 3 items for 45 dollars",
+  "actual": "Adaordered3itemsfor45dollars",
+  "hints": [
+    "+ joins strings exactly as they are. Where would the spaces come from?",
+    "None of the string pieces contains a space at its start or end.",
+    "Use a template literal so the sentence is written once with its spaces: `${customer} ordered ${count} ...`."
+  ],
+  "rootCause": "String concatenation adds nothing between its operands. The pieces had no surrounding spaces, so the words ran together.",
+  "prevention": [
+    "Prefer template literals for sentences.",
+    "Print the finished string while developing and read it as a customer would.",
+    "Write a test that compares the exact text."
+  ]
+}

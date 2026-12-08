@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-111",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "One response per request",
+      "kind": "output",
+      "expect": [
+        "handler finished cleanly",
+        "404 {\"error\":\"No such user\"}"
+      ]
+    }
+  ]
+}

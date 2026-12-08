@@ -1,0 +1,28 @@
+{
+  "id": "debug-140",
+  "slug": "missing-bearer",
+  "lesson": "lesson-140",
+  "level": 6,
+  "category": "AI integration",
+  "title": "Every AI label comes back undefined",
+  "env": "worker",
+  "problem": "The feedback labeller prints undefined for every message. The practice endpoint is up and the prompt looks correct.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print res.status and the response body.",
+    "Compare the Authorization header with the API's documentation."
+  ],
+  "expected": "status 200\nlabel: positive",
+  "actual": "status 401\nlabel: undefined",
+  "hints": [
+    "What status does the response have?",
+    "401 means the credentials were not accepted; print data.error.",
+    "The header must be \"Bearer \" followed by the key."
+  ],
+  "rootCause": "The Authorization header was missing the Bearer scheme, so the API returned 401 and the code read reply from an error body without checking res.ok.",
+  "prevention": [
+    "Check res.ok and log error bodies.",
+    "Build auth headers in one helper.",
+    "Map 401 to a clear configuration error instead of undefined output."
+  ]
+}

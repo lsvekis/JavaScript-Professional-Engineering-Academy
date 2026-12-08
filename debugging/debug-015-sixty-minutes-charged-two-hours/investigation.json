@@ -1,0 +1,27 @@
+{
+  "id": "debug-015",
+  "slug": "sixty-minutes-charged-two-hours",
+  "lesson": "lesson-015",
+  "level": 1,
+  "category": "Boundary error",
+  "title": "Exactly 60 minutes is charged as 2 hours",
+  "problem": "Parking costs $3 per started hour. A driver who parks for exactly 60 minutes is charged $6.",
+  "reproduce": [
+    "Press **Run Code** with minutes = 60.",
+    "Work out how many hours the formula counts.",
+    "Test 59, 60 and 61 minutes."
+  ],
+  "expected": "Fee: $3",
+  "actual": "Fee: $6",
+  "hints": [
+    "The formula gives the right answer for 59 and 61 minutes, but not for exactly 60.",
+    "floor(60 / 60) + 1 is 2. Which Math method rounds up only when there is a remainder?",
+    "Use Math.ceil(minutes / 60)."
+  ],
+  "rootCause": "`Math.floor(x) + 1` only equals \"round up\" when x is not a whole number. At exact multiples it adds an extra hour.",
+  "prevention": [
+    "Use Math.ceil for \"per started unit\" rules.",
+    "Test exactly at each boundary.",
+    "Write the rule as a comment next to the formula."
+  ]
+}

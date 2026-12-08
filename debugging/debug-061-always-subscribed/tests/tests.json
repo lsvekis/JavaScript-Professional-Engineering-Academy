@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-061",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Not subscribed when unticked",
+      "kind": "output",
+      "expect": [
+        "kim@example.com subscribed: false"
+      ]
+    },
+    {
+      "name": "Subscribed when ticked",
+      "kind": "value",
+      "expr": "(form.elements.subscribe.checked = true, readSignup(form).subscribed)",
+      "expect": true
+    }
+  ]
+}

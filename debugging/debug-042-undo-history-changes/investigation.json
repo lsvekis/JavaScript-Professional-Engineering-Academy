@@ -1,0 +1,27 @@
+{
+  "id": "debug-042",
+  "slug": "undo-history-changes",
+  "lesson": "lesson-042",
+  "level": 2,
+  "category": "Shallow copy",
+  "title": "Undo history changes when the draft changes",
+  "problem": "The editor saves a snapshot before editing, but the snapshot changes too, so undo shows the edited tags.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare snapshot.tags with draft.tags.",
+    "Check whether they are the same array."
+  ],
+  "expected": "Snapshot tags: draft",
+  "actual": "Snapshot tags: draft,urgent",
+  "hints": [
+    "Is snapshot.tags === draft.tags?",
+    "Spread copies only the top level.",
+    "Copy the nested array too, or use structuredClone(draft)."
+  ],
+  "rootCause": "Object spread makes a shallow copy, so both objects shared the same tags array.",
+  "prevention": [
+    "Copy each nested array or object you will change.",
+    "Use structuredClone for deep copies of plain data.",
+    "Prefer non-mutating methods (concat, spread) on nested data."
+  ]
+}

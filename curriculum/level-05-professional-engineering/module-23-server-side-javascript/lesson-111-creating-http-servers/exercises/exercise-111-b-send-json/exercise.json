@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A sendJson helper",
+  "objective": "Write a helper that every handler can use to send JSON consistently.",
+  "instructions": [
+    "Write `sendJson(res, status, data)`.",
+    "Use TextEncoder to count bytes (ü is two bytes).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "{ city: \"Zürich\", temp: 4 }",
+  "expectedOutput": "200 application/json; charset=utf-8 27 {\"city\":\"Zürich\",\"temp\":4}",
+  "hints": [
+    "const body = JSON.stringify(data);",
+    "new TextEncoder().encode(body).length gives the byte length.",
+    "res.statusCode = status; res.setHeader(...); res.end(body);"
+  ],
+  "id": "exercise-111-b",
+  "dir": "exercises/exercise-111-b-send-json"
+}

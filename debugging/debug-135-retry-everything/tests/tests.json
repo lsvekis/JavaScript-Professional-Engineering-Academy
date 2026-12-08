@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-135",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "No retry for client errors",
+      "kind": "output",
+      "expect": [
+        "attempts: 1",
+        "failed: 400"
+      ]
+    }
+  ]
+}

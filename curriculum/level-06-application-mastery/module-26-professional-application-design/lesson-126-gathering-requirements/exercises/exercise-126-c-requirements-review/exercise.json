@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A requirements review tool",
+  "objective": "Check a requirements list for missing fields, duplicate ids, vague words and an unrealistic Must list.",
+  "instructions": [
+    "Write `review(reqs, budgetDays)`.",
+    "Requirements without days count as 0 for the budget.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five requirements",
+  "expectedOutput": "R4: missing days\nR2: duplicate id\nR2: vague wording\nR5: vague wording\nmusts need 12 days, budget is 10",
+  "hints": [
+    "for (const f of [\"id\", \"text\", \"priority\", \"days\"]) if (r[f] === undefined) { ...; break; }",
+    "Track seen ids in a Set.",
+    "/\\b(fast|easy|simple|user-friendly)\\b/i"
+  ],
+  "id": "exercise-126-c",
+  "dir": "exercises/exercise-126-c-requirements-review"
+}

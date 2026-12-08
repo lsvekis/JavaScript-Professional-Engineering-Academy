@@ -1,0 +1,335 @@
+{
+  "number": 125,
+  "openingQuestion": "You have found the slow part. What do you change: the algorithm, the data structure, how often it runs, or how much memory it keeps?",
+  "objective": "Profile and optimise: choose better algorithms and data structures, cache and memoise wisely, debounce and batch work, avoid layout thrashing, and find and fix memory leaks.",
+  "prerequisites": [
+    "lesson-124"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "performance",
+    "memory"
+  ],
+  "starter": {
+    "code": "let steps = 0;\nfunction fib(n) { steps++; return n < 2 ? n : fib(n - 1) + fib(n - 2); }\nconsole.log(fib(20), \"in\", steps, \"calls\");\nconst memo = new Map();\nlet memoSteps = 0;\nfunction fastFib(n) { memoSteps++; if (n < 2) return n; if (!memo.has(n)) memo.set(n, fastFib(n - 1) + fastFib(n - 2)); return memo.get(n); }\nconsole.log(fastFib(20), \"in\", memoSteps, \"calls\");\n",
+    "note": "Exact times vary by device, so examples count operations, which show the improvement the same way everywhere."
+  },
+  "beginner": [
+    "A **profiler** (the DevTools Performance panel, or `node --cpu-prof`) records where time is spent, function by function. Optimise the hottest function first.",
+    "The biggest wins usually come from doing less work: a better **algorithm** (from O(n²) to O(n)), the right **data structure** (a Set or Map for lookups), or not repeating work (**caching**).",
+    "In the browser, events such as scrolling and typing can fire dozens of times per second. **Debounce** or **throttle** expensive handlers so they run less often.",
+    "**Memory leaks** happen when objects stay reachable after they are no longer needed: growing caches, forgotten event listeners, timers that never stop."
+  ],
+  "professional": [
+    "Big-O tells you how work grows. Counting operations on realistic sizes, then confirming with the profiler, beats micro-optimising lines that barely run.",
+    "Avoid **layout thrashing**: reading layout (offsetHeight, getBoundingClientRect) after writing styles forces the browser to recalculate layout every time. Read all, then write all, or use requestAnimationFrame.",
+    "Caches need limits and invalidation: use an LRU (least recently used) policy, a time-to-live, or WeakMap when the cache key is an object whose lifetime should decide the entry's.",
+    "Find leaks with heap snapshots: take one, repeat the action, take another and compare which object counts keep growing. Detached DOM nodes and closures holding large data are common culprits."
+  ],
+  "definitions": [
+    {
+      "term": "Profiler",
+      "definition": "A tool that records where a program spends time or memory."
+    },
+    {
+      "term": "Big-O notation",
+      "definition": "A description of how work grows with input size, such as O(n) or O(n²)."
+    },
+    {
+      "term": "Memoisation",
+      "definition": "Caching a function's results by its arguments so repeated calls are fast."
+    },
+    {
+      "term": "Debounce",
+      "definition": "Delaying a function until calls have stopped for a set time."
+    },
+    {
+      "term": "Memory leak",
+      "definition": "Memory that stays in use because objects remain reachable after they are no longer needed."
+    }
+  ],
+  "visual": {
+    "object": "object-097",
+    "title": "Memory and reference explorer",
+    "caption": "See which references keep objects alive, how a leak grows, and how removing a listener or using a WeakMap releases memory."
+  },
+  "prediction": {
+    "code": "const cache = new Map();\nfor (let i = 0; i < 5; i++) cache.set({ id: i }, \"data\");\nconst weak = new WeakMap();\nconsole.log(cache.size, typeof weak.size);\n",
+    "question": "What is printed?",
+    "options": [
+      "5 number",
+      "5 undefined",
+      "0 undefined",
+      "1 number"
+    ],
+    "answer": 1,
+    "explanation": "Each {id} is a new object key, so the Map holds 5 entries forever. A WeakMap has no size: its entries disappear when keys are no longer referenced."
+  },
+  "debugging": "debug-125",
+  "scenario": {
+    "title": "A dashboard that slowed down over the day",
+    "text": "An operations dashboard became sluggish after a few hours. Heap snapshots showed thousands of chart objects still in memory: each refresh created a new chart and subscribed it to live updates without unsubscribing the old one. Cleaning up on refresh kept memory flat all day.",
+    "code": "let subscribed = 0;\nfor (let refresh = 0; refresh < 8; refresh++) subscribed++;\nconsole.log(\"charts still subscribed after 8 refreshes:\", subscribed);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-125-1",
+      "typeLabel": "Concept",
+      "question": "What should you optimise first?",
+      "options": [
+        "The longest file",
+        "The hottest code the profiler shows",
+        "Every loop",
+        "CSS"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Wasteful.",
+        "Only if measured."
+      ]
+    },
+    {
+      "id": "q-125-2",
+      "typeLabel": "Concept",
+      "question": "Looking up items by id many times. Which structure fits best?",
+      "options": [
+        "Array with find",
+        "Map",
+        "String",
+        "Nested arrays"
+      ],
+      "answer": 1,
+      "explanations": [
+        "O(n) per lookup.",
+        "Correct: O(1) average.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-125-3",
+      "typeLabel": "Concept",
+      "question": "What does debouncing do?",
+      "options": [
+        "Runs a function immediately every time",
+        "Waits until calls stop for a while, then runs once",
+        "Runs at most once forever",
+        "Caches results"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "That is memoisation."
+      ]
+    },
+    {
+      "id": "q-125-4",
+      "typeLabel": "Identify the bug",
+      "question": "Memory grows each time a modal opens and closes. What is a likely cause?",
+      "options": [
+        "CSS animations",
+        "Event listeners added on open are never removed",
+        "Too many functions",
+        "Using const"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unlikely.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-125-5",
+      "typeLabel": "Concept",
+      "question": "What causes layout thrashing?",
+      "options": [
+        "Too many CSS files",
+        "Alternating layout reads and style writes in a loop",
+        "Large images",
+        "Using flexbox"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-125-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Memoise into a plain object forever, or into a bounded LRU cache?",
+      "options": [
+        "Plain object",
+        "Bounded LRU",
+        "Either",
+        "Never cache"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Grows without limit.",
+        "Correct.",
+        "No.",
+        "Caching helps when bounded."
+      ]
+    }
+  ],
+  "summary": [
+    "Profile, then fix the hottest path.",
+    "Better algorithms and data structures win most.",
+    "Cache with limits; debounce and batch work.",
+    "Clean up listeners and timers to avoid leaks."
+  ],
+  "relatedProject": "project-49",
+  "next": "lesson-126",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "profiling, optimisation and memory",
+      "prompt": "Context: I am learning profiling, optimisation and memory in JavaScript.\nTask: Explain algorithmic complexity, caching and memory leaks using a library: searching shelves, a front-desk shortlist and books never returned.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "profiling, optimisation and memory drill",
+      "prompt": "Context: I have practised profiling, optimisation and memory.\nTask: Give me five code snippets and ask for their Big-O and a faster alternative.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "profiling, optimisation and memory bug",
+      "prompt": "Context: My page gets slower the longer it stays open.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "profiling, optimisation and memory practice",
+      "prompt": "Context: I finished the profiling, optimisation and memory exercises.\nTask: Give me three optimisation exercises that count operations with fictional data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "profiling, optimisation and memory review",
+      "prompt": "Context: Here is my code that uses profiling, optimisation and memory.\nTask: Review my code for O(n²) loops, unbounded caches and listeners that are never removed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-125",
+  "title": "Profiling, optimization and memory management",
+  "slug": "lesson-125-profiling-optimization-and-memory-management",
+  "module": "M25",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "From O(n²) to O(n)",
+      "explanation": "Finding duplicates with nested loops versus a Set: count the comparisons.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        " 100 items: nested    4950 ops | Set  100 ops | same result: true",
+        "1000 items: nested  499500 ops | Set 1000 ops | same result: true",
+        "1400 items: nested  979300 ops | Set 1400 ops | same result: true"
+      ],
+      "mistakes": [
+        "Optimising a loop body by a few percent while the algorithm is quadratic."
+      ],
+      "challenge": "Count operations for 2,000 items and predict them first.",
+      "concepts": [
+        "Big-O",
+        "Set"
+      ],
+      "difficulty": "beginner",
+      "feature": "performance",
+      "appType": "data cleaning",
+      "id": "ex-125-01",
+      "files": {
+        "js": "examples/ex-125-01-big-o.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A bounded LRU cache",
+      "explanation": "Memoisation with a size limit: the least recently used entry is evicted.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "computed 5 of 7 lookups; cache now [\"lamp\", \"ink\", \"pen\"]"
+      ],
+      "mistakes": [
+        "Memoising into a plain object that grows forever."
+      ],
+      "challenge": "Add a hit-rate counter.",
+      "concepts": [
+        "memoisation",
+        "LRU",
+        "Map order"
+      ],
+      "difficulty": "intermediate",
+      "feature": "performance",
+      "appType": "pricing",
+      "id": "ex-125-02",
+      "files": {
+        "js": "examples/ex-125-02-lru-cache.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Debouncing a search box",
+      "explanation": "Only the last keystroke in a burst triggers a search.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "search for \"lamp\"",
+        "search for \"lamps\"",
+        "keystrokes: 5 | searches: 2"
+      ],
+      "mistakes": [
+        "Calling the API on every keystroke, flooding the server and showing out-of-order results."
+      ],
+      "challenge": "Write throttle(fn, ms), which runs at most once per interval.",
+      "concepts": [
+        "debounce",
+        "timers"
+      ],
+      "difficulty": "intermediate",
+      "feature": "performance",
+      "appType": "search",
+      "id": "ex-125-03",
+      "files": {
+        "js": "examples/ex-125-03-debounce.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A leak and its fix",
+      "explanation": "A listener registry keeps every closed widget alive; WeakRef-free fix: unsubscribe on close.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "leaky: listeners still registered: 50",
+        "fixed: listeners still registered: 0"
+      ],
+      "mistakes": [
+        "Adding listeners when a component opens and never removing them when it closes."
+      ],
+      "challenge": "Use an AbortController signal to remove several listeners at once.",
+      "concepts": [
+        "memory leaks",
+        "closures",
+        "cleanup"
+      ],
+      "difficulty": "advanced",
+      "feature": "performance",
+      "appType": "dashboard widgets",
+      "id": "ex-125-04",
+      "files": {
+        "js": "examples/ex-125-04-leak.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-125-a",
+    "exercise-125-b",
+    "exercise-125-c"
+  ]
+}

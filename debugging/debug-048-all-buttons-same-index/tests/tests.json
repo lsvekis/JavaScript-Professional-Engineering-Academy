@@ -1,0 +1,23 @@
+{
+  "investigation": "debug-048",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Each handler opens its panel",
+      "kind": "output",
+      "expect": [
+        "open 0, open 1, open 2"
+      ]
+    },
+    {
+      "name": "results",
+      "kind": "value",
+      "expr": "results",
+      "expect": [
+        "open 0",
+        "open 1",
+        "open 2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-108",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Saves the report",
+      "kind": "output",
+      "expect": [
+        "saved reports/2026/december.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Summarise a network log",
+  "objective": "Analyse requests the way the Network panel's filters do.",
+  "instructions": [
+    "Write `summarize(requests)`.",
+    "`slowest` is the URL with the largest `ms`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five requests",
+  "expectedOutput": "{failed: [\"/api/user\", \"/api/orders\"], slowest: \"/img/hero.jpg\", totalKb: 837}",
+  "hints": [
+    "filter for status >= 400, then map to url.",
+    "reduce to find the request with the largest ms.",
+    "reduce to add up kb."
+  ],
+  "id": "exercise-102-b",
+  "dir": "exercises/exercise-102-b-request-summary"
+}

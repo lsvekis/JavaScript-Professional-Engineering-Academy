@@ -1,0 +1,27 @@
+{
+  "id": "debug-027",
+  "slug": "preview-empties-the-cart",
+  "lesson": "lesson-027",
+  "level": 2,
+  "category": "Mutation bug",
+  "title": "Showing a preview empties the cart",
+  "problem": "After the cart preview shows the first two items, the cart total only counts the last item.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log cart before and after the preview line.",
+    "Check which method the preview uses."
+  ],
+  "expected": "Preview: Tea, Mug / Items in cart: 3",
+  "actual": "Preview: Tea, Mug / Items in cart: 1",
+  "hints": [
+    "The preview should only read the cart.",
+    "splice removes the elements it returns.",
+    "Use slice(0, 2), which copies without changing the cart."
+  ],
+  "rootCause": "splice was used to read part of the array, but splice removes those elements. slice is the non-mutating method for reading a range.",
+  "prevention": [
+    "Use slice to read, splice to change.",
+    "Log the original array after any method you are unsure about.",
+    "Prefer non-mutating methods for display code."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "investigation": "debug-131",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Every listener runs",
+      "kind": "output",
+      "expect": [
+        "once: first",
+        "log: first",
+        "stats: first",
+        "log: second",
+        "stats: second"
+      ]
+    }
+  ]
+}

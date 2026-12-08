@@ -1,0 +1,28 @@
+{
+  "id": "debug-126",
+  "slug": "priority-typo",
+  "lesson": "lesson-126",
+  "level": 6,
+  "category": "Planning",
+  "title": "A must-have is missing from the plan",
+  "env": "worker",
+  "problem": "The release plan should list every Must requirement, but R3 is missing even though the client marked it as a must.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print each requirement's priority exactly.",
+    "Compare it with the filter."
+  ],
+  "expected": "release plan: R1, R3, R4",
+  "actual": "release plan: R1, R4",
+  "hints": [
+    "Print JSON.stringify(r.priority) for R3.",
+    "It has a capital letter and a trailing space.",
+    "Normalise with trim().toLowerCase() (and validate priorities when they are entered)."
+  ],
+  "rootCause": "R3's priority was typed as \"Must \" (capital letter, trailing space), so the strict comparison with \"must\" excluded it.",
+  "prevention": [
+    "Validate priorities against an allowed list when requirements are recorded.",
+    "Normalise text before comparing.",
+    "Count requirements per priority and compare with the client's list."
+  ]
+}

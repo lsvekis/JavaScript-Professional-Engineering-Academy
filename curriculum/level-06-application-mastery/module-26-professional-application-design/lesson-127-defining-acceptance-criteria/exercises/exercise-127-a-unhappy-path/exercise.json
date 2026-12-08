@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Add the unhappy path",
+  "objective": "Add an acceptance test for invalid input and make the code satisfy it.",
+  "prediction": {
+    "question": "How many tests pass?",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The second scenario is not implemented: everything is booked."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change bookClass so more than 7 days ahead returns the message and does not book.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "3 and 8 days ahead",
+  "expectedOutput": "✓ Given a class 3 days ahead, when I book, then it is booked\n✓ Given a class 8 days ahead, when I book, then I am told the limit\n2 passed, 0 failed",
+  "hints": [
+    "Which scenario fails?",
+    "Check daysAhead before changing anything.",
+    "if (daysAhead > 7) return \"You can book up to 7 days ahead\";"
+  ],
+  "id": "exercise-127-a",
+  "dir": "exercises/exercise-127-a-unhappy-path"
+}

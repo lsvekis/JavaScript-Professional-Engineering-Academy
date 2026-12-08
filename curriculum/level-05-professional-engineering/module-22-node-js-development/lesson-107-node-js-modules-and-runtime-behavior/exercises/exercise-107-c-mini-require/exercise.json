@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Build a module loader",
+  "objective": "Implement require() with caching and circular-dependency safety.",
+  "instructions": [
+    "Write `createRequire(sources)`.",
+    "Use `new Function(\"module\", \"exports\", \"require\", code)` to run a module.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two modules that require each other",
+  "expectedOutput": "a b a",
+  "hints": [
+    "Keep a cache object inside createRequire.",
+    "Create module = { exports: {} }, store it, then run the code.",
+    "return module.exports at the end; check the cache first."
+  ],
+  "id": "exercise-107-c",
+  "dir": "exercises/exercise-107-c-mini-require"
+}

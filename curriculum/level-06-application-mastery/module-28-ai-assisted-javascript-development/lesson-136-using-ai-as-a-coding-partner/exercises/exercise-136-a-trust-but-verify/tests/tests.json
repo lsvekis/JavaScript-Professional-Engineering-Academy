@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-136-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Sunday is a weekend",
+      "kind": "output",
+      "expect": [
+        "true"
+      ]
+    },
+    {
+      "name": "Monday is not",
+      "kind": "value",
+      "expr": "isWeekend(new Date(2026, 0, 5))",
+      "expect": false
+    },
+    {
+      "name": "Saturday is",
+      "kind": "value",
+      "expr": "isWeekend(new Date(2026, 0, 3))",
+      "expect": true
+    }
+  ]
+}

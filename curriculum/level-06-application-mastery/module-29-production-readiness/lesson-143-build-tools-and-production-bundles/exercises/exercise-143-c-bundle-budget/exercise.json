@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A bundle budget check",
+  "objective": "Fail a build when chunks exceed their budgets, and explain why.",
+  "instructions": [
+    "Write `checkBudgets(chunks, budgets)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three chunks",
+  "expectedOutput": "false\nvendor 234.4 KB / 200 KB over by 34.4 KB\nmain 125.0 KB / 150 KB ok\nadmin 29.3 KB / 50 KB ok",
+  "hints": [
+    "const kb = c.gzipBytes / 1024.",
+    "budget = budgets[c.name] ?? budgets[\"*\"].",
+    "Sort a copy by gzipBytes descending."
+  ],
+  "id": "exercise-143-c",
+  "dir": "exercises/exercise-143-c-bundle-budget"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-121",
+  "slug": "escape-order",
+  "lesson": "lesson-121",
+  "level": 5,
+  "category": "Security",
+  "title": "Comments show &amp;lt; instead of <",
+  "env": "worker",
+  "problem": "A comment containing < shows as &amp;lt; on the page. The escaping function encodes its own output.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Follow the string through each replace.",
+    "Check which replace runs last."
+  ],
+  "expected": "a &lt; b &amp;&amp; c",
+  "actual": "a &amp;lt; b &amp;&amp; c",
+  "hints": [
+    "What does the & replace do to &lt;?",
+    "The & in the newly added entity is escaped again.",
+    "Replace & first (or use one regex with a lookup table)."
+  ],
+  "rootCause": "The & replacement ran after < and > had been converted to entities, so it escaped the & in &lt; a second time.",
+  "prevention": [
+    "Escape & first, or use a single regex with a lookup table.",
+    "Use the framework's built-in escaping.",
+    "Test escaping with inputs that contain &, < and quotes together."
+  ]
+}

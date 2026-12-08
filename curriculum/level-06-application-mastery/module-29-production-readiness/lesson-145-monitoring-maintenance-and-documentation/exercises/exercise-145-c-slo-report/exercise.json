@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A service level report",
+  "objective": "Compute availability, latency percentiles and error budget from request logs.",
+  "instructions": [
+    "Write `sloReport`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "400 requests",
+  "expectedOutput": "{availability: \"99.00%\", latency: 220, errorBudget: \"used 4 of 2.0 (200%)\", status: \"breach: availability\"}\nbreach: availability and latency",
+  "hints": [
+    "good = requests.filter((r) => r.status < 500).length.",
+    "Sort the ms values numerically before taking the percentile.",
+    "used percent = Math.round(bad / allowed * 100)."
+  ],
+  "id": "exercise-145-c",
+  "dir": "exercises/exercise-145-c-slo-report"
+}

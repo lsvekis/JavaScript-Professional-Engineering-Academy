@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-130-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Plans milestones",
+      "kind": "output",
+      "expect": [
+        "M1 7d skeleton, booking",
+        "M2 8d cancel, reminders, waitlist",
+        "M3 4d reports"
+      ]
+    },
+    {
+      "name": "Oversized task",
+      "kind": "value",
+      "expr": "planMilestones([{ id: \"big\", days: 12, priority: \"must\" }, { id: \"x\", days: 1, priority: \"must\" }], 8).map((m) => m.tasks.join()).join(\"|\")",
+      "expect": "big|x"
+    },
+    {
+      "name": "No tasks",
+      "kind": "value",
+      "expr": "planMilestones([], 5).length",
+      "expect": 0
+    }
+  ]
+}

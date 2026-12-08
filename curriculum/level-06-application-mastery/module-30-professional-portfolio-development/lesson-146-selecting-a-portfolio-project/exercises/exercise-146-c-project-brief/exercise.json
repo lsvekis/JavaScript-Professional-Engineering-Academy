@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A project brief generator",
+  "objective": "Validate a project plan and produce a brief with scope, skills and risks.",
+  "instructions": [
+    "Write `brief(plan)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one plan",
+  "expectedOutput": "ShiftMate: for volunteer coordinators\nProblem: shift rotas live in group chats and get lost\nMVP: rota view, sign up, swap shifts (15 days)\nLater: SMS reminders\nSkills: ui, state, storage, testing\nRisk: fewer than 5 skills shown\nno MVP features",
+  "hints": [
+    "Check name, user, problem in a loop.",
+    "Split features with filter on mvp.",
+    "15 days fits 3 × 5 = 15, so there is no time risk."
+  ],
+  "id": "exercise-146-c",
+  "dir": "exercises/exercise-146-c-project-brief"
+}

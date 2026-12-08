@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A file statistics script",
+  "objective": "Write a small Node-style script that reads a file and reports statistics.",
+  "instructions": [
+    "Write `async function stats(fs, file)`.",
+    "Print the report line for poem.txt.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "poem.txt",
+  "expectedOutput": "poem.txt: 2 lines, 6 words, 31 chars",
+  "hints": [
+    "const text = await fs.readFile(file, \"utf8\");",
+    "Remove one trailing newline before counting lines; an empty file has 0 lines.",
+    "words: text.split(/\\s+/).filter(Boolean).length"
+  ],
+  "id": "exercise-106-c",
+  "dir": "exercises/exercise-106-c-line-stats"
+}

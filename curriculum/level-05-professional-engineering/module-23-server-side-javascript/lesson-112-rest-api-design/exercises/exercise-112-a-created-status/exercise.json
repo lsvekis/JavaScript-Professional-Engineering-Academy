@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Created, not OK",
+  "objective": "Answer a successful POST with 201 and a Location header.",
+  "prediction": {
+    "question": "What status and Location does the client get?",
+    "options": [
+      "201 /users/1",
+      "200 undefined",
+      "201 undefined",
+      "200 /users/1"
+    ],
+    "answer": 1,
+    "explanation": "Nothing sets the status or the Location header."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Set status 201 and a `Location` header pointing at `/users/<id>`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "POST /users { name: \"Ada\" }",
+  "expectedOutput": "201 /users/1 {\"id\":1,\"name\":\"Ada\"}",
+  "hints": [
+    "Which status means a resource was created?",
+    "Location tells the client the new URL.",
+    "res.statusCode = 201; res.setHeader(\"Location\", \"/users/\" + user.id);"
+  ],
+  "id": "exercise-112-a",
+  "dir": "exercises/exercise-112-a-created-status"
+}

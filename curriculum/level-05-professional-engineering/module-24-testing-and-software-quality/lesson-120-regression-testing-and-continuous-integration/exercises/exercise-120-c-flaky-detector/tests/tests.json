@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-120-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Classifies tests",
+      "kind": "output",
+      "expect": [
+        "{\"stable\":\"pass\",\"broken\":\"fail\",\"timing\":\"flaky (4/6)\"}"
+      ]
+    },
+    {
+      "name": "Async tests",
+      "kind": "value",
+      "expr": "detectFlaky({ a: async () => true, b: async () => false }, 2).then((r) => r.a + \"/\" + r.b)",
+      "expect": "pass/fail"
+    }
+  ]
+}

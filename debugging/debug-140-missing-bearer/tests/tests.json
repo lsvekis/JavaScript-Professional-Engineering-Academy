@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-140",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Authorised request",
+      "kind": "output",
+      "expect": [
+        "status 200",
+        "label: positive"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Parse command-line arguments",
+  "objective": "Turn process.argv into positional values and options.",
+  "instructions": [
+    "Write `parseArgs(argv)`.",
+    "Split `--key=value` at the first `=`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "add \"Buy milk\" --priority=high --dry-run",
+  "expectedOutput": "{\"positional\":[\"add\",\"Buy milk\"],\"options\":{\"priority\":\"high\",\"dry-run\":true}}",
+  "hints": [
+    "argv.slice(2) gives only the user's words.",
+    "Check arg.startsWith(\"--\") first.",
+    "const [key, ...rest] = arg.slice(2).split(\"=\"); options[key] = rest.length ? rest.join(\"=\") : true;"
+  ],
+  "id": "exercise-106-b",
+  "dir": "exercises/exercise-106-b-parse-args"
+}

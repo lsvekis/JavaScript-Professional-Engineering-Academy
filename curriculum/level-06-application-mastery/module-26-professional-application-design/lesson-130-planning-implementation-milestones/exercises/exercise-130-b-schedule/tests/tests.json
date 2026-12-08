@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-130-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Schedules",
+      "kind": "output",
+      "expect": [
+        "{\"ui\":{\"start\":5,\"finish\":8},\"api\":{\"start\":3,\"finish\":5},\"db\":{\"start\":0,\"finish\":1},\"auth\":{\"start\":1,\"finish\":3}}"
+      ]
+    },
+    {
+      "name": "Unknown dependency",
+      "kind": "value",
+      "expr": "(() => { try { schedule([{ id: \"a\", days: 1, after: [\"zzz\"] }]); return \"none\"; } catch (e) { return e.message; } })()",
+      "expect": "Unknown dependency: zzz"
+    }
+  ]
+}

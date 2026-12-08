@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-114-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Input stays data",
+      "kind": "output",
+      "expect": [
+        "0 books found"
+      ]
+    },
+    {
+      "name": "No string-built SQL",
+      "kind": "check",
+      "code": "return !/author = '\" \\+/.test(__jspa.source) && /author = \\?/.test(__jspa.source);"
+    }
+  ]
+}

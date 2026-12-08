@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-040",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Shows the new name",
+      "kind": "output",
+      "expect": [
+        "Travel Mug x2"
+      ]
+    },
+    {
+      "name": "label is correct",
+      "kind": "value",
+      "expr": "label",
+      "expect": "Travel Mug x2"
+    }
+  ]
+}

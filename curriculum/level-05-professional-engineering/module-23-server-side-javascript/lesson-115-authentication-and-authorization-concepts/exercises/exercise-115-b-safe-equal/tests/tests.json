@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-115-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Compares correctly",
+      "kind": "output",
+      "expect": [
+        "true false false"
+      ]
+    },
+    {
+      "name": "Empty strings",
+      "kind": "value",
+      "expr": "safeEqual(\"\", \"\")",
+      "expect": true
+    },
+    {
+      "name": "No early return in the loop",
+      "kind": "check",
+      "code": "const fn = safeEqual.toString(); const loop = fn.slice(fn.indexOf(\"for\")); return !/for[^]*?\\{[^}]*return/.test(loop.split(\"\\n\")[0]);"
+    }
+  ]
+}

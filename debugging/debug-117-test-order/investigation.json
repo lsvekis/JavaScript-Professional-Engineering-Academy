@@ -1,0 +1,28 @@
+{
+  "id": "debug-117",
+  "slug": "test-order",
+  "lesson": "lesson-117",
+  "level": 5,
+  "category": "Integration testing",
+  "title": "Test results depend on order",
+  "env": "worker",
+  "problem": "The \"lists one product\" test passes only if it runs first. Moved after the create test, it fails.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read which test fails and its numbers.",
+    "Find where the app and its data are created."
+  ],
+  "expected": "✓ creates a product\n✓ lists one product\n2 passed, 0 failed",
+  "actual": "✗ lists one product -> Expected 2 to equal 1",
+  "hints": [
+    "How many apps are created for the two tests?",
+    "The first test adds a product to the shared app.",
+    "Build a new app in beforeEach."
+  ],
+  "rootCause": "One app instance (and its data) was shared by all tests, so the create test changed what the list test saw.",
+  "prevention": [
+    "Build the app and data fresh for each test.",
+    "Run tests in a different order to check independence.",
+    "Avoid module-level mutable state in apps."
+  ]
+}

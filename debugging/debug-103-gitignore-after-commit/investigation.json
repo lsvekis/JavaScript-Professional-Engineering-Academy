@@ -1,0 +1,28 @@
+{
+  "id": "debug-103",
+  "slug": "gitignore-after-commit",
+  "lesson": "lesson-103",
+  "level": 5,
+  "category": "Git",
+  "title": "The secret file is still tracked",
+  "env": "worker",
+  "problem": "A developer added .env to .gitignore, but the check still says the secrets file is tracked. The checker models Git's rule: ignore patterns only apply to untracked files.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at which files are already tracked.",
+    "Check what the cleanup step does."
+  ],
+  "expected": ".env tracked: false",
+  "actual": ".env tracked: true",
+  "hints": [
+    "Does .gitignore affect files Git already tracks?",
+    "No. You must stop tracking them explicitly.",
+    "Model git rm --cached: remove ignored names from the tracked set."
+  ],
+  "rootCause": ".gitignore only affects untracked files. A file committed earlier stays tracked until it is removed from the index with git rm --cached.",
+  "prevention": [
+    "Create .gitignore before the first commit.",
+    "Run git rm --cached on files that were committed by mistake.",
+    "Rotate any secret that was ever committed: it remains in history."
+  ]
+}

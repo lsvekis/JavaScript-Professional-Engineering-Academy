@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Write the tests",
+  "objective": "Write unit tests that pin down a function's behaviour, including edge cases.",
+  "instructions": [
+    "Add the four tests with `t.test(name, fn)` before `t.run()`.",
+    "Use assert.equal in each.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four titles",
+  "expectedOutput": "✓ lower-cases and joins words\n✓ removes accents\n✓ collapses symbols and spaces\n✓ empty title gives empty slug\n4 passed, 0 failed",
+  "hints": [
+    "t.test(\"lower-cases and joins words\", () => ...);",
+    "Each test calls slugify once.",
+    "assert.equal(slugify(\"Hello World\"), \"hello-world\")"
+  ],
+  "id": "exercise-116-b",
+  "dir": "exercises/exercise-116-b-test-slugify"
+}

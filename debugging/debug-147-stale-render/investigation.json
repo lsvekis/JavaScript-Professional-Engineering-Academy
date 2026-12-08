@@ -1,0 +1,28 @@
+{
+  "id": "debug-147",
+  "slug": "stale-render",
+  "lesson": "lesson-147",
+  "level": 6,
+  "category": "Portfolio",
+  "title": "The counter shows the old number",
+  "env": "worker",
+  "problem": "After booking, the class still shows the old number of places left until another action happens.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the state with what was rendered.",
+    "Check when render is called."
+  ],
+  "expected": "Yoga: 3 left\nYoga: 2 left",
+  "actual": "Yoga: 3 left\nYoga: 3 left",
+  "hints": [
+    "When does book render, before or after the change?",
+    "It renders the old state, then changes it.",
+    "Update state first, then render."
+  ],
+  "rootCause": "book() rendered before updating the state, so the screen always lagged one action behind.",
+  "prevention": [
+    "Always update state, then render.",
+    "Centralise updates in a setState function that renders.",
+    "Test the rendered output after each action."
+  ]
+}

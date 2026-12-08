@@ -1,0 +1,29 @@
+{
+  "id": "debug-055",
+  "slug": "button-stays-disabled",
+  "lesson": "lesson-055",
+  "level": 3,
+  "category": "Boolean attributes",
+  "title": "The Save button never re-enables",
+  "env": "dom",
+  "html": "<button id=\"save\" disabled>Save</button>\n",
+  "problem": "After the form becomes valid, the Save button should be enabled, but it stays greyed out.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log `save.disabled` and `save.getAttribute(\"disabled\")`.",
+    "Read how boolean attributes work."
+  ],
+  "expected": "Disabled: false",
+  "actual": "Disabled: true",
+  "hints": [
+    "What does getAttribute(\"disabled\") return after the call?",
+    "disabled is a boolean attribute: present means on, whatever its value.",
+    "Set the disabled property, or remove the attribute."
+  ],
+  "rootCause": "setAttribute(\"disabled\", false) stores the string \"false\", and any value of a boolean attribute keeps it on.",
+  "prevention": [
+    "Use the disabled, hidden and checked properties with true/false.",
+    "Or call removeAttribute to turn a boolean attribute off.",
+    "Test both directions: enable and disable."
+  ]
+}

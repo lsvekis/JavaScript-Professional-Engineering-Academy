@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-131-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Delivers, validates and isolates",
+      "kind": "output",
+      "expect": [
+        "email Ada",
+        "{delivered: 1, failed: 1}",
+        "booking:created needs cls",
+        "Unknown event: booking:moved"
+      ]
+    },
+    {
+      "name": "No listeners",
+      "kind": "value",
+      "expr": "createBus({ ping: [] }).emit(\"ping\").delivered",
+      "expect": 0
+    },
+    {
+      "name": "Unsubscribe works",
+      "kind": "value",
+      "expr": "(() => { const b = createBus({ x: [] }); const off = b.on(\"x\", () => {}); off(); return b.emit(\"x\").delivered; })()",
+      "expect": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-115",
+  "slug": "role-from-client",
+  "lesson": "lesson-115",
+  "level": 5,
+  "category": "Authentication",
+  "title": "Anyone can open the admin page",
+  "env": "worker",
+  "problem": "A tester sent a request with the header X-Role: admin and got into the admin page without being an admin.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at where the role comes from.",
+    "Compare it with the user stored on the server."
+  ],
+  "expected": "sam -> 403\nada -> 200",
+  "actual": "sam -> 200\nada -> 200",
+  "hints": [
+    "Who controls request headers?",
+    "The client can send any header it likes.",
+    "Take the role only from the server-side session."
+  ],
+  "rootCause": "The role was read from a request header, which the client controls, so any signed-in user could claim to be an admin.",
+  "prevention": [
+    "Never trust identity or permission data sent by the client.",
+    "Read roles from the session or a verified token.",
+    "Test permission checks with forged headers and changed ids."
+  ]
+}

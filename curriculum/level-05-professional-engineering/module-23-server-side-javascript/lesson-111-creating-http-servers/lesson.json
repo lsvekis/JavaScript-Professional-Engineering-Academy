@@ -1,0 +1,340 @@
+{
+  "number": 111,
+  "openingQuestion": "Every web page and API you have fetched was answered by a server. What does a server actually do between receiving a request and sending the response?",
+  "objective": "Create HTTP servers in Node: read the method, URL, headers and body of a request, and send responses with status codes, headers and JSON.",
+  "prerequisites": [
+    "lesson-110",
+    "lesson-081"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "server-side",
+    "http"
+  ],
+  "starter": {
+    "code": "// In Node.js: import http from \"node:http\"; const server = http.createServer(handler); server.listen(3000);\nconst server = academy.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/plain\");\n  res.end(\"Hello from \" + req.method + \" \" + req.url);\n});\nserver.listen(3000, () => console.log(\"listening on http://localhost:3000\"));\nserver.request(\"GET\", \"/hello\").then((r) => console.log(r.status, r.body));\n",
+    "note": "The code runner is a browser, so these lessons use `academy.createServer(handler)`, a stand-in for Node's `http.createServer`. The handler receives the same kind of `req` and `res` objects, and `server.request(method, url, { headers, body })` plays the part of a client such as fetch or curl. `academy.db()` is a small in-memory SQL database with the same async style as SQLite drivers."
+  },
+  "beginner": [
+    "A **server** is a program that waits for **requests** and sends **responses**. In Node, `http.createServer(handler)` creates one, and `server.listen(3000)` starts it on port 3000.",
+    "The handler gets `req` (the request: `req.method`, `req.url`, `req.headers`) and `res` (the response you build).",
+    "Set the status with `res.statusCode = 404` (200 is the default), add headers with `res.setHeader(\"Content-Type\", \"application/json\")`, and finish with `res.end(body)`.",
+    "Every request must end with exactly one `res.end()`. If you forget it, the client waits until it times out."
+  ],
+  "professional": [
+    "Parse the URL with `new URL(req.url, \"http://localhost\")` to get the pathname and query parameters safely.",
+    "Request bodies arrive in chunks: collect them (`for await (const chunk of req)`), enforce a size limit, then parse JSON inside try/catch and answer 400 for invalid input.",
+    "Use the right status family: 2xx success, 3xx redirects, 4xx client mistakes (400 invalid, 401 not signed in, 403 forbidden, 404 not found), 5xx server faults. Never leak stack traces in 500 responses.",
+    "Real projects usually use a framework (Express, Fastify, Hono) on top of node:http, but the request/response model underneath is exactly this."
+  ],
+  "definitions": [
+    {
+      "term": "HTTP server",
+      "definition": "A program that listens on a port and answers HTTP requests."
+    },
+    {
+      "term": "Request handler",
+      "definition": "The function called for every request with req and res objects."
+    },
+    {
+      "term": "Status code",
+      "definition": "The three-digit number that summarises the result of a request."
+    },
+    {
+      "term": "Content-Type",
+      "definition": "The header that tells the client what format the body is in."
+    },
+    {
+      "term": "Port",
+      "definition": "A number that identifies which program on a machine receives network traffic."
+    }
+  ],
+  "visual": {
+    "object": "object-086",
+    "title": "Request-response lifecycle",
+    "caption": "Follow one request from the client through the handler to the response and back."
+  },
+  "prediction": {
+    "code": "const server = academy.createServer((req, res) => {\n  res.statusCode = 201;\n  res.write(\"a\");\n  res.end(\"b\");\n});\nserver.request(\"POST\", \"/\").then((r) => console.log(r.status, r.body));\n",
+    "question": "What is printed?",
+    "options": [
+      "200 b",
+      "201 ab",
+      "201 b",
+      "201 a"
+    ],
+    "answer": 1,
+    "explanation": "write adds a chunk and end adds the last one; the status set before them is sent."
+  },
+  "debugging": "debug-111",
+  "scenario": {
+    "title": "A product API for a small shop",
+    "text": "A shop's mobile app calls GET /products and POST /orders on a small Node server. The server validates every order body, answers 400 with a clear message for bad input, and logs 500 errors privately without showing stack traces to customers.",
+    "code": "const statuses = { ok: 200, created: 201, bad: 400, missing: 404 };\nconsole.log(Object.entries(statuses).map(([k, v]) => k + \"=\" + v).join(\" \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-111-1",
+      "typeLabel": "Concept",
+      "question": "What happens if a handler never calls res.end()?",
+      "options": [
+        "Node sends 200 automatically",
+        "The client waits until it times out",
+        "The server crashes",
+        "An empty 204 is sent"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-111-2",
+      "typeLabel": "Concept",
+      "question": "Which status fits invalid JSON in a request body?",
+      "options": [
+        "200",
+        "400",
+        "404",
+        "500"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: the client sent bad input.",
+        "The route exists.",
+        "It is the client's mistake."
+      ]
+    },
+    {
+      "id": "q-111-3",
+      "typeLabel": "Concept",
+      "question": "How do you read ?page=2 from req.url?",
+      "options": [
+        "req.page",
+        "new URL(req.url, \"http://localhost\").searchParams.get(\"page\")",
+        "req.url.page",
+        "JSON.parse(req.url)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-111-4",
+      "typeLabel": "Identify the bug",
+      "question": "A static file server joins the URL path to public/ without checks. What is the risk?",
+      "options": [
+        "Slow responses",
+        "../ in the URL can read files outside public/",
+        "Wrong MIME types",
+        "None"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the main risk.",
+        "Correct: path traversal.",
+        "Separate issue.",
+        "There is one."
+      ]
+    },
+    {
+      "id": "q-111-5",
+      "typeLabel": "Concept",
+      "question": "What does Content-Type tell the client?",
+      "options": [
+        "The body's size",
+        "The body's format",
+        "The status",
+        "The server name"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is Content-Length.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-111-6",
+      "typeLabel": "Compare two solutions",
+      "question": "On an unexpected error, send the stack trace or a generic 500 message and log details privately?",
+      "options": [
+        "Stack trace",
+        "Generic message, log privately",
+        "Either",
+        "Close the connection"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaks internals to attackers.",
+        "Correct.",
+        "No.",
+        "Clients deserve a response."
+      ]
+    }
+  ],
+  "summary": [
+    "createServer(handler) answers every request with req and res.",
+    "Set the status and headers, then call end exactly once.",
+    "Parse URLs and bodies safely; answer 4xx for bad input.",
+    "Never leak internal errors."
+  ],
+  "relatedProject": "project-45",
+  "next": "lesson-112",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Node.js HTTP servers",
+      "prompt": "Context: I am learning Node.js HTTP servers in JavaScript.\nTask: Explain a request handler using a restaurant kitchen ticket that must always be completed and sent back as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Node.js HTTP servers drill",
+      "prompt": "Context: I have practised Node.js HTTP servers.\nTask: Give me five small handlers and ask which status code and body each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Node.js HTTP servers bug",
+      "prompt": "Context: My Node server hangs on some requests and never responds.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Node.js HTTP servers practice",
+      "prompt": "Context: I finished the Node.js HTTP servers exercises.\nTask: Give me three small server exercises with fictional data and exact expected responses.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Node.js HTTP servers review",
+      "prompt": "Context: Here is my code that uses Node.js HTTP servers.\nTask: Review my request handler for missing status codes, unsafe body parsing and leaked errors.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-111",
+  "title": "Creating HTTP servers",
+  "slug": "lesson-111-creating-http-servers",
+  "module": "M23",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Sending JSON",
+      "explanation": "Set the status and Content-Type, then end with a JSON string.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 application/json",
+        "2 Desk lamp"
+      ],
+      "mistakes": [
+        "Sending an object to res.end, which expects a string or bytes."
+      ],
+      "challenge": "Add a Cache-Control: no-store header.",
+      "concepts": [
+        "createServer",
+        "JSON responses"
+      ],
+      "difficulty": "beginner",
+      "feature": "HTTP",
+      "appType": "shop API",
+      "id": "ex-111-01",
+      "files": {
+        "js": "examples/ex-111-01-json-response.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Different answers for different URLs",
+      "explanation": "Check method and pathname, and answer 404 for anything else.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 Home",
+        "200 Hello, Ada",
+        "200 Hello, guest",
+        "404 Not found: /admin"
+      ],
+      "mistakes": [
+        "Comparing req.url to \"/greet\" directly, which fails as soon as a query string is added."
+      ],
+      "challenge": "Answer 405 Method Not Allowed for POST /.",
+      "concepts": [
+        "URL parsing",
+        "404"
+      ],
+      "difficulty": "intermediate",
+      "feature": "HTTP",
+      "appType": "website",
+      "id": "ex-111-02",
+      "files": {
+        "js": "examples/ex-111-02-routing-by-url.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading a JSON body",
+      "explanation": "Collect the body chunks, parse JSON safely and answer 400 when it is invalid.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "201 {\"received\":\"Lamp\"}",
+        "400 {\"error\":\"Invalid JSON\"}",
+        "413 {\"error\":\"Body too large\"}"
+      ],
+      "mistakes": [
+        "Calling JSON.parse on the body without try/catch, so bad input crashes the handler."
+      ],
+      "challenge": "Answer 415 when Content-Type is not application/json.",
+      "concepts": [
+        "request body",
+        "streams",
+        "400"
+      ],
+      "difficulty": "intermediate",
+      "feature": "HTTP",
+      "appType": "shop API",
+      "id": "ex-111-03",
+      "files": {
+        "js": "examples/ex-111-03-read-body.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Serving files with the right type",
+      "explanation": "Map file extensions to Content-Type and refuse paths that try to leave the public folder.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 text/html; charset=utf-8 <h1>Shop</h1>",
+        "200 text/css h1{color:teal}",
+        "404 - Not found",
+        "403 - Forbidden"
+      ],
+      "mistakes": [
+        "Joining the URL path to a folder without checking the result, which lets ../ read any file on the server."
+      ],
+      "challenge": "Add a 1-hour Cache-Control header for .css files.",
+      "concepts": [
+        "static files",
+        "path traversal",
+        "MIME types"
+      ],
+      "difficulty": "advanced",
+      "feature": "HTTP",
+      "appType": "website",
+      "id": "ex-111-04",
+      "files": {
+        "js": "examples/ex-111-04-static-files.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-111-a",
+    "exercise-111-b",
+    "exercise-111-c"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The missing strategy",
+  "objective": "Predict the error from an unknown strategy name and add a clear message.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "0",
+      "undefined",
+      "TypeError",
+      "NaN"
+    ],
+    "answer": 2,
+    "explanation": "tax.fr is undefined, and calling undefined throws a TypeError."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make taxFor throw `new Error(\"No tax rule for fr\")` (using the country) when the strategy is missing, and print e.message in the catch.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "an unknown country",
+  "expectedOutput": "No tax rule for fr",
+  "hints": [
+    "Look the strategy up first and check it.",
+    "if (!rule) throw new Error(...)",
+    "console.log(e.message) in the catch."
+  ],
+  "id": "exercise-132-a",
+  "dir": "exercises/exercise-132-a-missing-strategy"
+}

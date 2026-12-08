@@ -1,0 +1,16 @@
+{
+  "exercise": "exercise-135-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Retries, times out and falls back",
+      "kind": "output",
+      "expect": [
+        "{value: \"data\", attempts: 3, fallback: false}",
+        "{value: [], attempts: 2, fallback: true}",
+        "{value: \"cached\", attempts: 1, fallback: true}",
+        "rejected: 400"
+      ]
+    }
+  ]
+}

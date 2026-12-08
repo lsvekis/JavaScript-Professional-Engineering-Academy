@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-148",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Failure reported",
+      "kind": "output",
+      "expect": [
+        "\u2717 loads profile: got Sam"
+      ]
+    }
+  ]
+}

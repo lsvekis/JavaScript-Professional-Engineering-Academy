@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-133-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Stored data unchanged",
+      "kind": "output",
+      "expect": [
+        "basic"
+      ]
+    },
+    {
+      "name": "Unknown id",
+      "kind": "value",
+      "expr": "repo.findById(5)",
+      "expect": null
+    }
+  ]
+}

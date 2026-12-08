@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-122-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "No elements from input",
+      "kind": "output",
+      "expect": [
+        "images on the wall: 0"
+      ]
+    },
+    {
+      "name": "No innerHTML",
+      "kind": "check",
+      "code": "return !/innerHTML/.test(__jspa.source);"
+    },
+    {
+      "name": "Message shown as text",
+      "kind": "value",
+      "expr": "document.querySelector(\"#wall li\").textContent.startsWith(\"<img\")",
+      "expect": true
+    }
+  ]
+}

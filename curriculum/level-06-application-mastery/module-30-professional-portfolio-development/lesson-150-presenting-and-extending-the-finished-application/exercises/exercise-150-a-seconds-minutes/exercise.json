@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The demo that overran",
+  "objective": "Catch a units mistake in a demo plan.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "demo length: 5 minutes",
+      "demo length: 93.5 minutes",
+      "demo length: 4.5 minutes",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Questions were entered as 90 (seconds) while the rest are minutes, so the total is 93.5."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the questions value so all parts are in minutes and the demo is 5 minutes.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four parts",
+  "expectedOutput": "demo length: 5 minutes",
+  "hints": [
+    "Which value is not in minutes?",
+    "90 seconds is 1.5 minutes.",
+    "[\"questions\", 1.5]"
+  ],
+  "id": "exercise-150-a",
+  "dir": "exercises/exercise-150-a-seconds-minutes"
+}

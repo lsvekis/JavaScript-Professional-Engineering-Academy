@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Resolve a module graph",
+  "objective": "Find every module an entry reaches and the order a bundler would include them.",
+  "instructions": [
+    "Write `bundleOrder(modules, entry)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six modules",
+  "expectedOutput": "[\"utils.js\", \"router.js\", \"api.js\", \"store.js\", \"main.js\"]\nMissing module b.js",
+  "hints": [
+    "Use a recursive visit with a Set of visited names.",
+    "Visit all imports, then push the module itself.",
+    "unused.js is never reached from main.js."
+  ],
+  "id": "exercise-143-b",
+  "dir": "exercises/exercise-143-b-graph"
+}

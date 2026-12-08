@@ -1,0 +1,28 @@
+{
+  "id": "debug-109",
+  "slug": "port-string",
+  "lesson": "lesson-109",
+  "level": 5,
+  "category": "Configuration",
+  "title": "The server picks a strange port",
+  "env": "worker",
+  "problem": "The admin server should listen on PORT + 1 (8081) but prints port 80801.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the type of process.env.PORT.",
+    "Look at how the admin port is calculated."
+  ],
+  "expected": "admin port 8081",
+  "actual": "admin port 80801",
+  "hints": [
+    "What does typeof process.env.PORT print?",
+    "\"8080\" + 1 joins strings.",
+    "Convert with Number() before adding."
+  ],
+  "rootCause": "Environment variables are strings, so + concatenated \"8080\" and 1 instead of adding.",
+  "prevention": [
+    "Convert env values once in a config module.",
+    "Validate numeric settings.",
+    "Log typeof when values behave oddly."
+  ]
+}

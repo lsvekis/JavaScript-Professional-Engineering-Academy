@@ -1,0 +1,28 @@
+{
+  "id": "debug-101",
+  "slug": "settings-trailing-comma",
+  "lesson": "lesson-101",
+  "level": 5,
+  "category": "Editor tooling",
+  "title": "The settings file will not load",
+  "env": "worker",
+  "problem": "A script reads the team's settings file to check formatOnSave, but it crashes before printing anything useful.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error message and its position.",
+    "Look at the end of the settings text."
+  ],
+  "expected": "formatOnSave: true",
+  "actual": "SyntaxError: … JSON …",
+  "hints": [
+    "What does JSON allow after the last property?",
+    "Nothing: JSON has no trailing commas (VS Code's own reader is more forgiving).",
+    "Remove the comma after the last value."
+  ],
+  "rootCause": "The settings text had a trailing comma. VS Code tolerates that in its own files, but standard JSON.parse does not.",
+  "prevention": [
+    "Keep shared config files strictly valid JSON when tools other than the editor read them.",
+    "Let the formatter fix trailing commas on save.",
+    "Validate config files in CI."
+  ]
+}

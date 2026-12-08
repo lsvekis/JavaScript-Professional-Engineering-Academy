@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-133-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Repository works",
+      "kind": "output",
+      "expect": [
+        "{id: 2, title: \"Fix bug\", done: true}",
+        "null",
+        "[\"Write tests\", \"Deploy\"]"
+      ]
+    },
+    {
+      "name": "Independent repos",
+      "kind": "value",
+      "expr": "(() => { const a = createTodoRepo(); createTodoRepo().add(\"x\"); return a.listOpen().length; })()",
+      "expect": 0
+    },
+    {
+      "name": "Returns copies",
+      "kind": "value",
+      "expr": "(() => { const r = createTodoRepo(); r.add(\"a\").done = true; return r.listOpen().length; })()",
+      "expect": 1
+    }
+  ]
+}

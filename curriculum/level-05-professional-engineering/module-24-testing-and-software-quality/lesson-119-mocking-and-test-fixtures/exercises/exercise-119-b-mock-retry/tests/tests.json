@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-119-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both tests pass",
+      "kind": "output",
+      "expect": [
+        "\u2713 retries until success",
+        "\u2713 gives up after 3 attempts",
+        "2 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Uses mocks",
+      "kind": "check",
+      "code": "return /fn\\(/.test(__jspa.source) && /callCount/.test(__jspa.source);"
+    }
+  ]
+}

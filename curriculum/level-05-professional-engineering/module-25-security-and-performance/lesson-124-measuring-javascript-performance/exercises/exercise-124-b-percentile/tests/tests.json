@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-124-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Percentiles",
+      "kind": "output",
+      "expect": [
+        "100 300 1500 null"
+      ]
+    },
+    {
+      "name": "Input not mutated",
+      "kind": "value",
+      "expr": "(() => { const a = [3, 1, 2]; percentile(a, 50); return a.join(); })()",
+      "expect": "3,1,2"
+    },
+    {
+      "name": "p0 gives the minimum",
+      "kind": "value",
+      "expr": "percentile([5, 9, 1], 0)",
+      "expect": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-108-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Copies only changed text files",
+      "kind": "output",
+      "expect": [
+        "{\"copied\":[\"b.txt\"],\"skipped\":[\"a.md\"]}"
+      ]
+    },
+    {
+      "name": "Creates the folder",
+      "kind": "value",
+      "expr": "(async () => { const f = academy.fs({ \"s/x.txt\": \"1\" }); await backup(f, \"s\", \"d/e\"); return f.readFile(\"d/e/x.txt\", \"utf8\"); })()",
+      "expect": "1"
+    },
+    {
+      "name": "Changed content is copied",
+      "kind": "value",
+      "expr": "(async () => { const f = academy.fs({ \"s/x.txt\": \"new\", \"d/x.txt\": \"old\" }); return JSON.stringify(await backup(f, \"s\", \"d\")); })()",
+      "expect": "{\"copied\":[\"x.txt\"],\"skipped\":[]}"
+    }
+  ]
+}

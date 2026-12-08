@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Use parameters",
+  "objective": "Replace a string-built query with a parameterised one.",
+  "prediction": {
+    "question": "How many books does the query find?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "An error"
+    ],
+    "answer": 2,
+    "explanation": "The input closes the string and adds OR '1'='1', which is true for every row."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use a `?` placeholder and pass `[author]` so the input is treated as data.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "author with injected SQL",
+  "expectedOutput": "0 books found",
+  "hints": [
+    "How does the input change the SQL text?",
+    "Placeholders send values separately.",
+    "db.all(\"SELECT title FROM books WHERE author = ?\", [author])"
+  ],
+  "id": "exercise-114-a",
+  "dir": "exercises/exercise-114-a-use-parameters"
+}

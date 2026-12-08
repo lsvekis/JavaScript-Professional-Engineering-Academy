@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-114",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Two queries",
+      "kind": "output",
+      "expect": [
+        "Ada: 2 orders, Sam: 1 orders",
+        "queries: 2"
+      ]
+    }
+  ]
+}

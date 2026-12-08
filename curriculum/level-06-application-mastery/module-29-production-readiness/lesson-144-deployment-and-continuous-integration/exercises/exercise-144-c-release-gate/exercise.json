@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A release gate",
+  "objective": "Decide whether a build may be promoted to production from pipeline results.",
+  "instructions": [
+    "Write `gate(build)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two builds",
+  "expectedOutput": "{allowed: true, reasons: []}\n{allowed: false, reasons: [\"tests is fail\", \"coverage 72% below 80%\", \"no approval\", \"release freeze is active\"]}",
+  "hints": [
+    "Push reasons into an array in rule order.",
+    "Object.entries(build.checks) for the checks.",
+    "allowed: reasons.length === 0."
+  ],
+  "id": "exercise-144-c",
+  "dir": "exercises/exercise-144-c-release-gate"
+}

@@ -1,0 +1,338 @@
+{
+  "number": 113,
+  "openingQuestion": "As an API grows, every handler starts with the same checks: logging, parsing, authentication. How do frameworks keep that shared work in one place?",
+  "objective": "Build routing with URL parameters and a middleware pipeline: logging, body parsing, authentication and centralised error handling, in the right order.",
+  "prerequisites": [
+    "lesson-112"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "server-side",
+    "middleware"
+  ],
+  "starter": {
+    "code": "function compose(middleware) {\n  return (ctx) => {\n    let i = -1;\n    const next = () => { i++; return middleware[i] ? middleware[i](ctx, next) : undefined; };\n    return next();\n  };\n}\nconst run = compose([\n  (ctx, next) => { console.log(\"1 before\"); next(); console.log(\"1 after\"); },\n  (ctx, next) => { console.log(\"2 before\"); next(); console.log(\"2 after\"); },\n  (ctx) => console.log(\"handler for\", ctx.url)\n]);\nrun({ url: \"/products\" });\n",
+    "note": "The code runner is a browser, so these lessons use `academy.createServer(handler)`, a stand-in for Node's `http.createServer`. The handler receives the same kind of `req` and `res` objects, and `server.request(method, url, { headers, body })` plays the part of a client such as fetch or curl. `academy.db()` is a small in-memory SQL database with the same async style as SQLite drivers."
+  },
+  "beginner": [
+    "A **router** picks the handler for a request from its method and path. Patterns like `/products/:id` capture parts of the URL as **parameters** (`params.id`).",
+    "**Middleware** is a function that runs before (and sometimes after) the handler. Each one receives the request, can change it or answer it, and calls `next()` to pass control on.",
+    "Common middleware: logging every request, parsing JSON bodies, checking authentication, adding security headers and handling errors.",
+    "Order matters: the body parser must run before a handler reads the body, and authentication must run before protected routes."
+  ],
+  "professional": [
+    "Express uses `(req, res, next)`; Koa and Hono use `(ctx, next)` with async/await so code after `await next()` runs on the way back out, which is ideal for timing and headers.",
+    "Put one error-handling middleware at the outside (or at the end in Express, with four parameters) so any thrown error becomes a consistent JSON error response.",
+    "Answer 405 Method Not Allowed (with an Allow header) when the path exists but the method does not, and 404 when the path does not exist.",
+    "Keep middleware small and single-purpose, and keep business logic out of it. Group routes by resource into separate router modules."
+  ],
+  "definitions": [
+    {
+      "term": "Router",
+      "definition": "Code that maps a method and path to a handler."
+    },
+    {
+      "term": "Route parameter",
+      "definition": "A named part of a path pattern, such as :id in /products/:id."
+    },
+    {
+      "term": "Middleware",
+      "definition": "A function in the request pipeline that can inspect, change or answer a request and pass control on with next()."
+    },
+    {
+      "term": "Pipeline",
+      "definition": "The ordered chain of middleware and the final handler."
+    },
+    {
+      "term": "Error middleware",
+      "definition": "Middleware that catches errors from later steps and turns them into responses."
+    }
+  ],
+  "visual": {
+    "object": "object-087",
+    "title": "Middleware execution visualizer",
+    "caption": "Step a request through each middleware on the way in and back out, and see where an error is caught."
+  },
+  "prediction": {
+    "code": "const order = [];\nconst a = async (next) => { order.push(\"a1\"); await next(); order.push(\"a2\"); };\nconst b = async (next) => { order.push(\"b1\"); await next(); order.push(\"b2\"); };\nconst h = async () => order.push(\"h\");\na(() => b(() => h())).then(() => console.log(order.join(\" \")));\n",
+    "question": "What is printed?",
+    "options": [
+      "a1 b1 h a2 b2",
+      "a1 b1 h b2 a2",
+      "a1 a2 b1 b2 h",
+      "h b2 a2 b1 a1"
+    ],
+    "answer": 1,
+    "explanation": "Each middleware's after-code runs as the stack unwinds, innermost first."
+  },
+  "debugging": "debug-113",
+  "scenario": {
+    "title": "Adding authentication to an API",
+    "text": "A team adds sign-in to its internal API. Instead of editing forty handlers, they add one requireUser middleware to the router for /admin routes, and one error middleware that turns every thrown error into the same JSON shape.",
+    "code": "const protectedPrefixes = [\"/admin\", \"/reports\"];\nconsole.log([\"/admin/users\", \"/products\"].map((p) => p + \": \" + (protectedPrefixes.some((x) => p.startsWith(x)) ? \"sign-in required\" : \"public\")).join(\"\\n\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-113-1",
+      "typeLabel": "Concept",
+      "question": "What does middleware call to pass control on?",
+      "options": [
+        "return",
+        "next()",
+        "res.end()",
+        "throw"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Return alone stops the chain.",
+        "Correct.",
+        "That answers the request.",
+        "That signals an error."
+      ]
+    },
+    {
+      "id": "q-113-2",
+      "typeLabel": "Concept",
+      "question": "In /users/:id/orders, what is :id?",
+      "options": [
+        "A query parameter",
+        "A route parameter",
+        "A header",
+        "A cookie"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Queries come after ?.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-113-3",
+      "typeLabel": "Concept",
+      "question": "Why must the error handler wrap the routes?",
+      "options": [
+        "Speed",
+        "It can only catch errors thrown inside the code it calls",
+        "It must run last for logging",
+        "Convention only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "It matters."
+      ]
+    },
+    {
+      "id": "q-113-4",
+      "typeLabel": "Identify the bug",
+      "question": "A logger records status 404 for every request, even successful ones. Why?",
+      "options": [
+        "The logger is broken",
+        "It logs before await next(), before the handler sets the status",
+        "Statuses are cached",
+        "The router is missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: log after next().",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-113-5",
+      "typeLabel": "Concept",
+      "question": "Path exists but method is wrong. Which status?",
+      "options": [
+        "404",
+        "405",
+        "400",
+        "500"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The path exists.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-113-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Check authentication in every handler or in one middleware for the protected routes?",
+      "options": [
+        "Every handler",
+        "One middleware",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to forget one.",
+        "Correct.",
+        "Duplicated.",
+        "It is needed."
+      ]
+    }
+  ],
+  "summary": [
+    "Routers map methods and paths (with params) to handlers.",
+    "Middleware forms a pipeline; next() passes control on.",
+    "Order matters: parse, authenticate, then handle.",
+    "Wrap everything in one error handler."
+  ],
+  "relatedProject": "project-45",
+  "next": "lesson-114",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "routing and middleware",
+      "prompt": "Context: I am learning routing and middleware in JavaScript.\nTask: Explain middleware using airport security checkpoints that every passenger walks through as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "routing and middleware drill",
+      "prompt": "Context: I have practised routing and middleware.\nTask: Give me five middleware chains and ask for the order of log lines.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "routing and middleware bug",
+      "prompt": "Context: My error middleware does not catch errors thrown in route handlers.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "routing and middleware practice",
+      "prompt": "Context: I finished the routing and middleware exercises.\nTask: Give me three middleware to write (logging, auth, rate limiting) with tests.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "routing and middleware review",
+      "prompt": "Context: Here is my code that uses routing and middleware.\nTask: Review my router and middleware for wrong order, missing next() calls and duplicated checks.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-113",
+  "title": "Routing and middleware",
+  "slug": "lesson-113-routing-and-middleware",
+  "module": "M23",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Matching routes with parameters",
+      "explanation": "Turn /products/:id into a regular expression and collect the named parts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "list {}",
+        "read {\"id\":\"42\"}",
+        "order {\"userId\":\"7\",\"orderId\":\"a b\"}",
+        "no route"
+      ],
+      "mistakes": [
+        "Forgetting the ^ and $ anchors, so /products also matches /products/42/reviews."
+      ],
+      "challenge": "Return 405 when the path matches but the method does not.",
+      "concepts": [
+        "routing",
+        "regular expressions"
+      ],
+      "difficulty": "beginner",
+      "feature": "routing",
+      "appType": "shop API",
+      "id": "ex-113-01",
+      "files": {
+        "js": "examples/ex-113-01-match-route.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The onion: before and after",
+      "explanation": "With async middleware, code after await next() runs on the way back, which is how timing works.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "timer start → log GET / → handler → log status 200 → timer end",
+        "{\"x-response-time\": \"3ms\"}"
+      ],
+      "mistakes": [
+        "Forgetting to await next(), so the after-code runs before the handler finishes."
+      ],
+      "challenge": "Add a middleware that sets an X-Request-Id header.",
+      "concepts": [
+        "middleware",
+        "async/await"
+      ],
+      "difficulty": "intermediate",
+      "feature": "middleware",
+      "appType": "web server",
+      "id": "ex-113-02",
+      "files": {
+        "js": "examples/ex-113-02-async-onion.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Middleware that stops the request",
+      "explanation": "A middleware can answer the request itself and not call next().",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "401 Sign in first",
+        "403 Admins only",
+        "200 Report for Ada"
+      ],
+      "mistakes": [
+        "Checking the role before checking that a user exists, which throws on ctx.user.role."
+      ],
+      "challenge": "Allow a list of roles in requireRole.",
+      "concepts": [
+        "authentication middleware",
+        "401 vs 403"
+      ],
+      "difficulty": "intermediate",
+      "feature": "middleware",
+      "appType": "admin area",
+      "id": "ex-113-03",
+      "files": {
+        "js": "examples/ex-113-03-auth-middleware.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A small framework on createServer",
+      "explanation": "Routing, middleware and an error handler together, in about thirty lines.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 {\"id\":5}",
+        "405 {\"error\":\"Method not allowed\"}",
+        "404 {\"error\":\"Not found\"}",
+        "500 {\"error\":\"Internal error\"}",
+        "GET /products/5 200 | POST /products/5 405 | GET /nope 404 | logged: database offline"
+      ],
+      "mistakes": [
+        "Putting the error handler after the routes, where it cannot catch their errors."
+      ],
+      "challenge": "Add a JSON body-parsing middleware that sets ctx.body for POST requests.",
+      "concepts": [
+        "frameworks",
+        "error middleware"
+      ],
+      "difficulty": "advanced",
+      "feature": "middleware",
+      "appType": "API framework",
+      "id": "ex-113-04",
+      "files": {
+        "js": "examples/ex-113-04-mini-framework.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-113-a",
+    "exercise-113-b",
+    "exercise-113-c"
+  ]
+}

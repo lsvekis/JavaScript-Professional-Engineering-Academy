@@ -1,0 +1,28 @@
+{
+  "id": "debug-137",
+  "slug": "empty-examples",
+  "lesson": "lesson-137",
+  "level": 6,
+  "category": "AI-assisted development",
+  "title": "The examples section is always empty",
+  "env": "worker",
+  "problem": "The prompt builder should list each example on its own line, but the Examples section is printed empty.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at the lines after Examples:.",
+    "Check what map returns."
+  ],
+  "expected": "Examples:\n- 2,3 -> 5\n- -1,1 -> 0",
+  "actual": "Examples:\n",
+  "hints": [
+    "Print lines.",
+    "Each entry is undefined.",
+    "An arrow function with braces needs return; remove the braces."
+  ],
+  "rootCause": "The arrow function body had braces but no return, so map produced undefined values that filter(Boolean) then removed.",
+  "prevention": [
+    "Use concise arrow bodies for single expressions.",
+    "Do not hide undefined values with filter(Boolean) without checking why they appear.",
+    "Test template builders with sample data."
+  ]
+}

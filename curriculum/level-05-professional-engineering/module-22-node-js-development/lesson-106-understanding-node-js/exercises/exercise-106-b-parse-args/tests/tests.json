@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-106-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Parses the example",
+      "kind": "output",
+      "expect": [
+        "{\"positional\":[\"add\",\"Buy milk\"],\"options\":{\"priority\":\"high\",\"dry-run\":true}}"
+      ]
+    },
+    {
+      "name": "Keeps = inside values",
+      "kind": "value",
+      "expr": "parseArgs([\"node\", \"x.js\", \"--filter=a=b\"]).options.filter",
+      "expect": "a=b"
+    },
+    {
+      "name": "No arguments",
+      "kind": "value",
+      "expr": "JSON.stringify(parseArgs([\"node\", \"x.js\"]))",
+      "expect": "{\"positional\":[],\"options\":{}}"
+    }
+  ]
+}

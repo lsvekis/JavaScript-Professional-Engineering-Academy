@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-150",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Rejects zero effort",
+      "kind": "output",
+      "expect": [
+        "Error: Fix typo: effort must be greater than 0"
+      ]
+    }
+  ]
+}

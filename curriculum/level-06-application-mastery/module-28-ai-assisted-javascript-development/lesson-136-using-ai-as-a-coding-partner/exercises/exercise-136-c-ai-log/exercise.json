@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "An AI usage log",
+  "objective": "Record what each AI suggestion was used for and whether it was verified, then report on it.",
+  "instructions": [
+    "Write `createAiLog()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three entries",
+  "expectedOutput": "{total: 3, accepted: 2, acceptedUntested: 1, acceptanceRate: \"67%\"}\ntask is required",
+  "hints": [
+    "Keep an array of entries in the closure.",
+    "filter((e) => e.accepted) and then filter((e) => e.testsPassed !== true).",
+    "Math.round(accepted / total * 100) + \"%\", guarding total === 0."
+  ],
+  "id": "exercise-136-c",
+  "dir": "exercises/exercise-136-c-ai-log"
+}

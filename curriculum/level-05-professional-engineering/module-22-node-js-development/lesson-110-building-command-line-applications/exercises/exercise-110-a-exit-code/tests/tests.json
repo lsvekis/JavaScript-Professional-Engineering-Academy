@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-110-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports failure",
+      "kind": "output",
+      "expect": [
+        "Only .csv files are supported",
+        "exit code: 1"
+      ]
+    },
+    {
+      "name": "Uses stderr",
+      "kind": "check",
+      "code": "return /console\\.error|stderr\\.write/.test(__jspa.source);"
+    }
+  ]
+}

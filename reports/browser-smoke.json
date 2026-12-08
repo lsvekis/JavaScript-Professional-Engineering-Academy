@@ -1,6 +1,6 @@
 {
- "when": "2026-12-07T19:19:46.025Z",
- "pages": 273,
+ "when": "2026-12-07T22:06:56.851Z",
+ "pages": 363,
  "failed": 0,
  "results": [
   {
@@ -105,6 +105,56 @@
   },
   {
    "page": "assessments/module-20-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-21-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-22-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-23-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-24-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-25-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-26-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-27-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-28-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-29-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-30-mastery/",
    "ok": true,
    "errs": []
   },
@@ -649,6 +699,256 @@
    "errs": []
   },
   {
+   "page": "lessons/lesson-101-working-with-vs-code/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-102-browser-developer-tools/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-103-git-fundamentals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-104-github-repositories-and-collaboration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-105-npm-package-json-and-project-dependencies/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-106-understanding-node-js/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-107-node-js-modules-and-runtime-behavior/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-108-working-with-files-and-directories/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-109-environment-variables-and-configuration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-110-building-command-line-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-111-creating-http-servers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-112-rest-api-design/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-113-routing-and-middleware/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-114-database-integration-fundamentals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-115-authentication-and-authorization-concepts/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-116-unit-testing/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-117-integration-testing/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-118-test-driven-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-119-mocking-and-test-fixtures/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-120-regression-testing-and-continuous-integration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-121-input-validation-and-output-encoding/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-122-cross-site-scripting-and-unsafe-dom-operations/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-123-secrets-permissions-and-dependency-security/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-124-measuring-javascript-performance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-125-profiling-optimization-and-memory-management/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-126-gathering-requirements/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-127-defining-acceptance-criteria/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-128-designing-application-architecture/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-129-modeling-application-data/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-130-planning-implementation-milestones/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-131-observer-and-publish-subscribe-patterns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-132-strategy-and-factory-patterns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-133-repository-and-service-layers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-134-dependency-injection/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-135-error-boundaries-and-failure-recovery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-136-using-ai-as-a-coding-partner/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-137-creating-precise-development-prompts/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-138-reviewing-and-verifying-ai-generated-code/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-139-debugging-and-refactoring-with-ai/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-140-integrating-ai-into-javascript-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-141-accessibility-engineering/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-142-responsive-application-interfaces/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-143-build-tools-and-production-bundles/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-144-deployment-and-continuous-integration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-145-monitoring-maintenance-and-documentation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-146-selecting-a-portfolio-project/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-147-building-a-complete-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-148-testing-and-reviewing-the-implementation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-149-documenting-and-publishing-the-project/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-150-presenting-and-extending-the-finished-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
    "page": "levels/level-01-foundations/",
    "ok": true,
    "errs": []
@@ -775,6 +1075,56 @@
   },
   {
    "page": "modules/module-20-advanced-browser-capabilities/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-21-professional-development-tools/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-22-node-js-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-23-server-side-javascript/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-24-testing-and-software-quality/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-25-security-and-performance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-26-professional-application-design/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-27-advanced-engineering-patterns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-28-ai-assisted-javascript-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-29-production-readiness/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-30-professional-portfolio-development/",
    "ok": true,
    "errs": []
   },
@@ -1175,6 +1525,106 @@
   },
   {
    "page": "objects/080-offline-cache-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/081-git-commit-history-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/082-git-branch-and-merge-simulator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/083-npm-dependency-graph-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/084-node-runtime-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/085-rest-route-builder/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/086-request-response-lifecycle/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/087-middleware-execution-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/088-database-query-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/089-unit-test-assertion-lab/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/090-integration-test-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/091-mock-and-fixture-lab/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/092-test-coverage-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/093-regression-investigation-studio/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/094-input-sanitization-lab/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/095-xss-prevention-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/096-performance-measurement-lab/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/097-memory-and-reference-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/098-application-architecture-designer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/099-ai-generated-code-verification-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/100-production-readiness-assessment/",
    "ok": true,
    "errs": []
   },

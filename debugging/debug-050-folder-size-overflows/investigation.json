@@ -1,0 +1,27 @@
+{
+  "id": "debug-050",
+  "slug": "folder-size-overflows",
+  "lesson": "lesson-050",
+  "level": 2,
+  "category": "Recursion",
+  "title": "Folder size calculation overflows the stack",
+  "problem": "Calculating the size of a folder tree throws RangeError: Maximum call stack size exceeded instead of returning 60.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error name.",
+    "Look at what totalSize calls itself with."
+  ],
+  "expected": "Total: 60",
+  "actual": "RangeError: Maximum call stack size exceeded",
+  "hints": [
+    "Does each recursive call move closer to the leaves?",
+    "It calls totalSize with the same folder again, forever.",
+    "Recurse into child, not folder."
+  ],
+  "rootCause": "The recursive call passed the same folder instead of the child, so it never reached a folder without children and the stack overflowed.",
+  "prevention": [
+    "Check that every recursive call works on a smaller part of the data.",
+    "Write the stopping case first.",
+    "Test with a tiny tree before large ones."
+  ]
+}

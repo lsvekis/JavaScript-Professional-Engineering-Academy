@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-102",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Shows the real before value",
+      "kind": "output",
+      "expect": [
+        "before: 50, after: 45"
+      ]
+    }
+  ]
+}

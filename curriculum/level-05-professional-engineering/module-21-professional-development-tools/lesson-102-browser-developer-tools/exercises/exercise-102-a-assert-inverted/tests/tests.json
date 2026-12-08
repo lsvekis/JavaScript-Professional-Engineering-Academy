@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-102-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only Mug is reported",
+      "kind": "output",
+      "expect": [
+        "Assertion failed: Mug has negative stock"
+      ]
+    }
+  ]
+}

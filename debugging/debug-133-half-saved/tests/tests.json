@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-133",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Failed transfer changes nothing",
+      "kind": "output",
+      "expect": [
+        "Unknown account zoe",
+        "ada 100"
+      ]
+    }
+  ]
+}

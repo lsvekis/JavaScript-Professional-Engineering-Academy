@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The key in the browser",
+  "objective": "See why an API key in client code is public.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "no key in the page",
+      "key visible to every visitor: sk_live_51Hx9example",
+      "An error",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "Everything sent to the browser can be read, including keys in scripts."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Rewrite pageScript so it calls your own endpoint `/api/chat` with fetch and contains no key.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a page script",
+  "expectedOutput": "no key in the page",
+  "hints": [
+    "The browser should call your server.",
+    "Remove the AI_KEY line and the Authorization header.",
+    "fetch(\"/api/chat\", { method: \"POST\", body: ... })"
+  ],
+  "id": "exercise-140-a",
+  "dir": "exercises/exercise-140-a-key-in-browser"
+}

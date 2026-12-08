@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-138-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Requirement checked",
+      "kind": "output",
+      "expect": [
+        "test passes"
+      ]
+    },
+    {
+      "name": "Empty list gives 0",
+      "kind": "value",
+      "expr": "average([])",
+      "expect": 0
+    },
+    {
+      "name": "Mean",
+      "kind": "value",
+      "expr": "average([2, 4, 9])",
+      "expect": 5
+    }
+  ]
+}

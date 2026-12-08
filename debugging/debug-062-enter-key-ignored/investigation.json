@@ -1,0 +1,29 @@
+{
+  "id": "debug-062",
+  "slug": "enter-key-ignored",
+  "lesson": "lesson-062",
+  "level": 3,
+  "category": "Form submission",
+  "title": "Pressing Enter does not add the item",
+  "env": "dom",
+  "html": "<form id=\"f\">\n  <input name=\"entry\" value=\"Milk\">\n  <button id=\"add\">Add</button>\n</form>\n<ul id=\"list\"></ul>\n",
+  "problem": "Clicking Add works, but pressing Enter in the field reloads the page instead of adding the item.",
+  "reproduce": [
+    "Press **Run Code** (it submits the form the way Enter does).",
+    "Notice which listener runs.",
+    "Ask which event Enter triggers."
+  ],
+  "expected": "Items: 1",
+  "actual": "Items: 0 (and in a real page, a reload)",
+  "hints": [
+    "Pressing Enter in a field submits the form without clicking the button.",
+    "The click listener never runs for Enter, so nothing prevents the default.",
+    "Listen for submit on the form instead of click on the button."
+  ],
+  "rootCause": "The logic was attached to the button's click event. Submitting with Enter fires submit on the form, which had no listener, so the browser performed its default navigation.",
+  "prevention": [
+    "Handle form submissions with the form's submit event.",
+    "Always call preventDefault in JavaScript-handled forms.",
+    "Test both the button and the Enter key."
+  ]
+}

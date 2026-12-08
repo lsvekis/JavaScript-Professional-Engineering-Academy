@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-146-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints fits",
+      "kind": "check",
+      "code": "return /console\\.log\\(\"fits\"\\)/.test(__jspa.source);"
+    },
+    {
+      "name": "Core kept",
+      "kind": "value",
+      "expr": "features.some(([n]) => n === \"catalogue\") && features.some(([n]) => n === \"cart\")",
+      "expect": true
+    },
+    {
+      "name": "Within budget",
+      "kind": "value",
+      "expr": "needed <= 20",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+const commits = { c1: { parent: null, msg: "Initial" }, c2: { parent: "c1", msg: "Add cart" } };
+const branches = { main: "c2" };
+let next = 3;
+const commitOn = (branch, msg) => { const id = "c" + next++; commits[id] = { parent: branches[branch], msg }; branches[branch] = id; };
+branches["fix-total"] = branches.main;
+commitOn("fix-total", "Fix total rounding");
+commitOn("main", "Update README");
+const history = (b) => { const out = []; for (let id = branches[b]; id; id = commits[id].parent) out.push(commits[id].msg); return out.join(" <- "); };
+console.log("main:      " + history("main"));
+console.log("fix-total: " + history("fix-total"));

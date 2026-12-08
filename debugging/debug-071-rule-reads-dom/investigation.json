@@ -1,0 +1,29 @@
+{
+  "id": "debug-071",
+  "slug": "rule-reads-dom",
+  "lesson": "lesson-071",
+  "level": 3,
+  "category": "Separation of concerns",
+  "title": "Shipping is free for everyone",
+  "env": "dom",
+  "html": "<p>Subtotal: <span id=\"subtotal\">$32.00</span></p>\n",
+  "problem": "Free shipping should start at $50, but every order gets it. The rule reads the subtotal from the page.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the number the rule computes.",
+    "Ask what Number(\"$32.00\") gives."
+  ],
+  "expected": "free shipping: false",
+  "actual": "free shipping: true",
+  "hints": [
+    "What is Number(\"$32.00\")?",
+    "NaN < 50 is false, so the negated check is true.",
+    "Compute the rule from data passed in, not from formatted text."
+  ],
+  "rootCause": "The rule parsed a formatted price (\"$32.00\") from the page, got NaN, and the negated comparison treated NaN as eligible.",
+  "prevention": [
+    "Keep rules in the logic layer and pass data in.",
+    "Never parse values back out of formatted display text.",
+    "Write quick checks for boundary values."
+  ]
+}

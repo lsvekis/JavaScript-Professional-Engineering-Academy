@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Check commit messages",
+  "objective": "Enforce a commit message convention.",
+  "instructions": [
+    "Write `checkMessage(msg)`.",
+    "Report problems in the order listed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four messages",
+  "expectedOutput": "\"Fix cart rounding\": ok\n\"Fixed the bug.\": use the imperative mood, ends with a period\n\"Add product search to the catalogue page with filters and paging\": subject too long\n\"Add tests\": missing blank line",
+  "hints": [
+    "const [subject, second] = msg.split(\"\\n\");",
+    "/^(Added|Fixed|Updated)\\b/.test(subject)",
+    "second !== undefined && second !== \"\""
+  ],
+  "id": "exercise-103-b",
+  "dir": "exercises/exercise-103-b-commit-message-check"
+}

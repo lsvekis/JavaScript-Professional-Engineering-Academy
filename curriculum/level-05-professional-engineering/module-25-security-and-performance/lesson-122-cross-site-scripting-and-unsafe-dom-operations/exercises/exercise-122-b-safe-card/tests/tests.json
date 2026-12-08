@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-122-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Safe cards",
+      "kind": "output",
+      "expect": [
+        "1 0 Ada <b>L</b>"
+      ]
+    },
+    {
+      "name": "No HTML sinks",
+      "kind": "check",
+      "code": "return !/innerHTML|insertAdjacentHTML|outerHTML/.test(__jspa.source);"
+    },
+    {
+      "name": "Missing website",
+      "kind": "value",
+      "expr": "renderCard({ name: \"x\", bio: \"y\" }).querySelectorAll(\"a\").length",
+      "expect": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "investigation": "debug-125",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Timers stopped",
+      "kind": "output",
+      "expect": [
+        "closed a",
+        "closed b",
+        "closed c",
+        "active timers after close: 0"
+      ]
+    }
+  ]
+}

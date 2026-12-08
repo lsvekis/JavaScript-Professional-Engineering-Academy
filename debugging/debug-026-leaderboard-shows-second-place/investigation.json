@@ -1,0 +1,27 @@
+{
+  "id": "debug-026",
+  "slug": "leaderboard-shows-second-place",
+  "lesson": "lesson-026",
+  "level": 2,
+  "category": "Off-by-one error",
+  "title": "The leaderboard shows second place as the winner",
+  "problem": "The scores are already sorted from highest to lowest, but the banner names the second-place player as the winner.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the whole players array.",
+    "Check which index the banner reads."
+  ],
+  "expected": "Winner: Ada",
+  "actual": "Winner: Grace",
+  "hints": [
+    "Which position holds the first player?",
+    "Arrays count from 0, not 1.",
+    "Read players[0]."
+  ],
+  "rootCause": "The code counted positions from 1, as people do, but array indexes start at 0.",
+  "prevention": [
+    "Remember: first is [0], last is [length - 1].",
+    "Use at(0) and at(-1) when you mean first and last.",
+    "Test with data where each position is easy to recognise."
+  ]
+}

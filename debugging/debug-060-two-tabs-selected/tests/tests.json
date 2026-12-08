@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-060",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Only Month is selected",
+      "kind": "output",
+      "expect": [
+        "Day:false Week:false Month:true"
+      ]
+    },
+    {
+      "name": "Clicking Day works",
+      "kind": "value",
+      "expr": "(tablist.children[0].click(), state())",
+      "expect": "Day:true Week:false Month:false"
+    }
+  ]
+}

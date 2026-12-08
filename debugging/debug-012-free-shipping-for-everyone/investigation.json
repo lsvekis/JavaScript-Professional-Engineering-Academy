@@ -1,0 +1,27 @@
+{
+  "id": "debug-012",
+  "slug": "free-shipping-for-everyone",
+  "lesson": "lesson-012",
+  "level": 1,
+  "category": "Logic error",
+  "title": "Out-of-stock items ship free",
+  "problem": "Free shipping should apply only to in-stock items for members or orders of $50 or more. A member's out-of-stock order is getting free shipping.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the rule in the comment and the expression below it.",
+    "Work out which operator JavaScript applies first."
+  ],
+  "expected": "Free shipping: false",
+  "actual": "Free shipping: true",
+  "hints": [
+    "The comment and the code do not group the same way.",
+    "&& is evaluated before ||, so the stock check only applies to the total.",
+    "Add parentheses around the OR part."
+  ],
+  "rootCause": "Logical AND has higher precedence than OR, so `a || b && c` means `a || (b && c)`. A true first operand skipped the stock check entirely.",
+  "prevention": [
+    "Always parenthesise mixed && and ||.",
+    "Name sub-conditions: const qualifies = isMember || total >= 50.",
+    "Test every combination of the inputs."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-124-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Median reported",
+      "kind": "output",
+      "expect": [
+        "typical time: 21 ms"
+      ]
+    }
+  ]
+}

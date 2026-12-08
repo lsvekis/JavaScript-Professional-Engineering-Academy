@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-043",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the guest receipt",
+      "kind": "output",
+      "expect": [
+        "Receipt for Guest"
+      ]
+    },
+    {
+      "name": "name is Guest",
+      "kind": "value",
+      "expr": "name",
+      "expect": "Guest"
+    }
+  ]
+}

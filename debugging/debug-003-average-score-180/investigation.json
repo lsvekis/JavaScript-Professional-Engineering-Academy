@@ -1,0 +1,27 @@
+{
+  "id": "debug-003",
+  "slug": "average-score-180",
+  "lesson": "lesson-003",
+  "level": 1,
+  "category": "Incorrect calculation",
+  "title": "The average score is 180",
+  "problem": "A grade report should show the average of three quiz scores (70, 80 and 90). It prints 180, which is higher than any single score.",
+  "reproduce": [
+    "Press **Run Code** and read the printed average.",
+    "Ask: can an average be larger than every score? That tells you the formula is wrong.",
+    "Use **Visualize** or add console.log lines to see each part."
+  ],
+  "expected": "Average score: 80",
+  "actual": "Average score: 180",
+  "hints": [
+    "An average can never be larger than the biggest value. Something is being added that should be divided.",
+    "Division happens before addition. Which values does `/ 3` apply to here?",
+    "Only quiz3 is divided by 3. Group the sum with parentheses: `(quiz1 + quiz2 + quiz3) / 3`."
+  ],
+  "rootCause": "Operator precedence: `/` binds more tightly than `+`, so the expression is evaluated as `70 + 80 + (90 / 3)` = 180. The intention, sum first and then divide, needs explicit parentheses.",
+  "prevention": [
+    "When a formula mixes + and /, add parentheses even when you think they are not needed.",
+    "Sanity-check results: an average must lie between the smallest and largest value.",
+    "Test with simple values, such as three equal scores, where you know the answer."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Record and compare behaviour",
+  "objective": "Write a helper that records outputs of old code and compares a refactor.",
+  "instructions": [
+    "Write `compareBehaviour`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four inputs",
+  "expectedOutput": "[{input: [\"7\"], before: {error: \"TypeError\"}, after: \"$7.00\"}, {input: [null], before: {error: \"TypeError\"}, after: \"$0.00\"}]",
+  "hints": [
+    "Write a run(fn, args) helper with try/catch.",
+    "Compare JSON.stringify(before) and JSON.stringify(after).",
+    "Return only the differences."
+  ],
+  "id": "exercise-139-b",
+  "dir": "exercises/exercise-139-b-record-behaviour"
+}

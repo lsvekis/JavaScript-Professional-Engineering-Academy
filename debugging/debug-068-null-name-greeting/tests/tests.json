@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-068",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "New visitors see Welcome!",
+      "kind": "output",
+      "expect": [
+        "Welcome!"
+      ]
+    },
+    {
+      "name": "Returning visitors are greeted by name",
+      "kind": "value",
+      "expr": "(localStorage.setItem(\"name\", \"Ada\"), greet())",
+      "expect": "Welcome back, Ada"
+    }
+  ]
+}

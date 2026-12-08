@@ -1,0 +1,27 @@
+{
+  "id": "debug-046",
+  "slug": "count-reset-each-click",
+  "lesson": "lesson-046",
+  "level": 2,
+  "category": "Scope",
+  "title": "The counter shows 1 every time",
+  "problem": "A like button should count up, but after three clicks the counter still shows 1.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Notice the counter after three clicks.",
+    "Find where count is declared."
+  ],
+  "expected": "Likes: 3",
+  "actual": "Likes: 1",
+  "hints": [
+    "How long does a variable declared inside like() live?",
+    "Each call creates a fresh count starting at 0.",
+    "Declare count outside the function (or in a closure, Lesson 48)."
+  ],
+  "rootCause": "count was declared inside the function, so every call created a new variable starting at 0.",
+  "prevention": [
+    "Ask how long a value must live, then choose its scope.",
+    "Keep state that must persist outside the function, or in a closure.",
+    "Log inside the function to see the starting value on each call."
+  ]
+}

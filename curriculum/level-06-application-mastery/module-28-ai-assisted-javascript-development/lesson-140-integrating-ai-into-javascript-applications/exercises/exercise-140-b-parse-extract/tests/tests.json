@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-140-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Parses and validates",
+      "kind": "output",
+      "expect": [
+        "{ok: true, emails: [\"ada@example.com\"], numbers: [3, 12.5]}",
+        "{ok: false, error: \"not JSON\"}",
+        "{ok: false, error: \"wrong shape\"}"
+      ]
+    },
+    {
+      "name": "null reply",
+      "kind": "value",
+      "expr": "parseExtraction(\"null\").error",
+      "expect": "wrong shape"
+    }
+  ]
+}

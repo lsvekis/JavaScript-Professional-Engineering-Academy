@@ -1,0 +1,28 @@
+{
+  "id": "debug-136",
+  "slug": "invented-method",
+  "lesson": "lesson-136",
+  "level": 6,
+  "category": "AI-assisted development",
+  "title": "The suggested method does not exist",
+  "env": "worker",
+  "problem": "An assistant suggested code to get the most recent booking. It crashes with a TypeError.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error message.",
+    "Check whether the method exists on arrays."
+  ],
+  "expected": "latest: wed",
+  "actual": "TypeError: bookings.last is not a function",
+  "hints": [
+    "Is there an Array.prototype.last?",
+    "No: the assistant invented it.",
+    "Use bookings.at(-1) or bookings[bookings.length - 1]."
+  ],
+  "rootCause": "The assistant produced a plausible but non-existent method (a hallucination), and the code was used without running it.",
+  "prevention": [
+    "Run every suggestion before keeping it.",
+    "Check unfamiliar APIs in MDN.",
+    "Ask the assistant for a source or test, not just code."
+  ]
+}

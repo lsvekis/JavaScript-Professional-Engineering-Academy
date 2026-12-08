@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-130",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Dependencies respected",
+      "kind": "output",
+      "expect": [
+        "db 0-1",
+        "api 1-5",
+        "ui 5-8"
+      ]
+    }
+  ]
+}

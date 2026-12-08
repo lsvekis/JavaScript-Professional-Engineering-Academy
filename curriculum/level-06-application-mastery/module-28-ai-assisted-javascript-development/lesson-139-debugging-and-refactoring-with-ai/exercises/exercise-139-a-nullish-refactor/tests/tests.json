@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-139-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Same result",
+      "kind": "output",
+      "expect": [
+        "10 10"
+      ]
+    },
+    {
+      "name": "Matches for many inputs",
+      "kind": "value",
+      "expr": "[0, 5, null, undefined, \"\", NaN].every((d) => Object.is(oldDiscount(d), newDiscount(d)))",
+      "expect": true
+    }
+  ]
+}

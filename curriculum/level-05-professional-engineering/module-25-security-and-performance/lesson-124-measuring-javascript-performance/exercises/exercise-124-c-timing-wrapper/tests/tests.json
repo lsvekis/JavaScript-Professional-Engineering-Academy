@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-124-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Times sync and async calls",
+      "kind": "output",
+      "expect": [
+        "6 4 9",
+        "{\"name\":\"add\",\"calls\":3,\"median\":5,\"max\":9}",
+        "7 {\"name\":\"fetchUser\",\"calls\":1,\"median\":40,\"max\":40}"
+      ]
+    },
+    {
+      "name": "Errors still recorded",
+      "kind": "value",
+      "expr": "(() => { let t = 0; const f = timed(\"x\", async () => { t += 3; throw new Error(\"no\"); }, () => t); return f().catch(() => f.stats().calls); })()",
+      "expect": 1
+    }
+  ]
+}

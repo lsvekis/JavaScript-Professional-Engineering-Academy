@@ -1,0 +1,344 @@
+{
+  "number": 116,
+  "openingQuestion": "You changed one function and something unrelated broke a week later. How can a computer check, in seconds, that every part still does what it should?",
+  "objective": "Write unit tests: arrange, act and assert; choose meaningful cases including edge cases; use equal, deepEqual and throws; and read failing test output.",
+  "prerequisites": [
+    "lesson-115"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "testing",
+    "unit-testing"
+  ],
+  "starter": {
+    "code": "// In Node.js: import { test } from \"node:test\"; import assert from \"node:assert/strict\";\nconst { assert } = academy;\nconst t = academy.tests();\nfunction add(a, b) { return a + b; }\nt.test(\"adds two numbers\", () => assert.equal(add(2, 3), 5));\nt.test(\"adds negatives\", () => assert.equal(add(-2, -3), -5));\nt.run();\n",
+    "note": "The code runner cannot install test frameworks, so these lessons use `academy.assert` (like `node:assert`), `academy.tests()` (a small runner with describe, test, beforeEach and run, like `node:test`, Vitest or Jest) and `academy.fn()` (a mock function like `vi.fn()` or `jest.fn()`). The test code you write is the same shape as in those tools."
+  },
+  "beginner": [
+    "A **unit test** is a small program that calls one function (a *unit*) with known input and checks the result. If the check fails, the test fails and tells you what was expected and what happened.",
+    "Most tests follow **Arrange, Act, Assert**: set up the input, call the code, then check the result.",
+    "Assertions are the checks: `assert.equal(actual, expected)` for simple values, `assert.deepEqual` for arrays and objects, `assert.throws` when an error is expected.",
+    "Test the normal case, then the **edge cases**: empty input, zero, negative numbers, very large values, missing fields."
+  ],
+  "professional": [
+    "Name tests as sentences describing behaviour (\"rounds totals to cents\"), so a failing name tells you what broke without opening the code.",
+    "One behaviour per test. Several assertions are fine when they check the same behaviour; unrelated checks belong in separate tests so one failure does not hide another.",
+    "Unit tests should be fast, isolated and deterministic: no network, no real clock, no shared state between tests. Pass dependencies in so tests can control them.",
+    "Use `node --test` (built in), Vitest or Jest in real projects. Their APIs differ in detail but all use describe/test/expect or assert in the same way."
+  ],
+  "definitions": [
+    {
+      "term": "Unit test",
+      "definition": "An automated check of one small piece of code in isolation."
+    },
+    {
+      "term": "Assertion",
+      "definition": "A statement in a test that throws when the actual result is not the expected one."
+    },
+    {
+      "term": "Arrange, Act, Assert",
+      "definition": "The three-step structure of a test: set up, run the code, check the result."
+    },
+    {
+      "term": "Edge case",
+      "definition": "An input at the limits of what the code handles, such as empty, zero or maximum values."
+    },
+    {
+      "term": "Test runner",
+      "definition": "The tool that finds tests, runs them and reports passes and failures."
+    }
+  ],
+  "visual": {
+    "object": "object-089",
+    "title": "Unit test assertion lab",
+    "caption": "Change a function or an expected value and watch which assertions pass or fail, with the expected and actual values side by side."
+  },
+  "prediction": {
+    "code": "const { assert } = academy;\ntry { assert.equal(0.1 + 0.2, 0.3); console.log(\"pass\"); }\ncatch (e) { console.log(e.message); }\n",
+    "question": "What is printed?",
+    "options": [
+      "pass",
+      "Expected 0.30000000000000004 to equal 0.3",
+      "Expected 0.3 to equal 0.3",
+      "NaN"
+    ],
+    "answer": 1,
+    "explanation": "Floating-point addition is not exact; compare money in cents or with a tolerance."
+  },
+  "debugging": "debug-116",
+  "scenario": {
+    "title": "A pricing change that tests caught",
+    "text": "A developer changed the discount code to support percentages. The unit tests for the old fixed discounts failed immediately in the editor, showing that 10 now meant 10% instead of $10, before the change reached customers.",
+    "code": "const discount = (total, d) => d < 1 ? total * (1 - d) : total - d;\nconsole.log(discount(50, 10), discount(50, 0.1));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-116-1",
+      "typeLabel": "Concept",
+      "question": "What is a unit test?",
+      "options": [
+        "A manual click-through",
+        "An automated check of one small piece of code",
+        "A load test",
+        "A code review"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-116-2",
+      "typeLabel": "Concept",
+      "question": "Which assertion compares two arrays by contents?",
+      "options": [
+        "equal",
+        "deepEqual",
+        "ok",
+        "match"
+      ],
+      "answer": 1,
+      "explanations": [
+        "References only.",
+        "Correct.",
+        "Truthiness.",
+        "Regex."
+      ]
+    },
+    {
+      "id": "q-116-3",
+      "typeLabel": "Concept",
+      "question": "What are the three steps of a test?",
+      "options": [
+        "Write, run, delete",
+        "Arrange, act, assert",
+        "Plan, code, ship",
+        "Mock, spy, stub"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-116-4",
+      "typeLabel": "Identify the bug",
+      "question": "A test calls the real payment API and fails when the network is down. What is wrong?",
+      "options": [
+        "Nothing",
+        "A unit test should not depend on the network",
+        "It needs a retry",
+        "The assertion is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is flaky.",
+        "Correct: inject a fake.",
+        "Hides the problem.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-116-5",
+      "typeLabel": "Concept",
+      "question": "Which is an edge case for a function that averages a list?",
+      "options": [
+        "[2, 4]",
+        "[]",
+        "[1, 2, 3]",
+        "[10, 20]"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Normal.",
+        "Correct: division by zero.",
+        "Normal.",
+        "Normal."
+      ]
+    },
+    {
+      "id": "q-116-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A test fails after your change. Update the expected value to match, or find out why it changed?",
+      "options": [
+        "Update it",
+        "Find out why first",
+        "Delete the test",
+        "Skip it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only if the new behaviour is intended.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Unit tests check small pieces automatically.",
+    "Arrange, act, assert.",
+    "Use deepEqual for structures and throws for errors.",
+    "Cover edge cases and keep tests fast and isolated."
+  ],
+  "relatedProject": "project-47",
+  "next": "lesson-117",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "unit testing",
+      "prompt": "Context: I am learning unit testing in JavaScript.\nTask: Explain unit tests using a checklist a pilot runs before take-off as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "unit testing drill",
+      "prompt": "Context: I have practised unit testing.\nTask: Give me five small functions with one assertion each and ask whether each assertion passes.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "unit testing bug",
+      "prompt": "Context: My test for an array result always fails even though the output looks right.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "unit testing practice",
+      "prompt": "Context: I finished the unit testing exercises.\nTask: Give me three functions to write unit tests for, including edge cases.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "unit testing review",
+      "prompt": "Context: Here is my code that uses unit testing.\nTask: Review my tests for unclear names, missing edge cases and tests that check too much at once.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-116",
+  "title": "Unit testing",
+  "slug": "lesson-116-unit-testing",
+  "module": "M24",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Arrange, act, assert",
+      "explanation": "Each test sets up data, calls the function once and checks the result.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ adds price times quantity",
+        "✓ applies a discount and rounds to cents",
+        "✓ an empty cart costs nothing",
+        "3 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Testing several unrelated behaviours in one test, so the first failure hides the rest."
+      ],
+      "challenge": "Add a test for a 100% discount.",
+      "concepts": [
+        "unit tests",
+        "AAA"
+      ],
+      "difficulty": "beginner",
+      "feature": "testing",
+      "appType": "shopping cart",
+      "id": "ex-116-01",
+      "files": {
+        "js": "examples/ex-116-01-aaa.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading a failing test",
+      "explanation": "A failure shows the test name and the expected and actual values; that is where debugging starts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ two names",
+        "✗ extra spaces -> Cannot read properties of undefined (reading 'toUpperCase')",
+        "✓ single name",
+        "2 passed, 1 failed"
+      ],
+      "mistakes": [
+        "Changing the expected value to match buggy output instead of fixing the code."
+      ],
+      "challenge": "Fix initials so the failing test passes (split on /\\s+/ after trimming).",
+      "concepts": [
+        "test failures",
+        "debugging"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "user profiles",
+      "id": "ex-116-02",
+      "files": {
+        "js": "examples/ex-116-02-failing-test.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Objects, arrays and errors",
+      "explanation": "deepEqual compares structure; throws checks that invalid input is rejected with the right error.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ splits, trims and lower-cases",
+        "✓ equal is not enough for arrays",
+        "✓ rejects non-strings",
+        "3 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Using equal on arrays, which compares references and always fails."
+      ],
+      "challenge": "Add a test that an empty string gives an empty array.",
+      "concepts": [
+        "deepEqual",
+        "throws"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "blog",
+      "id": "ex-116-03",
+      "files": {
+        "js": "examples/ex-116-03-deep-and-throws.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Table-driven tests",
+      "explanation": "Many cases, one test body: each row is a case with input and expected output.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ shippingCost > 0.5 kg costs 4",
+        "✓ shippingCost > 1 kg costs 4",
+        "✓ shippingCost > 1.01 kg costs 8",
+        "✓ shippingCost > 5 kg express costs 16",
+        "✓ shippingCost > 6.2 kg costs 11",
+        "✓ shippingCost > 10 kg express costs 31",
+        "✓ shippingCost > rejects zero weight",
+        "7 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Testing only round numbers and missing the boundary values (1 and 1.01)."
+      ],
+      "challenge": "Add the boundary 5.01 kg and work out its expected cost first.",
+      "concepts": [
+        "table-driven tests",
+        "boundaries"
+      ],
+      "difficulty": "advanced",
+      "feature": "testing",
+      "appType": "shipping",
+      "id": "ex-116-04",
+      "files": {
+        "js": "examples/ex-116-04-table-tests.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-116-a",
+    "exercise-116-b",
+    "exercise-116-c"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-019",
+  "slug": "row-totals-keep-growing",
+  "lesson": "lesson-019",
+  "level": 1,
+  "category": "State error",
+  "title": "Each store's total includes the stores before it",
+  "problem": "The weekly report shows the right total for Store 1, but every later store is far too high.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Add Store 2's numbers by hand.",
+    "Check where rowTotal starts for each row."
+  ],
+  "expected": "Store 1: 10 / Store 2: 6",
+  "actual": "Store 1: 10 / Store 2: 16",
+  "hints": [
+    "Store 2's total is Store 1's total plus its own.",
+    "rowTotal is never reset.",
+    "Declare `let rowTotal = 0` inside the outer loop."
+  ],
+  "rootCause": "A per-row accumulator was declared outside the outer loop, so it carried values from earlier rows.",
+  "prevention": [
+    "Declare accumulators in the scope where they should restart.",
+    "Test with at least two rows.",
+    "Name accumulators for their scope (rowTotal vs grandTotal)."
+  ]
+}

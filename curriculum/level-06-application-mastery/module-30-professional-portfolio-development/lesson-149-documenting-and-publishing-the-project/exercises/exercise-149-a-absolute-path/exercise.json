@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The demo that loads nothing",
+  "objective": "Fix an absolute asset path for a sub-path deployment.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "https://example.github.io/shiftmate/main.js",
+      "https://example.github.io/main.js",
+      "/main.js",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "A path starting with / is resolved from the site root, not the project folder."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the script path so it resolves inside /shiftmate/.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a GitHub Pages URL",
+  "expectedOutput": "https://example.github.io/shiftmate/main.js",
+  "hints": [
+    "Relative paths resolve from the page's folder.",
+    "Remove the leading slash.",
+    "\"./main.js\" or \"main.js\""
+  ],
+  "id": "exercise-149-a",
+  "dir": "exercises/exercise-149-a-absolute-path"
+}

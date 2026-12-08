@@ -1,0 +1,28 @@
+{
+  "id": "debug-148",
+  "slug": "async-test-passes",
+  "lesson": "lesson-148",
+  "level": 6,
+  "category": "Testing",
+  "title": "A failing async test reports as passed",
+  "env": "worker",
+  "problem": "The test for loading a profile is reported as passed, but the function returns the wrong name. The failure appears later as an unhandled error.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at when the assertion runs.",
+    "Check whether the runner waits for the test."
+  ],
+  "expected": "✗ loads profile: got Sam",
+  "actual": "✓ loads profile",
+  "hints": [
+    "What does calling an async function return?",
+    "A promise; the try/catch finishes before the assertion runs.",
+    "Make test async, await fn(), and print after it finishes."
+  ],
+  "rootCause": "The runner called the async test without awaiting it (and silenced the returned promise), so the try block finished immediately and the later rejection was never reported.",
+  "prevention": [
+    "Await async tests in runners.",
+    "Use a test framework that supports promises.",
+    "Write a deliberately failing test to check the runner reports it."
+  ]
+}

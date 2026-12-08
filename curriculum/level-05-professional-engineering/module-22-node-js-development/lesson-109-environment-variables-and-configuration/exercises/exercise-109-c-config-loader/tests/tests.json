@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-109-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Loads and validates",
+      "kind": "output",
+      "expect": [
+        "{\"PORT\":8080,\"DEBUG\":false,\"DATABASE_URL\":\"postgres://localhost/app\"}",
+        "Invalid configuration: PORT must be a number; DEBUG must be true or false; DATABASE_URL is required"
+      ]
+    },
+    {
+      "name": "Result is frozen",
+      "kind": "value",
+      "expr": "Object.isFrozen(loadConfig({ A: { type: \"string\" } }, {}))",
+      "expect": true
+    },
+    {
+      "name": "Negative decimals",
+      "kind": "value",
+      "expr": "loadConfig({ T: { type: \"number\" } }, { T: \"-1.5\" }).T",
+      "expect": -1.5
+    }
+  ]
+}

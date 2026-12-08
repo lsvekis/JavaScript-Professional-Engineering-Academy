@@ -1,0 +1,27 @@
+{
+  "id": "debug-018",
+  "slug": "report-stops-at-cancelled",
+  "lesson": "lesson-018",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The sales report stops at a cancelled order",
+  "problem": "The daily revenue is far too low. Orders after the first cancelled one are never counted.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log each order as it is processed.",
+    "Find where the loop ends."
+  ],
+  "expected": "Revenue: 95",
+  "actual": "Revenue: 40",
+  "hints": [
+    "How many orders does the loop process?",
+    "break leaves the whole loop.",
+    "Skip just this order with continue."
+  ],
+  "rootCause": "`break` was used where `continue` was meant: the first cancelled order ended the loop instead of being skipped.",
+  "prevention": [
+    "Ask: should the loop stop, or skip this item?",
+    "Test with a skipped item in the middle of the data.",
+    "Log the count of processed items."
+  ]
+}

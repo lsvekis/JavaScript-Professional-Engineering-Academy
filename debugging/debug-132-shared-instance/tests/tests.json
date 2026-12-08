@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-132",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Separate carts",
+      "kind": "output",
+      "expect": [
+        "ada: Lamp",
+        "sam: Desk"
+      ]
+    }
+  ]
+}

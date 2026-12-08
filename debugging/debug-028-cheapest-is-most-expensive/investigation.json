@@ -1,0 +1,27 @@
+{
+  "id": "debug-028",
+  "slug": "cheapest-is-most-expensive",
+  "lesson": "lesson-028",
+  "level": 2,
+  "category": "Logic error",
+  "title": "\"Cheapest first\" shows the most expensive item",
+  "problem": "Prices of 8, 75 and 120 are sorted \"cheapest first\", but the first card shows $120.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the sorted prices.",
+    "Look at what sort() compares by default."
+  ],
+  "expected": "Cheapest: $8",
+  "actual": "Cheapest: $120",
+  "hints": [
+    "Log sorted. Is it in numeric order?",
+    "Default sort compares the values as text: \"120\" < \"75\" < \"8\".",
+    "Pass (a, b) => a - b."
+  ],
+  "rootCause": "Array.prototype.sort without a compare function converts elements to strings and orders them by character codes.",
+  "prevention": [
+    "Always pass a compare function when sorting numbers.",
+    "Test with numbers of different lengths (8, 75, 120).",
+    "Name compare functions, e.g. byPriceAscending."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-025",
+  "slug": "tip-added-twice",
+  "lesson": "lesson-025",
+  "level": 1,
+  "category": "Integration error",
+  "title": "The tip is added twice",
+  "problem": "Each helper works on its own, but the combined calculator charges $60 on a $40 bill with a 25% tip.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Test totalWithTip(40, 25) on its own.",
+    "Check what each function expects as input."
+  ],
+  "expected": "Total: $50.00",
+  "actual": "Total: $60.00",
+  "hints": [
+    "totalWithTip(40, 25) is already 50.",
+    "checkout adds the tip again on top.",
+    "Use totalWithTip's result directly."
+  ],
+  "rootCause": "Each function was correct, but the caller did not know totalWithTip already included the tip, so the combination double-counted it.",
+  "prevention": [
+    "Name functions for exactly what they return.",
+    "Test the composed function, not only the helpers.",
+    "Document whether a value already includes tax or tips."
+  ]
+}

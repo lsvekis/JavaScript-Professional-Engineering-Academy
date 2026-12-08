@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "A database-backed API",
+  "objective": "Connect routes to a repository with validation and conflict handling.",
+  "instructions": [
+    "Write `async function createApi(db)` that creates the table and returns academy.createServer(...).",
+    "Use LIKE with a parameter for search (the stand-in's LIKE ignores case, like SQLite).",
+    "Catch the UNIQUE error and answer 409.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six requests",
+  "expectedOutput": "POST /contacts 201 {\"id\":1,\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\"}\nPOST /contacts 201 {\"id\":2,\"name\":\"Alan Turing\",\"email\":\"alan@example.com\"}\nPOST /contacts 409 {\"error\":\"Email already exists\"}\nPOST /contacts 400 {\"error\":\"name and a valid email are required\"}\nGET /contacts?q=ADA 200 [{\"id\":1,\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\"}]\nGET /contacts/5 404 {\"error\":\"Not found\"}",
+  "hints": [
+    "await db.exec(\"CREATE TABLE contacts (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL)\")",
+    "if (/UNIQUE/.test(e.message)) return send(res, 409, ...)",
+    "db.all(\"SELECT id, name, email FROM contacts WHERE name LIKE ? ORDER BY name\", [\"%\" + q + \"%\"])"
+  ],
+  "id": "exercise-114-c",
+  "dir": "exercises/exercise-114-c-db-api"
+}

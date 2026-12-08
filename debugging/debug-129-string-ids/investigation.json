@@ -1,0 +1,28 @@
+{
+  "id": "debug-129",
+  "slug": "string-ids",
+  "lesson": "lesson-129",
+  "level": 6,
+  "category": "Data modeling",
+  "title": "Bookings cannot find their member",
+  "env": "worker",
+  "problem": "Every booking shows Unknown member even though the member exists.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print typeof for both ids.",
+    "Compare how they are matched."
+  ],
+  "expected": "Ada -> Yoga\nSam -> Yoga",
+  "actual": "Unknown member -> Yoga (twice)",
+  "hints": [
+    "What type is memberId after JSON.parse?",
+    "\"1\" === 1 is false.",
+    "Convert ids when the data enters (and keep one id type in the model)."
+  ],
+  "rootCause": "The imported bookings stored member ids as strings while members used numbers, so strict comparison never matched.",
+  "prevention": [
+    "Choose one id type in the data model.",
+    "Validate and convert data at the boundary where it enters.",
+    "Use a schema that rejects ids of the wrong type."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "investigation": "debug-005",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both summary lines",
+      "kind": "output",
+      "expect": [
+        "Items: 6",
+        "Total: 135"
+      ]
+    },
+    {
+      "name": "Runs without errors",
+      "kind": "noError"
+    }
+  ]
+}

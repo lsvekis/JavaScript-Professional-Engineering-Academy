@@ -1,49 +1,51 @@
 # Coverage report
 
-Generated 2026-12-07T19:28:09.780Z. Targets are implementation targets, not claims. Only working, tested material is counted.
+Generated 2026-12-07T22:17:46.188Z. Targets are implementation targets, not claims. Only working, tested material is counted.
 
 | Item | Target | Implemented | Tested | Note |
 | --- | --- | --- | --- | --- |
-| Levels with at least one lesson | 6 | 4 | – |  |
-| Modules (all lessons complete) | 30 | 20 | – | Module 1: Discovering JavaScript; Module 2: Variables, Values and Types; Module 3: Decisions and Logic; Module 4: Repetition and Problem-Solving; Module 5: Functions and Reusable Logic; Module 6: Arrays and Collections; Module 7: Functional Array Processing; Module 8: Objects and Structured Data; Module 9: Modern JavaScript Syntax; Module 10: Scope and JavaScript Behavior; Module 11: The Document Object Model; Module 12: Events and Interaction; Module 13: Forms and Validation; Module 14: State and Persistence; Module 15: Interactive Application Architecture; Module 16: Asynchronous Programming; Module 17: APIs and Network Communication; Module 18: Advanced Objects and Language Features; Module 19: Modules and Application Architecture; Module 20: Advanced Browser Capabilities |
-| Lessons (all 16 sections) | 150 | 100 | 100 | Lessons 1–100 |
-| Runnable code examples | 600 | 410 | 410 | Every example runs in Node during validation; browser-page examples also run in Chromium |
-| Guided exercises (A/B/C, tests, 3 hints) | 450 | 300 | 300 | Starter fails and solution passes, in Node and through the browser UI |
-| Debugging investigations | 200 | 100 | 100 |  |
+| Levels with at least one lesson | 6 | 6 | – |  |
+| Modules (all lessons complete) | 30 | 30 | – | Module 1: Discovering JavaScript; Module 2: Variables, Values and Types; Module 3: Decisions and Logic; Module 4: Repetition and Problem-Solving; Module 5: Functions and Reusable Logic; Module 6: Arrays and Collections; Module 7: Functional Array Processing; Module 8: Objects and Structured Data; Module 9: Modern JavaScript Syntax; Module 10: Scope and JavaScript Behavior; Module 11: The Document Object Model; Module 12: Events and Interaction; Module 13: Forms and Validation; Module 14: State and Persistence; Module 15: Interactive Application Architecture; Module 16: Asynchronous Programming; Module 17: APIs and Network Communication; Module 18: Advanced Objects and Language Features; Module 19: Modules and Application Architecture; Module 20: Advanced Browser Capabilities; Module 21: Professional Development Tools; Module 22: Node.js Development; Module 23: Server-Side JavaScript; Module 24: Testing and Software Quality; Module 25: Security and Performance; Module 26: Professional Application Design; Module 27: Advanced Engineering Patterns; Module 28: AI-Assisted JavaScript Development; Module 29: Production Readiness; Module 30: Professional Portfolio Development |
+| Lessons (all 16 sections) | 150 | 150 | 150 | Lessons 1–150 |
+| Runnable code examples | 600 | 610 | 610 | Every example runs in Node during validation; browser-page examples also run in Chromium |
+| Guided exercises (A/B/C, tests, 3 hints) | 450 | 450 | 450 | Starter fails and solution passes, in Node and through the browser UI |
+| Debugging investigations | 200 | 150 | 150 |  |
 | Application projects | 60 | 30 | 30 | Interactive Tip Calculator (3 stages), Temperature Conversion Studio (3 stages), Personal Budget Calculator (3 stages), Grade and Assessment Calculator (3 stages), Unit Conversion Toolkit (3 stages), Number Guessing Game (3 stages), Password Strength Explorer (3 stages), Interactive Quiz Game (3 stages), Shopping Cart Price Calculator (10 stages), Personal Finance Toolkit (4 stages), Contact Management System (3 stages), Product Catalogue Explorer (3 stages), Student Performance Analyzer (3 stages), Expense Categorization Engine (3 stages), Inventory Management System (3 stages), Recipe and Ingredient Organizer (3 stages), Subscription Cost Analyzer (3 stages), Sales Data Processing Engine (3 stages), Survey Results Analyzer (3 stages), Business Data Analytics Toolkit (4 stages), Interactive To-Do List (3 stages), Personal Notes Application (3 stages), Expense Tracking Dashboard (3 stages), Interactive Form Builder (3 stages), Kanban Task Board (3 stages), Flashcard Learning Application (3 stages), Habit Tracking Application (3 stages), Interactive Shopping Cart (3 stages), Personal Productivity Dashboard (3 stages), Personal Workspace Application (4 stages) |
 | Project stages with starter, complete and tests | – | 100 | 100 |  |
-| Interactive learning objects (catalogue of 100) | 100 | 80 | 80 | Plus 2 lesson-specific visuals (host sorter, error decoder). Every implemented object has a browser test. |
-| Knowledge-check and assessment questions | 500 | 774 | – |  |
-| Glossary terms | 300 | 476 | – |  |
+| Interactive learning objects (catalogue of 100) | 100 | 100 | 100 | Plus 2 lesson-specific visuals (host sorter, error decoder). Every implemented object has a browser test. |
+| Knowledge-check and assessment questions | 500 | 1154 | – |  |
+| Glossary terms | 300 | 689 | – |  |
 | Reference entries (JavaScript + browser APIs) | – | 21 | – |  |
-| Help Center articles | – | 22 | – |  |
-| Presenter demonstrations | 50 | 28 | 28 | Every named control is checked against the live page |
-| AI learning and development prompts | 500 | 590 | – |  |
-| Assessments | 32 | 21 | – | Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 (30 module assessments + diagnostic + final planned) |
+| Help Center articles | – | 23 | – |  |
+| Presenter demonstrations | 50 | 35 | 35 | Every named control is checked against the live page |
+| AI learning and development prompts | 500 | 840 | – |  |
+| Assessments | 32 | 31 | – | Diagnostic placement + mastery for Modules 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 (30 module assessments + diagnostic + final planned) |
 | Interactive workspaces (fully implemented) | 15 | 3 | – | Learning Roadmap, JavaScript Playground, Execution Visualizer. Partial: Guided Exercise Studio, Application Build Studio, Debugging Detective Laboratory, Portfolio (capstone part planned). Not started: 8 |
 
 ## Tests
 
-- Content validation (scripts/validate.mjs): 1382 passed, 0 failed
+- Content validation (scripts/validate.mjs): 2047 passed, 0 failed
 - Project logic and stages in Node (scripts/test-projects.mjs): 541 passed, 0 failed
 - Node unit tests in project folders (node --test): 304 passed, 0 failed (30 project folders)
-- Browser smoke test: every page loads and hydrates (Chromium): 273 passed, 0 failed (2026-12-07T19:19:46.025Z)
-- Browser functional tests (Chromium): 1810 passed, 0 failed (2026-12-07T19:27:00.550Z)
+- Browser smoke test: every page loads and hydrates (Chromium): 363 passed, 0 failed (2026-12-07T22:06:56.851Z)
+- Browser functional tests (Chromium): 2567 passed, 0 failed (2026-12-07T22:16:19.197Z)
 
 ## Status
 
 - Sandboxed code execution (worker in sandboxed iframe, DOM in sandboxed srcdoc frame, time and loop limits): **implemented and tested**
-- Lessons, examples, exercises, hints, Explain Error, solutions, downloads: **implemented and tested** · 100 of 150 lessons
-- Debugging investigations: **implemented and tested** · 100 of 200
+- Lessons, examples, exercises, hints, Explain Error, solutions, downloads: **implemented and tested** · 150 of 150 lessons
+- Debugging investigations: **implemented and tested** · 150 of 200
 - Project Studio with preserved stages, preview, logic and acceptance tests: **implemented and tested**
 - Progress and mastery (IndexedDB with fallbacks), export/import, portfolio README: **implemented and tested**
 - Three learning modes and beginner/professional explanations: **implemented and tested** · Mode switch changes emphasis; it never resets progress
-- Diagnostic and module mastery assessments: **implemented and tested** · 20 of 30 module assessments
-- Presenter Mode with CSV export: **implemented and tested** · 28 of 50 demonstrations
+- Diagnostic and module mastery assessments: **implemented and tested** · 30 of 30 module assessments
+- Presenter Mode with CSV export: **implemented and tested** · 35 of 50 demonstrations
 - Instructor mode (lesson plans, timing, discussion questions): **planned**
 - Optional live AI (projects with browser+optional-ai runtime): **planned** · No AI service is connected. All prompts are copy-and-paste.
 - Practice API for network lessons (fetch to api.example.com answered with fictional data): **simulated** · Works offline; no real server is contacted
-- Levels 5–6 lessons (Modules 21–30) and Projects 31–60: **planned**
+- Node, server, database and testing stand-ins for Level 5 (academy.fs, academy.process, academy.createServer, academy.db, academy.tests): **simulated** · Same API shapes as node:fs/promises, node:http, SQLite drivers and node:test; everything runs in the browser sandbox and resets on each run
+- Practice AI chat endpoint for Module 28 (POST api.example.com/ai/chat): **simulated** · Rule-based, deterministic replies; not a real model; 5 requests per run
+- Projects 31–60: **planned**
 
 ## Known limitations
 

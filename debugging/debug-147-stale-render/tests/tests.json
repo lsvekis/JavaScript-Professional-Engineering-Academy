@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-147",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Shows the new state",
+      "kind": "output",
+      "expect": [
+        "Yoga: 3 left\nYoga: 2 left"
+      ]
+    }
+  ]
+}

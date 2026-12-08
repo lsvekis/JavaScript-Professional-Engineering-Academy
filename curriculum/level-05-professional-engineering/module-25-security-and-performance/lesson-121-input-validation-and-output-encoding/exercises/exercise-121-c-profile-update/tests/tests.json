@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-121-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Filters and validates",
+      "kind": "output",
+      "expect": [
+        "{\"ok\":true,\"user\":{\"id\":7,\"role\":\"member\",\"displayName\":\"Ada L.\",\"bio\":\"Engineer\",\"website\":\"https://ada.example\"}}",
+        "{\"ok\":false,\"errors\":[\"role cannot be changed\",\"website must start with https://\"]}",
+        "Ada member"
+      ]
+    },
+    {
+      "name": "Empty display name",
+      "kind": "value",
+      "expr": "updateProfile({ displayName: \"A\" }, { displayName: \"   \" }).ok",
+      "expect": false
+    }
+  ]
+}

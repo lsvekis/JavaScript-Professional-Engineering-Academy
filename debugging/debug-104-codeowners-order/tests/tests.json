@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-104",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Payments owns payment files",
+      "kind": "output",
+      "expect": [
+        "web/payments/card.js -> @payments"
+      ]
+    }
+  ]
+}

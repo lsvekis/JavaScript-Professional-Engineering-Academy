@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-107-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Separate carts",
+      "kind": "output",
+      "expect": [
+        "bob has 0"
+      ]
+    }
+  ]
+}

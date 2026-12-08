@@ -1,0 +1,27 @@
+{
+  "id": "debug-013",
+  "slug": "everyone-gets-bronze",
+  "lesson": "lesson-013",
+  "level": 1,
+  "category": "Logic error",
+  "title": "Every customer is Bronze",
+  "problem": "A loyalty program has Gold (1000+ points), Silver (500+) and Bronze (100+). A customer with 1,250 points is shown as Bronze.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Trace the chain for 1250 points: which condition is checked first?",
+    "Use **Visualize** to watch which branch runs."
+  ],
+  "expected": "Tier: Gold",
+  "actual": "Tier: Bronze",
+  "hints": [
+    "Only the first true condition in a chain runs.",
+    "1250 >= 100 is true, so the other checks never happen.",
+    "Check the highest threshold first: Gold, then Silver, then Bronze."
+  ],
+  "rootCause": "The chain started with the broadest condition. Because else if stops at the first match, higher tiers were unreachable.",
+  "prevention": [
+    "Order threshold checks from most to least specific.",
+    "Test values at each boundary.",
+    "Read the chain aloud: could any branch be unreachable?"
+  ]
+}

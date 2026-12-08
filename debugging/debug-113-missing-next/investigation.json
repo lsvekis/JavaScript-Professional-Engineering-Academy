@@ -1,0 +1,28 @@
+{
+  "id": "debug-113",
+  "slug": "missing-next",
+  "lesson": "lesson-113",
+  "level": 5,
+  "category": "Middleware",
+  "title": "Requests never reach the handler",
+  "env": "worker",
+  "problem": "After adding a logging middleware, every request ends with no response.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check which steps ran.",
+    "Read the logging middleware."
+  ],
+  "expected": "log GET /products\n200 [\"lamp\"]",
+  "actual": "log GET /products\n0 (no response: res.end() was never called)",
+  "hints": [
+    "Does the logger let the request continue?",
+    "Middleware must either respond or call next().",
+    "Add next() at the end of the logger."
+  ],
+  "rootCause": "The logging middleware neither answered the request nor called next(), so the chain stopped and the client waited until it timed out.",
+  "prevention": [
+    "Every middleware must respond or call next().",
+    "Test each middleware in a small chain.",
+    "Use request timeouts to surface hung requests."
+  ]
+}

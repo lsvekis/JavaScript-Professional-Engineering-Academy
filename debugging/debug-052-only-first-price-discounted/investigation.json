@@ -1,0 +1,29 @@
+{
+  "id": "debug-052",
+  "slug": "only-first-price-discounted",
+  "lesson": "lesson-052",
+  "level": 3,
+  "category": "Selection",
+  "title": "The sale discount crashes the page",
+  "env": "dom",
+  "html": "<span class=\"price\">10.00</span>\n<span class=\"price\">20.00</span>\n<span class=\"price\">40.00</span>\n",
+  "problem": "The sale script should take 10% off every price, but it stops with a TypeError and no price changes.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error message.",
+    "Log what `prices` holds."
+  ],
+  "expected": "9.00, 18.00, 36.00",
+  "actual": "TypeError: prices.forEach is not a function",
+  "hints": [
+    "What does querySelector return: one element or a list?",
+    "An element has no forEach method.",
+    "Use querySelectorAll to get every price."
+  ],
+  "rootCause": "querySelector returns only the first matching element, which has no forEach method; the code needed querySelectorAll.",
+  "prevention": [
+    "Name variables for what they hold: price (one) or prices (many).",
+    "Use querySelectorAll whenever you mean every match.",
+    "Log the selection before looping over it."
+  ]
+}

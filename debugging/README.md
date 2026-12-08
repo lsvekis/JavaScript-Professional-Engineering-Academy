@@ -100,3 +100,53 @@
 - [debug-098: The importer finds no rows](debug-098-missing-await-text/) · File API
 - [debug-099: The product stays "not found" forever](debug-099-cached-error-response/) · Offline
 - [debug-100: Each reopen counts clicks twice](debug-100-listener-leak-on-reopen/) · Browser apps
+- [debug-101: The settings file will not load](debug-101-settings-trailing-comma/) · Editor tooling
+- [debug-102: The log shows the wrong cart](debug-102-logged-reference-later-changed/) · DevTools
+- [debug-103: The secret file is still tracked](debug-103-gitignore-after-commit/) · Git
+- [debug-104: Payments changes skip the payments team](debug-104-codeowners-order/) · GitHub
+- [debug-105: The build runs even when tests fail](debug-105-script-and-chain/) · npm
+- [debug-106: The greeting uses the wrong name](debug-106-argv-offset/) · Node runtime
+- [debug-107: The log message repeats more each time](debug-107-emitter-leak/) · Node runtime
+- [debug-108: The report cannot be saved](debug-108-mkdir-missing/) · File system
+- [debug-109: The server picks a strange port](debug-109-port-string/) · Configuration
+- [debug-110: The --json output cannot be parsed](debug-110-json-noise/) · CLI
+- [debug-111: The server logs an error after a 404](debug-111-missing-return/) · HTTP server
+- [debug-112: Page 1 skips the first products](debug-112-page-off-by-one/) · API design
+- [debug-113: Requests never reach the handler](debug-113-missing-next/) · Middleware
+- [debug-114: The order list makes too many queries](debug-114-n-plus-one/) · Databases
+- [debug-115: Anyone can open the admin page](debug-115-role-from-client/) · Authentication
+- [debug-116: Tests pass alone but fail together](debug-116-shared-state-tests/) · Unit testing
+- [debug-117: Test results depend on order](debug-117-test-order/) · Integration testing
+- [debug-118: The failure message is back to front](debug-118-assertion-swap/) · Testing
+- [debug-119: The test sends a real request](debug-119-real-dependency/) · Mocking
+- [debug-120: The pipeline deploys after failing tests](debug-120-pipeline-continues/) · CI
+- [debug-121: Comments show &amp;lt; instead of <](debug-121-escape-order/) · Security
+- [debug-122: A profile link runs script](debug-122-href-javascript/) · Security
+- [debug-123: A read-only key can delete orders](debug-123-scope-wildcard/) · Security
+- [debug-124: The measurement includes the wrong work](debug-124-timer-outside/) · Performance
+- [debug-125: Closed widgets keep updating](debug-125-interval-leak/) · Performance
+- [debug-126: A must-have is missing from the plan](debug-126-priority-typo/) · Planning
+- [debug-127: And steps are treated as Given](debug-127-and-step/) · Planning
+- [debug-128: Users book past the limit](debug-128-client-only-rule/) · Architecture
+- [debug-129: Bookings cannot find their member](debug-129-string-ids/) · Data modeling
+- [debug-130: The schedule starts tasks too early](debug-130-dependency-order/) · Planning
+- [debug-131: A listener is skipped after another unsubscribes](debug-131-skipped-listener/) · Patterns
+- [debug-132: Every cart shares the same items](debug-132-shared-instance/) · Patterns
+- [debug-133: Points vanish when a transfer fails](debug-133-half-saved/) · Patterns
+- [debug-134: The test clock is ignored](debug-134-default-ignored/) · Patterns
+- [debug-135: A bad request is retried three times](debug-135-retry-everything/) · Resilience
+- [debug-136: The suggested method does not exist](debug-136-invented-method/) · AI-assisted development
+- [debug-137: The examples section is always empty](debug-137-empty-examples/) · AI-assisted development
+- [debug-138: The generated total is too small](debug-138-skipped-first/) · AI-assisted development
+- [debug-139: The refactored report reorders the list](debug-139-mutating-refactor/) · AI-assisted development
+- [debug-140: Every AI label comes back undefined](debug-140-missing-bearer/) · AI integration
+- [debug-141: Focus is lost when the dialog closes](debug-141-focus-lost/) · Accessibility
+- [debug-142: Tablets get no layout](debug-142-breakpoint-gap/) · Responsive design
+- [debug-143: Users keep the old version after a release](debug-143-stale-cache/) · Build tools
+- [debug-144: Users flip between old and new checkout](debug-144-flag-flapping/) · Deployment
+- [debug-145: The p95 latency is impossibly low](debug-145-percentile-unsorted/) · Monitoring
+- [debug-146: The ranking puts the weakest idea first](debug-146-score-strings/) · Portfolio
+- [debug-147: The counter shows the old number](debug-147-stale-render/) · Portfolio
+- [debug-148: A failing async test reports as passed](debug-148-async-test-passes/) · Testing
+- [debug-149: The secrets file is still published](debug-149-gitignore-path/) · Publishing
+- [debug-150: One roadmap idea scores Infinity](debug-150-rice-zero-effort/) · Planning

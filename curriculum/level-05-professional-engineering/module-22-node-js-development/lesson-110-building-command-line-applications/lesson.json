@@ -1,0 +1,339 @@
+{
+  "number": 110,
+  "openingQuestion": "A good command-line tool feels obvious: --help explains it, mistakes give clear messages, and it can be used in scripts. What makes a CLI professional?",
+  "objective": "Build command-line applications with subcommands, options, help text, input validation, readable output, standard streams and meaningful exit codes.",
+  "prerequisites": [
+    "lesson-109"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "nodejs",
+    "cli"
+  ],
+  "starter": {
+    "code": "const process = academy.process({ script: \"tasks.js\", args: [\"add\", \"Write report\"] });\nconst [command, ...rest] = process.argv.slice(2);\nconst tasks = [\"Buy milk\"];\nif (command === \"add\") { tasks.push(rest.join(\" \")); console.log(\"Added:\", rest.join(\" \")); }\nelse if (command === \"list\") tasks.forEach((t, i) => console.log(i + 1 + \".\", t));\nelse { console.error(\"Unknown command: \" + command); process.exitCode = 1; }\nconsole.log(tasks.length, \"tasks\");\n",
+    "note": "The code runner is a browser, so these lessons use `academy`, a small stand-in for Node.js: `academy.fs(files)` works like `node:fs/promises` over files kept in memory, `academy.path` like `node:path`, and `academy.process(options)` gives a `process` object with argv, env and stdout. The same code runs in real Node.js after you swap the stand-ins for the real modules, as each example shows in a comment."
+  },
+  "beginner": [
+    "A **CLI** (command-line interface) is a program you run in a terminal, such as `git` or `npm`. Many are written in Node.",
+    "Most CLIs have **subcommands** (`tasks add`, `tasks list`), **positional arguments** (`\"Write report\"`) and **options** (`--done`, `--format=json`).",
+    "Always provide `--help`: what the tool does, its commands, its options and an example. Print it when the user makes a mistake too.",
+    "Print results to **stdout** and errors to **stderr**, and set a non-zero exit code on failure, so other scripts can use your tool."
+  ],
+  "professional": [
+    "Make output useful for humans by default and for programs on request (`--json`), and keep the JSON shape stable once people depend on it.",
+    "Add `\"bin\": { \"tasks\": \"./bin/tasks.js\" }` to package.json and a `#!/usr/bin/env node` first line so `npm link` or a global install creates the `tasks` command.",
+    "Node's built-in `util.parseArgs` handles options with types, short flags and defaults; reach for a library such as commander only when you need more.",
+    "Keep logic in plain functions that take arguments and return results, and keep the CLI layer thin. Then the logic is easy to test without a terminal."
+  ],
+  "definitions": [
+    {
+      "term": "CLI",
+      "definition": "A program used through typed commands in a terminal."
+    },
+    {
+      "term": "Subcommand",
+      "definition": "A named action within a CLI, such as add in tasks add."
+    },
+    {
+      "term": "Option (flag)",
+      "definition": "A named setting such as --json or --limit=5."
+    },
+    {
+      "term": "stdout / stderr",
+      "definition": "Standard output for results and standard error for messages and errors."
+    },
+    {
+      "term": "Shebang",
+      "definition": "A first line like #!/usr/bin/env node that tells the system which program runs the file."
+    }
+  ],
+  "visual": {
+    "object": "object-084",
+    "title": "Node runtime explorer",
+    "caption": "Follow a command from argv through parsing and dispatch to output and an exit code."
+  },
+  "prediction": {
+    "code": "const p = academy.process({ args: [\"--limit\", \"5\"] });\nconst args = p.argv.slice(2);\nconsole.log(args.indexOf(\"--limit\"), args[args.indexOf(\"--limit\") + 1] * 2);\n",
+    "question": "What is printed?",
+    "options": [
+      "0 10",
+      "2 10",
+      "0 55",
+      "1 10"
+    ],
+    "answer": 0,
+    "explanation": "After slice(2), --limit is at index 0; \"5\" * 2 converts to the number 10."
+  },
+  "debugging": "debug-110",
+  "scenario": {
+    "title": "A CLI in a build pipeline",
+    "text": "A team's `check-links` CLI prints broken links to stderr and exits with 1 when any are found. Their CI runs it after each build, so a broken link fails the pipeline before the site deploys.",
+    "code": "const broken = [\"/old-page\"];\nconsole.log(broken.length ? \"exit 1: \" + broken.length + \" broken link\" : \"exit 0\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-110-1",
+      "typeLabel": "Concept",
+      "question": "Where should error messages go?",
+      "options": [
+        "stdout",
+        "stderr",
+        "A file only",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That mixes them with results.",
+        "Correct.",
+        "Optional extra.",
+        "Users need them."
+      ]
+    },
+    {
+      "id": "q-110-2",
+      "typeLabel": "Concept",
+      "question": "What does the bin field in package.json do?",
+      "options": [
+        "Lists binary files",
+        "Maps a command name to a script so it can be run directly",
+        "Builds the project",
+        "Stores binary data"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-110-3",
+      "typeLabel": "Concept",
+      "question": "Why offer a --json option?",
+      "options": [
+        "It is faster",
+        "So other programs can parse the output reliably",
+        "JSON is prettier",
+        "It is required"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-110-4",
+      "typeLabel": "Identify the bug",
+      "question": "A CLI prints `Unknown command` but CI still passes. Why?",
+      "options": [
+        "CI is broken",
+        "The exit code is still 0",
+        "stderr is ignored",
+        "The command ran"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-110-5",
+      "typeLabel": "Concept",
+      "question": "What is #!/usr/bin/env node for?",
+      "options": [
+        "A comment",
+        "It tells the system to run the file with node",
+        "It imports node",
+        "It sets strict mode"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It looks like one but is not.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-110-6",
+      "typeLabel": "Compare two solutions",
+      "question": "CLI logic inside one big main() or in functions that return results with a thin CLI layer?",
+      "options": [
+        "One main()",
+        "Functions plus a thin CLI layer",
+        "No difference",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to test.",
+        "Correct: testable without a terminal.",
+        "There is.",
+        "The second."
+      ]
+    }
+  ],
+  "summary": [
+    "CLIs have subcommands, arguments and options.",
+    "Provide --help and clear error messages.",
+    "Results to stdout, errors to stderr, non-zero exit on failure.",
+    "Keep logic in testable functions."
+  ],
+  "relatedProject": "project-41",
+  "next": "lesson-111",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Node.js command-line applications",
+      "prompt": "Context: I am learning Node.js command-line applications in JavaScript.\nTask: Explain how a CLI processes a command using a restaurant order (dish, options, special requests) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Node.js command-line applications drill",
+      "prompt": "Context: I have practised Node.js command-line applications.\nTask: Give me five command lines and ask what process.argv.slice(2) contains for each.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Node.js command-line applications bug",
+      "prompt": "Context: My CLI prints an error but my CI pipeline still passes.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Node.js command-line applications practice",
+      "prompt": "Context: I finished the Node.js command-line applications exercises.\nTask: Give me three small CLI tools to build with fictional data and exact expected output.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Node.js command-line applications review",
+      "prompt": "Context: Here is my code that uses Node.js command-line applications.\nTask: Review my CLI for unclear help, mixed stdout and stderr, and wrong exit codes.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-110",
+  "title": "Building command-line applications",
+  "slug": "lesson-110-building-command-line-applications",
+  "module": "M22",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Helpful --help output",
+      "explanation": "Generate help from a description of the commands so it never gets out of date.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "tasks - Manage a simple task list.\n\nCommands:\n  add   Add a task: tasks add <text>\n  list  List tasks (--done to include finished)\n  done  Mark a task finished: tasks done <number>\n\nExample: tasks add \"Buy milk\""
+      ],
+      "mistakes": [
+        "Writing help text by hand and forgetting to update it when commands change."
+      ],
+      "challenge": "Add an options section to the help.",
+      "concepts": [
+        "help text",
+        "padEnd"
+      ],
+      "difficulty": "beginner",
+      "feature": "CLI",
+      "appType": "task manager",
+      "id": "ex-110-01",
+      "files": {
+        "js": "examples/ex-110-01-help-text.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Dispatching subcommands",
+      "explanation": "A table of command handlers replaces a long if/else chain.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1. [ ] Buy milk",
+        "Added task 3",
+        "1. [ ] Buy milk\n2. [x] Pay rent\n3. [ ] Call Sam",
+        "{code: 1, err: [\"Unknown command \\\"remove\\\". Try: list, add, count\"]}"
+      ],
+      "mistakes": [
+        "Exiting with 0 after an unknown command, so scripts think it worked."
+      ],
+      "challenge": "Add a done <number> command that validates the number.",
+      "concepts": [
+        "dispatch table",
+        "exit codes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "CLI",
+      "appType": "task manager",
+      "id": "ex-110-02",
+      "files": {
+        "js": "examples/ex-110-02-dispatch.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Readable tables and JSON",
+      "explanation": "Human-friendly aligned columns by default, machine-friendly JSON with --json.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "index.html    12.4 KB\napp.js       148.3 KB\nlogo.svg       3.0 KB",
+        "[{\"file\":\"index.html\",\"kb\":12.4},{\"file\":\"app.js\",\"kb\":148.25},{\"file\":\"logo.svg\",\"kb\":3}]"
+      ],
+      "mistakes": [
+        "Mixing progress messages into JSON output, which breaks anything parsing it."
+      ],
+      "challenge": "Add a total row in human mode only.",
+      "concepts": [
+        "formatting",
+        "--json"
+      ],
+      "difficulty": "intermediate",
+      "feature": "CLI",
+      "appType": "reporting",
+      "id": "ex-110-03",
+      "files": {
+        "js": "examples/ex-110-03-table-output.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A complete small CLI",
+      "explanation": "Parse options, validate input, write results to stdout and errors to stderr, and set the exit code.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "the 3",
+        "dog 2",
+        "exit 0",
+        "error: cannot read nope.txt (ENOENT)",
+        "exit 1",
+        "error: --top must be a positive whole number",
+        "exit 2"
+      ],
+      "mistakes": [
+        "Throwing an uncaught error with a stack trace for ordinary user mistakes."
+      ],
+      "challenge": "Read from stdin when no file is given (in real Node).",
+      "concepts": [
+        "CLI design",
+        "stderr",
+        "exit codes"
+      ],
+      "difficulty": "advanced",
+      "feature": "CLI",
+      "appType": "text tools",
+      "id": "ex-110-04",
+      "files": {
+        "js": "examples/ex-110-04-full-cli.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-110-a",
+    "exercise-110-b",
+    "exercise-110-c"
+  ]
+}

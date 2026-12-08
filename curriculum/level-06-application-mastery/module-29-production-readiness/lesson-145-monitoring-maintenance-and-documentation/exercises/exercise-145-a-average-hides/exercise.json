@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The average that hides the outage",
+  "objective": "See why percentiles matter.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "mean: 100 ms",
+      "mean: 590 ms",
+      "mean: 5000 ms",
+      "mean: 509 ms"
+    ],
+    "answer": 1,
+    "explanation": "5900 / 10 = 590: no real request took 590 ms; nine took 100 and one took 5 seconds."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Also print `p90: <value> ms` and `max: <value> ms` using the sorted list (p90 is the 9th of 10 sorted values).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "ten response times",
+  "expectedOutput": "mean: 590 ms\np90: 100 ms\nmax: 5000 ms",
+  "hints": [
+    "Sort a copy numerically.",
+    "The 9th value is index 8.",
+    "Math.max(...ms) for the maximum."
+  ],
+  "id": "exercise-145-a",
+  "dir": "exercises/exercise-145-a-average-hides"
+}

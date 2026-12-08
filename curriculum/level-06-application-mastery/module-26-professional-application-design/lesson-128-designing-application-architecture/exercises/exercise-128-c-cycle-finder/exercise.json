@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "Find dependency cycles",
+  "objective": "Detect circular imports, which make modules hard to change and test.",
+  "instructions": [
+    "Write `findCycle(graph)` with depth-first search and a stack of the current path.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a graph with a cycle",
+  "expectedOutput": "orders -> billing -> customers -> orders\nnull",
+  "hints": [
+    "Keep `path` (current chain) and `done` (fully explored) sets.",
+    "If you reach a module already in path, slice the path from its first position.",
+    "Return the cycle joined with \" -> \" plus the repeated module."
+  ],
+  "id": "exercise-128-c",
+  "dir": "exercises/exercise-128-c-cycle-finder"
+}

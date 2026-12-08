@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-144",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Stable per user",
+      "kind": "output",
+      "expect": [
+        "user-7: same answer every time"
+      ]
+    }
+  ]
+}

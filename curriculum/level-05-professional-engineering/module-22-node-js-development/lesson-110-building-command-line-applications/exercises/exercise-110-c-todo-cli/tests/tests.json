@@ -1,0 +1,34 @@
+{
+  "exercise": "exercise-110-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Runs the commands",
+      "kind": "output",
+      "expect": [
+        "0 Added 3: Call Sam",
+        "0 Done: Buy milk",
+        "0 1. [x] Buy milk | 2. [ ] Pay rent | 3. [ ] Call Sam",
+        "1 No task 9"
+      ]
+    },
+    {
+      "name": "Missing file is an empty list",
+      "kind": "value",
+      "expr": "runCli([\"list\"], academy.fs({})).then((r) => r.out[0])",
+      "expect": "No tasks"
+    },
+    {
+      "name": "Unknown command",
+      "kind": "value",
+      "expr": "runCli([\"zap\"], academy.fs({})).then((r) => r.code + \" \" + r.out[0])",
+      "expect": "1 Usage: tasks add|list|done"
+    },
+    {
+      "name": "Saves to disk",
+      "kind": "value",
+      "expr": "(async () => { const f = academy.fs({}); await runCli([\"add\", \"x\"], f); return f.readFile(\"tasks.json\", \"utf8\"); })()",
+      "expect": "[{\"text\":\"x\",\"done\":false}]"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The div that pretends to be a button",
+  "objective": "See why a div is not a button, and fix it.",
+  "env": "dom",
+  "html": "<main id=\"app\"></main>\n",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "focusable: true | role: button",
+      "focusable: false | role: div",
+      "focusable: true | role: div",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "A div has tabIndex -1 and no button role, so keyboard and screen-reader users cannot use it."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Create a real `<button>` instead of a div (same id, class, text and click handler).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one control",
+  "expectedOutput": "focusable: true | role: button",
+  "hints": [
+    "Which element is focusable and announced as a button by default?",
+    "Only the createElement argument needs to change.",
+    "document.createElement(\"button\")"
+  ],
+  "id": "exercise-141-a",
+  "dir": "exercises/exercise-141-a-div-button"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-001",
+  "slug": "welcome-banner-missing",
+  "lesson": "lesson-001",
+  "level": 1,
+  "category": "Syntax error",
+  "title": "The welcome banner never appears",
+  "problem": "The store's start-up script should print a welcome banner and today's special. When it runs, the console shows only a red error and neither line appears, not even the second line, which looks correct.",
+  "reproduce": [
+    "Press **Run Code** without changing anything.",
+    "Read the error name, message and line number.",
+    "Notice that no lines were printed at all."
+  ],
+  "expected": "Two lines: Welcome to the JavaScript store, then Today's special: 3 for 2.",
+  "actual": "SyntaxError on line 1 and no output at all.",
+  "hints": [
+    "When a SyntaxError appears, nothing in the program runs, not even the lines without mistakes. So look for a grammar problem, not a wrong value.",
+    "Look at where each piece of text starts and ends on line 1. Do the quote marks come in pairs?",
+    "Line 1 opens a string with `\"` but never closes it. Add the closing quote before the `)`."
+  ],
+  "rootCause": "A string literal must start and end with the same quote character. Line 1 opens a double-quoted string and never closes it, so the parser reaches the end of the line still inside the text and reports `Unterminated string constant`. JavaScript parses the whole script before running any of it, which is why the correct second line did not run either.",
+  "prevention": [
+    "Type the closing quote and bracket as soon as you type the opening ones.",
+    "Fix the first reported syntax error, then run again: one missing character can cause several messages.",
+    "Watch the editor colours: if the rest of a line is coloured like text, a quote is probably missing."
+  ]
+}

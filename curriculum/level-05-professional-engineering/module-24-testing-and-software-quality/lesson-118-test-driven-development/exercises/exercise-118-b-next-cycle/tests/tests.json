@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-118-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "All green",
+      "kind": "output",
+      "expect": [
+        "\u2713 one cat",
+        "\u2713 two cats",
+        "\u2713 zero cats",
+        "\u2713 three cities",
+        "\u2713 two days",
+        "\u2713 irregular",
+        "6 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Extra case",
+      "kind": "value",
+      "expr": "plural(1, \"city\")",
+      "expect": "1 city"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "debug-141",
+  "slug": "focus-lost",
+  "lesson": "lesson-141",
+  "level": 6,
+  "category": "Accessibility",
+  "title": "Focus is lost when the dialog closes",
+  "env": "dom",
+  "html": "<button id=\"open\">Edit booking</button>\n<div id=\"dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlg-title\" hidden>\n  <h2 id=\"dlg-title\">Edit booking</h2>\n  <button id=\"close\">Close</button>\n</div>\n",
+  "problem": "After the dialog closes, keyboard users have to tab from the top of the page again. Focus should return to the Edit booking button.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check document.activeElement after closing.",
+    "Find where close() leaves focus."
+  ],
+  "expected": "focus in dialog: close\nfocus after close: open",
+  "actual": "focus after close: (body)",
+  "hints": [
+    "Where is focus after the focused element is hidden?",
+    "Hiding the focused button drops focus to the body.",
+    "Remember document.activeElement when opening and focus it again when closing."
+  ],
+  "rootCause": "close() hid the dialog containing the focused button without moving focus anywhere, so focus fell back to the document body.",
+  "prevention": [
+    "Store the opener when a dialog opens and restore focus on close.",
+    "Use the native <dialog> element where possible.",
+    "Test components with the keyboard only."
+  ]
+}

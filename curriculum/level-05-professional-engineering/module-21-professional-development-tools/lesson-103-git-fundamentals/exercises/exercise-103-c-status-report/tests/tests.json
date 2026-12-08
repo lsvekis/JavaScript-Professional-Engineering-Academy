@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-103-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the status",
+      "kind": "output",
+      "expect": [
+        "modified:   a.js",
+        "staged:     b.js",
+        "deleted:    c.js",
+        "new file:   d.js",
+        "untracked:  e.js"
+      ]
+    },
+    {
+      "name": "Staged and modified",
+      "kind": "value",
+      "expr": "status({ x: \"1\" }, { x: \"2\" }, { x: \"3\" })",
+      "expect": [
+        "staged:     x",
+        "modified:   x"
+      ]
+    },
+    {
+      "name": "Clean tree",
+      "kind": "value",
+      "expr": "status({ x: \"1\" }, { x: \"1\" }, { x: \"1\" })",
+      "expect": []
+    }
+  ]
+}

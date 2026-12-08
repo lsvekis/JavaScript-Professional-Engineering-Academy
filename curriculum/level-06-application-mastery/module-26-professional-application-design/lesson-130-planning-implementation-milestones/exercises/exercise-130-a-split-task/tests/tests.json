@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-130-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Small tasks, same total",
+      "kind": "output",
+      "expect": [
+        "all tasks are small",
+        "total days: 11"
+      ]
+    },
+    {
+      "name": "At least 6 tasks",
+      "kind": "value",
+      "expr": "tasks.length >= 6",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-044",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints shipping 0",
+      "kind": "output",
+      "expect": [
+        "Ebook shipping: 0"
+      ]
+    },
+    {
+      "name": "Missing shipping still defaults",
+      "kind": "value",
+      "expr": "shippingFor({})",
+      "expect": 4.99
+    }
+  ]
+}

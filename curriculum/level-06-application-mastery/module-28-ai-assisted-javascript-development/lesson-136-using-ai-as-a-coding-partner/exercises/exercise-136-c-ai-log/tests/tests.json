@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-136-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports usage",
+      "kind": "output",
+      "expect": [
+        "{total: 3, accepted: 2, acceptedUntested: 1, acceptanceRate: \"67%\"}",
+        "task is required"
+      ]
+    },
+    {
+      "name": "Empty log",
+      "kind": "value",
+      "expr": "createAiLog().report().acceptanceRate",
+      "expect": "0%"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-114-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "API behaves",
+      "kind": "output",
+      "expect": [
+        "POST /contacts 201 {\"id\":1,\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\"}",
+        "POST /contacts 201 {\"id\":2,\"name\":\"Alan Turing\",\"email\":\"alan@example.com\"}",
+        "POST /contacts 409 {\"error\":\"Email already exists\"}",
+        "POST /contacts 400 {\"error\":\"name and a valid email are required\"}",
+        "GET /contacts?q=ADA 200 [{\"id\":1,\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\"}]",
+        "GET /contacts/5 404 {\"error\":\"Not found\"}"
+      ]
+    },
+    {
+      "name": "List all",
+      "kind": "value",
+      "expr": "(async () => { const s = await createApi(academy.db()); await s.request(\"POST\", \"/contacts\", { body: { name: \"Zed\", email: \"z@x\" } }); await s.request(\"POST\", \"/contacts\", { body: { name: \"Bo\", email: \"b@x\" } }); return (await s.request(\"GET\", \"/contacts\")).json().map((c) => c.name).join(); })()",
+      "expect": "Bo,Zed"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-042",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Snapshot keeps old tags",
+      "kind": "output",
+      "expect": [
+        "Snapshot tags: draft"
+      ]
+    },
+    {
+      "name": "Separate arrays",
+      "kind": "value",
+      "expr": "snapshot.tags !== draft.tags",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Check a palette",
+  "objective": "Write a contrast checker and apply WCAG thresholds.",
+  "instructions": [
+    "Write `ratio` and `grade`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four pairs",
+  "expectedOutput": "#595959 #ffffff normal AAA\n#767676 #ffffff normal AA\n#949494 #ffffff large AA\n#ffffff #2da44e normal fail",
+  "hints": [
+    "Convert each channel: c / 255, then c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4.",
+    "L = 0.2126 R + 0.7152 G + 0.0722 B; ratio = (lighter + 0.05) / (darker + 0.05).",
+    "For large text the thresholds are 4.5 (AAA) and 3 (AA)."
+  ],
+  "id": "exercise-141-b",
+  "dir": "exercises/exercise-141-b-contrast-check"
+}

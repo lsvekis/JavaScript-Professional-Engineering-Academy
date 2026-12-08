@@ -1,0 +1,29 @@
+{
+  "id": "debug-075",
+  "slug": "hidden-global-dependency",
+  "lesson": "lesson-075",
+  "level": 3,
+  "category": "Dependencies",
+  "title": "The second widget shows the first widget's data",
+  "env": "dom",
+  "html": "<div id=\"w1\"></div>\n<div id=\"w2\"></div>\n",
+  "problem": "Two favourite-list widgets should each save their own data. Adding to the second widget changes what the first one shows.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at the storage keys that are written.",
+    "Ask which key each widget uses."
+  ],
+  "expected": "w1: Tea | w2: Mug",
+  "actual": "w1: Tea, Mug | w2: Tea, Mug",
+  "hints": [
+    "Which storage key does each widget use?",
+    "Both widgets hard-code the same global key.",
+    "Pass the storage and a key into each widget."
+  ],
+  "rootCause": "The widget hid a dependency on a global storage key, so every instance read and wrote the same data.",
+  "prevention": [
+    "Pass storage and keys into components and modules.",
+    "Avoid hidden globals inside reusable code.",
+    "Test two instances side by side."
+  ]
+}

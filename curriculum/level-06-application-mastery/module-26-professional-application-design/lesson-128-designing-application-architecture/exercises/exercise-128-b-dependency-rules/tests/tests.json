@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-128-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds violations",
+      "kind": "output",
+      "expect": [
+        "CartPage (ui) may not import cartRepo (data)",
+        "Cart (domain) may not import checkout (application)"
+      ]
+    },
+    {
+      "name": "Clean design",
+      "kind": "value",
+      "expr": "violations({ a: { layer: \"ui\", imports: [\"b\"] }, b: { layer: \"application\", imports: [] } }, { ui: [\"application\"], application: [] }).length",
+      "expect": 0
+    }
+  ]
+}

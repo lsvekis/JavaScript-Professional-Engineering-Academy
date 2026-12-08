@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-148-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Test passes",
+      "kind": "output",
+      "expect": [
+        "\u2713 slugify works"
+      ]
+    },
+    {
+      "name": "Has an assertion",
+      "kind": "check",
+      "code": "return /throw new Error/.test(__jspa.source) && /hello-world/.test(__jspa.source);"
+    }
+  ]
+}

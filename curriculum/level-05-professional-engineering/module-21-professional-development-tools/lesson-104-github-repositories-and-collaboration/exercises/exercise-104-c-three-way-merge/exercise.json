@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A three-way merge",
+  "objective": "Merge two versions of a config file with a common ancestor.",
+  "instructions": [
+    "Write `merge(base, ours, theirs)`.",
+    "Visit keys in the order they first appear in base, then ours, then theirs.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three versions",
+  "expectedOutput": "{result: {theme: \"dark\", pageSize: 50, lang: \"en\", beta: true}, conflicts: [\"lang\"]}",
+  "hints": [
+    "const keys = [...new Set([...Object.keys(base), ...Object.keys(ours), ...Object.keys(theirs)])];",
+    "if (o === t) take o; else if (o === b) take t; else if (t === b) take o; else conflict.",
+    "Missing keys are undefined, so the same rules handle added keys."
+  ],
+  "id": "exercise-104-c",
+  "dir": "exercises/exercise-104-c-three-way-merge"
+}

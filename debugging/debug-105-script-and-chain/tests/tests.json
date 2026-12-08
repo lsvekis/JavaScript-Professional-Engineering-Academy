@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-105",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Stops after failing tests",
+      "kind": "output",
+      "expect": [
+        "ran: test",
+        "stopped: test failed"
+      ]
+    }
+  ]
+}

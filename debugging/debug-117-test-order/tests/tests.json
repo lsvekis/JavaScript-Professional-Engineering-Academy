@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-117",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Order-independent tests",
+      "kind": "output",
+      "expect": [
+        "\u2713 creates a product",
+        "\u2713 lists one product",
+        "2 passed, 0 failed"
+      ]
+    }
+  ]
+}

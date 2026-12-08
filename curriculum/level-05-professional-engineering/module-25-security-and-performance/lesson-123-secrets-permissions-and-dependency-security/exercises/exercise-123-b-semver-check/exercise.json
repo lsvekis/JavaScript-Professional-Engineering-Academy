@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Is the installed version vulnerable?",
+  "objective": "Compare semantic versions against an advisory's vulnerable range.",
+  "instructions": [
+    "Write `compare` and `isVulnerable`.",
+    "Compare numbers, not strings (\"4.10.0\" > \"4.9.0\").",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five versions",
+  "expectedOutput": "3.10.1 false\n4.0.0 true\n4.17.20 true\n4.17.21 false\n4.18.0 false",
+  "hints": [
+    "Split on \".\" and map to Number.",
+    "Loop over the three parts and return the first non-zero difference.",
+    "compare(installed, introduced) >= 0 && compare(installed, fixed) < 0"
+  ],
+  "id": "exercise-123-b",
+  "dir": "exercises/exercise-123-b-semver-check"
+}

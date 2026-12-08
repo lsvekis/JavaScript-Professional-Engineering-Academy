@@ -1,0 +1,338 @@
+{
+  "number": 127,
+  "openingQuestion": "\"Done\" means different things to a client, a developer and a tester. How do you agree in advance exactly when a feature is finished?",
+  "objective": "Write user stories with clear value, split them into small slices, and express acceptance criteria as Given/When/Then scenarios that become automated tests.",
+  "prerequisites": [
+    "lesson-126"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "application-design",
+    "acceptance-criteria"
+  ],
+  "starter": {
+    "code": "const story = { as: \"member\", want: \"to join a waiting list for a full class\", soThat: \"I get a place if someone cancels\" };\nconsole.log(`As a ${story.as}, I want ${story.want}, so that ${story.soThat}.`);\nconst criteria = [\n  \"Given a full class, when I tap Join waiting list, then I see my position\",\n  \"Given I am first on the list, when a member cancels, then I am booked and emailed\"\n];\ncriteria.forEach((c, i) => console.log(i + 1 + \".\", c));\n",
+    "note": "Planning lessons still run code: requirements, stories, architecture rules and schedules are written as data so you can check them automatically, the way professional teams lint their designs and plans."
+  },
+  "beginner": [
+    "A **user story** describes a feature from the user's point of view: *As a* (who), *I want* (what), *so that* (why). The why keeps the team focused on value.",
+    "**Acceptance criteria** are the conditions that must be true for the story to be accepted. They are agreed before work starts.",
+    "**Given / When / Then** is a clear format: *Given* a starting situation, *When* something happens, *Then* this is the result. Each scenario can become a test.",
+    "Include the unhappy paths: what happens with invalid input, no permission or no network."
+  ],
+  "professional": [
+    "Check stories with **INVEST**: Independent, Negotiable, Valuable, Estimable, Small, Testable. A story that fails one of these usually needs splitting or rewriting.",
+    "Split large stories by workflow step, business rule, data variation or happy/unhappy path, not by technical layer (\"build the database\" is not a story).",
+    "Write scenarios with concrete examples (names, dates, amounts). Examples expose disagreements that abstract rules hide.",
+    "Keep a team-wide **Definition of Done** (code reviewed, tests passing, accessible, documented, deployed to staging) separate from each story's acceptance criteria."
+  ],
+  "definitions": [
+    {
+      "term": "User story",
+      "definition": "A short description of a feature as a user's need: As a ..., I want ..., so that ...."
+    },
+    {
+      "term": "Acceptance criteria",
+      "definition": "Agreed conditions that a story must meet to be accepted."
+    },
+    {
+      "term": "Given/When/Then",
+      "definition": "A scenario format: starting context, action, expected outcome."
+    },
+    {
+      "term": "INVEST",
+      "definition": "A checklist for good stories: Independent, Negotiable, Valuable, Estimable, Small, Testable."
+    },
+    {
+      "term": "Definition of Done",
+      "definition": "The team's shared checklist that every finished story must satisfy."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "Follow a story's scenarios to the components and tests that implement them."
+  },
+  "prediction": {
+    "code": "const scenario = \"Given a full class\\nWhen I join\\nThen I am number 1\\nAnd I get an email\";\nconst kinds = scenario.split(\"\\n\").map((l) => l.split(\" \")[0]);\nconsole.log(kinds.filter((k) => k === \"Then\" || k === \"And\").length);\n",
+    "question": "What is printed?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Then and And are the two outcome lines."
+  },
+  "debugging": "debug-127",
+  "scenario": {
+    "title": "Agreeing what done means",
+    "text": "Before building the waiting list, the studio owner, a developer and a tester spend twenty minutes writing five scenarios with real class names and times. Two disagreements surface (what happens when the class is cancelled, and whether a waiting member is charged) and are settled before any code is written.",
+    "code": "const scenarios = 5, disagreementsFound = 2;\nconsole.log(disagreementsFound + \" questions answered before coding, from \" + scenarios + \" scenarios\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-127-1",
+      "typeLabel": "Concept",
+      "question": "What does the \"so that\" part of a story capture?",
+      "options": [
+        "The user role",
+        "The value or reason",
+        "The UI design",
+        "The test"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is As a.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-127-2",
+      "typeLabel": "Concept",
+      "question": "In Given/When/Then, what does When describe?",
+      "options": [
+        "The starting state",
+        "The action or event",
+        "The expected result",
+        "The user"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Given.",
+        "Correct.",
+        "Then.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-127-3",
+      "typeLabel": "Concept",
+      "question": "Which is a good way to split a large story?",
+      "options": [
+        "Database, then API, then UI",
+        "By workflow step or business rule",
+        "By developer",
+        "By file"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Technical layers deliver no value alone.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-127-4",
+      "typeLabel": "Identify the bug",
+      "question": "A story was accepted, then users found it fails for empty carts. What was missing?",
+      "options": [
+        "Code review",
+        "An acceptance scenario for the unhappy path",
+        "More developers",
+        "A database"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the root cause.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-127-5",
+      "typeLabel": "Concept",
+      "question": "What is the Definition of Done?",
+      "options": [
+        "One story's criteria",
+        "The team's checklist every story must meet",
+        "The release date",
+        "The backlog"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is acceptance criteria.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-127-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Abstract rules (\"discounts apply correctly\") or concrete examples (\"SAVE10 on $50 gives $40\")?",
+      "options": [
+        "Abstract rules",
+        "Concrete examples",
+        "Neither",
+        "Only UI mockups"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides disagreements.",
+        "Correct.",
+        "No.",
+        "Not enough."
+      ]
+    }
+  ],
+  "summary": [
+    "Stories capture who, what and why.",
+    "Acceptance criteria define done before work starts.",
+    "Given/When/Then scenarios become tests.",
+    "Keep stories small and valuable; include unhappy paths."
+  ],
+  "relatedProject": "project-55",
+  "next": "lesson-128",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "user stories and acceptance criteria",
+      "prompt": "Context: I am learning user stories and acceptance criteria in JavaScript.\nTask: Explain user stories and Given/When/Then using ordering food at a restaurant as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "user stories and acceptance criteria drill",
+      "prompt": "Context: I have practised user stories and acceptance criteria.\nTask: Give me five user stories and ask which fail INVEST and why.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "user stories and acceptance criteria bug",
+      "prompt": "Context: My team argues about whether features are finished.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "user stories and acceptance criteria practice",
+      "prompt": "Context: I finished the user stories and acceptance criteria exercises.\nTask: Give me three features to write as stories with Given/When/Then scenarios.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "user stories and acceptance criteria review",
+      "prompt": "Context: Here is my code that uses user stories and acceptance criteria.\nTask: Review my stories and acceptance criteria for missing value, vague outcomes and missing unhappy paths.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-127",
+  "title": "Defining acceptance criteria",
+  "slug": "lesson-127-defining-acceptance-criteria",
+  "module": "M26",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Checking story format",
+      "explanation": "Parse stories and flag ones missing the who, what or why.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ who=member | what=to cancel a booking | why=someone else can take my place",
+        "! missing why: who=admin | what=a CSV export",
+        "✗ not a user story: Build the bookings table"
+      ],
+      "mistakes": [
+        "Writing technical tasks as stories, which hides the user value."
+      ],
+      "challenge": "Rewrite the admin story with a reason.",
+      "concepts": [
+        "user stories",
+        "regular expressions"
+      ],
+      "difficulty": "beginner",
+      "feature": "planning",
+      "appType": "booking system",
+      "id": "ex-127-01",
+      "files": {
+        "js": "examples/ex-127-01-story-format.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Parsing Given/When/Then",
+      "explanation": "Turn scenario text into structured steps that a test runner could execute.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Given the class \"Yoga 7am\" has 0 places left",
+        "Given I am signed in as \"Ada\"",
+        "When  I join the waiting list",
+        "Then  I see \"You are number 1 on the waiting list\""
+      ],
+      "mistakes": [
+        "Writing scenarios in terms of buttons and database rows instead of behaviour."
+      ],
+      "challenge": "Add support for But steps.",
+      "concepts": [
+        "Gherkin",
+        "BDD"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "booking system",
+      "id": "ex-127-02",
+      "files": {
+        "js": "examples/ex-127-02-gherkin.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Acceptance criteria as tests",
+      "explanation": "Each scenario becomes a test of the real logic, with concrete examples.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ Given a full class, when Ada joins, then she is number 1",
+        "✓ Given Ada is waiting, when she joins again, then her position is unchanged",
+        "✓ Given free places, when Ada joins, then she is told to book",
+        "3 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Writing acceptance criteria that nobody turns into tests, so they drift from the code."
+      ],
+      "challenge": "Add a scenario for a member who is already booked.",
+      "concepts": [
+        "acceptance tests",
+        "examples"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "booking system",
+      "id": "ex-127-03",
+      "files": {
+        "js": "examples/ex-127-03-criteria-as-tests.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking stories with INVEST",
+      "explanation": "Score stories against simple signals for size, value and testability.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "S1 ready",
+        "S2 Valuable: no why; Small: split it; Testable: no acceptance criteria",
+        "S3 Independent: depends on S9"
+      ],
+      "mistakes": [
+        "Starting a huge story that is still half-finished at the end of the sprint."
+      ],
+      "challenge": "Split S2 into three smaller stories with reasons.",
+      "concepts": [
+        "INVEST",
+        "story splitting"
+      ],
+      "difficulty": "advanced",
+      "feature": "planning",
+      "appType": "backlog",
+      "id": "ex-127-04",
+      "files": {
+        "js": "examples/ex-127-04-invest.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-127-a",
+    "exercise-127-b",
+    "exercise-127-c"
+  ]
+}

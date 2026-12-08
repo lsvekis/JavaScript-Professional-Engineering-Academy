@@ -1,0 +1,341 @@
+{
+  "number": 101,
+  "openingQuestion": "Professional developers spend most of their day in an editor. Which of its features actually catch bugs before you ever press Run?",
+  "objective": "Use a professional editor well: JSDoc for IntelliSense, formatting, linting, project-wide search and replace, workspace settings and the built-in debugger.",
+  "prerequisites": [
+    "lesson-095"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "dev-tools",
+    "editor"
+  ],
+  "starter": {
+    "code": "/**\n * Adds tax to a price.\n * @param {number} price  Price before tax.\n * @param {number} [rate=0.13]  Tax rate as a fraction.\n * @returns {number} Price including tax, rounded to cents.\n */\nfunction withTax(price, rate = 0.13) {\n  return Math.round(price * (1 + rate) * 100) / 100;\n}\nconsole.log(withTax(20));\nconsole.log(withTax(20, 0.05));\n",
+    "note": "The code runner cannot open your editor or terminal, so these examples model what the tools do with small, runnable JavaScript. Try the real tool alongside each example. In VS Code, hover over withTax to see this documentation appear."
+  },
+  "beginner": [
+    "**VS Code** (Visual Studio Code) is a free editor used by most JavaScript developers. Open a whole **folder** (your project), not single files, so the editor understands how files relate.",
+    "**IntelliSense** suggests names and shows documentation as you type. A `/** ... */` **JSDoc** comment above a function tells it the parameter types and what the function returns.",
+    "A **formatter** (such as Prettier) fixes spacing and line breaks on save, and a **linter** (such as ESLint) points out likely bugs, like `==` or unused variables, with a squiggly underline.",
+    "**Search across files** (Ctrl/⌘ + Shift + F) finds every use of a name; **rename symbol** (F2) changes a name everywhere safely."
+  ],
+  "professional": [
+    "Commit editor settings with the project in `.vscode/settings.json` (and `extensions.json` for recommended extensions) so the whole team formats and lints the same way.",
+    "Add `// @ts-check` to a JavaScript file (or `checkJs` in jsconfig.json) and the editor type-checks it using your JSDoc, catching wrong argument types without converting to TypeScript.",
+    "Use the built-in debugger instead of scattered console.log: set breakpoints, step over and into calls, watch expressions, and inspect the call stack. A `debugger;` statement pauses there when DevTools or the debugger is attached.",
+    "Learn a handful of keyboard shortcuts (command palette, go to definition, multi-cursor, quick fix). Speed comes from not leaving the keyboard, not from typing faster."
+  ],
+  "definitions": [
+    {
+      "term": "IntelliSense",
+      "definition": "Editor completions, parameter hints and documentation shown while you type."
+    },
+    {
+      "term": "JSDoc",
+      "definition": "A comment format (/** ... */ with @param and @returns tags) that documents code and gives editors type information."
+    },
+    {
+      "term": "Formatter",
+      "definition": "A tool that rewrites code layout consistently, such as Prettier."
+    },
+    {
+      "term": "Linter",
+      "definition": "A tool that analyses code for likely bugs and style problems, such as ESLint."
+    },
+    {
+      "term": "Breakpoint",
+      "definition": "A marker that pauses running code at a line so you can inspect values."
+    }
+  ],
+  "visual": {
+    "object": "object-093",
+    "title": "Regression investigation studio",
+    "caption": "Work through a bug with the same steps an editor's debugger supports: reproduce, pause, inspect, fix and re-run."
+  },
+  "prediction": {
+    "code": "/** @param {number} n */\nfunction double(n) { return n * 2; }\nconsole.log(double(\"4\"));\n",
+    "question": "What is printed?",
+    "options": [
+      "8",
+      "\"44\"",
+      "A type error at runtime",
+      "NaN"
+    ],
+    "answer": 0,
+    "explanation": "JSDoc does not change how code runs: \"4\" * 2 is 8. With // @ts-check the editor would underline the call before you run it."
+  },
+  "debugging": "debug-101",
+  "scenario": {
+    "title": "Joining a team's project",
+    "text": "On their first day, a developer clones the team repository and VS Code suggests the recommended ESLint and Prettier extensions from .vscode/extensions.json. Format on save and the shared lint rules mean their first pull request has no style comments, only feedback on the actual change.",
+    "code": "const recommended = [\"dbaeumer.vscode-eslint\", \"esbenp.prettier-vscode\"];\nconsole.log(recommended.length + \" recommended extensions\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-101-1",
+      "typeLabel": "Concept",
+      "question": "What does a linter do?",
+      "options": [
+        "Runs your tests",
+        "Reports likely bugs and rule breaks in source code",
+        "Formats spacing only",
+        "Deploys code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a test runner.",
+        "Correct.",
+        "That is a formatter.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-101-2",
+      "typeLabel": "Concept",
+      "question": "Why commit .vscode/settings.json?",
+      "options": [
+        "To share your theme",
+        "So every teammate formats and lints the same way",
+        "It is required by Git",
+        "To speed up the editor"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Themes are personal.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-101-3",
+      "typeLabel": "Predict the output",
+      "question": "Does a JSDoc @param {number} stop a string being passed at runtime?",
+      "options": [
+        "Yes",
+        "No: it only informs the editor and checkers",
+        "Only in strict mode",
+        "Only in Node"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Comments never run.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-101-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why did the rename break the reportLabel variable?",
+      "options": [
+        "Search is case-insensitive",
+        "A plain text replace matched part of a longer name",
+        "The editor crashed",
+        "Files were not saved"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the cause.",
+        "Correct: use whole-word matching or Rename Symbol.",
+        "No.",
+        "No."
+      ],
+      "code": "text.replaceAll(\"report\", \"summary\")"
+    },
+    {
+      "id": "q-101-5",
+      "typeLabel": "Concept",
+      "question": "What does a breakpoint do?",
+      "options": [
+        "Deletes a line",
+        "Pauses execution so you can inspect values",
+        "Throws an error",
+        "Comments out code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-101-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Finding a bug in a loop. Which is usually faster?",
+      "options": [
+        "Adding twenty console.log lines",
+        "A breakpoint with watch expressions",
+        "Rewriting the loop",
+        "Guessing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works but noisy.",
+        "Correct.",
+        "Risky.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Open the project folder so the editor understands your code.",
+    "JSDoc gives IntelliSense and optional type checking.",
+    "Formatters fix layout; linters catch likely bugs.",
+    "Share settings and use the debugger instead of guesswork."
+  ],
+  "relatedProject": "project-41",
+  "next": "lesson-102",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "using a professional code editor",
+      "prompt": "Context: I am learning using a professional code editor in JavaScript.\nTask: Explain linters, formatters and JSDoc using a spell checker and a style guide as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "using a professional code editor drill",
+      "prompt": "Context: I have practised using a professional code editor.\nTask: Give me five lint warnings and ask what each one prevents.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "using a professional code editor bug",
+      "prompt": "Context: My editor reformats files differently from my teammate's.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "using a professional code editor practice",
+      "prompt": "Context: I finished the using a professional code editor exercises.\nTask: Create three exercises on JSDoc, regex search and formatting rules.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "using a professional code editor review",
+      "prompt": "Context: Here is my code that uses using a professional code editor.\nTask: Review my .vscode/settings.json and suggest shared settings for a JavaScript team.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-101",
+  "title": "Working with VS Code",
+  "slug": "lesson-101-working-with-vs-code",
+  "module": "M21",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Documentation the editor can read",
+      "explanation": "JSDoc tags describe parameters and results; editors show them as hints, and a quick check can catch wrong calls.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "$24.99",
+        "€9.50",
+        "amount must be a number, got string"
+      ],
+      "mistakes": [
+        "Writing JSDoc that no longer matches the code after a change."
+      ],
+      "challenge": "Add a @throws tag and a third parameter for the locale.",
+      "concepts": [
+        "JSDoc",
+        "@param",
+        "@returns"
+      ],
+      "difficulty": "beginner",
+      "feature": "editor",
+      "appType": "shop",
+      "id": "ex-101-01",
+      "files": {
+        "js": "examples/ex-101-01-jsdoc.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "What a linter does",
+      "explanation": "A linter reads source text and reports rules it breaks, with line numbers.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "line 1  semi    Missing semicolon",
+        "line 2  eqeqeq  Use === instead of ==",
+        "line 2  semi    Missing semicolon",
+        "line 3  no-var  Use let or const instead of var",
+        "line 3  semi    Missing semicolon",
+        "line 4  semi    Missing semicolon"
+      ],
+      "mistakes": [
+        "Turning off lint rules instead of reading why they fire."
+      ],
+      "challenge": "Add a rule that flags console.log.",
+      "concepts": [
+        "linting",
+        "static analysis"
+      ],
+      "difficulty": "intermediate",
+      "feature": "editor",
+      "appType": "code quality",
+      "id": "ex-101-02",
+      "files": {
+        "js": "examples/ex-101-02-mini-linter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Search and replace across a project",
+      "explanation": "Find in Files with a regular expression, then a safe whole-word rename.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "plain search: [\"src/cart.js:1\", \"src/ui.js:1\", \"src/ui.js:2\", \"src/report.js:1\"]",
+        "whole word:   [\"src/cart.js:1\", \"src/ui.js:1\", \"src/ui.js:2\"]",
+        "show(orderTotal(items)); | const cartTotalLabel = 'Total';"
+      ],
+      "mistakes": [
+        "A plain text replace that also changes longer names containing the word."
+      ],
+      "challenge": "Use the editor's Rename Symbol (F2) on a real project and compare.",
+      "concepts": [
+        "regular expressions",
+        "rename"
+      ],
+      "difficulty": "intermediate",
+      "feature": "editor",
+      "appType": "refactoring",
+      "id": "ex-101-03",
+      "files": {
+        "js": "examples/ex-101-03-find-in-files.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Shared workspace settings",
+      "explanation": "Committed settings make every teammate's editor behave the same; a quick check finds missing ones.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ok      editor.formatOnSave = true",
+        "ok      editor.tabSize = 2",
+        "missing eslint.validate"
+      ],
+      "mistakes": [
+        "Each developer configuring the editor differently, so every commit reformats other people's code."
+      ],
+      "challenge": "Add a check for files.trimTrailingWhitespace.",
+      "concepts": [
+        "settings.json",
+        "team conventions"
+      ],
+      "difficulty": "advanced",
+      "feature": "editor",
+      "appType": "team setup",
+      "id": "ex-101-04",
+      "files": {
+        "js": "examples/ex-101-04-settings.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-101-a",
+    "exercise-101-b",
+    "exercise-101-c"
+  ]
+}

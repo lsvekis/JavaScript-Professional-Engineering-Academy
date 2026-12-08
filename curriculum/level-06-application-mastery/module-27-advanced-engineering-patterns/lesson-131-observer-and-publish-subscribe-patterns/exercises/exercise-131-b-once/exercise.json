@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Subscribe once",
+  "objective": "Add a once method to an event bus.",
+  "instructions": [
+    "Write `once`. It should return an unsubscribe function too.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two ready events",
+  "expectedOutput": "first ready: 1\nready: 1\nready: 2",
+  "hints": [
+    "Wrap fn in another function.",
+    "The wrapper unsubscribes itself, then calls fn.",
+    "const off = on(name, (p) => { off(); fn(p); }); return off;"
+  ],
+  "id": "exercise-131-b",
+  "dir": "exercises/exercise-131-b-once"
+}

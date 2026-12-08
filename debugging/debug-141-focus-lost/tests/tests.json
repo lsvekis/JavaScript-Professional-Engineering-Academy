@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-141",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Focus returns to the opener",
+      "kind": "output",
+      "expect": [
+        "focus in dialog: close",
+        "focus after close: open"
+      ]
+    }
+  ]
+}

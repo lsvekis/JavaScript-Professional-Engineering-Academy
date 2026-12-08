@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-145-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Grouped changelog",
+      "kind": "output",
+      "expect": [
+        "## 2.0.0 \u00b7 2026-06-01\n### Breaking changes\n- Bookings API v2\n### Features\n- Waiting list for full classes\n### Fixes\n- Time zone in reminder emails\n- Double booking on slow networks"
+      ]
+    },
+    {
+      "name": "Only fixes",
+      "kind": "value",
+      "expr": "changelog(\"1.0.1\", \"d\", [\"fix: a\"]).join(\"|\")",
+      "expect": "## 1.0.1 \u00b7 d|### Fixes|- A"
+    }
+  ]
+}

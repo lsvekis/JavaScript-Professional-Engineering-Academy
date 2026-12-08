@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-137",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Lists examples",
+      "kind": "output",
+      "expect": [
+        "Examples:\n- 2,3 -> 5\n- -1,1 -> 0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-143-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports budgets",
+      "kind": "output",
+      "expect": [
+        "false",
+        "vendor 234.4 KB / 200 KB over by 34.4 KB\nmain 125.0 KB / 150 KB ok\nadmin 29.3 KB / 50 KB ok"
+      ]
+    },
+    {
+      "name": "No budget",
+      "kind": "value",
+      "expr": "checkBudgets([{ name: \"x\", bytes: 1, gzipBytes: 2048 }], {}).lines[0]",
+      "expect": "x 2.0 KB (no budget)"
+    },
+    {
+      "name": "All within",
+      "kind": "value",
+      "expr": "checkBudgets([{ name: \"x\", bytes: 1, gzipBytes: 1024 }], { \"*\": 5 }).ok",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-144-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Bumps versions",
+      "kind": "output",
+      "expect": [
+        "1.4.3",
+        "1.5.0",
+        "2.0.0",
+        "1.4.2"
+      ]
+    },
+    {
+      "name": "Breaking change footer",
+      "kind": "value",
+      "expr": "nextVersion(\"0.9.9\", [\"fix: x\\n\\nBREAKING CHANGE: removed y\"])",
+      "expect": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The project that cannot finish",
+  "objective": "See how scope exceeds the time available and cut it.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "need 36 days, have 20",
+      "need 20 days, have 36",
+      "need 36 days, have 4",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "5+4+4+8+5+10 = 36 days of work, but 4 weeks × 5 days = 20."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Remove features (keep catalogue and cart) until needed is at most 20, and print `fits` on a new line when it does.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six features",
+  "expectedOutput": "need 18 days, have 20\nfits",
+  "hints": [
+    "Payments and recommendations are the biggest.",
+    "Keep auth, catalogue, cart and reviews: 18 days.",
+    "if (needed <= 20) console.log(\"fits\");"
+  ],
+  "id": "exercise-146-a",
+  "dir": "exercises/exercise-146-a-budget-overflow"
+}

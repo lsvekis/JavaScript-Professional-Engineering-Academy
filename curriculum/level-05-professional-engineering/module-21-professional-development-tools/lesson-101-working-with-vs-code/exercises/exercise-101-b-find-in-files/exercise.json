@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Find in Files",
+  "objective": "Search several files and report file:line matches.",
+  "instructions": [
+    "Write `findInFiles(files, word)` returning an array of strings.",
+    "Build a RegExp with `\\\\b` word boundaries from the word.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two files",
+  "expectedOutput": "src/a.js:1: let total = 0;\nsrc/a.js:2: total += price;\nsrc/b.js:1: export { total };",
+  "hints": [
+    "const re = new RegExp(\"\\\\b\" + word + \"\\\\b\");",
+    "Split each file's text on \\n and keep the line index.",
+    "hits.push(name + \":\" + (i + 1) + \": \" + line.trim())"
+  ],
+  "id": "exercise-101-b",
+  "dir": "exercises/exercise-101-b-find-in-files"
+}

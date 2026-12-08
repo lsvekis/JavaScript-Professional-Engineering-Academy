@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-107-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Classifies the list",
+      "kind": "output",
+      "expect": [
+        "node:fs       builtin",
+        "./util.js     relative",
+        "../lib/db.js  relative",
+        "/srv/app.js   absolute",
+        "express       package",
+        "@acme/ui      package"
+      ]
+    },
+    {
+      "name": "Dot without slash is a package",
+      "kind": "value",
+      "expr": "kind(\".env-loader\")",
+      "expect": "package"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-014",
+  "slug": "two-discounts-applied",
+  "lesson": "lesson-014",
+  "level": 1,
+  "category": "Logic error",
+  "title": "Silver members get two discounts",
+  "problem": "Silver members should get 10% off. The checkout applies 10% and then another 5%, and the final price is too low.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count how many discount lines run for a silver member.",
+    "Look at the end of each case."
+  ],
+  "expected": "Price: 90",
+  "actual": "Price: 85.5",
+  "hints": [
+    "The silver case matched. What runs after it?",
+    "Without break, execution falls through into the bronze case.",
+    "Add break at the end of every case."
+  ],
+  "rootCause": "Each case lacked break, so after the silver case matched, execution continued into the bronze case and applied a second discount.",
+  "prevention": [
+    "End every case with break (or return).",
+    "Enable the no-fallthrough lint rule.",
+    "Test each tier separately."
+  ]
+}

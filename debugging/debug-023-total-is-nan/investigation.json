@@ -1,0 +1,27 @@
+{
+  "id": "debug-023",
+  "slug": "total-is-nan",
+  "lesson": "lesson-023",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The checkout total is NaN",
+  "problem": "The checkout prints the subtotal correctly, then shows `Pay: $NaN`.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log what subtotal() gives back.",
+    "Check the function for return."
+  ],
+  "expected": "Pay: $25",
+  "actual": "Pay: $NaN",
+  "hints": [
+    "The subtotal line is right. What does the function give back?",
+    "Without return the call is undefined, and undefined + 5 is NaN.",
+    "Add return sum; at the end of subtotal."
+  ],
+  "rootCause": "The function printed its result but did not return it, so the caller received undefined.",
+  "prevention": [
+    "Calculation functions should return their result.",
+    "Test the return value, not the console.",
+    "Treat NaN as a sign of a missing or undefined value."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Order of events",
+  "objective": "Predict and then control when a file read finishes relative to other code.",
+  "prediction": {
+    "question": "Which port is printed?",
+    "options": [
+      "8080",
+      "3000",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The log runs before the read finishes, so port still holds the default."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the log wait for the file: put the code in an async function and await the read, or log inside `.then`.",
+    "The program should print `listening on 8080`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "config.json",
+  "expectedOutput": "listening on 8080",
+  "hints": [
+    "When does the .then callback run?",
+    "Await the readFile promise before logging.",
+    "async function start() { const text = await fs.readFile(\"config.json\", \"utf8\"); ... } start();"
+  ],
+  "id": "exercise-106-a",
+  "dir": "exercises/exercise-106-a-order-of-events"
+}

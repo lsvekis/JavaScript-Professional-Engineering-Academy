@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Trust, but verify",
+  "objective": "Test an assistant's suggested function before using it.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "getDay() returns 0 for Sunday, never 7, so Sunday is not detected."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix isWeekend so Saturday (6) and Sunday (0) are weekends.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a Sunday",
+  "expectedOutput": "true",
+  "hints": [
+    "What does getDay() return for Sunday?",
+    "Days are numbered 0 (Sunday) to 6 (Saturday).",
+    "date.getDay() === 0 || date.getDay() === 6"
+  ],
+  "id": "exercise-136-a",
+  "dir": "exercises/exercise-136-a-trust-but-verify"
+}

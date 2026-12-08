@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Total size of a folder",
+  "objective": "Walk a folder tree recursively and add up file sizes.",
+  "instructions": [
+    "Write `async function folderSize(fs, dir)`.",
+    "Use readdir with withFileTypes, stat for files and recursion for folders.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "site folder",
+  "expectedOutput": "site: 23 bytes",
+  "hints": [
+    "For each entry, build its path with academy.path.join(dir, entry.name).",
+    "If entry.isDirectory(), add await folderSize(fs, full).",
+    "Otherwise add (await fs.stat(full)).size."
+  ],
+  "id": "exercise-108-b",
+  "dir": "exercises/exercise-108-b-folder-size"
+}

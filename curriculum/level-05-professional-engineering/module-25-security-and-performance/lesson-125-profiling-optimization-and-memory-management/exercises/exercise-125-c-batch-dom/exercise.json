@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "Avoid layout thrashing",
+  "objective": "Rewrite a loop that alternates DOM reads and writes so it reads first, then writes.",
+  "env": "dom",
+  "html": "<div id=\"bars\"></div>\n",
+  "css": "#bars div { height: 10px; background: teal; margin: 2px 0; }\n",
+  "instructions": [
+    "Rewrite `equalise` so it reads every width once, then writes every width.",
+    "Use the provided read and write helpers.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four bars",
+  "expectedOutput": "120px 120px 120px 120px\nswitches between read and write: 1",
+  "hints": [
+    "Read all widths into an array first.",
+    "Compute the maximum once.",
+    "Then loop again to write."
+  ],
+  "id": "exercise-125-c",
+  "dir": "exercises/exercise-125-c-batch-dom"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Options with types and defaults",
+  "objective": "Parse options against a small schema, like util.parseArgs.",
+  "instructions": [
+    "Write `parseOptions(args, schema)`.",
+    "Start values from each default.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "report.csv -j --limit 5",
+  "expectedOutput": "{\"values\":{\"json\":true,\"limit\":\"5\"},\"positionals\":[\"report.csv\"]}",
+  "hints": [
+    "Map short letters to names first.",
+    "Use a while loop with an index so a string option can take the next argument.",
+    "Split --name=value at the first =."
+  ],
+  "id": "exercise-110-b",
+  "dir": "exercises/exercise-110-b-options-parser"
+}

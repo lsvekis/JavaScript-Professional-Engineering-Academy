@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A documented event bus",
+  "objective": "Build a bus that only accepts known event names, checks payloads and isolates listener errors.",
+  "instructions": [
+    "Write `createBus(schema)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two event types",
+  "expectedOutput": "email Ada\n{delivered: 1, failed: 1}\nbooking:created needs cls\nUnknown event: booking:moved",
+  "hints": [
+    "Check `name in schema` (or Object.hasOwn) in both on and emit.",
+    "schema[name].find((k) => !(k in payload)) gives the first missing key.",
+    "Wrap each listener call in try/catch and count."
+  ],
+  "id": "exercise-131-c",
+  "dir": "exercises/exercise-131-c-typed-bus"
+}

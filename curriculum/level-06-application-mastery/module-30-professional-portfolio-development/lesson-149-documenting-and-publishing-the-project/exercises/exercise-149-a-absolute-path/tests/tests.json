@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-149-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Resolves under the project",
+      "kind": "output",
+      "expect": [
+        "https://example.github.io/shiftmate/main.js"
+      ]
+    }
+  ]
+}

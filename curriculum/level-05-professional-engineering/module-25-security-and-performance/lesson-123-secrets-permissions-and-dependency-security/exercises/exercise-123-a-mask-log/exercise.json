@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Keep secrets out of logs",
+  "objective": "Redact secrets before logging a request.",
+  "prediction": {
+    "question": "What ends up in the log?",
+    "options": [
+      "Only the URL",
+      "The full bearer token and session cookie",
+      "Nothing",
+      "Hashed values"
+    ],
+    "answer": 1,
+    "explanation": "All headers are logged as they are, including credentials."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Replace the values of authorization and cookie headers with `[redacted]`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a request with credentials",
+  "expectedOutput": "{\"method\":\"GET\",\"url\":\"/orders\",\"headers\":{\"authorization\":\"[redacted]\",\"accept\":\"application/json\",\"cookie\":\"[redacted]\"}}",
+  "hints": [
+    "Which headers carry credentials?",
+    "Build a new headers object; do not change the original.",
+    "Object.fromEntries(Object.entries(h).map(([k, v]) => [k, SENSITIVE.includes(k) ? \"[redacted]\" : v]))"
+  ],
+  "id": "exercise-123-a",
+  "dir": "exercises/exercise-123-a-mask-log"
+}

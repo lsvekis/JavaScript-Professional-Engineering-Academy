@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-018",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Revenue: 95",
+      "kind": "output",
+      "expect": [
+        "Revenue: 95"
+      ]
+    },
+    {
+      "name": "revenue is 95",
+      "kind": "value",
+      "expr": "revenue",
+      "expect": 95
+    }
+  ]
+}

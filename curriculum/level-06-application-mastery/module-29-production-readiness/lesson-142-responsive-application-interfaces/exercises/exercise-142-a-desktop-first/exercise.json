@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Desktop-first breakpoints",
+  "objective": "See why breakpoint order matters.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "1 2 3 4",
+      "3 3 3 4",
+      "1 1 1 4",
+      "3 2 1 4"
+    ],
+    "answer": 1,
+    "explanation": "find returns the first match, and 400, 800 and 1100 are all <= 1200."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Rewrite it mobile first: rules with a min width, checked from the largest down, so the output is 1 2 3 4.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four widths",
+  "expectedOutput": "1 2 3 4",
+  "hints": [
+    "Use min instead of max.",
+    "Rules: min 0 -> 1, 600 -> 2, 900 -> 3, 1200 -> 4.",
+    "Find the last rule whose min <= width (or sort descending and use find)."
+  ],
+  "id": "exercise-142-a",
+  "dir": "exercises/exercise-142-a-desktop-first"
+}

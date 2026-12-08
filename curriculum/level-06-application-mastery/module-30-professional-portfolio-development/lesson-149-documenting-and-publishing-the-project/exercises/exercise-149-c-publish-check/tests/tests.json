@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-149-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Checklist",
+      "kind": "output",
+      "expect": [
+        "false",
+        "\u2713 README present\n\u2717 licence present: no LICENSE file\n\u2713 .env not published\n\u2717 example config present: add .env.example\n\u2717 no secrets in files: src/pay.js\n\u2717 demo URL uses https: http://example.github.io/app/\n\u2713 tests passing"
+      ]
+    },
+    {
+      "name": "Ready repository",
+      "kind": "value",
+      "expr": "prepublish({ files: { \"README.md\": \"\", \"LICENSE\": \"MIT\" }, gitignore: [], demoUrl: \"https://x.example\", testsPassing: true }).ready",
+      "expect": true
+    }
+  ]
+}

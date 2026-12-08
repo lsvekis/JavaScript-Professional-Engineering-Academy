@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Look up with a Map",
+  "objective": "Replace a repeated array search with a Map lookup.",
+  "prediction": {
+    "question": "Roughly how many comparisons does find make in total?",
+    "options": [
+      "About 2,000",
+      "About 2 million",
+      "About 2,000,000,000",
+      "Exactly 4,000"
+    ],
+    "answer": 1,
+    "explanation": "Each of 2,000 lookups scans on average half of 2,000 products: about 2 million comparisons."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Build a Map from id to product once, then look each id up with get (count one comparison per lookup).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "2,000 orders",
+  "expectedOutput": "total: 49000\ncomparisons under 5000: true",
+  "hints": [
+    "How many times does find scan the list?",
+    "Build the Map once, before the loop.",
+    "const byId = new Map(products.map((p) => [p.id, p])); ... comparisons++; byId.get(id).price"
+  ],
+  "id": "exercise-125-a",
+  "dir": "exercises/exercise-125-a-lookup-map"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-120",
+  "slug": "pipeline-continues",
+  "lesson": "lesson-120",
+  "level": 5,
+  "category": "CI",
+  "title": "The pipeline deploys after failing tests",
+  "env": "worker",
+  "problem": "The CI script should stop when tests fail, but it carries on and deploys.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the result of the test step.",
+    "See how the loop handles failures."
+  ],
+  "expected": "lint ok\ntest FAILED\nstopped before deploy",
+  "actual": "lint ok, test FAILED, deploy ok",
+  "hints": [
+    "What happens after stopped is set?",
+    "Setting a flag does not leave the loop.",
+    "break out of the loop on failure."
+  ],
+  "rootCause": "The loop recorded the failure but kept running the remaining steps, including deploy.",
+  "prevention": [
+    "Stop the pipeline at the first failing step.",
+    "Make deploy depend on test jobs (needs: in GitHub Actions).",
+    "Test the pipeline with a deliberately failing step."
+  ]
+}

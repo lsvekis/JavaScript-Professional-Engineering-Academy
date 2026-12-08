@@ -1,0 +1,337 @@
+{
+  "number": 138,
+  "openingQuestion": "Generated code often looks right: good names, tidy formatting, comments. How do you prove it is right before it reaches users?",
+  "objective": "Review and verify AI-generated code: read it critically, write tests from the requirements (not from the code), probe edge cases, check security and performance risks, and compare against a trusted reference.",
+  "prerequisites": [
+    "lesson-137",
+    "lesson-116"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "ai-assisted-development",
+    "code-verification"
+  ],
+  "starter": {
+    "code": "// Suggested by an assistant: \"sum(list) returns the total of the numbers\"\nfunction sum(list) {\n  let total = 0;\n  for (let i = 1; i < list.length; i++) total += list[i];\n  return total;\n}\nconsole.log(\"sum([2, 3, 4]) =\", sum([2, 3, 4]), \"(expected 9)\");\n",
+    "note": "The code runner includes a practice AI endpoint, `POST https://api.example.com/ai/chat`, which needs the fictional key `Bearer demo-ai-key`. It is a small rule-based stand-in, not a real model: start a prompt with summarize:, classify:, extract:, tags: or code: and it answers predictably, so lessons and tests can check the results. It allows 5 requests per run and never contacts a real AI service. Never put a real API key in browser code."
+  },
+  "beginner": [
+    "Clean formatting is not evidence of correctness. Read generated code line by line and ask: what does each line actually do?",
+    "Write tests from the **requirement**, not from the code. If you copy the code's behaviour into the test, the test will agree with the bug.",
+    "Try **edge cases**: empty input, one item, negative numbers, very large inputs, wrong types, unusual characters.",
+    "Check for **risky patterns**: `eval`, `innerHTML` with user data, string-built SQL, secrets in code, disabled security checks."
+  ],
+  "professional": [
+    "Compare with a **reference implementation** or a property: sorting must return the same items in order; parsing then formatting must round-trip.",
+    "Check the APIs used exist in your target environments and versions, and that any new dependency is real, maintained and licensed for your use.",
+    "Measure performance on realistic sizes; generated code often uses nested loops or repeated work that only shows up at scale.",
+    "Review AI code with the same pull-request standards as human code, and note in the description which parts were generated and how they were verified."
+  ],
+  "definitions": [
+    {
+      "term": "Code review",
+      "definition": "Reading and questioning code before it is merged, to find defects and risks."
+    },
+    {
+      "term": "Edge case",
+      "definition": "An input at the boundary of expected values, such as empty or very large input."
+    },
+    {
+      "term": "Reference implementation",
+      "definition": "A trusted, simple version used to check another implementation's results."
+    },
+    {
+      "term": "Property-based check",
+      "definition": "A test that checks a rule holds for many generated inputs."
+    },
+    {
+      "term": "Risky pattern",
+      "definition": "Code that commonly causes security or reliability problems, such as eval or string-built SQL."
+    }
+  ],
+  "visual": {
+    "object": "object-099",
+    "title": "AI-generated code verification laboratory",
+    "caption": "Run generated code through requirement tests, edge cases and a risky-pattern scan."
+  },
+  "prediction": {
+    "code": "const pct = (part, whole) => Math.round(part / whole * 100) + \"%\";\nconsole.log(pct(1, 3), pct(0, 0));\n",
+    "question": "Generated code, two inputs. What is printed?",
+    "options": [
+      "33% 0%",
+      "33% NaN%",
+      "33.3% 0%",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "0 / 0 is NaN and Math.round(NaN) is NaN, so the second result is \"NaN%\"."
+  },
+  "debugging": "debug-138",
+  "scenario": {
+    "title": "A generated parser that passed review",
+    "text": "A generated date parser passed a quick review and three hand-written tests. A property check with 1,000 seeded dates found that every 31st of the month rolled into the next month. The fix was one line; finding it by reading alone had failed twice.",
+    "code": "const checked = 1000, failing = 7 * 12;\nconsole.log(\"failing inputs: about \" + failing + \" of \" + checked);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-138-1",
+      "typeLabel": "Concept",
+      "question": "Where should tests for generated code come from?",
+      "options": [
+        "The generated code's current output",
+        "The requirement",
+        "Another AI",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Agrees with bugs.",
+        "Correct.",
+        "Not by itself.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-138-2",
+      "typeLabel": "Concept",
+      "question": "Which is a risky pattern to flag?",
+      "options": [
+        "const x = 1",
+        "el.innerHTML = userComment",
+        "arr.map(fn)",
+        "JSON.stringify(data)"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: XSS risk.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-138-3",
+      "typeLabel": "Concept",
+      "question": "What does comparing with a reference implementation find?",
+      "options": [
+        "Style issues",
+        "Inputs where the clever version gives different results",
+        "Typos in comments",
+        "Licence problems"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-138-4",
+      "typeLabel": "Identify the bug",
+      "question": "Generated sum skips the first element. Which test would catch it fastest?",
+      "options": [
+        "sum([])",
+        "sum([5])",
+        "Only reading it",
+        "sum of a huge list"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Returns 0 either way.",
+        "Correct: gives 0 instead of 5.",
+        "Already failed.",
+        "Slower and less clear."
+      ]
+    },
+    {
+      "id": "q-138-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Three hand-picked inputs, or a seeded property check over hundreds?",
+      "options": [
+        "Hand-picked only",
+        "Both: specific cases plus a property check",
+        "Neither",
+        "Property only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Misses surprises.",
+        "Correct.",
+        "No.",
+        "Keep readable examples too."
+      ]
+    },
+    {
+      "id": "q-138-6",
+      "typeLabel": "Concept",
+      "question": "A generated snippet imports a package you have never heard of. What do you do?",
+      "options": [
+        "Install it",
+        "Check it exists, is maintained, safe and licensed, or remove it",
+        "Ignore it",
+        "Rename it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Could be malicious or invented.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Read generated code critically; neat is not correct.",
+    "Test from requirements, including edge cases.",
+    "Compare with references and check properties on many inputs.",
+    "Scan for risky patterns and verify dependencies."
+  ],
+  "relatedProject": "project-54",
+  "next": "lesson-139",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "verifying AI-generated code",
+      "prompt": "Context: I am learning verifying AI-generated code in JavaScript.\nTask: Explain verifying generated code using checking a contractor's work before paying as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "verifying AI-generated code drill",
+      "prompt": "Context: I have practised verifying AI-generated code.\nTask: Give me four generated functions with subtle bugs and ask me to find them.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "verifying AI-generated code bug",
+      "prompt": "Context: Generated code passed my tests but failed in production.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "verifying AI-generated code practice",
+      "prompt": "Context: I finished the verifying AI-generated code exercises.\nTask: Give me three generated snippets to verify with tests, a reference and a risk scan.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "verifying AI-generated code review",
+      "prompt": "Context: Here is my code that uses verifying AI-generated code.\nTask: Review my verification process for tests copied from output, missing edge cases and unchecked dependencies.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-138",
+  "title": "Reviewing and verifying AI-generated code",
+  "slug": "lesson-138-reviewing-and-verifying-ai-generated-code",
+  "module": "M28",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Get code from the practice assistant and test it",
+      "explanation": "The assistant's code looks fine; a test from the requirement shows otherwise.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✗ sum([2,3,4]) = 7 expected 9",
+        "✓ sum([]) = 0 expected 0",
+        "✗ sum([5]) = 0 expected 5"
+      ],
+      "mistakes": [
+        "Testing only the empty list, which happens to pass."
+      ],
+      "challenge": "Fix the loop start and run the same cases.",
+      "concepts": [
+        "verification",
+        "edge cases"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "code review",
+      "id": "ex-138-01",
+      "files": {
+        "js": "examples/ex-138-01-fetch-code.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Scanning for risky patterns",
+      "explanation": "A quick scan flags lines that need a careful human look.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "line 1: string-built SQL",
+        "line 2: innerHTML with data",
+        "line 3: hard-coded secret",
+        "line 4: ok",
+        "line 5: eval"
+      ],
+      "mistakes": [
+        "Assuming a scan finds everything; it only points where to look."
+      ],
+      "challenge": "Add a rule for `new Function(` and `setTimeout(\"…\")` with a string.",
+      "concepts": [
+        "security review",
+        "static checks"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "code review",
+      "id": "ex-138-02",
+      "files": {
+        "js": "examples/ex-138-02-risk-scan.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking against a reference implementation",
+      "explanation": "Compare a clever generated function with a simple, obviously correct one on many inputs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "differs for [NaN, NaN] : [NaN, NaN] vs [NaN]",
+        "checked 6 inputs"
+      ],
+      "mistakes": [
+        "Trusting a 'faster' version without checking it gives the same results."
+      ],
+      "challenge": "Fix uniqueFast so NaN is kept once.",
+      "concepts": [
+        "reference implementation",
+        "differential testing"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "utilities",
+      "id": "ex-138-03",
+      "files": {
+        "js": "examples/ex-138-03-reference.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Property checks with generated inputs",
+      "explanation": "Check rules that must hold for any input, using a seeded generator so runs repeat.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "failures: some",
+        "first failing input has 4 values"
+      ],
+      "mistakes": [
+        "Checking three hand-picked inputs that happen to pass."
+      ],
+      "challenge": "Fix generatedSort with a numeric compare function and rerun.",
+      "concepts": [
+        "property-based testing",
+        "sorting"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "utilities",
+      "id": "ex-138-04",
+      "files": {
+        "js": "examples/ex-138-04-property.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-138-a",
+    "exercise-138-b",
+    "exercise-138-c"
+  ]
+}

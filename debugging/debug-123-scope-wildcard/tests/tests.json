@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-123",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Exact scope matching",
+      "kind": "output",
+      "expect": [
+        "orders:read -> allowed",
+        "orders:delete -> denied"
+      ]
+    }
+  ]
+}

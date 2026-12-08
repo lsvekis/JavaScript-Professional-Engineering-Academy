@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-117-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Failure is reported",
+      "kind": "output",
+      "expect": [
+        "\u2717 health check returns 200 -> Expected 500 to equal 200",
+        "0 passed, 1 failed"
+      ]
+    }
+  ]
+}

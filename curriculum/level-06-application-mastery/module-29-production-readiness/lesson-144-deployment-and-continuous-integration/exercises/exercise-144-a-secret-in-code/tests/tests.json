@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-144-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Uses the environment",
+      "kind": "output",
+      "expect": [
+        "https://staging-api.example.com/orders"
+      ]
+    }
+  ]
+}

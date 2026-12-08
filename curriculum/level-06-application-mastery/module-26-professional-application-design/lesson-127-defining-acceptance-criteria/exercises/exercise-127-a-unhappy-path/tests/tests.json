@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-127-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both scenarios pass",
+      "kind": "output",
+      "expect": [
+        "\u2713 Given a class 3 days ahead, when I book, then it is booked",
+        "\u2713 Given a class 8 days ahead, when I book, then I am told the limit",
+        "2 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Exactly 7 days is allowed",
+      "kind": "value",
+      "expr": "bookClass({ booked: 0 }, 7)",
+      "expect": "Booked"
+    },
+    {
+      "name": "Rejected booking does not count",
+      "kind": "value",
+      "expr": "(() => { const c = { booked: 0 }; bookClass(c, 9); return c.booked; })()",
+      "expect": 0
+    }
+  ]
+}

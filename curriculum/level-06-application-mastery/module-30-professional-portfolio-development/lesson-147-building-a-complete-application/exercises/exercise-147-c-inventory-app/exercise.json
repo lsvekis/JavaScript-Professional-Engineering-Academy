@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A small inventory application",
+  "objective": "Combine validation, a service with rules, an event log and a summary view into one working app.",
+  "instructions": [
+    "Write `createInventory()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a short session",
+  "expectedOutput": "Added MAT-001 Invalid SKU mat-2 Added BLK-002 Duplicate SKU MAT-001\nMAT-001 now 3 Not enough stock (3) Reason required BLK-002 now 7\n2 items, 10 units, low stock: MAT-001\n[\"+12 initial\", \"-9 sold\"]",
+  "hints": [
+    "Keep items in a Map and a log array of { sku, delta, reason }.",
+    "Format deltas with (d > 0 ? \"+\" : \"\") + d.",
+    "Validate in the order the comments list."
+  ],
+  "id": "exercise-147-c",
+  "dir": "exercises/exercise-147-c-inventory-app"
+}

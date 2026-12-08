@@ -1,0 +1,28 @@
+{
+  "id": "debug-110",
+  "slug": "json-noise",
+  "lesson": "lesson-110",
+  "level": 5,
+  "category": "CLI",
+  "title": "The --json output cannot be parsed",
+  "env": "worker",
+  "problem": "Another script runs `report --json` and parses the output, but JSON.parse fails.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at every line written to stdout.",
+    "Find what is not JSON."
+  ],
+  "expected": "parsed 2 rows",
+  "actual": "SyntaxError: Unexpected token",
+  "hints": [
+    "What is the first thing written to stdout?",
+    "Progress messages are not part of the result.",
+    "Write progress to stderr."
+  ],
+  "rootCause": "A progress message was written to stdout, so the JSON result was preceded by text that is not JSON.",
+  "prevention": [
+    "Send progress and diagnostics to stderr.",
+    "Test --json output by parsing it.",
+    "Keep machine-readable output free of decoration."
+  ]
+}

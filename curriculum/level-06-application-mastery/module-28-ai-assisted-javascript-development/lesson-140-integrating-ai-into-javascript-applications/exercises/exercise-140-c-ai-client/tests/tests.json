@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-140-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Classifies, caches and falls back",
+      "kind": "output",
+      "expect": [
+        "positive",
+        "positive",
+        "invalid-input",
+        "negative",
+        "needs-review",
+        "{requests: 2, cacheHits: 1, fallbacks: 0} {requests: 1, cacheHits: 0, fallbacks: 1}"
+      ]
+    }
+  ]
+}

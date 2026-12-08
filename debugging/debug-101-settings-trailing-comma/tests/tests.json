@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-101",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reads the setting",
+      "kind": "output",
+      "expect": [
+        "formatOnSave: true"
+      ]
+    }
+  ]
+}

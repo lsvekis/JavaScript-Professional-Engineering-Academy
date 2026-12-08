@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The empty screen",
+  "objective": "Show a loading state while data loads.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "[\"Yoga, Spin\"]",
+      "[\"No classes this week\", \"Yoga, Spin\"]",
+      "[\"Loading…\", \"Yoga, Spin\"]",
+      "[]"
+    ],
+    "answer": 1,
+    "explanation": "Before data arrives the list is empty, so the user is told there are no classes, which is wrong."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add a `loading` variable (true at first) and render `Loading…` while it is true; set it to false when data arrives.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one load",
+  "expectedOutput": "[\"Loading…\", \"Yoga, Spin\"]",
+  "hints": [
+    "let loading = true;",
+    "Check loading first in render.",
+    "Set loading = false before the second render."
+  ],
+  "id": "exercise-147-a",
+  "dir": "exercises/exercise-147-a-missing-loading"
+}

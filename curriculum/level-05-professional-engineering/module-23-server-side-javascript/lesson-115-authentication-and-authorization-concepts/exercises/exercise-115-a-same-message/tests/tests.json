@@ -1,0 +1,15 @@
+{
+  "exercise": "exercise-115-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Generic failure message",
+      "kind": "output",
+      "expect": [
+        "Invalid email or password",
+        "Invalid email or password",
+        "Welcome"
+      ]
+    }
+  ]
+}

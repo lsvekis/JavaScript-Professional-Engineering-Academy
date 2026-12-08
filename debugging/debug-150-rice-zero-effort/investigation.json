@@ -1,0 +1,28 @@
+{
+  "id": "debug-150",
+  "slug": "rice-zero-effort",
+  "lesson": "lesson-150",
+  "level": 6,
+  "category": "Planning",
+  "title": "One roadmap idea scores Infinity",
+  "env": "worker",
+  "problem": "The roadmap ranks 'Fix typo' above everything with a score of Infinity.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print each idea's effort.",
+    "Check what dividing by zero gives."
+  ],
+  "expected": "Error: Fix typo: effort must be greater than 0",
+  "actual": "Infinity Fix typo",
+  "hints": [
+    "What is 12.5 / 0 in JavaScript?",
+    "Infinity, which sorts above every real score.",
+    "Validate effort > 0 (use a small value like 0.25 weeks for tiny tasks)."
+  ],
+  "rootCause": "An effort of 0 made the RICE score divide by zero, giving Infinity, which sorted above every real idea.",
+  "prevention": [
+    "Validate inputs to scoring formulas.",
+    "Use a minimum effort for tiny tasks.",
+    "Sanity-check that scores are finite."
+  ]
+}

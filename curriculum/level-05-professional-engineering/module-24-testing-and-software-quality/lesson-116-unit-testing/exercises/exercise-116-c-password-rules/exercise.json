@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Test-first password rules",
+  "objective": "Implement a function so that a given test suite passes.",
+  "instructions": [
+    "Write `checkPassword(pw)` above the tests so all four pass.",
+    "Check the rules in the listed order.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four passwords",
+  "expectedOutput": "✓ accepts a strong password\n✓ reports every problem\n✓ rejects common passwords\n✓ exactly 10 characters is enough\n4 passed, 0 failed",
+  "hints": [
+    "Start with const problems = [];",
+    "/\\d/ finds a number, /[A-Z]/ an upper-case letter.",
+    "Compare pw.toLowerCase() with the common list."
+  ],
+  "id": "exercise-116-c",
+  "dir": "exercises/exercise-116-c-password-rules"
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-118-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Real assertion passes",
+      "kind": "output",
+      "expect": [
+        "\u2713 adds 20% VAT",
+        "1 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Uses equal",
+      "kind": "check",
+      "code": "return /assert\\.equal\\(/.test(__jspa.source) && !/assert\\.ok\\(result, 120\\)/.test(__jspa.source);"
+    },
+    {
+      "name": "vat is fixed",
+      "kind": "value",
+      "expr": "vat(50)",
+      "expect": 60
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "number": 114,
+  "openingQuestion": "Data kept in a JavaScript array disappears when the server restarts. How do real applications store, query and protect their data?",
+  "objective": "Use a SQL database from JavaScript: create tables with constraints, insert and query with parameters, prevent SQL injection, map rows to objects and keep queries in a repository module.",
+  "prerequisites": [
+    "lesson-113"
+  ],
+  "estimatedMinutes": 60,
+  "skills": [
+    "server-side",
+    "databases"
+  ],
+  "starter": {
+    "code": "// In Node.js you might use node:sqlite or the better-sqlite3 / pg packages; academy.db() works the same way.\nconst db = academy.db();\n(async () => {\n  await db.exec(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL)\");\n  await db.run(\"INSERT INTO products (name, price) VALUES (?, ?)\", [\"Desk lamp\", 34.5]);\n  await db.run(\"INSERT INTO products (name, price) VALUES (?, ?)\", [\"Notebook\", 4.25]);\n  console.log(await db.all(\"SELECT * FROM products WHERE price < ? ORDER BY name\", [40]));\n})();\n",
+    "note": "The code runner is a browser, so these lessons use `academy.createServer(handler)`, a stand-in for Node's `http.createServer`. The handler receives the same kind of `req` and `res` objects, and `server.request(method, url, { headers, body })` plays the part of a client such as fetch or curl. `academy.db()` is a small in-memory SQL database with the same async style as SQLite drivers."
+  },
+  "beginner": [
+    "A **relational database** stores data in **tables** of rows and columns. **SQL** is the language for creating tables and reading and changing rows.",
+    "The four basic statements: `INSERT` adds rows, `SELECT` reads them (with `WHERE` to filter and `ORDER BY` to sort), `UPDATE` changes them and `DELETE` removes them.",
+    "**Constraints** protect data: `PRIMARY KEY` gives each row a unique id, `NOT NULL` requires a value and `UNIQUE` stops duplicates such as two accounts with one email.",
+    "Database calls are slow compared to JavaScript, so drivers are async: you `await` each query."
+  ],
+  "professional": [
+    "Always pass values as **parameters** (`?` or `$1`), never by building SQL strings with user input. String building allows **SQL injection**, one of the most damaging web vulnerabilities.",
+    "Keep SQL in a **repository** module (`productRepo.findById(id)`), so route handlers deal in objects and the storage can change without touching them.",
+    "Use **transactions** when several changes must succeed or fail together (an order and its stock update), and **migrations** (versioned schema scripts) to change tables safely.",
+    "Add indexes for columns you filter or join on, select only the columns you need, and paginate. Watch for the N+1 problem: one query per row inside a loop."
+  ],
+  "definitions": [
+    {
+      "term": "SQL",
+      "definition": "Structured Query Language, used to define and query relational databases."
+    },
+    {
+      "term": "Primary key",
+      "definition": "A column whose value uniquely identifies each row."
+    },
+    {
+      "term": "Parameterised query",
+      "definition": "A query with placeholders whose values are sent separately, so they are never treated as SQL."
+    },
+    {
+      "term": "SQL injection",
+      "definition": "An attack where input changes the meaning of a SQL statement built by string concatenation."
+    },
+    {
+      "term": "Repository",
+      "definition": "A module that hides data-access code behind functions such as findById and save."
+    }
+  ],
+  "visual": {
+    "object": "object-088",
+    "title": "Database query explorer",
+    "caption": "Run queries against small tables and see which rows each WHERE clause selects, with parameters filled in safely."
+  },
+  "prediction": {
+    "code": "const db = academy.db();\n(async () => {\n  await db.exec(\"CREATE TABLE t (n INTEGER)\");\n  for (const n of [5, 1, 3]) await db.run(\"INSERT INTO t (n) VALUES (?)\", [n]);\n  const rows = await db.all(\"SELECT n FROM t WHERE n > ? ORDER BY n DESC LIMIT 1\", [1]);\n  console.log(rows);\n})();\n",
+    "question": "What is printed?",
+    "options": [
+      "[{n: 5}]",
+      "[{n: 3}]",
+      "[{n: 1}]",
+      "[{n: 5}, {n: 3}]"
+    ],
+    "answer": 0,
+    "explanation": "Rows greater than 1 are 5 and 3; sorted descending, the first is 5."
+  },
+  "debugging": "debug-114",
+  "scenario": {
+    "title": "Moving from JSON files to a database",
+    "text": "A small booking system outgrew its bookings.json file: two simultaneous bookings sometimes overwrote each other. Moving to SQLite with a UNIQUE constraint on (room, date) made double bookings impossible, and a repository module meant the route code barely changed.",
+    "code": "console.log(\"UNIQUE(room, date) prevents double bookings\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-114-1",
+      "typeLabel": "Concept",
+      "question": "Which statement reads rows?",
+      "options": [
+        "INSERT",
+        "SELECT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Adds rows.",
+        "Correct.",
+        "Changes rows.",
+        "Removes rows."
+      ]
+    },
+    {
+      "id": "q-114-2",
+      "typeLabel": "Concept",
+      "question": "Why use ? placeholders?",
+      "options": [
+        "Speed only",
+        "Values are sent as data, preventing SQL injection",
+        "They are required by SQL",
+        "To format numbers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the main reason.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-114-3",
+      "typeLabel": "Identify the bug",
+      "question": "UPDATE products SET price = 0 ran and every product is now free. Why?",
+      "options": [
+        "The table is broken",
+        "The WHERE clause was missing",
+        "price is the primary key",
+        "Parameters were used"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-114-4",
+      "typeLabel": "Concept",
+      "question": "What does a UNIQUE constraint on email prevent?",
+      "options": [
+        "Empty emails",
+        "Two rows with the same email",
+        "Long emails",
+        "Upper-case emails"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is NOT NULL.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-114-5",
+      "typeLabel": "Concept",
+      "question": "When do you need a transaction?",
+      "options": [
+        "For every SELECT",
+        "When several changes must all succeed or all fail",
+        "Never in JavaScript",
+        "Only for deletes"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "They are common.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-114-6",
+      "typeLabel": "Compare two solutions",
+      "question": "SQL inside every route handler, or in a repository module?",
+      "options": [
+        "In handlers",
+        "In a repository",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Duplicated and hard to change.",
+        "Correct.",
+        "No.",
+        "SQL has to live somewhere."
+      ]
+    }
+  ],
+  "summary": [
+    "Tables, rows and SQL statements store data durably.",
+    "Constraints make the database enforce rules.",
+    "Always use parameters: never build SQL from input.",
+    "Keep data access in a repository."
+  ],
+  "relatedProject": "project-46",
+  "next": "lesson-115",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "databases from JavaScript",
+      "prompt": "Context: I am learning databases from JavaScript in JavaScript.\nTask: Explain tables, rows and constraints using a spreadsheet with strict rules as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "databases from JavaScript drill",
+      "prompt": "Context: I have practised databases from JavaScript.\nTask: Give me five SQL queries over a small table and ask which rows each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "databases from JavaScript bug",
+      "prompt": "Context: My search endpoint returns every user when someone types a quote character.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "databases from JavaScript practice",
+      "prompt": "Context: I finished the databases from JavaScript exercises.\nTask: Give me three repository exercises with fictional tables and exact expected rows.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "databases from JavaScript review",
+      "prompt": "Context: Here is my code that uses databases from JavaScript.\nTask: Review my data-access code for string-built SQL, missing WHERE clauses and N+1 queries.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-114",
+  "title": "Database integration fundamentals",
+  "slug": "lesson-114-database-integration-fundamentals",
+  "module": "M23",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Create, read, update, delete",
+      "explanation": "The four basic statements against one table.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 Write report ·",
+        "2 Book venue ✓",
+        "{open: 1}"
+      ],
+      "mistakes": [
+        "Forgetting the WHERE clause on UPDATE or DELETE, which changes every row."
+      ],
+      "challenge": "Add a due column and list tasks ordered by it.",
+      "concepts": [
+        "SQL",
+        "CRUD"
+      ],
+      "difficulty": "beginner",
+      "feature": "databases",
+      "appType": "task tracker",
+      "id": "ex-114-01",
+      "files": {
+        "js": "examples/ex-114-01-crud-sql.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Constraints catch bad data",
+      "explanation": "UNIQUE and NOT NULL make the database reject invalid rows, and the error tells you why.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "SqliteError: UNIQUE constraint failed: users.email",
+        "SqliteError: NOT NULL constraint failed: users.email",
+        "inserted id 2"
+      ],
+      "mistakes": [
+        "Checking for duplicates in JavaScript only, which two simultaneous requests can both pass."
+      ],
+      "challenge": "Turn the UNIQUE error into a 409 Conflict response.",
+      "concepts": [
+        "constraints",
+        "UNIQUE",
+        "NOT NULL"
+      ],
+      "difficulty": "intermediate",
+      "feature": "databases",
+      "appType": "accounts",
+      "id": "ex-114-02",
+      "files": {
+        "js": "examples/ex-114-02-constraints.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "SQL injection and parameters",
+      "explanation": "Building SQL from input lets an attacker change the query; parameters keep input as data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "string-built query matched: 1 row(s)",
+        "parameterised query matched: 0 row(s)"
+      ],
+      "mistakes": [
+        "Escaping quotes by hand instead of using parameters."
+      ],
+      "challenge": "Print the string-built SQL to see how the input changed it.",
+      "concepts": [
+        "SQL injection",
+        "parameters",
+        "security"
+      ],
+      "difficulty": "intermediate",
+      "feature": "databases",
+      "appType": "security",
+      "id": "ex-114-03",
+      "files": {
+        "js": "examples/ex-114-03-injection.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A repository module",
+      "explanation": "Route code calls plain functions; SQL and row mapping stay in one place.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{id: 1, name: \"Desk lamp\", price: 34.5, inStock: true}",
+        "[\"Desk lamp\", \"Floor lamp (sold out)\"]",
+        "undefined"
+      ],
+      "mistakes": [
+        "Scattering SQL strings through route handlers."
+      ],
+      "challenge": "Add update(id, changes) that only allows name, price and stock.",
+      "concepts": [
+        "repository pattern",
+        "row mapping"
+      ],
+      "difficulty": "advanced",
+      "feature": "databases",
+      "appType": "product API",
+      "id": "ex-114-04",
+      "files": {
+        "js": "examples/ex-114-04-repository.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-114-a",
+    "exercise-114-b",
+    "exercise-114-c"
+  ]
+}

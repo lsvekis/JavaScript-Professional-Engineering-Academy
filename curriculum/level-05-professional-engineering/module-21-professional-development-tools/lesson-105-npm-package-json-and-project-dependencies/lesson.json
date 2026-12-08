@@ -1,0 +1,339 @@
+{
+  "number": 105,
+  "openingQuestion": "You clone a project and type npm install, then npm run dev. What did those commands read, and how do you set up a new project the same way?",
+  "objective": "Set up and run JavaScript projects with npm: npm init, scripts and pre/post hooks, npx, the module type and entry points, the engines field and a clean project layout.",
+  "prerequisites": [
+    "lesson-093",
+    "lesson-103"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "npm",
+    "tooling"
+  ],
+  "starter": {
+    "code": "const pkg = {\n  name: \"task-cli\",\n  version: \"0.1.0\",\n  type: \"module\",\n  bin: { tasks: \"./bin/tasks.js\" },\n  scripts: { start: \"node src/index.js\", test: \"node --test\", lint: \"eslint .\" },\n  engines: { node: \">=20\" }\n};\nfor (const [name, cmd] of Object.entries(pkg.scripts)) console.log(\"npm run \" + name.padEnd(6) + \"-> \" + cmd);\n",
+    "note": "The code runner cannot open your editor or terminal, so these examples model what the tools do with small, runnable JavaScript. Try the real tool alongside each example."
+  },
+  "beginner": [
+    "`npm init -y` creates a `package.json` for a new project. It describes the project and is where npm records dependencies and **scripts**.",
+    "**Scripts** are named commands: `npm run lint` runs the `lint` script. `npm start` and `npm test` are shortcuts for the `start` and `test` scripts.",
+    "`npm install some-package` adds a runtime dependency; `npm install -D some-tool` adds a development dependency. `npx some-tool` runs a tool without installing it globally.",
+    "Scripts can use tools installed in the project because npm adds `node_modules/.bin` to the path while a script runs."
+  ],
+  "professional": [
+    "`\"type\": \"module\"` makes `.js` files ES modules (`import`/`export`); without it they are CommonJS (`require`). `.mjs` is always ESM and `.cjs` always CommonJS.",
+    "`main` (or the newer `exports` map) says what `import \"your-package\"` loads; `bin` installs command-line programs; `files` limits what is published.",
+    "`pre` and `post` scripts run automatically around a script (`pretest`, `test`, `posttest`). Use them sparingly; explicit scripts like `\"check\": \"npm run lint && npm test\"` are clearer.",
+    "Pin the Node version with `engines` (and often an `.nvmrc`), keep scripts cross-platform (avoid shell-only syntax), and use `npm ci` in automated builds."
+  ],
+  "definitions": [
+    {
+      "term": "npm script",
+      "definition": "A named command in package.json run with npm run <name>."
+    },
+    {
+      "term": "npx",
+      "definition": "Runs a package's command, from the project or downloaded temporarily."
+    },
+    {
+      "term": "\"type\": \"module\"",
+      "definition": "A package.json setting that makes .js files ES modules."
+    },
+    {
+      "term": "bin",
+      "definition": "A package.json field that maps command names to script files."
+    },
+    {
+      "term": "engines",
+      "definition": "A package.json field declaring which Node.js versions the project supports."
+    }
+  ],
+  "visual": {
+    "object": "object-083",
+    "title": "npm dependency graph",
+    "caption": "Explore how a project's scripts, dependencies and their own dependencies fit together."
+  },
+  "prediction": {
+    "code": "// package.json has \"type\": \"module\"\n// config.cjs contains: module.exports = { port: 3000 };\n",
+    "question": "How does Node treat config.cjs?",
+    "options": [
+      "As an ES module",
+      "As CommonJS",
+      "It refuses to load it",
+      "As JSON"
+    ],
+    "answer": 1,
+    "explanation": ".cjs is always CommonJS, whatever the package type."
+  },
+  "debugging": "debug-105",
+  "scenario": {
+    "title": "One command for everything",
+    "text": "A team's README listed six commands to run before opening a pull request, and people skipped some. They added \"check\": \"npm run lint && npm test && npm run build\" to package.json and made CI run the same script. Now everyone, and the CI server, runs exactly the same steps.",
+    "code": "const check = \"npm run lint && npm test && npm run build\";\nconsole.log(check.split(\" && \").length + \" steps\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-105-1",
+      "typeLabel": "Concept",
+      "question": "What does npm run build do?",
+      "options": [
+        "Installs packages",
+        "Runs the build script from package.json",
+        "Publishes the package",
+        "Deletes node_modules"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-105-2",
+      "typeLabel": "Concept",
+      "question": "What does \"type\": \"module\" change?",
+      "options": [
+        ".js files become ES modules",
+        "It installs modules",
+        "It enables TypeScript",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "No.",
+        "No.",
+        "It changes module handling."
+      ]
+    },
+    {
+      "id": "q-105-3",
+      "typeLabel": "Predict the output",
+      "question": "Scripts: pretest, test. What runs for npm test?",
+      "options": [
+        "Only test",
+        "pretest, then test",
+        "test, then pretest",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "pre hooks run too.",
+        "Correct.",
+        "Order is pre first.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-105-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does import fail with \"Cannot use import statement outside a module\"?",
+      "options": [
+        "Node is too new",
+        "The .js file is CommonJS because package.json has no \"type\": \"module\"",
+        "The import path is wrong",
+        "npm is broken"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "That gives a different error.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-105-5",
+      "typeLabel": "Concept",
+      "question": "What does npx eslint . do?",
+      "options": [
+        "Installs eslint globally",
+        "Runs the eslint command from the project (or a temporary download)",
+        "Publishes eslint",
+        "Creates a script"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-105-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Making sure CI and developers run the same checks. Best?",
+      "options": [
+        "A README list",
+        "A single npm script used by both",
+        "Ask nicely",
+        "Run nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Easy to skip.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "package.json holds metadata, dependencies and scripts.",
+    "npm run runs scripts, with pre and post hooks.",
+    "type, main, exports and bin control how the package is loaded and run.",
+    "Pin Node with engines and give everyone one check script."
+  ],
+  "relatedProject": "project-41",
+  "next": "lesson-106",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "npm and package.json",
+      "prompt": "Context: I am learning npm and package.json in JavaScript.\nTask: Explain npm scripts, npx and the module type using a recipe card as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "npm and package.json drill",
+      "prompt": "Context: I have practised npm and package.json.\nTask: Give me five package.json snippets and ask what each npm command does.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "npm and package.json bug",
+      "prompt": "Context: My Node file fails with 'Cannot use import statement outside a module'.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "npm and package.json practice",
+      "prompt": "Context: I finished the npm and package.json exercises.\nTask: Create three exercises on scripts, module types and package validation.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "npm and package.json review",
+      "prompt": "Context: Here is my code that uses npm and package.json.\nTask: Review my package.json for misplaced dependencies and missing scripts.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-105",
+  "title": "npm, package.json and project dependencies",
+  "slug": "lesson-105-npm-package-json-and-project-dependencies",
+  "module": "M21",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "pre and post scripts",
+      "explanation": "npm runs pre<name>, then <name>, then post<name> when they exist.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"pretest: eslint .\", \"test: node --test\", \"posttest: echo done\"]",
+        "[\"prebuild: rm -rf dist\", \"build: vite build\"]",
+        "npm error Missing script: \"deploy\""
+      ],
+      "mistakes": [
+        "Forgetting that pre/post scripts run, and wondering why a test command also lints."
+      ],
+      "challenge": "Add a postbuild script that copies a file.",
+      "concepts": [
+        "npm scripts",
+        "lifecycle"
+      ],
+      "difficulty": "beginner",
+      "feature": "npm",
+      "appType": "build pipeline",
+      "id": "ex-105-01",
+      "files": {
+        "js": "examples/ex-105-01-scripts-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "ESM or CommonJS?",
+      "explanation": "The file extension and the package's type decide how Node treats a file.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "index.js   type=module  ES module",
+        "index.js   type=(none)  CommonJS",
+        "config.cjs type=module  CommonJS",
+        "tool.mjs   type=(none)  ES module"
+      ],
+      "mistakes": [
+        "Using import in a .js file without \"type\": \"module\", which fails with a syntax error in Node."
+      ],
+      "challenge": "Add a .json file and decide what to print.",
+      "concepts": [
+        "ESM",
+        "CommonJS",
+        "type"
+      ],
+      "difficulty": "intermediate",
+      "feature": "npm",
+      "appType": "project setup",
+      "id": "ex-105-02",
+      "files": {
+        "js": "examples/ex-105-02-module-type.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking the engines field",
+      "explanation": "A simple check that the current Node version satisfies \">=20\".",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "v18.19.0 too old: install Node 20.11 or newer",
+        "v20.11.0 supported",
+        "v20.9.0  too old: install Node 20.11 or newer",
+        "v22.3.1  supported"
+      ],
+      "mistakes": [
+        "Comparing versions as strings."
+      ],
+      "challenge": "Add an .nvmrc value and check it too.",
+      "concepts": [
+        "engines",
+        "Node versions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "npm",
+      "appType": "project setup",
+      "id": "ex-105-03",
+      "files": {
+        "js": "examples/ex-105-03-engines.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Scaffolding a project",
+      "explanation": "What npm init and a sensible layout produce, generated as data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        ".gitignore\nREADME.md\npackage.json\nsrc/index.js\ntest/index.test.js",
+        "npm run lint && npm test"
+      ],
+      "mistakes": [
+        "Skipping .gitignore and committing node_modules."
+      ],
+      "challenge": "Add a .nvmrc file with 20.",
+      "concepts": [
+        "npm init",
+        "project structure"
+      ],
+      "difficulty": "advanced",
+      "feature": "npm",
+      "appType": "project setup",
+      "id": "ex-105-04",
+      "files": {
+        "js": "examples/ex-105-04-project-layout.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-105-a",
+    "exercise-105-b",
+    "exercise-105-c"
+  ]
+}

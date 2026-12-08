@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A switchable debug logger",
+  "objective": "Write logging you can leave in the code safely.",
+  "instructions": [
+    "Write `createLogger(namespace, enabled)`.",
+    "Join arguments with spaces (use `args.join(\" \")`).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two loggers",
+  "expectedOutput": "[api] GET /products 200\n[cart] stock is low\n[api] timeout after 5000 ms",
+  "hints": [
+    "const fmt = (args) => \"[\" + namespace + \"] \" + args.join(\" \");",
+    "debug: (...args) => { if (!enabled) return null; const m = fmt(args); console.log(m); return m; }",
+    "warn and error always print."
+  ],
+  "id": "exercise-102-c",
+  "dir": "exercises/exercise-102-c-debug-logger"
+}

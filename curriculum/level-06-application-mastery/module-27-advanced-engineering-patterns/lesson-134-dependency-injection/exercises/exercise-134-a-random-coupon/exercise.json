@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The untestable coupon",
+  "objective": "Inject randomness so a test can predict the result.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "11 true",
+      "10 true",
+      "A different number each run",
+      "11 false"
+    ],
+    "answer": 0,
+    "explanation": "The number is always four digits (1000–9999), so the length is always 11 even though the digits change."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Pass a fake random function that returns 0.5, and print the coupon itself.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "random = 0.5",
+  "expectedOutput": "SPRING-5500",
+  "hints": [
+    "makeCoupon already accepts random.",
+    "makeCoupon(\"SPRING\", () => 0.5)",
+    "0.5 * 9000 + 1000 = 5500."
+  ],
+  "id": "exercise-134-a",
+  "dir": "exercises/exercise-134-a-random-coupon"
+}

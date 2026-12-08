@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The test that always fails",
+  "objective": "Use deepEqual to compare arrays.",
+  "prediction": {
+    "question": "Does the test pass?",
+    "options": [
+      "Yes",
+      "No, because equal compares array references",
+      "No, evens is wrong",
+      "It throws a SyntaxError"
+    ],
+    "answer": 1,
+    "explanation": "Two different arrays are never the same reference, even with the same contents."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the assertion so it compares contents.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[1, 2, 3, 4]",
+  "expectedOutput": "✓ keeps even numbers\n1 passed, 0 failed",
+  "hints": [
+    "Is the function wrong, or the test?",
+    "equal uses Object.is.",
+    "assert.deepEqual(evens([1, 2, 3, 4]), [2, 4])"
+  ],
+  "id": "exercise-116-a",
+  "dir": "exercises/exercise-116-a-wrong-assertion"
+}

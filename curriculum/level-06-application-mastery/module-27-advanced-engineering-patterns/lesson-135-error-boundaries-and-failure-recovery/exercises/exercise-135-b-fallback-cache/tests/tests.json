@@ -1,0 +1,15 @@
+{
+  "exercise": "exercise-135-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Fresh, stale and error",
+      "kind": "output",
+      "expect": [
+        "{price: 30, stale: false}",
+        "{price: 30, stale: true}",
+        "error: timeout"
+      ]
+    }
+  ]
+}

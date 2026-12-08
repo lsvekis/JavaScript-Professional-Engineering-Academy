@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-123-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports problems",
+      "kind": "output",
+      "expect": [
+        "leftpad: unpinned range *",
+        "chalk: unpinned range latest",
+        "leftpad: license WTFPL needs review",
+        "sharp: runs an install script",
+        "missing audit script"
+      ]
+    },
+    {
+      "name": "Clean project",
+      "kind": "value",
+      "expr": "checkPolicy({ dependencies: { a: \"1.2.3\" }, scripts: { audit: \"npm audit\" } }, { a: { license: \"MIT\" } }).length",
+      "expect": 0
+    }
+  ]
+}

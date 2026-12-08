@@ -1,0 +1,336 @@
+{
+  "number": 119,
+  "openingQuestion": "How do you test code that sends emails, charges cards or depends on today's date, without sending emails, charging cards or waiting for tomorrow?",
+  "objective": "Use test doubles: fakes, stubs and mocks; inject dependencies; control time and randomness; and build reusable fixtures and factories.",
+  "prerequisites": [
+    "lesson-118"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "testing",
+    "mocking"
+  ],
+  "starter": {
+    "code": "const { assert, fn } = academy;\nconst sendEmail = fn(async () => ({ id: \"msg-1\" }));\nasync function welcome(user, send) { await send(user.email, \"Welcome, \" + user.name); }\n(async () => {\n  await welcome({ name: \"Ada\", email: \"ada@example.com\" }, sendEmail);\n  console.log(sendEmail.callCount, sendEmail.calls[0]);\n})();\n",
+    "note": "The code runner cannot install test frameworks, so these lessons use `academy.assert` (like `node:assert`), `academy.tests()` (a small runner with describe, test, beforeEach and run, like `node:test`, Vitest or Jest) and `academy.fn()` (a mock function like `vi.fn()` or `jest.fn()`). The test code you write is the same shape as in those tools."
+  },
+  "beginner": [
+    "A **test double** stands in for a real dependency during a test: an email sender, a payment API, a clock. The name comes from stunt doubles in films.",
+    "A **stub** returns fixed answers (\"the payment API says approved\"). A **mock** also records how it was called, so the test can check (\"send was called once with ada@example.com\"). A **fake** is a working lightweight version, such as an in-memory database.",
+    "To use a double, the code must accept its dependencies as parameters (**dependency injection**) instead of importing and calling the real thing directly.",
+    "**Fixtures** and **factories** create test data: `makeUser({ role: \"admin\" })` returns a complete valid user with only the interesting field changed."
+  ],
+  "professional": [
+    "Control time and randomness: pass a `now()` function or a clock object, and a random generator, so tests are deterministic. Test frameworks also offer fake timers (`vi.useFakeTimers`).",
+    "Mock at the boundaries you do not own (HTTP, email, payment, the file system) and prefer real objects inside your own code. Over-mocking tests the mocks, not the program.",
+    "Assert on outcomes first (what was returned or stored), and on calls only when the call is the outcome (an email must be sent exactly once).",
+    "Keep factories close to the domain and make every default valid, so tests stay short and a schema change is fixed in one place."
+  ],
+  "definitions": [
+    {
+      "term": "Test double",
+      "definition": "Any object that replaces a real dependency in a test."
+    },
+    {
+      "term": "Stub",
+      "definition": "A double that returns predetermined answers."
+    },
+    {
+      "term": "Mock",
+      "definition": "A double that records calls so the test can verify how it was used."
+    },
+    {
+      "term": "Fake",
+      "definition": "A simplified working implementation, such as an in-memory store."
+    },
+    {
+      "term": "Dependency injection",
+      "definition": "Passing a component's dependencies in from outside so they can be replaced."
+    }
+  ],
+  "visual": {
+    "object": "object-091",
+    "title": "Mock and fixture lab",
+    "caption": "Swap real services for stubs, mocks and fakes and see which calls each test records."
+  },
+  "prediction": {
+    "code": "const { fn } = academy;\nconst f = fn().mockReturnValue(5);\nf(1); f(2, 3);\nconsole.log(f.callCount, f.calls[1], f(9));\n",
+    "question": "What is printed?",
+    "options": [
+      "2 [2, 3] 5",
+      "3 [2, 3] 5",
+      "2 [1] 5",
+      "3 [1] undefined"
+    ],
+    "answer": 0,
+    "explanation": "callCount is read before the third call inside the same console.log arguments; calls[1] is the second call's arguments."
+  },
+  "debugging": "debug-119",
+  "scenario": {
+    "title": "Testing a billing job without sending real invoices",
+    "text": "A billing job emails invoices on the first of each month. Its tests inject a fixed clock, a fake customer store and a mock mailer, so they run in milliseconds, never email a real customer and can check the exact recipients.",
+    "code": "const now = () => new Date(\"2026-12-01T09:00:00Z\");\nconsole.log(now().getUTCDate() === 1 ? \"billing day\" : \"not today\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-119-1",
+      "typeLabel": "Concept",
+      "question": "What is a stub?",
+      "options": [
+        "A real service",
+        "A double that returns fixed answers",
+        "A test runner",
+        "A fixture file"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Related, but no."
+      ]
+    },
+    {
+      "id": "q-119-2",
+      "typeLabel": "Concept",
+      "question": "What does a mock add over a stub?",
+      "options": [
+        "Speed",
+        "A record of how it was called",
+        "Real network access",
+        "Type checking"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-119-3",
+      "typeLabel": "Concept",
+      "question": "Why inject a now() function?",
+      "options": [
+        "To change time zones",
+        "So tests can fix the current time",
+        "It is faster",
+        "Dates are deprecated"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-119-4",
+      "typeLabel": "Identify the bug",
+      "question": "Every test mocks every function, and a real bug in how two modules connect was never caught. Why?",
+      "options": [
+        "Mocks are slow",
+        "Over-mocking tested the mocks, not the real interaction",
+        "Mocks hide syntax errors",
+        "Mocks need await"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-119-5",
+      "typeLabel": "Concept",
+      "question": "What is a factory in testing?",
+      "options": [
+        "A CI server",
+        "A function that builds valid test objects with overrides",
+        "A mock library",
+        "A database"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-119-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Mock your own small helper functions, or use the real ones and mock only external services?",
+      "options": [
+        "Mock everything",
+        "Real helpers, mock external boundaries",
+        "Mock nothing ever",
+        "Only mock in production"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Brittle.",
+        "Correct.",
+        "External calls must be replaced.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Doubles replace real dependencies: stubs, mocks, fakes.",
+    "Inject dependencies, time and randomness.",
+    "Mock at the boundaries; keep your own code real.",
+    "Use factories for short, valid test data."
+  ],
+  "relatedProject": "project-47",
+  "next": "lesson-120",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "mocking and fixtures",
+      "prompt": "Context: I am learning mocking and fixtures in JavaScript.\nTask: Explain stubs, mocks and fakes using a film set with stunt doubles and props as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "mocking and fixtures drill",
+      "prompt": "Context: I have practised mocking and fixtures.\nTask: Give me five test scenarios and ask whether each needs a stub, a mock or a fake.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "mocking and fixtures bug",
+      "prompt": "Context: My tests pass on some days and fail on others because of dates.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "mocking and fixtures practice",
+      "prompt": "Context: I finished the mocking and fixtures exercises.\nTask: Give me three services to test with injected doubles and fictional data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "mocking and fixtures review",
+      "prompt": "Context: Here is my code that uses mocking and fixtures.\nTask: Review my tests for over-mocking, hidden real dependencies and copy-pasted test data.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-119",
+  "title": "Mocking and test fixtures",
+  "slug": "lesson-119-mocking-and-test-fixtures",
+  "module": "M24",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Controlling time",
+      "explanation": "Pass the clock in, and a test can choose any date.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Good morning | Good afternoon | Good afternoon | Good evening"
+      ],
+      "mistakes": [
+        "Calling new Date() inside the function, so the test result depends on when it runs."
+      ],
+      "challenge": "Make the boundaries (12 and 18) part of a test table.",
+      "concepts": [
+        "dependency injection",
+        "time"
+      ],
+      "difficulty": "beginner",
+      "feature": "mocking",
+      "appType": "dashboard",
+      "id": "ex-119-01",
+      "files": {
+        "js": "examples/ex-119-01-inject-clock.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking calls with a mock",
+      "explanation": "academy.fn records every call so the test can verify the email was sent once, to the right person.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ sends one confirmation when payment is approved",
+        "✓ sends nothing when payment is declined",
+        "2 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Using the real payment service in tests."
+      ],
+      "challenge": "Add a test where charge rejects (network error) and check no email is sent.",
+      "concepts": [
+        "mocks",
+        "call verification"
+      ],
+      "difficulty": "intermediate",
+      "feature": "mocking",
+      "appType": "checkout",
+      "id": "ex-119-02",
+      "files": {
+        "js": "examples/ex-119-02-mock-calls.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A fake instead of a database",
+      "explanation": "A small in-memory fake with the same interface lets business logic be tested quickly.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ deactivates only long-inactive users",
+        "1 passed, 0 failed"
+      ],
+      "mistakes": [
+        "A fake that behaves differently from the real store (for example returning shared objects that tests then mutate)."
+      ],
+      "challenge": "Add a test that a missing id (4) is ignored without error.",
+      "concepts": [
+        "fakes",
+        "in-memory store"
+      ],
+      "difficulty": "intermediate",
+      "feature": "mocking",
+      "appType": "user admin",
+      "id": "ex-119-03",
+      "files": {
+        "js": "examples/ex-119-03-fake-store.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Factories for test data",
+      "explanation": "One factory makes valid objects; each test overrides only what matters.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ a normal order can ship",
+        "✓ unpaid orders wait",
+        "✓ empty orders cannot ship",
+        "✓ unsupported countries",
+        "4 passed, 0 failed",
+        "last id: ord-5"
+      ],
+      "mistakes": [
+        "Copying a 20-line object literal into every test."
+      ],
+      "challenge": "Add a makeCustomer factory and use it inside makeOrder.",
+      "concepts": [
+        "factories",
+        "fixtures"
+      ],
+      "difficulty": "advanced",
+      "feature": "mocking",
+      "appType": "fulfilment",
+      "id": "ex-119-04",
+      "files": {
+        "js": "examples/ex-119-04-factory.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-119-a",
+    "exercise-119-b",
+    "exercise-119-c"
+  ]
+}

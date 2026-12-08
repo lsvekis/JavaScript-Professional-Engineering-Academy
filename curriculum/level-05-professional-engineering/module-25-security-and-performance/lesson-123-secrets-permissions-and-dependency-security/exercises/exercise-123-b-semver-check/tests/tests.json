@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-123-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Checks the range",
+      "kind": "output",
+      "expect": [
+        "3.10.1 false",
+        "4.0.0 true",
+        "4.17.20 true",
+        "4.17.21 false",
+        "4.18.0 false"
+      ]
+    },
+    {
+      "name": "Numeric comparison",
+      "kind": "value",
+      "expr": "compare(\"4.10.0\", \"4.9.9\") > 0",
+      "expect": true
+    }
+  ]
+}

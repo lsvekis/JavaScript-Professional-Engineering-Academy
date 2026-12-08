@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-112-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "201 with Location",
+      "kind": "output",
+      "expect": [
+        "201 /users/1 {\"id\":1,\"name\":\"Ada\"}"
+      ]
+    }
+  ]
+}

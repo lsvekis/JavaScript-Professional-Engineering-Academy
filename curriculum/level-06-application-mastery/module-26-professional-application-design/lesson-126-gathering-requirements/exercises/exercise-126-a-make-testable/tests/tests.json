@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-126-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Requirement verified",
+      "kind": "output",
+      "expect": [
+        "R7 met"
+      ]
+    },
+    {
+      "name": "Text has a number",
+      "kind": "value",
+      "expr": "/\\d/.test(requirement.text) && !/quickly/.test(requirement.text)",
+      "expect": true
+    }
+  ]
+}

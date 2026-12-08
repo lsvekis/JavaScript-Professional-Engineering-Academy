@@ -1,0 +1,28 @@
+{
+  "id": "debug-119",
+  "slug": "real-dependency",
+  "lesson": "lesson-119",
+  "level": 5,
+  "category": "Mocking",
+  "title": "The test sends a real request",
+  "env": "worker",
+  "problem": "The test for notifyUser should use the mock sender, but the mock is never called and the code tries the real service.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the mock's callCount.",
+    "See which sender notifyUser actually uses."
+  ],
+  "expected": "✓ notifies the user once\n1 passed, 0 failed",
+  "actual": "✗ notifies the user once -> Expected 0 to equal 1",
+  "hints": [
+    "Which sender does notifyUser call?",
+    "The parameter is ignored; the module-level real sender is used.",
+    "Use the injected sender (with the real one as default) and do not swallow errors."
+  ],
+  "rootCause": "notifyUser accepted a sender parameter but called the module-level real sender, and swallowed its error, so the test's mock was never used.",
+  "prevention": [
+    "Use injected dependencies everywhere, with real ones as defaults.",
+    "Do not swallow errors silently.",
+    "Assert that mocks were called, not just that nothing threw."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-005",
+  "slug": "total-is-not-defined",
+  "lesson": "lesson-005",
+  "level": 1,
+  "category": "Reference error",
+  "title": "total is not defined",
+  "problem": "An order summary prints the item count and then crashes with `ReferenceError: total is not defined`, even though the developer is sure they created the total.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Note which line ran before the error and which line failed.",
+    "Compare the failing name with every name declared above it."
+  ],
+  "expected": "Items: 6, then Total: 135",
+  "actual": "Items: 6, then ReferenceError: total is not defined",
+  "hints": [
+    "The error says the name does not exist. Does a name that looks very similar exist?",
+    "JavaScript is case-sensitive: `Total` and `total` are different names.",
+    "Rename the declaration to `total` (lower case), the usual style for variables."
+  ],
+  "rootCause": "Identifiers in JavaScript are case-sensitive. The program declares `Total` but reads `total`, which was never declared, so resolving it throws a ReferenceError. The first log line ran because runtime errors only stop the program when the failing line is reached.",
+  "prevention": [
+    "Follow one naming style: camelCase starting with a lower-case letter for variables.",
+    "Copy names from their declaration instead of retyping them.",
+    "Run often: the sooner you see a ReferenceError, the smaller the area to search."
+  ]
+}

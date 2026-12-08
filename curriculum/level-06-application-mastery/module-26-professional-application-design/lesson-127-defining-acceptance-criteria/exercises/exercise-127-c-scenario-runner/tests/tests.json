@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-127-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Runs the scenario",
+      "kind": "output",
+      "expect": [
+        "\u2713 Given a cart with 2 items costing 50",
+        "\u2713 When I apply the code \"SAVE10\"",
+        "\u2713 Then the total is 40",
+        "\u2717 And the total is 45 -> Expected 40 to equal 45"
+      ]
+    },
+    {
+      "name": "Missing step definition",
+      "kind": "value",
+      "expr": "runScenario(\"Given nothing matches\", []).join()",
+      "expect": "? Given nothing matches (no step definition)"
+    },
+    {
+      "name": "Stops after a failure",
+      "kind": "value",
+      "expr": "runScenario(\"Given a cart with 1 item costing 5\\nWhen I apply the code \\\"BAD\\\"\\nThen the total is 5\", steps).length",
+      "expect": 2
+    }
+  ]
+}

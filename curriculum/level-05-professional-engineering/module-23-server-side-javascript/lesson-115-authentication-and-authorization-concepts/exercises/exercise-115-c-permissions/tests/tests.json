@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-115-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Applies the rules",
+      "kind": "output",
+      "expect": [
+        "401 200 200 403 200 403 200 403"
+      ]
+    },
+    {
+      "name": "Unknown role is denied",
+      "kind": "value",
+      "expr": "can({ id: 1, role: \"guest\" }, \"read\", { ownerId: 1, published: true })",
+      "expect": 403
+    },
+    {
+      "name": "Viewer reads published",
+      "kind": "value",
+      "expr": "can({ id: 9, role: \"viewer\" }, \"read\", { ownerId: 1, published: true })",
+      "expect": 200
+    }
+  ]
+}

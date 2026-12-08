@@ -1,0 +1,333 @@
+{
+  "number": 109,
+  "openingQuestion": "The same code runs on your laptop, in tests and in production with different databases and keys. How does it know which settings to use without changing the code?",
+  "objective": "Configure applications with environment variables and .env files, validate configuration at startup, keep secrets out of code and use exit codes correctly.",
+  "prerequisites": [
+    "lesson-108"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "nodejs",
+    "configuration"
+  ],
+  "starter": {
+    "code": "const process = academy.process({ env: { NODE_ENV: \"production\", PORT: \"8080\" } });\nconst port = Number(process.env.PORT ?? 3000);\nconst debug = process.env.DEBUG === \"true\";\nconsole.log(`mode=${process.env.NODE_ENV} port=${port} debug=${debug}`);\n",
+    "note": "The code runner is a browser, so these lessons use `academy`, a small stand-in for Node.js: `academy.fs(files)` works like `node:fs/promises` over files kept in memory, `academy.path` like `node:path`, and `academy.process(options)` gives a `process` object with argv, env and stdout. The same code runs in real Node.js after you swap the stand-ins for the real modules, as each example shows in a comment. On your computer you would set these with `PORT=8080 node app.js` (macOS/Linux) or a .env file."
+  },
+  "beginner": [
+    "**Environment variables** are named text values given to a program when it starts. In Node you read them from `process.env`, for example `process.env.PORT`.",
+    "Every value in process.env is a **string** (or undefined). Convert numbers with `Number()` and compare booleans with `=== \"true\"`.",
+    "A **.env** file lists `NAME=value` lines for local development. Node 20.6+ loads it with `node --env-file=.env app.js`; older projects use the dotenv package.",
+    "Never commit real secrets. Add `.env` to `.gitignore` and commit a `.env.example` with placeholder values so teammates know what to set."
+  ],
+  "professional": [
+    "Validate all configuration once at startup and fail fast with a clear message listing every missing or invalid value, instead of crashing later in a request.",
+    "Export one frozen `config` object from a config module; the rest of the code reads config, never process.env directly. This keeps parsing in one place and makes testing easy.",
+    "`NODE_ENV` (development, test, production) changes library behaviour; use it for that, and use explicit variables (LOG_LEVEL, FEATURE_X) for your own switches.",
+    "Exit codes tell scripts and CI what happened: 0 for success, non-zero for failure. Set `process.exitCode = 1` and let the program finish rather than calling process.exit() mid-write."
+  ],
+  "definitions": [
+    {
+      "term": "Environment variable",
+      "definition": "A named string value provided to a process by its environment."
+    },
+    {
+      "term": ".env file",
+      "definition": "A local file of NAME=value lines loaded into process.env for development."
+    },
+    {
+      "term": "Fail fast",
+      "definition": "Stopping immediately with a clear error when a required precondition is not met."
+    },
+    {
+      "term": "Exit code",
+      "definition": "The number a process returns when it ends; 0 means success."
+    },
+    {
+      "term": "Secret",
+      "definition": "A value such as an API key or password that must not be shared or committed."
+    }
+  ],
+  "visual": {
+    "object": "object-084",
+    "title": "Node runtime explorer",
+    "caption": "See where process.env comes from and how configuration flows into the app."
+  },
+  "prediction": {
+    "code": "const env = academy.process({ env: { RETRIES: \"3\" } }).env;\nconsole.log(env.RETRIES + 1, Number(env.RETRIES) + 1, env.TIMEOUT ?? 500);\n",
+    "question": "What is printed?",
+    "options": [
+      "4 4 500",
+      "31 4 500",
+      "31 4 undefined",
+      "4 31 500"
+    ],
+    "answer": 1,
+    "explanation": "Env values are strings, so + joins them; Number converts; ?? supplies the default for an unset variable."
+  },
+  "debugging": "debug-109",
+  "scenario": {
+    "title": "Same code, three environments",
+    "text": "A shop's API runs locally with a .env pointing at a test database, in CI with variables set by the pipeline, and in production with secrets from the hosting platform's secret store. The code is identical; only the environment changes.",
+    "code": "for (const NODE_ENV of [\"development\", \"test\", \"production\"]) console.log(NODE_ENV, \"->\", NODE_ENV === \"production\" ? \"real database\" : \"test database\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-109-1",
+      "typeLabel": "Concept",
+      "question": "What type is process.env.PORT when set?",
+      "options": [
+        "number",
+        "string",
+        "boolean",
+        "It depends"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Always a string."
+      ]
+    },
+    {
+      "id": "q-109-2",
+      "typeLabel": "Concept",
+      "question": "What should be committed to Git?",
+      "options": [
+        ".env with real keys",
+        ".env.example with placeholders",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Never.",
+        "Correct.",
+        "No.",
+        "Commit the example."
+      ]
+    },
+    {
+      "id": "q-109-3",
+      "typeLabel": "Predict the output",
+      "question": "With DEBUG=false, what does Boolean(process.env.DEBUG) return?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "An error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Non-empty strings are truthy.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-109-4",
+      "typeLabel": "Concept",
+      "question": "Why validate configuration at startup?",
+      "options": [
+        "To speed up requests",
+        "To fail fast with a clear message before serving users",
+        "Node requires it",
+        "To encrypt values"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-109-5",
+      "typeLabel": "Identify the bug",
+      "question": "A CI script prints errors but the pipeline shows green. Why?",
+      "options": [
+        "CI ignores logs",
+        "The script exits with code 0",
+        "stderr is disabled",
+        "Tests are cached"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the cause.",
+        "Correct: set a non-zero exit code.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-109-6",
+      "typeLabel": "Concept",
+      "question": "Which is a safe way to log configuration?",
+      "options": [
+        "console.log(process.env)",
+        "Log names with secret values masked",
+        "Log only in production",
+        "Never log anything"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaks secrets.",
+        "Correct.",
+        "No.",
+        "Some logging helps."
+      ]
+    }
+  ],
+  "summary": [
+    "Configuration comes from the environment, not the code.",
+    "Env values are strings: convert and validate once.",
+    "Keep secrets in .env (ignored) and document them in .env.example.",
+    "Fail fast and use exit codes."
+  ],
+  "relatedProject": "project-44",
+  "next": "lesson-110",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "environment variables and configuration",
+      "prompt": "Context: I am learning environment variables and configuration in JavaScript.\nTask: Explain environment variables using a theatre where the same play runs with different props each night as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "environment variables and configuration drill",
+      "prompt": "Context: I have practised environment variables and configuration.\nTask: Give me five snippets reading process.env values and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "environment variables and configuration bug",
+      "prompt": "Context: My app ignores DEBUG=false and still logs debug output.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "environment variables and configuration practice",
+      "prompt": "Context: I finished the environment variables and configuration exercises.\nTask: Give me three configuration-validation exercises with fictional settings.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "environment variables and configuration review",
+      "prompt": "Context: Here is my code that uses environment variables and configuration.\nTask: Review my config module for unsafe defaults, leaked secrets and missing validation.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-109",
+  "title": "Environment variables and configuration",
+  "slug": "lesson-109-environment-variables-and-configuration",
+  "module": "M22",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Parsing a .env file",
+      "explanation": "A small parser shows the format: comments, quotes and NAME=value lines.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{PORT: \"4000\", DATABASE_URL: \"postgres://localhost/shop_dev\", GREETING: \"Hello, world\", EMPTY: \"\"}"
+      ],
+      "mistakes": [
+        "Committing .env with real passwords to Git."
+      ],
+      "challenge": "Support `export NAME=value` lines.",
+      "concepts": [
+        ".env",
+        "parsing"
+      ],
+      "difficulty": "beginner",
+      "feature": "configuration",
+      "appType": "tooling",
+      "id": "ex-109-01",
+      "files": {
+        "js": "examples/ex-109-01-parse-env-file.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Typed configuration with defaults",
+      "explanation": "Convert strings to the right types once, in one config module.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "8081 false 2 development",
+        "true"
+      ],
+      "mistakes": [
+        "Writing if (process.env.DEBUG) and getting true for the string \"false\"."
+      ],
+      "challenge": "Add a timeoutMs setting that must be a positive number.",
+      "concepts": [
+        "process.env",
+        "type conversion"
+      ],
+      "difficulty": "intermediate",
+      "feature": "configuration",
+      "appType": "web server",
+      "id": "ex-109-02",
+      "files": {
+        "js": "examples/ex-109-02-typed-config.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Validate at startup",
+      "explanation": "Collect every problem and stop with one clear message.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Invalid configuration:\n- DATABASE_URL is required\n- PORT must be a whole number, got \"80a\"\n- SESSION_SECRET must be at least 32 characters in production",
+        "exit code 1"
+      ],
+      "mistakes": [
+        "Discovering a missing variable only when the first user hits that code path."
+      ],
+      "challenge": "Mask secret values when printing the loaded configuration.",
+      "concepts": [
+        "validation",
+        "exit codes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "configuration",
+      "appType": "deployment",
+      "id": "ex-109-03",
+      "files": {
+        "js": "examples/ex-109-03-fail-fast.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Logging configuration safely",
+      "explanation": "Print the configuration for debugging but hide anything that looks secret.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "PORT         8080",
+        "DATABASE_URL postgres://app:****@db/shop",
+        "API_KEY      demo…(19 chars)",
+        "LOG_LEVEL    info"
+      ],
+      "mistakes": [
+        "Logging process.env in full, which leaks keys into log files."
+      ],
+      "challenge": "Mask query-string tokens such as ?token=abc in URLs too.",
+      "concepts": [
+        "secrets",
+        "logging"
+      ],
+      "difficulty": "advanced",
+      "feature": "configuration",
+      "appType": "security",
+      "id": "ex-109-04",
+      "files": {
+        "js": "examples/ex-109-04-mask-secrets.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-109-a",
+    "exercise-109-b",
+    "exercise-109-c"
+  ]
+}

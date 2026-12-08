@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-109",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Adds numerically",
+      "kind": "output",
+      "expect": [
+        "admin port 8081"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-132-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Same results",
+      "kind": "output",
+      "expect": [
+        "standard 7",
+        "express 18",
+        "pickup 0"
+      ]
+    },
+    {
+      "name": "Uses a strategy object",
+      "kind": "value",
+      "expr": "typeof strategies.express",
+      "expect": "function"
+    },
+    {
+      "name": "No if/else chain",
+      "kind": "check",
+      "code": "return !/else if/.test(__jspa.source);"
+    },
+    {
+      "name": "Unknown method",
+      "kind": "value",
+      "expr": "(() => { try { shippingCost(\"drone\", 1); return \"no error\"; } catch (e) { return e.message; } })()",
+      "expect": "Unknown method: drone"
+    }
+  ]
+}

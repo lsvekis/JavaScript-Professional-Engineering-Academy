@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A resilient call helper",
+  "objective": "Combine a timeout, limited retries for transient errors and a fallback in one helper.",
+  "instructions": [
+    "Write `resilientCall`.",
+    "Clear each timeout timer when the attempt settles.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four calls",
+  "expectedOutput": "{value: \"data\", attempts: 3, fallback: false}\n{value: [], attempts: 2, fallback: true}\n{value: \"cached\", attempts: 1, fallback: true}\nrejected: 400",
+  "hints": [
+    "Write a withTimeout(promise, ms) helper using Promise.race and clearTimeout in finally.",
+    "Loop i from 1 to attempts; break out on non-transient errors.",
+    "After the loop, use the fallback or throw the last error."
+  ],
+  "id": "exercise-135-c",
+  "dir": "exercises/exercise-135-c-resilient-call"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Build a precise prompt",
+  "objective": "Assemble a development prompt from structured parts and reject incomplete ones.",
+  "instructions": [
+    "Write `buildPrompt`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a structured request",
+  "expectedOutput": "Goal: Write parsePrice(text)\nContext: Prices come from a CSV export like '£1,234.50'\nConstraints: no libraries; return a number of pence\nExamples:\n- '£1,234.50' -> 123450\n- '' -> null\nOutput: only the function\nMissing context",
+  "hints": [
+    "Check the required fields in a loop first.",
+    "Push lines into an array and join with \\n.",
+    "examples.map(([i, o]) => \"- \" + i + \" -> \" + o)"
+  ],
+  "id": "exercise-137-b",
+  "dir": "exercises/exercise-137-b-build-prompt"
+}

@@ -1,0 +1,16 @@
+{
+  "exercise": "exercise-138-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports each case",
+      "kind": "output",
+      "expect": [
+        "\u2713 \"hello world\"",
+        "\u2717 \"\" threw TypeError",
+        "\u2717 \"a  b\" threw TypeError",
+        "\u2713 \"\u00e9lan vital\""
+      ]
+    }
+  ]
+}

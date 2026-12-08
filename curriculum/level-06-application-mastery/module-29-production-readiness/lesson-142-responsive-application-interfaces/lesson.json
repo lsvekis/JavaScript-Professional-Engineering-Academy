@@ -1,0 +1,341 @@
+{
+  "number": 142,
+  "openingQuestion": "The same booking app is used on a 5-inch phone, a tablet in portrait and a 34-inch monitor. How do you design one interface that adapts to all of them without three separate code bases?",
+  "objective": "Build responsive interfaces: mobile-first layouts with fluid grids, breakpoints and container queries, fluid typography, responsive images with srcset, touch-friendly targets and JavaScript that reacts to size changes efficiently.",
+  "prerequisites": [
+    "lesson-141",
+    "lesson-075"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "production-readiness",
+    "responsive-design"
+  ],
+  "starter": {
+    "code": "const breakpoints = [{ name: \"phone\", min: 0 }, { name: \"tablet\", min: 600 }, { name: \"desktop\", min: 1024 }];\nconst layoutFor = (width) => breakpoints.filter((b) => width >= b.min).at(-1).name;\nfor (const w of [360, 768, 1440]) console.log(w + \"px ->\", layoutFor(w));\n",
+    "note": "Production work is mostly checks: is it accessible, does it fit every screen, is the bundle small, does the pipeline stop bad builds, will you know when it breaks? Each check here is plain JavaScript you can run, the same logic real tools apply at larger scale."
+  },
+  "beginner": [
+    "A **responsive** interface changes its layout to fit the space available instead of having a fixed width.",
+    "Design **mobile first**: start with the narrow, single-column layout, then add columns and extras as space grows with `@media (min-width: ...)`.",
+    "Use **flexible units** (%, fr, rem, min(), clamp()) and let grids wrap (`repeat(auto-fit, minmax(16rem, 1fr))`) so content decides where to break.",
+    "Always include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`, or phones will show a zoomed-out desktop page."
+  ],
+  "professional": [
+    "**Container queries** (`@container (min-width: 30rem)`) let a component adapt to the space its parent gives it, so the same card works in a sidebar and a main column.",
+    "Serve the right image size with `srcset` and `sizes`, and use `loading=\"lazy\"` below the fold. Images are usually the heaviest part of a page.",
+    "Touch targets should be at least 24×24 CSS pixels (44×44 is better), and nothing should depend on hover alone.",
+    "In JavaScript, prefer CSS for layout; when code must react, use `matchMedia` listeners or `ResizeObserver` instead of polling `window.innerWidth` on every resize event."
+  ],
+  "definitions": [
+    {
+      "term": "Mobile first",
+      "definition": "Writing base styles for small screens and adding enhancements for larger ones."
+    },
+    {
+      "term": "Breakpoint",
+      "definition": "A width at which the layout changes."
+    },
+    {
+      "term": "Container query",
+      "definition": "A CSS rule that applies based on the size of a component's container rather than the viewport."
+    },
+    {
+      "term": "srcset",
+      "definition": "An image attribute listing candidate files and widths so the browser picks the best one."
+    },
+    {
+      "term": "Fluid typography",
+      "definition": "Font sizes that scale smoothly between a minimum and maximum, often with clamp()."
+    }
+  ],
+  "visual": {
+    "object": "object-055",
+    "title": "Responsive application preview",
+    "caption": "Resize the preview and watch layouts, images and targets adapt."
+  },
+  "prediction": {
+    "code": "const cols = (w) => Math.max(1, Math.floor((w + 20) / (300 + 20)));\nconsole.log(cols(300), cols(619), cols(620));\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1 2",
+      "1 2 2",
+      "0 1 2",
+      "1 1 1"
+    ],
+    "answer": 0,
+    "explanation": "Two 300px columns plus a 20px gap need 620px; 619 is one pixel short."
+  },
+  "debugging": "debug-142",
+  "scenario": {
+    "title": "Making a timetable work on phones",
+    "text": "A studio's timetable was a 7-column table, 980px wide. On phones it was unreadable and needed sideways scrolling. The team switched to a mobile-first list grouped by day that becomes a grid from 900px, added container queries to the class card and srcset to the instructor photos. Mobile bounce rate on the timetable page fell by a third.",
+    "code": "const before = 0.54, after = 0.36;\nconsole.log(\"bounce rate \" + before * 100 + \"% -> \" + after * 100 + \"%\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-142-1",
+      "typeLabel": "Concept",
+      "question": "What does mobile first mean?",
+      "options": [
+        "Building an app before a site",
+        "Base styles for small screens, enhanced with min-width media queries",
+        "Only supporting phones",
+        "Testing on phones last"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Opposite."
+      ]
+    },
+    {
+      "id": "q-142-2",
+      "typeLabel": "Concept",
+      "question": "What does a container query respond to?",
+      "options": [
+        "The viewport width",
+        "The size of the component's container",
+        "The device type",
+        "The user agent"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a media query.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-142-3",
+      "typeLabel": "Concept",
+      "question": "Why use srcset?",
+      "options": [
+        "For animations",
+        "So the browser downloads an image size that fits the slot and pixel density",
+        "For accessibility",
+        "To lazy-load"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Alt text does that.",
+        "That is loading=lazy."
+      ]
+    },
+    {
+      "id": "q-142-4",
+      "typeLabel": "Identify the bug",
+      "question": "A page looks tiny and zoomed out on every phone. Most likely?",
+      "options": [
+        "Wrong font",
+        "Missing viewport meta tag",
+        "Too many images",
+        "Slow network"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-142-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Recalculate layout in a window resize listener, or let CSS handle it and use ResizeObserver only where code must react?",
+      "options": [
+        "Resize listener",
+        "CSS plus ResizeObserver where needed",
+        "setInterval polling",
+        "Reload on resize"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Busy and global.",
+        "Correct.",
+        "Wasteful.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-142-6",
+      "typeLabel": "Concept",
+      "question": "Minimum touch target size in WCAG 2.2 AA?",
+      "options": [
+        "10×10 px",
+        "24×24 CSS px",
+        "100×100 px",
+        "No minimum"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too small.",
+        "Correct (44×44 recommended).",
+        "Too big.",
+        "There is one."
+      ]
+    }
+  ],
+  "summary": [
+    "Design mobile first with fluid grids and units.",
+    "Use breakpoints for pages and container queries for components.",
+    "Serve fitting images with srcset and sizes.",
+    "Keep targets large and react to size with CSS or ResizeObserver."
+  ],
+  "relatedProject": "project-57",
+  "next": "lesson-143",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "responsive application interfaces",
+      "prompt": "Context: I am learning responsive application interfaces in JavaScript.\nTask: Explain responsive design and container queries using furniture that rearranges itself to fit different rooms, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "responsive application interfaces drill",
+      "prompt": "Context: I have practised responsive application interfaces.\nTask: Give me four layouts and ask how each should adapt from phone to desktop.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "responsive application interfaces bug",
+      "prompt": "Context: My layout breaks between 600 and 900 pixels.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "responsive application interfaces practice",
+      "prompt": "Context: I finished the responsive application interfaces exercises.\nTask: Give me three components to make responsive with container queries.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "responsive application interfaces review",
+      "prompt": "Context: Here is my code that uses responsive application interfaces.\nTask: Review my CSS and images for desktop-first rules, fixed widths, small targets and oversized images.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-142",
+  "title": "Responsive application interfaces",
+  "slug": "lesson-142-responsive-application-interfaces",
+  "module": "M29",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "How auto-fit grids decide columns",
+      "explanation": "Compute how many columns repeat(auto-fit, minmax(240px, 1fr)) creates at different widths.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "320px: 1 column(s) of 320px",
+        "600px: 2 column(s) of 292px",
+        "900px: 3 column(s) of 289px",
+        "1280px: 5 column(s) of 243px"
+      ],
+      "mistakes": [
+        "Hard-coding 3 columns that become 90px wide on a phone."
+      ],
+      "challenge": "Change the minimum column to 300px and compare.",
+      "concepts": [
+        "CSS grid",
+        "auto-fit"
+      ],
+      "difficulty": "intermediate",
+      "feature": "responsive design",
+      "appType": "class cards",
+      "id": "ex-142-01",
+      "files": {
+        "js": "examples/ex-142-01-grid-columns.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fluid typography with clamp()",
+      "explanation": "Calculate what clamp(1rem, 0.75rem + 1.5vw, 1.5rem) gives at different viewport widths.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "320px viewport -> 16.8px text",
+        "768px viewport -> 23.5px text",
+        "1200px viewport -> 24.0px text",
+        "1920px viewport -> 24.0px text"
+      ],
+      "mistakes": [
+        "Using vw alone, so text becomes tiny on phones and huge on wide screens."
+      ],
+      "challenge": "Change the preferred value so 24px is reached at 1440px instead.",
+      "concepts": [
+        "clamp()",
+        "fluid typography"
+      ],
+      "difficulty": "intermediate",
+      "feature": "responsive design",
+      "appType": "headings",
+      "id": "ex-142-02",
+      "files": {
+        "js": "examples/ex-142-02-clamp.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Which image does srcset choose?",
+      "explanation": "Simulate the browser picking the smallest candidate that covers the slot at the device's pixel density.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "phone, full width  hall-1600.jpg",
+        "phone, half width  hall-480.jpg",
+        "laptop, 50vw       hall-960.jpg",
+        "4K monitor, 50vw   hall-1600.jpg"
+      ],
+      "mistakes": [
+        "Serving one 3000px image to every device."
+      ],
+      "challenge": "Add a 1200w candidate and see which cases change.",
+      "concepts": [
+        "srcset",
+        "responsive images"
+      ],
+      "difficulty": "advanced",
+      "feature": "responsive design",
+      "appType": "gallery",
+      "id": "ex-142-03",
+      "files": {
+        "js": "examples/ex-142-03-srcset.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reacting to a container's size",
+      "explanation": "A component switches between compact and wide layouts from its own width, using classes the CSS styles.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "320 compact card card--compact",
+        "480 wide card card--wide",
+        "360 compact card card--compact"
+      ],
+      "mistakes": [
+        "Listening to window resize for a component that only cares about its own width."
+      ],
+      "challenge": "Add a third layout, 'large', at 700px.",
+      "concepts": [
+        "ResizeObserver",
+        "container queries"
+      ],
+      "difficulty": "intermediate",
+      "feature": "responsive design",
+      "appType": "class card",
+      "env": "dom",
+      "id": "ex-142-04",
+      "files": {
+        "js": "examples/ex-142-04-observer.js",
+        "html": "examples/ex-142-04-observer.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-142-a",
+    "exercise-142-b",
+    "exercise-142-c"
+  ]
+}

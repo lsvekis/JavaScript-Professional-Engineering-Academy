@@ -1,0 +1,341 @@
+{
+  "number": 147,
+  "openingQuestion": "You have a plan, a design and a skills list. How do you turn them into a working application without getting lost in one layer while the others are missing?",
+  "objective": "Build a complete application in vertical slices: wire UI, state, services and storage for one feature end to end, then repeat; keep layers separate, handle errors and loading states, and commit working increments.",
+  "prerequisites": [
+    "lesson-146",
+    "lesson-133"
+  ],
+  "estimatedMinutes": 60,
+  "skills": [
+    "portfolio",
+    "full-application"
+  ],
+  "starter": {
+    "code": "const slices = [\n  { feature: \"browse classes\", ui: true, service: true, storage: true, tests: true },\n  { feature: \"book a place\", ui: true, service: true, storage: false, tests: false },\n  { feature: \"cancel\", ui: false, service: false, storage: false, tests: false }\n];\nfor (const s of slices) {\n  const done = [\"ui\", \"service\", \"storage\", \"tests\"].filter((k) => s[k]).length;\n  console.log(s.feature.padEnd(15), \"█\".repeat(done) + \"░\".repeat(4 - done), done === 4 ? \"shippable\" : \"in progress\");\n}\n",
+    "note": "This module is the capstone: you choose, build, test, document and present one complete application. The code here gives you working tools for each step (scoring ideas, wiring layers, checking quality, generating docs, planning a demo) that you can reuse on your own project."
+  },
+  "beginner": [
+    "A **vertical slice** is one feature built through every layer: the screen, the state, the business rules and the storage. When it is done, a user can actually use it.",
+    "Build the first slice end to end before starting the second. You find integration problems early, and you always have something that works.",
+    "Keep the **layers** you learned: UI renders state and handles events; services hold rules; repositories store data.",
+    "**Commit** after each small working step with a clear message, so you can always go back."
+  ],
+  "professional": [
+    "Design the **state** shape first (what the screen needs), then the service functions that change it; the UI becomes a thin view.",
+    "Every async action has three visible states: **loading**, **success** and **error**. Users should always know which one they are in.",
+    "Add tests as you build each slice; untested slices become risky to change once the next slice depends on them.",
+    "Keep a short **decision log** and a list of known issues as you go; they become your README and interview stories."
+  ],
+  "definitions": [
+    {
+      "term": "Vertical slice",
+      "definition": "A feature implemented through all layers so it works end to end."
+    },
+    {
+      "term": "Integration",
+      "definition": "Connecting separately built parts so they work together."
+    },
+    {
+      "term": "Loading state",
+      "definition": "What the interface shows while an operation is in progress."
+    },
+    {
+      "term": "Increment",
+      "definition": "A small, working, committed step of progress."
+    },
+    {
+      "term": "Decision log",
+      "definition": "A running record of significant choices and their reasons."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "Follow one feature through the UI, service and data layers of a complete app."
+  },
+  "prediction": {
+    "code": "let state = { status: \"idle\" };\nconst set = (s) => { state = { ...state, ...s }; };\nset({ status: \"loading\" });\nset({ data: [1, 2] });\nconsole.log(state.status, state.data.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "idle 2",
+      "loading 2",
+      "success 2",
+      "loading undefined"
+    ],
+    "answer": 1,
+    "explanation": "The second update only adds data; status stays loading, a common bug when success is never set."
+  },
+  "debugging": "debug-147",
+  "scenario": {
+    "title": "Building in slices",
+    "text": "A learner building a volunteer rota spent two weeks on screens before realising swaps needed a different data model. On their second attempt they built 'view my shifts' end to end in two days, then 'sign up', then 'swap'. Each slice had tests and a commit; when the swap rules changed, only the service and its tests needed editing.",
+    "code": "const slices = [\"view shifts\", \"sign up\", \"swap\"];\nconsole.log(slices.length + \" working slices, each tested and committed\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-147-1",
+      "typeLabel": "Concept",
+      "question": "What is a vertical slice?",
+      "options": [
+        "One layer completed for all features",
+        "One feature built through every layer so it works end to end",
+        "A CSS technique",
+        "A test type"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is horizontal.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-147-2",
+      "typeLabel": "Concept",
+      "question": "Why build the first slice end to end early?",
+      "options": [
+        "It is faster to type",
+        "Integration problems show up early and you always have something working",
+        "Reviewers prefer it",
+        "It avoids tests"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not the reason.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-147-3",
+      "typeLabel": "Concept",
+      "question": "Which three states should an async action show?",
+      "options": [
+        "Start, middle, end",
+        "Loading, success, error",
+        "On, off, unknown",
+        "Draft, saved, deleted"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-147-4",
+      "typeLabel": "Identify the bug",
+      "question": "The page says 'No classes' for a second before the list appears. Fix?",
+      "options": [
+        "Faster server",
+        "Show a loading state until data arrives",
+        "Hide the page",
+        "Cache forever"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not reliable.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-147-5",
+      "typeLabel": "Compare two solutions",
+      "question": "One big commit at the end, or small commits after each working step?",
+      "options": [
+        "One big commit",
+        "Small commits",
+        "No commits",
+        "Daily zip files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to review or undo.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-147-6",
+      "typeLabel": "Concept",
+      "question": "Where should a rule like 'a class cannot be overbooked' live?",
+      "options": [
+        "In the button handler",
+        "In the service layer",
+        "In CSS",
+        "In the README"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Bypassable and untestable.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Build features as vertical slices through every layer.",
+    "Keep UI, services and storage separate.",
+    "Show loading, success and error states.",
+    "Test each slice and commit small working increments."
+  ],
+  "relatedProject": "project-60",
+  "next": "lesson-148",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "building a complete application",
+      "prompt": "Context: I am learning building a complete application in JavaScript.\nTask: Explain vertical slices using building a house room by room versus wall by wall, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "building a complete application drill",
+      "prompt": "Context: I have practised building a complete application.\nTask: Give me four feature plans and ask me to split them into slices.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "building a complete application bug",
+      "prompt": "Context: My project has lots of screens but nothing works end to end.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "building a complete application practice",
+      "prompt": "Context: I finished the building a complete application exercises.\nTask: Give me three features to build as complete slices with tests.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "building a complete application review",
+      "prompt": "Context: Here is my code that uses building a complete application.\nTask: Review my application structure for mixed layers, missing async states and oversized commits.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-147",
+  "title": "Building a complete application",
+  "slug": "lesson-147-building-a-complete-application",
+  "module": "M30",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "One complete slice",
+      "explanation": "Repository, service and a view function for 'book a class', wired together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Yoga: 1 left | Spin: 10 left  [ada booked]",
+        "Yoga: 1 left | Spin: 10 left  [Already booked]",
+        "Yoga: 0 left | Spin: 10 left  [sam booked]",
+        "Yoga: 0 left | Spin: 10 left  [Yoga is full]"
+      ],
+      "mistakes": [
+        "Building every screen first and discovering at the end that the data model cannot support them."
+      ],
+      "challenge": "Add a cancel(classId, member) slice through the same layers.",
+      "concepts": [
+        "vertical slices",
+        "layers"
+      ],
+      "difficulty": "advanced",
+      "feature": "portfolio",
+      "appType": "class booking",
+      "id": "ex-147-01",
+      "files": {
+        "js": "examples/ex-147-01-slice.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Loading, success and error states",
+      "explanation": "A tiny state machine for an async action.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Loading…",
+        "3 classes",
+        "Loading…",
+        "Could not load: offline [Try again]"
+      ],
+      "mistakes": [
+        "Showing an empty list while loading, so users think there is no data."
+      ],
+      "challenge": "Add an 'empty' status when the data array has no items.",
+      "concepts": [
+        "async UI states",
+        "state machines"
+      ],
+      "difficulty": "intermediate",
+      "feature": "portfolio",
+      "appType": "class list",
+      "id": "ex-147-02",
+      "files": {
+        "js": "examples/ex-147-02-async-states.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Wiring the slice to the page",
+      "explanation": "Render from state, handle events with delegation and announce results.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Yoga (full) [disabled]\", \"Spin (full) [disabled]\"]",
+        "Booked Yoga"
+      ],
+      "mistakes": [
+        "Changing the DOM directly in handlers and letting it drift from the state."
+      ],
+      "challenge": "Add a 'Cancel' button for booked classes.",
+      "concepts": [
+        "rendering from state",
+        "event delegation"
+      ],
+      "difficulty": "advanced",
+      "feature": "portfolio",
+      "appType": "class booking",
+      "env": "dom",
+      "id": "ex-147-03",
+      "files": {
+        "js": "examples/ex-147-03-full-ui.js",
+        "html": "examples/ex-147-03-full-ui.html"
+      }
+    },
+    {
+      "title": "Small commits with clear messages",
+      "explanation": "Check a commit history for size and message quality.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ feat: list classes from repository",
+        "✗ wip (unclear message, too large to review)",
+        "✓ test: booking service rules",
+        "✗ fix stuff (unclear message)",
+        "✓ feat: book a class end to end"
+      ],
+      "mistakes": [
+        "Committing a week of work as 'wip' with 1,200 changed lines."
+      ],
+      "challenge": "Rewrite the two bad messages so they pass.",
+      "concepts": [
+        "git commits",
+        "incremental delivery"
+      ],
+      "difficulty": "beginner",
+      "feature": "portfolio",
+      "appType": "version control",
+      "id": "ex-147-04",
+      "files": {
+        "js": "examples/ex-147-04-commits.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-147-a",
+    "exercise-147-b",
+    "exercise-147-c"
+  ]
+}

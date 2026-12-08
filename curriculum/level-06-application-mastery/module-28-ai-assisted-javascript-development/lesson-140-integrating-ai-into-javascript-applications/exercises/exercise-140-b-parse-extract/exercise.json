@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Parse structured output safely",
+  "objective": "Parse the model's JSON reply and validate its shape before using it.",
+  "instructions": [
+    "Write `parseExtraction(reply)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three replies",
+  "expectedOutput": "{ok: true, emails: [\"ada@example.com\"], numbers: [3, 12.5]}\n{ok: false, error: \"not JSON\"}\n{ok: false, error: \"wrong shape\"}",
+  "hints": [
+    "try { data = JSON.parse(reply) } catch { ... }",
+    "Array.isArray(x) && x.every((v) => typeof v === \"string\")",
+    "Check data is an object first."
+  ],
+  "id": "exercise-140-b",
+  "dir": "exercises/exercise-140-b-parse-extract"
+}

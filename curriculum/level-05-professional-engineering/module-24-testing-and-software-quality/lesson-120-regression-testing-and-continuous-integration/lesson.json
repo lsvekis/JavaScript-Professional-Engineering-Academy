@@ -1,0 +1,340 @@
+{
+  "number": 120,
+  "openingQuestion": "A bug you fixed last month is back. How do teams make sure a fixed bug stays fixed, and that every change is checked before it ships?",
+  "objective": "Write regression tests for fixed bugs, measure coverage sensibly, find flaky tests, and run linting and tests automatically in a CI pipeline on every pull request.",
+  "prerequisites": [
+    "lesson-119",
+    "lesson-104"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "testing",
+    "ci"
+  ],
+  "starter": {
+    "code": "const pipeline = [\"install\", \"lint\", \"unit tests\", \"integration tests\", \"build\"];\nconst results = { install: true, lint: true, \"unit tests\": false };\nfor (const step of pipeline) {\n  if (!(step in results)) { console.log(\"skipped:\", step); continue; }\n  console.log((results[step] ? \"passed: \" : \"FAILED: \") + step);\n  if (!results[step]) { console.log(\"pipeline stopped\"); break; }\n}\n",
+    "note": "The code runner cannot install test frameworks, so these lessons use `academy.assert` (like `node:assert`), `academy.tests()` (a small runner with describe, test, beforeEach and run, like `node:test`, Vitest or Jest) and `academy.fn()` (a mock function like `vi.fn()` or `jest.fn()`). The test code you write is the same shape as in those tools."
+  },
+  "beginner": [
+    "A **regression** is a bug in something that used to work. A **regression test** reproduces a bug that was fixed, so if it ever comes back the test fails.",
+    "When you fix a bug: first write a test that fails because of the bug, then fix the code so it passes. Name the test after the behaviour, and mention the issue number.",
+    "**Continuous integration (CI)** runs your checks automatically (install, lint, tests, build) on every push and pull request, on a clean machine.",
+    "A red CI check blocks merging until it is fixed, so broken code does not reach the main branch."
+  ],
+  "professional": [
+    "**Coverage** tools show which lines and branches tests ran. Use them to find untested code, not as a target: 100% coverage with weak assertions proves little.",
+    "**Flaky tests** pass and fail without code changes (timing, shared state, real dates, network). Quarantine is a last resort; fix the cause, because flaky tests teach people to ignore red builds.",
+    "A typical GitHub Actions workflow: checkout, setup-node with caching, `npm ci`, `npm run lint`, `npm test`, `npm run build`, on a matrix of Node versions. Keep it fast so feedback arrives in minutes.",
+    "Protect the main branch: require the CI checks and a review before merge, and run the same scripts locally (`npm test`) as CI does."
+  ],
+  "definitions": [
+    {
+      "term": "Regression",
+      "definition": "A bug where previously working behaviour breaks."
+    },
+    {
+      "term": "Regression test",
+      "definition": "A test that reproduces a fixed bug so it cannot silently return."
+    },
+    {
+      "term": "Continuous integration",
+      "definition": "Automatically building and testing every change in a clean environment."
+    },
+    {
+      "term": "Code coverage",
+      "definition": "A measure of which lines and branches were executed by the tests."
+    },
+    {
+      "term": "Flaky test",
+      "definition": "A test that passes or fails inconsistently without code changes."
+    }
+  ],
+  "visual": {
+    "object": "object-093",
+    "title": "Regression investigation studio",
+    "caption": "Reproduce a reported bug, pin it with a failing test, fix it and watch the pipeline turn green."
+  },
+  "prediction": {
+    "code": "const lines = { 1: true, 2: true, 3: false, 4: true };\nconst pct = Object.values(lines).filter(Boolean).length / Object.keys(lines).length * 100;\nconsole.log(pct + \"% covered\");\n",
+    "question": "What is printed?",
+    "options": [
+      "75% covered",
+      "100% covered",
+      "3% covered",
+      "25% covered"
+    ],
+    "answer": 0,
+    "explanation": "3 of 4 lines ran. Coverage says nothing about whether the assertions were good."
+  },
+  "debugging": "debug-120",
+  "scenario": {
+    "title": "A pull request blocked by CI",
+    "text": "A contributor opens a pull request that changes date formatting. CI runs lint and 1,200 tests on Node 20 and 22; one regression test for an old time-zone bug fails on Node 22 only. The red check blocks the merge until the contributor fixes it, before any user sees the bug again.",
+    "code": "const checks = { lint: \"pass\", \"test (node 20)\": \"pass\", \"test (node 22)\": \"fail\" };\nconsole.log(Object.values(checks).every((c) => c === \"pass\") ? \"mergeable\" : \"blocked\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-120-1",
+      "typeLabel": "Concept",
+      "question": "What is a regression test?",
+      "options": [
+        "A test for new features",
+        "A test reproducing a fixed bug so it cannot return unnoticed",
+        "A performance test",
+        "A random test"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-120-2",
+      "typeLabel": "Concept",
+      "question": "What does CI do?",
+      "options": [
+        "Deploys to users only",
+        "Runs checks automatically on every change",
+        "Writes tests",
+        "Reviews code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is CD.",
+        "Correct.",
+        "No.",
+        "Humans do that."
+      ]
+    },
+    {
+      "id": "q-120-3",
+      "typeLabel": "Concept",
+      "question": "Why use npm ci in CI instead of npm install?",
+      "options": [
+        "It is newer",
+        "It installs exactly the locked versions from a clean state",
+        "It skips tests",
+        "It is required by GitHub"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-120-4",
+      "typeLabel": "Identify the bug",
+      "question": "A test fails only on Saturdays and Sundays. What is the likely cause?",
+      "options": [
+        "A slow CI server",
+        "The code under test reads the real current date",
+        "A network outage",
+        "Node version"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: inject the date.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-120-5",
+      "typeLabel": "Concept",
+      "question": "What does 100% line coverage guarantee?",
+      "options": [
+        "No bugs",
+        "Every line ran at least once during tests",
+        "Every branch is correct",
+        "Fast tests"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Far from it.",
+        "Correct, and nothing more.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-120-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A flaky test keeps failing CI. Re-run until green, or find and fix the cause?",
+      "options": [
+        "Re-run",
+        "Fix the cause",
+        "Delete it",
+        "Disable CI"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides real problems.",
+        "Correct.",
+        "Loses protection.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Pin every fixed bug with a regression test.",
+    "CI runs lint, tests and build on every change.",
+    "Use coverage to find gaps, not as a goal.",
+    "Fix flaky tests at the cause."
+  ],
+  "relatedProject": "project-50",
+  "next": "lesson-121",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "regression testing and CI",
+      "prompt": "Context: I am learning regression testing and CI in JavaScript.\nTask: Explain regression tests and CI using a factory quality-control line that checks every product as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "regression testing and CI drill",
+      "prompt": "Context: I have practised regression testing and CI.\nTask: Give me five CI pipeline results and ask whether each pull request can merge.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "regression testing and CI bug",
+      "prompt": "Context: One of my tests fails randomly in CI but always passes locally.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "regression testing and CI practice",
+      "prompt": "Context: I finished the regression testing and CI exercises.\nTask: Give me three bug reports to turn into regression tests.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "regression testing and CI review",
+      "prompt": "Context: Here is my code that uses regression testing and CI.\nTask: Review my CI workflow for missing steps, slow installs and unpinned versions.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-120",
+  "title": "Regression testing and continuous integration",
+  "slug": "lesson-120-regression-testing-and-continuous-integration",
+  "module": "M24",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Pin a bug with a test",
+      "explanation": "The bug report becomes a test case that stays in the suite forever.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ parses simple prices",
+        "✓ regression #212: thousands separators",
+        "✓ regression #212: spaces around the amount",
+        "3 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Fixing the bug without adding a test, so a later refactor brings it back."
+      ],
+      "challenge": "Add a regression test for \"1.299,00\" (European format) and decide what should happen.",
+      "concepts": [
+        "regression tests",
+        "bug reports"
+      ],
+      "difficulty": "beginner",
+      "feature": "CI",
+      "appType": "shop",
+      "id": "ex-120-01",
+      "files": {
+        "js": "examples/ex-120-01-regression-test.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "What coverage does and does not tell you",
+      "explanation": "A tiny coverage counter shows a branch the tests never reach.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "branches covered: 2/3 (67%)",
+        "never run: [\"bigOrder\"]"
+      ],
+      "mistakes": [
+        "Chasing a coverage percentage with tests that execute code but assert nothing."
+      ],
+      "challenge": "Add the missing test and also a member with a big order: which rule wins?",
+      "concepts": [
+        "coverage",
+        "branches"
+      ],
+      "difficulty": "intermediate",
+      "feature": "CI",
+      "appType": "pricing",
+      "id": "ex-120-02",
+      "files": {
+        "js": "examples/ex-120-02-coverage.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Finding a flaky test",
+      "explanation": "Run a test many times with different conditions to expose hidden dependence on time.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pass pass pass pass pass FAIL FAIL",
+        "flaky on 2 days of 7; fix: pass the date in"
+      ],
+      "mistakes": [
+        "Re-running a red build until it goes green instead of fixing the flaky test."
+      ],
+      "challenge": "Write two deterministic tests, one with a Saturday and one with a Wednesday.",
+      "concepts": [
+        "flaky tests",
+        "determinism"
+      ],
+      "difficulty": "intermediate",
+      "feature": "CI",
+      "appType": "shipping",
+      "id": "ex-120-03",
+      "files": {
+        "js": "examples/ex-120-03-flaky.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A CI workflow checker",
+      "explanation": "Read a GitHub Actions workflow and check it has the steps a JavaScript project needs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ actions/checkout",
+        "✓ actions/setup-node",
+        "✓ npm ci",
+        "✗ missing npm run lint",
+        "✓ npm test",
+        "✓ npm run build",
+        "runs on pull requests: true | node versions: 20, 22"
+      ],
+      "mistakes": [
+        "Using npm install in CI, which can change the lock file; npm ci installs exactly what is locked."
+      ],
+      "challenge": "Add a check that the workflow caches npm.",
+      "concepts": [
+        "CI",
+        "GitHub Actions"
+      ],
+      "difficulty": "advanced",
+      "feature": "CI",
+      "appType": "team workflow",
+      "id": "ex-120-04",
+      "files": {
+        "js": "examples/ex-120-04-ci-workflow.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-120-a",
+    "exercise-120-b",
+    "exercise-120-c"
+  ]
+}

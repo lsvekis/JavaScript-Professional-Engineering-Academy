@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-109-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Site stays open",
+      "kind": "output",
+      "expect": [
+        "Site is open"
+      ]
+    }
+  ]
+}

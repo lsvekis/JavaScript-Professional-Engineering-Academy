@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-119",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Mock is used",
+      "kind": "output",
+      "expect": [
+        "\u2713 notifies the user once",
+        "1 passed, 0 failed"
+      ]
+    }
+  ]
+}

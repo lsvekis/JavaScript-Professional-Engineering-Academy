@@ -1,0 +1,29 @@
+{
+  "id": "debug-057",
+  "slug": "icon-click-loses-id",
+  "lesson": "lesson-057",
+  "level": 3,
+  "category": "event.target",
+  "title": "Clicking the icon deletes nothing",
+  "env": "dom",
+  "html": "<button class=\"delete\" type=\"button\" data-id=\"42\"><span class=\"icon\">🗑</span> Delete</button>\n",
+  "problem": "Clicking the trash icon inside the Delete button should delete item 42, but it logs \"Deleting undefined\". Clicking the button's text works.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log event.target inside the handler.",
+    "Compare target with currentTarget when the span is clicked."
+  ],
+  "expected": "Deleting 42",
+  "actual": "Deleting undefined",
+  "hints": [
+    "Which element received the click: the button or the span?",
+    "event.target is the span, which has no data-id.",
+    "Read the data from the element that has the listener: event.currentTarget."
+  ],
+  "rootCause": "event.target is the innermost element clicked, the span, which has no data-id. The id lives on the button, which is event.currentTarget.",
+  "prevention": [
+    "Read data from event.currentTarget when the listener is on the element that holds it.",
+    "With delegation, use event.target.closest(selector).",
+    "Test clicks on child elements, not only on the element itself."
+  ]
+}

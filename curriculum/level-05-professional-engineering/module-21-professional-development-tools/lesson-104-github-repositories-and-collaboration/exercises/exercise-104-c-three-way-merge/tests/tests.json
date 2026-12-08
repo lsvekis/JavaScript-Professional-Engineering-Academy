@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-104-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Merges and reports conflicts",
+      "kind": "output",
+      "expect": [
+        "{result: {theme: \"dark\", pageSize: 50, lang: \"en\", beta: true}, conflicts: [\"lang\"]}"
+      ]
+    },
+    {
+      "name": "Same change on both sides",
+      "kind": "value",
+      "expr": "merge({ a: 1 }, { a: 2 }, { a: 2 })",
+      "expect": {
+        "result": {
+          "a": 2
+        },
+        "conflicts": []
+      }
+    }
+  ]
+}

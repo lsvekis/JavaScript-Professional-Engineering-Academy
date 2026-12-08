@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-017",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Month 5: $500",
+      "kind": "output",
+      "expect": [
+        "Month 5: $500"
+      ]
+    },
+    {
+      "name": "balance reaches the goal",
+      "kind": "value",
+      "expr": "balance >= GOAL",
+      "expect": true
+    }
+  ]
+}

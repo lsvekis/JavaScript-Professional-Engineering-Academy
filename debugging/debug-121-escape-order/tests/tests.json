@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-121",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Escapes once",
+      "kind": "output",
+      "expect": [
+        "a &lt; b &amp;&amp; c"
+      ]
+    }
+  ]
+}

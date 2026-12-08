@@ -1,0 +1,338 @@
+{
+  "number": 129,
+  "openingQuestion": "The shape of your data decides which features are easy and which are painful. How do you design data that stays correct as the application grows?",
+  "objective": "Model data: identify entities, attributes and relationships, choose keys, normalise to avoid duplication, validate with schemas and plan for change with versions and migrations.",
+  "prerequisites": [
+    "lesson-128",
+    "lesson-114"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "application-design",
+    "data-modeling"
+  ],
+  "starter": {
+    "code": "const members = [{ id: 1, name: \"Ada\" }, { id: 2, name: \"Sam\" }];\nconst classes = [{ id: 10, title: \"Yoga 7am\", capacity: 12 }];\nconst bookings = [{ memberId: 1, classId: 10 }, { memberId: 2, classId: 10 }];\nfor (const b of bookings) console.log(members.find((m) => m.id === b.memberId).name, \"->\", classes.find((c) => c.id === b.classId).title);\n",
+    "note": "Planning lessons still run code: requirements, stories, architecture rules and schedules are written as data so you can check them automatically, the way professional teams lint their designs and plans."
+  },
+  "beginner": [
+    "An **entity** is a kind of thing the application keeps data about: Member, Class, Booking. Each has **attributes** (name, capacity, date).",
+    "Give every entity a stable **id**. Refer to other entities by id instead of copying their data, so a change happens in one place.",
+    "**Relationships** connect entities: one-to-many (a class has many bookings), many-to-many (members and classes, through bookings).",
+    "Write down the rules for each attribute: type, required or optional, allowed values. These become validation and database constraints."
+  ],
+  "professional": [
+    "**Normalise** to remove duplicated facts (a member's email stored once), then denormalise deliberately for speed where measurements justify it, and document why.",
+    "Model money as integer cents, dates as ISO strings or timestamps with time zones made explicit, and status as an enum of allowed values.",
+    "Schemas change: add a `version` to stored documents or use migrations (numbered scripts that change the database step by step), and write code that reads old data safely.",
+    "Think about the lifecycle of each record: who creates it, who can change it, when it is deleted or archived, and what must stay for audits or law."
+  ],
+  "definitions": [
+    {
+      "term": "Entity",
+      "definition": "A kind of object the system stores data about."
+    },
+    {
+      "term": "Relationship",
+      "definition": "A link between entities, such as one-to-many or many-to-many."
+    },
+    {
+      "term": "Foreign key",
+      "definition": "An attribute holding the id of a related entity."
+    },
+    {
+      "term": "Normalisation",
+      "definition": "Structuring data so each fact is stored once."
+    },
+    {
+      "term": "Migration",
+      "definition": "A versioned, repeatable change to a data schema."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "See how entities and relationships map to the data layer and repositories."
+  },
+  "prediction": {
+    "code": "console.log(0.1 + 0.2 === 0.3, 10 + 20 === 30);\n",
+    "question": "What is printed?",
+    "options": [
+      "true true",
+      "false true",
+      "false false",
+      "true false"
+    ],
+    "answer": 1,
+    "explanation": "Floating-point dollars drift; integer cents add exactly. Store money as cents."
+  },
+  "debugging": "debug-129",
+  "scenario": {
+    "title": "A studio's data model",
+    "text": "The booking system models Member, Class, Session (a class on a date) and Booking. Bookings reference members and sessions by id, prices are integer cents, and status is one of booked, waiting or cancelled. When the studio later adds memberships, a migration adds a table instead of changing every booking.",
+    "code": "const entities = [\"Member\", \"Class\", \"Session\", \"Booking\"];\nconsole.log(entities.join(\" · \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-129-1",
+      "typeLabel": "Concept",
+      "question": "What is an entity?",
+      "options": [
+        "A function",
+        "A kind of thing the system stores data about",
+        "A database server",
+        "A CSS class"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-129-2",
+      "typeLabel": "Concept",
+      "question": "Members and classes, linked by bookings: which relationship?",
+      "options": [
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many",
+        "None"
+      ],
+      "answer": 2,
+      "explanations": [
+        "No.",
+        "Each side has many of the other.",
+        "Correct.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-129-3",
+      "typeLabel": "Concept",
+      "question": "How should money be stored?",
+      "options": [
+        "Floating-point dollars",
+        "Integer cents",
+        "Strings like \"$5\"",
+        "Any number"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Rounding errors.",
+        "Correct.",
+        "Hard to compute.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-129-4",
+      "typeLabel": "Identify the bug",
+      "question": "A customer changed their email, but old orders still show the old one. Cause?",
+      "options": [
+        "Caching",
+        "The email was copied into each order instead of referenced",
+        "A database bug",
+        "A typo"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Possibly, but no.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-129-5",
+      "typeLabel": "Concept",
+      "question": "What is a migration?",
+      "options": [
+        "Moving servers",
+        "A versioned change to the data schema",
+        "A backup",
+        "A user import"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-129-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Free text for order status, or an enum of allowed values?",
+      "options": [
+        "Free text",
+        "An enum",
+        "Numbers only",
+        "Booleans"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leads to \"Done\", \"done \" and \"finished\".",
+        "Correct.",
+        "Unclear.",
+        "Too few states."
+      ]
+    }
+  ],
+  "summary": [
+    "Identify entities, attributes and relationships.",
+    "Reference by id; store each fact once.",
+    "Use precise types: cents, ISO dates, enums.",
+    "Version data and change it with migrations."
+  ],
+  "relatedProject": "project-56",
+  "next": "lesson-130",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "data modeling",
+      "prompt": "Context: I am learning data modeling in JavaScript.\nTask: Explain entities, relationships and normalisation using a school (students, courses, enrolments) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "data modeling drill",
+      "prompt": "Context: I have practised data modeling.\nTask: Give me five data designs and ask which duplicate facts.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "data modeling bug",
+      "prompt": "Context: Changing a customer's details leaves old values in other places.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "data modeling practice",
+      "prompt": "Context: I finished the data modeling exercises.\nTask: Give me three domains to model as entities with relationships and schemas.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "data modeling review",
+      "prompt": "Context: Here is my code that uses data modeling.\nTask: Review my data model for duplicated facts, wrong money types and missing constraints.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-129",
+  "title": "Modeling application data",
+  "slug": "lesson-129-modeling-application-data",
+  "module": "M26",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The cost of duplicated data",
+      "explanation": "Copying a member's email into every booking means one change leaves stale copies.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "emails for Ada: [\"ada@new.example\", \"ada@old.example\"]",
+        "normalised: [\"ada@new.example\"]"
+      ],
+      "mistakes": [
+        "Copying related data into every record to avoid a lookup."
+      ],
+      "challenge": "Add a member name change and check both models.",
+      "concepts": [
+        "normalisation",
+        "references"
+      ],
+      "difficulty": "beginner",
+      "feature": "data modeling",
+      "appType": "bookings",
+      "id": "ex-129-01",
+      "files": {
+        "js": "examples/ex-129-01-duplication.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "One-to-many and many-to-many",
+      "explanation": "Bookings link members and classes; counts come from the link table.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Yoga: Ada, Sam",
+        "Spin: Ada",
+        "Ada has 2 booking(s)",
+        "Sam has 1 booking(s)",
+        "Lee has 0 booking(s)"
+      ],
+      "mistakes": [
+        "Storing a list of class names inside each member, which makes \"who is in this class?\" slow and error-prone."
+      ],
+      "challenge": "Add an index (a Map) from classId to bookings for faster lookups.",
+      "concepts": [
+        "relationships",
+        "join tables"
+      ],
+      "difficulty": "intermediate",
+      "feature": "data modeling",
+      "appType": "fitness studio",
+      "id": "ex-129-02",
+      "files": {
+        "js": "examples/ex-129-02-relationships.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A schema for an entity",
+      "explanation": "Describe each attribute's type and rules once, then validate records against it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[]",
+        "[\"id has the wrong format\", \"memberId must be a number\", \"classId is required\", \"status must be one of booked/waiting/cancelled\", \"priceCents must be a whole number\", \"note is not allowed\"]"
+      ],
+      "mistakes": [
+        "Storing money as floating-point dollars (15.5) and getting rounding errors."
+      ],
+      "challenge": "Add a createdAt attribute that must be an ISO date string.",
+      "concepts": [
+        "schemas",
+        "validation",
+        "enums"
+      ],
+      "difficulty": "intermediate",
+      "feature": "data modeling",
+      "appType": "bookings",
+      "id": "ex-129-03",
+      "files": {
+        "js": "examples/ex-129-03-schema.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Versioned data and migrations",
+      "explanation": "Old records are upgraded step by step to the current version when read.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{version: 3, id: \"b1\", priceCents: 1500, status: \"cancelled\"}",
+        "{version: 3, id: \"b2\", priceCents: 900, status: \"booked\"}",
+        "{version: 3, id: \"b3\", priceCents: 1200, status: \"waiting\"}"
+      ],
+      "mistakes": [
+        "Changing the shape of stored data and crashing on every record saved before the change."
+      ],
+      "challenge": "Add migration 3 that renames classId to sessionId.",
+      "concepts": [
+        "migrations",
+        "versioning"
+      ],
+      "difficulty": "advanced",
+      "feature": "data modeling",
+      "appType": "long-lived data",
+      "id": "ex-129-04",
+      "files": {
+        "js": "examples/ex-129-04-migrations.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-129-a",
+    "exercise-129-b",
+    "exercise-129-c"
+  ]
+}

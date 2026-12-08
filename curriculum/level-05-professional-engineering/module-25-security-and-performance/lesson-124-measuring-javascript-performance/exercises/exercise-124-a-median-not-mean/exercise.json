@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Median, not mean",
+  "objective": "Report the median so one slow outlier does not distort the result.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "typical time: 20 ms",
+      "typical time: 60.43 ms (roughly)",
+      "typical time: 21 ms",
+      "typical time: 300 ms"
+    ],
+    "answer": 1,
+    "explanation": "The 300 ms outlier pulls the mean far above what most runs took."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Sort a copy of the times numerically and take the middle value.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "seven timings",
+  "expectedOutput": "typical time: 21 ms",
+  "hints": [
+    "What does one slow run do to the average?",
+    "Sort with (a, b) => a - b.",
+    "sorted[Math.floor(sorted.length / 2)]"
+  ],
+  "id": "exercise-124-a",
+  "dir": "exercises/exercise-124-a-median-not-mean"
+}

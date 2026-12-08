@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Integration tests for an orders API",
+  "objective": "Write integration tests that call an API and check status and body.",
+  "instructions": [
+    "Write the three tests as async functions.",
+    "Check status codes and bodies with assert.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "orders API",
+  "expectedOutput": "✓ creates an order\n✓ rejects a zero quantity\n✓ lists created orders\n3 passed, 0 failed",
+  "hints": [
+    "const app = buildApp(); inside each test.",
+    "const r = await app.request(\"POST\", \"/orders\", { body: { item: \"pen\", qty: 2 } });",
+    "assert.deepEqual(r.json(), { id: 1, item: \"pen\", qty: 2 })"
+  ],
+  "id": "exercise-117-b",
+  "dir": "exercises/exercise-117-b-test-orders-api"
+}

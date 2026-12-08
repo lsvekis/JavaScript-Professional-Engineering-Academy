@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A reusable test harness",
+  "objective": "Write a helper that creates an app with seeded data and a simple client for tests.",
+  "instructions": [
+    "Write `async function createHarness(buildApp, seed)`.",
+    "Run the seed after the app has created its tables.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two tests",
+  "expectedOutput": "✓ seeded notes are listed\n✓ posting stores a row\n2 passed, 0 failed",
+  "hints": [
+    "const db = academy.db(); const server = await buildApp(db);",
+    "for (const sql of seed) await db.exec(sql);",
+    "const call = async (m, u, b) => { const r = await server.request(m, u, b ? { body: b } : {}); return { status: r.status, body: r.json() }; };"
+  ],
+  "id": "exercise-117-c",
+  "dir": "exercises/exercise-117-c-test-harness"
+}

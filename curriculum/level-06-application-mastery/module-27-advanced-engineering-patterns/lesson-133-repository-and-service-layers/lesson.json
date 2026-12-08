@@ -1,0 +1,338 @@
+{
+  "number": 133,
+  "openingQuestion": "If SQL queries are spread through your route handlers, switching databases or testing a rule means touching everything. Where should data access and business rules live?",
+  "objective": "Separate an application into a repository layer (data access behind a small interface) and a service layer (business rules and workflows), keep handlers thin, and test each layer alone.",
+  "prerequisites": [
+    "lesson-132",
+    "lesson-114"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "engineering-patterns",
+    "layered-services"
+  ],
+  "starter": {
+    "code": "const repo = { rows: [], save(b) { this.rows.push(b); return b; }, countFor(member) { return this.rows.filter((r) => r.member === member).length; } };\nconst service = { book(member, cls) { if (repo.countFor(member) >= 2) throw new Error(\"limit reached\"); return repo.save({ member, cls }); } };\nservice.book(\"Ada\", \"Yoga\");\nservice.book(\"Ada\", \"Spin\");\ntry { service.book(\"Ada\", \"Pilates\"); } catch (e) { console.log(e.message); }\nconsole.log(repo.rows.length, \"bookings\");\n",
+    "note": "Patterns are named, reusable answers to problems that keep coming back. Each one here runs as plain JavaScript, so you can see exactly what it does before you use it in a larger application."
+  },
+  "beginner": [
+    "A **repository** is an object that hides where data is stored. Callers say `bookings.save(b)` or `bookings.findByMember(id)`; they do not know if it is SQL, a file or memory.",
+    "A **service** holds the business rules: \"a member can book at most two classes a day\". It uses repositories but contains no SQL.",
+    "Route handlers (or UI code) stay **thin**: read input, call a service, turn the result into a response.",
+    "Because the layers only talk through small interfaces, you can test a service with an in-memory repository and no database at all."
+  ],
+  "professional": [
+    "Design repository methods around what the application needs (`findUpcomingByMember`), not generic `query(sql)` passthroughs that leak storage details.",
+    "Services own **transactions and workflows**: book a class, charge, send a confirmation. If a step fails, the service decides what to undo.",
+    "Return domain objects or plain data from repositories, not database rows with storage-specific names, and map errors (unique constraint) to domain errors (AlreadyBooked).",
+    "Keep the layers honest with tests: unit tests for services using fake repositories, integration tests for repositories against the real database."
+  ],
+  "definitions": [
+    {
+      "term": "Repository",
+      "definition": "An object that provides collection-like access to stored data and hides how it is stored."
+    },
+    {
+      "term": "Service layer",
+      "definition": "Code holding business rules and workflows, between the handlers and the repositories."
+    },
+    {
+      "term": "Thin handler",
+      "definition": "A route or UI handler that only translates input and output and delegates the work."
+    },
+    {
+      "term": "In-memory repository",
+      "definition": "A repository implementation that keeps data in memory, used for tests and prototypes."
+    },
+    {
+      "term": "Domain error",
+      "definition": "An error that describes a business rule failure, such as LimitReached, rather than a storage failure."
+    }
+  ],
+  "visual": {
+    "object": "object-088",
+    "title": "Database query explorer",
+    "caption": "See the queries a repository runs on behalf of the service above it."
+  },
+  "prediction": {
+    "code": "const store = new Map([[1, { n: 1 }]]);\nconst get = (id) => ({ ...store.get(id) });\nconst a = get(1);\na.n = 5;\nconsole.log(store.get(1).n, a.n);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 5",
+      "5 5",
+      "1 1",
+      "5 1"
+    ],
+    "answer": 0,
+    "explanation": "get returns a copy, so changing it leaves the stored object at 1."
+  },
+  "debugging": "debug-133",
+  "scenario": {
+    "title": "Switching databases without rewriting the app",
+    "text": "A small CRM started with a JSON file for storage. Because every read and write went through four repositories, moving to a SQL database meant writing four new repository implementations and running the same 30 repository tests against them. The services, handlers and 120 service tests did not change.",
+    "code": "const repositories = 4, serviceTestsChanged = 0;\nconsole.log(repositories + \" repositories rewritten, \" + serviceTestsChanged + \" service tests changed\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-133-1",
+      "typeLabel": "Concept",
+      "question": "Where should the rule 'at most two bookings a day' live?",
+      "options": [
+        "In the SQL",
+        "In the service layer",
+        "In the route handler",
+        "In the HTML form only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Storage is not the place for workflows.",
+        "Correct.",
+        "Handlers should be thin.",
+        "Users can bypass it."
+      ]
+    },
+    {
+      "id": "q-133-2",
+      "typeLabel": "Concept",
+      "question": "What is a repository's job?",
+      "options": [
+        "Business rules",
+        "Hide how data is stored behind purposeful methods",
+        "Render pages",
+        "Send emails"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the service.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-133-3",
+      "typeLabel": "Concept",
+      "question": "How can you unit test a service without a database?",
+      "options": [
+        "You cannot",
+        "Give it an in-memory or fake repository",
+        "Mock SQL strings",
+        "Use production"
+      ],
+      "answer": 1,
+      "explanations": [
+        "You can.",
+        "Correct.",
+        "Fragile.",
+        "Never."
+      ]
+    },
+    {
+      "id": "q-133-4",
+      "typeLabel": "Identify the bug",
+      "question": "A caller changes an object from findById and the database row changes without save. Why?",
+      "options": [
+        "Auto-save",
+        "The repository returned its stored object, not a copy",
+        "SQL triggers",
+        "Caching is off"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-133-5",
+      "typeLabel": "Compare two solutions",
+      "question": "A repository method query(sql) or findUpcomingByMember(id)?",
+      "options": [
+        "query(sql)",
+        "findUpcomingByMember(id)",
+        "Both are equal",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaks storage details.",
+        "Correct: purposeful interface.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-133-6",
+      "typeLabel": "Concept",
+      "question": "A unique-constraint failure in the repository should reach the user as…",
+      "options": [
+        "The raw SQL error",
+        "A domain error such as AlreadyBooked mapped to a clear response",
+        "A 200",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaks internals.",
+        "Correct.",
+        "Wrong.",
+        "Hides failure."
+      ]
+    }
+  ],
+  "summary": [
+    "Repositories hide storage behind purposeful methods.",
+    "Services hold business rules and workflows.",
+    "Handlers stay thin and map errors to responses.",
+    "Test services with fake repositories; test repositories against storage."
+  ],
+  "relatedProject": "project-56",
+  "next": "lesson-134",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "repository and service layers",
+      "prompt": "Context: I am learning repository and service layers in JavaScript.\nTask: Explain repositories and services using a library (librarian, catalogue, shelves) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "repository and service layers drill",
+      "prompt": "Context: I have practised repository and service layers.\nTask: Give me four snippets and ask which layer each line belongs in.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "repository and service layers bug",
+      "prompt": "Context: My route handlers are 200 lines of SQL and rules.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "repository and service layers practice",
+      "prompt": "Context: I finished the repository and service layers exercises.\nTask: Give me three features to split into handler, service and repository.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "repository and service layers review",
+      "prompt": "Context: Here is my code that uses repository and service layers.\nTask: Review my layers for SQL in services, rules in handlers and repositories that leak stored objects.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-133",
+  "title": "Repository and service layers",
+  "slug": "lesson-133-repository-and-service-layers",
+  "module": "M27",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "An in-memory repository",
+      "explanation": "A repository with the methods the application needs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{id: 2, name: \"Sam\", email: \"sam@example.com\"}",
+        "null",
+        "count 2"
+      ],
+      "mistakes": [
+        "Returning the stored object itself, so callers can change stored data without saving."
+      ],
+      "challenge": "Add update(id, changes) that returns null for an unknown id.",
+      "concepts": [
+        "repository",
+        "encapsulation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "member records",
+      "id": "ex-133-01",
+      "files": {
+        "js": "examples/ex-133-01-memory-repo.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The same interface over SQL",
+      "explanation": "The academy's practice database behind the same repository methods. Real database drivers are asynchronous, so these methods return promises.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{id: 1, name: \"Ada\", email: \"ada@example.com\"}",
+        "count 2"
+      ],
+      "mistakes": [
+        "Letting SQL strings leak into services and route handlers."
+      ],
+      "challenge": "Add findById and compare it with the in-memory version.",
+      "concepts": [
+        "repository",
+        "SQL"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "member records",
+      "id": "ex-133-02",
+      "files": {
+        "js": "examples/ex-133-02-sql-repo.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A service with business rules",
+      "explanation": "The service enforces rules and talks to repositories only.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ok spin",
+        "LimitReached: Class full",
+        "ok spin",
+        "LimitReached: Two bookings per day",
+        "Error: No class pilates"
+      ],
+      "mistakes": [
+        "Putting the capacity check in the route handler, where other callers skip it."
+      ],
+      "challenge": "Add a rule that bookings close one hour before the class.",
+      "concepts": [
+        "service layer",
+        "domain errors"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "class booking",
+      "id": "ex-133-03",
+      "files": {
+        "js": "examples/ex-133-03-service.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A thin handler",
+      "explanation": "The handler translates; the service decides; errors map to status codes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 {id: 1, name: \"Ada\"}",
+        "404 {error: \"Member 7 not found\"}",
+        "400 {error: \"id must be a whole number\"}"
+      ],
+      "mistakes": [
+        "Returning raw internal error messages (with SQL) for unexpected errors."
+      ],
+      "challenge": "Add a Conflict error that maps to 409.",
+      "concepts": [
+        "thin handlers",
+        "error mapping"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "REST API",
+      "id": "ex-133-04",
+      "files": {
+        "js": "examples/ex-133-04-thin-handler.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-133-a",
+    "exercise-133-b",
+    "exercise-133-c"
+  ]
+}

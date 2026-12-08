@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-144-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Gates releases",
+      "kind": "output",
+      "expect": [
+        "{allowed: true, reasons: []}",
+        "{allowed: false, reasons: [\"tests is fail\", \"coverage 72% below 80%\", \"no approval\", \"release freeze is active\"]}"
+      ]
+    },
+    {
+      "name": "Vulnerabilities",
+      "kind": "value",
+      "expr": "gate({ checks: {}, coverage: 90, criticalVulns: 2, stagingSmoke: true, approvedBy: \"a\" }).reasons.join()",
+      "expect": "2 critical vulnerabilities"
+    }
+  ]
+}

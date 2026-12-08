@@ -1,0 +1,343 @@
+{
+  "number": 112,
+  "openingQuestion": "Two APIs can do the same job, yet one is a pleasure to use and the other is a guessing game. What makes an API predictable?",
+  "objective": "Design REST APIs: resources and URLs, methods, status codes, consistent JSON and error shapes, filtering, pagination and versioning.",
+  "prerequisites": [
+    "lesson-111"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "server-side",
+    "api-design"
+  ],
+  "starter": {
+    "code": "const routes = [\n  [\"GET\", \"/products\", \"list products\"],\n  [\"POST\", \"/products\", \"create a product\"],\n  [\"GET\", \"/products/:id\", \"read one product\"],\n  [\"PATCH\", \"/products/:id\", \"change some fields\"],\n  [\"DELETE\", \"/products/:id\", \"delete a product\"]\n];\nfor (const [method, path, meaning] of routes) console.log(method.padEnd(6), path.padEnd(14), meaning);\n",
+    "note": "The code runner is a browser, so these lessons use `academy.createServer(handler)`, a stand-in for Node's `http.createServer`. The handler receives the same kind of `req` and `res` objects, and `server.request(method, url, { headers, body })` plays the part of a client such as fetch or curl. `academy.db()` is a small in-memory SQL database with the same async style as SQLite drivers."
+  },
+  "beginner": [
+    "**REST** organises an API around **resources** (nouns such as products or orders), each with a URL: `/products` for the collection and `/products/42` for one item.",
+    "The **HTTP method** says what to do: GET reads, POST creates, PUT replaces, PATCH changes some fields, DELETE removes.",
+    "**Status codes** report the result: 200 OK, 201 Created (with the new item), 204 No Content (after a delete), 400 invalid input, 404 not found, 409 conflict.",
+    "Keep responses **consistent**: the same field names everywhere, and one error shape such as `{ \"error\": { \"code\": \"VALIDATION\", \"message\": \"...\" } }`."
+  ],
+  "professional": [
+    "Use query parameters for filtering, sorting and pagination (`/products?category=lamps&sort=-price&limit=20&page=2`) and return pagination metadata (total, page, limit) alongside the data.",
+    "GET, PUT and DELETE should be **idempotent**: repeating them has the same effect as doing them once. POST is not, so clients retrying a POST can create duplicates; idempotency keys solve that.",
+    "Version breaking changes (`/v2/products` or a header) and never silently change a field's meaning. Additive changes (new optional fields) are safe.",
+    "Validate input against a schema and return all field errors at once, with field names, so client developers can fix requests quickly. Document the API (OpenAPI is the common format)."
+  ],
+  "definitions": [
+    {
+      "term": "REST",
+      "definition": "An API style built on resources identified by URLs and manipulated with HTTP methods."
+    },
+    {
+      "term": "Resource",
+      "definition": "A thing the API exposes, such as a product, with its own URL."
+    },
+    {
+      "term": "Idempotent",
+      "definition": "Repeating the request has the same effect as making it once."
+    },
+    {
+      "term": "Pagination",
+      "definition": "Returning a large collection in pages with limit and page (or cursor) parameters."
+    },
+    {
+      "term": "OpenAPI",
+      "definition": "A standard format for describing REST APIs, used for documentation and client generation."
+    }
+  ],
+  "visual": {
+    "object": "object-085",
+    "title": "REST route builder",
+    "caption": "Pick a resource and an action to see the method, URL, status codes and response shape a REST API should use."
+  },
+  "prediction": {
+    "code": "const calls = [\"DELETE /cart/7\", \"DELETE /cart/7\", \"POST /orders\", \"POST /orders\"];\nconst state = { cart7: true, orders: 0 };\nfor (const c of calls) { if (c.startsWith(\"DELETE\")) state.cart7 = false; else state.orders++; }\nconsole.log(state.cart7, state.orders);\n",
+    "question": "What is printed?",
+    "options": [
+      "false 2",
+      "false 1",
+      "true 2",
+      "false 0"
+    ],
+    "answer": 0,
+    "explanation": "Deleting twice leaves the same state (idempotent); posting twice creates two orders (not idempotent)."
+  },
+  "debugging": "debug-112",
+  "scenario": {
+    "title": "A public product API",
+    "text": "A furniture shop publishes its catalogue API for partner sites. Consistent URLs, pagination metadata and one error shape mean partners integrate in a day, and the /v1 prefix lets the shop launch /v2 later without breaking them.",
+    "code": "console.log([\"GET /v1/products?page=1&limit=20\", \"GET /v1/products/42\"].join(\"\\n\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-112-1",
+      "typeLabel": "Concept",
+      "question": "Which URL best names a collection of orders?",
+      "options": [
+        "/getOrders",
+        "/orders",
+        "/order-list.json",
+        "/api?action=orders"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Verbs belong in the method.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-112-2",
+      "typeLabel": "Concept",
+      "question": "Which method changes only some fields?",
+      "options": [
+        "PUT",
+        "PATCH",
+        "POST",
+        "GET"
+      ],
+      "answer": 1,
+      "explanations": [
+        "PUT replaces the whole resource.",
+        "Correct.",
+        "POST creates.",
+        "GET reads."
+      ]
+    },
+    {
+      "id": "q-112-3",
+      "typeLabel": "Concept",
+      "question": "What status fits a successful DELETE with no body?",
+      "options": [
+        "200",
+        "201",
+        "204",
+        "404"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Possible with a body.",
+        "That is for creation.",
+        "Correct.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-112-4",
+      "typeLabel": "Concept",
+      "question": "Which method is NOT idempotent?",
+      "options": [
+        "GET",
+        "PUT",
+        "DELETE",
+        "POST"
+      ],
+      "answer": 3,
+      "explanations": [
+        "It is.",
+        "It is.",
+        "It is.",
+        "Correct."
+      ]
+    },
+    {
+      "id": "q-112-5",
+      "typeLabel": "Identify the bug",
+      "question": "An API returns 200 with { error: \"Not found\" }. What is wrong?",
+      "options": [
+        "Nothing",
+        "The status should be 404 so clients can rely on it",
+        "It should be XML",
+        "The message is too short"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Clients check statuses.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-112-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Return validation errors one at a time or all at once with field names?",
+      "options": [
+        "One at a time",
+        "All at once with field names",
+        "Only a count",
+        "Only in logs"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Slow to fix.",
+        "Correct.",
+        "Not enough.",
+        "Clients need them."
+      ]
+    }
+  ],
+  "summary": [
+    "Resources are nouns with URLs; methods are the verbs.",
+    "Use precise status codes and one error shape.",
+    "Filter, sort and paginate with query parameters and metadata.",
+    "Version breaking changes."
+  ],
+  "relatedProject": "project-45",
+  "next": "lesson-113",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "REST API design",
+      "prompt": "Context: I am learning REST API design in JavaScript.\nTask: Explain REST resources and methods using a library catalogue as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "REST API design drill",
+      "prompt": "Context: I have practised REST API design.\nTask: Give me five API requests and ask which status code each should return.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "REST API design bug",
+      "prompt": "Context: My API returns 200 for errors and the client team keeps missing failures.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "REST API design practice",
+      "prompt": "Context: I finished the REST API design exercises.\nTask: Give me three API design exercises with fictional resources.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "REST API design review",
+      "prompt": "Context: Here is my code that uses REST API design.\nTask: Review my API routes for inconsistent naming, wrong status codes and missing pagination.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-112",
+  "title": "REST API design",
+  "slug": "lesson-112-rest-api-design",
+  "module": "M23",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Choosing status codes",
+      "explanation": "A small table maps each outcome to the status a client expects.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "POST   ok        201",
+        "DELETE ok        204",
+        "PATCH  invalid   400",
+        "GET    missing   404",
+        "POST   conflict  409",
+        "GET    exploded  500"
+      ],
+      "mistakes": [
+        "Returning 200 with { error: ... } in the body, so clients cannot rely on the status."
+      ],
+      "challenge": "Add 422 for well-formed but semantically invalid input and decide when to use it.",
+      "concepts": [
+        "status codes",
+        "REST"
+      ],
+      "difficulty": "beginner",
+      "feature": "API design",
+      "appType": "shop API",
+      "id": "ex-112-01",
+      "files": {
+        "js": "examples/ex-112-01-status-choice.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Filtering, sorting and pagination",
+      "explanation": "Query parameters shape the collection; metadata tells the client how many pages exist.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"data\":[1,4,7],\"meta\":{\"total\":8,\"page\":1,\"limit\":3,\"pages\":3}}",
+        "{\"data\":[19,22],\"meta\":{\"total\":8,\"page\":3,\"limit\":3,\"pages\":3}}",
+        "{\"data\":[18,5,22,9],\"meta\":{\"total\":23,\"page\":1,\"limit\":4,\"pages\":6}}"
+      ],
+      "mistakes": [
+        "Returning every row with no limit, which gets slower as data grows."
+      ],
+      "challenge": "Add a cursor (after=id) style of pagination.",
+      "concepts": [
+        "query parameters",
+        "pagination"
+      ],
+      "difficulty": "intermediate",
+      "feature": "API design",
+      "appType": "catalogue",
+      "id": "ex-112-02",
+      "files": {
+        "js": "examples/ex-112-02-filter-paginate.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "One error shape for every endpoint",
+      "explanation": "Clients write one error handler when every error looks the same.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"status\":404,\"body\":{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Product 9 not found\"}}}",
+        "{\"status\":400,\"body\":{\"error\":{\"code\":\"VALIDATION\",\"message\":\"Invalid product\",\"details\":[{\"field\":\"price\",\"message\":\"must be positive\"}]}}}",
+        "{\"status\":500,\"body\":{\"error\":{\"code\":\"INTERNAL\",\"message\":\"Something went wrong\"}}}"
+      ],
+      "mistakes": [
+        "Every endpoint inventing its own error format."
+      ],
+      "challenge": "Add a requestId to every error so support can find the log entry.",
+      "concepts": [
+        "error handling",
+        "consistency"
+      ],
+      "difficulty": "intermediate",
+      "feature": "API design",
+      "appType": "shop API",
+      "id": "ex-112-03",
+      "files": {
+        "js": "examples/ex-112-03-error-shape.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A complete resource",
+      "explanation": "List, create, read, update and delete products with validation and the right statuses.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "POST /products 201 {\"id\":2,\"name\":\"Notebook\",\"price\":4.25}",
+        "POST /products 400 {\"errors\":[\"name is required\",\"price must be a positive number\"]}",
+        "PATCH /products/1 200 {\"id\":1,\"name\":\"Desk lamp\",\"price\":29.99}",
+        "DELETE /products/2 204 ",
+        "GET /products/2 404 {\"error\":\"Not found\"}",
+        "GET /products 200 [{\"id\":1,\"name\":\"Desk lamp\",\"price\":29.99}]"
+      ],
+      "mistakes": [
+        "Letting PATCH copy any field from the body, including id."
+      ],
+      "challenge": "Only copy known fields (name, price) in PATCH.",
+      "concepts": [
+        "CRUD",
+        "validation",
+        "REST"
+      ],
+      "difficulty": "advanced",
+      "feature": "API design",
+      "appType": "product API",
+      "id": "ex-112-04",
+      "files": {
+        "js": "examples/ex-112-04-crud-api.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-112-a",
+    "exercise-112-b",
+    "exercise-112-c"
+  ]
+}

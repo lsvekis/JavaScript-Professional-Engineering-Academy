@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-128",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Server enforces the rule",
+      "kind": "output",
+      "expect": [
+        "page: limit reached",
+        "api: limit reached"
+      ]
+    }
+  ]
+}

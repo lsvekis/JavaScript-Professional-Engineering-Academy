@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-125-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Same total, far fewer comparisons",
+      "kind": "output",
+      "expect": [
+        "total: 49000",
+        "comparisons under 5000: true"
+      ]
+    }
+  ]
+}

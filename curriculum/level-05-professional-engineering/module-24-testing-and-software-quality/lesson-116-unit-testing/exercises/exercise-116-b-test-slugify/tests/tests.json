@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-116-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Four passing tests",
+      "kind": "output",
+      "expect": [
+        "\u2713 lower-cases and joins words",
+        "\u2713 removes accents",
+        "\u2713 collapses symbols and spaces",
+        "\u2713 empty title gives empty slug",
+        "4 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Tests use assertions",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/assert\\.(equal|deepEqual)/g) || []).length >= 4;"
+    }
+  ]
+}

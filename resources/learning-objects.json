@@ -3573,5 +3573,951 @@
         "note": "Clean up old versions when a new service worker activates."
       }
     ]
+  },
+  {
+    "id": "object-081",
+    "module": "object-081",
+    "title": "Git commit history visualizer",
+    "slug": "081-git-commit-history-visualizer",
+    "lessons": [
+      "lesson-103"
+    ],
+    "projects": [
+      "project-41"
+    ],
+    "intro": "Make commits in a small model repository and watch the history grow: each commit records a snapshot, a message and a pointer to its parent.",
+    "explanation": "Git stores your project as a chain of commits. Each commit has an id (a hash of its contents), a message, an author and a link to the commit before it. The staging area decides what goes into the next commit. git log walks the chain backwards from HEAD; git diff compares two snapshots.",
+    "experiment": [
+      "Run Commit chain and match each commit to its parent.",
+      "In Staging, stage only one of the two changed files. What does the commit contain?",
+      "Change a message in Commit chain. Why does the id change?"
+    ],
+    "prediction": {
+      "question": "Which command records the staged changes as a new commit?",
+      "options": [
+        "git add",
+        "git commit",
+        "git push",
+        "git status"
+      ],
+      "answer": 1,
+      "explanation": "add stages, commit records, push uploads."
+    },
+    "programs": [
+      {
+        "label": "Commit chain",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const hash = (text) => { let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(16).padStart(8, \"0\").slice(0, 7); };\nconst commits = [];\nfunction commit(message, files) {\n  const parent = commits.at(-1)?.id ?? null;\n  const id = hash(message + JSON.stringify(files) + parent);\n  commits.push({ id, parent, message, files });\n}\ncommit(\"Initial commit\", { \"README.md\": \"# Shop\" });\ncommit(\"Add cart\", { \"README.md\": \"# Shop\", \"cart.js\": \"export const items = [];\" });\ncommit(\"Fix total rounding\", { \"README.md\": \"# Shop\", \"cart.js\": \"export const items = []; // cents\" });\nfor (const c of [...commits].reverse()) console.log(c.id, (c.parent || \"(root)\").padEnd(7), c.message);\n",
+        "note": "git log shows newest first; each commit points at its parent."
+      },
+      {
+        "label": "Staging",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const working = { \"app.js\": \"v2\", \"style.css\": \"v2\", \"notes.txt\": \"draft\" };\nconst lastCommit = { \"app.js\": \"v1\", \"style.css\": \"v1\" };\nconst staged = {};\nconst add = (f) => { staged[f] = working[f]; };\nadd(\"app.js\");\nconst status = Object.keys(working).map((f) => (f in staged ? \"staged:    \" : f in lastCommit ? \"modified:  \" : \"untracked: \") + f);\nconsole.log(status.join(\"\\n\"));\nconsole.log(\"next commit will contain:\", Object.keys(staged));\n",
+        "note": "Only staged files go into the next commit."
+      }
+    ]
+  },
+  {
+    "id": "object-082",
+    "module": "object-082",
+    "title": "Git branch and merge simulator",
+    "slug": "082-git-branch-and-merge-simulator",
+    "lessons": [
+      "lesson-103",
+      "lesson-104"
+    ],
+    "projects": [
+      "project-50"
+    ],
+    "intro": "Create branches, commit on each and merge them, and see when Git can fast-forward and when it needs a merge commit or reports a conflict.",
+    "explanation": "A branch is a movable name pointing at a commit. Committing on a branch moves that name forward. Merging brings another branch's commits in: if your branch has not moved, Git just moves the pointer (fast-forward); otherwise it creates a merge commit with two parents. If both branches changed the same lines, Git stops with a conflict for you to resolve.",
+    "experiment": [
+      "Run Fast-forward. Why is no merge commit needed?",
+      "In Three-way merge, change both edits to the same line. What happens?",
+      "Read the conflict markers. Which side is HEAD?"
+    ],
+    "prediction": {
+      "question": "main has not moved since feature branched off. What does merging feature into main do?",
+      "options": [
+        "Creates a merge commit",
+        "Fast-forwards main",
+        "Reports a conflict",
+        "Deletes feature"
+      ],
+      "answer": 1,
+      "explanation": "main simply moves forward to feature's commit."
+    },
+    "programs": [
+      {
+        "label": "Fast-forward",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const branches = { main: \"c1\" };\nconst parents = { c1: null };\nlet n = 1;\nfunction commitOn(branch) { const id = \"c\" + ++n; parents[id] = branches[branch]; branches[branch] = id; return id; }\nbranches.feature = branches.main;\ncommitOn(\"feature\"); commitOn(\"feature\");\nconst isAncestor = (a, b) => { for (let c = b; c; c = parents[c]) if (c === a) return true; return false; };\nif (isAncestor(branches.main, branches.feature)) { branches.main = branches.feature; console.log(\"fast-forward: main ->\", branches.main); }\nconsole.log(JSON.stringify(branches));\n",
+        "note": "main had not moved, so it just catches up."
+      },
+      {
+        "label": "Three-way merge",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "function merge3(base, ours, theirs) {\n  const out = [], conflicts = [];\n  base.forEach((line, i) => {\n    if (ours[i] === theirs[i]) out.push(ours[i]);\n    else if (ours[i] === line) out.push(theirs[i]);\n    else if (theirs[i] === line) out.push(ours[i]);\n    else { conflicts.push(i + 1); out.push(\"<<<<<<< HEAD\", ours[i], \"=======\", theirs[i], \">>>>>>> feature\"); }\n  });\n  return { out, conflicts };\n}\nconst base = [\"title: Shop\", \"price: 10\", \"colour: blue\"];\nconst r = merge3(base, [\"title: Shop\", \"price: 12\", \"colour: blue\"], [\"title: My Shop\", \"price: 10\", \"colour: red\"]);\nconsole.log(r.conflicts.length ? \"conflicts on lines \" + r.conflicts : \"clean merge\");\nconsole.log(r.out.join(\"\\n\"));\n",
+        "note": "Different lines merge cleanly; the same line changed twice would conflict."
+      }
+    ]
+  },
+  {
+    "id": "object-083",
+    "module": "object-083",
+    "title": "npm dependency graph explorer",
+    "slug": "083-npm-dependency-graph-explorer",
+    "lessons": [
+      "lesson-105",
+      "lesson-123"
+    ],
+    "projects": [
+      "project-41",
+      "project-48"
+    ],
+    "intro": "Walk a package's dependency tree, see how many packages one install really brings in, and trace how a vulnerable package deep in the tree reaches your app.",
+    "explanation": "Every package you install can depend on others, which depend on others again. npm installs the whole tree and records exact versions in package-lock.json. A problem in any package, such as a security vulnerability, affects every package that depends on it. npm ls and npm explain show why a package is installed.",
+    "experiment": [
+      "Run Tree and count the unique packages.",
+      "In Why is it installed, change the vulnerable package. Which top-level dependency brings it in?",
+      "Remove a top-level dependency. How many packages disappear?"
+    ],
+    "prediction": {
+      "question": "Your package.json lists 3 dependencies. How many packages can npm install?",
+      "options": [
+        "Exactly 3",
+        "3 or more, including their dependencies",
+        "Fewer than 3",
+        "Only dev dependencies"
+      ],
+      "answer": 1,
+      "explanation": "Dependencies have dependencies."
+    },
+    "programs": [
+      {
+        "label": "Tree",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const deps = { app: [\"express\", \"chalk\"], express: [\"body-parser\", \"debug\"], \"body-parser\": [\"debug\", \"qs\"], debug: [\"ms\"], chalk: [\"ansi-styles\"], qs: [], ms: [], \"ansi-styles\": [] };\nconst seen = new Set();\nfunction walk(name, depth) {\n  console.log(\"  \".repeat(depth) + name + (seen.has(name) ? \" (deduped)\" : \"\"));\n  if (seen.has(name)) return;\n  seen.add(name);\n  for (const d of deps[name]) walk(d, depth + 1);\n}\nwalk(\"app\", 0);\nconsole.log(\"unique packages installed:\", seen.size - 1);\n",
+        "note": "Shared dependencies are installed once (deduplicated)."
+      },
+      {
+        "label": "Why is it installed",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const deps = { app: [\"express\", \"chalk\"], express: [\"body-parser\", \"debug\"], \"body-parser\": [\"debug\", \"qs\"], debug: [\"ms\"], chalk: [\"ansi-styles\"], qs: [], ms: [], \"ansi-styles\": [] };\nconst vulnerable = \"ms\";\nfunction paths(from, target, trail = [from]) {\n  if (from === target) return [trail];\n  return deps[from].flatMap((d) => paths(d, target, [...trail, d]));\n}\nfor (const p of paths(\"app\", vulnerable)) console.log(p.join(\" > \"));\n",
+        "note": "Every path from your app to the vulnerable package is a way it gets in."
+      }
+    ]
+  },
+  {
+    "id": "object-084",
+    "module": "object-084",
+    "title": "Node runtime explorer",
+    "slug": "084-node-runtime-explorer",
+    "lessons": [
+      "lesson-106",
+      "lesson-107",
+      "lesson-108",
+      "lesson-109",
+      "lesson-110"
+    ],
+    "projects": [
+      "project-41",
+      "project-42",
+      "project-44"
+    ],
+    "intro": "Run small Node-style programs with files, arguments and environment variables, and see the order in which synchronous code, promises and I/O complete.",
+    "explanation": "Node.js runs JavaScript with the same single thread and event loop as the browser, but instead of the DOM it offers modules for files, processes and networking. process.argv carries command-line words, process.env carries configuration, and file operations from fs/promises run in the background and resolve later. The academy stand-ins model these APIs so the programs run here.",
+    "experiment": [
+      "Run Event order and predict each line's position first.",
+      "In Arguments and environment, change the args and env values.",
+      "In Files, read a file that does not exist. What error code appears?"
+    ],
+    "prediction": {
+      "question": "Which line prints first: a resolved file read, a 0 ms timer, or a plain console.log after both are started?",
+      "options": [
+        "The file read",
+        "The timer",
+        "The plain console.log",
+        "It varies"
+      ],
+      "answer": 2,
+      "explanation": "Synchronous code always finishes first."
+    },
+    "programs": [
+      {
+        "label": "Event order",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const fs = academy.fs({ \"data.txt\": \"hello\" });\nconsole.log(\"1 start\");\nsetTimeout(() => console.log(\"4 timer\"), 0);\nfs.readFile(\"data.txt\", \"utf8\").then((t) => console.log(\"3 file read:\", t));\nconsole.log(\"2 end of script\");\n",
+        "note": "Synchronous lines first, then promise callbacks, then timers."
+      },
+      {
+        "label": "Arguments and environment",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const process = academy.process({ script: \"report.js\", args: [\"sales\", \"--format=csv\"], env: { REGION: \"north\", DEBUG: \"false\" } });\nconst [command, ...options] = process.argv.slice(2);\nconsole.log(\"command:\", command, \"| options:\", options);\nconsole.log(\"region:\", process.env.REGION, \"| debug on?\", process.env.DEBUG === \"true\");\n",
+        "note": "Everything from argv and env arrives as strings."
+      },
+      {
+        "label": "Files",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const fs = academy.fs({ \"notes/a.txt\": \"alpha\", \"notes/b.txt\": \"beta\" });\n(async () => {\n  await fs.mkdir(\"out\", { recursive: true });\n  await fs.writeFile(\"out/all.txt\", (await Promise.all((await fs.readdir(\"notes\")).map((f) => fs.readFile(\"notes/\" + f, \"utf8\")))).join(\"\\n\"));\n  console.log(fs.tree());\n  try { await fs.readFile(\"missing.txt\", \"utf8\"); } catch (e) { console.log(e.code + \": \" + e.message); }\n})();\n",
+        "note": "Errors carry codes such as ENOENT that you can check."
+      }
+    ]
+  },
+  {
+    "id": "object-085",
+    "module": "object-085",
+    "title": "REST route builder",
+    "slug": "085-rest-route-builder",
+    "lessons": [
+      "lesson-112"
+    ],
+    "projects": [
+      "project-45",
+      "project-50"
+    ],
+    "intro": "Choose a resource and an action and see the method, URL, success status and response shape a well-designed REST API uses.",
+    "explanation": "REST APIs name resources with nouns in URLs and use HTTP methods as the verbs: GET to read, POST to create, PUT or PATCH to update and DELETE to remove. Collections and single items have separate URLs. Each outcome has a standard status code, and consistent shapes make an API predictable for every client.",
+    "experiment": [
+      "Run Routes for a resource and read the table for products.",
+      "Change the resource to orders. What changes and what stays the same?",
+      "In Status codes, try each outcome and explain the code."
+    ],
+    "prediction": {
+      "question": "Which request creates a new product?",
+      "options": [
+        "GET /products",
+        "POST /products",
+        "PUT /products",
+        "GET /createProduct"
+      ],
+      "answer": 1,
+      "explanation": "POST to the collection creates a new item."
+    },
+    "programs": [
+      {
+        "label": "Routes for a resource",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const resource = \"products\";\nconst routes = [\n  [\"GET\", \"/\" + resource, \"list (with ?page & ?limit)\", 200],\n  [\"POST\", \"/\" + resource, \"create\", 201],\n  [\"GET\", \"/\" + resource + \"/:id\", \"read one\", 200],\n  [\"PATCH\", \"/\" + resource + \"/:id\", \"update some fields\", 200],\n  [\"DELETE\", \"/\" + resource + \"/:id\", \"delete\", 204]\n];\nfor (const [m, url, meaning, status] of routes) console.log(m.padEnd(6), url.padEnd(16), String(status), meaning);\n",
+        "note": "Five routes cover the full lifecycle of a resource."
+      },
+      {
+        "label": "Status codes",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const outcomes = { created: 201, \"deleted, no body\": 204, \"invalid input\": 400, \"not signed in\": 401, \"not allowed\": 403, \"no such item\": 404, \"duplicate\": 409, \"server bug\": 500 };\nfor (const [outcome, code] of Object.entries(outcomes)) console.log(code, outcome);\n",
+        "note": "Clients decide what to do from the status first."
+      }
+    ]
+  },
+  {
+    "id": "object-086",
+    "module": "object-086",
+    "title": "Request-response lifecycle",
+    "slug": "086-request-response-lifecycle",
+    "lessons": [
+      "lesson-111",
+      "lesson-115"
+    ],
+    "projects": [
+      "project-45",
+      "project-48"
+    ],
+    "intro": "Send requests to a small server and follow each one through parsing, authentication, the handler and the response.",
+    "explanation": "A request arrives with a method, URL, headers and maybe a body. The server parses it, checks who is asking, runs the matching handler and sends one response with a status, headers and a body. Every branch must end with exactly one response; missing or double responses are classic server bugs.",
+    "experiment": [
+      "Run Lifecycle and read the steps for each request.",
+      "Remove the Authorization header from the second request. Where does it stop?",
+      "Send invalid JSON in Body parsing. Which status do you get?"
+    ],
+    "prediction": {
+      "question": "A handler sends a 404 and then continues to send a 200. What is the bug?",
+      "options": [
+        "Nothing",
+        "A second response after the first one",
+        "Wrong status",
+        "Missing header"
+      ],
+      "answer": 1,
+      "explanation": "Return after sending a response."
+    },
+    "programs": [
+      {
+        "label": "Lifecycle",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const server = academy.createServer(async (req, res) => {\n  const steps = [\"received \" + req.method + \" \" + req.url];\n  if (req.url.startsWith(\"/admin\") && req.headers.authorization !== \"Bearer demo-admin\") { steps.push(\"auth failed\"); res.statusCode = 401; res.end(steps.join(\" -> \")); return; }\n  steps.push(\"handler\");\n  res.setHeader(\"Content-Type\", \"text/plain\");\n  res.end(steps.join(\" -> \") + \" -> 200\");\n});\n(async () => {\n  for (const [url, headers] of [[\"/products\", {}], [\"/admin/users\", {}], [\"/admin/users\", { Authorization: \"Bearer demo-admin\" }]]) {\n    const r = await server.request(\"GET\", url, { headers });\n    console.log(r.status, r.body);\n  }\n})();\n",
+        "note": "Each request takes one path and ends with one response."
+      },
+      {
+        "label": "Body parsing",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const server = academy.createServer(async (req, res) => {\n  try { const data = JSON.parse(await req.text()); res.statusCode = 201; res.end(\"created \" + data.name); }\n  catch { res.statusCode = 400; res.end(\"invalid JSON\"); }\n});\n(async () => {\n  for (const body of ['{\"name\":\"lamp\"}', \"{name: lamp}\"]) { const r = await server.request(\"POST\", \"/items\", { body }); console.log(r.status, r.body); }\n})();\n",
+        "note": "Bad input gets a 400, not a crash."
+      }
+    ]
+  },
+  {
+    "id": "object-087",
+    "module": "object-087",
+    "title": "Middleware execution visualizer",
+    "slug": "087-middleware-execution-visualizer",
+    "lessons": [
+      "lesson-113"
+    ],
+    "projects": [
+      "project-45"
+    ],
+    "intro": "Step a request through a chain of middleware and see the order on the way in and on the way back out, and where an error is caught.",
+    "explanation": "Middleware functions run in order, each deciding whether to pass the request on with next(), answer it, or throw. With async middleware, code after await next() runs on the way back, like the layers of an onion, which is how timing, logging and error handling wrap everything inside them.",
+    "experiment": [
+      "Run Onion and match each in/out pair.",
+      "In Error handling, move the error handler to the end of the chain. Is the error still caught?",
+      "Remove next() from the logger in Onion. What happens to the handler?"
+    ],
+    "prediction": {
+      "question": "Middleware A wraps B, which wraps the handler. In which order do their after-next lines run?",
+      "options": [
+        "A then B",
+        "B then A",
+        "Together",
+        "They never run"
+      ],
+      "answer": 1,
+      "explanation": "The innermost layer finishes first."
+    },
+    "programs": [
+      {
+        "label": "Onion",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const mw = (name) => async (ctx, next) => { ctx.log.push(name + \" in\"); await next(); ctx.log.push(name + \" out\"); };\nconst handler = async (ctx) => { ctx.log.push(\"handler\"); };\nasync function run(chain, ctx) { const go = async (i) => { if (i < chain.length) await chain[i](ctx, () => go(i + 1)); }; await go(0); return ctx; }\nrun([mw(\"timer\"), mw(\"logger\"), mw(\"auth\"), handler], { log: [] }).then((ctx) => console.log(ctx.log.join(\" -> \")));\n",
+        "note": "In, in, in, handler, out, out, out."
+      },
+      {
+        "label": "Error handling",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const errors = async (ctx, next) => { try { await next(); } catch (e) { ctx.status = 500; ctx.body = \"caught: \" + e.message; } };\nconst boom = async () => { throw new Error(\"database offline\"); };\nasync function run(chain, ctx) { const go = async (i) => { if (i < chain.length) await chain[i](ctx, () => go(i + 1)); }; await go(0); return ctx; }\nrun([errors, boom], {}).then((ctx) => console.log(ctx.status, ctx.body));\n",
+        "note": "The error handler must wrap the code it protects."
+      }
+    ]
+  },
+  {
+    "id": "object-088",
+    "module": "object-088",
+    "title": "Database query explorer",
+    "slug": "088-database-query-explorer",
+    "lessons": [
+      "lesson-114",
+      "lesson-133"
+    ],
+    "projects": [
+      "project-46"
+    ],
+    "intro": "Run SQL against small tables and see which rows each query selects, with parameters filled in safely.",
+    "explanation": "SQL describes which rows you want rather than how to find them: SELECT columns FROM a table WHERE a condition is true, ORDER BY a column, LIMIT the count. INSERT, UPDATE and DELETE change rows, and constraints such as UNIQUE and NOT NULL make the database reject bad data. Placeholders keep user input as data.",
+    "experiment": [
+      "Run Queries and change the WHERE condition.",
+      "In Constraints, insert a duplicate email. What error do you get?",
+      "In Injection, compare the two queries' row counts."
+    ],
+    "prediction": {
+      "question": "Which clause filters rows?",
+      "options": [
+        "ORDER BY",
+        "WHERE",
+        "LIMIT",
+        "FROM"
+      ],
+      "answer": 1,
+      "explanation": "WHERE keeps rows whose condition is true."
+    },
+    "programs": [
+      {
+        "label": "Queries",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const db = academy.db();\n(async () => {\n  await db.exec(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category TEXT, price REAL)\");\n  for (const [n, c, p] of [[\"Desk lamp\", \"lamps\", 34.5], [\"Floor lamp\", \"lamps\", 89.99], [\"Notebook\", \"paper\", 4.25], [\"Desk\", \"furniture\", 210]]) await db.run(\"INSERT INTO products (name, category, price) VALUES (?, ?, ?)\", [n, c, p]);\n  console.log(await db.all(\"SELECT name, price FROM products WHERE price < ? ORDER BY price DESC\", [100]));\n  console.log(await db.get(\"SELECT COUNT(*) AS lamps FROM products WHERE category = ?\", [\"lamps\"]));\n})();\n",
+        "note": "WHERE filters, ORDER BY sorts, parameters fill the ? marks."
+      },
+      {
+        "label": "Constraints",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const db = academy.db();\n(async () => {\n  await db.exec(\"CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL)\");\n  for (const email of [\"ada@example.com\", \"ada@example.com\", null]) {\n    try { await db.run(\"INSERT INTO users (email) VALUES (?)\", [email]); console.log(\"inserted\", email); }\n    catch (e) { console.log(e.message); }\n  }\n})();\n",
+        "note": "The database itself refuses invalid rows."
+      },
+      {
+        "label": "Injection",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const db = academy.db();\n(async () => {\n  await db.exec(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, owner TEXT, text TEXT)\");\n  await db.run(\"INSERT INTO notes (owner, text) VALUES (?, ?)\", [\"ada\", \"private\"]);\n  await db.run(\"INSERT INTO notes (owner, text) VALUES (?, ?)\", [\"sam\", \"also private\"]);\n  const owner = \"nobody' OR '1'='1\";\n  console.log(\"string-built:\", (await db.all(\"SELECT text FROM notes WHERE owner = '\" + owner + \"'\")).length, \"rows\");\n  console.log(\"parameterised:\", (await db.all(\"SELECT text FROM notes WHERE owner = ?\", [owner])).length, \"rows\");\n})();\n",
+        "note": "Placeholders stop input changing the query."
+      }
+    ]
+  },
+  {
+    "id": "object-089",
+    "module": "object-089",
+    "title": "Unit test assertion lab",
+    "slug": "089-unit-test-assertion-lab",
+    "lessons": [
+      "lesson-116",
+      "lesson-118"
+    ],
+    "projects": [
+      "project-47"
+    ],
+    "intro": "Run small test suites, break the code on purpose and read exactly which assertion failed and why.",
+    "explanation": "A unit test calls a function with known input and asserts on the result. equal compares simple values, deepEqual compares structures and throws checks errors. A good failure message names the test and shows expected and actual values. In test-driven development you write the failing test first, make it pass, then refactor.",
+    "experiment": [
+      "Run Suite and then change the rounding in total(). Which tests fail?",
+      "In Red, green, add the next failing test for Buzz.",
+      "Swap the arguments of an assertion. How does the message change?"
+    ],
+    "prediction": {
+      "question": "assert.equal([1], [1]) ...",
+      "options": [
+        "passes",
+        "fails: different array references",
+        "throws a TypeError",
+        "is skipped"
+      ],
+      "answer": 1,
+      "explanation": "Use deepEqual for structures."
+    },
+    "programs": [
+      {
+        "label": "Suite",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const { assert } = academy;\nconst t = academy.tests();\nconst total = (items) => Math.round(items.reduce((s, i) => s + i.price * i.qty, 0) * 100) / 100;\nt.test(\"adds lines\", () => assert.equal(total([{ price: 2.5, qty: 2 }, { price: 1, qty: 1 }]), 6));\nt.test(\"rounds to cents\", () => assert.equal(total([{ price: 0.1, qty: 3 }]), 0.3));\nt.test(\"empty cart\", () => assert.deepEqual(total([]), 0));\nt.run();\n",
+        "note": "Change total() and re-run to see failures."
+      },
+      {
+        "label": "Red, green",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const { assert } = academy;\nconst fizz = (n) => (n % 3 === 0 ? \"Fizz\" : String(n));\nconst t = academy.tests();\nt.test(\"3 is Fizz\", () => assert.equal(fizz(3), \"Fizz\"));\nt.test(\"5 is Buzz\", () => assert.equal(fizz(5), \"Buzz\"));\nt.run();\n",
+        "note": "The red test describes the next behaviour to build."
+      }
+    ]
+  },
+  {
+    "id": "object-090",
+    "module": "object-090",
+    "title": "Integration test explorer",
+    "slug": "090-integration-test-explorer",
+    "lessons": [
+      "lesson-117"
+    ],
+    "projects": [
+      "project-47",
+      "project-50"
+    ],
+    "intro": "Test a small API through real requests with a fresh database for each test, and see which layer a failure comes from.",
+    "explanation": "Integration tests check that parts work together: the router, validation, database and response formatting. They send requests like a client and check status codes and bodies. Each test must start from known data so tests do not affect each other.",
+    "experiment": [
+      "Run API tests. All pass: now break the validation and run again.",
+      "Remove beforeEach. Which test starts failing and why?",
+      "Add a test for a 404 response."
+    ],
+    "prediction": {
+      "question": "Why build a fresh app and database for each integration test?",
+      "options": [
+        "Speed",
+        "Tests stay independent of each other's data",
+        "It is required by HTTP",
+        "To use more memory"
+      ],
+      "answer": 1,
+      "explanation": "Shared state makes results depend on test order."
+    },
+    "programs": [
+      {
+        "label": "API tests",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const { assert } = academy;\nasync function buildApp() {\n  const db = academy.db();\n  await db.exec(\"CREATE TABLE todos (id INTEGER PRIMARY KEY, text TEXT NOT NULL)\");\n  return academy.createServer(async (req, res) => {\n    if (req.method === \"POST\") {\n      const { text } = await req.json();\n      if (!text) { res.statusCode = 400; return res.end(\"{}\"); }\n      const r = await db.run(\"INSERT INTO todos (text) VALUES (?)\", [text]);\n      res.statusCode = 201; return res.end(JSON.stringify({ id: r.lastID, text }));\n    }\n    res.end(JSON.stringify(await db.all(\"SELECT * FROM todos\")));\n  });\n}\nconst t = academy.tests();\nlet app;\nt.beforeEach(async () => { app = await buildApp(); });\nt.test(\"creates a todo\", async () => assert.equal((await app.request(\"POST\", \"/todos\", { body: { text: \"Write tests\" } })).status, 201));\nt.test(\"rejects empty text\", async () => assert.equal((await app.request(\"POST\", \"/todos\", { body: { text: \"\" } })).status, 400));\nt.test(\"starts empty\", async () => assert.deepEqual((await app.request(\"GET\", \"/todos\")).json(), []));\nt.run();\n",
+        "note": "Requests in, responses out, fresh data each time."
+      }
+    ]
+  },
+  {
+    "id": "object-091",
+    "module": "object-091",
+    "title": "Mock and fixture lab",
+    "slug": "091-mock-and-fixture-lab",
+    "lessons": [
+      "lesson-119"
+    ],
+    "projects": [
+      "project-47"
+    ],
+    "intro": "Replace a payment service and a mailer with test doubles and see which calls each test records.",
+    "explanation": "Test doubles stand in for real dependencies. A stub returns fixed answers, a mock records its calls so the test can check them, and a fake is a working lightweight version. Code that receives its dependencies as parameters can be tested with doubles without sending real emails or charging real cards.",
+    "experiment": [
+      "Run Checkout and read the recorded calls.",
+      "Make the payment stub decline. How many emails are sent?",
+      "Use the factory to create an order for another country."
+    ],
+    "prediction": {
+      "question": "Which double records how it was called?",
+      "options": [
+        "Stub",
+        "Mock",
+        "Fixture",
+        "Factory"
+      ],
+      "answer": 1,
+      "explanation": "Mocks record calls for verification."
+    },
+    "programs": [
+      {
+        "label": "Checkout",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const { fn } = academy;\nasync function checkout(order, { pay, mail }) {\n  const r = await pay(order.total);\n  if (r.ok) await mail(order.email, \"Thanks for order \" + order.id);\n  return r.ok;\n}\nconst pay = fn().mockResolvedValue({ ok: true });\nconst mail = fn().mockResolvedValue(undefined);\ncheckout({ id: \"A7\", total: 25, email: \"ada@example.com\" }, { pay, mail }).then((ok) => {\n  console.log(\"ok:\", ok);\n  console.log(\"pay calls:\", JSON.stringify(pay.calls));\n  console.log(\"mail calls:\", JSON.stringify(mail.calls));\n});\n",
+        "note": "The mocks show exactly what checkout asked for."
+      },
+      {
+        "label": "Factory",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "let n = 0;\nconst makeOrder = (overrides = {}) => ({ id: \"ord-\" + ++n, status: \"paid\", country: \"CA\", items: [{ sku: \"pen\", qty: 1 }], ...overrides });\nconsole.log(makeOrder());\nconsole.log(makeOrder({ country: \"FR\" }));\nconsole.log(makeOrder({ items: [] }).items.length);\n",
+        "note": "Valid defaults; each test changes only what matters."
+      }
+    ]
+  },
+  {
+    "id": "object-092",
+    "module": "object-092",
+    "title": "Test coverage explorer",
+    "slug": "092-test-coverage-explorer",
+    "lessons": [
+      "lesson-120"
+    ],
+    "projects": [
+      "project-47",
+      "project-50"
+    ],
+    "intro": "Run a test suite with a simple coverage counter and see which branches the tests never reached.",
+    "explanation": "Coverage tools record which lines and branches ran during the tests. Uncovered code is untested code, so coverage is a useful map of gaps. But covered code is not necessarily well tested: a test can run a line without checking its result.",
+    "experiment": [
+      "Run Branches and find the branch with 0 hits.",
+      "Add a test that reaches it and run again.",
+      "Remove an assertion but keep the call. Does coverage change?"
+    ],
+    "prediction": {
+      "question": "100% line coverage guarantees...",
+      "options": [
+        "No bugs",
+        "Every line ran at least once",
+        "Every branch was asserted",
+        "Fast tests"
+      ],
+      "answer": 1,
+      "explanation": "Only that the lines ran."
+    },
+    "programs": [
+      {
+        "label": "Branches",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const hits = { free: 0, standard: 0, express: 0, invalid: 0 };\nfunction shipping(total, speed) {\n  if (speed !== \"standard\" && speed !== \"express\") { hits.invalid++; throw new Error(\"bad speed\"); }\n  if (total >= 50) { hits.free++; return 0; }\n  if (speed === \"express\") { hits.express++; return 15; }\n  hits.standard++; return 5;\n}\nshipping(60, \"standard\"); shipping(20, \"standard\");\nconst total = Object.keys(hits).length, covered = Object.values(hits).filter(Boolean).length;\nconsole.log(hits);\nconsole.log(\"branch coverage:\", covered + \"/\" + total, Math.round(covered / total * 100) + \"%\");\n",
+        "note": "Two branches were never tested."
+      }
+    ]
+  },
+  {
+    "id": "object-093",
+    "module": "object-093",
+    "title": "Regression investigation studio",
+    "slug": "093-regression-investigation-studio",
+    "lessons": [
+      "lesson-101",
+      "lesson-120"
+    ],
+    "projects": [
+      "project-41",
+      "project-50"
+    ],
+    "intro": "Reproduce a reported bug, pin it with a failing test, fix it and confirm the whole suite is green.",
+    "explanation": "A regression is something that used to work and broke. The professional fix has four steps: reproduce it reliably, write a test that fails because of it, change the code until the test passes, and keep the test so the bug cannot return unnoticed. Editors' debuggers and DevTools help with the first step.",
+    "experiment": [
+      "Run Reproduce and read the failing case.",
+      "In Pin and fix, run once with the buggy parse, then with the fix.",
+      "Add another regression test for a price with spaces."
+    ],
+    "prediction": {
+      "question": "What should you write before fixing a reported bug?",
+      "options": [
+        "Release notes",
+        "A test that fails because of the bug",
+        "A new feature",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "The test proves the bug and guards the fix."
+    },
+    "programs": [
+      {
+        "label": "Reproduce",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const parsePrice = (text) => parseFloat(text.replace(\"$\", \"\"));\nfor (const input of [\"$12.50\", \"$1,299.00\", \"$999\"]) console.log(input.padEnd(10), \"->\", parsePrice(input));\n",
+        "note": "1,299 becomes 1: the comma stops parseFloat."
+      },
+      {
+        "label": "Pin and fix",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const { assert } = academy;\nconst buggy = (text) => parseFloat(text.replace(\"$\", \"\"));\nconst fixed = (text) => Number(text.replace(/[$,\\s]/g, \"\"));\nfor (const [label, parsePrice] of [[\"buggy\", buggy], [\"fixed\", fixed]]) {\n  const t = academy.tests({ quiet: true });\n  t.test(\"simple\", () => assert.equal(parsePrice(\"$12.50\"), 12.5));\n  t.test(\"regression: thousands separator\", () => assert.equal(parsePrice(\"$1,299.00\"), 1299));\n  t.run().then((r) => console.log(label, r.passed + \" passed, \" + r.failed + \" failed\"));\n}\n",
+        "note": "The regression test fails before the fix and passes after."
+      }
+    ]
+  },
+  {
+    "id": "object-094",
+    "module": "object-094",
+    "title": "Input sanitization lab",
+    "slug": "094-input-sanitization-lab",
+    "lessons": [
+      "lesson-121"
+    ],
+    "projects": [
+      "project-48"
+    ],
+    "intro": "Type inputs and see how validation, normalisation and context-specific encoding transform them before they reach HTML, URLs or a database.",
+    "explanation": "Untrusted input is validated (does it have the right shape?), normalised (trimmed, consistent case and Unicode form) and then encoded for wherever it is output. HTML text, attributes, URLs and JSON each need different encoding; doing the right one for the context keeps data from being treated as code.",
+    "experiment": [
+      "Run Pipeline with the sample inputs.",
+      "Add your own input with quotes and angle brackets.",
+      "In Allow-list, try names with spaces or accents."
+    ],
+    "prediction": {
+      "question": "Which encoding is right for a value placed in a URL query?",
+      "options": [
+        "HTML escaping",
+        "encodeURIComponent",
+        "JSON.stringify",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Each context has its own encoding."
+    },
+    "programs": [
+      {
+        "label": "Pipeline",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const html = (s) => s.replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nfor (const raw of [\"  Ada  \", '<b onclick=\"x()\">Hi</b>', \"Tom & Jerry's\"]) {\n  const clean = raw.trim().normalize(\"NFC\");\n  console.log(JSON.stringify(raw), \"->\", \"html:\", html(clean), \"| url:\", encodeURIComponent(clean));\n}\n",
+        "note": "Normalise, then encode for the output context."
+      },
+      {
+        "label": "Allow-list",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const valid = (u) => /^[a-z0-9_]{3,16}$/.test(u.trim().toLowerCase());\nfor (const u of [\"ada_l\", \"Ada_L\", \"a\", \"ada lovelace\", \"<script>\", \"zoë\"]) console.log(u.padEnd(14), valid(u) ? \"accepted\" : \"rejected\");\n",
+        "note": "Describe what is allowed; reject everything else."
+      }
+    ]
+  },
+  {
+    "id": "object-095",
+    "module": "object-095",
+    "title": "XSS prevention explorer",
+    "slug": "095-xss-prevention-explorer",
+    "lessons": [
+      "lesson-122"
+    ],
+    "projects": [
+      "project-48"
+    ],
+    "intro": "Insert the same hostile string with different DOM APIs and see which ones create live elements and which keep it as text.",
+    "explanation": "Cross-site scripting happens when attacker-controlled text is parsed as HTML. innerHTML, outerHTML and insertAdjacentHTML parse HTML; textContent and createTextNode never do. Links need URL validation, and rich HTML needs a proven sanitiser.",
+    "experiment": [
+      "Run Sinks and compare the element counts.",
+      "Change the hostile string to plain text. Does anything differ?",
+      "In Links, add a mailto: URL to the allow-list."
+    ],
+    "prediction": {
+      "question": "Which API is safe for untrusted text?",
+      "options": [
+        "innerHTML",
+        "insertAdjacentHTML",
+        "textContent",
+        "outerHTML"
+      ],
+      "answer": 2,
+      "explanation": "textContent never parses HTML."
+    },
+    "programs": [
+      {
+        "label": "Sinks",
+        "html": "<div id=\"a\"></div><div id=\"b\"></div><div id=\"c\"></div>\n",
+        "js": "const hostile = '<img src=\"data:,\" onerror=\"void 0\"><b>bold</b>';\ndocument.querySelector(\"#a\").textContent = hostile;\ndocument.querySelector(\"#b\").innerHTML = hostile;\ndocument.querySelector(\"#c\").insertAdjacentHTML(\"beforeend\", hostile);\nfor (const id of [\"a\", \"b\", \"c\"]) console.log(id, \"elements created:\", document.querySelectorAll(\"#\" + id + \" *\").length);\n",
+        "note": "Only textContent keeps the string as text."
+      },
+      {
+        "label": "Links",
+        "html": "<ul id=\"l\"></ul>\n",
+        "js": "const ok = (u) => { try { return [\"https:\", \"http:\"].includes(new URL(u, location.href).protocol); } catch { return false; } };\nfor (const u of [\"https://ada.example\", \"javascript:alert(1)\", \" JAVASCRIPT:alert(1)\", \"data:text/html,hi\"]) console.log(u.trim().padEnd(22), ok(u.trim()) ? \"allowed\" : \"blocked\");\n",
+        "note": "Parse URLs and allow-list protocols."
+      }
+    ]
+  },
+  {
+    "id": "object-096",
+    "module": "object-096",
+    "title": "Performance measurement lab",
+    "slug": "096-performance-measurement-lab",
+    "lessons": [
+      "lesson-102",
+      "lesson-124"
+    ],
+    "projects": [
+      "project-49"
+    ],
+    "intro": "Run a task many times and see the spread of timings, the median and the percentiles instead of a single misleading number.",
+    "explanation": "One timing is noise. Repeated runs show a distribution; the median describes the typical case and high percentiles (p95, p99) the slow experiences users notice. Warm-up runs let the engine optimise first. Marks and measures name spans of work so they appear in DevTools.",
+    "experiment": [
+      "Run Distribution and compare the mean with the median.",
+      "Increase the work size in Compare approaches.",
+      "Add an outlier to the timings in Distribution."
+    ],
+    "prediction": {
+      "question": "Which statistic best describes the typical run when one run is very slow?",
+      "options": [
+        "Mean",
+        "Median",
+        "Max",
+        "Sum"
+      ],
+      "answer": 1,
+      "explanation": "The median ignores a single outlier."
+    },
+    "programs": [
+      {
+        "label": "Distribution",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const timings = [12, 11, 13, 12, 95, 12, 14, 11, 13, 12];\nconst s = [...timings].sort((a, b) => a - b);\nconst pct = (p) => s[Math.max(1, Math.ceil(p / 100 * s.length)) - 1];\nconsole.log(\"mean\", (timings.reduce((a, b) => a + b) / timings.length).toFixed(1), \"| median\", pct(50), \"| p90\", pct(90), \"| max\", s.at(-1));\n",
+        "note": "One 95 ms run lifts the mean but not the median."
+      },
+      {
+        "label": "Compare approaches",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const list = Array.from({ length: 2000 }, (_, i) => \"k\" + i);\nconst set = new Set(list);\nfunction median(fn) { const t = []; for (let i = 0; i < 9; i++) { const a = performance.now(); fn(); t.push(performance.now() - a); } return t.sort((x, y) => x - y)[4]; }\nconst viaArray = median(() => list.filter((k) => list.includes(k)).length);\nconst viaSet = median(() => list.filter((k) => set.has(k)).length);\nconsole.log(\"Set is faster:\", viaSet < viaArray);\n",
+        "note": "Repeat, take the median, then compare."
+      }
+    ]
+  },
+  {
+    "id": "object-097",
+    "module": "object-097",
+    "title": "Memory and reference explorer",
+    "slug": "097-memory-and-reference-explorer",
+    "lessons": [
+      "lesson-125"
+    ],
+    "projects": [
+      "project-49"
+    ],
+    "intro": "See which references keep objects alive, how a listener leak grows, and how cleanup or a WeakMap releases memory.",
+    "explanation": "JavaScript frees memory automatically once nothing can reach an object. Leaks happen when something long-lived, such as a global array, an event registry or a running timer, keeps a reference to objects you no longer need. Removing listeners, clearing timers and bounding caches keeps memory flat.",
+    "experiment": [
+      "Run Leak and compare the listener counts.",
+      "In Cache, raise the limit. How many entries stay?",
+      "Explain why a WeakMap has no size property."
+    ],
+    "prediction": {
+      "question": "A widget adds a listener on open and never removes it. What happens over many opens?",
+      "options": [
+        "Nothing",
+        "Listeners and their data accumulate",
+        "The browser removes them",
+        "An error is thrown"
+      ],
+      "answer": 1,
+      "explanation": "Each listener keeps its closure alive."
+    },
+    "programs": [
+      {
+        "label": "Leak",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const registry = new Set();\nfunction open(clean) { const data = new Array(1000).fill(0); const fn = () => data.length; registry.add(fn); return () => { if (clean) registry.delete(fn); }; }\nfor (let i = 0; i < 20; i++) open(false)();\nconsole.log(\"without cleanup:\", registry.size, \"listeners kept\");\nregistry.clear();\nfor (let i = 0; i < 20; i++) open(true)();\nconsole.log(\"with cleanup:\", registry.size, \"listeners kept\");\n",
+        "note": "Cleanup removes the reference, so memory can be freed."
+      },
+      {
+        "label": "Cache",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const limit = 3, cache = new Map();\nfunction remember(k, v) { cache.delete(k); cache.set(k, v); if (cache.size > limit) cache.delete(cache.keys().next().value); }\n[\"a\", \"b\", \"c\", \"d\", \"b\", \"e\"].forEach((k, i) => remember(k, i));\nconsole.log(\"kept:\", [...cache.keys()]);\n",
+        "note": "A bounded cache cannot grow forever."
+      }
+    ]
+  },
+  {
+    "id": "object-098",
+    "module": "object-098",
+    "title": "Application architecture designer",
+    "slug": "098-application-architecture-designer",
+    "lessons": [
+      "lesson-126",
+      "lesson-127",
+      "lesson-128",
+      "lesson-129",
+      "lesson-131",
+      "lesson-146",
+      "lesson-147"
+    ],
+    "projects": [
+      "project-51",
+      "project-55",
+      "project-56",
+      "project-60"
+    ],
+    "intro": "Describe an application as components in layers, check the dependency rules, trace a feature through the layers and see which requirements each part satisfies.",
+    "explanation": "Architecture is the set of decisions that are expensive to change: which parts exist, what each is responsible for and how they depend on each other. A common shape is ui → application (services) → domain → data, with dependencies pointing one way only. Each requirement should be traceable to the components that implement it and the tests that check it.",
+    "experiment": [
+      "Run Layer rules and add an import from domain to ui. What is reported?",
+      "In Trace a feature, add a step that sends an email. Which layer should own it?",
+      "In Requirements map, remove the repository component. Which requirements lose their implementation?"
+    ],
+    "prediction": {
+      "question": "Which dependency breaks a layered architecture?",
+      "options": [
+        "ui imports application",
+        "application imports domain",
+        "domain imports ui",
+        "data is used by application"
+      ],
+      "answer": 2,
+      "explanation": "Inner layers must not depend on outer ones."
+    },
+    "programs": [
+      {
+        "label": "Layer rules",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const layers = [\"ui\", \"application\", \"domain\", \"data\"];\nconst components = {\n  BookingPage: \"ui\", TimetableView: \"ui\",\n  BookingService: \"application\", ReminderService: \"application\",\n  Booking: \"domain\", Schedule: \"domain\",\n  BookingRepo: \"data\", ClassRepo: \"data\"\n};\nconst imports = [\n  [\"BookingPage\", \"BookingService\"], [\"TimetableView\", \"Schedule\"], [\"BookingService\", \"Booking\"],\n  [\"BookingService\", \"BookingRepo\"], [\"ReminderService\", \"BookingRepo\"], [\"Booking\", \"TimetableView\"]\n];\nfor (const [from, to] of imports) {\n  const ok = layers.indexOf(components[to]) > layers.indexOf(components[from]);\n  console.log(ok ? \"✓\" : \"✗\", from, \"(\" + components[from] + \") ->\", to, \"(\" + components[to] + \")\");\n}\n",
+        "note": "Each layer may only depend on layers below it."
+      },
+      {
+        "label": "Trace a feature",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const flow = [\n  { step: \"Book button clicked\", layer: \"ui\", does: \"collect class id, disable button\" },\n  { step: \"POST /bookings\", layer: \"api\", does: \"authenticate, validate body\" },\n  { step: \"bookingService.book()\", layer: \"application\", does: \"7-day limit, capacity, one per member\" },\n  { step: \"bookingRepo.save()\", layer: \"data\", does: \"INSERT with UNIQUE(member, class)\" },\n  { step: \"201 Created\", layer: \"api\", does: \"return the booking\" },\n  { step: \"Confirmation shown\", layer: \"ui\", does: \"announce in a live region, re-enable\" }\n];\nflow.forEach((f, i) => console.log(String(i + 1) + \".\", f.layer.padEnd(12), f.step.padEnd(24), f.does));\nconst trusted = flow.filter((f) => f.layer !== \"ui\").length;\nconsole.log(trusted + \" of \" + flow.length + \" steps run on the server, where rules cannot be bypassed\");\n",
+        "note": "Rules belong in layers the user cannot bypass."
+      },
+      {
+        "label": "Requirements map",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const requirements = { R1: \"Members book a class\", R2: \"No overbooking\", R3: \"Reminder 24 h before\", R4: \"Page usable by keyboard\" };\nconst components = {\n  BookingPage: [\"R1\", \"R4\"], BookingService: [\"R1\", \"R2\"], BookingRepo: [\"R2\"], ReminderService: [\"R3\"]\n};\nconst tests = { R1: 4, R2: 3, R3: 0, R4: 1 };\nfor (const [id, text] of Object.entries(requirements)) {\n  const by = Object.keys(components).filter((c) => components[c].includes(id));\n  console.log(id, text.padEnd(26), \"built by:\", (by.join(\", \") || \"nothing\").padEnd(28), \"tests:\", tests[id] || \"none\");\n}\n",
+        "note": "Every requirement should be built somewhere and tested somewhere."
+      }
+    ]
+  },
+  {
+    "id": "object-099",
+    "module": "object-099",
+    "title": "AI-generated code verification laboratory",
+    "slug": "099-ai-generated-code-verification-laboratory",
+    "lessons": [
+      "lesson-136",
+      "lesson-137",
+      "lesson-138",
+      "lesson-139",
+      "lesson-140"
+    ],
+    "projects": [
+      "project-53",
+      "project-54",
+      "project-59"
+    ],
+    "intro": "Take code an assistant might suggest and verify it: run requirement tests, compare it with a reference on many inputs, scan for risky patterns and check that a refactor keeps behaviour.",
+    "explanation": "AI-generated code is a draft. It can call functions that do not exist, miss edge cases, change behaviour during a refactor or introduce security risks, while still looking tidy. Verification means tests written from the requirement, differential checks against a simple reference, property checks on many generated inputs and a scan for patterns such as eval or innerHTML.",
+    "experiment": [
+      "Run Requirement tests. Which case reveals the bug in the suggested sum?",
+      "In Differential check, fix uniqueFast so every input matches.",
+      "In Risk scan, add a line using setTimeout with a string and extend the rules to catch it."
+    ],
+    "prediction": {
+      "question": "A generated function passes the one test you wrote. What should you do next?",
+      "options": [
+        "Merge it",
+        "Add edge cases and compare with a reference",
+        "Ask the AI if it is correct",
+        "Delete the test"
+      ],
+      "answer": 1,
+      "explanation": "One passing test proves little; probe edge cases and compare."
+    },
+    "programs": [
+      {
+        "label": "Requirement tests",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "// Suggested by an assistant: \"returns the total of the numbers\"\nfunction sum(list) {\n  let total = 0;\n  for (let i = 1; i < list.length; i++) total += list[i];\n  return total;\n}\nconst cases = [[[], 0], [[5], 5], [[2, 3, 4], 9], [[-1, 1], 0]];\nfor (const [input, want] of cases) {\n  const got = sum(input);\n  console.log(got === want ? \"✓\" : \"✗\", JSON.stringify(input), \"->\", got, \"expected\", want);\n}\n",
+        "note": "Tests come from the requirement, not from the code."
+      },
+      {
+        "label": "Differential check",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const uniqueFast = (a) => a.filter((x, i) => a.indexOf(x) === i);\nconst uniqueReference = (a) => [...new Set(a)];\nlet seed = 7;\nconst rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;\nconst pool = [0, 1, 2, \"2\", NaN, null, undefined];\nconst show = (a) => \"[\" + a.map((x) => (typeof x === \"string\" ? JSON.stringify(x) : String(x))).join(\", \") + \"]\";\nconst same = (a, b) => a.length === b.length && a.every((x, i) => Object.is(x, b[i]));\nlet differences = 0;\nfor (let n = 0; n < 300; n++) {\n  const input = Array.from({ length: Math.floor(rand() * 6) }, () => pool[Math.floor(rand() * pool.length)]);\n  const a = uniqueFast(input), b = uniqueReference(input);\n  if (!same(a, b) && differences++ < 3) console.log(\"differs:\", show(input), show(a), \"vs\", show(b));\n}\nconsole.log(differences + \" of 300 random inputs differ\");\n",
+        "note": "indexOf never finds NaN, so NaN values disappear."
+      },
+      {
+        "label": "Risk scan",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const suggestion = [\n  \"const html = '<li>' + comment.text + '</li>';\",\n  \"list.innerHTML += html;\",\n  \"const total = eval(expression);\",\n  \"db.run(\\\"SELECT * FROM users WHERE id = \\\" + id);\",\n  \"const key = \\\"sk_live_12345678\\\";\",\n  \"items.forEach((i) => console.log(i.name));\"\n];\nconst rules = [\n  [/innerHTML\\s*\\+?=/, \"innerHTML with data (XSS)\"],\n  [/\\beval\\(/, \"eval\"],\n  [/(SELECT|INSERT|UPDATE|DELETE)[^\"]*\"\\s*\\+/, \"SQL built with +\"],\n  [/(sk|pk)_(live|test)_\\w{6,}/, \"secret in code\"]\n];\nsuggestion.forEach((line, i) => {\n  const found = rules.filter(([re]) => re.test(line)).map(([, label]) => label);\n  console.log(String(i + 1).padStart(2), found.length ? \"⚠ \" + found.join(\", \") : \"ok\");\n});\n",
+        "note": "A scan shows where to look; it does not prove safety."
+      },
+      {
+        "label": "Refactor check",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const before = (qty, unit) => { const q = qty || 1; return q + \" \" + unit + (q === 1 ? \"\" : \"s\"); };\nconst after = (qty = 1, unit) => qty + \" \" + unit + (qty === 1 ? \"\" : \"s\");   // suggested refactor\nconst inputs = [[3, \"box\"], [1, \"box\"], [undefined, \"box\"], [0, \"box\"], [null, \"box\"]];\nfor (const args of inputs) {\n  const a = before(...args), b = after(...args);\n  console.log(a === b ? \"same   \" : \"CHANGED\", \"qty \" + String(args[0]).padEnd(9), JSON.stringify(a), JSON.stringify(b));\n}\n",
+        "note": "Default parameters only replace undefined; || also replaces 0, null and empty strings."
+      }
+    ]
+  },
+  {
+    "id": "object-100",
+    "module": "object-100",
+    "title": "Production readiness assessment",
+    "slug": "100-production-readiness-assessment",
+    "lessons": [
+      "lesson-141",
+      "lesson-143",
+      "lesson-144",
+      "lesson-145",
+      "lesson-148",
+      "lesson-149",
+      "lesson-150"
+    ],
+    "projects": [
+      "project-57",
+      "project-58",
+      "project-60"
+    ],
+    "intro": "Score an application against a production checklist (accessibility, performance, security, testing, deployment, monitoring and documentation) and walk a release through its gates.",
+    "explanation": "An application is production-ready when people can use it (accessible, responsive, fast), trust it (tested, secure, configured correctly), operate it (deployable, monitored, recoverable) and understand it (documented). Readiness is not a feeling: each item can be checked, scored and tracked.",
+    "experiment": [
+      "Run Readiness score and fix the two lowest areas. How does the grade change?",
+      "In Release gates, make the canary's error rate rise. Where does the release stop?",
+      "In Service levels, change the latency target and see whether the error budget is breached."
+    ],
+    "prediction": {
+      "question": "Which is a symptom-based alert?",
+      "options": [
+        "CPU above 50%",
+        "Checkout error rate above 2% for 5 minutes",
+        "Any exception logged",
+        "Disk 10% used"
+      ],
+      "answer": 1,
+      "explanation": "Alert on what users feel, over a time window."
+    },
+    "programs": [
+      {
+        "label": "Readiness score",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const checklist = {\n  accessibility: { \"controls have names\": true, \"contrast AA\": true, \"keyboard only works\": false },\n  performance: { \"bundle under budget\": true, \"images use srcset\": false, \"p95 under 500 ms\": true },\n  security: { \"no secrets in repo\": true, \"inputs validated\": true, \"output encoded\": true },\n  testing: { \"unit tests\": true, \"integration tests\": true, \"end-to-end journey\": false },\n  operations: { \"health check\": true, \"structured logs\": true, \"alerts\": false, \"rollback plan\": false },\n  documentation: { \"README\": true, \"setup works\": true, \"licence\": false }\n};\nlet total = 0, passed = 0;\nfor (const [area, items] of Object.entries(checklist)) {\n  const values = Object.values(items), ok = values.filter(Boolean).length;\n  total += values.length; passed += ok;\n  const missing = Object.keys(items).filter((k) => !items[k]);\n  console.log(area.padEnd(14), \"█\".repeat(ok) + \"░\".repeat(values.length - ok), missing.length ? \"missing: \" + missing.join(\", \") : \"\");\n}\nconst pct = Math.round((passed / total) * 100);\nconsole.log(\"score\", pct + \"%\", pct >= 90 ? \"ready\" : pct >= 75 ? \"nearly ready\" : \"not ready\");\n",
+        "note": "Each missing item is a concrete task."
+      },
+      {
+        "label": "Release gates",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const gates = [\n  [\"lint\", () => true], [\"unit tests\", () => true], [\"build\", () => true],\n  [\"bundle budget\", () => 182 <= 200], [\"deploy to staging\", () => true], [\"staging smoke test\", () => true],\n  [\"canary 5% for 30 min\", () => 0.004 <= 0.01], [\"full rollout\", () => true]\n];\nfor (const [name, check] of gates) {\n  const ok = check();\n  console.log(ok ? \"✓\" : \"✗\", name);\n  if (!ok) { console.log(\"release stopped; production unchanged\"); break; }\n}\n",
+        "note": "A failing gate stops the release before users are affected."
+      },
+      {
+        "label": "Service levels",
+        "html": "<p id=\"out\">Open the console below the preview.</p>\n",
+        "js": "const minutes = Array.from({ length: 60 }, (_, i) => ({ requests: 1000, errors: i >= 40 && i < 46 ? 60 : 2, p95: i >= 40 && i < 46 ? 900 : 180 }));\nconst total = minutes.reduce((s, m) => s + m.requests, 0);\nconst errors = minutes.reduce((s, m) => s + m.errors, 0);\nconst availability = (1 - errors / total) * 100;\nconst budget = total * 0.005;\nconsole.log(\"availability\", availability.toFixed(2) + \"%\", \"(target 99.5%)\");\nconsole.log(\"error budget used\", errors, \"of\", budget, \"=\", Math.round((errors / budget) * 100) + \"%\");\nconst slow = minutes.filter((m) => m.p95 > 500).length;\nconsole.log(\"minutes with p95 over 500 ms:\", slow, slow >= 5 ? \"→ alert would have fired\" : \"\");\n",
+        "note": "Error budgets turn reliability targets into numbers you can spend."
+      }
+    ]
   }
 ]

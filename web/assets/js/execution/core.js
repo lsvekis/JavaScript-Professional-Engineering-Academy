@@ -141,7 +141,7 @@ function JSPA_CORE_FACTORY(scope) {
   const NET = { installed: false, state: null };
   function netState() {
     return {
-      orders: 1000, todoId: 3, flaky: {},
+      orders: 1000, todoId: 3, flaky: {}, aiCalls: 0,
       todos: [{ id: 1, title: "Read the fetch chapter", done: true }, { id: 2, title: "Build the weather widget", done: false }, { id: 3, title: "Write retry tests", done: false }],
     };
   }
@@ -259,8 +259,406 @@ function JSPA_CORE_FACTORY(scope) {
     }
     if (parts[0] === "text") return { status: 200, body: "Hello from the practice API", type: "text/plain", headers: {} };
     if (parts[0] === "broken-json") return { status: 200, body: "{\"name\": \"Lamp\", price: }", type: "application/json", headers: {} };
+    if (parts[0] === "ai" && parts[1] === "chat") {
+      // A rule-based practice assistant: deterministic replies, not a real AI model.
+      if (method !== "POST") return json(405, { error: "Use POST." });
+      if ((headers.get("authorization") || "") !== "Bearer demo-ai-key") return json(401, { error: "Missing or invalid API key. Send Authorization: Bearer demo-ai-key" });
+      const b = parseBody();
+      if (!b.ok) return json(b.unsupported ? 415 : 400, { error: b.error });
+      const msgs = b.value && Array.isArray(b.value.messages) ? b.value.messages : (b.value && typeof b.value.prompt === "string" ? [{ role: "user", content: b.value.prompt }] : null);
+      const last = msgs && [...msgs].reverse().find((m) => m && m.role === "user" && typeof m.content === "string");
+      if (!last || !last.content.trim()) return json(400, { error: "Send { prompt } or { messages: [{ role: \"user\", content }] }." });
+      if (++S.aiCalls > 5) return json(429, { error: "Rate limit: 5 requests per run. Wait and retry." }, { "Retry-After": "1" });
+      const text = last.content.trim();
+      const m = /^(\w+)\s*:\s*([\s\S]*)$/.exec(text);
+      const task = m ? m[1].toLowerCase() : "", input = m ? m[2].trim() : text;
+      let reply;
+      if (task === "summarize") reply = (input.match(/^[^.!?]*[.!?]?/) || [""])[0].trim();
+      else if (task === "classify") reply = /\b(bad|slow|broken|hate|late|terrible|refund)\b/i.test(input) ? "negative" : /\b(good|great|love|excellent|fast|thanks|happy)\b/i.test(input) ? "positive" : "neutral";
+      else if (task === "extract") reply = JSON.stringify({ emails: input.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [], numbers: (input.match(/-?\d+(?:\.\d+)?/g) || []).map(Number) });
+      else if (task === "code") reply = "function sum(list) {\n  let total = 0;\n  for (let i = 1; i < list.length; i++) total += list[i];\n  return total;\n}";
+      else if (task === "tags") reply = "Tags: " + [...new Set((input.toLowerCase().match(/[a-z]{5,}/g) || []))].slice(0, 3).join(", ");
+      else reply = "I am the academy's practice assistant. Start your prompt with summarize:, classify:, extract:, tags: or code:.";
+      const words = (x) => (String(x).match(/\S+/g) || []).length;
+      return json(200, { model: "practice-model-1", reply, usage: { promptTokens: msgs.reduce((n, x) => n + words(x.content || ""), 0), completionTokens: words(reply) } });
+    }
     if (parts[0] === "network-error") return { fail: true };
     return json(404, { error: "No such endpoint: " + p });
+  }
+  // ---------- academy practice runtime (Levels 5–6) ----------
+  // Small, deterministic stand-ins for Node.js and server-side APIs so those lessons run in the sandbox:
+  // academy.fs (like node:fs/promises), academy.path, academy.process, academy.createServer (like node:http),
+  // academy.db (a tiny SQL database), academy.assert, academy.tests and academy.fn (a mock function).
+  function makeAcademy() {
+    const log = (...a) => (scope.__jspaConsole || console).log(...a);
+    const err = (...a) => (scope.__jspaConsole || console).error(...a);
+    // path
+    const norm = (p) => {
+      const out = [];
+      for (const seg of String(p).split("/")) { if (!seg || seg === ".") continue; if (seg === "..") out.pop(); else out.push(seg); }
+      return out.join("/");
+    };
+    const path = {
+      sep: "/",
+      join: (...parts) => { const j = norm(parts.join("/")); return (String(parts[0] || "").startsWith("/") ? "/" : "") + (j || (String(parts[0] || "").startsWith("/") ? "" : ".")); },
+      resolve: (...parts) => { let acc = "/project"; for (const p of parts) acc = String(p).startsWith("/") ? String(p) : acc + "/" + p; return "/" + norm(acc); },
+      basename: (p, ext) => { const b = String(p).replace(/\/+$/, "").split("/").pop(); return ext && b.endsWith(ext) ? b.slice(0, -ext.length) : b; },
+      dirname: (p) => { const s = String(p).replace(/\/+$/, ""); const i = s.lastIndexOf("/"); return i < 0 ? "." : i === 0 ? "/" : s.slice(0, i); },
+      extname: (p) => { const b = path.basename(p); const i = b.lastIndexOf("."); return i > 0 ? b.slice(i) : ""; },
+      parse: (p) => { const base = path.basename(p), ext = path.extname(p); return { root: String(p).startsWith("/") ? "/" : "", dir: path.dirname(p), base, ext, name: ext ? base.slice(0, -ext.length) : base }; },
+    };
+    // fs
+    function fs(initial) {
+      const files = new Map(), dirs = new Set([""]);
+      let tick = 0;
+      const stamp = () => new Date(Date.UTC(2026, 0, 1, 9, 0, tick++));
+      const key = (p) => norm(String(p).replace(/^\/project(\/|$)/, ""));
+      const parent = (k) => k.includes("/") ? k.slice(0, k.lastIndexOf("/")) : "";
+      const addDirs = (k) => { let d = parent(k); while (d && !dirs.has(d)) { dirs.add(d); d = parent(d); } };
+      const fail = (code, syscall, p) => {
+        const text = { ENOENT: "no such file or directory", EEXIST: "file already exists", EISDIR: "illegal operation on a directory", ENOTDIR: "not a directory", ENOTEMPTY: "directory not empty" }[code];
+        const e = new Error(code + ": " + text + ", " + syscall + " '" + p + "'"); e.code = code; e.syscall = syscall; e.path = String(p); return e;
+      };
+      for (const [p, text] of Object.entries(initial || {})) { const k = key(p); if (p.endsWith("/")) { dirs.add(k); addDirs(k + "/x"); } else { files.set(k, { text: String(text), mtime: stamp() }); addDirs(k); } }
+      const later = (fn) => new Promise((resolve, reject) => { try { resolve(fn()); } catch (e) { reject(e); } });
+      const api = {
+        readFile: (p, enc) => later(() => {
+          const k = key(p);
+          if (dirs.has(k)) throw fail("EISDIR", "read", p);
+          if (!files.has(k)) throw fail("ENOENT", "open", p);
+          const t = files.get(k).text;
+          return enc ? t : new TextEncoder().encode(t);
+        }),
+        writeFile: (p, data) => later(() => {
+          const k = key(p);
+          if (dirs.has(k)) throw fail("EISDIR", "open", p);
+          if (!dirs.has(parent(k))) throw fail("ENOENT", "open", p);
+          files.set(k, { text: typeof data === "string" ? data : String(data), mtime: stamp() });
+        }),
+        appendFile: (p, data) => later(() => {
+          const k = key(p);
+          if (!dirs.has(parent(k))) throw fail("ENOENT", "open", p);
+          files.set(k, { text: (files.has(k) ? files.get(k).text : "") + String(data), mtime: stamp() });
+        }),
+        readdir: (p, opts) => later(() => {
+          const k = key(p);
+          if (files.has(k)) throw fail("ENOTDIR", "scandir", p);
+          if (!dirs.has(k)) throw fail("ENOENT", "scandir", p);
+          const pre = k ? k + "/" : "";
+          const names = new Map();
+          for (const f of files.keys()) if (f.startsWith(pre) && !f.slice(pre.length).includes("/")) names.set(f.slice(pre.length), "file");
+          for (const d of dirs) if (d && d.startsWith(pre) && !d.slice(pre.length).includes("/")) names.set(d.slice(pre.length), "dir");
+          const sorted = [...names.keys()].sort();
+          return opts && opts.withFileTypes ? sorted.map((name) => ({ name, isFile: () => names.get(name) === "file", isDirectory: () => names.get(name) === "dir" })) : sorted;
+        }),
+        mkdir: (p, opts) => later(() => {
+          const k = key(p);
+          if (dirs.has(k) || files.has(k)) { if (opts && opts.recursive && dirs.has(k)) return undefined; throw fail("EEXIST", "mkdir", p); }
+          if (!dirs.has(parent(k)) && !(opts && opts.recursive)) throw fail("ENOENT", "mkdir", p);
+          dirs.add(k); addDirs(k);
+          return opts && opts.recursive ? path.resolve(p) : undefined;
+        }),
+        stat: (p) => later(() => {
+          const k = key(p);
+          if (files.has(k)) { const f = files.get(k); return { size: new TextEncoder().encode(f.text).length, mtime: f.mtime, isFile: () => true, isDirectory: () => false }; }
+          if (dirs.has(k)) return { size: 0, mtime: new Date(Date.UTC(2026, 0, 1)), isFile: () => false, isDirectory: () => true };
+          throw fail("ENOENT", "stat", p);
+        }),
+        access: (p) => later(() => { const k = key(p); if (!files.has(k) && !dirs.has(k)) throw fail("ENOENT", "access", p); }),
+        unlink: (p) => later(() => { const k = key(p); if (!files.has(k)) throw fail("ENOENT", "unlink", p); files.delete(k); }),
+        rename: (a, b) => later(() => {
+          const ka = key(a), kb = key(b);
+          if (!files.has(ka)) throw fail("ENOENT", "rename", a);
+          if (!dirs.has(parent(kb))) throw fail("ENOENT", "rename", b);
+          files.set(kb, files.get(ka)); files.delete(ka);
+        }),
+        rm: (p, opts) => later(() => {
+          const k = key(p);
+          if (files.has(k)) { files.delete(k); return; }
+          if (!dirs.has(k)) { if (opts && opts.force) return; throw fail("ENOENT", "rm", p); }
+          const inside = [...files.keys()].some((f) => f.startsWith(k + "/")) || [...dirs].some((d) => d.startsWith(k + "/"));
+          if (inside && !(opts && opts.recursive)) throw fail("ENOTEMPTY", "rm", p);
+          for (const f of [...files.keys()]) if (f.startsWith(k + "/")) files.delete(f);
+          for (const d of [...dirs]) if (d === k || d.startsWith(k + "/")) dirs.delete(d);
+        }),
+        tree() {
+          const lines = [];
+          const walk = (d, depth) => {
+            const pre = d ? d + "/" : "";
+            const kids = new Set();
+            for (const f of files.keys()) if (f.startsWith(pre)) kids.add(f.slice(pre.length).split("/")[0]);
+            for (const x of dirs) if (x && x.startsWith(pre)) kids.add(x.slice(pre.length).split("/")[0]);
+            for (const name of [...kids].sort()) {
+              const full = pre + name;
+              const isDir = dirs.has(full);
+              lines.push("  ".repeat(depth) + name + (isDir ? "/" : ""));
+              if (isDir) walk(full, depth + 1);
+            }
+          };
+          walk("", 0);
+          return lines.join("\n");
+        },
+      };
+      return api;
+    }
+    // process
+    function proc(opts) {
+      opts = opts || {};
+      let pending = "";
+      const stream = (fn) => ({ write(text) { pending += String(text); const parts = pending.split("\n"); pending = parts.pop(); for (const line of parts) fn(line); return true; } });
+      return {
+        argv: ["/usr/local/bin/node", "/project/" + (opts.script || "app.js"), ...(opts.args || [])],
+        env: Object.assign({}, opts.env || {}),
+        platform: "linux",
+        version: "v22.11.0",
+        exitCode: undefined,
+        cwd: () => opts.cwd || "/project",
+        stdout: stream(log),
+        stderr: stream(err),
+      };
+    }
+    // node:http style server
+    function createServer(handler) {
+      return {
+        listening: false,
+        listen(port, cb) { this.listening = true; this.port = port; if (cb) cb(); return this; },
+        close(cb) { this.listening = false; if (cb) cb(); return this; },
+        request(method, url, opts) {
+          opts = opts || {};
+          let bodyText = opts.body == null ? "" : typeof opts.body === "string" ? opts.body : JSON.stringify(opts.body);
+          const headers = {};
+          for (const [k, v] of Object.entries(opts.headers || {})) headers[k.toLowerCase()] = String(v);
+          if (opts.body != null && typeof opts.body !== "string" && !headers["content-type"]) headers["content-type"] = "application/json";
+          const req = {
+            method: String(method || "GET").toUpperCase(), url: url || "/", headers,
+            text: async () => bodyText,
+            json: async () => JSON.parse(bodyText),
+            async *[Symbol.asyncIterator]() { if (bodyText) yield bodyText; },
+          };
+          scope.__jspaBusy = (scope.__jspaBusy || 0) + 1;
+          return new Promise((resolve) => {
+            let done = false, chunks = "";
+            let guard = null;
+            const finish = (r) => { if (done) return; done = true; clearTimeout(guard); scope.__jspaBusy--; resolve(r); };
+            const out = () => ({ status: res.statusCode, headers: Object.assign({}, res._headers), body: chunks, json() { return JSON.parse(chunks); }, text() { return chunks; } });
+            const res = {
+              statusCode: 200, headersSent: false, _headers: {},
+              setHeader(n, v) { this._headers[String(n).toLowerCase()] = String(v); return this; },
+              getHeader(n) { return this._headers[String(n).toLowerCase()]; },
+              writeHead(status, h) { this.statusCode = status; for (const [k, v] of Object.entries(h || {})) this.setHeader(k, v); this.headersSent = true; return this; },
+              write(chunk) { this.headersSent = true; chunks += String(chunk); return true; },
+              end(chunk) { if (chunk != null) chunks += String(chunk); this.headersSent = true; finish(out()); return this; },
+            };
+            guard = setTimeout(() => finish({ status: 0, headers: {}, body: "(no response: res.end() was never called)", json() { throw new SyntaxError("No response body"); }, text() { return this.body; } }), 1000);
+            Promise.resolve().then(() => handler(req, res)).catch((e) => {
+              err("Error in request handler: " + (e && e.message));
+              if (!done) { res.statusCode = 500; chunks = "Internal Server Error"; finish(out()); }
+            });
+          });
+        },
+      };
+    }
+    // tiny SQL database
+    function db() {
+      const tables = new Map();
+      const sqlError = (m) => { const e = new Error(m); e.name = "SqliteError"; return e; };
+      function tokenize(sql) {
+        const re = /\s*(\?|'(?:[^']|'')*'|-?\d+(?:\.\d+)?|<=|>=|<>|!=|=|<|>|\(|\)|,|\*|;|[A-Za-z_][\w.]*)/y;
+        const toks = []; let m; re.lastIndex = 0;
+        const s = String(sql).trim();
+        while (re.lastIndex < s.length) {
+          const at = re.lastIndex;
+          m = re.exec(s);
+          if (!m) throw sqlError("near \"" + s.slice(at).trim().split(/\s/)[0] + "\": syntax error");
+          toks.push(m[1]);
+        }
+        return toks.filter((t) => t !== ";");
+      }
+      function exec(sql, params) {
+        const t = tokenize(sql); let i = 0, pi = 0;
+        params = params || [];
+        const peek = () => t[i], up = () => String(t[i] || "").toUpperCase();
+        const next = () => t[i++];
+        const expect = (w) => { if (up() !== w) throw sqlError("near \"" + (t[i] || "end") + "\": syntax error"); i++; };
+        const table = (name) => { const tb = tables.get(String(name).toLowerCase()); if (!tb) throw sqlError("no such table: " + name); return tb; };
+        const value = () => {
+          const x = next();
+          if (x === "?") { if (pi >= params.length) throw sqlError("Too few parameter values were provided"); return { lit: params[pi++] }; }
+          if (x === undefined) throw sqlError("incomplete input");
+          if (/^'/.test(x)) return { lit: x.slice(1, -1).replace(/''/g, "'") };
+          if (/^-?\d/.test(x)) return { lit: Number(x) };
+          if (x.toUpperCase() === "NULL") return { lit: null };
+          if (x.toUpperCase() === "TRUE") return { lit: 1 };
+          if (x.toUpperCase() === "FALSE") return { lit: 0 };
+          return { col: x.includes(".") ? x.split(".").pop() : x };
+        };
+        const get = (row, o) => "lit" in o ? o.lit : (o.col in row ? row[o.col] : (() => { throw sqlError("no such column: " + o.col); })());
+        const cmp = () => {
+          if (up() === "(") { next(); const e = orExpr(); expect(")"); return e; }
+          const left = value();
+          if (up() === "IS") { next(); const not = up() === "NOT" ? (next(), true) : false; expect("NULL"); return (row) => (get(row, left) == null) !== not; }
+          const op = next().toUpperCase();
+          const right = value();
+          return (row) => {
+            const a = get(row, left), b = get(row, right);
+            switch (op) {
+              case "=": return a == b; case "!=": case "<>": return a != b;
+              case "<": return a < b; case ">": return a > b; case "<=": return a <= b; case ">=": return a >= b;
+              case "LIKE": { const re = new RegExp("^" + String(b).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$", "i"); return re.test(String(a)); }
+              default: throw sqlError("near \"" + op + "\": syntax error");
+            }
+          };
+        };
+        const andExpr = () => { const parts = [cmp()]; while (up() === "AND") { next(); parts.push(cmp()); } return (r) => parts.every((f) => f(r)); };
+        function orExpr() { const parts = [andExpr()]; while (up() === "OR") { next(); parts.push(andExpr()); } return (r) => parts.some((f) => f(r)); }
+        const where = () => { if (up() !== "WHERE") return () => true; next(); return orExpr(); };
+        const kw = next(); const K = String(kw || "").toUpperCase();
+        if (K === "CREATE") {
+          expect("TABLE");
+          let ifNot = false;
+          if (up() === "IF") { next(); expect("NOT"); expect("EXISTS"); ifNot = true; }
+          const name = next(); expect("(");
+          const cols = [];
+          while (peek() !== ")" && peek() !== undefined) {
+            const col = { name: next(), type: "", pk: false, notNull: false, unique: false };
+            while (peek() !== "," && peek() !== ")") { const w = up(); next(); if (w === "PRIMARY") { expect("KEY"); col.pk = true; } else if (w === "NOT") { expect("NULL"); col.notNull = true; } else if (w === "UNIQUE") col.unique = true; else if (w === "DEFAULT") col.def = value().lit; else col.type += w + " "; }
+            col.type = col.type.trim();
+            cols.push(col); if (peek() === ",") next();
+          }
+          expect(")");
+          if (tables.has(name.toLowerCase())) { if (ifNot) return { changes: 0 }; throw sqlError("table " + name + " already exists"); }
+          tables.set(name.toLowerCase(), { name, cols, rows: [], seq: 0 });
+          return { changes: 0 };
+        }
+        if (K === "INSERT") {
+          expect("INTO"); const tb = table(next());
+          let cols = tb.cols.map((c) => c.name);
+          if (peek() === "(") { next(); cols = []; while (peek() !== ")") { cols.push(next()); if (peek() === ",") next(); } next(); }
+          expect("VALUES"); expect("(");
+          const vals = []; while (peek() !== ")" && peek() !== undefined) { vals.push(value()); if (peek() === ",") next(); }
+          expect(")");
+          if (vals.length !== cols.length) throw sqlError(tb.name + " has " + cols.length + " columns but " + vals.length + " values were supplied");
+          const row = {};
+          for (const c of tb.cols) row[c.name] = c.def === undefined ? null : c.def;
+          cols.forEach((c, k) => { if (!(c in row)) throw sqlError("table " + tb.name + " has no column named " + c); row[c] = vals[k].lit; });
+          const pk = tb.cols.find((c) => c.pk);
+          if (pk && row[pk.name] == null) row[pk.name] = tb.seq + 1;
+          for (const c of tb.cols) {
+            if (c.notNull && row[c.name] == null) throw sqlError("NOT NULL constraint failed: " + tb.name + "." + c.name);
+            if ((c.unique || c.pk) && tb.rows.some((r) => r[c.name] === row[c.name])) throw sqlError("UNIQUE constraint failed: " + tb.name + "." + c.name);
+          }
+          if (pk) tb.seq = Math.max(tb.seq, Number(row[pk.name]) || 0);
+          tb.rows.push(row);
+          return { changes: 1, lastID: pk ? row[pk.name] : tb.rows.length };
+        }
+        if (K === "SELECT") {
+          const cols = [];
+          while (up() !== "FROM") {
+            if (peek() === undefined) throw sqlError("incomplete input");
+            if (up() === "COUNT") { next(); expect("("); expect("*"); expect(")"); cols.push({ count: true, as: "COUNT(*)" }); }
+            else cols.push({ col: next() });
+            if (up() === "AS") { next(); cols[cols.length - 1].as = next(); }
+            if (peek() === ",") next();
+          }
+          next(); const tb = table(next());
+          const w = where();
+          let rows = tb.rows.filter(w);
+          if (up() === "ORDER") { next(); expect("BY"); const c = next(); const desc = up() === "DESC" ? (next(), true) : (up() === "ASC" ? (next(), false) : false); rows = [...rows].sort((a, b) => (a[c] < b[c] ? -1 : a[c] > b[c] ? 1 : 0) * (desc ? -1 : 1)); }
+          if (up() === "LIMIT") { next(); const n = Number(value().lit); let off = 0; if (up() === "OFFSET") { next(); off = Number(value().lit); } rows = rows.slice(off, off + n); }
+          if (i < t.length) throw sqlError("near \"" + t[i] + "\": syntax error");
+          if (cols.some((c) => c.count)) return [{ [cols[0].as]: rows.length }];
+          return rows.map((r) => {
+            if (cols.length === 1 && cols[0].col === "*") return Object.assign({}, r);
+            const o = {};
+            for (const c of cols) { if (!(c.col in r)) throw sqlError("no such column: " + c.col); o[c.as || c.col] = r[c.col]; }
+            return o;
+          });
+        }
+        if (K === "UPDATE") {
+          const tb = table(next()); expect("SET");
+          const sets = [];
+          do { if (peek() === ",") next(); const c = next(); expect("="); sets.push([c, value()]); } while (peek() === ",");
+          const w = where(); let changes = 0;
+          for (const r of tb.rows) if (w(r)) { for (const [c, v] of sets) { if (!(c in r)) throw sqlError("no such column: " + c); r[c] = get(r, v); } changes++; }
+          return { changes };
+        }
+        if (K === "DELETE") {
+          expect("FROM"); const tb = table(next()); const w = where();
+          const before = tb.rows.length; tb.rows = tb.rows.filter((r) => !w(r));
+          return { changes: before - tb.rows.length };
+        }
+        throw sqlError("near \"" + (kw || "") + "\": syntax error");
+      }
+      const later = (fn) => new Promise((resolve, reject) => { try { resolve(fn()); } catch (e) { reject(e); } });
+      return {
+        exec: (sql) => later(() => { for (const s of String(sql).split(";").map((x) => x.trim()).filter(Boolean)) exec(s); }),
+        run: (sql, params) => later(() => { const r = exec(sql, params); if (Array.isArray(r)) throw sqlError("run() is for statements that change data; use all() or get() for SELECT"); return r; }),
+        all: (sql, params) => later(() => { const r = exec(sql, params); return Array.isArray(r) ? r : []; }),
+        get: (sql, params) => later(() => { const r = exec(sql, params); return Array.isArray(r) ? r[0] : undefined; }),
+        tables: () => [...tables.values()].map((x) => x.name),
+      };
+    }
+    // assertions, a tiny test runner and mock functions
+    class AssertionError extends Error { constructor(m) { super(m); this.name = "AssertionError"; } }
+    const show = (v) => typeof format === "function" ? format(v) : String(v);
+    const matches = (e, expected) => {
+      if (!expected) return true;
+      if (typeof expected === "function") return expected.prototype !== undefined && e instanceof expected;
+      if (expected instanceof RegExp) return expected.test(e && e.message);
+      return Object.entries(expected).every(([k, v]) => v instanceof RegExp ? v.test(e[k]) : e[k] === v);
+    };
+    const assert = {
+      AssertionError,
+      ok(v, m) { if (!v) throw new AssertionError(m || "Expected a truthy value but got " + show(v)); },
+      equal(a, b, m) { if (!Object.is(a, b)) throw new AssertionError(m || "Expected " + show(a) + " to equal " + show(b)); },
+      notEqual(a, b, m) { if (Object.is(a, b)) throw new AssertionError(m || "Expected " + show(a) + " not to equal " + show(b)); },
+      deepEqual(a, b, m) { if (!deepEqual(a, b)) throw new AssertionError(m || "Expected " + show(a) + " to deeply equal " + show(b)); },
+      match(s, re, m) { if (!re.test(String(s))) throw new AssertionError(m || "Expected " + show(s) + " to match " + re); },
+      throws(fn, expected, m) {
+        try { fn(); } catch (e) { if (!matches(e, expected)) throw new AssertionError(m || "The function threw the wrong error: " + (e && e.name) + ": " + (e && e.message)); return; }
+        throw new AssertionError(m || "Expected the function to throw");
+      },
+      async rejects(p, expected, m) {
+        try { await (typeof p === "function" ? p() : p); } catch (e) { if (!matches(e, expected)) throw new AssertionError(m || "The promise rejected with the wrong error: " + (e && e.name) + ": " + (e && e.message)); return; }
+        throw new AssertionError(m || "Expected the promise to reject");
+      },
+    };
+    function tests(opts) {
+      const list = [], before = [], after = []; let prefix = [];
+      const quiet = opts && opts.quiet;
+      return {
+        describe(name, fn) { prefix.push(name); try { fn(); } finally { prefix.pop(); } },
+        test(name, fn) { list.push({ name: [...prefix, name].join(" > "), fn }); },
+        beforeEach(fn) { before.push(fn); },
+        afterEach(fn) { after.push(fn); },
+        async run() {
+          const results = [];
+          for (const t of list) {
+            let error = null;
+            try { for (const b of before) await b(); await t.fn(); } catch (e) { error = e; }
+            try { for (const a of after) await a(); } catch (e) { error = error || e; }
+            results.push({ name: t.name, pass: !error, error: error ? (error.message || String(error)) : null });
+            if (!quiet) log((error ? "✗ " : "✓ ") + t.name + (error ? " -> " + (error.message || error) : ""));
+          }
+          const passed = results.filter((r) => r.pass).length, failed = results.length - passed;
+          if (!quiet) log(passed + " passed, " + failed + " failed");
+          return { passed, failed, results };
+        },
+      };
+    }
+    function fn(impl) {
+      let current = impl || (() => undefined);
+      const f = function (...args) { f.calls.push(args); return current.apply(this, args); };
+      f.calls = [];
+      Object.defineProperty(f, "callCount", { get: () => f.calls.length });
+      f.mockImplementation = (g) => { current = g; return f; };
+      f.mockReturnValue = (v) => { current = () => v; return f; };
+      f.mockResolvedValue = (v) => { current = () => Promise.resolve(v); return f; };
+      f.mockRejectedValue = (e) => { current = () => Promise.reject(e); return f; };
+      f.reset = () => { f.calls.length = 0; return f; };
+      return f;
+    }
+    return { fs, path, process: proc, createServer, db, assert, tests, fn };
   }
   // requestAnimationFrame callbacks and Web Worker replies keep a run open (until the settle deadline) like timers do.
   const TRACK = { state: { raf: new Set(), workers: 0 }, installed: false };
@@ -300,6 +698,25 @@ function JSPA_CORE_FACTORY(scope) {
   function installNet() {
     installTracking();
     NET.state = netState();
+    try { scope.academy = makeAcademy(); } catch (e) { /* read-only global */ }
+    // Web Crypto work (hashing, signing) keeps a run open until its promise settles, like a timer.
+    try {
+      const subtle = scope.crypto && scope.crypto.subtle;
+      if (subtle && !subtle.__jspaTracked) {
+        for (const name of ["digest", "importKey", "exportKey", "deriveBits", "deriveKey", "sign", "verify", "encrypt", "decrypt", "generateKey"]) {
+          const real = subtle[name];
+          if (typeof real !== "function") continue;
+          const wrapped = function (...args) {
+            scope.__jspaBusy = (scope.__jspaBusy || 0) + 1;
+            let p;
+            try { p = real.apply(subtle, args); } catch (e) { scope.__jspaBusy--; throw e; }
+            return Promise.resolve(p).finally(() => { scope.__jspaBusy--; });
+          };
+          try { Object.defineProperty(subtle, name, { value: wrapped, configurable: true, writable: true }); } catch (e) { /* not writable */ }
+        }
+        try { Object.defineProperty(subtle, "__jspaTracked", { value: true }); } catch (e) { /* ignore */ }
+      }
+    } catch (e) { /* no Web Crypto */ }
     if (NET.installed || typeof scope.Response !== "function" || typeof scope.Headers !== "function") return;
     NET.installed = true;
     const realFetch = typeof scope.fetch === "function" ? scope.fetch.bind(scope) : null;
@@ -415,6 +832,8 @@ function JSPA_CORE_FACTORY(scope) {
       await fn(con, api, timerApi.setTimeout, timerApi.clearTimeout, timerApi.setInterval, timerApi.clearInterval);
       const settle = req.settleMs == null ? 1500 : req.settleMs;
       const deadline = now() + settle;
+      // Let promise chains that need no timers (such as the academy stand-ins) finish before checking for pending work.
+      await new Promise((r) => realSetTimeout(r, 0));
       // scope.__jspaBusy is raised by sandbox stand-ins (such as the IndexedDB shim) while they have callbacks queued.
       while ((pendingTimers > 0 || (scope.__jspaBusy || 0) > 0 || trackedPending() > 0) && now() < deadline) await new Promise((r) => realSetTimeout(r, 10));
       if (pendingTimers > 0) { timerIds.forEach((id) => { realClearTimeout(id); realClearInterval(id); }); out.push({ level: "system", text: "Stopped " + pendingTimers + " timer(s) still running after " + settle + " ms." }); }

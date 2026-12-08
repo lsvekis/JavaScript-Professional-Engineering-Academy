@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A points-transfer service",
+  "objective": "Write a service that enforces rules over a repository and leaves data unchanged when a rule fails.",
+  "instructions": [
+    "Write `createTransferService(accounts)`.",
+    "Check every rule before saving anything.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two accounts",
+  "expectedOutput": "{from: 70, to: 90}\nNot enough points\nUnknown account zoe\nCannot transfer to the same account\nPoints must be a positive whole number\n70 90",
+  "hints": [
+    "Number.isInteger(points) && points > 0.",
+    "Load both accounts and check them before changing either.",
+    "Subtract and add on the copies, then save both."
+  ],
+  "id": "exercise-133-c",
+  "dir": "exercises/exercise-133-c-transfer-service"
+}

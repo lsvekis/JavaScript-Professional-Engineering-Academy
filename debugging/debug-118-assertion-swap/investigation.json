@@ -1,0 +1,28 @@
+{
+  "id": "debug-118",
+  "slug": "assertion-swap",
+  "lesson": "lesson-118",
+  "level": 5,
+  "category": "Testing",
+  "title": "The failure message is back to front",
+  "env": "worker",
+  "problem": "A failing test says \"Expected 15 to equal 12\" although the function returned 12, which confused the team for an hour. The function is also wrong for the boundary case.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the message with what the function returned.",
+    "Check the argument order and the boundary."
+  ],
+  "expected": "✓ 10% off orders of 100 or more\n1 passed, 0 failed",
+  "actual": "✗ … Expected 15 to equal 12",
+  "hints": [
+    "Which argument is actual and which is expected?",
+    "assert.equal(actual, expected).",
+    "Swap the arguments, then fix > to >= for the boundary."
+  ],
+  "rootCause": "The assertion arguments were swapped (expected first), producing a misleading message, and the discount used > instead of >= at the 100 boundary.",
+  "prevention": [
+    "Always write assert.equal(actual, expected).",
+    "Test boundary values explicitly.",
+    "Read failure messages against the code's real output."
+  ]
+}

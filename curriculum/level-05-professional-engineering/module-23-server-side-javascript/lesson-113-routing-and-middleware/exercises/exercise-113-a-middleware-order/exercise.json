@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Middleware order",
+  "objective": "Put the body parser before the handler that needs it.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "order for lamp",
+      "order for nothing",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "createOrder runs first, before the body has been parsed."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Reorder the chain so parsing happens first.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "raw JSON body",
+  "expectedOutput": "order for lamp",
+  "hints": [
+    "Middleware runs in array order.",
+    "Which step needs the other's result?",
+    "const chain = [parseJson, createOrder];"
+  ],
+  "id": "exercise-113-a",
+  "dir": "exercises/exercise-113-a-middleware-order"
+}

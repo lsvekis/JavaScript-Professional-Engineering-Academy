@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Split the big task",
+  "objective": "Break a large task into small ones and check none is longer than 2 days.",
+  "prediction": {
+    "question": "What is the first line printed?",
+    "options": [
+      "all tasks are small",
+      "split: build the whole booking feature",
+      "split: setup, deploy",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "One task is 9 days long."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Replace the 9-day task with five tasks: booking schema (1), booking API (2), booking form (2), confirmation email (2), booking tests (2).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three tasks",
+  "expectedOutput": "all tasks are small\ntotal days: 11",
+  "hints": [
+    "Which steps make up the booking feature?",
+    "Each must be 2 days or fewer.",
+    "Keep the total at 11 days."
+  ],
+  "id": "exercise-130-a",
+  "dir": "exercises/exercise-130-a-split-task"
+}

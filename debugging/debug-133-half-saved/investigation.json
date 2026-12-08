@@ -1,0 +1,28 @@
+{
+  "id": "debug-133",
+  "slug": "half-saved",
+  "lesson": "lesson-133",
+  "level": 6,
+  "category": "Patterns",
+  "title": "Points vanish when a transfer fails",
+  "env": "worker",
+  "problem": "A transfer to an unknown account fails as expected, but the sender has lost the points anyway.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare Ada's balance before and after the failed transfer.",
+    "Find when the service saves."
+  ],
+  "expected": "Unknown account zoe\nada 100",
+  "actual": "Unknown account zoe\nada 70",
+  "hints": [
+    "When is Ada's new balance saved, compared with the check for zoe?",
+    "The save happens before validation finishes.",
+    "Validate everything first, then save (or use a transaction)."
+  ],
+  "rootCause": "The service saved the sender's new balance before checking that the receiver existed, so a failed transfer left half its changes behind.",
+  "prevention": [
+    "Check all rules before writing anything.",
+    "Use database transactions for multi-step writes.",
+    "Test failure paths and assert that data is unchanged."
+  ]
+}

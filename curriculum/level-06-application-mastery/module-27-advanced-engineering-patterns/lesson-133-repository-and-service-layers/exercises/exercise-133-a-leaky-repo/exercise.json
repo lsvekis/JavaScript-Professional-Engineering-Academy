@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The leaking repository",
+  "objective": "See why a repository should return copies.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "basic",
+      "pro",
+      "undefined",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "findById returned the stored object itself, so changing it changed the stored data."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make findById return a copy (or null), so the stored plan stays basic until saved.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one member",
+  "expectedOutput": "basic",
+  "hints": [
+    "Spread the object into a new one.",
+    "const r = rows.get(id); return r ? { ...r } : null;",
+    "Unknown ids should still give null."
+  ],
+  "id": "exercise-133-a",
+  "dir": "exercises/exercise-133-a-leaky-repo"
+}

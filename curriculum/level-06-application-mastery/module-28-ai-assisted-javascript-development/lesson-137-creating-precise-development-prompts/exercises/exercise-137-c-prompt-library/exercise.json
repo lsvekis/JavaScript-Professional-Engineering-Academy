@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A team prompt library",
+  "objective": "Store named templates, fill them safely and track which ones produce accepted results.",
+  "instructions": [
+    "Write `createPromptLibrary()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two templates",
+  "expectedOutput": "Write 5 unit tests for slugify covering empty strings.\nMissing values: level, error\n[{name: \"explain\", uses: 0, acceptance: \"-\"}, {name: \"tests\", uses: 3, acceptance: \"67%\"}]",
+  "hints": [
+    "Keep a Map of name -> { template, outcomes: [] }.",
+    "Collect keys with [...template.matchAll(/\\{(\\w+)\\}/g)].map((m) => m[1]) and de-duplicate with a Set.",
+    "Sort with localeCompare on name."
+  ],
+  "id": "exercise-137-c",
+  "dir": "exercises/exercise-137-c-prompt-library"
+}

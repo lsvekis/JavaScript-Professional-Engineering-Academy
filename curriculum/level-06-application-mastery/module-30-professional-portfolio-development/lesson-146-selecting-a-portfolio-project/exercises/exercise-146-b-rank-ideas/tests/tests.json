@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-146-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Ranks ideas",
+      "kind": "output",
+      "expect": [
+        "[\"Clinic booking\", \"Allotment planner\", \"Budget tracker\"]"
+      ]
+    },
+    {
+      "name": "Ties by name",
+      "kind": "value",
+      "expr": "rank([{ name: \"B\", value: 1, feasible: 2 }, { name: \"A\", value: 1, feasible: 2 }], { value: 1 }).join()",
+      "expect": "A,B"
+    }
+  ]
+}

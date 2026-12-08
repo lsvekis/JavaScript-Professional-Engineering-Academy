@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Edge-case table",
+  "objective": "Run a generated function through an edge-case table and report each result.",
+  "instructions": [
+    "Write `check(fn, cases)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four cases",
+  "expectedOutput": "✓ \"hello world\"\n✗ \"\" threw TypeError\n✗ \"a  b\" threw TypeError\n✓ \"élan vital\"",
+  "hints": [
+    "Wrap fn(input) in try/catch.",
+    "JSON.stringify(input) prints the quotes.",
+    "e.name gives TypeError."
+  ],
+  "id": "exercise-138-b",
+  "dir": "exercises/exercise-138-b-edge-cases"
+}

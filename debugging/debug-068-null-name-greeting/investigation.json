@@ -1,0 +1,29 @@
+{
+  "id": "debug-068",
+  "slug": "null-name-greeting",
+  "lesson": "lesson-068",
+  "level": 3,
+  "category": "Missing values",
+  "title": "First-time visitors are greeted as null",
+  "env": "dom",
+  "html": "<h1 id=\"greeting\"></h1>\n",
+  "problem": "Returning visitors see \"Welcome back, Ada\", but new visitors see \"Welcome back, null\".",
+  "reproduce": [
+    "Press **Run Code** (storage starts empty, like a new visitor).",
+    "Log what getItem returns.",
+    "Ask what should happen when nothing is saved."
+  ],
+  "expected": "Welcome!",
+  "actual": "Welcome back, null",
+  "hints": [
+    "What does getItem return for a key that does not exist?",
+    "null is converted to the text \"null\" when joined to a string.",
+    "Check for a saved name before building the message."
+  ],
+  "rootCause": "getItem returns null when nothing has been stored, and the code joined it into the greeting without checking.",
+  "prevention": [
+    "Always handle the missing-key case with a default.",
+    "Test with empty storage, as a new visitor.",
+    "Use ?? to provide fallbacks for null."
+  ]
+}

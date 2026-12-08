@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-117-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Three passing tests",
+      "kind": "output",
+      "expect": [
+        "\u2713 creates an order",
+        "\u2713 rejects a zero quantity",
+        "\u2713 lists created orders",
+        "3 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Tests await requests",
+      "kind": "check",
+      "code": "return (__jspa.source.match(/await [a-zA-Z().]*request\\(/g) || []).length >= 4;"
+    }
+  ]
+}

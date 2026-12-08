@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-129-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Normalises",
+      "kind": "output",
+      "expect": [
+        "{\"customers\":[{\"id\":1,\"email\":\"ada@example.com\",\"name\":\"Ada\"},{\"id\":2,\"email\":\"sam@example.com\",\"name\":\"Sam\"}],\"products\":[{\"sku\":\"PEN\",\"name\":\"Pen\"},{\"sku\":\"INK\",\"name\":\"Ink\"},{\"sku\":\"PAD\",\"name\":\"Pad\"}],\"orders\":[{\"id\":\"A1\",\"customerId\":1,\"lines\":[{\"sku\":\"PEN\",\"qty\":2},{\"sku\":\"INK\",\"qty\":1}]},{\"id\":\"A2\",\"customerId\":2,\"lines\":[{\"sku\":\"PEN\",\"qty\":5}]},{\"id\":\"A3\",\"customerId\":1,\"lines\":[{\"sku\":\"PAD\",\"qty\":1}]}]}"
+      ]
+    },
+    {
+      "name": "Empty export",
+      "kind": "value",
+      "expr": "JSON.stringify(normalise([]))",
+      "expect": "{\"customers\":[],\"products\":[],\"orders\":[]}"
+    }
+  ]
+}

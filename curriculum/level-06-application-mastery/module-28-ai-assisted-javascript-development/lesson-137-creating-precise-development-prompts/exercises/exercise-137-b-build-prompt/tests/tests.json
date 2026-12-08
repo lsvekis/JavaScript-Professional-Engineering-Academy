@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-137-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Builds the prompt",
+      "kind": "output",
+      "expect": [
+        "Goal: Write parsePrice(text)\nContext: Prices come from a CSV export like '\u00a31,234.50'\nConstraints: no libraries; return a number of pence\nExamples:\n- '\u00a31,234.50' -> 123450\n- '' -> null\nOutput: only the function",
+        "Missing context"
+      ]
+    },
+    {
+      "name": "Optional parts left out",
+      "kind": "value",
+      "expr": "buildPrompt({ goal: \"g\", context: \"c\", format: \"f\" })",
+      "expect": "Goal: g\nContext: c\nOutput: f"
+    }
+  ]
+}

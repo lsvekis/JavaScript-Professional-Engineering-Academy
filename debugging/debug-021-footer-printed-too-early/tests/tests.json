@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-021",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Footer is last",
+      "kind": "output",
+      "expect": [
+        "Tea",
+        "Cake",
+        "Thank you!"
+      ]
+    }
+  ]
+}

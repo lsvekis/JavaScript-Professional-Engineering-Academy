@@ -1,0 +1,28 @@
+{
+  "id": "debug-105",
+  "slug": "script-and-chain",
+  "lesson": "lesson-105",
+  "level": 5,
+  "category": "npm",
+  "title": "The build runs even when tests fail",
+  "env": "worker",
+  "problem": "The release script should stop when tests fail, but it builds and deploys anyway. The simulator models how shells run commands joined with ; and &&.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the exit code of the test step.",
+    "Compare ; and && in the script."
+  ],
+  "expected": "ran: test\nstopped: test failed",
+  "actual": "ran: test, build, deploy",
+  "hints": [
+    "How are the commands joined?",
+    "; runs the next command whatever happened; && runs it only after success.",
+    "Join the steps with && in the script."
+  ],
+  "rootCause": "The script joined steps with ;, which ignores exit codes, so a failing test did not stop the build and deploy.",
+  "prevention": [
+    "Chain dependent steps with &&.",
+    "Check that a failing step really stops the pipeline.",
+    "Let CI run the same script and fail loudly."
+  ]
+}

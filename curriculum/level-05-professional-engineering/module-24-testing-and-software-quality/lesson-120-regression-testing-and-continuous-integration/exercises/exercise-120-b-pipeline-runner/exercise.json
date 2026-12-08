@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A CI pipeline runner",
+  "objective": "Run pipeline steps in order and stop at the first failure.",
+  "instructions": [
+    "Write `async function runPipeline(steps)`.",
+    "Treat a rejection the same as false.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four steps, test fails",
+  "expectedOutput": "{\"ok\":false,\"ran\":[\"install\",\"lint\",\"test\"],\"failed\":\"test\"}",
+  "hints": [
+    "Loop with for...of and await each run().",
+    "Wrap the call in try/catch.",
+    "Return early with failed: step.name."
+  ],
+  "id": "exercise-120-b",
+  "dir": "exercises/exercise-120-b-pipeline-runner"
+}

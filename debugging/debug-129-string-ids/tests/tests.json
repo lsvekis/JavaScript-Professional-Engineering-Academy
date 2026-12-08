@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-129",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Members found",
+      "kind": "output",
+      "expect": [
+        "Ada -> Yoga",
+        "Sam -> Yoga"
+      ]
+    }
+  ]
+}

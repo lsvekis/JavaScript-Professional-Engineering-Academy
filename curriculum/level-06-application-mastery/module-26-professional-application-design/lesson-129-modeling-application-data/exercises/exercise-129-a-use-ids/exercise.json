@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Reference by id",
+  "objective": "Replace copied data with an id reference so updates appear everywhere.",
+  "prediction": {
+    "question": "Which room do the bookings show?",
+    "options": [
+      "Studio B",
+      "Studio A",
+      "undefined",
+      "Both"
+    ],
+    "answer": 1,
+    "explanation": "The bookings hold copies made before the change."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Store `classId: 10` in each booking instead of the copied title and room.",
+    "Print the room by looking it up in classes.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two bookings",
+  "expectedOutput": "Ada: Studio B, Sam: Studio B",
+  "hints": [
+    "Where is the room stored now?",
+    "A booking needs only the class id.",
+    "bookings.map((b) => b.member + \": \" + classes[b.classId].room)"
+  ],
+  "id": "exercise-129-a",
+  "dir": "exercises/exercise-129-a-use-ids"
+}

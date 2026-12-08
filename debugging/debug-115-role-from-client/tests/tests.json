@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-115",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Role comes from the server",
+      "kind": "output",
+      "expect": [
+        "sam -> 403",
+        "ada -> 200"
+      ]
+    }
+  ]
+}

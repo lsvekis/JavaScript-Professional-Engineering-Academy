@@ -1,0 +1,16 @@
+{
+  "investigation": "debug-127",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "And inherits the previous kind",
+      "kind": "output",
+      "expect": [
+        "Given: a full class",
+        "When: I join",
+        "Then: I am number 1",
+        "Then: I get an email"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "investigation": "debug-023",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both lines",
+      "kind": "output",
+      "expect": [
+        "Subtotal: 20",
+        "Pay: $25"
+      ]
+    },
+    {
+      "name": "pay is 25",
+      "kind": "value",
+      "expr": "pay",
+      "expect": 25
+    }
+  ]
+}

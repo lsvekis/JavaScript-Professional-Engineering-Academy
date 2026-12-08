@@ -1,0 +1,332 @@
+{
+  "number": 137,
+  "openingQuestion": "\"Write a function to validate users\" can mean a hundred things. What does a prompt need so the answer fits your code, your rules and your style the first time?",
+  "objective": "Write precise development prompts: state the role and goal, give context and constraints, include examples and edge cases, specify the output format, and iterate with targeted follow-ups.",
+  "prerequisites": [
+    "lesson-136"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "ai-assisted-development",
+    "prompt-design"
+  ],
+  "starter": {
+    "code": "const prompt = [\n  \"Goal: write isValidPostcode(code) in JavaScript.\",\n  \"Context: UK postcodes like 'SW1A 1AA'; input comes from a form.\",\n  \"Constraints: no libraries; ignore case and extra spaces.\",\n  \"Examples: 'sw1a1aa' -> true, 'HELLO' -> false.\",\n  \"Output: only the function, then 5 test cases.\"\n].join(\"\\n\");\nconsole.log(prompt);\nconsole.log(\"words:\", prompt.split(/\\s+/).length);\n",
+    "note": "The code runner includes a practice AI endpoint, `POST https://api.example.com/ai/chat`, which needs the fictional key `Bearer demo-ai-key`. It is a small rule-based stand-in, not a real model: start a prompt with summarize:, classify:, extract:, tags: or code: and it answers predictably, so lessons and tests can check the results. It allows 5 requests per run and never contacts a real AI service. Never put a real API key in browser code."
+  },
+  "beginner": [
+    "A good development prompt says **what** you want, **why** (context), **within which limits** (constraints) and **in what shape** (output format).",
+    "Context includes the language and version, the relevant code, the data shape and the error message. The model cannot see your editor.",
+    "**Examples** of input and expected output remove ambiguity faster than paragraphs of description. Include edge cases: empty input, wrong types, very large values.",
+    "Ask for a specific **output format**: just the function, a diff, a table, JSON. It makes the answer easier to check and to use."
+  ],
+  "professional": [
+    "Build reusable **prompt templates** for common jobs (write tests, review for security, explain an error) with placeholders for the specifics, and keep them in the repository.",
+    "Iterate: when an answer is wrong, say exactly what is wrong (\"fails for empty arrays, returns NaN\") instead of re-asking the same question.",
+    "Ask for **reasoning artefacts** you can check: tests, assumptions, a list of edge cases considered, links to documentation.",
+    "Keep prompts free of secrets and personal data, and set limits explicitly (no new dependencies, no breaking the public API, follow the existing style)."
+  ],
+  "definitions": [
+    {
+      "term": "Prompt template",
+      "definition": "A reusable prompt with placeholders filled in for each task."
+    },
+    {
+      "term": "Constraint",
+      "definition": "A limit the answer must respect, such as no new libraries."
+    },
+    {
+      "term": "Few-shot examples",
+      "definition": "Sample inputs and outputs included in a prompt to show the expected behaviour."
+    },
+    {
+      "term": "Output format",
+      "definition": "The exact shape requested for the answer, such as JSON or a single function."
+    },
+    {
+      "term": "Iteration",
+      "definition": "Refining a request with specific feedback on what the previous answer got wrong."
+    }
+  ],
+  "visual": {
+    "object": "object-099",
+    "title": "AI-generated code verification laboratory",
+    "caption": "Compare the code produced by vague and precise prompts against the same tests."
+  },
+  "prediction": {
+    "code": "const t = \"Use {lang}. Return {format}.\";\nconst out = t.replace(/\\{(\\w+)\\}/g, (m, k) => ({ lang: \"JavaScript\" })[k] ?? m);\nconsole.log(out);\n",
+    "question": "What is printed?",
+    "options": [
+      "Use JavaScript. Return {format}.",
+      "Use JavaScript. Return undefined.",
+      "Use {lang}. Return {format}.",
+      "Use JavaScript. Return ."
+    ],
+    "answer": 0,
+    "explanation": "format has no value, so ?? keeps the original match."
+  },
+  "debugging": "debug-137",
+  "scenario": {
+    "title": "A prompt library for a team",
+    "text": "A team of six kept their best prompts in a prompts/ folder: write tests, review for accessibility, explain a stack trace, draft a migration. Each template lists the context to paste and the output format. After a month, generated tests needed fewer corrections and new team members used the same review checklist as everyone else.",
+    "code": "const templates = [\"tests\", \"a11y-review\", \"explain-error\", \"migration\"];\nconsole.log(templates.length + \" shared prompt templates\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-137-1",
+      "typeLabel": "Concept",
+      "question": "Which part most reduces ambiguity in a coding prompt?",
+      "options": [
+        "Saying please",
+        "Concrete input/output examples including edge cases",
+        "Writing in capitals",
+        "A longer title"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Harmless, but no.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-137-2",
+      "typeLabel": "Concept",
+      "question": "Why specify an output format?",
+      "options": [
+        "To save tokens only",
+        "So the answer is easy to check and use (e.g. only the function, or JSON)",
+        "Models require it",
+        "For style"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Partly.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-137-3",
+      "typeLabel": "Identify the bug",
+      "question": "A filled template still contains {runtime}. Likely cause?",
+      "options": [
+        "The model ignored it",
+        "replace() with a string replaced only the first placeholder, or the value was missing",
+        "JSON error",
+        "Network"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It never got that far.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-137-4",
+      "typeLabel": "Compare two solutions",
+      "question": "Follow-up: 'still wrong' or 'fails for [] — returns NaN, expected 0'?",
+      "options": [
+        "Still wrong",
+        "The specific failure",
+        "Start a new chat",
+        "Ask for a different language"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not actionable.",
+        "Correct.",
+        "Loses context.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-137-5",
+      "typeLabel": "Concept",
+      "question": "What should a constraint line include?",
+      "options": [
+        "Your API key",
+        "Limits such as no new dependencies or keep the public API",
+        "Your opinion of the model",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Never.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-137-6",
+      "typeLabel": "Concept",
+      "question": "Where should team prompt templates live?",
+      "options": [
+        "In personal notes",
+        "In the repository, reviewed like code",
+        "Nowhere",
+        "In the AI tool's history only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not shared.",
+        "Correct.",
+        "No.",
+        "Not shared or versioned."
+      ]
+    }
+  ],
+  "summary": [
+    "State goal, context, constraints, examples and output format.",
+    "Use templates and refuse to send unfilled placeholders.",
+    "Iterate with specific failures, not vague complaints.",
+    "Keep prompts free of secrets; version team templates."
+  ],
+  "relatedProject": "project-53",
+  "next": "lesson-138",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "precise development prompts",
+      "prompt": "Context: I am learning precise development prompts in JavaScript.\nTask: Explain prompt precision using ordering a custom piece of furniture as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "precise development prompts drill",
+      "prompt": "Context: I have practised precise development prompts.\nTask: Give me four vague prompts and ask me to make each precise.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "precise development prompts bug",
+      "prompt": "Context: My assistant keeps giving generic code that does not fit my project.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "precise development prompts practice",
+      "prompt": "Context: I finished the precise development prompts exercises.\nTask: Give me three tasks to write full prompts for, with examples and output formats.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "precise development prompts review",
+      "prompt": "Context: Here is my code that uses precise development prompts.\nTask: Review my prompt templates for missing context, constraints, examples and output format.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-137",
+  "title": "Creating precise development prompts",
+  "slug": "lesson-137-creating-precise-development-prompts",
+  "module": "M28",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A prompt checker",
+      "explanation": "Check a prompt for the parts that make answers precise.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "vague missing: [\"goal\", \"context\", \"constraints\", \"examples\", \"format\"]",
+        "precise missing: []"
+      ],
+      "mistakes": [
+        "Sending a one-line request and blaming the tool for a generic answer."
+      ],
+      "challenge": "Add a check for an edge-case mention (empty, null or large).",
+      "concepts": [
+        "prompt design",
+        "checklists"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "prompt review",
+      "id": "ex-137-01",
+      "files": {
+        "js": "examples/ex-137-01-lint-prompt.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A prompt template",
+      "explanation": "Fill a reusable template and refuse to send it with placeholders left.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Write slugify(title) in JavaScript (browser).\nContext: titles of blog posts\nConstraints: no new dependencies; keep slugify(title) pure.\nExamples:\n'Hello World!' -> 'hello-world'\nOutput: only the code for slugify(title), then a list of edge cases you handled.",
+        "Unfilled: {runtime}, {context}, {examples}"
+      ],
+      "mistakes": [
+        "Sending a template with {placeholders} still in it."
+      ],
+      "challenge": "Add a {style} placeholder for the team's naming rules.",
+      "concepts": [
+        "templates",
+        "prompt design"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "prompt library",
+      "id": "ex-137-02",
+      "files": {
+        "js": "examples/ex-137-02-template.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The practice assistant needs a task",
+      "explanation": "Without a clear task the reply is generic; with one it is precise.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "vague: I am the academy's practice assistant. Start your prompt with summarize:, classify:, extract:, tags: or code:.",
+        "precise: Tags: studio, opening, includes"
+      ],
+      "mistakes": [
+        "Expecting the tool to guess which of many jobs you meant."
+      ],
+      "challenge": "Ask it to summarize the same text instead.",
+      "concepts": [
+        "prompt design",
+        "output format"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "content tagging",
+      "id": "ex-137-03",
+      "files": {
+        "js": "examples/ex-137-03-format-matters.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Iterating with specific feedback",
+      "explanation": "Turn failing test results into a precise follow-up prompt.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Follow-up prompt:",
+        "Your slugify fails these cases:\n- \"  Trim me  \" gave \"--trim-me--\", expected \"trim-me\"\n- \"C'est la vie!\" gave \"c'est-la-vie!\", expected \"cest-la-vie\"\nFix only these; keep the passing behaviour."
+      ],
+      "mistakes": [
+        "Replying 'it does not work' without saying what fails."
+      ],
+      "challenge": "Write a correct slugify yourself and see all three cases pass.",
+      "concepts": [
+        "iteration",
+        "feedback"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "prompt iteration",
+      "id": "ex-137-04",
+      "files": {
+        "js": "examples/ex-137-04-iterate.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-137-a",
+    "exercise-137-b",
+    "exercise-137-c"
+  ]
+}

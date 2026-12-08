@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Plan the next version",
+  "objective": "Rank ideas with RICE and fit them into the next release's capacity.",
+  "instructions": [
+    "Write `planNext(ideas, capacityWeeks)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four ideas, 6 weeks",
+  "expectedOutput": "{planned: [\"Email reminders\", \"Dark mode\", \"Waiting list\"], deferred: [\"Payments\"], weeks: 6}",
+  "hints": [
+    "Sort a copy by RICE descending.",
+    "Keep a running total of effort.",
+    "Push to planned if it fits, otherwise to deferred."
+  ],
+  "id": "exercise-150-b",
+  "dir": "exercises/exercise-150-b-roadmap"
+}

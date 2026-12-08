@@ -1,0 +1,336 @@
+{
+  "number": 139,
+  "openingQuestion": "An assistant can explain an error in seconds, but only if you give it the right evidence. And when it suggests a refactor, how do you know behaviour has not changed?",
+  "objective": "Debug and refactor with AI help: build minimal reproductions, share precise evidence, evaluate suggested causes, protect behaviour with characterisation tests, and refactor in small verified steps.",
+  "prerequisites": [
+    "lesson-138",
+    "lesson-117"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "ai-assisted-development",
+    "ai-debugging"
+  ],
+  "starter": {
+    "code": "const report = {\n  expected: \"total 30\",\n  actual: \"total 1020\",\n  code: \"const total = items.reduce((s, i) => s + i.price, \\\"\\\")\",\n  input: '[{ price: 10 }, { price: 20 }]'\n};\nconsole.log(\"Bug report for the assistant:\");\nfor (const [k, v] of Object.entries(report)) console.log(\"- \" + k + \": \" + v);\n",
+    "note": "The code runner includes a practice AI endpoint, `POST https://api.example.com/ai/chat`, which needs the fictional key `Bearer demo-ai-key`. It is a small rule-based stand-in, not a real model: start a prompt with summarize:, classify:, extract:, tags: or code: and it answers predictably, so lessons and tests can check the results. It allows 5 requests per run and never contacts a real AI service. Never put a real API key in browser code."
+  },
+  "beginner": [
+    "Before asking for help, make a **minimal reproduction**: the smallest code and input that still shows the bug. Often you find the cause while making it.",
+    "Give the assistant **evidence**: the exact error message and stack trace, the input, what you expected and what actually happened, and what you already tried.",
+    "Treat a suggested cause as a **hypothesis**. Test it: add a log, change one thing, run again.",
+    "**Refactoring** means changing the structure of code without changing what it does. Tests that pin down the current behaviour make it safe."
+  ],
+  "professional": [
+    "**Characterisation tests** record what legacy code does today (even odd behaviour) before you change it; decide deliberately which behaviours to keep.",
+    "Ask for refactors in **small, named steps** (extract function, rename, replace loop with reduce), running tests after each one.",
+    "Watch for **silent behaviour changes** in suggested refactors: `||` versus `??`, `==` versus `===`, sort stability, async ordering, mutation versus copies.",
+    "Keep the debugging log: hypotheses, experiments and results. It helps you, your reviewers and the next prompt."
+  ],
+  "definitions": [
+    {
+      "term": "Minimal reproduction",
+      "definition": "The smallest code and input that still demonstrates a bug."
+    },
+    {
+      "term": "Hypothesis",
+      "definition": "A proposed cause that can be tested by an experiment."
+    },
+    {
+      "term": "Refactoring",
+      "definition": "Changing code structure without changing its behaviour."
+    },
+    {
+      "term": "Characterisation test",
+      "definition": "A test that records the current behaviour of existing code so changes can be detected."
+    },
+    {
+      "term": "Behaviour change",
+      "definition": "A difference in output or side effects introduced by a change."
+    }
+  ],
+  "visual": {
+    "object": "object-093",
+    "title": "Regression investigation studio",
+    "caption": "Narrow a failure down to the smallest change and input that cause it."
+  },
+  "prediction": {
+    "code": "const before = (list) => list.sort((a, b) => a - b)[0];\nconst after = (list) => Math.min(...list);\nconst data = [3, 1, 2];\nconsole.log(after(data), before(data), data.join());\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1 3,1,2",
+      "1 1 1,2,3",
+      "3 1 1,2,3",
+      "1 3 3,1,2"
+    ],
+    "answer": 1,
+    "explanation": "Both return 1, but the old version sorted the array in place, a side effect the refactor removes. Callers may depend on it."
+  },
+  "debugging": "debug-139",
+  "scenario": {
+    "title": "Refactoring a legacy pricing module",
+    "text": "A team asked an assistant to modernise a 400-line pricing module. Before accepting anything they recorded 250 characterisation results from real order data. The first suggested refactor changed 9 results (|| had become ??). They accepted the refactor in eleven small steps, each one matching all 250 recorded results.",
+    "code": "const recorded = 250, changedByFirstAttempt = 9;\nconsole.log(changedByFirstAttempt + \" of \" + recorded + \" results changed before the fix\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-139-1",
+      "typeLabel": "Concept",
+      "question": "What is a minimal reproduction?",
+      "options": [
+        "The whole app zipped",
+        "The smallest code and input that still show the bug",
+        "A screenshot",
+        "The stack trace only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too big.",
+        "Correct.",
+        "Not runnable.",
+        "Not enough."
+      ]
+    },
+    {
+      "id": "q-139-2",
+      "typeLabel": "Concept",
+      "question": "How should you treat a cause an assistant suggests?",
+      "options": [
+        "As fact",
+        "As a hypothesis to test with an experiment",
+        "As irrelevant",
+        "As a reason to rewrite"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-139-3",
+      "typeLabel": "Concept",
+      "question": "What do characterisation tests protect during a refactor?",
+      "options": [
+        "Performance",
+        "Current behaviour, so unintended changes are caught",
+        "Formatting",
+        "Comments"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not mainly.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-139-4",
+      "typeLabel": "Identify the bug",
+      "question": "A refactor replaced qty || 1 with a default parameter qty = 1. What changed?",
+      "options": [
+        "Nothing",
+        "0, null and \"\" are no longer replaced; only undefined is",
+        "It is slower",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Something did.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-139-5",
+      "typeLabel": "Compare two solutions",
+      "question": "One big AI refactor, or many small named steps with tests after each?",
+      "options": [
+        "One big refactor",
+        "Small steps with tests",
+        "No tests",
+        "Rewrite from scratch"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to verify.",
+        "Correct.",
+        "Risky.",
+        "Riskier."
+      ]
+    },
+    {
+      "id": "q-139-6",
+      "typeLabel": "Concept",
+      "question": "Which evidence helps an assistant most?",
+      "options": [
+        "'It's broken'",
+        "Exact error, input, expected and actual output, what you tried",
+        "Your feelings",
+        "The whole repository"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not actionable.",
+        "Correct.",
+        "No.",
+        "Too much noise."
+      ]
+    }
+  ],
+  "summary": [
+    "Minimise the reproduction and share exact evidence.",
+    "Treat suggested causes as hypotheses and test them.",
+    "Record behaviour with characterisation tests before refactoring.",
+    "Refactor in small verified steps; watch for silent behaviour changes."
+  ],
+  "relatedProject": "project-54",
+  "next": "lesson-140",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "debugging and refactoring with AI",
+      "prompt": "Context: I am learning debugging and refactoring with AI in JavaScript.\nTask: Explain minimal reproductions and characterisation tests using a doctor's diagnosis as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "debugging and refactoring with AI drill",
+      "prompt": "Context: I have practised debugging and refactoring with AI.\nTask: Give me four suggested refactors and ask which change behaviour.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "debugging and refactoring with AI bug",
+      "prompt": "Context: My refactor passed review but changed some results.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "debugging and refactoring with AI practice",
+      "prompt": "Context: I finished the debugging and refactoring with AI exercises.\nTask: Give me three legacy functions to characterise and refactor in small steps.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "debugging and refactoring with AI review",
+      "prompt": "Context: Here is my code that uses debugging and refactoring with AI.\nTask: Review my debugging notes and refactor plan for missing evidence, untested hypotheses and silent behaviour changes.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-139",
+  "title": "Debugging and refactoring with AI",
+  "slug": "lesson-139-debugging-and-refactoring-with-ai",
+  "module": "M28",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Shrinking a failing input",
+      "explanation": "Automatically remove items while the bug still appears, to find a minimal reproduction.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "start: 5 items, bad: true",
+        "minimal: [{price: 10}, {price: 4, code: \"HALF\"}]"
+      ],
+      "mistakes": [
+        "Pasting a 2,000-line file and asking 'why is this wrong?'"
+      ],
+      "challenge": "Change the bug so it only appears with three items and see the minimum change.",
+      "concepts": [
+        "minimal reproduction",
+        "delta debugging"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "debugging",
+      "id": "ex-139-01",
+      "files": {
+        "js": "examples/ex-139-01-minimise.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Asking for help with the evidence",
+      "explanation": "Build a debugging prompt from the facts and send it to the practice assistant.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "prompt words: 33",
+        "reply: TypeError: Cannot read properties of undefined (reading 'name')."
+      ],
+      "mistakes": [
+        "Describing the error from memory instead of pasting it exactly."
+      ],
+      "challenge": "Add the expected output to the evidence object.",
+      "concepts": [
+        "debugging prompts",
+        "evidence"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "debugging",
+      "id": "ex-139-02",
+      "files": {
+        "js": "examples/ex-139-02-ask-explain.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Characterisation tests before a refactor",
+      "explanation": "Record what the old code does, then check the refactor matches.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"3 boxs\", \"1 box\", \"1 box\", \"2 items\", \"2 cups\"]",
+        "changed for [0, \"box\"] : \"1 box\" -> \"0 boxs\""
+      ],
+      "mistakes": [
+        "Assuming default parameters behave like `|| 1` (they only replace undefined)."
+      ],
+      "challenge": "Decide whether 0 should really become 1, and update the characterisation test on purpose.",
+      "concepts": [
+        "characterisation tests",
+        "refactoring"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI-assisted development",
+      "appType": "legacy code",
+      "id": "ex-139-03",
+      "files": {
+        "js": "examples/ex-139-03-characterise.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Testing hypotheses one at a time",
+      "explanation": "Each suggested cause gets an experiment; only the confirmed one is fixed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "total: 01020",
+        "ruled out: items is empty",
+        "confirmed: a price is a string",
+        "ruled out: reduce has no start value",
+        "fixed total: 30"
+      ],
+      "mistakes": [
+        "Applying every suggested fix at once and never learning which one mattered."
+      ],
+      "challenge": "Add a hypothesis that a price is negative.",
+      "concepts": [
+        "hypotheses",
+        "debugging"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "checkout",
+      "id": "ex-139-04",
+      "files": {
+        "js": "examples/ex-139-04-hypotheses.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-139-a",
+    "exercise-139-b",
+    "exercise-139-c"
+  ]
+}

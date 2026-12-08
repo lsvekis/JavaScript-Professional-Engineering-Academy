@@ -4775,5 +4775,2135 @@
       "lesson-100"
     ],
     "example": null
+  },
+  {
+    "id": "term-477",
+    "term": "IntelliSense",
+    "beginner": "Editor completions, parameter hints and documentation shown while you type.",
+    "technical": "Introduced in Lesson 101: Working with VS Code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-101"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-478",
+    "term": "JSDoc",
+    "beginner": "A comment format (/** ... */ with @param and @returns tags) that documents code and gives editors type information.",
+    "technical": "Introduced in Lesson 101: Working with VS Code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-101"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-479",
+    "term": "Formatter",
+    "beginner": "A tool that rewrites code layout consistently, such as Prettier.",
+    "technical": "Introduced in Lesson 101: Working with VS Code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-101"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-480",
+    "term": "Linter",
+    "beginner": "A tool that analyses code for likely bugs and style problems, such as ESLint.",
+    "technical": "Introduced in Lesson 101: Working with VS Code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-101"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-481",
+    "term": "Breakpoint",
+    "beginner": "A marker that pauses running code at a line so you can inspect values.",
+    "technical": "Introduced in Lesson 101: Working with VS Code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-101"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-482",
+    "term": "DevTools",
+    "beginner": "The developer tools built into a browser for inspecting and debugging pages.",
+    "technical": "Introduced in Lesson 102: Browser developer tools. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-483",
+    "term": "Console panel",
+    "beginner": "Shows logged messages and errors and runs JavaScript in the page.",
+    "technical": "Introduced in Lesson 102: Browser developer tools. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-484",
+    "term": "Elements panel",
+    "beginner": "Shows and edits the live DOM tree and the CSS applied to it.",
+    "technical": "Introduced in Lesson 102: Browser developer tools. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-485",
+    "term": "Network panel",
+    "beginner": "Lists every request the page makes, with headers, bodies, status and timing.",
+    "technical": "Introduced in Lesson 102: Browser developer tools. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-486",
+    "term": "Long task",
+    "beginner": "Main-thread work longer than 50 ms, which delays input and rendering.",
+    "technical": "Introduced in Lesson 102: Browser developer tools. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-487",
+    "term": "Repository",
+    "beginner": "A project folder whose history Git tracks, stored in its .git directory.",
+    "technical": "Introduced in Lesson 103: Git fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-103"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-488",
+    "term": "Commit",
+    "beginner": "A saved snapshot of the staged files with a message and a link to its parent commit.",
+    "technical": "Introduced in Lesson 103: Git fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-103"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-489",
+    "term": "Staging area",
+    "beginner": "The list of changes that will go into the next commit, filled with git add.",
+    "technical": "Introduced in Lesson 103: Git fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-103"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-490",
+    "term": "Working tree",
+    "beginner": "The files as they currently are on disk.",
+    "technical": "Introduced in Lesson 103: Git fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-103"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-491",
+    "term": ".gitignore",
+    "beginner": "A file of patterns for paths Git should not track.",
+    "technical": "Introduced in Lesson 103: Git fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-103"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-492",
+    "term": "Remote",
+    "beginner": "Another copy of the repository, such as the one on GitHub, usually called origin.",
+    "technical": "Introduced in Lesson 104: GitHub repositories and collaboration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-104"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-493",
+    "term": "Branch",
+    "beginner": "A named pointer to a line of commits that moves forward as you commit.",
+    "technical": "Introduced in Lesson 104: GitHub repositories and collaboration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-104"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-494",
+    "term": "Pull request",
+    "beginner": "A request to merge a branch, with discussion, review and automated checks.",
+    "technical": "Introduced in Lesson 104: GitHub repositories and collaboration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-104"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-495",
+    "term": "Merge conflict",
+    "beginner": "A situation where two branches changed the same lines and Git needs a person to decide.",
+    "technical": "Introduced in Lesson 104: GitHub repositories and collaboration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-104"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-496",
+    "term": "Fast-forward",
+    "beginner": "A merge that only moves the branch pointer because no other commits were added.",
+    "technical": "Introduced in Lesson 104: GitHub repositories and collaboration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-104"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-497",
+    "term": "npm script",
+    "beginner": "A named command in package.json run with npm run <name>.",
+    "technical": "Introduced in Lesson 105: npm, package.json and project dependencies. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-105"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-498",
+    "term": "npx",
+    "beginner": "Runs a package's command, from the project or downloaded temporarily.",
+    "technical": "Introduced in Lesson 105: npm, package.json and project dependencies. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-105"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-499",
+    "term": "\"type\": \"module\"",
+    "beginner": "A package.json setting that makes .js files ES modules.",
+    "technical": "Introduced in Lesson 105: npm, package.json and project dependencies. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-105"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-500",
+    "term": "bin",
+    "beginner": "A package.json field that maps command names to script files.",
+    "technical": "Introduced in Lesson 105: npm, package.json and project dependencies. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-105"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-501",
+    "term": "engines",
+    "beginner": "A package.json field declaring which Node.js versions the project supports.",
+    "technical": "Introduced in Lesson 105: npm, package.json and project dependencies. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-105"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-502",
+    "term": "Runtime",
+    "beginner": "The environment that runs code and provides its built-in objects and APIs.",
+    "technical": "Introduced in Lesson 106: Understanding Node.js. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-106"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-503",
+    "term": "process",
+    "beginner": "Node's global object describing the running program: argv, env, cwd, exit codes and standard streams.",
+    "technical": "Introduced in Lesson 106: Understanding Node.js. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-106"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-504",
+    "term": "Non-blocking I/O",
+    "beginner": "Starting input or output work and continuing with other code until a callback or promise reports the result.",
+    "technical": "Introduced in Lesson 106: Understanding Node.js. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-106"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-505",
+    "term": "LTS",
+    "beginner": "Long-term support: a Node release line that receives fixes for an extended period, recommended for production.",
+    "technical": "Introduced in Lesson 106: Understanding Node.js. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-106"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-506",
+    "term": "CommonJS",
+    "beginner": "Node's original module system using require() and module.exports.",
+    "technical": "Introduced in Lesson 107: Node.js modules and runtime behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-107"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-507",
+    "term": "Module cache",
+    "beginner": "The record of loaded modules; a module's code runs once and later imports reuse its exports.",
+    "technical": "Introduced in Lesson 107: Node.js modules and runtime behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-107"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-508",
+    "term": "EventEmitter",
+    "beginner": "Node's class for emitting named events to registered listeners.",
+    "technical": "Introduced in Lesson 107: Node.js modules and runtime behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-107"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-509",
+    "term": "Buffer",
+    "beginner": "Node's class for raw binary data, a subclass of Uint8Array.",
+    "technical": "Introduced in Lesson 107: Node.js modules and runtime behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-107"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-510",
+    "term": "fs/promises",
+    "beginner": "Node's promise-based file-system API.",
+    "technical": "Introduced in Lesson 108: Working with files and directories. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-108"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-511",
+    "term": "Encoding",
+    "beginner": "How bytes map to text; utf8 is the usual choice.",
+    "technical": "Introduced in Lesson 108: Working with files and directories. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-108"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-512",
+    "term": "ENOENT",
+    "beginner": "The error code for \"no such file or directory\".",
+    "technical": "Introduced in Lesson 108: Working with files and directories. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-108"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-513",
+    "term": "Atomic write",
+    "beginner": "Writing a temporary file and renaming it into place so readers never see a partial file.",
+    "technical": "Introduced in Lesson 108: Working with files and directories. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-108"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-514",
+    "term": "Absolute path",
+    "beginner": "A path from the root of the file system, such as /project/data/a.txt.",
+    "technical": "Introduced in Lesson 108: Working with files and directories. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-108"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-515",
+    "term": "Environment variable",
+    "beginner": "A named string value provided to a process by its environment.",
+    "technical": "Introduced in Lesson 109: Environment variables and configuration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-109"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-516",
+    "term": ".env file",
+    "beginner": "A local file of NAME=value lines loaded into process.env for development.",
+    "technical": "Introduced in Lesson 109: Environment variables and configuration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-109"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-517",
+    "term": "Fail fast",
+    "beginner": "Stopping immediately with a clear error when a required precondition is not met.",
+    "technical": "Introduced in Lesson 109: Environment variables and configuration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-109"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-518",
+    "term": "Exit code",
+    "beginner": "The number a process returns when it ends; 0 means success.",
+    "technical": "Introduced in Lesson 109: Environment variables and configuration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-109"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-519",
+    "term": "Secret",
+    "beginner": "A value such as an API key or password that must not be shared or committed.",
+    "technical": "Introduced in Lesson 109: Environment variables and configuration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-109"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-520",
+    "term": "CLI",
+    "beginner": "A program used through typed commands in a terminal.",
+    "technical": "Introduced in Lesson 110: Building command-line applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-110"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-521",
+    "term": "Subcommand",
+    "beginner": "A named action within a CLI, such as add in tasks add.",
+    "technical": "Introduced in Lesson 110: Building command-line applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-110"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-522",
+    "term": "Option (flag)",
+    "beginner": "A named setting such as --json or --limit=5.",
+    "technical": "Introduced in Lesson 110: Building command-line applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-110"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-523",
+    "term": "stdout / stderr",
+    "beginner": "Standard output for results and standard error for messages and errors.",
+    "technical": "Introduced in Lesson 110: Building command-line applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-110"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-524",
+    "term": "Shebang",
+    "beginner": "A first line like #!/usr/bin/env node that tells the system which program runs the file.",
+    "technical": "Introduced in Lesson 110: Building command-line applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-110"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-525",
+    "term": "HTTP server",
+    "beginner": "A program that listens on a port and answers HTTP requests.",
+    "technical": "Introduced in Lesson 111: Creating HTTP servers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-111"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-526",
+    "term": "Request handler",
+    "beginner": "The function called for every request with req and res objects.",
+    "technical": "Introduced in Lesson 111: Creating HTTP servers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-111"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-527",
+    "term": "Content-Type",
+    "beginner": "The header that tells the client what format the body is in.",
+    "technical": "Introduced in Lesson 111: Creating HTTP servers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-111"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-528",
+    "term": "Port",
+    "beginner": "A number that identifies which program on a machine receives network traffic.",
+    "technical": "Introduced in Lesson 111: Creating HTTP servers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-111"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-529",
+    "term": "REST",
+    "beginner": "An API style built on resources identified by URLs and manipulated with HTTP methods.",
+    "technical": "Introduced in Lesson 112: REST API design. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-112"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-530",
+    "term": "Resource",
+    "beginner": "A thing the API exposes, such as a product, with its own URL.",
+    "technical": "Introduced in Lesson 112: REST API design. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-112"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-531",
+    "term": "OpenAPI",
+    "beginner": "A standard format for describing REST APIs, used for documentation and client generation.",
+    "technical": "Introduced in Lesson 112: REST API design. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-112"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-532",
+    "term": "Router",
+    "beginner": "Code that maps a method and path to a handler.",
+    "technical": "Introduced in Lesson 113: Routing and middleware. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-113"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-533",
+    "term": "Route parameter",
+    "beginner": "A named part of a path pattern, such as :id in /products/:id.",
+    "technical": "Introduced in Lesson 113: Routing and middleware. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-113"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-534",
+    "term": "Middleware",
+    "beginner": "A function in the request pipeline that can inspect, change or answer a request and pass control on with next().",
+    "technical": "Introduced in Lesson 113: Routing and middleware. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-113"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-535",
+    "term": "Error middleware",
+    "beginner": "Middleware that catches errors from later steps and turns them into responses.",
+    "technical": "Introduced in Lesson 113: Routing and middleware. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-113"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-536",
+    "term": "SQL",
+    "beginner": "Structured Query Language, used to define and query relational databases.",
+    "technical": "Introduced in Lesson 114: Database integration fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-114"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-537",
+    "term": "Primary key",
+    "beginner": "A column whose value uniquely identifies each row.",
+    "technical": "Introduced in Lesson 114: Database integration fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-114"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-538",
+    "term": "Parameterised query",
+    "beginner": "A query with placeholders whose values are sent separately, so they are never treated as SQL.",
+    "technical": "Introduced in Lesson 114: Database integration fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-114"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-539",
+    "term": "SQL injection",
+    "beginner": "An attack where input changes the meaning of a SQL statement built by string concatenation.",
+    "technical": "Introduced in Lesson 114: Database integration fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-114"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-540",
+    "term": "Authentication",
+    "beginner": "Verifying who a user is, for example with a password.",
+    "technical": "Introduced in Lesson 115: Authentication and authorization concepts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-115"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-541",
+    "term": "Authorisation",
+    "beginner": "Deciding what an authenticated user is allowed to do.",
+    "technical": "Introduced in Lesson 115: Authentication and authorization concepts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-115"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-542",
+    "term": "Hash",
+    "beginner": "A one-way function output; the same input always gives the same hash, but the input cannot be recovered.",
+    "technical": "Introduced in Lesson 115: Authentication and authorization concepts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-115"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-543",
+    "term": "Salt",
+    "beginner": "A random value combined with a password before hashing, unique per user.",
+    "technical": "Introduced in Lesson 115: Authentication and authorization concepts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-115"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-544",
+    "term": "HMAC",
+    "beginner": "A hash-based signature made with a secret key, used to detect tampering.",
+    "technical": "Introduced in Lesson 115: Authentication and authorization concepts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-115"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-545",
+    "term": "Arrange, Act, Assert",
+    "beginner": "The three-step structure of a test: set up, run the code, check the result.",
+    "technical": "Introduced in Lesson 116: Unit testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-116"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-546",
+    "term": "Test runner",
+    "beginner": "The tool that finds tests, runs them and reports passes and failures.",
+    "technical": "Introduced in Lesson 116: Unit testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-116"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-547",
+    "term": "Integration test",
+    "beginner": "A test that checks several components working together.",
+    "technical": "Introduced in Lesson 117: Integration testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-117"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-548",
+    "term": "End-to-end test",
+    "beginner": "A test that drives the whole system as a user would, often in a real browser.",
+    "technical": "Introduced in Lesson 117: Integration testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-117"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-549",
+    "term": "Test isolation",
+    "beginner": "Each test sets up its own data and does not depend on other tests.",
+    "technical": "Introduced in Lesson 117: Integration testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-117"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-550",
+    "term": "Fixture",
+    "beginner": "Known test data loaded before a test runs.",
+    "technical": "Introduced in Lesson 117: Integration testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-117"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-551",
+    "term": "Testing pyramid",
+    "beginner": "A guideline to have many unit tests, fewer integration tests and few end-to-end tests.",
+    "technical": "Introduced in Lesson 117: Integration testing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-117"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-552",
+    "term": "TDD",
+    "beginner": "Test-driven development: writing a failing test, then the code to pass it, then refactoring.",
+    "technical": "Introduced in Lesson 118: Test-driven development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-118"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-553",
+    "term": "Red",
+    "beginner": "The TDD step where a new test fails because the behaviour does not exist yet.",
+    "technical": "Introduced in Lesson 118: Test-driven development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-118"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-554",
+    "term": "Green",
+    "beginner": "The step where the simplest code makes all tests pass.",
+    "technical": "Introduced in Lesson 118: Test-driven development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-118"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-555",
+    "term": "Safety net",
+    "beginner": "A suite of tests that detects unintended behaviour changes.",
+    "technical": "Introduced in Lesson 118: Test-driven development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-118"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-556",
+    "term": "Test double",
+    "beginner": "Any object that replaces a real dependency in a test.",
+    "technical": "Introduced in Lesson 119: Mocking and test fixtures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-119"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-557",
+    "term": "Stub",
+    "beginner": "A double that returns predetermined answers.",
+    "technical": "Introduced in Lesson 119: Mocking and test fixtures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-119"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-558",
+    "term": "Mock",
+    "beginner": "A double that records calls so the test can verify how it was used.",
+    "technical": "Introduced in Lesson 119: Mocking and test fixtures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-119"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-559",
+    "term": "Fake",
+    "beginner": "A simplified working implementation, such as an in-memory store.",
+    "technical": "Introduced in Lesson 119: Mocking and test fixtures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-119"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-560",
+    "term": "Regression",
+    "beginner": "A bug where previously working behaviour breaks.",
+    "technical": "Introduced in Lesson 120: Regression testing and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-120"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-561",
+    "term": "Regression test",
+    "beginner": "A test that reproduces a fixed bug so it cannot silently return.",
+    "technical": "Introduced in Lesson 120: Regression testing and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-120"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-562",
+    "term": "Continuous integration",
+    "beginner": "Automatically building and testing every change in a clean environment.",
+    "technical": "Introduced in Lesson 120: Regression testing and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-120"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-563",
+    "term": "Code coverage",
+    "beginner": "A measure of which lines and branches were executed by the tests.",
+    "technical": "Introduced in Lesson 120: Regression testing and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-120"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-564",
+    "term": "Flaky test",
+    "beginner": "A test that passes or fails inconsistently without code changes.",
+    "technical": "Introduced in Lesson 120: Regression testing and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-120"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-565",
+    "term": "Input validation",
+    "beginner": "Checking that incoming data has the expected type, format and range before using it.",
+    "technical": "Introduced in Lesson 121: Input validation and output encoding. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-121"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-566",
+    "term": "Allow-list",
+    "beginner": "A list of permitted values; everything else is rejected.",
+    "technical": "Introduced in Lesson 121: Input validation and output encoding. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-121"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-567",
+    "term": "Output encoding",
+    "beginner": "Converting data so it is treated as text in its output context, such as escaping < as &lt; in HTML.",
+    "technical": "Introduced in Lesson 121: Input validation and output encoding. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-121"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-568",
+    "term": "Normalisation",
+    "beginner": "Converting input to a standard form (trimmed, consistent case and Unicode form) before checking it.",
+    "technical": "Introduced in Lesson 121: Input validation and output encoding. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-121"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-569",
+    "term": "Mass assignment",
+    "beginner": "A bug where extra fields in a request body overwrite properties the client should not control.",
+    "technical": "Introduced in Lesson 121: Input validation and output encoding. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-121"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-570",
+    "term": "Sink",
+    "beginner": "An API that turns a string into code or markup, such as innerHTML or eval.",
+    "technical": "Introduced in Lesson 122: Cross-site scripting and unsafe DOM operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-122"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-571",
+    "term": "Sanitiser",
+    "beginner": "A library that removes dangerous elements and attributes from HTML using an allow-list.",
+    "technical": "Introduced in Lesson 122: Cross-site scripting and unsafe DOM operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-122"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-572",
+    "term": "Content Security Policy",
+    "beginner": "A response header that restricts where scripts and other resources may load from.",
+    "technical": "Introduced in Lesson 122: Cross-site scripting and unsafe DOM operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-122"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-573",
+    "term": "Stored XSS",
+    "beginner": "XSS where the malicious input is saved (for example as a comment) and shown to other users.",
+    "technical": "Introduced in Lesson 122: Cross-site scripting and unsafe DOM operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-122"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-574",
+    "term": "Least privilege",
+    "beginner": "Granting only the minimum permissions needed for a task.",
+    "technical": "Introduced in Lesson 123: Secrets, permissions and dependency security. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-123"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-575",
+    "term": "Lock file",
+    "beginner": "A file (package-lock.json) recording the exact installed version of every dependency.",
+    "technical": "Introduced in Lesson 123: Secrets, permissions and dependency security. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-123"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-576",
+    "term": "Supply-chain attack",
+    "beginner": "An attack through a dependency or build tool rather than your own code.",
+    "technical": "Introduced in Lesson 123: Secrets, permissions and dependency security. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-123"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-577",
+    "term": "Subresource Integrity",
+    "beginner": "A hash on a script tag so the browser refuses a file that has been changed.",
+    "technical": "Introduced in Lesson 123: Secrets, permissions and dependency security. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-123"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-578",
+    "term": "performance.now()",
+    "beginner": "A high-resolution timestamp in milliseconds for measuring durations.",
+    "technical": "Introduced in Lesson 124: Measuring JavaScript performance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-124"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-579",
+    "term": "Median",
+    "beginner": "The middle value of sorted measurements, less affected by outliers than the mean.",
+    "technical": "Introduced in Lesson 124: Measuring JavaScript performance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-124"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-580",
+    "term": "Percentile (p95)",
+    "beginner": "The value below which 95% of measurements fall.",
+    "technical": "Introduced in Lesson 124: Measuring JavaScript performance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-124"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-581",
+    "term": "Core Web Vitals",
+    "beginner": "Google's user-experience metrics: LCP, INP and CLS.",
+    "technical": "Introduced in Lesson 124: Measuring JavaScript performance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-124"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-582",
+    "term": "Performance budget",
+    "beginner": "A limit on a metric (size, time) that a project agrees not to exceed.",
+    "technical": "Introduced in Lesson 124: Measuring JavaScript performance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-124"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-583",
+    "term": "Profiler",
+    "beginner": "A tool that records where a program spends time or memory.",
+    "technical": "Introduced in Lesson 125: Profiling, optimization and memory management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-125"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-584",
+    "term": "Big-O notation",
+    "beginner": "A description of how work grows with input size, such as O(n) or O(n²).",
+    "technical": "Introduced in Lesson 125: Profiling, optimization and memory management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-125"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-585",
+    "term": "Memoisation",
+    "beginner": "Caching a function's results by its arguments so repeated calls are fast.",
+    "technical": "Introduced in Lesson 125: Profiling, optimization and memory management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-125"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-586",
+    "term": "Memory leak",
+    "beginner": "Memory that stays in use because objects remain reachable after they are no longer needed.",
+    "technical": "Introduced in Lesson 125: Profiling, optimization and memory management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-125"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-587",
+    "term": "Functional requirement",
+    "beginner": "A requirement describing behaviour the system performs.",
+    "technical": "Introduced in Lesson 126: Gathering requirements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-126"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-588",
+    "term": "Non-functional requirement",
+    "beginner": "A requirement describing a quality such as performance, security or accessibility.",
+    "technical": "Introduced in Lesson 126: Gathering requirements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-126"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-589",
+    "term": "MoSCoW",
+    "beginner": "A prioritisation scheme: Must have, Should have, Could have, Won't have this time.",
+    "technical": "Introduced in Lesson 126: Gathering requirements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-126"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-590",
+    "term": "User story",
+    "beginner": "A short description of a feature as a user's need: As a ..., I want ..., so that ....",
+    "technical": "Introduced in Lesson 127: Defining acceptance criteria. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-591",
+    "term": "Acceptance criteria",
+    "beginner": "Agreed conditions that a story must meet to be accepted.",
+    "technical": "Introduced in Lesson 127: Defining acceptance criteria. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-592",
+    "term": "Given/When/Then",
+    "beginner": "A scenario format: starting context, action, expected outcome.",
+    "technical": "Introduced in Lesson 127: Defining acceptance criteria. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-593",
+    "term": "INVEST",
+    "beginner": "A checklist for good stories: Independent, Negotiable, Valuable, Estimable, Small, Testable.",
+    "technical": "Introduced in Lesson 127: Defining acceptance criteria. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-594",
+    "term": "Definition of Done",
+    "beginner": "The team's shared checklist that every finished story must satisfy.",
+    "technical": "Introduced in Lesson 127: Defining acceptance criteria. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-595",
+    "term": "Architecture",
+    "beginner": "The main components of a system, their responsibilities and how they interact.",
+    "technical": "Introduced in Lesson 128: Designing application architecture. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-128"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-596",
+    "term": "Layered architecture",
+    "beginner": "Organising code into layers where each depends only on layers beneath it.",
+    "technical": "Introduced in Lesson 128: Designing application architecture. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-128"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-597",
+    "term": "Dependency direction",
+    "beginner": "Which module imports which; stable business rules should not depend on volatile details.",
+    "technical": "Introduced in Lesson 128: Designing application architecture. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-128"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-598",
+    "term": "ADR",
+    "beginner": "Architecture Decision Record: a short document capturing a decision, its context and consequences.",
+    "technical": "Introduced in Lesson 128: Designing application architecture. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-128"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-599",
+    "term": "Modular monolith",
+    "beginner": "A single deployable application organised into well-separated modules.",
+    "technical": "Introduced in Lesson 128: Designing application architecture. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-128"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-600",
+    "term": "Relationship",
+    "beginner": "A link between entities, such as one-to-many or many-to-many.",
+    "technical": "Introduced in Lesson 129: Modeling application data. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-129"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-601",
+    "term": "Migration",
+    "beginner": "A versioned, repeatable change to a data schema.",
+    "technical": "Introduced in Lesson 129: Modeling application data. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-129"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-602",
+    "term": "Milestone",
+    "beginner": "A significant, demonstrable point of progress in a project.",
+    "technical": "Introduced in Lesson 130: Planning implementation milestones. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-130"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-603",
+    "term": "Critical path",
+    "beginner": "The longest chain of dependent tasks, which sets the earliest finish date.",
+    "technical": "Introduced in Lesson 130: Planning implementation milestones. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-130"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-604",
+    "term": "Walking skeleton",
+    "beginner": "A minimal end-to-end version of the system built and deployed early.",
+    "technical": "Introduced in Lesson 130: Planning implementation milestones. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-130"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-605",
+    "term": "Three-point estimate",
+    "beginner": "An estimate from best, most likely and worst cases, often combined as (b + 4m + w) / 6.",
+    "technical": "Introduced in Lesson 130: Planning implementation milestones. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-130"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-606",
+    "term": "Observer pattern",
+    "beginner": "A subject notifies a list of registered observer functions when its state changes.",
+    "technical": "Introduced in Lesson 131: Observer and publish-subscribe patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-131"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-607",
+    "term": "Publish-subscribe",
+    "beginner": "Publishers send named messages to a bus; subscribers receive messages by name without knowing the publisher.",
+    "technical": "Introduced in Lesson 131: Observer and publish-subscribe patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-131"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-608",
+    "term": "Event bus",
+    "beginner": "An object that routes named events from publishers to subscribers.",
+    "technical": "Introduced in Lesson 131: Observer and publish-subscribe patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-131"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-609",
+    "term": "Unsubscribe",
+    "beginner": "Removing a listener so it is no longer called.",
+    "technical": "Introduced in Lesson 131: Observer and publish-subscribe patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-131"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-610",
+    "term": "Payload",
+    "beginner": "The data sent with an event.",
+    "technical": "Introduced in Lesson 131: Observer and publish-subscribe patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-131"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-611",
+    "term": "Strategy pattern",
+    "beginner": "Interchangeable algorithms behind one interface, chosen at run time.",
+    "technical": "Introduced in Lesson 132: Strategy and factory patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-132"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-612",
+    "term": "Registry",
+    "beginner": "A map from names to strategies or factories that can be extended.",
+    "technical": "Introduced in Lesson 132: Strategy and factory patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-132"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-613",
+    "term": "Interface",
+    "beginner": "The agreed inputs, outputs and behaviour every implementation must provide.",
+    "technical": "Introduced in Lesson 132: Strategy and factory patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-132"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-614",
+    "term": "Open/closed principle",
+    "beginner": "Code should be open for extension but closed for modification.",
+    "technical": "Introduced in Lesson 132: Strategy and factory patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-132"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-615",
+    "term": "Service layer",
+    "beginner": "Code holding business rules and workflows, between the handlers and the repositories.",
+    "technical": "Introduced in Lesson 133: Repository and service layers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-133"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-616",
+    "term": "Thin handler",
+    "beginner": "A route or UI handler that only translates input and output and delegates the work.",
+    "technical": "Introduced in Lesson 133: Repository and service layers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-133"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-617",
+    "term": "In-memory repository",
+    "beginner": "A repository implementation that keeps data in memory, used for tests and prototypes.",
+    "technical": "Introduced in Lesson 133: Repository and service layers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-133"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-618",
+    "term": "Domain error",
+    "beginner": "An error that describes a business rule failure, such as LimitReached, rather than a storage failure.",
+    "technical": "Introduced in Lesson 133: Repository and service layers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-133"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-619",
+    "term": "Composition root",
+    "beginner": "The single place where the application's real objects are created and connected.",
+    "technical": "Introduced in Lesson 134: Dependency injection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-134"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-620",
+    "term": "Hidden dependency",
+    "beginner": "A dependency used through a global or import that the caller cannot see or replace.",
+    "technical": "Introduced in Lesson 134: Dependency injection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-134"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-621",
+    "term": "Error boundary",
+    "beginner": "A point where errors from one part of a system are caught so other parts keep working.",
+    "technical": "Introduced in Lesson 135: Error boundaries and failure recovery. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-135"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-622",
+    "term": "Transient failure",
+    "beginner": "A failure likely to succeed if tried again later, such as a timeout.",
+    "technical": "Introduced in Lesson 135: Error boundaries and failure recovery. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-135"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-623",
+    "term": "Fallback",
+    "beginner": "A safe alternative result used when the normal one fails.",
+    "technical": "Introduced in Lesson 135: Error boundaries and failure recovery. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-135"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-624",
+    "term": "Circuit breaker",
+    "beginner": "A wrapper that stops calling a failing dependency for a while and fails fast instead.",
+    "technical": "Introduced in Lesson 135: Error boundaries and failure recovery. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-135"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-625",
+    "term": "Graceful degradation",
+    "beginner": "Keeping core features working while optional ones are unavailable.",
+    "technical": "Introduced in Lesson 135: Error boundaries and failure recovery. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-135"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-626",
+    "term": "Language model",
+    "beginner": "A system trained to predict likely next text from patterns in large amounts of text and code.",
+    "technical": "Introduced in Lesson 136: Using AI as a coding partner. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-136"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-627",
+    "term": "Hallucination",
+    "beginner": "A confident but incorrect answer, such as an API that does not exist.",
+    "technical": "Introduced in Lesson 136: Using AI as a coding partner. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-136"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-628",
+    "term": "Context window",
+    "beginner": "The amount of text a model can consider at once, including your prompt and its reply.",
+    "technical": "Introduced in Lesson 136: Using AI as a coding partner. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-136"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-629",
+    "term": "Human in the loop",
+    "beginner": "A workflow where a person reviews and approves AI output before it is used.",
+    "technical": "Introduced in Lesson 136: Using AI as a coding partner. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-136"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-630",
+    "term": "Prompt template",
+    "beginner": "A reusable prompt with placeholders filled in for each task.",
+    "technical": "Introduced in Lesson 137: Creating precise development prompts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-137"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-631",
+    "term": "Constraint",
+    "beginner": "A limit the answer must respect, such as no new libraries.",
+    "technical": "Introduced in Lesson 137: Creating precise development prompts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-137"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-632",
+    "term": "Few-shot examples",
+    "beginner": "Sample inputs and outputs included in a prompt to show the expected behaviour.",
+    "technical": "Introduced in Lesson 137: Creating precise development prompts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-137"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-633",
+    "term": "Output format",
+    "beginner": "The exact shape requested for the answer, such as JSON or a single function.",
+    "technical": "Introduced in Lesson 137: Creating precise development prompts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-137"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-634",
+    "term": "Code review",
+    "beginner": "Reading and questioning code before it is merged, to find defects and risks.",
+    "technical": "Introduced in Lesson 138: Reviewing and verifying AI-generated code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-138"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-635",
+    "term": "Reference implementation",
+    "beginner": "A trusted, simple version used to check another implementation's results.",
+    "technical": "Introduced in Lesson 138: Reviewing and verifying AI-generated code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-138"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-636",
+    "term": "Property-based check",
+    "beginner": "A test that checks a rule holds for many generated inputs.",
+    "technical": "Introduced in Lesson 138: Reviewing and verifying AI-generated code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-138"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-637",
+    "term": "Risky pattern",
+    "beginner": "Code that commonly causes security or reliability problems, such as eval or string-built SQL.",
+    "technical": "Introduced in Lesson 138: Reviewing and verifying AI-generated code. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-138"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-638",
+    "term": "Minimal reproduction",
+    "beginner": "The smallest code and input that still demonstrates a bug.",
+    "technical": "Introduced in Lesson 139: Debugging and refactoring with AI. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-139"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-639",
+    "term": "Hypothesis",
+    "beginner": "A proposed cause that can be tested by an experiment.",
+    "technical": "Introduced in Lesson 139: Debugging and refactoring with AI. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-139"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-640",
+    "term": "Characterisation test",
+    "beginner": "A test that records the current behaviour of existing code so changes can be detected.",
+    "technical": "Introduced in Lesson 139: Debugging and refactoring with AI. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-139"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-641",
+    "term": "Behaviour change",
+    "beginner": "A difference in output or side effects introduced by a change.",
+    "technical": "Introduced in Lesson 139: Debugging and refactoring with AI. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-139"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-642",
+    "term": "Model API",
+    "beginner": "An HTTP service that accepts prompts and returns model-generated replies.",
+    "technical": "Introduced in Lesson 140: Integrating AI into JavaScript applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-140"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-643",
+    "term": "Server-side proxy",
+    "beginner": "Your own server endpoint that calls the model with a secret key on behalf of the browser.",
+    "technical": "Introduced in Lesson 140: Integrating AI into JavaScript applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-140"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-644",
+    "term": "Structured output",
+    "beginner": "A reply in a fixed format, such as a label from a list or JSON matching a schema.",
+    "technical": "Introduced in Lesson 140: Integrating AI into JavaScript applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-140"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-645",
+    "term": "Rate limit",
+    "beginner": "A cap on how many requests a client may send in a period, often answered with HTTP 429.",
+    "technical": "Introduced in Lesson 140: Integrating AI into JavaScript applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-140"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-646",
+    "term": "Prompt injection",
+    "beginner": "Untrusted text that tries to override the instructions given to a model.",
+    "technical": "Introduced in Lesson 140: Integrating AI into JavaScript applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-140"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-647",
+    "term": "Accessible name",
+    "beginner": "The text assistive technology announces for an element, from its content, label or aria-label.",
+    "technical": "Introduced in Lesson 141: Accessibility engineering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-141"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-648",
+    "term": "Semantic HTML",
+    "beginner": "Elements chosen for their meaning (button, nav, label) so browsers expose the right behaviour.",
+    "technical": "Introduced in Lesson 141: Accessibility engineering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-141"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-649",
+    "term": "Contrast ratio",
+    "beginner": "A measure from 1:1 to 21:1 of the luminance difference between text and background.",
+    "technical": "Introduced in Lesson 141: Accessibility engineering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-141"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-650",
+    "term": "Mobile first",
+    "beginner": "Writing base styles for small screens and adding enhancements for larger ones.",
+    "technical": "Introduced in Lesson 142: Responsive application interfaces. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-142"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-651",
+    "term": "Container query",
+    "beginner": "A CSS rule that applies based on the size of a component's container rather than the viewport.",
+    "technical": "Introduced in Lesson 142: Responsive application interfaces. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-142"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-652",
+    "term": "srcset",
+    "beginner": "An image attribute listing candidate files and widths so the browser picks the best one.",
+    "technical": "Introduced in Lesson 142: Responsive application interfaces. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-142"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-653",
+    "term": "Fluid typography",
+    "beginner": "Font sizes that scale smoothly between a minimum and maximum, often with clamp().",
+    "technical": "Introduced in Lesson 142: Responsive application interfaces. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-142"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-654",
+    "term": "Bundler",
+    "beginner": "A tool that follows imports from entry points and combines modules into output files.",
+    "technical": "Introduced in Lesson 143: Build tools and production bundles. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-143"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-655",
+    "term": "Tree shaking",
+    "beginner": "Removing exports that are never imported from the final bundle.",
+    "technical": "Introduced in Lesson 143: Build tools and production bundles. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-143"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-656",
+    "term": "Code splitting",
+    "beginner": "Breaking a bundle into chunks loaded on demand.",
+    "technical": "Introduced in Lesson 143: Build tools and production bundles. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-143"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-657",
+    "term": "Content hash",
+    "beginner": "A short hash of a file's contents added to its name for safe long-term caching.",
+    "technical": "Introduced in Lesson 143: Build tools and production bundles. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-143"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-658",
+    "term": "Source map",
+    "beginner": "A file that maps minified output back to the original source lines.",
+    "technical": "Introduced in Lesson 143: Build tools and production bundles. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-143"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-659",
+    "term": "Continuous deployment",
+    "beginner": "Automatically releasing changes that pass the pipeline.",
+    "technical": "Introduced in Lesson 144: Deployment and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-144"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-660",
+    "term": "Staging environment",
+    "beginner": "A production-like environment for final checks before release.",
+    "technical": "Introduced in Lesson 144: Deployment and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-144"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-661",
+    "term": "Feature flag",
+    "beginner": "A runtime switch that turns a feature on or off without deploying.",
+    "technical": "Introduced in Lesson 144: Deployment and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-144"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-662",
+    "term": "Canary release",
+    "beginner": "Releasing a new version to a small share of users first and watching for problems.",
+    "technical": "Introduced in Lesson 144: Deployment and continuous integration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-144"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-663",
+    "term": "Structured logging",
+    "beginner": "Logging machine-readable records with named fields instead of free text.",
+    "technical": "Introduced in Lesson 145: Monitoring, maintenance and documentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-145"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-664",
+    "term": "Percentile",
+    "beginner": "The value below which a given percentage of measurements fall, such as p95 latency.",
+    "technical": "Introduced in Lesson 145: Monitoring, maintenance and documentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-145"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-665",
+    "term": "Alert",
+    "beginner": "An automatic notification when a monitored condition indicates a problem.",
+    "technical": "Introduced in Lesson 145: Monitoring, maintenance and documentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-145"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-666",
+    "term": "Runbook",
+    "beginner": "Step-by-step instructions for handling a known operational situation.",
+    "technical": "Introduced in Lesson 145: Monitoring, maintenance and documentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-145"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-667",
+    "term": "Technical debt",
+    "beginner": "Shortcuts in code or design that make future changes slower until they are paid back.",
+    "technical": "Introduced in Lesson 145: Monitoring, maintenance and documentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-145"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-668",
+    "term": "Portfolio project",
+    "beginner": "A complete application built to demonstrate your engineering skills to others.",
+    "technical": "Introduced in Lesson 146: Selecting a portfolio project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-146"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-669",
+    "term": "Minimum viable product",
+    "beginner": "The smallest version that solves the core problem end to end.",
+    "technical": "Introduced in Lesson 146: Selecting a portfolio project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-146"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-670",
+    "term": "Weighted scoring",
+    "beginner": "Rating options on several criteria with weights to compare them fairly.",
+    "technical": "Introduced in Lesson 146: Selecting a portfolio project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-146"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-671",
+    "term": "Pitch",
+    "beginner": "A short statement of who a product is for, the problem and the solution.",
+    "technical": "Introduced in Lesson 146: Selecting a portfolio project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-146"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-672",
+    "term": "Vertical slice",
+    "beginner": "A feature implemented through all layers so it works end to end.",
+    "technical": "Introduced in Lesson 147: Building a complete application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-147"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-673",
+    "term": "Integration",
+    "beginner": "Connecting separately built parts so they work together.",
+    "technical": "Introduced in Lesson 147: Building a complete application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-147"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-674",
+    "term": "Loading state",
+    "beginner": "What the interface shows while an operation is in progress.",
+    "technical": "Introduced in Lesson 147: Building a complete application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-147"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-675",
+    "term": "Increment",
+    "beginner": "A small, working, committed step of progress.",
+    "technical": "Introduced in Lesson 147: Building a complete application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-147"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-676",
+    "term": "Decision log",
+    "beginner": "A running record of significant choices and their reasons.",
+    "technical": "Introduced in Lesson 147: Building a complete application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-147"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-677",
+    "term": "Test pyramid",
+    "beginner": "A balance of many unit tests, fewer integration tests and few end-to-end tests.",
+    "technical": "Introduced in Lesson 148: Testing and reviewing the implementation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-148"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-678",
+    "term": "Self-review",
+    "beginner": "Reviewing your own changes critically before asking others.",
+    "technical": "Introduced in Lesson 148: Testing and reviewing the implementation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-148"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-679",
+    "term": "Finding",
+    "beginner": "A recorded issue from a review or audit, with a severity and an owner.",
+    "technical": "Introduced in Lesson 148: Testing and reviewing the implementation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-148"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-680",
+    "term": "README",
+    "beginner": "The main document explaining what a project is and how to use it.",
+    "technical": "Introduced in Lesson 149: Documenting and publishing the project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-149"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-681",
+    "term": "Architecture decision record",
+    "beginner": "A short document recording a significant decision, its context and consequences.",
+    "technical": "Introduced in Lesson 149: Documenting and publishing the project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-149"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-682",
+    "term": "Licence",
+    "beginner": "The legal terms under which others may use, change and share the code.",
+    "technical": "Introduced in Lesson 149: Documenting and publishing the project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-149"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-683",
+    "term": "Live demo",
+    "beginner": "A publicly reachable deployment of the project with sample data.",
+    "technical": "Introduced in Lesson 149: Documenting and publishing the project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-149"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-684",
+    "term": "Base path",
+    "beginner": "The URL prefix under which a site is served, such as /my-project/.",
+    "technical": "Introduced in Lesson 149: Documenting and publishing the project. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-149"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-685",
+    "term": "Demo script",
+    "beginner": "A planned, timed sequence for presenting an application.",
+    "technical": "Introduced in Lesson 150: Presenting and extending the finished application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-150"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-686",
+    "term": "Trade-off",
+    "beginner": "A choice that gains one quality at the cost of another.",
+    "technical": "Introduced in Lesson 150: Presenting and extending the finished application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-150"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-687",
+    "term": "STAR story",
+    "beginner": "A structured account: Situation, Task, Action, Result.",
+    "technical": "Introduced in Lesson 150: Presenting and extending the finished application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-150"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-688",
+    "term": "Roadmap",
+    "beginner": "A prioritised plan of future work.",
+    "technical": "Introduced in Lesson 150: Presenting and extending the finished application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-150"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-689",
+    "term": "RICE score",
+    "beginner": "Reach × Impact × Confidence ÷ Effort, used to rank ideas.",
+    "technical": "Introduced in Lesson 150: Presenting and extending the finished application. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-150"
+    ],
+    "example": null
   }
 ]

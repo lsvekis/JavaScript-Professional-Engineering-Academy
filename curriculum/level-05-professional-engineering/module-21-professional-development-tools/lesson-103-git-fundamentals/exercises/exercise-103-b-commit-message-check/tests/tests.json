@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-103-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Checks every message",
+      "kind": "output",
+      "expect": [
+        "\"Fix cart rounding\": ok",
+        "\"Fixed the bug.\": use the imperative mood, ends with a period",
+        "\"Add product search to the catalogue page with filters and paging\": subject too long",
+        "\"Add tests\": missing blank line"
+      ]
+    },
+    {
+      "name": "Body after a blank line is fine",
+      "kind": "value",
+      "expr": "checkMessage(\"Add tests\\n\\nCovers empty carts\")",
+      "expect": []
+    }
+  ]
+}

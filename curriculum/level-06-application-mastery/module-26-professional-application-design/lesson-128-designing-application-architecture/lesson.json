@@ -1,0 +1,345 @@
+{
+  "number": 128,
+  "openingQuestion": "Before the first file is created, you decide how the parts of an application will fit together. Which decisions are expensive to change later, and how do you make them deliberately?",
+  "objective": "Design an application architecture: layers and components, data flow, dependency direction, client and server responsibilities, and recording decisions in architecture decision records.",
+  "prerequisites": [
+    "lesson-127",
+    "lesson-094"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "application-design",
+    "architecture"
+  ],
+  "starter": {
+    "code": "const layers = [\"ui\", \"application\", \"domain\", \"data\"];\nconst allowed = (from, to) => layers.indexOf(to) > layers.indexOf(from);\nconsole.log(\"ui -> domain:\", allowed(\"ui\", \"domain\"));\nconsole.log(\"domain -> ui:\", allowed(\"domain\", \"ui\"));\n",
+    "note": "Planning lessons still run code: requirements, stories, architecture rules and schedules are written as data so you can check them automatically, the way professional teams lint their designs and plans."
+  },
+  "beginner": [
+    "**Architecture** is the high-level structure of an application: its main parts, what each is responsible for and how they talk to each other.",
+    "A common structure is **layers**: user interface, application logic (use cases), domain (business rules) and data access. Each layer only uses the layers below it.",
+    "Draw the **data flow**: where data enters (forms, APIs), where it is checked, where it is stored and where it is shown. Many bugs live where data crosses a boundary.",
+    "Decide what runs in the **browser** (display, quick feedback) and what runs on the **server** (rules that must be trusted, secrets, shared data)."
+  ],
+  "professional": [
+    "Point dependencies inward: business rules should not import UI or database code. Then they can be tested alone and the outer parts can change.",
+    "Choose the simplest architecture that meets the requirements: a well-structured single application (a modular monolith) beats premature microservices for most teams.",
+    "Record significant decisions as **Architecture Decision Records** (ADRs): context, decision, alternatives considered and consequences. Future you will want to know why.",
+    "Use the non-functional requirements to drive decisions: expected load, offline needs, privacy rules and team skills matter more than fashion."
+  ],
+  "definitions": [
+    {
+      "term": "Architecture",
+      "definition": "The main components of a system, their responsibilities and how they interact."
+    },
+    {
+      "term": "Layered architecture",
+      "definition": "Organising code into layers where each depends only on layers beneath it."
+    },
+    {
+      "term": "Dependency direction",
+      "definition": "Which module imports which; stable business rules should not depend on volatile details."
+    },
+    {
+      "term": "ADR",
+      "definition": "Architecture Decision Record: a short document capturing a decision, its context and consequences."
+    },
+    {
+      "term": "Modular monolith",
+      "definition": "A single deployable application organised into well-separated modules."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "Arrange components into layers and see which dependencies break the rules."
+  },
+  "prediction": {
+    "code": "const order = [\"ui\", \"application\", \"domain\"];\nconst imports = [[\"ui\", \"domain\"], [\"domain\", \"application\"]];\nconsole.log(imports.map(([a, b]) => order.indexOf(b) > order.indexOf(a)).join(\" \"));\n",
+    "question": "What is printed?",
+    "options": [
+      "true true",
+      "true false",
+      "false true",
+      "false false"
+    ],
+    "answer": 1,
+    "explanation": "ui may use domain (further down); domain must not use application (further up)."
+  },
+  "debugging": "debug-128",
+  "scenario": {
+    "title": "Choosing a simple architecture",
+    "text": "A team of three plans a booking system for one studio. Instead of the microservices one member suggested, they write an ADR choosing a modular monolith with SQLite, separate folders for ui, application, domain and data, and a lint rule for dependency direction. Two years later they split out payments, and the clean boundaries make it a two-week job.",
+    "code": "const modules = [\"ui\", \"application\", \"domain\", \"data\"];\nconsole.log(\"one deployable app, \" + modules.length + \" layers\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-128-1",
+      "typeLabel": "Concept",
+      "question": "In a layered architecture, which direction should dependencies point?",
+      "options": [
+        "Upwards to the UI",
+        "Downwards or inwards towards business rules and data",
+        "Any direction",
+        "Only sideways"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Leads to tangles.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-128-2",
+      "typeLabel": "Concept",
+      "question": "Where must a rule like \"maximum 2 bookings per day\" be enforced?",
+      "options": [
+        "Only in the browser",
+        "On the server",
+        "In CSS",
+        "In the README"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Can be bypassed.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-128-3",
+      "typeLabel": "Concept",
+      "question": "What does an ADR record?",
+      "options": [
+        "Bug reports",
+        "A decision, its context, alternatives and consequences",
+        "Test results",
+        "Meeting notes"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Not exactly."
+      ]
+    },
+    {
+      "id": "q-128-4",
+      "typeLabel": "Identify the bug",
+      "question": "The domain module imports the UI component library. What problem does this cause?",
+      "options": [
+        "Slower builds only",
+        "Business rules cannot be tested or reused without the UI",
+        "None",
+        "CSS conflicts"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the main issue.",
+        "Correct.",
+        "There is one.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-128-5",
+      "typeLabel": "Concept",
+      "question": "For a small team building one application, which is usually the best start?",
+      "options": [
+        "Microservices",
+        "A modular monolith",
+        "Serverless functions for every feature",
+        "No structure"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Heavy operational cost.",
+        "Correct.",
+        "Can fragment the design.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-128-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Pick an architecture because it is popular, or because it meets the non-functional requirements and team skills?",
+      "options": [
+        "Popular",
+        "Requirements and skills",
+        "Random",
+        "Whatever the last project used"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Not necessarily."
+      ]
+    }
+  ],
+  "summary": [
+    "Architecture defines components, responsibilities and interactions.",
+    "Layer the code and point dependencies inward.",
+    "Keep trusted rules on the server.",
+    "Record big decisions as ADRs."
+  ],
+  "relatedProject": "project-56",
+  "next": "lesson-129",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "application architecture",
+      "prompt": "Context: I am learning application architecture in JavaScript.\nTask: Explain layered architecture using a restaurant (dining room, kitchen, pantry) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "application architecture drill",
+      "prompt": "Context: I have practised application architecture.\nTask: Give me five imports between modules and ask which break the layer rules.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "application architecture bug",
+      "prompt": "Context: Every change to the UI breaks my business logic tests.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "application architecture practice",
+      "prompt": "Context: I finished the application architecture exercises.\nTask: Give me three small systems to sketch as layers with an ADR each.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "application architecture review",
+      "prompt": "Context: Here is my code that uses application architecture.\nTask: Review my folder structure and imports for wrong dependency directions and cycles.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-128",
+  "title": "Designing application architecture",
+  "slug": "lesson-128-designing-application-architecture",
+  "module": "M26",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Checking dependency direction",
+      "explanation": "Imports are checked against the layer each module belongs to.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ok   ui/BookingPage -> app/bookClass",
+        "ok   app/bookClass -> domain/Booking",
+        "ok   app/bookClass -> data/bookingRepo",
+        "BAD  domain/Booking -> ui/BookingPage",
+        "ok   data/bookingRepo -> domain/Booking"
+      ],
+      "mistakes": [
+        "Business rules importing UI code, so they cannot be tested or reused without the page."
+      ],
+      "challenge": "Add a rule that ui must never import data directly.",
+      "concepts": [
+        "layers",
+        "dependency rules"
+      ],
+      "difficulty": "beginner",
+      "feature": "architecture",
+      "appType": "booking system",
+      "id": "ex-128-01",
+      "files": {
+        "js": "examples/ex-128-01-layer-check.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Client or server?",
+      "explanation": "Decide where each responsibility belongs using simple rules.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "server API + client display show available classes",
+        "server                      check the booking limit",
+        "server                      charge a card",
+        "client                      highlight the selected day",
+        "client                      validate the email format for quick feedback"
+      ],
+      "mistakes": [
+        "Enforcing business rules only in the browser, where users can bypass them."
+      ],
+      "challenge": "Add \"validate the email format before saving\" and decide where it goes.",
+      "concepts": [
+        "client vs server",
+        "trust boundaries"
+      ],
+      "difficulty": "intermediate",
+      "feature": "architecture",
+      "appType": "web app",
+      "id": "ex-128-02",
+      "files": {
+        "js": "examples/ex-128-02-responsibilities.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An architecture decision record",
+      "explanation": "A structured ADR, checked for the parts a reader needs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ADR-003: Use SQLite for the first release [accepted]",
+        "alternatives considered: 2 | consequences: 2",
+        "complete"
+      ],
+      "mistakes": [
+        "Making big decisions in a chat thread that nobody can find six months later."
+      ],
+      "challenge": "Write ADR-004 choosing between server-rendered pages and a single-page app.",
+      "concepts": [
+        "ADR",
+        "decisions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "architecture",
+      "appType": "documentation",
+      "id": "ex-128-03",
+      "files": {
+        "js": "examples/ex-128-03-adr.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Tracing a data flow",
+      "explanation": "Follow one booking from the form to the database and back, listing every boundary check.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1. form                ui           required fields, date format",
+        "2. POST /bookings      api          signed in, schema",
+        "3. bookClass()         application  7-day limit, class not full",
+        "4. bookingRepo.save()  data         UNIQUE(member, class)",
+        "5. 201 response        api          -",
+        "6. confirmation        ui           -",
+        "checks the server enforces: 5"
+      ],
+      "mistakes": [
+        "Assuming the form's checks protect the database."
+      ],
+      "challenge": "Add a step that sends a confirmation email and decide which layer owns it.",
+      "concepts": [
+        "data flow",
+        "boundaries"
+      ],
+      "difficulty": "advanced",
+      "feature": "architecture",
+      "appType": "booking system",
+      "id": "ex-128-04",
+      "files": {
+        "js": "examples/ex-128-04-data-flow.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-128-a",
+    "exercise-128-b",
+    "exercise-128-c"
+  ]
+}

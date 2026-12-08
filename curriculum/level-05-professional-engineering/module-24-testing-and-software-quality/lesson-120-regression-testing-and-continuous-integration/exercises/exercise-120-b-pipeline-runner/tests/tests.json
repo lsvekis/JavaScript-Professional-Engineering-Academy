@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-120-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Stops at the failure",
+      "kind": "output",
+      "expect": [
+        "{\"ok\":false,\"ran\":[\"install\",\"lint\",\"test\"],\"failed\":\"test\"}"
+      ]
+    },
+    {
+      "name": "All passing",
+      "kind": "value",
+      "expr": "runPipeline([{ name: \"a\", run: async () => true }]).then((r) => JSON.stringify(r))",
+      "expect": "{\"ok\":true,\"ran\":[\"a\"],\"failed\":null}"
+    },
+    {
+      "name": "false fails too",
+      "kind": "value",
+      "expr": "runPipeline([{ name: \"lint\", run: async () => false }, { name: \"b\", run: async () => true }]).then((r) => r.ran.length)",
+      "expect": 1
+    }
+  ]
+}

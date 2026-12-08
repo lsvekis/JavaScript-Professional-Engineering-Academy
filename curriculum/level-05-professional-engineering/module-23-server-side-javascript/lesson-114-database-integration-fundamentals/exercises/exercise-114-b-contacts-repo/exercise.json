@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A contacts repository",
+  "objective": "Write repository functions around a contacts table.",
+  "instructions": [
+    "Write `createContactRepo(db)`.",
+    "Use parameters in every query.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two contacts",
+  "expectedOutput": "{id: 1, name: \"Sam\", email: \"sam@example.com\"}\nAda, Sam\nnull",
+  "hints": [
+    "Normalise with email.trim().toLowerCase() in add and findByEmail.",
+    "db.get returns undefined when nothing matches; use ?? null.",
+    "add resolves to (await db.run(...)).lastID."
+  ],
+  "id": "exercise-114-b",
+  "dir": "exercises/exercise-114-b-contacts-repo"
+}

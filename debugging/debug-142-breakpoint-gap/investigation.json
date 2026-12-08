@@ -1,0 +1,28 @@
+{
+  "id": "debug-142",
+  "slug": "breakpoint-gap",
+  "lesson": "lesson-142",
+  "level": 6,
+  "category": "Responsive design",
+  "title": "Tablets get no layout",
+  "env": "worker",
+  "problem": "Some widths get no layout at all, and the page falls back to an unstyled state. It happens around common tablet widths.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at which widths return undefined.",
+    "Compare the end of one range with the start of the next."
+  ],
+  "expected": "599 phone\n600 tablet\n767 tablet\n768 tablet\n1023 tablet\n1024 desktop",
+  "actual": "767 undefined …",
+  "hints": [
+    "Check 599, 767 and 768 against each range.",
+    "w < r.max excludes the max itself, and 768–799 is in no range at all.",
+    "Use only min widths (mobile first) so ranges cannot have gaps."
+  ],
+  "rootCause": "Ranges with both min and max had gaps (768–799) and an exclusive max that dropped boundary widths, so some widths matched no layout.",
+  "prevention": [
+    "Use min-width breakpoints only, mobile first.",
+    "Test the widths at and around every breakpoint.",
+    "Avoid overlapping or gapped max/min ranges."
+  ]
+}

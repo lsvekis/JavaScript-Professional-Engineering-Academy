@@ -1,0 +1,28 @@
+{
+  "id": "debug-139",
+  "slug": "mutating-refactor",
+  "lesson": "lesson-139",
+  "level": 6,
+  "category": "AI-assisted development",
+  "title": "The refactored report reorders the list",
+  "env": "worker",
+  "problem": "After an assistant 'simplified' topScore, the leaderboard (printed after the report) is shown in a different order.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the leaderboard before and after calling topScore.",
+    "Check whether topScore changes its input."
+  ],
+  "expected": "top: 92\nboard: Ada 75, Sam 92, Zoe 81",
+  "actual": "top: 92\nboard: Sam 92, Zoe 81, Ada 75",
+  "hints": [
+    "Print board before and after topScore.",
+    "sort changes the array it is called on.",
+    "Use Math.max over the scores, or sort a copy ([...list])."
+  ],
+  "rootCause": "The refactor used sort, which mutates the array in place, so a function that should only read the list reordered it for every other caller.",
+  "prevention": [
+    "Include 'input is unchanged' in characterisation tests.",
+    "Prefer non-mutating methods (toSorted, spread copies).",
+    "Review refactors for side effects, not only return values."
+  ]
+}

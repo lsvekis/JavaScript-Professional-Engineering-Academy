@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-105-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Expands check",
+      "kind": "output",
+      "expect": [
+        "[\"eslint .\", \"node --test\", \"vite build\"]"
+      ]
+    },
+    {
+      "name": "Missing script",
+      "kind": "value",
+      "expr": "(() => { try { runScript({}, \"x\"); } catch (e) { return e.message; } })()",
+      "expect": "Missing script: \"x\""
+    },
+    {
+      "name": "post hooks",
+      "kind": "value",
+      "expr": "runScript({ a: \"one\", posta: \"two\" }, \"a\")",
+      "expect": [
+        "one",
+        "two"
+      ]
+    }
+  ]
+}

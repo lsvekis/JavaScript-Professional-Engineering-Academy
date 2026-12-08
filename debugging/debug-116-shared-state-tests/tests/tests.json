@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-116",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Tests are independent",
+      "kind": "output",
+      "expect": [
+        "\u2713 adds an item",
+        "\u2713 starts empty",
+        "2 passed, 0 failed"
+      ]
+    }
+  ]
+}

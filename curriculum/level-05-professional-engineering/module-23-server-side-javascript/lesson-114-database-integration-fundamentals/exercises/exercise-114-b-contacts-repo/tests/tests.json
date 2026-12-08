@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-114-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Repository works",
+      "kind": "output",
+      "expect": [
+        "{id: 1, name: \"Sam\", email: \"sam@example.com\"}",
+        "Ada, Sam",
+        "null"
+      ]
+    },
+    {
+      "name": "Duplicate email rejected",
+      "kind": "value",
+      "expr": "(async () => { const r = createContactRepo(academy.db()); await r.init(); await r.add({ name: \"A\", email: \"a@x.com\" }); try { await r.add({ name: \"B\", email: \"A@X.com\" }); return \"no error\"; } catch (e) { return e.message; } })()",
+      "expect": "UNIQUE constraint failed: contacts.email"
+    }
+  ]
+}

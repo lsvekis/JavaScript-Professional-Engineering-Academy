@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-150-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Card",
+      "kind": "output",
+      "expect": [
+        "ClassBook: Book fitness classes from your phone\nDemo: https://example.github.io/classbook/ | Code: https://github.com/example/classbook\nBuilt with: JavaScript \u00b7 Node test runner \u00b7 GitHub Actions\nQuality: 64 tests \u00b7 accessibility 96/100 \u00b7 48 KB JavaScript\nStories:\n- Double bookings on slow Wi-Fi: fixed with a pending state and a unique constraint\nWarnings: none"
+      ]
+    },
+    {
+      "name": "Warnings",
+      "kind": "value",
+      "expr": "portfolioCard({ name: \"x\", tagline: \"y\", demoUrl: \"http://x\", repoUrl: \"r\", stack: [], metrics: { tests: 5, a11y: 70, bundleKB: 500 }, stories: [] }).at(-1)",
+      "expect": "Warnings: demo is not https, few tests, accessibility below 90, large bundle, no stories"
+    }
+  ]
+}

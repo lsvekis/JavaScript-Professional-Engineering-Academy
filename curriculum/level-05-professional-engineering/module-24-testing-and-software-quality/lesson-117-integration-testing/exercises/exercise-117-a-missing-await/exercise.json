@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "The test that passes too easily",
+  "objective": "Await asynchronous work so the assertion actually runs before the test ends.",
+  "prediction": {
+    "question": "What does the runner report?",
+    "options": [
+      "✓ health check returns 200",
+      "✗ health check returns 200",
+      "Nothing",
+      "A SyntaxError"
+    ],
+    "answer": 0,
+    "explanation": "The test function returns before the request finishes, so the failing assertion is never seen by the runner."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the test async and await the request so the failure is reported.",
+    "Then the runner should report the failure: that is the correct result for a broken server.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a server that returns 500",
+  "expectedOutput": "✗ health check returns 200 -> Expected 500 to equal 200\n0 passed, 1 failed",
+  "hints": [
+    "When does the .then callback run compared with the end of the test?",
+    "Return or await the promise.",
+    "t.test(\"...\", async () => { const r = await server.request(\"GET\", \"/health\"); assert.equal(r.status, 200); });"
+  ],
+  "id": "exercise-117-a",
+  "dir": "exercises/exercise-117-a-missing-await"
+}

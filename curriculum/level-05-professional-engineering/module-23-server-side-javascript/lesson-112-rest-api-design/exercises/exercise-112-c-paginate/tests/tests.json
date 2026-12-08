@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-112-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Paginates with links",
+      "kind": "output",
+      "expect": [
+        "{\"data\":[6,7,8,9,10],\"meta\":{\"page\":2,\"limit\":5,\"total\":12,\"pages\":3},\"links\":{\"next\":\"/orders?page=3&limit=5\",\"prev\":\"/orders?page=1&limit=5\"}}",
+        "{\"page\":1,\"limit\":100,\"total\":12,\"pages\":1}"
+      ]
+    },
+    {
+      "name": "Empty list",
+      "kind": "value",
+      "expr": "JSON.stringify(paginate([], new URLSearchParams(\"\"), \"/x\").links)",
+      "expect": "{\"next\":null,\"prev\":null}"
+    },
+    {
+      "name": "Bad numbers fall back",
+      "kind": "value",
+      "expr": "JSON.stringify(paginate([1, 2], new URLSearchParams(\"page=-3&limit=abc\"), \"/x\").meta)",
+      "expect": "{\"page\":1,\"limit\":10,\"total\":2,\"pages\":1}"
+    }
+  ]
+}

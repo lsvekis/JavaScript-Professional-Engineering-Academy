@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Fall back to the last good value",
+  "objective": "Return cached data with a stale flag when a fetch fails.",
+  "instructions": [
+    "Write `createPriceClient(fetchPrice)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one success, then failures",
+  "expectedOutput": "{price: 30, stale: false}\n{price: 30, stale: true}\nerror: timeout",
+  "hints": [
+    "Keep a Map of sku -> last price.",
+    "try { const price = await fetchPrice(sku); ... } catch (e) { ... }",
+    "if (cache.has(sku)) return { price: cache.get(sku), stale: true }; throw e;"
+  ],
+  "id": "exercise-135-b",
+  "dir": "exercises/exercise-135-b-fallback-cache"
+}

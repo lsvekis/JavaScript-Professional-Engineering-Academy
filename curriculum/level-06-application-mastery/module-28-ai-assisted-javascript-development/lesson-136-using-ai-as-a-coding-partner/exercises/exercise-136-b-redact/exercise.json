@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Redact before you paste",
+  "objective": "Remove secrets and personal data from text before sending it to an assistant.",
+  "instructions": [
+    "Write `redact(text)` with regular expressions and the g flag.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a log line",
+  "expectedOutput": "User [email] paid with [card] using [key]; retry for [email] failed",
+  "hints": [
+    "Chain three .replace calls.",
+    "Emails: /[\\w.+-]+@[\\w-]+\\.[\\w.]+/g",
+    "Keys: /\\b(sk|key)_[A-Za-z0-9]{8,}/g; cards: /\\b\\d{13,16}\\b/g"
+  ],
+  "id": "exercise-136-b",
+  "dir": "exercises/exercise-136-b-redact"
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-123-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Credentials redacted",
+      "kind": "output",
+      "expect": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"headers\":{\"authorization\":\"[redacted]\",\"accept\":\"application/json\",\"cookie\":\"[redacted]\"}}"
+      ]
+    }
+  ]
+}

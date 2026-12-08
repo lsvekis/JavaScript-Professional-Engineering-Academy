@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-147-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Inventory session",
+      "kind": "output",
+      "expect": [
+        "Added MAT-001 Invalid SKU mat-2 Added BLK-002 Duplicate SKU MAT-001",
+        "MAT-001 now 3 Not enough stock (3) Reason required BLK-002 now 7",
+        "2 items, 10 units, low stock: MAT-001",
+        "[\"+12 initial\", \"-9 sold\"]"
+      ]
+    },
+    {
+      "name": "Invalid quantity",
+      "kind": "value",
+      "expr": "createInventory().addItem(\"ABC-123\", \"x\", 1.5)",
+      "expect": "Invalid quantity"
+    },
+    {
+      "name": "Empty summary",
+      "kind": "value",
+      "expr": "createInventory().summary()",
+      "expect": "0 items, 0 units, low stock: none"
+    }
+  ]
+}

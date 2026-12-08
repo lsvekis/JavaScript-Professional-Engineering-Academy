@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The test that agrees with the bug",
+  "objective": "See why tests must come from the requirement.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "test passes",
+      "test fails",
+      "0",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "0 / 0 is NaN, and the test was written to expect NaN, so it passes even though the requirement says 0."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix average so an empty list returns 0, and rewrite the test line to check the requirement: print `test passes` when average([]) === 0.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "an empty list",
+  "expectedOutput": "test passes",
+  "hints": [
+    "What does the requirement say for []?",
+    "Return 0 when list.length is 0.",
+    "console.log(average([]) === 0 ? \"test passes\" : \"test fails\")"
+  ],
+  "id": "exercise-138-a",
+  "dir": "exercises/exercise-138-a-test-agrees"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-111",
+  "slug": "missing-return",
+  "lesson": "lesson-111",
+  "level": 5,
+  "category": "HTTP server",
+  "title": "The server logs an error after a 404",
+  "env": "worker",
+  "problem": "Requests for unknown users get a 404, but the server then logs an error, and in real Node it would crash with ERR_STREAM_WRITE_AFTER_END.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the log after the 404 line.",
+    "Trace what runs after the first res.end."
+  ],
+  "expected": "404 {\"error\":\"No such user\"}\nhandler finished cleanly",
+  "actual": "404 … then: Error: write after end",
+  "hints": [
+    "What runs after the 404 is sent?",
+    "Sending a response does not stop the function.",
+    "Return right after sending the 404."
+  ],
+  "rootCause": "After sending the 404 the handler kept running and tried to send a second response, because there was no return.",
+  "prevention": [
+    "Write `return res.end(...)` or return immediately after sending.",
+    "Keep one exit path per branch.",
+    "Watch for ERR_STREAM_WRITE_AFTER_END / headers already sent errors."
+  ]
+}

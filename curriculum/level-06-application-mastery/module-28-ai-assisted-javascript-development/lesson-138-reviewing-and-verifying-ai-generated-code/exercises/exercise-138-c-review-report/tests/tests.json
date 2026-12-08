@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-138-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Verdicts",
+      "kind": "output",
+      "expect": [
+        "{verdict: \"revise\", notes: [\"differs from reference: [15,10,0]\"]}",
+        "{verdict: \"reject\", notes: [\"risk: innerHTML\"]}"
+      ]
+    },
+    {
+      "name": "Accept",
+      "kind": "value",
+      "expr": "verify({ source: \"x\", fn: (n) => n * 2, reference: (n) => n + n, inputs: [1, 2], tests: [[3, 6]] }).verdict",
+      "expect": "accept"
+    },
+    {
+      "name": "Throwing test fails",
+      "kind": "value",
+      "expr": "verify({ source: \"\", fn: () => { throw new Error(); }, reference: () => 1, inputs: [], tests: [[1, 1]] }).notes.join()",
+      "expect": "test failed: 1"
+    }
+  ]
+}

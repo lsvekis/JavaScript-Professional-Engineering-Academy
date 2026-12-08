@@ -1,0 +1,28 @@
+{
+  "id": "debug-102",
+  "slug": "logged-reference-later-changed",
+  "lesson": "lesson-102",
+  "level": 5,
+  "category": "DevTools",
+  "title": "The log shows the wrong cart",
+  "env": "worker",
+  "problem": "A developer logs a cart snapshot before checkout to compare later, but the saved snapshot already shows the cart after the discount, so the comparison is useless.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the before and after lines.",
+    "Check whether before holds a copy or the same object."
+  ],
+  "expected": "before: 50, after: 45",
+  "actual": "before: 45, after: 45",
+  "hints": [
+    "Is before a copy of the cart?",
+    "It is the same object, so later changes show through it. (A live console can show the same effect when you expand an object you logged earlier.)",
+    "Copy it with structuredClone or JSON.parse(JSON.stringify(...))."
+  ],
+  "rootCause": "The snapshot was a reference to the same object, so it reflected later changes. Browser consoles also evaluate logged objects lazily when you expand them, which causes the same confusion.",
+  "prevention": [
+    "Log primitive values or copies when you need a snapshot.",
+    "Use structuredClone for deep copies.",
+    "Prefer breakpoints to inspect values at an exact moment."
+  ]
+}

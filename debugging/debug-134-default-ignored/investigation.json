@@ -1,0 +1,28 @@
+{
+  "id": "debug-134",
+  "slug": "default-ignored",
+  "lesson": "lesson-134",
+  "level": 6,
+  "category": "Patterns",
+  "title": "The test clock is ignored",
+  "env": "worker",
+  "problem": "The test passes a fixed clock for 1 March, but the invoice is dated from a different clock and the due date is wrong.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print the date the service uses.",
+    "Check which clock createInvoices reads."
+  ],
+  "expected": "due 2026-03-31",
+  "actual": "due 2026-01-31",
+  "hints": [
+    "Does createInvoices read deps at all?",
+    "It always uses defaultClock.",
+    "Use deps.clock ?? defaultClock."
+  ],
+  "rootCause": "The factory accepted dependencies but never read them, so the default clock was always used.",
+  "prevention": [
+    "Destructure dependencies with defaults in the parameter list.",
+    "Test that each injected dependency is actually used.",
+    "Avoid module-level defaults that hide what is used."
+  ]
+}

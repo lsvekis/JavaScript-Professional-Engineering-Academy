@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-111-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Correct statuses",
+      "kind": "output",
+      "expect": [
+        "200 {\"id\":1,\"name\":\"Desk lamp\"}",
+        "404 {\"error\":\"Product not found\"}"
+      ]
+    }
+  ]
+}

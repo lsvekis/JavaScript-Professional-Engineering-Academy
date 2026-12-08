@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Generate a changelog",
+  "objective": "Turn conventional commits into a grouped changelog entry.",
+  "instructions": [
+    "Write `changelog(version, date, commits)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six commits",
+  "expectedOutput": "## 2.0.0 · 2026-06-01\n### Breaking changes\n- Bookings API v2\n### Features\n- Waiting list for full classes\n### Fixes\n- Time zone in reminder emails\n- Double booking on slow networks",
+  "hints": [
+    "Parse with /^(\\w+)(!)?:\\s*(.*)$/.",
+    "Collect three arrays, then output the non-empty ones.",
+    "d[0].toUpperCase() + d.slice(1)."
+  ],
+  "id": "exercise-145-b",
+  "dir": "exercises/exercise-145-b-changelog"
+}

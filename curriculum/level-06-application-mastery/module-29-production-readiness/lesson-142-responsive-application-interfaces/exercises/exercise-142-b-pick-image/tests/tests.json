@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-142-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Picks images",
+      "kind": "output",
+      "expect": [
+        "375 2 a-800.jpg",
+        "800 1 a-400.jpg",
+        "1400 2 a-1600.jpg",
+        "1400 4 a-1600.jpg"
+      ]
+    },
+    {
+      "name": "Slot in px",
+      "kind": "value",
+      "expr": "slotWidth(1400, [[Infinity, \"480px\"]])",
+      "expect": 480
+    }
+  ]
+}

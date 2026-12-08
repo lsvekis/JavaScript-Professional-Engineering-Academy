@@ -1,0 +1,18 @@
+{
+  "investigation": "debug-142",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Every width has a layout",
+      "kind": "output",
+      "expect": [
+        "599 phone",
+        "600 tablet",
+        "767 tablet",
+        "768 tablet",
+        "1023 tablet",
+        "1024 desktop"
+      ]
+    }
+  ]
+}

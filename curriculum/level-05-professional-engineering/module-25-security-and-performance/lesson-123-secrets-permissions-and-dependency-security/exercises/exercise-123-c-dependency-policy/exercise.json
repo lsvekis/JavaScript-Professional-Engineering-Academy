@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A dependency policy check",
+  "objective": "Check a package.json and lock data against a team's dependency policy.",
+  "instructions": [
+    "Write `checkPolicy(pkg, lock)`.",
+    "Keep the order of the rules.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "package.json and lock data",
+  "expectedOutput": "leftpad: unpinned range *\nchalk: unpinned range latest\nleftpad: license WTFPL needs review\nsharp: runs an install script\nmissing audit script",
+  "hints": [
+    "Object.entries(pkg.dependencies || {})",
+    "const OK = [\"MIT\", \"ISC\", \"Apache-2.0\", \"BSD-3-Clause\"];",
+    "if (!(pkg.scripts && pkg.scripts.audit)) problems.push(\"missing audit script\");"
+  ],
+  "id": "exercise-123-c",
+  "dir": "exercises/exercise-123-c-dependency-policy"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-002",
+  "slug": "order-total-2540",
+  "lesson": "lesson-002",
+  "level": 1,
+  "category": "Type mix-up",
+  "title": "The order total says 2540",
+  "problem": "A checkout script copies the book price from a form field and adds the shipping cost. Customers see an order total of 2540 instead of 65.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the printed total with the expected 65.",
+    "Look at how each value is written on lines 1 and 2."
+  ],
+  "expected": "Order total: 65",
+  "actual": "Order total: 2540",
+  "hints": [
+    "Look at how each value is written. Are both values the same kind of value?",
+    "When either side of + is a string, JavaScript joins text instead of adding numbers.",
+    "Convert the price to a number first: `Number(\"25\")`, or remove the quotes if the value is not really from a form."
+  ],
+  "rootCause": "`bookPrice` holds the string \"25\" because form fields always produce text. The + operator sees a string on one side, converts the other side (40) to the string \"40\" and concatenates them, producing \"2540\". Converting the input with `Number()` before calculating makes + perform numeric addition.",
+  "prevention": [
+    "Convert user input with Number() at the point where it enters your program.",
+    "Log `typeof value` when a calculation looks wrong.",
+    "Write a test that checks the total is a number, not just that it prints something."
+  ]
+}

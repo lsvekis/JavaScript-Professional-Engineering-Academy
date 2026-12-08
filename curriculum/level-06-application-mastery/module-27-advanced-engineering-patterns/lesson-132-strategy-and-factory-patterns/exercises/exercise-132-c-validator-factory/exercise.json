@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A validator factory",
+  "objective": "Build validators from a configuration array with a factory and a registry of rule strategies.",
+  "instructions": [
+    "Fill in `rules` and write `createValidator(config)`.",
+    "Build the rule functions when createValidator runs, so unknown rules fail early.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two objects",
+  "expectedOutput": "[\"name must be at least 2 characters\", \"email must be an email address\"]\n[]\nUnknown rule: between",
+  "hints": [
+    "Loop Object.entries(config), then Object.entries of each field's rules.",
+    "checks.push({ field, check: rules[name](option) }).",
+    "validate maps checks to messages and filters out null."
+  ],
+  "id": "exercise-132-c",
+  "dir": "exercises/exercise-132-c-validator-factory"
+}

@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-128-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds the cycle",
+      "kind": "output",
+      "expect": [
+        "orders -> billing -> customers -> orders",
+        "null"
+      ]
+    },
+    {
+      "name": "Self-import",
+      "kind": "value",
+      "expr": "findCycle({ x: [\"x\"] })",
+      "expect": "x -> x"
+    }
+  ]
+}

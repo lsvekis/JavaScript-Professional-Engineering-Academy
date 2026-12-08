@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A renewal job with injected dependencies",
+  "objective": "Write a job that depends only on injected repository, billing, mailer and clock, and test it with fakes.",
+  "instructions": [
+    "Write `createRenewalJob`.",
+    "Do not use Date.now() or any global inside it.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three subscriptions",
+  "expectedOutput": "{renewed: 1, failed: 1}\n[1] [\"ada: Renewed\", \"sam: Payment failed: card expired\"]",
+  "hints": [
+    "Destructure all four dependencies.",
+    "Loop over subscriptions.dueBefore(clock()).",
+    "Count renewed and failed in two variables."
+  ],
+  "id": "exercise-134-c",
+  "dir": "exercises/exercise-134-c-subscription-renewal"
+}

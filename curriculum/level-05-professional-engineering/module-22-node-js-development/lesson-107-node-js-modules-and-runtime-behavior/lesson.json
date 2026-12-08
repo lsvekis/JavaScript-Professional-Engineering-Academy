@@ -1,0 +1,340 @@
+{
+  "number": 107,
+  "openingQuestion": "Node has two module systems and a large built-in library. How do you know which `import` or `require` to write, and what do modules actually share?",
+  "objective": "Use CommonJS and ES modules in Node, import built-in modules with the node: prefix, understand module caching and scope, and use Buffers and events.",
+  "prerequisites": [
+    "lesson-106",
+    "lesson-091"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "nodejs",
+    "modules"
+  ],
+  "starter": {
+    "code": "// A tiny model of how Node's require() works: run the module once, cache its exports.\nconst sources = { \"./counter.js\": \"let count = 0; module.exports = { next: () => ++count };\" };\nconst cache = {};\nfunction require(id) {\n  if (cache[id]) return cache[id].exports;\n  const module = { exports: {} };\n  cache[id] = module;\n  new Function(\"module\", \"exports\", \"require\", sources[id])(module, module.exports, require);\n  return module.exports;\n}\nconst a = require(\"./counter.js\");\nconst b = require(\"./counter.js\");\nconsole.log(a.next(), b.next(), a === b);\n",
+    "note": "The code runner is a browser, so these lessons use `academy`, a small stand-in for Node.js: `academy.fs(files)` works like `node:fs/promises` over files kept in memory, `academy.path` like `node:path`, and `academy.process(options)` gives a `process` object with argv, env and stdout. The same code runs in real Node.js after you swap the stand-ins for the real modules, as each example shows in a comment. Real Node loads modules from files; this lesson models the loader so you can see each step."
+  },
+  "beginner": [
+    "Node supports two module systems. **CommonJS** uses `require()` and `module.exports`; **ES modules** use `import` and `export`, the same syntax as the browser.",
+    "A file is treated as an ES module if it ends in `.mjs`, or ends in `.js` and the nearest package.json has `\"type\": \"module\"`. Otherwise `.js` is CommonJS.",
+    "Built-in modules such as `node:fs`, `node:path`, `node:os` and `node:events` need no install. Write the `node:` prefix so it is clear they are built in.",
+    "Each module has its own scope: top-level variables are private unless exported. A module runs **once**; every later import gets the same cached exports."
+  ],
+  "professional": [
+    "Prefer ES modules for new code. In ES modules `__dirname` does not exist; use `import.meta.dirname` (Node 20.11+) or `fileURLToPath(new URL(\".\", import.meta.url))`.",
+    "Because modules are cached singletons, a module that exports an object shares that object with every importer. That is useful for one database connection and a source of bugs for mutable state.",
+    "Node's **EventEmitter** (node:events) is the publish/subscribe pattern used by streams, servers and processes: `on`, `once`, `emit` and `off`.",
+    "A **Buffer** is Node's byte array (a Uint8Array subclass). Convert explicitly with `buffer.toString(\"utf8\")` and `Buffer.from(text, \"utf8\")`; byte length differs from string length for non-ASCII text."
+  ],
+  "definitions": [
+    {
+      "term": "CommonJS",
+      "definition": "Node's original module system using require() and module.exports."
+    },
+    {
+      "term": "ES module",
+      "definition": "The standard JavaScript module system using import and export."
+    },
+    {
+      "term": "Module cache",
+      "definition": "The record of loaded modules; a module's code runs once and later imports reuse its exports."
+    },
+    {
+      "term": "EventEmitter",
+      "definition": "Node's class for emitting named events to registered listeners."
+    },
+    {
+      "term": "Buffer",
+      "definition": "Node's class for raw binary data, a subclass of Uint8Array."
+    }
+  ],
+  "visual": {
+    "object": "object-084",
+    "title": "Node runtime explorer",
+    "caption": "Follow a require() call through resolution, the module cache and the exports object."
+  },
+  "prediction": {
+    "code": "const encoder = new TextEncoder();\nconsole.log(\"naïve\".length, encoder.encode(\"naïve\").length);\n",
+    "question": "What is printed?",
+    "options": [
+      "5 5",
+      "5 6",
+      "6 6",
+      "5 10"
+    ],
+    "answer": 1,
+    "explanation": "ï is one character but two UTF-8 bytes."
+  },
+  "debugging": "debug-107",
+  "scenario": {
+    "title": "One database connection for the whole app",
+    "text": "A team's db.js module creates one connection pool and exports it. Because Node caches modules, every route file that imports db.js shares that pool instead of opening hundreds of connections.",
+    "code": "let opened = 0;\nconst db = { pool: ++opened };\nconsole.log(\"pools opened:\", opened);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-107-1",
+      "typeLabel": "Concept",
+      "question": "A .js file uses import, and package.json has no type field. What happens in Node?",
+      "options": [
+        "It works",
+        "SyntaxError: Cannot use import statement outside a module",
+        "It is converted automatically",
+        "Node asks which to use"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not without type: module (or detection in newer versions).",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-107-2",
+      "typeLabel": "Concept",
+      "question": "Why write `node:fs` instead of `fs`?",
+      "options": [
+        "It is faster",
+        "It makes clear the module is built in and cannot be shadowed by a package",
+        "It is required",
+        "It loads the sync API"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Both work today.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-107-3",
+      "typeLabel": "Predict the output",
+      "question": "Two files import the same counter module and each call next() once. What does the second call return?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The module is shared.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-107-4",
+      "typeLabel": "Concept",
+      "question": "What replaces __dirname in an ES module?",
+      "options": [
+        "process.cwd()",
+        "import.meta.dirname",
+        "module.path",
+        "window.location"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the working folder, which can differ.",
+        "Correct.",
+        "CommonJS only.",
+        "Browser only."
+      ]
+    },
+    {
+      "id": "q-107-5",
+      "typeLabel": "Identify the bug",
+      "question": "A listener is added with emitter.on inside a function called on every request. What goes wrong?",
+      "options": [
+        "Nothing",
+        "Listeners accumulate, running many times and leaking memory",
+        "Events stop firing",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does go wrong.",
+        "Correct: add once, or remove it.",
+        "No.",
+        "Node only warns."
+      ]
+    },
+    {
+      "id": "q-107-6",
+      "typeLabel": "Concept",
+      "question": "How many bytes is \"é\" in UTF-8?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Node has CommonJS (require) and ES modules (import).",
+    "Use node: for built-ins.",
+    "Modules run once and are cached; exports are shared.",
+    "EventEmitter and Buffer are core Node building blocks."
+  ],
+  "relatedProject": "project-43",
+  "next": "lesson-108",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Node.js modules",
+      "prompt": "Context: I am learning Node.js modules in JavaScript.\nTask: Explain CommonJS versus ES modules and module caching using a library that lends out the same book copy as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Node.js modules drill",
+      "prompt": "Context: I have practised Node.js modules.\nTask: Give me five snippets about module caching and exports and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Node.js modules bug",
+      "prompt": "Context: My Node script says Cannot use import statement outside a module.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Node.js modules practice",
+      "prompt": "Context: I finished the Node.js modules exercises.\nTask: Give me three exercises that build small Node modules with clear exports.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Node.js modules review",
+      "prompt": "Context: Here is my code that uses Node.js modules.\nTask: Review my module for shared mutable state and unclear exports.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-107",
+  "title": "Node.js modules and runtime behavior",
+  "slug": "lesson-107-node-js-modules-and-runtime-behavior",
+  "module": "M22",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "CommonJS or ES module?",
+      "explanation": "Node decides the module system from the file extension and package.json's type field.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "app.js   CommonJS",
+        "app.js   ES module",
+        "tool.cjs CommonJS",
+        "lib.mjs  ES module"
+      ],
+      "mistakes": [
+        "Writing import in a .js file without \"type\": \"module\" and getting \"Cannot use import statement outside a module\"."
+      ],
+      "challenge": "Add .json files, which require() can load directly.",
+      "concepts": [
+        "CommonJS",
+        "ES modules",
+        "package.json type"
+      ],
+      "difficulty": "beginner",
+      "feature": "modules",
+      "appType": "tooling",
+      "id": "ex-107-01",
+      "files": {
+        "js": "examples/ex-107-01-module-type.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Private by default",
+      "explanation": "A module's top-level variables stay private; only exports are visible to other files.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "11.3",
+        "TAX visible? false"
+      ],
+      "mistakes": [
+        "Expecting a variable from another file to be available without exporting and importing it."
+      ],
+      "challenge": "Export TAX as a read-only getter.",
+      "concepts": [
+        "module scope",
+        "exports"
+      ],
+      "difficulty": "intermediate",
+      "feature": "modules",
+      "appType": "shop",
+      "id": "ex-107-02",
+      "files": {
+        "js": "examples/ex-107-02-module-scope.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A small EventEmitter",
+      "explanation": "Node's EventEmitter is publish/subscribe: listeners register by name and run in order when the event is emitted.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "progress 50%",
+        "done (once)",
+        "second done had listeners? false"
+      ],
+      "mistakes": [
+        "Adding a listener inside a loop or request handler so listeners pile up (Node warns about a possible memory leak)."
+      ],
+      "challenge": "Add listenerCount(name).",
+      "concepts": [
+        "EventEmitter",
+        "publish/subscribe"
+      ],
+      "difficulty": "intermediate",
+      "feature": "modules",
+      "appType": "jobs",
+      "id": "ex-107-03",
+      "files": {
+        "js": "examples/ex-107-03-event-emitter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Bytes versus characters",
+      "explanation": "Text is stored as UTF-8 bytes; non-ASCII characters take more than one byte.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "cafe  length 4 bytes 4 63 61 66 65",
+        "café  length 4 bytes 5 63 61 66 c3 a9",
+        "🙂    length 2 bytes 4 f0 9f 99 82",
+        "hi"
+      ],
+      "mistakes": [
+        "Using string length as a file size or Content-Length."
+      ],
+      "challenge": "Find the byte length of a JSON body for a Content-Length header.",
+      "concepts": [
+        "Buffer",
+        "UTF-8",
+        "TextEncoder"
+      ],
+      "difficulty": "advanced",
+      "feature": "modules",
+      "appType": "files",
+      "id": "ex-107-04",
+      "files": {
+        "js": "examples/ex-107-04-buffers.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-107-a",
+    "exercise-107-b",
+    "exercise-107-c"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-074",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints 2 shown",
+      "kind": "output",
+      "expect": [
+        "2 shown"
+      ]
+    },
+    {
+      "name": "Page is valid",
+      "kind": "value",
+      "expr": "state.page",
+      "expect": 1
+    }
+  ]
+}

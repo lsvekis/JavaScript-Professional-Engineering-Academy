@@ -1,0 +1,340 @@
+{
+  "number": 130,
+  "openingQuestion": "A plan that says \"done in three months\" usually is not. How do professional teams break work down, order it and track whether they are on course?",
+  "objective": "Plan development: break work into tasks, order them by dependencies, estimate with ranges, define milestones with demos, track progress and manage risks.",
+  "prerequisites": [
+    "lesson-129"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "application-design",
+    "planning"
+  ],
+  "starter": {
+    "code": "const tasks = [\n  { id: \"db\", days: 2, after: [] },\n  { id: \"api\", days: 3, after: [\"db\"] },\n  { id: \"ui\", days: 4, after: [\"api\"] },\n  { id: \"docs\", days: 1, after: [] }\n];\nconst finish = {};\nfor (const t of tasks) finish[t.id] = Math.max(0, ...t.after.map((a) => finish[a])) + t.days;\nconsole.log(finish);\n",
+    "note": "Planning lessons still run code: requirements, stories, architecture rules and schedules are written as data so you can check them automatically, the way professional teams lint their designs and plans."
+  },
+  "beginner": [
+    "Break the project into **tasks** small enough to finish in a day or two. Big, vague tasks hide most of the risk.",
+    "Some tasks **depend** on others: the API needs the data model first. Ordering by dependencies shows what can happen in parallel.",
+    "A **milestone** is a meaningful point where something works end to end and can be shown: \"members can book a class on staging\".",
+    "Track progress by finished, working features, not by hours spent. Compare with the plan every week and adjust early."
+  ],
+  "professional": [
+    "Estimate with ranges (best, likely, worst) instead of single numbers, and add up the uncertainty honestly. Teams are optimistic; past data helps.",
+    "Build a thin **walking skeleton** first: one simple path through every layer, deployed. It exposes integration and deployment problems while they are cheap.",
+    "Keep a **risk list**: what could go wrong, how likely, how bad and what you will do about it. Tackle the riskiest unknowns early with small spikes.",
+    "Cut scope, not quality, when time runs short. The MoSCoW priorities from requirements decide what moves to the next release."
+  ],
+  "definitions": [
+    {
+      "term": "Milestone",
+      "definition": "A significant, demonstrable point of progress in a project."
+    },
+    {
+      "term": "Dependency",
+      "definition": "A task that must finish before another can start."
+    },
+    {
+      "term": "Critical path",
+      "definition": "The longest chain of dependent tasks, which sets the earliest finish date."
+    },
+    {
+      "term": "Walking skeleton",
+      "definition": "A minimal end-to-end version of the system built and deployed early."
+    },
+    {
+      "term": "Three-point estimate",
+      "definition": "An estimate from best, most likely and worst cases, often combined as (b + 4m + w) / 6."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "See which components each milestone delivers and which ones the next milestone depends on."
+  },
+  "prediction": {
+    "code": "const b = 2, m = 4, w = 12;\nconsole.log((b + 4 * m + w) / 6, m);\n",
+    "question": "What is printed?",
+    "options": [
+      "4 4",
+      "5 4",
+      "6 4",
+      "3 4"
+    ],
+    "answer": 1,
+    "explanation": "(2 + 16 + 12) / 6 = 5: the long worst case pulls the expected value above the likely guess."
+  },
+  "debugging": "debug-130",
+  "scenario": {
+    "title": "A five-week plan that held",
+    "text": "The studio team planned three milestones: a walking skeleton deployed in week 1, booking and cancelling in week 3, reminders and the waiting list in week 5. When payments integration slipped, the burndown showed it on day 6, and they moved gift cards to the next release instead of working weekends.",
+    "code": "const milestones = [\"skeleton (week 1)\", \"book and cancel (week 3)\", \"reminders and waiting list (week 5)\"];\nmilestones.forEach((m, i) => console.log(\"M\" + (i + 1), m));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-130-1",
+      "typeLabel": "Concept",
+      "question": "What is a milestone?",
+      "options": [
+        "Any task",
+        "A demonstrable point of progress",
+        "A deadline only",
+        "A bug"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not just a date.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-130-2",
+      "typeLabel": "Concept",
+      "question": "What determines the earliest finish of a project?",
+      "options": [
+        "The shortest task",
+        "The critical path",
+        "The number of developers",
+        "The first task"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not directly.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-130-3",
+      "typeLabel": "Concept",
+      "question": "Why build a walking skeleton first?",
+      "options": [
+        "It looks good",
+        "It exposes integration and deployment problems early",
+        "It is required",
+        "It replaces testing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-130-4",
+      "typeLabel": "Identify the bug",
+      "question": "A team adds the likely estimates of 20 tasks and is late every time. Why?",
+      "options": [
+        "Bad luck",
+        "Likely estimates ignore the long tail of overruns",
+        "Too many tasks",
+        "Wrong tools"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is systematic.",
+        "Correct: use ranges.",
+        "Not the cause.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-130-5",
+      "typeLabel": "Concept",
+      "question": "Time is running out. What should usually be cut?",
+      "options": [
+        "Testing",
+        "Lower-priority scope",
+        "Code review",
+        "Accessibility"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Creates later costs.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-130-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Track progress by hours worked, or by working features delivered?",
+      "options": [
+        "Hours",
+        "Working features",
+        "Lines of code",
+        "Meetings held"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Effort is not progress.",
+        "Correct.",
+        "Misleading.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Break work into small tasks and order them by dependencies.",
+    "Estimate with ranges and find the critical path.",
+    "Deliver milestones that can be demonstrated, starting with a walking skeleton.",
+    "Track working features, watch risks and cut scope, not quality."
+  ],
+  "relatedProject": "project-55",
+  "next": "lesson-131",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "development planning and milestones",
+      "prompt": "Context: I am learning development planning and milestones in JavaScript.\nTask: Explain dependencies, the critical path and milestones using cooking a big holiday dinner as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "development planning and milestones drill",
+      "prompt": "Context: I have practised development planning and milestones.\nTask: Give me five task lists with dependencies and ask for the critical path.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "development planning and milestones bug",
+      "prompt": "Context: My projects are always late even though each task estimate seemed right.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "development planning and milestones practice",
+      "prompt": "Context: I finished the development planning and milestones exercises.\nTask: Give me three small projects to plan into milestones with estimates.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "development planning and milestones review",
+      "prompt": "Context: Here is my code that uses development planning and milestones.\nTask: Review my project plan for tasks that are too big, missing dependencies and single-point estimates.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-130",
+  "title": "Planning implementation milestones",
+  "slug": "lesson-130-planning-implementation-milestones",
+  "module": "M26",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Ordering tasks by dependencies",
+      "explanation": "A topological sort lists tasks so every task comes after the ones it depends on.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "schema -> repo -> auth -> api -> ui -> ci -> deploy"
+      ],
+      "mistakes": [
+        "Starting the UI before the API it needs exists, then rewriting it."
+      ],
+      "challenge": "Add a docs task that depends on api and see where it appears.",
+      "concepts": [
+        "dependencies",
+        "topological sort"
+      ],
+      "difficulty": "beginner",
+      "feature": "planning",
+      "appType": "project plan",
+      "id": "ex-130-01",
+      "files": {
+        "js": "examples/ex-130-01-topo-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "The critical path",
+      "explanation": "Earliest finish times show which chain of tasks sets the end date.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "finishes on day 14 | critical path: schema -> auth -> api -> ui",
+        "content has slack of 11 days"
+      ],
+      "mistakes": [
+        "Adding people to tasks that are not on the critical path and expecting an earlier finish."
+      ],
+      "challenge": "Shorten auth to 1 day. Does the critical path change?",
+      "concepts": [
+        "critical path",
+        "slack"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "project plan",
+      "id": "ex-130-02",
+      "files": {
+        "js": "examples/ex-130-02-critical-path.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Three-point estimates",
+      "explanation": "Combine best, likely and worst cases into an expected value and a range.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "booking API  expected 5.5 days",
+        "payments     expected 7.2 days",
+        "emails       expected 2.0 days",
+        "total 14.7 days; likely range 12.5 to 16.9",
+        "sum of 'likely' guesses only: 13 days"
+      ],
+      "mistakes": [
+        "Adding up single best guesses, which ignores how often things take longer."
+      ],
+      "challenge": "Add a risky integration task (b 2, m 4, w 20) and see the range widen.",
+      "concepts": [
+        "estimation",
+        "PERT"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "estimates",
+      "id": "ex-130-03",
+      "files": {
+        "js": "examples/ex-130-03-estimates.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Tracking against the plan",
+      "explanation": "A burndown compares remaining work with the ideal line and projects the finish.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "day 0 40 left | ideal 40 on track",
+        "day 1 38 left | ideal 36 behind",
+        "day 2 35 left | ideal 32 behind",
+        "day 3 35 left | ideal 28 behind",
+        "day 4 31 left | ideal 24 behind",
+        "day 5 28 left | ideal 20 behind",
+        "day 6 27 left | ideal 16 behind",
+        "pace 2.17 points/day; projected finish day 19"
+      ],
+      "mistakes": [
+        "Noticing on day 9 that a 10-day plan needs 19 days."
+      ],
+      "challenge": "Decide which 15 points to move to the next release so the plan fits.",
+      "concepts": [
+        "burndown",
+        "tracking"
+      ],
+      "difficulty": "advanced",
+      "feature": "planning",
+      "appType": "sprint",
+      "id": "ex-130-04",
+      "files": {
+        "js": "examples/ex-130-04-burndown.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-130-a",
+    "exercise-130-b",
+    "exercise-130-c"
+  ]
+}

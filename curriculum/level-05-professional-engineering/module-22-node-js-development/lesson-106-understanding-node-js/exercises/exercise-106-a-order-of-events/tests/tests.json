@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-106-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Uses the configured port",
+      "kind": "output",
+      "expect": [
+        "listening on 8080"
+      ]
+    }
+  ]
+}

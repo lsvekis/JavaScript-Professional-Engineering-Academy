@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-132-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Clear error",
+      "kind": "output",
+      "expect": [
+        "No tax rule for fr"
+      ]
+    },
+    {
+      "name": "Known country",
+      "kind": "value",
+      "expr": "taxFor(\"uk\", 50)",
+      "expect": 10
+    }
+  ]
+}

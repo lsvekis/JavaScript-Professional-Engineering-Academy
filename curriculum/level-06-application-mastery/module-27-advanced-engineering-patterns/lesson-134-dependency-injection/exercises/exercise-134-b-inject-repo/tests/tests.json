@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-134-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Uses the injected store",
+      "kind": "output",
+      "expect": [
+        "42",
+        "1",
+        "42 1"
+      ]
+    },
+    {
+      "name": "Works with any get/set object",
+      "kind": "value",
+      "expr": "(() => { const o = {}; const s = { get: (k) => o[k], set: (k, v) => { o[k] = v; } }; createCounterService({ store: s }).increment(\"a\"); return o.a; })()",
+      "expect": 1
+    }
+  ]
+}

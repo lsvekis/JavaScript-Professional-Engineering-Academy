@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "A notes slice",
+  "objective": "Build repository, service and view for one feature.",
+  "instructions": [
+    "Write `createNotesApp()` with a repository object and a service inside it.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three adds and two toggles",
+  "expectedOutput": "Added #1 Note cannot be empty Added #2 Toggled #1 No note #9\n[\"[ ] Book room\", \"[x] Buy chalk\"]",
+  "hints": [
+    "A Map for notes and a nextId counter.",
+    "Sort a copy: (a, b) => a.done - b.done || a.id - b.id.",
+    "Return strings from add and toggle."
+  ],
+  "id": "exercise-147-b",
+  "dir": "exercises/exercise-147-b-notes-slice"
+}

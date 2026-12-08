@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The server must check too",
+  "objective": "Add server-side validation that does not rely on the browser.",
+  "prediction": {
+    "question": "What does the second call print?",
+    "options": [
+      "An error",
+      "Added -50 × pen",
+      "Added 1 × pen",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "A request sent without the form (with curl or DevTools) skips the browser's min and max."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Reject anything that is not a whole number from 1 to 10 with `Invalid quantity`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "qty 2 and qty -50",
+  "expectedOutput": "Added 2 × pen\nInvalid quantity",
+  "hints": [
+    "Who can send this request?",
+    "Check Number.isInteger and the range.",
+    "if (!Number.isInteger(qty) || qty < 1 || qty > 10) return \"Invalid quantity\";"
+  ],
+  "id": "exercise-121-a",
+  "dir": "exercises/exercise-121-a-server-check"
+}

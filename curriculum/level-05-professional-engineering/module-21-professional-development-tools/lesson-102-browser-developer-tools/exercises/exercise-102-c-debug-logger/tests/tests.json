@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-102-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints enabled and important messages",
+      "kind": "output",
+      "expect": [
+        "[api] GET /products 200",
+        "[cart] stock is low",
+        "[api] timeout after 5000 ms"
+      ]
+    },
+    {
+      "name": "Disabled debug returns null",
+      "kind": "value",
+      "expr": "createLogger(\"x\", false).debug(\"hi\")",
+      "expect": null
+    }
+  ]
+}

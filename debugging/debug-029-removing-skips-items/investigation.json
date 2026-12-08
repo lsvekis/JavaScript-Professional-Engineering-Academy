@@ -1,0 +1,27 @@
+{
+  "id": "debug-029",
+  "slug": "removing-skips-items",
+  "lesson": "lesson-029",
+  "level": 2,
+  "category": "Mutation during iteration",
+  "title": "Removing expired coupons skips some",
+  "problem": "Two expired coupons are next to each other, and only one of them is removed.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log i and coupons[i] at the start of each pass.",
+    "Watch what happens after splice."
+  ],
+  "expected": "Active: SAVE5, FREESHIP",
+  "actual": "Active: SAVE5, OLD2, FREESHIP",
+  "hints": [
+    "After splice(i, 1), which element moves into position i?",
+    "The loop then moves on to i + 1 and never checks the element that slid into i.",
+    "Build a new list of active coupons instead of removing while looping."
+  ],
+  "rootCause": "Removing elements while iterating forward shifts later elements left, so the element after each removed one is skipped.",
+  "prevention": [
+    "Do not mutate an array while looping over it.",
+    "Build a new array of the items to keep (Lesson 33 shows filter).",
+    "If you must splice, loop backwards."
+  ]
+}

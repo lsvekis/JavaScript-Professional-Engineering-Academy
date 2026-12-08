@@ -1,0 +1,4 @@
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+console.log(escapeHtml("a < b && c"));

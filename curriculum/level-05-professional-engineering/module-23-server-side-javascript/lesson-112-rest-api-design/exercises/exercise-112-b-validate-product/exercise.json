@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Validate a product body",
+  "objective": "Return every validation problem with its field name.",
+  "instructions": [
+    "Write `validateProduct(body)`.",
+    "Collect all problems; do not stop at the first.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "an invalid and a valid body",
+  "expectedOutput": "[{\"field\":\"name\",\"message\":\"must be 2-60 characters\"},{\"field\":\"price\",\"message\":\"must be a positive number\"},{\"field\":\"category\",\"message\":\"must be one of lamps, desks, chairs\"},{\"field\":\"tags\",\"message\":\"must be an array of strings\"}]\n[]",
+  "hints": [
+    "const errors = []; const add = (field, message) => errors.push({ field, message });",
+    "typeof body.name === \"string\" && body.name.trim().length between 2 and 60",
+    "tags: body.tags !== undefined && !(Array.isArray(body.tags) && body.tags.every((t) => typeof t === \"string\"))"
+  ],
+  "id": "exercise-112-b",
+  "dir": "exercises/exercise-112-b-validate-product"
+}

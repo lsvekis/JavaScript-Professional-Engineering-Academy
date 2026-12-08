@@ -1,0 +1,344 @@
+{
+  "number": 104,
+  "openingQuestion": "Five developers change the same project every day. How do they work at the same time without overwriting each other, and how does a change get reviewed before it ships?",
+  "objective": "Collaborate with Git and GitHub: remotes, branches, pull requests, code review, merging and resolving conflicts, and protecting the main branch.",
+  "prerequisites": [
+    "lesson-103"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "git",
+    "collaboration"
+  ],
+  "starter": {
+    "code": "const flow = [\n  \"git switch -c fix-cart-total     # new branch from main\",\n  \"(edit, add, commit)\",\n  \"git push -u origin fix-cart-total # publish the branch\",\n  \"Open a pull request on GitHub\",\n  \"Review, checks pass, merge into main\",\n  \"git switch main && git pull      # get the merged result\"\n];\nflow.forEach((s) => console.log(\"- \" + s));\n",
+    "note": "The code runner cannot open your editor or terminal, so these examples model what the tools do with small, runnable JavaScript. Try the real tool alongside each example."
+  },
+  "beginner": [
+    "**GitHub** hosts Git repositories online. The online copy is called a **remote**, usually named `origin`. `git push` sends your commits up; `git pull` brings others' commits down.",
+    "A **branch** is a movable name for a line of commits. Work on a new branch for each change so `main` always stays working.",
+    "A **pull request** (PR) asks to merge your branch into `main`. Teammates **review** the changes, comment, and approve; automated **checks** (tests, linting) run too.",
+    "A **merge conflict** happens when two branches change the same lines. Git marks them with `<<<<<<<`, `=======` and `>>>>>>>`; you choose the right result and commit."
+  ],
+  "professional": [
+    "A **fast-forward** merge just moves `main` forward when nothing else changed; otherwise Git creates a **merge commit** with two parents. Squash merging combines a PR into one commit.",
+    "Protect `main` with branch rules: require pull requests, passing checks and at least one approval, so nobody pushes untested code directly.",
+    "Keep PRs small and focused, with a clear description (what, why, how to test). Reviewers find more problems in 200 lines than in 2,000.",
+    "In review, comment on behaviour, correctness, tests and readability; be specific and kind. As the author, respond to every comment and do not take it personally."
+  ],
+  "definitions": [
+    {
+      "term": "Remote",
+      "definition": "Another copy of the repository, such as the one on GitHub, usually called origin."
+    },
+    {
+      "term": "Branch",
+      "definition": "A named pointer to a line of commits that moves forward as you commit."
+    },
+    {
+      "term": "Pull request",
+      "definition": "A request to merge a branch, with discussion, review and automated checks."
+    },
+    {
+      "term": "Merge conflict",
+      "definition": "A situation where two branches changed the same lines and Git needs a person to decide."
+    },
+    {
+      "term": "Fast-forward",
+      "definition": "A merge that only moves the branch pointer because no other commits were added."
+    }
+  ],
+  "visual": {
+    "object": "object-082",
+    "title": "Git branch and merge laboratory",
+    "caption": "Create branches, commit on each, and see when a merge fast-forwards, creates a merge commit or conflicts."
+  },
+  "prediction": {
+    "code": "// main: c1 <- c2\n// feature branch made from c2: c2 <- c3 <- c4\n// Nobody committed to main since. You merge feature into main.\n",
+    "question": "What kind of merge happens?",
+    "options": [
+      "A merge commit",
+      "A fast-forward",
+      "A conflict",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "main has not moved, so Git just moves the main pointer to c4."
+  },
+  "debugging": "debug-104",
+  "scenario": {
+    "title": "A safer release process",
+    "text": "After a broken change was pushed straight to main and took the site down, the team turned on branch protection: every change now goes through a pull request with passing tests and one approval. Releases became boring, which is exactly what everyone wanted.",
+    "code": "const rules = { requirePR: true, requiredChecks: [\"test\", \"lint\"], approvals: 1 };\nconsole.log(Object.keys(rules).join(\", \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-104-1",
+      "typeLabel": "Concept",
+      "question": "What does git push do?",
+      "options": [
+        "Downloads commits",
+        "Sends your commits to the remote",
+        "Creates a branch",
+        "Merges a PR"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is pull.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-104-2",
+      "typeLabel": "Concept",
+      "question": "Why use a branch per change?",
+      "options": [
+        "Branches are faster",
+        "main stays working while changes are reviewed",
+        "GitHub requires it",
+        "To avoid commits"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not required.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-104-3",
+      "typeLabel": "Concept",
+      "question": "When does a merge conflict happen?",
+      "options": [
+        "Always",
+        "When both branches changed the same lines differently",
+        "When files are large",
+        "When a branch is old"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Not by itself."
+      ]
+    },
+    {
+      "id": "q-104-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the build fail after resolving a conflict?",
+      "options": [
+        "The markers were left in the file",
+        "Git is broken",
+        "The branch is too long",
+        "The PR has no title"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "No.",
+        "No.",
+        "No."
+      ],
+      "code": "<<<<<<< ours\nconst limit = 5;\n=======\nconst limit = 10;\n>>>>>>> theirs"
+    },
+    {
+      "id": "q-104-5",
+      "typeLabel": "Concept",
+      "question": "What does branch protection on main do?",
+      "options": [
+        "Hides main",
+        "Requires PRs, checks or approvals before changes land",
+        "Deletes old branches",
+        "Encrypts the code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-104-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which PR is easier to review well?",
+      "options": [
+        "2,000 lines touching ten features",
+        "150 lines fixing one bug with a test",
+        "They are equal",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Reviewers miss problems.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Remotes, push and pull share commits.",
+    "Branches keep work separate; pull requests bring it back with review.",
+    "Conflicts are resolved by choosing the right lines and removing markers.",
+    "Protect main and keep pull requests small."
+  ],
+  "relatedProject": "project-50",
+  "next": "lesson-105",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Git branches and GitHub pull requests",
+      "prompt": "Context: I am learning Git branches and GitHub pull requests in JavaScript.\nTask: Explain branches, pull requests and merge conflicts using editing a shared document as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Git branches and GitHub pull requests drill",
+      "prompt": "Context: I have practised Git branches and GitHub pull requests.\nTask: Give me five branch and merge situations and ask what Git does.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Git branches and GitHub pull requests bug",
+      "prompt": "Context: I have a merge conflict and I am not sure which lines to keep.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Git branches and GitHub pull requests practice",
+      "prompt": "Context: I finished the Git branches and GitHub pull requests exercises.\nTask: Create three exercises on branches, merges and pull request reviews.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Git branches and GitHub pull requests review",
+      "prompt": "Context: Here is my code that uses Git branches and GitHub pull requests.\nTask: Review my pull request description and suggest what reviewers need to know.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-104",
+  "title": "GitHub repositories and collaboration",
+  "slug": "lesson-104-github-repositories-and-collaboration",
+  "module": "M21",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Branches are pointers",
+      "explanation": "Creating a branch is cheap: it is just a name pointing at a commit.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "main:      Update README <- Add cart <- Initial",
+        "fix-total: Fix total rounding <- Add cart <- Initial"
+      ],
+      "mistakes": [
+        "Working directly on main, so unfinished work blocks everyone else."
+      ],
+      "challenge": "Create a third branch from fix-total and commit on it.",
+      "concepts": [
+        "branches",
+        "pointers"
+      ],
+      "difficulty": "beginner",
+      "feature": "git",
+      "appType": "team workflow",
+      "id": "ex-104-01",
+      "files": {
+        "js": "examples/ex-104-01-branches.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fast-forward or merge commit?",
+      "explanation": "If main has not moved, merging just moves the pointer.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "fast-forward: main moves to c4",
+        "merge commit with parents c5 and c4 (common ancestor c2)"
+      ],
+      "mistakes": [
+        "Being surprised by merge commits when main moved on while you worked."
+      ],
+      "challenge": "Add a case where the branch has no new commits.",
+      "concepts": [
+        "merge",
+        "fast-forward"
+      ],
+      "difficulty": "intermediate",
+      "feature": "git",
+      "appType": "team workflow",
+      "id": "ex-104-02",
+      "files": {
+        "js": "examples/ex-104-02-merge-kinds.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Where conflicts come from",
+      "explanation": "A three-way merge compares both sides with their common ancestor, line by line.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "const TAX = 0.15;",
+        "const SHIPPING = 7;",
+        "const CURRENCY = 'USD';",
+        "---",
+        "<<<<<<< ours",
+        "const TAX = 0.15;",
+        "=======",
+        "const TAX = 0.12;",
+        ">>>>>>> theirs",
+        "const SHIPPING = 5;",
+        "const CURRENCY = 'CAD';"
+      ],
+      "mistakes": [
+        "Resolving a conflict by deleting the markers and keeping both lines."
+      ],
+      "challenge": "Make both sides change SHIPPING to the same value.",
+      "concepts": [
+        "three-way merge",
+        "conflicts"
+      ],
+      "difficulty": "advanced",
+      "feature": "git",
+      "appType": "team workflow",
+      "id": "ex-104-03",
+      "files": {
+        "js": "examples/ex-104-03-conflict.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Who reviews what",
+      "explanation": "A CODEOWNERS file assigns reviewers by path; the last matching rule wins.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "README.md             @team-leads",
+        "web/cart.js           @frontend",
+        "web/cart.test.js      @qa",
+        "web/payments/card.js  @payments"
+      ],
+      "mistakes": [
+        "Writing broad rules after specific ones, so the broad rule wins."
+      ],
+      "challenge": "Add a rule for docs/ owned by @writers.",
+      "concepts": [
+        "CODEOWNERS",
+        "code review"
+      ],
+      "difficulty": "intermediate",
+      "feature": "github",
+      "appType": "team workflow",
+      "id": "ex-104-04",
+      "files": {
+        "js": "examples/ex-104-04-codeowners.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-104-a",
+    "exercise-104-b",
+    "exercise-104-c"
+  ]
+}

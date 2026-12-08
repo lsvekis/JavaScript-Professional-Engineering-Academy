@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-145-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Report",
+      "kind": "output",
+      "expect": [
+        "{availability: \"99.00%\", latency: 220, errorBudget: \"used 4 of 2.0 (200%)\", status: \"breach: availability\"}",
+        "breach: availability and latency"
+      ]
+    },
+    {
+      "name": "Healthy service",
+      "kind": "value",
+      "expr": "sloReport([{ status: 200, ms: 10 }, { status: 404, ms: 20 }], { availabilityTarget: 99, latencyTargetMs: 50, latencyPercentile: 50 }).status",
+      "expect": "ok"
+    }
+  ]
+}

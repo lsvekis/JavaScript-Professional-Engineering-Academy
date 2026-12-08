@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Make it testable",
+  "objective": "Rewrite a vague requirement so a check can verify it.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "R7 met",
+      "R7 cannot verify or not met",
+      "An error",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "\"Quickly\" has no number, so maxMs is null and nothing can be verified."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the text to say the page loads within 1200 ms and set maxMs to 1200.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five measurements",
+  "expectedOutput": "R7 met",
+  "hints": [
+    "What number would make \"quickly\" checkable?",
+    "All measurements are under 1200 ms.",
+    "{ id: \"R7\", text: \"The report page loads within 1200 ms\", maxMs: 1200 }"
+  ],
+  "id": "exercise-126-a",
+  "dir": "exercises/exercise-126-a-make-testable"
+}

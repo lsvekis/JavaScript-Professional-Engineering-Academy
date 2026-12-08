@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A task-list CLI",
+  "objective": "Build a tested CLI core with add, list and done commands that saves to a JSON file.",
+  "instructions": [
+    "Write `async function runCli(args, fs)`.",
+    "Load tasks with a helper that treats ENOENT as [] and save after every change.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four commands",
+  "expectedOutput": "0 Added 3: Call Sam\n0 Done: Buy milk\n0 1. [x] Buy milk | 2. [ ] Pay rent | 3. [ ] Call Sam\n1 No task 9",
+  "hints": [
+    "async function load(fs) { try { return JSON.parse(await fs.readFile(\"tasks.json\", \"utf8\")); } catch (e) { if (e.code === \"ENOENT\") return []; throw e; } }",
+    "Validate done with Number.isInteger(n) && n >= 1 && n <= tasks.length.",
+    "Save with fs.writeFile(\"tasks.json\", JSON.stringify(tasks))."
+  ],
+  "id": "exercise-110-c",
+  "dir": "exercises/exercise-110-c-todo-cli"
+}

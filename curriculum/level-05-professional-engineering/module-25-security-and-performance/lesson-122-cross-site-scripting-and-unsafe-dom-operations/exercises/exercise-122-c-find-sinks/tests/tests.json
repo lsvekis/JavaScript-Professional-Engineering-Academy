@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-122-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds the sinks",
+      "kind": "output",
+      "expect": [
+        "line 2: innerHTML",
+        "line 5: setTimeout",
+        "line 7: insertAdjacentHTML"
+      ]
+    },
+    {
+      "name": "eval and document.write",
+      "kind": "value",
+      "expr": "findSinks(\"eval(x)\\ndocument.write(y)\").join(\"|\")",
+      "expect": "line 1: eval|line 2: document.write"
+    },
+    {
+      "name": "Reading innerHTML is fine",
+      "kind": "value",
+      "expr": "findSinks(\"if (el.innerHTML === '') go();\").length",
+      "expect": 0
+    }
+  ]
+}

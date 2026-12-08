@@ -4297,5 +4297,1915 @@
    "env": "dom",
    "html": "<input id=\"q\" aria-label=\"Search\">\n<p id=\"results\"></p>\n"
   }
+ },
+ {
+  "id": "assessment-module-21",
+  "slug": "module-21-mastery",
+  "kind": "mastery",
+  "module": "M21",
+  "title": "Module 21 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 101 to 105: professional editors, browser DevTools, Git, GitHub collaboration, and npm with package.json.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m21-01",
+    "band": "m",
+    "skill": "Editor tooling",
+    "question": "What does a linter do?",
+    "options": [
+     "Formats spacing only",
+     "Reports likely bugs and rule violations",
+     "Runs tests",
+     "Deploys code"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is a formatter.",
+     "Correct.",
+     "That is a test runner.",
+     "No."
+    ]
+   },
+   {
+    "id": "m21-02",
+    "band": "m",
+    "skill": "DevTools",
+    "question": "Where do you see a failed request's status and response body?",
+    "options": [
+     "Elements",
+     "Network",
+     "Console only",
+     "Application"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Shows the DOM.",
+     "Correct.",
+     "Only if logged.",
+     "Shows storage."
+    ]
+   },
+   {
+    "id": "m21-03",
+    "band": "m",
+    "skill": "Git",
+    "question": "Which command records staged changes?",
+    "options": [
+     "git add",
+     "git commit",
+     "git push",
+     "git fetch"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Stages.",
+     "Correct.",
+     "Uploads.",
+     "Downloads."
+    ]
+   },
+   {
+    "id": "m21-04",
+    "band": "m",
+    "skill": "Git",
+    "question": "Two branches changed the same line. What happens on merge?",
+    "options": [
+     "Git picks the newest",
+     "A merge conflict you must resolve",
+     "The merge is cancelled forever",
+     "Both lines are kept silently"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "You can resolve it.",
+     "No."
+    ]
+   },
+   {
+    "id": "m21-05",
+    "band": "m",
+    "skill": "GitHub",
+    "question": "What is a pull request for?",
+    "options": [
+     "Downloading code",
+     "Proposing and reviewing changes before merging",
+     "Deleting branches",
+     "Running npm"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is clone/pull.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m21-06",
+    "band": "m",
+    "skill": "npm",
+    "question": "What does ^1.4.2 allow?",
+    "options": [
+     "Only 1.4.2",
+     "1.x.x from 1.4.2 up, not 2.0.0",
+     "Any version",
+     "1.4.x only"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is 1.4.2 exactly.",
+     "Correct.",
+     "That is *.",
+     "That is ~1.4.2."
+    ]
+   },
+   {
+    "id": "m21-07",
+    "band": "m",
+    "skill": "npm",
+    "question": "Why commit package-lock.json?",
+    "options": [
+     "It is required",
+     "Everyone installs the same exact versions",
+     "It stores secrets",
+     "It speeds up Git"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "Never.",
+     "No."
+    ]
+   },
+   {
+    "id": "m21-08",
+    "band": "m",
+    "skill": "Debugging",
+    "question": "What does a breakpoint do?",
+    "options": [
+     "Deletes a line",
+     "Pauses execution so values can be inspected",
+     "Throws an error",
+     "Skips a function"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A package.json checker",
+   "instructions": [
+    "Write `checkPackage(pkg)` that returns an array of problems for a package.json object, in this order:",
+    "`\"name is required\"` when name is missing or empty; `\"version must be x.y.z\"` unless version matches /^\\d+\\.\\d+\\.\\d+$/; `\"missing script: test\"` when scripts.test is missing; and for each dependency whose range is `*` or `latest`: `\"<name> is not pinned\"`.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write checkPackage here\n\nconsole.log(checkPackage({ name: \"shop\", version: \"1.0\", scripts: {}, dependencies: { express: \"^4.21.0\", chalk: \"*\" } }));\n",
+   "tests": [
+    {
+     "name": "Reports problems",
+     "kind": "output",
+     "expect": [
+      "[\"version must be x.y.z\", \"missing script: test\", \"chalk is not pinned\"]"
+     ]
+    },
+    {
+     "name": "Valid package",
+     "kind": "value",
+     "expr": "checkPackage({ name: \"a\", version: \"1.2.3\", scripts: { test: \"node --test\" } }).length",
+     "expect": 0
+    },
+    {
+     "name": "Missing name",
+     "kind": "value",
+     "expr": "checkPackage({ version: \"1.0.0\", scripts: { test: \"x\" } })[0]",
+     "expect": "name is required"
+    }
+   ],
+   "solution": "function checkPackage(pkg) {\n  const problems = [];\n  if (!pkg.name) problems.push(\"name is required\");\n  if (!/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version || \"\")) problems.push(\"version must be x.y.z\");\n  if (!(pkg.scripts && pkg.scripts.test)) problems.push(\"missing script: test\");\n  for (const [name, range] of Object.entries(pkg.dependencies || {})) if (range === \"*\" || range === \"latest\") problems.push(name + \" is not pinned\");\n  return problems;\n}\n\nconsole.log(checkPackage({ name: \"shop\", version: \"1.0\", scripts: {}, dependencies: { express: \"^4.21.0\", chalk: \"*\" } }));\n"
+  }
+ },
+ {
+  "id": "assessment-module-22",
+  "slug": "module-22-mastery",
+  "kind": "mastery",
+  "module": "M22",
+  "title": "Module 22 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 106 to 110: the Node.js runtime, modules, files and directories, environment variables and configuration, and command-line applications.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m22-01",
+    "band": "m",
+    "skill": "Node runtime",
+    "question": "Which object exists in Node but not in a browser page?",
+    "options": [
+     "document",
+     "window",
+     "process",
+     "localStorage"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Browser.",
+     "Browser.",
+     "Correct.",
+     "Browser."
+    ]
+   },
+   {
+    "id": "m22-02",
+    "band": "m",
+    "skill": "Node runtime",
+    "question": "For `node app.js build --watch`, what is process.argv[2]?",
+    "options": [
+     "node",
+     "app.js",
+     "build",
+     "--watch"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Index 0.",
+     "Index 1.",
+     "Correct.",
+     "Index 3."
+    ]
+   },
+   {
+    "id": "m22-03",
+    "band": "m",
+    "skill": "Modules",
+    "question": "A module is imported by three files. How many times does its top-level code run?",
+    "options": [
+     "3",
+     "1",
+     "0",
+     "Once per call"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Modules are cached.",
+     "Correct.",
+     "It runs once.",
+     "No."
+    ]
+   },
+   {
+    "id": "m22-04",
+    "band": "m",
+    "skill": "File system",
+    "question": "What does error.code ENOENT mean?",
+    "options": [
+     "Permission denied",
+     "No such file or directory",
+     "Disk full",
+     "Already exists"
+    ],
+    "answer": 1,
+    "explanations": [
+     "EACCES.",
+     "Correct.",
+     "ENOSPC.",
+     "EEXIST."
+    ]
+   },
+   {
+    "id": "m22-05",
+    "band": "m",
+    "skill": "File system",
+    "question": "Why use path.join instead of + \"/\" +?",
+    "options": [
+     "It is shorter",
+     "It builds correct, normalised paths on every OS",
+     "It reads files",
+     "It is async"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the reason.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m22-06",
+    "band": "m",
+    "skill": "Configuration",
+    "question": "With DEBUG=false, what is Boolean(process.env.DEBUG)?",
+    "options": [
+     "false",
+     "true",
+     "undefined",
+     "An error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It is the string \"false\".",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m22-07",
+    "band": "m",
+    "skill": "Configuration",
+    "question": "What should be committed to Git?",
+    "options": [
+     ".env",
+     ".env.example",
+     "Both",
+     "Neither"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Never.",
+     "Correct.",
+     "No.",
+     "Commit the example."
+    ]
+   },
+   {
+    "id": "m22-08",
+    "band": "m",
+    "skill": "CLI",
+    "question": "A CLI prints an error. How does a calling script know it failed?",
+    "options": [
+     "It reads the text",
+     "A non-zero exit code",
+     "stdout is empty",
+     "It cannot"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Fragile.",
+     "Correct.",
+     "Not reliable.",
+     "Exit codes exist for this."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A file report script",
+   "instructions": [
+    "`fs` is an academy.fs with several .txt files in `notes/`.",
+    "Write async `report(fs, dir)` that reads every `.txt` file in `dir`, and writes `out/report.txt` (creating `out` if needed) with one line per file: `<name>: <word count> words`, sorted by name. It returns the number of files reported.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "const fs = academy.fs({ \"notes/b.txt\": \"one two three\", \"notes/a.txt\": \"hello world\", \"notes/c.md\": \"skip me\" });\n// write report here\n\nconsole.log(await report(fs, \"notes\"));\nconsole.log(await fs.readFile(\"out/report.txt\", \"utf8\"));\n",
+   "tests": [
+    {
+     "name": "Writes the report",
+     "kind": "output",
+     "expect": [
+      "2",
+      "a.txt: 2 words\nb.txt: 3 words"
+     ]
+    },
+    {
+     "name": "Empty folder",
+     "kind": "value",
+     "expr": "(async () => { const f = academy.fs({ \"e/\": \"\" }); return report(f, \"e\"); })()",
+     "expect": 0
+    }
+   ],
+   "solution": "const fs = academy.fs({ \"notes/b.txt\": \"one two three\", \"notes/a.txt\": \"hello world\", \"notes/c.md\": \"skip me\" });\nasync function report(fs, dir) {\n  const names = (await fs.readdir(dir)).filter((n) => n.endsWith(\".txt\")).sort();\n  const lines = [];\n  for (const name of names) {\n    const text = await fs.readFile(dir + \"/\" + name, \"utf8\");\n    lines.push(name + \": \" + text.split(/\\s+/).filter(Boolean).length + \" words\");\n  }\n  await fs.mkdir(\"out\", { recursive: true });\n  await fs.writeFile(\"out/report.txt\", lines.join(\"\\n\"));\n  return names.length;\n}\n\nconsole.log(await report(fs, \"notes\"));\nconsole.log(await fs.readFile(\"out/report.txt\", \"utf8\"));\n"
+  }
+ },
+ {
+  "id": "assessment-module-23",
+  "slug": "module-23-mastery",
+  "kind": "mastery",
+  "module": "M23",
+  "title": "Module 23 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 111 to 115: HTTP servers, REST API design, routing and middleware, database integration, and authentication and authorisation.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m23-01",
+    "band": "m",
+    "skill": "HTTP servers",
+    "question": "What happens if a handler never calls res.end()?",
+    "options": [
+     "200 is sent",
+     "The client waits until it times out",
+     "The server crashes",
+     "404 is sent"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m23-02",
+    "band": "m",
+    "skill": "REST",
+    "question": "Which request updates some fields of product 7?",
+    "options": [
+     "GET /products/7",
+     "PATCH /products/7",
+     "POST /updateProduct",
+     "DELETE /products/7"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Reads.",
+     "Correct.",
+     "Not RESTful.",
+     "Deletes."
+    ]
+   },
+   {
+    "id": "m23-03",
+    "band": "m",
+    "skill": "REST",
+    "question": "Successful DELETE with no body. Which status?",
+    "options": [
+     "200",
+     "201",
+     "204",
+     "404"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Possible with a body.",
+     "Creation.",
+     "Correct.",
+     "No."
+    ]
+   },
+   {
+    "id": "m23-04",
+    "band": "m",
+    "skill": "Middleware",
+    "question": "A middleware neither responds nor calls next(). What happens?",
+    "options": [
+     "The next middleware runs",
+     "The request hangs",
+     "500 is sent",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Only with next().",
+     "Correct.",
+     "No.",
+     "It hangs."
+    ]
+   },
+   {
+    "id": "m23-05",
+    "band": "m",
+    "skill": "Middleware",
+    "question": "Where must an error-handling middleware sit?",
+    "options": [
+     "After the routes",
+     "Around (before) the code it should catch",
+     "Anywhere",
+     "In a separate server"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Too late in an onion model.",
+     "Correct.",
+     "Order matters.",
+     "No."
+    ]
+   },
+   {
+    "id": "m23-06",
+    "band": "m",
+    "skill": "Databases",
+    "question": "Why use ? placeholders in SQL?",
+    "options": [
+     "Speed only",
+     "They prevent SQL injection by keeping values as data",
+     "Required by SQL",
+     "Formatting"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the main reason.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m23-07",
+    "band": "m",
+    "skill": "Authentication",
+    "question": "Signed in but not allowed to delete someone else's post. Status?",
+    "options": [
+     "401",
+     "403",
+     "200",
+     "500"
+    ],
+    "answer": 1,
+    "explanations": [
+     "They are signed in.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m23-08",
+    "band": "m",
+    "skill": "Authentication",
+    "question": "How should passwords be stored?",
+    "options": [
+     "Plain text",
+     "Slow, salted hashes (bcrypt, scrypt, Argon2)",
+     "Base64",
+     "Encrypted with a shared key"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Never.",
+     "Correct.",
+     "That is encoding.",
+     "Reversible."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A small database-backed API",
+   "instructions": [
+    "Write async `createApi(db)` that creates a table `books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)` and returns `academy.createServer(...)` handling:",
+    "`POST /books` with `{ title }`: 400 `{\"error\":\"title is required\"}` for a missing or empty title, otherwise 201 with `{ id, title }`.",
+    "`GET /books/:id`: 200 with the book, or 404 `{\"error\":\"Not found\"}`.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write createApi here\n\nconst api = await createApi(academy.db());\nconst a = await api.request(\"POST\", \"/books\", { body: { title: \"Dune\" } });\nconst b = await api.request(\"GET\", \"/books/1\");\nconsole.log(a.status, b.status, b.body);\n",
+   "tests": [
+    {
+     "name": "Creates and reads",
+     "kind": "output",
+     "expect": [
+      "201 200 {\"id\":1,\"title\":\"Dune\"}"
+     ]
+    },
+    {
+     "name": "Validates",
+     "kind": "value",
+     "expr": "createApi(academy.db()).then((s) => s.request(\"POST\", \"/books\", { body: { title: \"\" } })).then((r) => r.status + \" \" + r.body)",
+     "expect": "400 {\"error\":\"title is required\"}"
+    },
+    {
+     "name": "Missing book",
+     "kind": "value",
+     "expr": "createApi(academy.db()).then((s) => s.request(\"GET\", \"/books/9\")).then((r) => r.status)",
+     "expect": 404
+    }
+   ],
+   "solution": "async function createApi(db) {\n  await db.exec(\"CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)\");\n  const send = (res, s, d) => { res.statusCode = s; res.setHeader(\"Content-Type\", \"application/json\"); res.end(JSON.stringify(d)); };\n  return academy.createServer(async (req, res) => {\n    if (req.method === \"POST\" && req.url === \"/books\") {\n      const { title } = await req.json();\n      if (typeof title !== \"string\" || !title.trim()) return send(res, 400, { error: \"title is required\" });\n      const r = await db.run(\"INSERT INTO books (title) VALUES (?)\", [title.trim()]);\n      return send(res, 201, { id: r.lastID, title: title.trim() });\n    }\n    const m = req.url.match(/^\\/books\\/(\\d+)$/);\n    if (m && req.method === \"GET\") {\n      const row = await db.get(\"SELECT id, title FROM books WHERE id = ?\", [Number(m[1])]);\n      return row ? send(res, 200, row) : send(res, 404, { error: \"Not found\" });\n    }\n    send(res, 404, { error: \"Not found\" });\n  });\n}\n\nconst api = await createApi(academy.db());\nconst a = await api.request(\"POST\", \"/books\", { body: { title: \"Dune\" } });\nconst b = await api.request(\"GET\", \"/books/1\");\nconsole.log(a.status, b.status, b.body);\n"
+  }
+ },
+ {
+  "id": "assessment-module-24",
+  "slug": "module-24-mastery",
+  "kind": "mastery",
+  "module": "M24",
+  "title": "Module 24 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 116 to 120: unit testing, integration testing, test-driven development, mocking and fixtures, and regression testing with CI.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m24-01",
+    "band": "m",
+    "skill": "Unit testing",
+    "question": "Which assertion compares two arrays by content?",
+    "options": [
+     "equal",
+     "deepEqual",
+     "ok",
+     "match"
+    ],
+    "answer": 1,
+    "explanations": [
+     "References.",
+     "Correct.",
+     "Truthiness.",
+     "Regex."
+    ]
+   },
+   {
+    "id": "m24-02",
+    "band": "m",
+    "skill": "Unit testing",
+    "question": "Tests pass alone but fail together. Likely cause?",
+    "options": [
+     "Slow machine",
+     "Shared state between tests",
+     "Wrong runner",
+     "Too many assertions"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m24-03",
+    "band": "m",
+    "skill": "Integration testing",
+    "question": "What does an integration test check?",
+    "options": [
+     "One function",
+     "Several parts working together",
+     "Code style",
+     "Only the UI"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Unit.",
+     "Correct.",
+     "Lint.",
+     "End-to-end."
+    ]
+   },
+   {
+    "id": "m24-04",
+    "band": "m",
+    "skill": "Integration testing",
+    "question": "An async test uses .then without return or await. What happens?",
+    "options": [
+     "Failures may be missed",
+     "It always fails",
+     "It runs twice",
+     "It is skipped"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "Usually passes.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m24-05",
+    "band": "m",
+    "skill": "TDD",
+    "question": "What is the TDD order?",
+    "options": [
+     "Green, red, refactor",
+     "Red, green, refactor",
+     "Refactor, red, green",
+     "Code, test"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "That is test-after."
+    ]
+   },
+   {
+    "id": "m24-06",
+    "band": "m",
+    "skill": "Mocking",
+    "question": "What does a mock add over a stub?",
+    "options": [
+     "Speed",
+     "It records its calls",
+     "Real network access",
+     "Types"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m24-07",
+    "band": "m",
+    "skill": "Mocking",
+    "question": "How do you make a function that uses the current date testable?",
+    "options": [
+     "Change the system clock",
+     "Inject a now() function",
+     "Run tests at night",
+     "Use UTC"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Fragile.",
+     "Correct.",
+     "No.",
+     "Does not fix it."
+    ]
+   },
+   {
+    "id": "m24-08",
+    "band": "m",
+    "skill": "CI",
+    "question": "What does CI do on every pull request?",
+    "options": [
+     "Deploys to users",
+     "Runs install, lint, tests and build automatically",
+     "Merges it",
+     "Reviews it"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is CD.",
+     "Correct.",
+     "No.",
+     "Humans review."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Test a discount function with a mock clock",
+   "instructions": [
+    "`discount(total, now)` gives 10% off on weekends (UTC Saturday or Sunday) for totals of 50 or more, otherwise 0. It is provided.",
+    "Write a test suite with `academy.tests()` containing exactly these three passing tests: `\"weekend big order\"` (Saturday 2026-12-12, total 80 → 8), `\"weekday\"` (Wednesday 2026-12-09, total 80 → 0) and `\"small order\"` (Saturday, total 20 → 0). Pass `() => new Date(\"...T12:00:00Z\")` as now, then call `t.run()`.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "const { assert } = academy;\nconst discount = (total, now) => { const d = now().getUTCDay(); return (d === 0 || d === 6) && total >= 50 ? total * 0.1 : 0; };\nconst t = academy.tests();\n// write the three tests here\n\nawait t.run();\n",
+   "tests": [
+    {
+     "name": "Three passing tests",
+     "kind": "output",
+     "expect": [
+      "✓ weekend big order",
+      "✓ weekday",
+      "✓ small order",
+      "3 passed, 0 failed"
+     ]
+    },
+    {
+     "name": "Uses an injected clock",
+     "kind": "check",
+     "code": "return /new Date\\(\"2026-12-1?\\d/.test(__jspa.source);"
+    }
+   ],
+   "solution": "const { assert } = academy;\nconst discount = (total, now) => { const d = now().getUTCDay(); return (d === 0 || d === 6) && total >= 50 ? total * 0.1 : 0; };\nconst t = academy.tests();\nconst saturday = () => new Date(\"2026-12-12T12:00:00Z\");\nconst wednesday = () => new Date(\"2026-12-09T12:00:00Z\");\nt.test(\"weekend big order\", () => assert.equal(discount(80, saturday), 8));\nt.test(\"weekday\", () => assert.equal(discount(80, wednesday), 0));\nt.test(\"small order\", () => assert.equal(discount(20, saturday), 0));\n\nawait t.run();\n"
+  }
+ },
+ {
+  "id": "assessment-module-25",
+  "slug": "module-25-mastery",
+  "kind": "mastery",
+  "module": "M25",
+  "title": "Module 25 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 121 to 125: input validation and output encoding, XSS and safe DOM updates, secrets and dependency security, measuring performance, and optimisation and memory.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m25-01",
+    "band": "m",
+    "skill": "Input validation",
+    "question": "Why validate on the server when the form validates too?",
+    "options": [
+     "Speed",
+     "Requests can bypass the form",
+     "Browsers forget",
+     "It is not needed"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "It is."
+    ]
+   },
+   {
+    "id": "m25-02",
+    "band": "m",
+    "skill": "Output encoding",
+    "question": "Which function encodes a value for a URL query string?",
+    "options": [
+     "escapeHtml",
+     "encodeURIComponent",
+     "JSON.stringify",
+     "btoa"
+    ],
+    "answer": 1,
+    "explanations": [
+     "HTML only.",
+     "Correct.",
+     "JSON.",
+     "Base64."
+    ]
+   },
+   {
+    "id": "m25-03",
+    "band": "m",
+    "skill": "XSS",
+    "question": "Which DOM API is safe for untrusted text?",
+    "options": [
+     "innerHTML",
+     "textContent",
+     "insertAdjacentHTML",
+     "document.write"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Parses HTML.",
+     "Correct.",
+     "Parses HTML.",
+     "Parses HTML."
+    ]
+   },
+   {
+    "id": "m25-04",
+    "band": "m",
+    "skill": "XSS",
+    "question": "Why is a.href = userUrl risky?",
+    "options": [
+     "Slow",
+     "It may be a javascript: URL",
+     "href is read-only",
+     "It is not"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "It is."
+    ]
+   },
+   {
+    "id": "m25-05",
+    "band": "m",
+    "skill": "Secrets",
+    "question": "A key was committed then deleted in the next commit. What now?",
+    "options": [
+     "Nothing",
+     "Revoke and replace the key",
+     "Make the repo private",
+     "Rename the file"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It is in history.",
+     "Correct.",
+     "Too late.",
+     "No."
+    ]
+   },
+   {
+    "id": "m25-06",
+    "band": "m",
+    "skill": "Measurement",
+    "question": "One slow run among many. Which statistic shows the typical time?",
+    "options": [
+     "Mean",
+     "Median",
+     "Max",
+     "Sum"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Skewed.",
+     "Correct.",
+     "Outlier.",
+     "No."
+    ]
+   },
+   {
+    "id": "m25-07",
+    "band": "m",
+    "skill": "Optimisation",
+    "question": "Repeated lookups by id in a large array. Best fix?",
+    "options": [
+     "A faster loop",
+     "Build a Map once",
+     "Sort the array each time",
+     "Use reduce"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Still O(n).",
+     "Correct.",
+     "Worse.",
+     "Still O(n)."
+    ]
+   },
+   {
+    "id": "m25-08",
+    "band": "m",
+    "skill": "Memory",
+    "question": "Memory grows each time a panel opens and closes. Likely cause?",
+    "options": [
+     "CSS",
+     "Listeners or timers never removed",
+     "Using const",
+     "Too many functions"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Unlikely.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Safe comments and a fast lookup",
+   "instructions": [
+    "Write `renderComments(list, comments)` that appends one `<li>` per comment to the `list` element, with the text `<author>: <text>` set safely (no HTML parsing).",
+    "Write `authorCounts(comments)` that returns a Map from author to number of comments, in one pass.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "const comments = [{ author: \"Ada\", text: \"<b>Great</b>\" }, { author: \"Eve\", text: \"<img src=x onerror=alert(1)>\" }, { author: \"Ada\", text: \"Thanks\" }];\nconst list = document.querySelector(\"#comments\");\n// write renderComments and authorCounts here\n\nrenderComments(list, comments);\nconsole.log(list.children.length, list.querySelectorAll(\"img, b\").length, [...authorCounts(comments)].join(\" | \"));\n",
+   "tests": [
+    {
+     "name": "Renders safely and counts",
+     "kind": "output",
+     "expect": [
+      "3 0 Ada,2 | Eve,1"
+     ]
+    },
+    {
+     "name": "No HTML sinks",
+     "kind": "check",
+     "code": "return !/innerHTML|insertAdjacentHTML|outerHTML/.test(__jspa.source);"
+    },
+    {
+     "name": "Text is kept",
+     "kind": "value",
+     "expr": "document.querySelector(\"#comments li\").textContent",
+     "expect": "Ada: <b>Great</b>"
+    }
+   ],
+   "solution": "const comments = [{ author: \"Ada\", text: \"<b>Great</b>\" }, { author: \"Eve\", text: \"<img src=x onerror=alert(1)>\" }, { author: \"Ada\", text: \"Thanks\" }];\nconst list = document.querySelector(\"#comments\");\nfunction renderComments(list, comments) {\n  for (const c of comments) { const li = document.createElement(\"li\"); li.textContent = c.author + \": \" + c.text; list.append(li); }\n}\nfunction authorCounts(comments) {\n  const counts = new Map();\n  for (const c of comments) counts.set(c.author, (counts.get(c.author) || 0) + 1);\n  return counts;\n}\n\nrenderComments(list, comments);\nconsole.log(list.children.length, list.querySelectorAll(\"img, b\").length, [...authorCounts(comments)].join(\" | \"));\n",
+   "env": "dom",
+   "html": "<ul id=\"comments\"></ul>"
+  }
+ },
+ {
+  "id": "assessment-module-26",
+  "slug": "module-26-mastery",
+  "kind": "mastery",
+  "module": "M26",
+  "title": "Module 26 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 126 to 130: requirements, user stories and acceptance criteria, application architecture, data modeling, and planning and estimation.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m26-01",
+    "band": "m",
+    "skill": "Requirements",
+    "question": "Which requirement is testable?",
+    "options": [
+     "The app is fast",
+     "Search returns results within 1 second for 95% of queries",
+     "The UI is modern",
+     "Users like it"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Vague.",
+     "Correct.",
+     "Vague.",
+     "Not measurable as written."
+    ]
+   },
+   {
+    "id": "m26-02",
+    "band": "m",
+    "skill": "Requirements",
+    "question": "What does the W in MoSCoW mean?",
+    "options": [
+     "Wanted",
+     "Won't have this time",
+     "Weekly",
+     "Would"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "That is Could."
+    ]
+   },
+   {
+    "id": "m26-03",
+    "band": "m",
+    "skill": "User stories",
+    "question": "Which part of 'As a member, I want to cancel, so that my place goes to someone else' states the value?",
+    "options": [
+     "As a member",
+     "I want to cancel",
+     "so that my place goes to someone else",
+     "None"
+    ],
+    "answer": 2,
+    "explanations": [
+     "The role.",
+     "The want.",
+     "Correct.",
+     "There is one."
+    ]
+   },
+   {
+    "id": "m26-04",
+    "band": "m",
+    "skill": "Acceptance criteria",
+    "question": "Given/When/Then scenarios are useful because…",
+    "options": [
+     "They are short",
+     "They define done in a form that becomes tests",
+     "Managers like them",
+     "They replace code"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the reason.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m26-05",
+    "band": "m",
+    "skill": "Architecture",
+    "question": "Which dependency breaks a ui → application → domain → data layering?",
+    "options": [
+     "ui uses application",
+     "domain uses ui",
+     "application uses data",
+     "ui uses domain types"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Allowed.",
+     "Correct.",
+     "Allowed.",
+     "Usually allowed."
+    ]
+   },
+   {
+    "id": "m26-06",
+    "band": "m",
+    "skill": "Architecture",
+    "question": "Where must the rule 'two bookings per day' be enforced?",
+    "options": [
+     "Only in the page",
+     "On the server (service layer)",
+     "In CSS",
+     "In the README"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Bypassable.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m26-07",
+    "band": "m",
+    "skill": "Data modeling",
+    "question": "How should money be stored?",
+    "options": [
+     "As floating-point dollars",
+     "As integer cents (or a decimal type)",
+     "As strings with $",
+     "It does not matter"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Rounding errors.",
+     "Correct.",
+     "Hard to calculate.",
+     "It does."
+    ]
+   },
+   {
+    "id": "m26-08",
+    "band": "m",
+    "skill": "Planning",
+    "question": "Why give estimates as a range?",
+    "options": [
+     "To look careful",
+     "Work is uncertain; a range communicates risk",
+     "Ranges are required",
+     "To work less"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A requirements traceability check",
+   "instructions": [
+    "Write `trace(requirements, tests)` where requirements is an array of { id, priority } and tests is an array of { name, covers: [ids] }.",
+    "Return an array of lines: for each requirement in order, `\"<id> <priority>: <n> test(s)\"`; then `\"untested musts: <ids joined ', ' or 'none'>\"`.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write trace here\n\nconsole.log(trace([{ id: \"R1\", priority: \"must\" }, { id: \"R2\", priority: \"should\" }, { id: \"R3\", priority: \"must\" }], [{ name: \"books\", covers: [\"R1\"] }, { name: \"limits\", covers: [\"R1\", \"R2\"] }]).join(\"\\n\"));\n",
+   "tests": [
+    {
+     "name": "Traces requirements",
+     "kind": "output",
+     "expect": [
+      "R1 must: 2 test(s)\nR2 should: 1 test(s)\nR3 must: 0 test(s)\nuntested musts: R3"
+     ]
+    },
+    {
+     "name": "All covered",
+     "kind": "value",
+     "expr": "trace([{ id: \"A\", priority: \"must\" }], [{ name: \"t\", covers: [\"A\"] }]).at(-1)",
+     "expect": "untested musts: none"
+    }
+   ],
+   "solution": "function trace(requirements, tests) {\n  const count = (id) => tests.filter((t) => t.covers.includes(id)).length;\n  const lines = requirements.map((r) => r.id + \" \" + r.priority + \": \" + count(r.id) + \" test(s)\");\n  const untested = requirements.filter((r) => r.priority === \"must\" && count(r.id) === 0).map((r) => r.id);\n  lines.push(\"untested musts: \" + (untested.join(\", \") || \"none\"));\n  return lines;\n}\n\nconsole.log(trace([{ id: \"R1\", priority: \"must\" }, { id: \"R2\", priority: \"should\" }, { id: \"R3\", priority: \"must\" }], [{ name: \"books\", covers: [\"R1\"] }, { name: \"limits\", covers: [\"R1\", \"R2\"] }]).join(\"\\n\"));\n"
+  }
+ },
+ {
+  "id": "assessment-module-27",
+  "slug": "module-27-mastery",
+  "kind": "mastery",
+  "module": "M27",
+  "title": "Module 27 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 131 to 135: observer and publish-subscribe, strategy and factory, repository and service layers, dependency injection, and error boundaries and failure recovery.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m27-01",
+    "band": "m",
+    "skill": "Observer",
+    "question": "Why should subscribe return an unsubscribe function?",
+    "options": [
+     "Style",
+     "So listeners can be removed and do not leak",
+     "It is faster",
+     "Required by JavaScript"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m27-02",
+    "band": "m",
+    "skill": "Publish-subscribe",
+    "question": "What does an event bus decouple?",
+    "options": [
+     "CSS from HTML",
+     "Publishers from subscribers",
+     "Tests from code",
+     "Client from server"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m27-03",
+    "band": "m",
+    "skill": "Strategy",
+    "question": "What do interchangeable strategies share?",
+    "options": [
+     "A name",
+     "An interface",
+     "A file",
+     "A class"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "Not necessarily."
+    ]
+   },
+   {
+    "id": "m27-04",
+    "band": "m",
+    "skill": "Factory",
+    "question": "createNotifier({ type: \"sms\" }) is an example of…",
+    "options": [
+     "Observer",
+     "A factory",
+     "A repository",
+     "Dependency injection"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "Related, but no."
+    ]
+   },
+   {
+    "id": "m27-05",
+    "band": "m",
+    "skill": "Repository",
+    "question": "What should a repository's findById return so callers cannot change stored data by accident?",
+    "options": [
+     "The stored object",
+     "A copy (or null)",
+     "A SQL string",
+     "A promise of undefined"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Leaks state.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m27-06",
+    "band": "m",
+    "skill": "Dependency injection",
+    "question": "Which makes a function easy to test with a fixed date?",
+    "options": [
+     "Calling new Date() inside",
+     "Receiving a clock function as a parameter",
+     "A global variable",
+     "Reading the system time twice"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Hidden dependency.",
+     "Correct.",
+     "Hidden.",
+     "No."
+    ]
+   },
+   {
+    "id": "m27-07",
+    "band": "m",
+    "skill": "Failure recovery",
+    "question": "Which error should be retried?",
+    "options": [
+     "400 Bad Request",
+     "503 Service Unavailable on a GET",
+     "401 Unauthorized",
+     "422 validation error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Will fail again.",
+     "Correct.",
+     "Needs credentials.",
+     "Will fail again."
+    ]
+   },
+   {
+    "id": "m27-08",
+    "band": "m",
+    "skill": "Error boundaries",
+    "question": "One widget throws while rendering a dashboard. What should happen?",
+    "options": [
+     "The whole page goes blank",
+     "That widget shows a fallback; the rest keep working",
+     "The browser reloads",
+     "The error is ignored silently"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Poor design.",
+     "Correct.",
+     "No.",
+     "Report it."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A service with injected dependencies",
+   "instructions": [
+    "Write `createCheckout({ prices, clock })` returning `{ total(items) }`.",
+    "items is an array of { sku, qty }; prices.get(sku) returns a price in cents or undefined. Unknown skus throw `Error(\"Unknown SKU <sku>\")`.",
+    "Between 17:00 and 18:59 (hour from clock().getHours()), apply a 10% happy-hour discount, rounded to whole cents. Return the total in cents.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write createCheckout here\n\nconst prices = new Map([[\"tea\", 250], [\"cake\", 400]]);\nconst at = (h) => () => new Date(2026, 0, 5, h, 0);\nconsole.log(createCheckout({ prices, clock: at(10) }).total([{ sku: \"tea\", qty: 2 }, { sku: \"cake\", qty: 1 }]));\nconsole.log(createCheckout({ prices, clock: at(17) }).total([{ sku: \"tea\", qty: 2 }, { sku: \"cake\", qty: 1 }]));\n",
+   "tests": [
+    {
+     "name": "Totals with injected clock",
+     "kind": "output",
+     "expect": [
+      "900",
+      "810"
+     ]
+    },
+    {
+     "name": "Unknown SKU",
+     "kind": "value",
+     "expr": "(() => { try { createCheckout({ prices: new Map(), clock: () => new Date() }).total([{ sku: \"x\", qty: 1 }]); } catch (e) { return e.message; } })()",
+     "expect": "Unknown SKU x"
+    },
+    {
+     "name": "19:00 is full price",
+     "kind": "value",
+     "expr": "createCheckout({ prices: new Map([[\"a\", 100]]), clock: () => new Date(2026, 0, 5, 19, 0) }).total([{ sku: \"a\", qty: 1 }])",
+     "expect": 100
+    }
+   ],
+   "solution": "function createCheckout({ prices, clock }) {\n  return {\n    total(items) {\n      let cents = 0;\n      for (const { sku, qty } of items) {\n        const price = prices.get(sku);\n        if (price === undefined) throw new Error(\"Unknown SKU \" + sku);\n        cents += price * qty;\n      }\n      const hour = clock().getHours();\n      return hour >= 17 && hour < 19 ? Math.round(cents * 0.9) : cents;\n    }\n  };\n}\n\nconst prices = new Map([[\"tea\", 250], [\"cake\", 400]]);\nconst at = (h) => () => new Date(2026, 0, 5, h, 0);\nconsole.log(createCheckout({ prices, clock: at(10) }).total([{ sku: \"tea\", qty: 2 }, { sku: \"cake\", qty: 1 }]));\nconsole.log(createCheckout({ prices, clock: at(17) }).total([{ sku: \"tea\", qty: 2 }, { sku: \"cake\", qty: 1 }]));\n"
+  }
+ },
+ {
+  "id": "assessment-module-28",
+  "slug": "module-28-mastery",
+  "kind": "mastery",
+  "module": "M28",
+  "title": "Module 28 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 136 to 140: working with an AI coding partner, precise prompts, verifying generated code, debugging and refactoring with AI, and integrating AI into applications.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m28-01",
+    "band": "m",
+    "skill": "AI workflow",
+    "question": "Which task suits an AI assistant best?",
+    "options": [
+     "Approving a security design",
+     "Drafting test cases you will review",
+     "Choosing your architecture alone",
+     "Merging pull requests"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Human decision.",
+     "Correct.",
+     "Human decision.",
+     "Human responsibility."
+    ]
+   },
+   {
+    "id": "m28-02",
+    "band": "m",
+    "skill": "AI workflow",
+    "question": "What should never be pasted into an unapproved AI tool?",
+    "options": [
+     "A public error message",
+     "Production API keys and customer data",
+     "A small snippet you wrote",
+     "A question about syntax"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Usually fine.",
+     "Correct.",
+     "Check policy, usually fine.",
+     "Fine."
+    ]
+   },
+   {
+    "id": "m28-03",
+    "band": "m",
+    "skill": "Prompts",
+    "question": "Which addition most improves a coding prompt?",
+    "options": [
+     "Capital letters",
+     "Input/output examples including edge cases",
+     "A longer title",
+     "Saying it is urgent"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m28-04",
+    "band": "m",
+    "skill": "Verification",
+    "question": "Where should tests for generated code come from?",
+    "options": [
+     "The code's current output",
+     "The requirement",
+     "The AI's explanation",
+     "Nowhere"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Agrees with bugs.",
+     "Correct.",
+     "Not by itself.",
+     "No."
+    ]
+   },
+   {
+    "id": "m28-05",
+    "band": "m",
+    "skill": "Verification",
+    "question": "Generated code calls array.last(). What is the likely problem?",
+    "options": [
+     "None",
+     "The method does not exist (hallucination)",
+     "It is slow",
+     "It needs await"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It throws.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m28-06",
+    "band": "m",
+    "skill": "Refactoring",
+    "question": "A refactor changed qty || 1 to a default parameter qty = 1. What changed?",
+    "options": [
+     "Nothing",
+     "0 and null are no longer replaced",
+     "It became async",
+     "It throws for 0"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Something did.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m28-07",
+    "band": "m",
+    "skill": "Integration",
+    "question": "Where must an AI API key live?",
+    "options": [
+     "In browser JavaScript",
+     "On your server, from configuration",
+     "In localStorage",
+     "In the HTML"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Public.",
+     "Correct.",
+     "Readable.",
+     "Public."
+    ]
+   },
+   {
+    "id": "m28-08",
+    "band": "m",
+    "skill": "Integration",
+    "question": "A model returns 'I think it is positive.' Your app expects one label. What should it do?",
+    "options": [
+     "Store it",
+     "Validate against allowed labels and fall back (e.g. needs-review)",
+     "Crash",
+     "Retry forever"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Bad data.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Validate a model's structured reply",
+   "instructions": [
+    "Write `parseTags(reply, allowed)` for a reply string expected to look like `\"Tags: a, b, c\"`.",
+    "Return `{ ok: true, tags }` with the tags lower-cased, trimmed, de-duplicated and limited to the `allowed` list (in reply order).",
+    "Return `{ ok: false, error: \"wrong format\" }` when the reply does not start with `Tags:`, and `{ ok: false, error: \"no allowed tags\" }` when none remain.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write parseTags here\n\nconst allowed = [\"yoga\", \"pilates\", \"spin\", \"beginner\"];\nconsole.log(parseTags(\"Tags: Yoga, beginner, yoga, outdoor\", allowed));\nconsole.log(parseTags(\"Sure! Here are some tags\", allowed));\nconsole.log(parseTags(\"Tags: running\", allowed));\n",
+   "tests": [
+    {
+     "name": "Parses and validates",
+     "kind": "output",
+     "expect": [
+      "{ok: true, tags: [\"yoga\", \"beginner\"]}",
+      "{ok: false, error: \"wrong format\"}",
+      "{ok: false, error: \"no allowed tags\"}"
+     ]
+    }
+   ],
+   "solution": "function parseTags(reply, allowed) {\n  if (typeof reply !== \"string\" || !reply.startsWith(\"Tags:\")) return { ok: false, error: \"wrong format\" };\n  const tags = [...new Set(reply.slice(5).split(\",\").map((t) => t.trim().toLowerCase()).filter((t) => allowed.includes(t)))];\n  return tags.length ? { ok: true, tags } : { ok: false, error: \"no allowed tags\" };\n}\n\nconst allowed = [\"yoga\", \"pilates\", \"spin\", \"beginner\"];\nconsole.log(parseTags(\"Tags: Yoga, beginner, yoga, outdoor\", allowed));\nconsole.log(parseTags(\"Sure! Here are some tags\", allowed));\nconsole.log(parseTags(\"Tags: running\", allowed));\n"
+  }
+ },
+ {
+  "id": "assessment-module-29",
+  "slug": "module-29-mastery",
+  "kind": "mastery",
+  "module": "M29",
+  "title": "Module 29 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 141 to 145: accessibility engineering, responsive interfaces, build tools and bundles, deployment and CI, and monitoring, maintenance and documentation.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m29-01",
+    "band": "m",
+    "skill": "Accessibility",
+    "question": "Why prefer <button> to <div onclick>?",
+    "options": [
+     "Styling",
+     "Focus, keyboard support and the button role come built in",
+     "Speed",
+     "SEO only"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-02",
+    "band": "m",
+    "skill": "Accessibility",
+    "question": "Minimum WCAG AA contrast for normal text?",
+    "options": [
+     "3:1",
+     "4.5:1",
+     "7:1",
+     "10:1"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Large text.",
+     "Correct.",
+     "AAA.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-03",
+    "band": "m",
+    "skill": "Responsive design",
+    "question": "What does a container query respond to?",
+    "options": [
+     "The viewport",
+     "The component's container size",
+     "The device",
+     "The user agent"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Media query.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-04",
+    "band": "m",
+    "skill": "Responsive design",
+    "question": "What does srcset let the browser do?",
+    "options": [
+     "Animate images",
+     "Choose an image file that fits the slot and pixel density",
+     "Lazy-load scripts",
+     "Add alt text"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-05",
+    "band": "m",
+    "skill": "Build tools",
+    "question": "Why add content hashes to file names?",
+    "options": [
+     "Security",
+     "Long caching with new names when content changes",
+     "Smaller files",
+     "SEO"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-06",
+    "band": "m",
+    "skill": "Deployment",
+    "question": "What does a feature flag separate?",
+    "options": [
+     "CSS from JS",
+     "Deploying code from releasing a feature",
+     "Tests from builds",
+     "Staging from production data"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m29-07",
+    "band": "m",
+    "skill": "Deployment",
+    "question": "Users flip between old and new checkout during a 20% rollout. Likely cause?",
+    "options": [
+     "Caching",
+     "Math.random() decides each time instead of a stable user bucket",
+     "Slow servers",
+     "Feature flags cannot do percentages"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "They can."
+    ]
+   },
+   {
+    "id": "m29-08",
+    "band": "m",
+    "skill": "Monitoring",
+    "question": "Why report p95 latency rather than the mean?",
+    "options": [
+     "It is smaller",
+     "It shows what slow requests are like",
+     "Tools only show p95",
+     "It is cheaper"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A release readiness check",
+   "instructions": [
+    "Write `ready(app)` where app is `{ contrastRatios: [numbers], bundleKB, p95ms, tests: { passed, failed }, envVars: { name: value } , requiredEnv: [names] }`.",
+    "Return an array of problems in this order: `\"contrast <r> below 4.5\"` for each ratio under 4.5 (r with 2 decimals); `\"bundle <kb> KB over 200 KB\"`; `\"p95 <ms> ms over 500 ms\"`; `\"<n> failing tests\"`; `\"missing env <name>\"` for each required variable that is missing or empty.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write ready here\n\nconsole.log(ready({ contrastRatios: [7.1, 3.2], bundleKB: 240, p95ms: 320, tests: { passed: 80, failed: 2 }, envVars: { API_URL: \"https://api.example.com\", DB_URL: \"\" }, requiredEnv: [\"API_URL\", \"DB_URL\", \"LOG_LEVEL\"] }));\n",
+   "tests": [
+    {
+     "name": "Lists problems",
+     "kind": "output",
+     "expect": [
+      "[\"contrast 3.20 below 4.5\", \"bundle 240 KB over 200 KB\", \"2 failing tests\", \"missing env DB_URL\", \"missing env LOG_LEVEL\"]"
+     ]
+    },
+    {
+     "name": "Ready app",
+     "kind": "value",
+     "expr": "ready({ contrastRatios: [5], bundleKB: 100, p95ms: 200, tests: { passed: 1, failed: 0 }, envVars: { A: \"x\" }, requiredEnv: [\"A\"] }).length",
+     "expect": 0
+    }
+   ],
+   "solution": "function ready(app) {\n  const problems = [];\n  for (const r of app.contrastRatios) if (r < 4.5) problems.push(\"contrast \" + r.toFixed(2) + \" below 4.5\");\n  if (app.bundleKB > 200) problems.push(\"bundle \" + app.bundleKB + \" KB over 200 KB\");\n  if (app.p95ms > 500) problems.push(\"p95 \" + app.p95ms + \" ms over 500 ms\");\n  if (app.tests.failed > 0) problems.push(app.tests.failed + \" failing tests\");\n  for (const name of app.requiredEnv) if (!app.envVars[name]) problems.push(\"missing env \" + name);\n  return problems;\n}\n\nconsole.log(ready({ contrastRatios: [7.1, 3.2], bundleKB: 240, p95ms: 320, tests: { passed: 80, failed: 2 }, envVars: { API_URL: \"https://api.example.com\", DB_URL: \"\" }, requiredEnv: [\"API_URL\", \"DB_URL\", \"LOG_LEVEL\"] }));\n"
+  }
+ },
+ {
+  "id": "assessment-module-30",
+  "slug": "module-30-mastery",
+  "kind": "mastery",
+  "module": "M30",
+  "title": "Module 30 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 146 to 150: selecting, building, testing, documenting, publishing and presenting a portfolio application.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m30-01",
+    "band": "m",
+    "skill": "Project selection",
+    "question": "What makes a strong portfolio project?",
+    "options": [
+     "A tutorial clone",
+     "A complete app solving a real problem, showing several skills",
+     "The most features",
+     "The newest framework"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Shows little.",
+     "Correct.",
+     "Not if unfinished.",
+     "Not by itself."
+    ]
+   },
+   {
+    "id": "m30-02",
+    "band": "m",
+    "skill": "Project selection",
+    "question": "What is an MVP?",
+    "options": [
+     "Most valuable player",
+     "The smallest version that solves the core problem end to end",
+     "A mock-up",
+     "Version 2"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-03",
+    "band": "m",
+    "skill": "Building",
+    "question": "What is a vertical slice?",
+    "options": [
+     "One layer for all features",
+     "One feature through every layer, working end to end",
+     "A CSS grid",
+     "A test level"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Horizontal.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-04",
+    "band": "m",
+    "skill": "Building",
+    "question": "Which three states should an async action show?",
+    "options": [
+     "Start, middle, end",
+     "Loading, success, error",
+     "On, off, unknown",
+     "New, old, stale"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-05",
+    "band": "m",
+    "skill": "Testing",
+    "question": "What does 100% line coverage prove?",
+    "options": [
+     "No bugs",
+     "Every line ran; not that results were checked",
+     "Fast code",
+     "Accessibility"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-06",
+    "band": "m",
+    "skill": "Publishing",
+    "question": "Publishing with no licence means…",
+    "options": [
+     "Public domain",
+     "All rights reserved",
+     "MIT",
+     "GPL"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-07",
+    "band": "m",
+    "skill": "Publishing",
+    "question": "Scripts load locally but 404 on GitHub Pages under /app/. Likely?",
+    "options": [
+     "Slow host",
+     "Absolute /paths that ignore the base path",
+     "Missing README",
+     "Too many files"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m30-08",
+    "band": "m",
+    "skill": "Presenting",
+    "question": "What should a five-minute demo be built around?",
+    "options": [
+     "Every screen",
+     "A user's journey solving their problem",
+     "The code",
+     "The database"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Too much.",
+     "Correct.",
+     "Not first.",
+     "Not first."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A roadmap planner",
+   "instructions": [
+    "Write `roadmap(ideas, weeks)` where ideas are `{ name, reach, impact, confidence, effort }`.",
+    "Throw `Error(\"<name>: effort must be greater than 0\")` for any idea with effort <= 0.",
+    "Rank by RICE = reach × impact × confidence ÷ effort (highest first) and take ideas while their total effort fits in `weeks`, skipping ones that do not fit.",
+    "Return lines `\"<score rounded> <name>\"` for planned ideas, then `\"later: <names joined ', ' or 'none'>\"`.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write roadmap here\n\nconsole.log(roadmap([\n  { name: \"Waiting list\", reach: 300, impact: 2, confidence: 0.8, effort: 3 },\n  { name: \"Payments\", reach: 500, impact: 3, confidence: 0.5, effort: 8 },\n  { name: \"Dark mode\", reach: 400, impact: 0.5, confidence: 1, effort: 1 }\n], 5).join(\"\\n\"));\n",
+   "tests": [
+    {
+     "name": "Plans the roadmap",
+     "kind": "output",
+     "expect": [
+      "200 Dark mode\n160 Waiting list\nlater: Payments"
+     ]
+    },
+    {
+     "name": "Zero effort",
+     "kind": "value",
+     "expr": "(() => { try { roadmap([{ name: \"Typo\", reach: 1, impact: 1, confidence: 1, effort: 0 }], 1); } catch (e) { return e.message; } })()",
+     "expect": "Typo: effort must be greater than 0"
+    }
+   ],
+   "solution": "function roadmap(ideas, weeks) {\n  for (const i of ideas) if (!(i.effort > 0)) throw new Error(i.name + \": effort must be greater than 0\");\n  const rice = (i) => (i.reach * i.impact * i.confidence) / i.effort;\n  const lines = [], later = [];\n  let used = 0;\n  for (const i of [...ideas].sort((a, b) => rice(b) - rice(a))) {\n    if (used + i.effort <= weeks) { used += i.effort; lines.push(Math.round(rice(i)) + \" \" + i.name); }\n    else later.push(i.name);\n  }\n  lines.push(\"later: \" + (later.join(\", \") || \"none\"));\n  return lines;\n}\n\nconsole.log(roadmap([\n  { name: \"Waiting list\", reach: 300, impact: 2, confidence: 0.8, effort: 3 },\n  { name: \"Payments\", reach: 500, impact: 3, confidence: 0.5, effort: 8 },\n  { name: \"Dark mode\", reach: 400, impact: 0.5, confidence: 1, effort: 1 }\n], 5).join(\"\\n\"));\n"
+  }
  }
 ]

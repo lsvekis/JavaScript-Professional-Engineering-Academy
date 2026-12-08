@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "\"false\" is truthy",
+  "objective": "Read a boolean environment variable correctly.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "Site is open",
+      "Site is in maintenance mode",
+      "Nothing",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "\"false\" is a non-empty string, which is truthy."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Treat only the string `\"true\"` as on.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "MAINTENANCE=false",
+  "expectedOutput": "Site is open",
+  "hints": [
+    "What type is every env value?",
+    "Compare with the string \"true\".",
+    "if (process.env.MAINTENANCE === \"true\")"
+  ],
+  "id": "exercise-109-a",
+  "dir": "exercises/exercise-109-a-string-false"
+}

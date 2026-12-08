@@ -1,0 +1,29 @@
+{
+  "id": "debug-051",
+  "slug": "first-item-blank",
+  "lesson": "lesson-051",
+  "level": 3,
+  "category": "Text nodes",
+  "title": "The first item shows a blank label",
+  "env": "dom",
+  "html": "<ul id=\"list\">\n  <li>Milk</li>\n  <li>Bread</li>\n</ul>\n",
+  "problem": "The shopping widget should say \"First: Milk\", but it shows \"First: \" with nothing after it.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log `list.childNodes` and look at the first node.",
+    "Compare childNodes with children."
+  ],
+  "expected": "First: Milk",
+  "actual": "First: ",
+  "hints": [
+    "What kind of node is childNodes[0]?",
+    "The line break and spaces before the first li form a text node.",
+    "Use children[0] or firstElementChild, which skip text nodes."
+  ],
+  "rootCause": "childNodes includes the whitespace text node before the first li, so the code read a blank text node instead of the element.",
+  "prevention": [
+    "Use children, firstElementChild and the other *Element* properties for elements.",
+    "Log nodeType when a node is not what you expect.",
+    "Prefer querySelector for specific elements."
+  ]
+}

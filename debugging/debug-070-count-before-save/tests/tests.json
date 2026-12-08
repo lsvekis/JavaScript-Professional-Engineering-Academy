@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-070",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Tasks: 1",
+      "kind": "output",
+      "expect": [
+        "Tasks: 1"
+      ]
+    }
+  ]
+}

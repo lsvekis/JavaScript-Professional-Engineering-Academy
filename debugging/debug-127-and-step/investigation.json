@@ -1,0 +1,28 @@
+{
+  "id": "debug-127",
+  "slug": "and-step",
+  "lesson": "lesson-127",
+  "level": 6,
+  "category": "Planning",
+  "title": "And steps are treated as Given",
+  "env": "worker",
+  "problem": "A scenario's And line after Then should be another outcome check, but the parser labels it as Given.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Look at the kind assigned to the And line.",
+    "Follow how the parser handles And."
+  ],
+  "expected": "Given: a full class\nWhen: I join\nThen: I am number 1\nThen: I get an email",
+  "actual": "… Given: I get an email",
+  "hints": [
+    "What should And inherit?",
+    "And continues the previous step's kind.",
+    "Remember the last kind in a variable."
+  ],
+  "rootCause": "And was always mapped to Given instead of continuing the kind of the step before it.",
+  "prevention": [
+    "Test parsers with And after each kind of step.",
+    "Keep a variable for the current step kind.",
+    "Prefer an established library (Cucumber) for real projects."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Shipping strategies",
+  "objective": "Replace an if/else chain with a strategy map.",
+  "instructions": [
+    "Create `const strategies = { ... }` and use it in `shippingCost`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "6 kg",
+  "expectedOutput": "standard 7\nexpress 18\npickup 0",
+  "hints": [
+    "Move each branch into a property.",
+    "Look up strategies[method].",
+    "Throw for unknown methods."
+  ],
+  "id": "exercise-132-b",
+  "dir": "exercises/exercise-132-b-shipping-strategies"
+}

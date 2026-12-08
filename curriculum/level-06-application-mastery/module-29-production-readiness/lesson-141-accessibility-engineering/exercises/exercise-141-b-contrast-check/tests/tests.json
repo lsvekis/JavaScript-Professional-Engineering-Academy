@@ -1,0 +1,28 @@
+{
+  "exercise": "exercise-141-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Grades the palette",
+      "kind": "output",
+      "expect": [
+        "#595959 #ffffff normal AAA",
+        "#767676 #ffffff normal AA",
+        "#949494 #ffffff large AA",
+        "#ffffff #2da44e normal fail"
+      ]
+    },
+    {
+      "name": "Black on white",
+      "kind": "value",
+      "expr": "Math.round(ratio(\"#000000\", \"#ffffff\"))",
+      "expect": 21
+    },
+    {
+      "name": "Order does not matter",
+      "kind": "value",
+      "expr": "ratio(\"#ffffff\", \"#000000\") === ratio(\"#000000\", \"#ffffff\")",
+      "expect": true
+    }
+  ]
+}

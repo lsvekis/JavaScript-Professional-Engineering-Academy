@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The right status code",
+  "objective": "Answer a missing product with 404 instead of 200.",
+  "prediction": {
+    "question": "What status does /products/9 get?",
+    "options": [
+      "404",
+      "200",
+      "500",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "statusCode defaults to 200 and nothing changes it."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Set `res.statusCode = 404` when the product does not exist.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "/products/1 and /products/9",
+  "expectedOutput": "200 {\"id\":1,\"name\":\"Desk lamp\"}\n404 {\"error\":\"Product not found\"}",
+  "hints": [
+    "What does a client use to decide whether a request worked?",
+    "The body says error but the status says success.",
+    "if (!name) res.statusCode = 404;"
+  ],
+  "id": "exercise-111-a",
+  "dir": "exercises/exercise-111-a-status-404"
+}

@@ -1,0 +1,339 @@
+{
+  "number": 131,
+  "openingQuestion": "When a booking is made, the schedule, the email sender and the statistics all need to know. How can one part of an application announce something without knowing who is listening?",
+  "objective": "Use the observer and publish-subscribe patterns: subscribe and unsubscribe listeners, publish events with data, keep publishers and subscribers decoupled, and avoid leaks and ordering surprises.",
+  "prerequisites": [
+    "lesson-130",
+    "lesson-091"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "engineering-patterns",
+    "observer"
+  ],
+  "starter": {
+    "code": "const listeners = [];\nconst onBooked = (fn) => listeners.push(fn);\nconst book = (member) => { console.log(\"booked\", member); listeners.forEach((fn) => fn(member)); };\nonBooked((m) => console.log(\"email sent to\", m));\nonBooked((m) => console.log(\"stats updated for\", m));\nbook(\"Ada\");\n",
+    "note": "Patterns are named, reusable answers to problems that keep coming back. Each one here runs as plain JavaScript, so you can see exactly what it does before you use it in a larger application."
+  },
+  "beginner": [
+    "In the **observer** pattern a *subject* keeps a list of *observers* (functions) and calls each one when something happens.",
+    "The subject does not need to know what the observers do. Adding a new reaction means adding a listener, not editing the subject.",
+    "**Publish-subscribe** adds a middle object, an *event bus*: publishers send named events to the bus and subscribers ask the bus for events by name.",
+    "You already use this pattern: `addEventListener` subscribes to DOM events and `dispatchEvent` publishes them."
+  ],
+  "professional": [
+    "Always return an **unsubscribe** function (or support `off`). Forgotten listeners keep objects alive and run on stale data: a classic memory leak.",
+    "Copy the listener list before notifying, so a listener that unsubscribes (or subscribes) during an event does not skip or double-call others.",
+    "Isolate failures: one listener that throws should not stop the rest. Catch, report and continue.",
+    "Use events for *notifications* (something happened), not for requests that need an answer. Too many anonymous events make the flow hard to follow, so name events clearly and document their payloads."
+  ],
+  "definitions": [
+    {
+      "term": "Observer pattern",
+      "definition": "A subject notifies a list of registered observer functions when its state changes."
+    },
+    {
+      "term": "Publish-subscribe",
+      "definition": "Publishers send named messages to a bus; subscribers receive messages by name without knowing the publisher."
+    },
+    {
+      "term": "Event bus",
+      "definition": "An object that routes named events from publishers to subscribers."
+    },
+    {
+      "term": "Unsubscribe",
+      "definition": "Removing a listener so it is no longer called."
+    },
+    {
+      "term": "Payload",
+      "definition": "The data sent with an event."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "See how an event bus lets components react to each other without direct dependencies."
+  },
+  "prediction": {
+    "code": "const fns = new Set();\nconst on = (f) => (fns.add(f), () => fns.delete(f));\nconst offA = on(() => console.log(\"A\"));\non(() => console.log(\"B\"));\noffA();\nfns.forEach((f) => f());\n",
+    "question": "What is printed?",
+    "options": [
+      "A then B",
+      "B",
+      "A",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "A unsubscribed before the notification, so only B runs."
+  },
+  "debugging": "debug-131",
+  "scenario": {
+    "title": "Decoupling a booking system",
+    "text": "A studio's booking function had grown to 200 lines: it saved the booking, sent the email, updated the dashboard and wrote statistics. The team made it publish a booking:created event instead. Email, dashboard and statistics each became a 20-line subscriber, and adding SMS reminders later meant adding one subscriber without touching the booking code.",
+    "code": "const subscribers = [\"email\", \"dashboard\", \"stats\", \"sms\"];\nconsole.log(\"booking:created has \" + subscribers.length + \" subscribers\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-131-1",
+      "typeLabel": "Concept",
+      "question": "What does the subject know about its observers in the observer pattern?",
+      "options": [
+        "Their full implementation",
+        "Only that they are functions to call",
+        "Their names and types",
+        "Nothing; it cannot call them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No: that is coupling.",
+        "Correct.",
+        "Not needed.",
+        "It calls them."
+      ]
+    },
+    {
+      "id": "q-131-2",
+      "typeLabel": "Concept",
+      "question": "What does an event bus add compared with a plain observer list?",
+      "options": [
+        "Faster code",
+        "A middle object routing named events, so publishers and subscribers do not reference each other",
+        "Type checking",
+        "Persistence"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not by itself.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-131-3",
+      "typeLabel": "Identify the bug",
+      "question": "A panel is closed and reopened five times; each update now logs six times. Why?",
+      "options": [
+        "The bus is slow",
+        "The panel never unsubscribes when it closes",
+        "Events are queued",
+        "The payload is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: listeners accumulate.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-131-4",
+      "typeLabel": "Concept",
+      "question": "Why copy the listener list before notifying?",
+      "options": [
+        "To save memory",
+        "So listeners that subscribe or unsubscribe during the event do not change who is called this time",
+        "It is required by Set",
+        "To sort them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-131-5",
+      "typeLabel": "Predict output",
+      "question": "removeEventListener(\"x\", () => f()) after addEventListener(\"x\", () => f()). Is the listener removed?",
+      "options": [
+        "Yes",
+        "No: they are two different functions",
+        "Only once",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-131-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Request the current price from another module: event or direct function call?",
+      "options": [
+        "Event, always",
+        "Direct call: events are for notifications, not questions that need an answer",
+        "Neither",
+        "Global variable"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Events make answers awkward.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Observers subscribe to a subject; the subject calls them on change.",
+    "Publish-subscribe routes named events through a bus.",
+    "Always support unsubscribing to avoid leaks.",
+    "Isolate listener errors and use events for notifications."
+  ],
+  "relatedProject": "project-52",
+  "next": "lesson-132",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "observer and publish-subscribe patterns",
+      "prompt": "Context: I am learning observer and publish-subscribe patterns in JavaScript.\nTask: Explain observer and pub-sub using a newspaper subscription as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "observer and publish-subscribe patterns drill",
+      "prompt": "Context: I have practised observer and publish-subscribe patterns.\nTask: Give me four event-bus snippets and ask which leak listeners or break when one throws.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "observer and publish-subscribe patterns bug",
+      "prompt": "Context: My handlers run several times after I reopen a panel.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "observer and publish-subscribe patterns practice",
+      "prompt": "Context: I finished the observer and publish-subscribe patterns exercises.\nTask: Give me three features to build with an event bus.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "observer and publish-subscribe patterns review",
+      "prompt": "Context: Here is my code that uses observer and publish-subscribe patterns.\nTask: Review my event bus for leaks, error isolation and unclear event names.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-131",
+  "title": "Observer and publish-subscribe patterns",
+  "slug": "lesson-131-observer-and-publish-subscribe-patterns",
+  "module": "M27",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A subject with observers",
+      "explanation": "A small store that notifies observers every time its value changes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "seats 12 -> 11",
+        "seats 11 -> 10",
+        "final 9"
+      ],
+      "mistakes": [
+        "Not returning an unsubscribe function, so listeners can never be removed."
+      ],
+      "challenge": "Add a second observer that warns when seats drop below 10.",
+      "concepts": [
+        "observer",
+        "unsubscribe"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "class booking",
+      "id": "ex-131-01",
+      "files": {
+        "js": "examples/ex-131-01-subject.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An event bus",
+      "explanation": "Publishers and subscribers only share event names.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "email: Ada booked Yoga",
+        "stats: +1 Yoga",
+        "listeners: 2",
+        "waitlist: offer Pilates",
+        "listeners: 1",
+        "listeners: 0"
+      ],
+      "mistakes": [
+        "Mistyping an event name: nothing fails, nothing happens."
+      ],
+      "challenge": "Add a once(name, fn) method that unsubscribes after the first call.",
+      "concepts": [
+        "publish-subscribe",
+        "event bus"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "class booking",
+      "id": "ex-131-02",
+      "files": {
+        "js": "examples/ex-131-02-bus.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Isolating a failing listener",
+      "explanation": "One broken listener must not stop the others.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "schedule updated",
+        "stats updated",
+        "errors: [\"email server down\"]"
+      ],
+      "mistakes": [
+        "Letting one exception skip every listener after it."
+      ],
+      "challenge": "Report each error with the index of the listener that failed.",
+      "concepts": [
+        "error isolation",
+        "observer"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "notifications",
+      "id": "ex-131-03",
+      "files": {
+        "js": "examples/ex-131-03-isolate.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Using the built-in EventTarget",
+      "explanation": "JavaScript already has an event bus: EventTarget with CustomEvent.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "booked: Ada Yoga",
+        "done"
+      ],
+      "mistakes": [
+        "Passing a new arrow function to removeEventListener, which removes nothing."
+      ],
+      "challenge": "Add a { once: true } listener and book twice.",
+      "concepts": [
+        "EventTarget",
+        "CustomEvent"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "booking service",
+      "id": "ex-131-04",
+      "files": {
+        "js": "examples/ex-131-04-event-target.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-131-a",
+    "exercise-131-b",
+    "exercise-131-c"
+  ]
+}

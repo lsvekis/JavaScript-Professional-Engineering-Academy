@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-143-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Dependencies first",
+      "kind": "output",
+      "expect": [
+        "[\"utils.js\", \"router.js\", \"api.js\", \"store.js\", \"main.js\"]",
+        "Missing module b.js"
+      ]
+    },
+    {
+      "name": "Handles cycles",
+      "kind": "value",
+      "expr": "bundleOrder({ \"a\": [\"b\"], \"b\": [\"a\"] }, \"a\").join()",
+      "expect": "b,a"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "number": 148,
+  "openingQuestion": "Your application works on your machine. How do you prove to yourself, and to a reviewer, that it is correct, robust and maintainable?",
+  "objective": "Test and review a finished implementation: balance unit, integration and end-to-end tests, measure coverage meaningfully, review your own code with a checklist, run accessibility and performance checks, and track and fix the findings.",
+  "prerequisites": [
+    "lesson-147",
+    "lesson-116",
+    "lesson-120"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "portfolio",
+    "quality-review"
+  ],
+  "starter": {
+    "code": "const suite = { unit: 48, integration: 12, e2e: 3 };\nconst total = Object.values(suite).reduce((s, n) => s + n, 0);\nfor (const [kind, n] of Object.entries(suite)) console.log(kind.padEnd(12), \"█\".repeat(Math.round(n / total * 30)), n);\n",
+    "note": "This module is the capstone: you choose, build, test, document and present one complete application. The code here gives you working tools for each step (scoring ideas, wiring layers, checking quality, generating docs, planning a demo) that you can reuse on your own project."
+  },
+  "beginner": [
+    "Test at different levels: many fast **unit** tests for rules, some **integration** tests for layers working together, a few **end-to-end** tests for the main user journeys.",
+    "**Coverage** shows which lines ran during tests. Low coverage shows gaps; high coverage does not prove the tests check the right things.",
+    "**Review** your own code as if someone else wrote it: read the diff, run it, try to break it.",
+    "Write down what you find, fix the important things, and note what you decided not to fix and why."
+  ],
+  "professional": [
+    "Test the **unhappy paths**: invalid input, network failures, empty states, double clicks, slow responses.",
+    "Use a **review checklist**: naming, duplication, error handling, security (input, output encoding, secrets), accessibility, performance, documentation.",
+    "Run automated audits (accessibility, Lighthouse-style performance, dependency vulnerabilities) and include the results in your README.",
+    "Ask someone else to review or use the app: fresh eyes find the assumptions you no longer see."
+  ],
+  "definitions": [
+    {
+      "term": "Test pyramid",
+      "definition": "A balance of many unit tests, fewer integration tests and few end-to-end tests."
+    },
+    {
+      "term": "End-to-end test",
+      "definition": "A test that drives the whole application the way a user would."
+    },
+    {
+      "term": "Code coverage",
+      "definition": "The share of code executed by a test run."
+    },
+    {
+      "term": "Self-review",
+      "definition": "Reviewing your own changes critically before asking others."
+    },
+    {
+      "term": "Finding",
+      "definition": "A recorded issue from a review or audit, with a severity and an owner."
+    }
+  ],
+  "visual": {
+    "object": "object-092",
+    "title": "Test coverage explorer",
+    "caption": "See which lines and branches your tests reach, and which important paths they miss."
+  },
+  "prediction": {
+    "code": "const tests = [() => {}, () => { throw new Error(\"x\"); }, () => {}];\nlet passed = 0;\nfor (const t of tests) { try { t(); passed++; } catch {} }\nconsole.log(passed + \"/\" + tests.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "3/3",
+      "2/3",
+      "1/3",
+      "0/3"
+    ],
+    "answer": 1,
+    "explanation": "Two tests return normally; one throws."
+  },
+  "debugging": "debug-148",
+  "scenario": {
+    "title": "A review that changed the README",
+    "text": "Before publishing, a learner ran a self-review, an accessibility audit and asked a friend to use the app. The friend found that a double click booked twice; the audit found two unlabeled inputs; the self-review found a token in a config file. All three were fixed, a regression test was added for the double booking, and the README gained a Quality section listing the checks.",
+    "code": "const findings = { doubleBooking: \"fixed\", unlabeledInputs: \"fixed\", tokenInConfig: \"fixed\" };\nconsole.log(Object.keys(findings).length + \" findings fixed before publishing\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-148-1",
+      "typeLabel": "Concept",
+      "question": "What does the test pyramid recommend?",
+      "options": [
+        "Mostly end-to-end tests",
+        "Many unit tests, fewer integration tests, few end-to-end tests",
+        "Only manual testing",
+        "Equal numbers of each"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Slow and brittle.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-148-2",
+      "typeLabel": "Concept",
+      "question": "What does 100% line coverage prove?",
+      "options": [
+        "The code is correct",
+        "Every line ran during tests, not that results were checked",
+        "There are no bugs",
+        "Performance is good"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-148-3",
+      "typeLabel": "Identify the bug",
+      "question": "A test calls a function but never compares the result. Effect?",
+      "options": [
+        "It is fine",
+        "It passes whatever the function returns",
+        "It fails",
+        "It is slow"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-148-4",
+      "typeLabel": "Concept",
+      "question": "Which is an unhappy path worth testing?",
+      "options": [
+        "Valid login",
+        "Double-clicking Submit",
+        "Loading the home page",
+        "Reading the README"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Happy path.",
+        "Correct.",
+        "Happy path.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-148-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Ask for review straight away, or self-review the diff first?",
+      "options": [
+        "Straight away",
+        "Self-review first",
+        "Skip review",
+        "Review only tests"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Wastes the reviewer's time.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-148-6",
+      "typeLabel": "Concept",
+      "question": "What should a recorded finding include?",
+      "options": [
+        "Only a screenshot",
+        "What, where, severity and status",
+        "The reviewer's opinion of you",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not enough.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Balance unit, integration and end-to-end tests.",
+    "Use coverage to find gaps, not to prove correctness.",
+    "Self-review with a checklist; run audits.",
+    "Record findings by severity and fix the important ones."
+  ],
+  "relatedProject": "project-60",
+  "next": "lesson-149",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "testing and reviewing an implementation",
+      "prompt": "Context: I am learning testing and reviewing an implementation in JavaScript.\nTask: Explain the test pyramid and code review using a car inspection (parts, systems, test drive) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "testing and reviewing an implementation drill",
+      "prompt": "Context: I have practised testing and reviewing an implementation.\nTask: Give me five tests and ask which assert nothing or test the wrong thing.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "testing and reviewing an implementation bug",
+      "prompt": "Context: My app has 90% coverage but bugs keep appearing.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "testing and reviewing an implementation practice",
+      "prompt": "Context: I finished the testing and reviewing an implementation exercises.\nTask: Give me three features to test at unit, integration and end-to-end level.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "testing and reviewing an implementation review",
+      "prompt": "Context: Here is my code that uses testing and reviewing an implementation.\nTask: Review my test suite and self-review checklist for missing assertions, unhappy paths and uneven test levels.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-148",
+  "title": "Testing and reviewing the implementation",
+  "slug": "lesson-148-testing-and-reviewing-the-implementation",
+  "module": "M30",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Checking the test pyramid",
+      "explanation": "Warn when the shape is inverted (many slow tests, few fast ones).",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pyramid, 149 tests, about 28.7 s",
+        "inverted or uneven, 65 tests, about 204.6 s"
+      ],
+      "mistakes": [
+        "Testing every rule through the browser, so the suite takes minutes and breaks often."
+      ],
+      "challenge": "Find the e2e count where the suite passes 60 seconds.",
+      "concepts": [
+        "test pyramid",
+        "test strategy"
+      ],
+      "difficulty": "intermediate",
+      "feature": "quality",
+      "appType": "test suite",
+      "id": "ex-148-01",
+      "files": {
+        "js": "examples/ex-148-01-pyramid.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Coverage is not correctness",
+      "explanation": "100% line coverage with a test that checks nothing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "branches covered: 2/2",
+        "✓ 100 SAVE10 -> 90 expected 90",
+        "✓ 100 OTHER -> 100 expected 100",
+        "✓ 0 SAVE10 -> 0 expected 0",
+        "✗ 100 save10 -> 100 expected 90"
+      ],
+      "mistakes": [
+        "Celebrating 100% coverage while the case-insensitive requirement is untested."
+      ],
+      "challenge": "Fix discount to accept any case and rerun the tests.",
+      "concepts": [
+        "code coverage",
+        "assertions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "quality",
+      "appType": "checkout",
+      "id": "ex-148-02",
+      "files": {
+        "js": "examples/ex-148-02-coverage-trap.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A self-review checklist",
+      "explanation": "Scan a diff for common review findings.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "line 1: unguarded JSON.parse (wrap in try/catch, validate shape)",
+        "line 2: innerHTML with interpolated data (XSS risk)",
+        "line 3: TODO left in code",
+        "line 4: debug logging left in",
+        "line 5: too many parameters (pass an object)"
+      ],
+      "mistakes": [
+        "Requesting review without reading your own diff first."
+      ],
+      "challenge": "Add a rule for magic numbers in comparisons.",
+      "concepts": [
+        "code review",
+        "checklists"
+      ],
+      "difficulty": "intermediate",
+      "feature": "quality",
+      "appType": "self-review",
+      "id": "ex-148-03",
+      "files": {
+        "js": "examples/ex-148-03-checklist.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An end-to-end journey with the practice server",
+      "explanation": "Drive the API the way the app would: create, read, update and check errors.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ create",
+        "✓ read back",
+        "✓ complete",
+        "✓ reject empty title"
+      ],
+      "mistakes": [
+        "Only testing the happy path end to end."
+      ],
+      "challenge": "Add a step that deletes the to-do and checks a 404 afterwards.",
+      "concepts": [
+        "end-to-end tests",
+        "user journeys"
+      ],
+      "difficulty": "advanced",
+      "feature": "quality",
+      "appType": "to-do API",
+      "id": "ex-148-04",
+      "files": {
+        "js": "examples/ex-148-04-e2e.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-148-a",
+    "exercise-148-b",
+    "exercise-148-c"
+  ]
+}

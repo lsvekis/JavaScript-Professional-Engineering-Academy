@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-106",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Greets the user",
+      "kind": "output",
+      "expect": [
+        "Hello, Ada!"
+      ]
+    }
+  ]
+}

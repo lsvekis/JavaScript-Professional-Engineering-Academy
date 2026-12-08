@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-135-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Bad line skipped",
+      "kind": "output",
+      "expect": [
+        "skipped line 2",
+        "[\"Ada\", \"Sam\"]"
+      ]
+    }
+  ]
+}

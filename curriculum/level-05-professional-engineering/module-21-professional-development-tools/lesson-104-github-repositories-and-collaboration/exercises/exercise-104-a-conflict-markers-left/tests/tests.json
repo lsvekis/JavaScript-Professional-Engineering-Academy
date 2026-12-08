@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-104-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Fully resolved",
+      "kind": "output",
+      "expect": [
+        "const TAX = 0.13; const SHIPPING = 7; const CURRENCY = 'CAD';"
+      ]
+    }
+  ]
+}

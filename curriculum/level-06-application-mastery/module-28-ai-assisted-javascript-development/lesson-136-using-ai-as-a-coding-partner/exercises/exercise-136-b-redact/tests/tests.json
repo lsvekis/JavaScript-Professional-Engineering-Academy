@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-136-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Redacts everything",
+      "kind": "output",
+      "expect": [
+        "User [email] paid with [card] using [key]; retry for [email] failed"
+      ]
+    },
+    {
+      "name": "Leaves short numbers",
+      "kind": "value",
+      "expr": "redact(\"order 1234 shipped\")",
+      "expect": "order 1234 shipped"
+    },
+    {
+      "name": "sk_ keys",
+      "kind": "value",
+      "expr": "redact(\"token sk_LIVE9999abcd\")",
+      "expect": "token [key]"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "A memoize helper",
+  "objective": "Write memoize for one-argument functions with an optional size limit.",
+  "instructions": [
+    "Write `memoize(fn, limit)` using a Map.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five calls, limit 2",
+  "expectedOutput": "9 9 16 25 9\ncalls: 4 cached: 2",
+  "hints": [
+    "if (cache.has(x)) return cache.get(x);",
+    "After set, if (cache.size > limit) delete the first key.",
+    "map.keys().next().value is the oldest key."
+  ],
+  "id": "exercise-125-b",
+  "dir": "exercises/exercise-125-b-memoize"
+}

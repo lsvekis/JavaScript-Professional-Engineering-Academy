@@ -1,0 +1,28 @@
+{
+  "id": "debug-128",
+  "slug": "client-only-rule",
+  "lesson": "lesson-128",
+  "level": 6,
+  "category": "Architecture",
+  "title": "Users book past the limit",
+  "env": "worker",
+  "problem": "The booking limit (2 per day) is checked in the page, but a script that calls the API directly booked 5 classes.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "See which path the script uses.",
+    "Find where the limit is checked."
+  ],
+  "expected": "page: limit reached\napi: limit reached",
+  "actual": "page: limit reached\napi: booked 3",
+  "hints": [
+    "Which layer can a user bypass?",
+    "Anyone can call the API without the page.",
+    "Enforce the limit in the API (server); the page check is only for quick feedback."
+  ],
+  "rootCause": "The business rule was enforced only in the client layer, so calls that bypassed the page were not checked.",
+  "prevention": [
+    "Put trusted rules on the server; mirror them in the client only for feedback.",
+    "Test the API directly, not only through the UI.",
+    "Record trust boundaries in the architecture."
+  ]
+}

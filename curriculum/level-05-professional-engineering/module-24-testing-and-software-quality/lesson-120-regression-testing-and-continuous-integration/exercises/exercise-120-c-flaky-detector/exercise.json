@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A flaky test detector",
+  "objective": "Run each test several times and classify it as passing, failing or flaky.",
+  "instructions": [
+    "Write `async function detectFlaky(tests, runs)`.",
+    "A test returning false counts as a failure too.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three tests, 6 runs",
+  "expectedOutput": "{\"stable\":\"pass\",\"broken\":\"fail\",\"timing\":\"flaky (4/6)\"}",
+  "hints": [
+    "For each [name, fn] count passes in a loop of runs.",
+    "try { if (await fn()) passes++; } catch {}",
+    "passes === runs ? \"pass\" : passes === 0 ? \"fail\" : `flaky (${passes}/${runs})`"
+  ],
+  "id": "exercise-120-c",
+  "dir": "exercises/exercise-120-c-flaky-detector"
+}

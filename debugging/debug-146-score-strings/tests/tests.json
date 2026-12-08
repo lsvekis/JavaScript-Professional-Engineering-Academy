@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-146",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Numeric ranking",
+      "kind": "output",
+      "expect": [
+        "Clinic booking 12",
+        "Budget tracker 9",
+        "Notes app 6"
+      ]
+    }
+  ]
+}

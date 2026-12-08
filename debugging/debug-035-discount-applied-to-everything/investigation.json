@@ -1,0 +1,27 @@
+{
+  "id": "debug-035",
+  "slug": "discount-applied-to-everything",
+  "lesson": "lesson-035",
+  "level": 2,
+  "category": "Pipeline order",
+  "title": "The clearance total includes full-price items",
+  "problem": "The clearance report should total only items marked clearance, but it shows a total of 0.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the array after the map step.",
+    "Check what the filter step receives."
+  ],
+  "expected": "Clearance total: 35",
+  "actual": "Clearance total: 0",
+  "hints": [
+    "What does each element look like after map?",
+    "After mapping to prices, the elements are numbers, and numbers have no clearance property.",
+    "Filter first, while the elements are still objects, then map."
+  ],
+  "rootCause": "map ran before filter, so the filter received plain numbers; (5).clearance is undefined, so every element was dropped.",
+  "prevention": [
+    "Filter while elements still carry the properties you test.",
+    "Log intermediate results when a pipeline returns empty.",
+    "Name each step so its input and output types are obvious."
+  ]
+}

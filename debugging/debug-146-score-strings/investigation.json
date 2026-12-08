@@ -1,0 +1,28 @@
+{
+  "id": "debug-146",
+  "slug": "score-strings",
+  "lesson": "lesson-146",
+  "level": 6,
+  "category": "Portfolio",
+  "title": "The ranking puts the weakest idea first",
+  "env": "worker",
+  "problem": "Scores were read from a form and the ranking now puts the idea with the lowest total first.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print each total.",
+    "Check the types of the scores."
+  ],
+  "expected": "Clinic booking 12\nBudget tracker 9\nNotes app 6",
+  "actual": "Notes app 222 …",
+  "hints": [
+    "What is \"3\" + \"3\"?",
+    "The scores are strings, so reduce concatenates them and sort compares text.",
+    "Convert with Number and sort numerically."
+  ],
+  "rootCause": "Scores from form fields were strings, so the totals were concatenated text (\"543\", \"333\", \"222\") and sorted as text.",
+  "prevention": [
+    "Convert form input to numbers at the boundary.",
+    "Validate numeric fields.",
+    "Test rankings with known totals."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-136",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds the latest",
+      "kind": "output",
+      "expect": [
+        "latest: wed"
+      ]
+    }
+  ]
+}

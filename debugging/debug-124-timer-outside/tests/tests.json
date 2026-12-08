@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-124",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Measures only the sort",
+      "kind": "output",
+      "expect": [
+        "sorted 20000 items",
+        "measured only the sort: true"
+      ]
+    }
+  ]
+}

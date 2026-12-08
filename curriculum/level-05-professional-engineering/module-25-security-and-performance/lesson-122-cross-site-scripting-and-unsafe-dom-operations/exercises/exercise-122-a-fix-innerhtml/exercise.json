@@ -1,0 +1,33 @@
+{
+  "type": "A",
+  "title": "Replace innerHTML",
+  "objective": "Render a user's message without creating elements from it.",
+  "env": "dom",
+  "html": "<form id=\"f\"><input id=\"msg\" value=\"<img src=x onerror=&quot;window.hacked=1&quot;>Hello\"><button>Post</button></form>\n<ul id=\"wall\"></ul>\n",
+  "css": "\n",
+  "prediction": {
+    "question": "How many images end up on the wall?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "innerHTML parses the message, creating an <img> with an onerror handler."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Create the li with createElement and set textContent instead.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a message containing an <img> tag",
+  "expectedOutput": "images on the wall: 0",
+  "hints": [
+    "Which property treats the value as text?",
+    "Avoid innerHTML entirely here.",
+    "const li = document.createElement(\"li\"); li.textContent = message; wall.append(li);"
+  ],
+  "id": "exercise-122-a",
+  "dir": "exercises/exercise-122-a-fix-innerhtml"
+}

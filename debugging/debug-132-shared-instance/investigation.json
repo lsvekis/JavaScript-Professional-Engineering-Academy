@@ -1,0 +1,28 @@
+{
+  "id": "debug-132",
+  "slug": "shared-instance",
+  "lesson": "lesson-132",
+  "level": 6,
+  "category": "Patterns",
+  "title": "Every cart shares the same items",
+  "env": "worker",
+  "problem": "The cart factory should create a separate cart for each customer, but adding an item to Ada's cart also shows it in Sam's.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the two carts.",
+    "Check what the factory returns each time."
+  ],
+  "expected": "ada: Lamp\nsam: Desk",
+  "actual": "ada: Lamp, Desk\nsam: Lamp, Desk",
+  "hints": [
+    "Is ada.items === sam.items?",
+    "The array is created once, outside the factory.",
+    "Create a new array inside createCart."
+  ],
+  "rootCause": "The factory put the same module-level array into every cart, so all carts shared one items list.",
+  "prevention": [
+    "Create mutable state inside the factory call.",
+    "Test that two products of a factory are independent.",
+    "Prefer returning fresh objects and arrays."
+  ]
+}

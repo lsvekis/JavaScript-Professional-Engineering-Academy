@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-024",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Item: Mug",
+      "kind": "output",
+      "expect": [
+        "Item: Mug"
+      ]
+    },
+    {
+      "name": "item is an object",
+      "kind": "value",
+      "expr": "typeof item",
+      "expect": "object"
+    }
+  ]
+}

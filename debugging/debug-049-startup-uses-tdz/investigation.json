@@ -1,0 +1,27 @@
+{
+  "id": "debug-049",
+  "slug": "startup-uses-tdz",
+  "lesson": "lesson-049",
+  "level": 2,
+  "category": "Temporal dead zone",
+  "title": "The page fails after moving start-up code",
+  "problem": "After moving start() to the top of the file, loading fails with \"Cannot access 'TITLE' before initialization\".",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error.",
+    "Find when start() runs compared with the const line."
+  ],
+  "expected": "Welcome to Shop",
+  "actual": "ReferenceError: Cannot access 'TITLE' before initialization",
+  "hints": [
+    "start is hoisted, so calling it early is allowed.",
+    "But it reads TITLE, which is still in its temporal dead zone.",
+    "Declare TITLE before start() is called."
+  ],
+  "rootCause": "start() ran before the const TITLE line, so reading TITLE inside it hit the temporal dead zone.",
+  "prevention": [
+    "Declare constants at the top of a file.",
+    "Run start-up code at the bottom, after all declarations.",
+    "Read TDZ errors as 'used too early', not 'missing'."
+  ]
+}

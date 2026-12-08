@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-107-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Handles the cycle",
+      "kind": "output",
+      "expect": [
+        "a b a"
+      ]
+    },
+    {
+      "name": "Missing module",
+      "kind": "value",
+      "expr": "(() => { try { createRequire({})(\"./x.js\"); return \"no error\"; } catch (e) { return e.message; } })()",
+      "expect": "Cannot find module './x.js'"
+    },
+    {
+      "name": "Runs once",
+      "kind": "value",
+      "expr": "(() => { const r = createRequire({ \"./n.js\": \"module.exports = { n: Math.random() };\" }); return r(\"./n.js\") === r(\"./n.js\"); })()",
+      "expect": true
+    }
+  ]
+}

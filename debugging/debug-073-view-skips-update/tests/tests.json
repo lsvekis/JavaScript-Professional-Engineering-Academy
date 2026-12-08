@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-073",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints rendered: 2",
+      "kind": "output",
+      "expect": [
+        "rendered: 2"
+      ]
+    },
+    {
+      "name": "The reducer does not mutate",
+      "kind": "value",
+      "expr": "(() => { const s = { items: [] }; reducer(s, { type: \"add\", text: \"x\" }); return s.items.length; })()",
+      "expect": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-108",
+  "slug": "mkdir-missing",
+  "lesson": "lesson-108",
+  "level": 5,
+  "category": "File system",
+  "title": "The report cannot be saved",
+  "env": "worker",
+  "problem": "The report script should save reports/2026/december.txt but fails with ENOENT.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error code and path.",
+    "Check which folders exist."
+  ],
+  "expected": "saved reports/2026/december.txt",
+  "actual": "ENOENT: no such file or directory, open 'reports/2026/december.txt'",
+  "hints": [
+    "Does the reports folder exist?",
+    "writeFile creates files, not missing folders.",
+    "Call fs.mkdir(path.dirname(file), { recursive: true }) first."
+  ],
+  "rootCause": "writeFile does not create parent folders; reports/2026 did not exist, so the open failed with ENOENT.",
+  "prevention": [
+    "Create the parent folder with mkdir recursive before writing.",
+    "Read the path in ENOENT messages carefully.",
+    "Test scripts on an empty output folder."
+  ]
+}

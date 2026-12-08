@@ -36,7 +36,8 @@
     "title": "Debugging",
     "lessons": [
       "lesson-004",
-      "lesson-005"
+      "lesson-005",
+      "lesson-102"
     ]
   },
   "variables": {
@@ -189,7 +190,12 @@
     "title": "Application design",
     "lessons": [
       "lesson-025",
-      "lesson-030"
+      "lesson-030",
+      "lesson-126",
+      "lesson-127",
+      "lesson-128",
+      "lesson-129",
+      "lesson-130"
     ]
   },
   "arrays": {
@@ -306,7 +312,8 @@
   "data-modeling": {
     "title": "Data modeling",
     "lessons": [
-      "lesson-040"
+      "lesson-040",
+      "lesson-129"
     ]
   },
   "destructuring": {
@@ -486,7 +493,8 @@
   "accessibility": {
     "title": "Accessible feedback",
     "lessons": [
-      "lesson-065"
+      "lesson-065",
+      "lesson-141"
     ]
   },
   "state": {
@@ -545,7 +553,8 @@
       "lesson-091",
       "lesson-092",
       "lesson-094",
-      "lesson-095"
+      "lesson-095",
+      "lesson-128"
     ]
   },
   "separation-of-concerns": {
@@ -619,7 +628,8 @@
       "lesson-082",
       "lesson-083",
       "lesson-084",
-      "lesson-085"
+      "lesson-085",
+      "lesson-111"
     ]
   },
   "networking": {
@@ -700,19 +710,22 @@
     "title": "ES modules",
     "lessons": [
       "lesson-091",
-      "lesson-092"
+      "lesson-092",
+      "lesson-107"
     ]
   },
   "dependencies": {
     "title": "Dependency management",
     "lessons": [
-      "lesson-093"
+      "lesson-093",
+      "lesson-123"
     ]
   },
   "tooling": {
     "title": "Tooling and npm",
     "lessons": [
-      "lesson-093"
+      "lesson-093",
+      "lesson-105"
     ]
   },
   "design-patterns": {
@@ -725,6 +738,346 @@
     "title": "Refactoring",
     "lessons": [
       "lesson-095"
+    ]
+  },
+  "dev-tools": {
+    "title": "Developer tools",
+    "lessons": [
+      "lesson-101",
+      "lesson-102"
+    ]
+  },
+  "editor": {
+    "title": "Code editors",
+    "lessons": [
+      "lesson-101"
+    ]
+  },
+  "git": {
+    "title": "Git",
+    "lessons": [
+      "lesson-103",
+      "lesson-104"
+    ]
+  },
+  "version-control": {
+    "title": "Version control",
+    "lessons": [
+      "lesson-103"
+    ]
+  },
+  "collaboration": {
+    "title": "Team collaboration on GitHub",
+    "lessons": [
+      "lesson-104"
+    ]
+  },
+  "npm": {
+    "title": "npm and package.json",
+    "lessons": [
+      "lesson-105"
+    ]
+  },
+  "nodejs": {
+    "title": "Node.js",
+    "lessons": [
+      "lesson-106",
+      "lesson-107",
+      "lesson-108",
+      "lesson-109",
+      "lesson-110"
+    ]
+  },
+  "runtime": {
+    "title": "JavaScript runtimes",
+    "lessons": [
+      "lesson-106"
+    ]
+  },
+  "file-system": {
+    "title": "Files and directories in Node",
+    "lessons": [
+      "lesson-108"
+    ]
+  },
+  "configuration": {
+    "title": "Environment variables and configuration",
+    "lessons": [
+      "lesson-109"
+    ]
+  },
+  "cli": {
+    "title": "Command-line applications",
+    "lessons": [
+      "lesson-110"
+    ]
+  },
+  "server-side": {
+    "title": "Server-side JavaScript",
+    "lessons": [
+      "lesson-111",
+      "lesson-112",
+      "lesson-113",
+      "lesson-114",
+      "lesson-115"
+    ]
+  },
+  "api-design": {
+    "title": "REST API design",
+    "lessons": [
+      "lesson-112"
+    ]
+  },
+  "middleware": {
+    "title": "Routing and middleware",
+    "lessons": [
+      "lesson-113"
+    ]
+  },
+  "databases": {
+    "title": "Databases",
+    "lessons": [
+      "lesson-114"
+    ]
+  },
+  "authentication": {
+    "title": "Authentication and authorisation",
+    "lessons": [
+      "lesson-115"
+    ]
+  },
+  "testing": {
+    "title": "Testing",
+    "lessons": [
+      "lesson-116",
+      "lesson-117",
+      "lesson-118",
+      "lesson-119",
+      "lesson-120"
+    ]
+  },
+  "unit-testing": {
+    "title": "Unit testing",
+    "lessons": [
+      "lesson-116"
+    ]
+  },
+  "integration-testing": {
+    "title": "Integration testing",
+    "lessons": [
+      "lesson-117"
+    ]
+  },
+  "tdd": {
+    "title": "Test-driven development",
+    "lessons": [
+      "lesson-118"
+    ]
+  },
+  "mocking": {
+    "title": "Mocks, stubs and fixtures",
+    "lessons": [
+      "lesson-119"
+    ]
+  },
+  "ci": {
+    "title": "Regression testing and CI",
+    "lessons": [
+      "lesson-120"
+    ]
+  },
+  "security": {
+    "title": "Security",
+    "lessons": [
+      "lesson-121",
+      "lesson-122",
+      "lesson-123"
+    ]
+  },
+  "input-validation": {
+    "title": "Input validation and output encoding",
+    "lessons": [
+      "lesson-121"
+    ]
+  },
+  "xss": {
+    "title": "XSS prevention",
+    "lessons": [
+      "lesson-122"
+    ]
+  },
+  "measurement": {
+    "title": "Measuring performance",
+    "lessons": [
+      "lesson-124"
+    ]
+  },
+  "memory": {
+    "title": "Memory and optimisation",
+    "lessons": [
+      "lesson-125"
+    ]
+  },
+  "requirements": {
+    "title": "Requirements",
+    "lessons": [
+      "lesson-126"
+    ]
+  },
+  "acceptance-criteria": {
+    "title": "User stories and acceptance criteria",
+    "lessons": [
+      "lesson-127"
+    ]
+  },
+  "planning": {
+    "title": "Planning and estimation",
+    "lessons": [
+      "lesson-130"
+    ]
+  },
+  "engineering-patterns": {
+    "title": "Engineering patterns",
+    "lessons": [
+      "lesson-131",
+      "lesson-132",
+      "lesson-133",
+      "lesson-134",
+      "lesson-135"
+    ]
+  },
+  "observer": {
+    "title": "Observer and publish-subscribe",
+    "lessons": [
+      "lesson-131"
+    ]
+  },
+  "strategy-factory": {
+    "title": "Strategy and factory patterns",
+    "lessons": [
+      "lesson-132"
+    ]
+  },
+  "layered-services": {
+    "title": "Repository and service layers",
+    "lessons": [
+      "lesson-133"
+    ]
+  },
+  "dependency-injection": {
+    "title": "Dependency injection",
+    "lessons": [
+      "lesson-134"
+    ]
+  },
+  "failure-recovery": {
+    "title": "Error boundaries and failure recovery",
+    "lessons": [
+      "lesson-135"
+    ]
+  },
+  "ai-assisted-development": {
+    "title": "AI-assisted development",
+    "lessons": [
+      "lesson-136",
+      "lesson-137",
+      "lesson-138",
+      "lesson-139",
+      "lesson-140"
+    ]
+  },
+  "ai-workflow": {
+    "title": "Working with an AI coding partner",
+    "lessons": [
+      "lesson-136"
+    ]
+  },
+  "prompt-design": {
+    "title": "Precise development prompts",
+    "lessons": [
+      "lesson-137"
+    ]
+  },
+  "code-verification": {
+    "title": "Verifying AI-generated code",
+    "lessons": [
+      "lesson-138"
+    ]
+  },
+  "ai-debugging": {
+    "title": "Debugging and refactoring with AI",
+    "lessons": [
+      "lesson-139"
+    ]
+  },
+  "ai-integration": {
+    "title": "Integrating AI into applications",
+    "lessons": [
+      "lesson-140"
+    ]
+  },
+  "production-readiness": {
+    "title": "Production readiness",
+    "lessons": [
+      "lesson-141",
+      "lesson-142",
+      "lesson-143",
+      "lesson-144",
+      "lesson-145"
+    ]
+  },
+  "responsive-design": {
+    "title": "Responsive interfaces",
+    "lessons": [
+      "lesson-142"
+    ]
+  },
+  "build-tools": {
+    "title": "Build tools and bundles",
+    "lessons": [
+      "lesson-143"
+    ]
+  },
+  "deployment": {
+    "title": "Deployment and CI",
+    "lessons": [
+      "lesson-144"
+    ]
+  },
+  "monitoring-documentation": {
+    "title": "Monitoring, maintenance and documentation",
+    "lessons": [
+      "lesson-145"
+    ]
+  },
+  "project-selection": {
+    "title": "Selecting a portfolio project",
+    "lessons": [
+      "lesson-146"
+    ]
+  },
+  "full-application": {
+    "title": "Building a complete application",
+    "lessons": [
+      "lesson-147"
+    ]
+  },
+  "quality-review": {
+    "title": "Testing and reviewing",
+    "lessons": [
+      "lesson-148"
+    ]
+  },
+  "publishing": {
+    "title": "Documenting and publishing",
+    "lessons": [
+      "lesson-149"
+    ]
+  },
+  "presentation": {
+    "title": "Presenting and extending",
+    "lessons": [
+      "lesson-150"
     ]
   },
   "canvas": {
@@ -749,7 +1102,9 @@
     "title": "Performance",
     "lessons": [
       "lesson-097",
-      "lesson-100"
+      "lesson-100",
+      "lesson-124",
+      "lesson-125"
     ]
   },
   "files": {

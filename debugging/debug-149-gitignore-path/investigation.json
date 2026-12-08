@@ -1,0 +1,28 @@
+{
+  "id": "debug-149",
+  "slug": "gitignore-path",
+  "lesson": "lesson-149",
+  "level": 6,
+  "category": "Publishing",
+  "title": "The secrets file is still published",
+  "env": "worker",
+  "problem": "config/.env is listed in .gitignore, but the pre-publish check says it would be committed.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print the ignore patterns and the file path.",
+    "Check how they are compared."
+  ],
+  "expected": "config/.env ignored\nsrc/app.js published",
+  "actual": "config/.env published",
+  "hints": [
+    "Is \"config/.env\" equal to \".env\"?",
+    "In .gitignore a name without a slash matches that name in any folder.",
+    "Compare the last path segment with the pattern."
+  ],
+  "rootCause": "The check compared whole paths with the pattern, but a .gitignore name without a slash matches files with that name in any directory.",
+  "prevention": [
+    "Use git check-ignore or a real ignore library.",
+    "Test ignore rules with nested paths.",
+    "Keep secrets out of the repository folder entirely when possible."
+  ]
+}

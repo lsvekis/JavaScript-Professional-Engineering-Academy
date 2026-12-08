@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-149",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Matches in any folder",
+      "kind": "output",
+      "expect": [
+        "config/.env ignored",
+        "src/app.js published"
+      ]
+    }
+  ]
+}

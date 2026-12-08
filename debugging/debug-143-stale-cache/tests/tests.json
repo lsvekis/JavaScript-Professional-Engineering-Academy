@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-143",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Name changes with content",
+      "kind": "output",
+      "expect": [
+        "v1: app.a689.js",
+        "v2: app.aa4a.js",
+        "changed: true"
+      ]
+    }
+  ]
+}

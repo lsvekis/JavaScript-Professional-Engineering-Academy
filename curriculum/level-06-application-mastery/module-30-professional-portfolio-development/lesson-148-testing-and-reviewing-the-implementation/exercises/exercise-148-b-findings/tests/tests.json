@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-148-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Summary",
+      "kind": "output",
+      "expect": [
+        "1 high, 1 medium, 1 low open\nF2 [high] API key in client bundle\nF4 [medium] no loading state on save\nF3 [low] inconsistent button labels\nfix high findings first"
+      ]
+    },
+    {
+      "name": "Ready",
+      "kind": "value",
+      "expr": "summarise([{ id: \"A\", severity: \"low\", status: \"open\", note: \"x\" }]).at(-1)",
+      "expect": "ready to publish"
+    }
+  ]
+}

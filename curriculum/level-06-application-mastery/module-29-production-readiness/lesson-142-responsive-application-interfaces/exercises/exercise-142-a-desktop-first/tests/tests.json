@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-142-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Correct columns",
+      "kind": "output",
+      "expect": [
+        "1 2 3 4"
+      ]
+    },
+    {
+      "name": "Boundary",
+      "kind": "value",
+      "expr": "columns(600)",
+      "expect": 2
+    }
+  ]
+}

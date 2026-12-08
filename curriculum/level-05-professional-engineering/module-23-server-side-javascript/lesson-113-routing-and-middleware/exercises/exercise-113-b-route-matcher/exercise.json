@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A route matcher",
+  "objective": "Match paths against patterns with :params and a * wildcard.",
+  "instructions": [
+    "Write `matchRoute(pattern, path)`.",
+    "Escape nothing fancy: patterns only use letters, /, :name and a final *.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three patterns",
+  "expectedOutput": "{\"id\":\"42\"}\n{\"*\":\"docs/2026/report.pdf\"}\nnull",
+  "hints": [
+    "Build a RegExp: replace :name with ([^/]+) and a final * with (.*).",
+    "Remove a trailing slash from the path unless it is just \"/\".",
+    "Anchor with ^ and $."
+  ],
+  "id": "exercise-113-b",
+  "dir": "exercises/exercise-113-b-route-matcher"
+}

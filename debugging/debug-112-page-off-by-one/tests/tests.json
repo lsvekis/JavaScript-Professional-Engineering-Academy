@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-112",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Pages start at the beginning",
+      "kind": "output",
+      "expect": [
+        "page 1: 1,2",
+        "page 2: 3,4"
+      ]
+    }
+  ]
+}

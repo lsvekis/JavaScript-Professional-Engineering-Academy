@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "A test that can never fail",
+  "objective": "Spot and fix a test that passes no matter what the code does.",
+  "prediction": {
+    "question": "Does the test pass with the buggy vat?",
+    "options": [
+      "Yes",
+      "No",
+      "It throws",
+      "Only sometimes"
+    ],
+    "answer": 0,
+    "explanation": "assert.ok only checks that its first argument is truthy; 200 is truthy. The 120 is treated as a message."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use assert.equal so the test fails (red) for the buggy code.",
+    "Then fix vat (multiply by 1.2) so it passes (green).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "vat(100)",
+  "expectedOutput": "✓ adds 20% VAT\n1 passed, 0 failed",
+  "hints": [
+    "What does assert.ok check?",
+    "Use the assertion that compares two values.",
+    "assert.equal(vat(100), 120); and return amount * 1.2"
+  ],
+  "id": "exercise-118-a",
+  "dir": "exercises/exercise-118-a-test-never-failed"
+}

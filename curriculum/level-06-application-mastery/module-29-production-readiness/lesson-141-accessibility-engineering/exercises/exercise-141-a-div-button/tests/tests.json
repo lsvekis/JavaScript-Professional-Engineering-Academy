@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-141-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "A real button",
+      "kind": "output",
+      "expect": [
+        "focusable: true | role: button"
+      ]
+    },
+    {
+      "name": "Element is a button",
+      "kind": "value",
+      "expr": "document.getElementById(\"buy\").tagName",
+      "expect": "BUTTON"
+    }
+  ]
+}

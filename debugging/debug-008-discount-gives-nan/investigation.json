@@ -1,0 +1,27 @@
+{
+  "id": "debug-008",
+  "slug": "discount-gives-nan",
+  "lesson": "lesson-008",
+  "level": 1,
+  "category": "Type error",
+  "title": "The discounted price shows NaN",
+  "problem": "A sale page should show the price after a 20% discount: 80. It shows NaN.",
+  "reproduce": [
+    "Press **Run Code** and read the output.",
+    "Log each variable used in the calculation.",
+    "Find the first value that is not a number."
+  ],
+  "expected": "Sale price: 80",
+  "actual": "Sale price: NaN",
+  "hints": [
+    "NaN spreads: one NaN anywhere in a calculation makes the whole result NaN.",
+    "Log `price * discountPercent`. Which input is not a number?",
+    "discountPercent holds the word \"twenty\". Store the number 20 instead."
+  ],
+  "rootCause": "Multiplying a number by a non-numeric string produces NaN, and every later operation that uses NaN also gives NaN.",
+  "prevention": [
+    "Store numbers as numbers, not words.",
+    "Check inputs with Number.isNaN before calculating.",
+    "Log intermediate results to find where NaN first appears."
+  ]
+}

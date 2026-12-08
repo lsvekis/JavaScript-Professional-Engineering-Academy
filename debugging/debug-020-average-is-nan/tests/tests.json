@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-020",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Average: 0 minutes",
+      "kind": "output",
+      "expect": [
+        "Average: 0 minutes"
+      ]
+    },
+    {
+      "name": "average is 0",
+      "kind": "value",
+      "expr": "average",
+      "expect": 0
+    }
+  ]
+}

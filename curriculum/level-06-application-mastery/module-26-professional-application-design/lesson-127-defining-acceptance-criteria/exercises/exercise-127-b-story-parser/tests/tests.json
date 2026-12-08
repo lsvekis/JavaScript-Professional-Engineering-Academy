@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-127-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Parses stories",
+      "kind": "output",
+      "expect": [
+        "{\"who\":\"member\",\"what\":\"to rate a class\",\"why\":\"instructors get feedback\"}",
+        "{\"who\":\"owner\",\"what\":\"a weekly summary\",\"why\":null}",
+        "null"
+      ]
+    },
+    {
+      "name": "Ignores case of As",
+      "kind": "value",
+      "expr": "parseStory(\"as a guest, I want to browse\").who",
+      "expect": "guest"
+    }
+  ]
+}

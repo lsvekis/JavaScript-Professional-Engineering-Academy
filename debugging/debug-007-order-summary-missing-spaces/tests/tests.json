@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-007",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the readable summary",
+      "kind": "output",
+      "expect": [
+        "Ada ordered 3 items for 45 dollars"
+      ]
+    },
+    {
+      "name": "summary has the right text",
+      "kind": "value",
+      "expr": "summary",
+      "expect": "Ada ordered 3 items for 45 dollars"
+    }
+  ]
+}

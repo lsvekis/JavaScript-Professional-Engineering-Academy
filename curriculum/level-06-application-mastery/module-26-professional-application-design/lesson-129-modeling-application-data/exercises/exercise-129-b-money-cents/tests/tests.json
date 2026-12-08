@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-129-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Totals exactly",
+      "kind": "output",
+      "expect": [
+        "130029 $1,300.29"
+      ]
+    },
+    {
+      "name": "No float drift",
+      "kind": "value",
+      "expr": "toCents(\"0.1\") + toCents(\"0.2\") === toCents(\"0.3\")",
+      "expect": true
+    },
+    {
+      "name": "Formats whole dollars",
+      "kind": "value",
+      "expr": "formatCents(500)",
+      "expect": "$5.00"
+    }
+  ]
+}

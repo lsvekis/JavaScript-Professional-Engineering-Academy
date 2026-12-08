@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Rate-limiting middleware",
+  "objective": "Write middleware that limits each client to a number of requests per time window.",
+  "instructions": [
+    "Write `rateLimit(options)`.",
+    "Keep a Map from ip to { start, count }.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five requests from two clients",
+  "expectedOutput": "200 {\"x-ratelimit-remaining\":\"1\"}\n200 {\"x-ratelimit-remaining\":\"0\"}\n429 {\"retry-after\":\"6\"}\n200 {\"x-ratelimit-remaining\":\"1\"}\n200 {\"x-ratelimit-remaining\":\"1\"}",
+  "hints": [
+    "If there is no entry or now() - entry.start >= windowMs, start a new window.",
+    "Header values are strings: String(n).",
+    "Math.ceil((entry.start + windowMs - now()) / 1000) gives retry-after."
+  ],
+  "id": "exercise-113-c",
+  "dir": "exercises/exercise-113-c-rate-limit"
+}

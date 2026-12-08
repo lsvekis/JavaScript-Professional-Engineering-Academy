@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-149-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds problems",
+      "kind": "output",
+      "expect": [
+        "[\"missing section: Testing\", \"no live demo link\", \"no screenshot\", \"secret-looking value\"]"
+      ]
+    },
+    {
+      "name": "Clean README",
+      "kind": "value",
+      "expr": "lintReadme(\"# A\\n![s](s.png)\\nDemo: https://x.example\\n## Getting started\\n## Features\\n## Testing\\n## Licence\").length",
+      "expect": 0
+    }
+  ]
+}

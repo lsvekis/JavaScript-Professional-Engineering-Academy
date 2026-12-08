@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Test a subscription service",
+  "objective": "Design a service with injected dependencies and test it with doubles and a fixed clock.",
+  "instructions": [
+    "Write `createSubscriptions(deps)`.",
+    "Write the test with three subscriptions: one due yesterday, one due today, one due tomorrow.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three subscriptions",
+  "expectedOutput": "✓ renews only due subscriptions\n1 passed, 0 failed",
+  "hints": [
+    "const today = now().toISOString().slice(0, 10); compare strings: renewsOn <= today.",
+    "A fake store: { listActive: async () => subs, extend: fn(async () => {}) }.",
+    "Check mailer.send.calls and store.extend.callCount."
+  ],
+  "id": "exercise-119-c",
+  "dir": "exercises/exercise-119-c-subscription-service"
+}

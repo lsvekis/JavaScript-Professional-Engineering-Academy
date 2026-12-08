@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Classify requirements",
+  "objective": "Sort requirements into functional and non-functional by their wording.",
+  "instructions": [
+    "Write `classify(text)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five requirements",
+  "expectedOutput": "functional      A member can cancel a booking\nnon-functional  Pages meet WCAG 2.2 AA\nnon-functional  The API is available 99.9% of the month\nfunctional      Staff can print the day's class list\nnon-functional  Search responds within 300 ms",
+  "hints": [
+    "Build one regular expression with alternatives.",
+    "Use the i flag.",
+    "/seconds|\\bms\\b|available|uptime|accessible|wcag|encrypted|concurrent|per cent|%/i"
+  ],
+  "id": "exercise-126-b",
+  "dir": "exercises/exercise-126-b-classify"
+}

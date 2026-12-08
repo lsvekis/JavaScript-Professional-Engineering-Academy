@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-101-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints whole-word hits",
+      "kind": "output",
+      "expect": [
+        "src/a.js:1: let total = 0;",
+        "src/a.js:2: total += price;",
+        "src/b.js:1: export { total };"
+      ]
+    },
+    {
+      "name": "No match",
+      "kind": "value",
+      "expr": "findInFiles({ \"x.js\": \"subtotal\" }, \"total\")",
+      "expect": []
+    }
+  ]
+}

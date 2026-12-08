@@ -1,0 +1,27 @@
+{
+  "id": "debug-010",
+  "slug": "ticket-count-2010",
+  "lesson": "lesson-010",
+  "level": 1,
+  "category": "Type error",
+  "title": "The booking shows 2010 tickets",
+  "problem": "A booking form adds adult and child tickets. A family of 20 adults and 10 children should see 30 tickets, but the summary says 2010.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log `typeof adults` and `typeof children`.",
+    "Think about what + does with text."
+  ],
+  "expected": "Total tickets: 30",
+  "actual": "Total tickets: 2010",
+  "hints": [
+    "2010 is the two inputs written next to each other.",
+    "Both values are strings, and + joins strings.",
+    "Convert both with Number() before adding."
+  ],
+  "rootCause": "Form values are strings. The + operator concatenates when either operand is a string, so \"20\" + \"10\" is \"2010\".",
+  "prevention": [
+    "Convert input values once, right after reading them.",
+    "Log typeof when a total looks like two numbers glued together.",
+    "Test the calculation with values read as strings."
+  ]
+}

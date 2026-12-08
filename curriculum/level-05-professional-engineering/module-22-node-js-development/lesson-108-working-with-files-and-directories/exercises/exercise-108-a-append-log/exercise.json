@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Keep the log history",
+  "objective": "Use appendFile so earlier log lines are kept.",
+  "prediction": {
+    "question": "How many lines does the log contain?",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "writeFile replaces the whole file, so only the last message remains."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change `log` so each message is added to the end of the file.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three messages",
+  "expectedOutput": "[\"started\", \"user signed in\", \"stopped\"]",
+  "hints": [
+    "Which fs function adds instead of replacing?",
+    "appendFile creates the file if needed.",
+    "await fs.appendFile(\"app.log\", message + \"\\n\");"
+  ],
+  "id": "exercise-108-a",
+  "dir": "exercises/exercise-108-a-append-log"
+}

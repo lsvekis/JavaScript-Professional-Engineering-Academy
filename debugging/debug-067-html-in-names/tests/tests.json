@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-067",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "No elements created from names",
+      "kind": "output",
+      "expect": [
+        "0 elements from names"
+      ]
+    },
+    {
+      "name": "The text is shown as typed",
+      "kind": "value",
+      "expr": "list.children[1].textContent",
+      "expect": "<b>Bold</b> lamp"
+    }
+  ]
+}

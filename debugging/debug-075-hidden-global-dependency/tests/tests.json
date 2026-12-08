@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-075",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Each widget keeps its own data",
+      "kind": "output",
+      "expect": [
+        "w1: Tea | w2: Mug"
+      ]
+    }
+  ]
+}

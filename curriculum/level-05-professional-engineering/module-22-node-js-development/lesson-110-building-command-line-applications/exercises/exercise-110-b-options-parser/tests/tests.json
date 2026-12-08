@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-110-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Parses the example",
+      "kind": "output",
+      "expect": [
+        "{\"values\":{\"json\":true,\"limit\":\"5\"},\"positionals\":[\"report.csv\"]}"
+      ]
+    },
+    {
+      "name": "Defaults and = form",
+      "kind": "value",
+      "expr": "JSON.stringify(parseOptions([\"--limit=3\"], { json: { type: \"boolean\", default: false }, limit: { type: \"string\" } }).values)",
+      "expect": "{\"json\":false,\"limit\":\"3\"}"
+    },
+    {
+      "name": "Unknown option",
+      "kind": "value",
+      "expr": "(() => { try { parseOptions([\"--colour\"], {}); return \"none\"; } catch (e) { return e.message; } })()",
+      "expect": "Unknown option: --colour"
+    }
+  ]
+}

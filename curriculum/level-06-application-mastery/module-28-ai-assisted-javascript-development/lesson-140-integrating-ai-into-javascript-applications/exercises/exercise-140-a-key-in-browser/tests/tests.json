@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-140-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "No key in client code",
+      "kind": "output",
+      "expect": [
+        "no key in the page"
+      ]
+    },
+    {
+      "name": "Calls your endpoint",
+      "kind": "value",
+      "expr": "pageScript.includes(\"/api/chat\")",
+      "expect": true
+    }
+  ]
+}

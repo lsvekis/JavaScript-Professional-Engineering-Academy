@@ -1,0 +1,335 @@
+{
+  "number": 144,
+  "openingQuestion": "Shipping used to mean copying files to a server late on Friday and hoping. How do teams release many times a day without breaking things?",
+  "objective": "Deploy with confidence: build once and promote through environments, run CI checks as gates, validate configuration at start-up, use health checks, gradual rollouts and feature flags, and roll back quickly.",
+  "prerequisites": [
+    "lesson-143",
+    "lesson-120"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "production-readiness",
+    "deployment"
+  ],
+  "starter": {
+    "code": "const pipeline = [\"install\", \"lint\", \"test\", \"build\", \"deploy to staging\", \"smoke test\", \"deploy to production\"];\nconst results = { install: true, lint: true, test: false };\nfor (const step of pipeline) {\n  const ok = results[step] ?? true;\n  console.log(ok ? \"✓\" : \"✗\", step);\n  if (!ok) { console.log(\"pipeline stopped: nothing was deployed\"); break; }\n}\n",
+    "note": "Production work is mostly checks: is it accessible, does it fit every screen, is the bundle small, does the pipeline stop bad builds, will you know when it breaks? Each check here is plain JavaScript you can run, the same logic real tools apply at larger scale."
+  },
+  "beginner": [
+    "**Continuous integration (CI)** runs checks (install, lint, tests, build) automatically on every push and pull request. A red check blocks the merge.",
+    "**Continuous deployment (CD)** automatically ships changes that pass CI, first to a **staging** environment that mirrors production, then to production.",
+    "**Configuration** that changes between environments (URLs, keys, feature switches) comes from environment variables, not from code.",
+    "Every deployment should be **reversible**: you can roll back to the previous version in minutes."
+  ],
+  "professional": [
+    "**Build once, deploy many**: the exact artefact tested in staging is the one promoted to production; rebuilding can change it.",
+    "Validate configuration at start-up and fail fast with a clear message when a required variable is missing or malformed.",
+    "Expose a **health check** endpoint (`/health`) that load balancers and deploy tools call before sending traffic to a new version.",
+    "Reduce risk with **gradual rollouts** (canary, percentage-based), **feature flags** that separate deploying from releasing, and automatic rollback when error rates rise."
+  ],
+  "definitions": [
+    {
+      "term": "Continuous integration",
+      "definition": "Automatically building and testing every change as it is pushed."
+    },
+    {
+      "term": "Continuous deployment",
+      "definition": "Automatically releasing changes that pass the pipeline."
+    },
+    {
+      "term": "Staging environment",
+      "definition": "A production-like environment for final checks before release."
+    },
+    {
+      "term": "Feature flag",
+      "definition": "A runtime switch that turns a feature on or off without deploying."
+    },
+    {
+      "term": "Canary release",
+      "definition": "Releasing a new version to a small share of users first and watching for problems."
+    }
+  ],
+  "visual": {
+    "object": "object-100",
+    "title": "Production readiness assessment",
+    "caption": "Walk a release through CI gates, staging, a canary and full rollout."
+  },
+  "prediction": {
+    "code": "const env = { PORT: \"\" };\nconst port = Number(env.PORT ?? 3000);\nconsole.log(port);\n",
+    "question": "What is printed?",
+    "options": [
+      "3000",
+      "0",
+      "NaN",
+      "\"\""
+    ],
+    "answer": 1,
+    "explanation": "PORT is an empty string, not undefined, so ?? keeps it and Number(\"\") is 0: a good reason to validate configuration."
+  },
+  "debugging": "debug-144",
+  "scenario": {
+    "title": "From monthly releases to daily ones",
+    "text": "A booking platform released once a month after a weekend of manual testing. The team added a CI pipeline with lint, 600 tests and a build, deployed every merge to staging automatically, and released to production behind feature flags with a 5% canary. Releases became daily; the one bad release that month rolled back automatically in four minutes.",
+    "code": "const releasesPerMonth = { before: 1, after: 22 };\nconsole.log(releasesPerMonth.after + \" releases, 1 automatic rollback\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-144-1",
+      "typeLabel": "Concept",
+      "question": "What does CI do on every push?",
+      "options": [
+        "Deploys to production",
+        "Builds and runs automated checks",
+        "Emails the team",
+        "Backs up the database"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is CD, if at all.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-144-2",
+      "typeLabel": "Concept",
+      "question": "What does 'build once, deploy many' mean?",
+      "options": [
+        "Build in production",
+        "The tested artefact is promoted unchanged through environments",
+        "Only one deploy per build",
+        "Build on every server"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Risky.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-144-3",
+      "typeLabel": "Concept",
+      "question": "What separates deploying from releasing a feature?",
+      "options": [
+        "Git tags",
+        "Feature flags",
+        "Code review",
+        "Minification"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-144-4",
+      "typeLabel": "Identify the bug",
+      "question": "Staging sends real emails to customers. Most likely?",
+      "options": [
+        "A slow server",
+        "Production configuration hard-coded or copied into staging",
+        "Too many tests",
+        "Feature flags"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-144-5",
+      "typeLabel": "Concept",
+      "question": "What should /health return when the database is down?",
+      "options": [
+        "200 always",
+        "A failure status such as 503 with details",
+        "Nothing",
+        "A redirect"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides the problem.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-144-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Release to 100% at once, or a canary with automatic rollback on errors?",
+      "options": [
+        "100% at once",
+        "Canary with rollback",
+        "Never release",
+        "Release at night only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Higher risk.",
+        "Correct.",
+        "No.",
+        "Does not reduce risk."
+      ]
+    }
+  ],
+  "summary": [
+    "CI checks every change; CD ships what passes.",
+    "Build once and promote the same artefact.",
+    "Validate configuration and expose health checks.",
+    "Roll out gradually with flags, canaries and fast rollback."
+  ],
+  "relatedProject": "project-58",
+  "next": "lesson-145",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "deployment and continuous integration",
+      "prompt": "Context: I am learning deployment and continuous integration in JavaScript.\nTask: Explain CI/CD, canaries and rollbacks using a restaurant testing a new dish on a few tables first, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "deployment and continuous integration drill",
+      "prompt": "Context: I have practised deployment and continuous integration.\nTask: Give me four pipeline configurations and ask which are unsafe.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "deployment and continuous integration bug",
+      "prompt": "Context: Our releases keep breaking production.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "deployment and continuous integration practice",
+      "prompt": "Context: I finished the deployment and continuous integration exercises.\nTask: Give me three deployment improvements to design: config validation, health checks and a canary.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "deployment and continuous integration review",
+      "prompt": "Context: Here is my code that uses deployment and continuous integration.\nTask: Review my pipeline and deployment for missing gates, environment leaks and slow rollback.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-144",
+  "title": "Deployment and continuous integration",
+  "slug": "lesson-144-deployment-and-continuous-integration",
+  "module": "M29",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Validate configuration at start-up",
+      "explanation": "Fail fast with every problem listed, instead of crashing later.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{port: 3000, databaseUrl: \"sqlite:./app.db\", apiBase: \"https://api.example.com\", logLevel: \"info\"}",
+        "Invalid configuration:\n- DATABASE_URL is required\n- PORT must be 1-65535\n- API_BASE_URL must use https\n- LOG_LEVEL is invalid"
+      ],
+      "mistakes": [
+        "Reading process.env deep inside the code, so a missing value crashes the first request at 3 a.m."
+      ],
+      "challenge": "Add a REQUIRED_IN_PRODUCTION list that only applies when NODE_ENV is production.",
+      "concepts": [
+        "configuration",
+        "fail fast"
+      ],
+      "difficulty": "intermediate",
+      "feature": "deployment",
+      "appType": "server start-up",
+      "id": "ex-144-01",
+      "files": {
+        "js": "examples/ex-144-01-config.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A health check endpoint",
+      "explanation": "Report whether the app and its dependencies are ready.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 {\"status\":\"ok\",\"version\":\"1.4.2\",\"checks\":{\"database\":\"ok\",\"cache\":\"ok\"}}",
+        "503 {\"status\":\"degraded\",\"version\":\"1.4.2\",\"checks\":{\"database\":\"down\",\"cache\":\"ok\"}}"
+      ],
+      "mistakes": [
+        "A health check that always returns 200, so traffic goes to a broken instance."
+      ],
+      "challenge": "Add a timeout so a hanging check counts as down.",
+      "concepts": [
+        "health checks",
+        "readiness"
+      ],
+      "difficulty": "advanced",
+      "feature": "deployment",
+      "appType": "server",
+      "id": "ex-144-02",
+      "files": {
+        "js": "examples/ex-144-02-health.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Feature flags with percentage rollout",
+      "explanation": "Deterministic bucketing: the same user always gets the same answer.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "newCheckout for 246 of 1000 users (target 25%)",
+        "same answer twice: true",
+        "staff override: true | darkMode: false"
+      ],
+      "mistakes": [
+        "Using Math.random() for each check, so users flip between old and new versions."
+      ],
+      "challenge": "Raise the rollout to 50% and confirm everyone in the first 25% stays included.",
+      "concepts": [
+        "feature flags",
+        "canary releases"
+      ],
+      "difficulty": "advanced",
+      "feature": "deployment",
+      "appType": "checkout",
+      "id": "ex-144-03",
+      "files": {
+        "js": "examples/ex-144-03-flags.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Automatic rollback on errors",
+      "explanation": "Compare the canary's error rate with the stable version and decide.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "wait: not enough traffic (120)",
+        "promote: canary 0.4% errors",
+        "rollback: canary 1.2% vs stable 0.3%"
+      ],
+      "mistakes": [
+        "Promoting after one minute and twenty requests."
+      ],
+      "challenge": "Add a latency check: roll back if the canary's p95 is 50% slower.",
+      "concepts": [
+        "canary releases",
+        "rollback"
+      ],
+      "difficulty": "advanced",
+      "feature": "deployment",
+      "appType": "release automation",
+      "id": "ex-144-04",
+      "files": {
+        "js": "examples/ex-144-04-rollback.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-144-a",
+    "exercise-144-b",
+    "exercise-144-c"
+  ]
+}

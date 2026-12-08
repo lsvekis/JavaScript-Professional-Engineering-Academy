@@ -78,7 +78,9 @@ const status = [
   { area: "Instructor mode (lesson plans, timing, discussion questions)", state: "planned" },
   { area: "Optional live AI (projects with browser+optional-ai runtime)", state: "planned", note: "No AI service is connected. All prompts are copy-and-paste." },
   { area: "Practice API for network lessons (fetch to api.example.com answered with fictional data)", state: "simulated", note: "Works offline; no real server is contacted" },
-  { area: "Levels 5–6 lessons (Modules 21–30) and Projects 31–60", state: "planned" },
+  { area: "Node, server, database and testing stand-ins for Level 5 (academy.fs, academy.process, academy.createServer, academy.db, academy.tests)", state: "simulated", note: "Same API shapes as node:fs/promises, node:http, SQLite drivers and node:test; everything runs in the browser sandbox and resets on each run" },
+  { area: "Practice AI chat endpoint for Module 28 (POST api.example.com/ai/chat)", state: "simulated", note: "Rule-based, deterministic replies; not a real model; 5 requests per run" },
+  { area: "Projects 31–60", state: "planned" },
 ];
 const limitations = [
   "Client-side tests help learners; they are not secret and cannot prevent tampering. Hidden cases are labelled as extra cases and readable in the downloads.",

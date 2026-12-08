@@ -1,0 +1,340 @@
+{
+  "number": 141,
+  "openingQuestion": "About one in five people has a disability that affects how they use the web. How do you build an application that works with a keyboard, a screen reader and zoom, and keep it that way as the code changes?",
+  "objective": "Engineer accessibility: use semantic HTML first, give every control a name, manage focus and keyboard interaction, announce changes with live regions, meet contrast requirements and automate accessibility checks.",
+  "prerequisites": [
+    "lesson-140",
+    "lesson-074"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "production-readiness",
+    "accessibility"
+  ],
+  "starter": {
+    "code": "const buttons = [\n  { html: \"<button>Book class</button>\", name: \"Book class\" },\n  { html: \"<button><svg></svg></button>\", name: \"\" },\n  { html: \"<button aria-label=\\\"Close dialog\\\">×</button>\", name: \"Close dialog\" }\n];\nfor (const b of buttons) console.log(b.name ? \"✓\" : \"✗ no accessible name:\", b.html);\n",
+    "note": "Production work is mostly checks: is it accessible, does it fit every screen, is the bundle small, does the pipeline stop bad builds, will you know when it breaks? Each check here is plain JavaScript you can run, the same logic real tools apply at larger scale."
+  },
+  "beginner": [
+    "**Accessibility** (a11y) means people can use your application however they interact: keyboard only, screen reader, voice control, zoom, reduced motion.",
+    "Start with **semantic HTML**: a real `<button>` is focusable, works with Enter and Space and is announced as a button. A `<div onclick>` is none of these.",
+    "Every control needs an **accessible name**: visible text, a `<label>` for inputs, or `aria-label` when there is no text (an icon button).",
+    "Text needs enough **contrast** with its background: at least 4.5:1 for normal text (WCAG AA). Colour must never be the only way information is shown."
+  ],
+  "professional": [
+    "Manage **focus**: move it into a dialog when it opens, keep it there, and return it to the trigger when it closes. Never remove focus outlines without a visible replacement.",
+    "Announce dynamic changes (\"3 results\", \"Saved\") with an `aria-live` region; screen readers do not notice DOM updates otherwise.",
+    "Use ARIA only to fill gaps HTML cannot: roles and states (`aria-expanded`, `aria-selected`) must be kept in sync by your JavaScript.",
+    "Automate what you can (axe-core, lint rules, tests that query by role and name) and test manually with a keyboard and a screen reader for what you cannot."
+  ],
+  "definitions": [
+    {
+      "term": "Accessible name",
+      "definition": "The text assistive technology announces for an element, from its content, label or aria-label."
+    },
+    {
+      "term": "Semantic HTML",
+      "definition": "Elements chosen for their meaning (button, nav, label) so browsers expose the right behaviour."
+    },
+    {
+      "term": "Focus management",
+      "definition": "Deliberately moving and restoring keyboard focus as the interface changes."
+    },
+    {
+      "term": "Live region",
+      "definition": "An element with aria-live whose changes are announced by screen readers."
+    },
+    {
+      "term": "Contrast ratio",
+      "definition": "A measure from 1:1 to 21:1 of the luminance difference between text and background."
+    }
+  ],
+  "visual": {
+    "object": "object-054",
+    "title": "Accessible interaction laboratory",
+    "caption": "Try components with the keyboard and see what a screen reader would announce."
+  },
+  "prediction": {
+    "code": "const label = \"\";\nconst ariaLabel = null;\nconst text = \"  \";\nconst name = (ariaLabel ?? label) || text.trim() || \"(no name)\";\nconsole.log(name);\n",
+    "question": "What is printed?",
+    "options": [
+      "(empty line)",
+      "null",
+      "(no name)",
+      "An error"
+    ],
+    "answer": 2,
+    "explanation": "ariaLabel is null so ?? gives \"\", and the trimmed text is also empty, so the fallback is used."
+  },
+  "debugging": "debug-141",
+  "scenario": {
+    "title": "Fixing a booking form for keyboard users",
+    "text": "A gym's booking form could not be completed with a keyboard: the time slots were divs, the error message was red text only and focus vanished after submitting. Replacing the slots with radio buttons, adding a live error summary and moving focus to it fixed all three issues in a day. An automated check in CI now fails the build when a control has no name.",
+    "code": "const issuesFixed = 3, newCiChecks = 1;\nconsole.log(issuesFixed + \" barriers removed, \" + newCiChecks + \" check guards them\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-141-1",
+      "typeLabel": "Concept",
+      "question": "Why prefer <button> over <div onclick>?",
+      "options": [
+        "It looks better",
+        "It is focusable, keyboard-operable and announced as a button by default",
+        "It is faster",
+        "Divs cannot have handlers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Styling is separate.",
+        "Correct.",
+        "No.",
+        "They can."
+      ]
+    },
+    {
+      "id": "q-141-2",
+      "typeLabel": "Concept",
+      "question": "What gives an icon-only button an accessible name?",
+      "options": [
+        "A title on the icon",
+        "aria-label (or visually hidden text)",
+        "A tooltip on hover",
+        "A CSS class"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unreliable.",
+        "Correct.",
+        "Not for keyboard or screen readers.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-141-3",
+      "typeLabel": "Concept",
+      "question": "Minimum WCAG AA contrast for normal text?",
+      "options": [
+        "3:1",
+        "4.5:1",
+        "7:1",
+        "2:1"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is large text.",
+        "Correct.",
+        "That is AAA.",
+        "Too low."
+      ]
+    },
+    {
+      "id": "q-141-4",
+      "typeLabel": "Identify the bug",
+      "question": "Search results update but screen-reader users hear nothing. Fix?",
+      "options": [
+        "Louder colours",
+        "Announce the count in an aria-live region",
+        "Reload the page",
+        "Add more results"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-141-5",
+      "typeLabel": "Concept",
+      "question": "A dialog closes. Where should focus go?",
+      "options": [
+        "Nowhere",
+        "Back to the element that opened it",
+        "The page top",
+        "The first link"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Lost focus.",
+        "Correct.",
+        "Disorienting.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-141-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Only automated checks, or automated checks plus keyboard and screen-reader testing?",
+      "options": [
+        "Automated only",
+        "Both",
+        "Manual only",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Misses many issues.",
+        "Correct.",
+        "Does not scale.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Use semantic HTML first.",
+    "Give every control an accessible name.",
+    "Manage focus and announce changes with live regions.",
+    "Meet contrast ratios and automate checks in CI."
+  ],
+  "relatedProject": "project-57",
+  "next": "lesson-142",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "accessibility engineering",
+      "prompt": "Context: I am learning accessibility engineering in JavaScript.\nTask: Explain accessible names, focus and live regions using a guided tour for someone who cannot see the building, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "accessibility engineering drill",
+      "prompt": "Context: I have practised accessibility engineering.\nTask: Give me five HTML snippets and ask which are inaccessible and why.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "accessibility engineering bug",
+      "prompt": "Context: Keyboard users get stuck in my modal.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "accessibility engineering practice",
+      "prompt": "Context: I finished the accessibility engineering exercises.\nTask: Give me three components to make fully keyboard and screen-reader accessible.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "accessibility engineering review",
+      "prompt": "Context: Here is my code that uses accessibility engineering.\nTask: Review my component for semantics, names, focus management, live updates and contrast.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-141",
+  "title": "Accessibility engineering",
+  "slug": "lesson-141-accessibility-engineering",
+  "module": "M29",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A small accessibility audit",
+      "explanation": "Check images, inputs and buttons in a page fragment for missing names.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 problems",
+        "- image 2 has no alt",
+        "- input #phone has no label (placeholder is not a label)",
+        "- button 2 has no accessible name"
+      ],
+      "mistakes": [
+        "Treating placeholder text as a label; it disappears when typing and is often not announced."
+      ],
+      "challenge": "Add a check for links whose text is just 'click here'.",
+      "concepts": [
+        "accessibility audit",
+        "accessible names"
+      ],
+      "difficulty": "intermediate",
+      "feature": "accessibility",
+      "appType": "booking page",
+      "env": "dom",
+      "id": "ex-141-01",
+      "files": {
+        "js": "examples/ex-141-01-audit.js",
+        "html": "examples/ex-141-01-audit.html"
+      }
+    },
+    {
+      "title": "Computing contrast ratios",
+      "explanation": "The WCAG formula from relative luminance, applied to a palette.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "#1f2328 on #ffffff 15.80:1 AA pass",
+        "#8b949e on #ffffff 3.08:1 AA fail",
+        "#0969da on #ffffff 5.19:1 AA pass",
+        "#ffffff on #ffd33d 1.43:1 AA fail"
+      ],
+      "mistakes": [
+        "Choosing grey text by eye on a bright monitor."
+      ],
+      "challenge": "Find the darkest grey that still fails, then the lightest that passes.",
+      "concepts": [
+        "contrast",
+        "WCAG"
+      ],
+      "difficulty": "advanced",
+      "feature": "accessibility",
+      "appType": "design system",
+      "id": "ex-141-02",
+      "files": {
+        "js": "examples/ex-141-02-contrast.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Announcing changes with a live region",
+      "explanation": "Search results update silently unless a live region says what changed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "polite | 3 classes found | 3 items",
+        "1 class found"
+      ],
+      "mistakes": [
+        "Updating the list without telling screen-reader users anything changed."
+      ],
+      "challenge": "Announce 'No classes found' when the list is empty.",
+      "concepts": [
+        "aria-live",
+        "dynamic content"
+      ],
+      "difficulty": "intermediate",
+      "feature": "accessibility",
+      "appType": "search",
+      "env": "dom",
+      "id": "ex-141-03",
+      "files": {
+        "js": "examples/ex-141-03-live-region.js",
+        "html": "examples/ex-141-03-live-region.html"
+      }
+    },
+    {
+      "title": "A keyboard-friendly disclosure",
+      "explanation": "A real button with aria-expanded kept in sync by JavaScript.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false",
+        "false true"
+      ],
+      "mistakes": [
+        "Using a div with a click handler: no focus, no keyboard support, no role."
+      ],
+      "challenge": "Add a second disclosure and close the first when the second opens.",
+      "concepts": [
+        "aria-expanded",
+        "keyboard"
+      ],
+      "difficulty": "intermediate",
+      "feature": "accessibility",
+      "appType": "info panel",
+      "env": "dom",
+      "id": "ex-141-04",
+      "files": {
+        "js": "examples/ex-141-04-disclosure.js",
+        "html": "examples/ex-141-04-disclosure.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-141-a",
+    "exercise-141-b",
+    "exercise-141-c"
+  ]
+}

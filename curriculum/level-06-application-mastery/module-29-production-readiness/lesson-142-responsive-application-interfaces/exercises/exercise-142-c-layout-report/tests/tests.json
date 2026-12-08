@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-142-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports each width",
+      "kind": "output",
+      "expect": [
+        "360px: timetable wider than screen; close icon target too small\n800px: close icon target too small\n1280px: close icon target too small",
+        "800px: single column"
+      ]
+    },
+    {
+      "name": "All ok",
+      "kind": "value",
+      "expr": "report({ minColumn: 200, gap: 0, targets: [], fixedWidths: [] }, [1000])[0]",
+      "expect": "1000px: ok"
+    }
+  ]
+}

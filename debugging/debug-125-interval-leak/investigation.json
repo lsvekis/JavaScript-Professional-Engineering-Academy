@@ -1,0 +1,28 @@
+{
+  "id": "debug-125",
+  "slug": "interval-leak",
+  "lesson": "lesson-125",
+  "level": 5,
+  "category": "Performance",
+  "title": "Closed widgets keep updating",
+  "env": "worker",
+  "problem": "Each widget starts a timer when opened. After opening and closing three widgets, all three timers are still running.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the active timers after closing.",
+    "Look at what close() does."
+  ],
+  "expected": "active timers after close: 0",
+  "actual": "active timers after close: 3",
+  "hints": [
+    "What does close() clean up?",
+    "The interval keeps running and keeps its closure alive.",
+    "Call clearInterval(id) in close and remove it from the set."
+  ],
+  "rootCause": "close() did not clear the interval, so every closed widget's timer kept running and kept its data in memory.",
+  "prevention": [
+    "Pair every setInterval and addEventListener with cleanup.",
+    "Return a dispose or close function from anything that starts work.",
+    "Check heap snapshots after repeated open and close."
+  ]
+}

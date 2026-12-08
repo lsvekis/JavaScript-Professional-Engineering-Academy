@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-131-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Runs once",
+      "kind": "output",
+      "expect": [
+        "first ready: 1",
+        "ready: 1",
+        "ready: 2"
+      ]
+    },
+    {
+      "name": "Cancel before emit",
+      "kind": "value",
+      "expr": "(() => { const b = createBus(); let n = 0; const off = b.once(\"x\", () => n++); off(); b.emit(\"x\"); return n; })()",
+      "expect": 0
+    }
+  ]
+}

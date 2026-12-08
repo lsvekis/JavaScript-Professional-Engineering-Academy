@@ -1,0 +1,341 @@
+{
+  "number": 115,
+  "openingQuestion": "Signing in feels simple to users. What must a server do so that passwords stay safe even if the database leaks, and so users only see what they are allowed to?",
+  "objective": "Explain authentication and authorisation: hash passwords with a salt, compare securely, manage sessions or signed tokens, and enforce permissions with 401 and 403.",
+  "prerequisites": [
+    "lesson-114"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "server-side",
+    "authentication"
+  ],
+  "starter": {
+    "code": "async function sha256(text) {\n  const bytes = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(text));\n  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, \"0\")).join(\"\");\n}\n(async () => {\n  console.log((await sha256(\"hunter2\")).slice(0, 16) + \"…\");\n  console.log((await sha256(\"hunter3\")).slice(0, 16) + \"…\");\n})();\n",
+    "note": "These examples use the Web Crypto API (`crypto.subtle`), which also exists in Node.js. All users, passwords and keys here are fictional practice values."
+  },
+  "beginner": [
+    "**Authentication** answers *who are you?* (signing in). **Authorisation** answers *what may you do?* (permissions).",
+    "Never store passwords as plain text. Store a **hash**: a one-way fingerprint. To check a sign-in, hash the typed password the same way and compare.",
+    "A **salt** is a random value stored with each hash, so two users with the same password get different hashes and precomputed tables are useless.",
+    "After sign-in the server remembers the user with a **session** (a random id in a cookie, looked up on the server) or a **signed token** the client sends back with each request."
+  ],
+  "professional": [
+    "Use a slow password-hashing function designed for the job: bcrypt, scrypt or Argon2 (or PBKDF2 with many iterations). Fast hashes such as plain SHA-256 can be guessed billions of times per second.",
+    "Compare secrets in constant time (`crypto.timingSafeEqual` in Node) and return the same message for an unknown user and a wrong password.",
+    "Session cookies should be `HttpOnly`, `Secure` and `SameSite=Lax` (or Strict). Tokens must be signed (HMAC or public-key), carry an expiry, and be checked on every request.",
+    "Answer **401** when the user is not authenticated and **403** when they are but lack permission. Check permissions on the server for every action, including access to other users' records."
+  ],
+  "definitions": [
+    {
+      "term": "Authentication",
+      "definition": "Verifying who a user is, for example with a password."
+    },
+    {
+      "term": "Authorisation",
+      "definition": "Deciding what an authenticated user is allowed to do."
+    },
+    {
+      "term": "Hash",
+      "definition": "A one-way function output; the same input always gives the same hash, but the input cannot be recovered."
+    },
+    {
+      "term": "Salt",
+      "definition": "A random value combined with a password before hashing, unique per user."
+    },
+    {
+      "term": "HMAC",
+      "definition": "A hash-based signature made with a secret key, used to detect tampering."
+    }
+  ],
+  "visual": {
+    "object": "object-086",
+    "title": "Request-response lifecycle",
+    "caption": "See where a session cookie or token is checked on each request, and where a 401 or 403 stops it."
+  },
+  "prediction": {
+    "code": "const cookie = \"sid=abc; role=admin\";\nconst role = /role=(\\w+)/.exec(cookie)[1];\nconsole.log(role === \"admin\" ? \"admin panel\" : \"home\");\n",
+    "question": "Why is this dangerous on a server?",
+    "options": [
+      "Regex is slow",
+      "The user can edit their own cookie and become admin",
+      "Cookies are always encrypted",
+      "It is not dangerous"
+    ],
+    "answer": 1,
+    "explanation": "Anything the client sends can be changed. Roles must come from server-side data (or a verified signature)."
+  },
+  "debugging": "debug-115",
+  "scenario": {
+    "title": "A customer portal",
+    "text": "A utility company's portal lets customers view their bills. After a security review, every bill request checks that the bill belongs to the signed-in customer, passwords are stored with Argon2, and sessions expire after 30 minutes of inactivity.",
+    "code": "const bill = { id: 77, customerId: 12 };\nconst user = { id: 13 };\nconsole.log(bill.customerId === user.id ? 200 : 403);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-115-1",
+      "typeLabel": "Concept",
+      "question": "What is the difference between authentication and authorisation?",
+      "options": [
+        "None",
+        "Authentication is who you are; authorisation is what you may do",
+        "Authorisation happens first",
+        "Authentication is only for admins"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They differ.",
+        "Correct.",
+        "Authentication comes first.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-115-2",
+      "typeLabel": "Concept",
+      "question": "Why add a salt to each password hash?",
+      "options": [
+        "To make it shorter",
+        "So equal passwords get different hashes and precomputed tables fail",
+        "To encrypt it",
+        "To allow decryption"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Hashing is not encryption.",
+        "Hashes cannot be decrypted."
+      ]
+    },
+    {
+      "id": "q-115-3",
+      "typeLabel": "Concept",
+      "question": "Signed in, but trying to delete someone else's post. Which status?",
+      "options": [
+        "401",
+        "403",
+        "404",
+        "200"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They are signed in.",
+        "Correct.",
+        "Possible to hide existence, but 403 is the standard answer.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-115-4",
+      "typeLabel": "Identify the bug",
+      "question": "GET /orders/:id checks the user is signed in, then returns any order by id. What is the vulnerability?",
+      "options": [
+        "XSS",
+        "Insecure direct object reference: users can read others' orders",
+        "SQL injection",
+        "CSRF"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-115-5",
+      "typeLabel": "Concept",
+      "question": "Which cookie flag stops JavaScript in the page reading the session cookie?",
+      "options": [
+        "Secure",
+        "HttpOnly",
+        "SameSite",
+        "Path"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Secure means HTTPS only.",
+        "Correct.",
+        "Limits cross-site sending.",
+        "Limits the path."
+      ]
+    },
+    {
+      "id": "q-115-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Store passwords with SHA-256(password) or bcrypt/Argon2 with a salt?",
+      "options": [
+        "SHA-256",
+        "bcrypt/Argon2",
+        "Either",
+        "Plain text"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too fast to resist guessing.",
+        "Correct.",
+        "No.",
+        "Never."
+      ]
+    }
+  ],
+  "summary": [
+    "Authentication is who; authorisation is what.",
+    "Store slow, salted password hashes; never plain text.",
+    "Use secure session cookies or signed, expiring tokens.",
+    "Check permissions on the server for every request: 401 vs 403."
+  ],
+  "relatedProject": "project-48",
+  "next": "lesson-116",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "authentication and authorisation",
+      "prompt": "Context: I am learning authentication and authorisation in JavaScript.\nTask: Explain authentication, authorisation, sessions and hashing using a hotel (check-in, room keys, staff-only areas) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "authentication and authorisation drill",
+      "prompt": "Context: I have practised authentication and authorisation.\nTask: Give me five request scenarios and ask whether each should get 200, 401 or 403.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "authentication and authorisation bug",
+      "prompt": "Context: Users can see each other's orders by changing the number in the URL.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "authentication and authorisation practice",
+      "prompt": "Context: I finished the authentication and authorisation exercises.\nTask: Give me three exercises on password checks, sessions and permissions with fictional users.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "authentication and authorisation review",
+      "prompt": "Context: Here is my code that uses authentication and authorisation.\nTask: Review my sign-in and permission code for plain-text passwords, leaky messages and missing ownership checks.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-115",
+  "title": "Authentication and authorization concepts",
+  "slug": "lesson-115-authentication-and-authorization-concepts",
+  "module": "M23",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Salted password hashes",
+      "explanation": "The same password with different salts gives different hashes; verification repeats the work with the stored salt.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "same password, same hash? false",
+        "stored: salt-a1:192837c754ec7c6e…",
+        "right password: true",
+        "wrong password: false"
+      ],
+      "mistakes": [
+        "Using a fast unsalted hash such as SHA-256(password)."
+      ],
+      "challenge": "Generate the salt with crypto.getRandomValues instead of a fixed string.",
+      "concepts": [
+        "hashing",
+        "salt",
+        "PBKDF2"
+      ],
+      "difficulty": "intermediate",
+      "feature": "authentication",
+      "appType": "accounts",
+      "id": "ex-115-01",
+      "files": {
+        "js": "examples/ex-115-01-salted-hash.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Sessions with a random id",
+      "explanation": "The server stores session data; the browser only holds an unguessable id in a cookie.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "sid=sess-000001; HttpOnly; Secure; SameSite=Lax; Path=/",
+        "42",
+        "null",
+        "null"
+      ],
+      "mistakes": [
+        "Storing the user id itself in a plain cookie, which the user can edit."
+      ],
+      "challenge": "Add signOut(sid) that deletes the session.",
+      "concepts": [
+        "sessions",
+        "cookies"
+      ],
+      "difficulty": "intermediate",
+      "feature": "authentication",
+      "appType": "web app",
+      "id": "ex-115-02",
+      "files": {
+        "js": "examples/ex-115-02-sessions.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Signed tokens with HMAC",
+      "explanation": "A token carries data plus a signature; changing the data breaks the signature.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "accepted: user 7 role staff",
+        "rejected: bad signature"
+      ],
+      "mistakes": [
+        "Trusting a token's contents without verifying the signature (or accepting an \"alg: none\" token)."
+      ],
+      "challenge": "Add an exp (expiry) field and reject expired tokens.",
+      "concepts": [
+        "HMAC",
+        "tokens",
+        "integrity"
+      ],
+      "difficulty": "advanced",
+      "feature": "authentication",
+      "appType": "API",
+      "id": "ex-115-03",
+      "files": {
+        "js": "examples/ex-115-03-signed-token.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "401, 403 and ownership checks",
+      "explanation": "Authenticate first, then check role and ownership for each action.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "401 Sign in required",
+        "200 Invoice 1: $120",
+        "403 Not your invoice",
+        "200 Invoice 2: $80",
+        "404 Not found"
+      ],
+      "mistakes": [
+        "Checking only that a user is signed in, so anyone can read /invoices/2 by changing the id (an IDOR bug)."
+      ],
+      "challenge": "Return 404 instead of 403 for other users' invoices so ids cannot be probed, and discuss the trade-off.",
+      "concepts": [
+        "authorisation",
+        "IDOR"
+      ],
+      "difficulty": "advanced",
+      "feature": "authentication",
+      "appType": "billing",
+      "id": "ex-115-04",
+      "files": {
+        "js": "examples/ex-115-04-authorise.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-115-a",
+    "exercise-115-b",
+    "exercise-115-c"
+  ]
+}

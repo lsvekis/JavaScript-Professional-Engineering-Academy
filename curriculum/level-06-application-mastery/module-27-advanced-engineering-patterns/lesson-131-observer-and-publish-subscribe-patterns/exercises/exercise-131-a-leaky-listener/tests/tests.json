@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-131-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only panel B listens",
+      "kind": "output",
+      "expect": [
+        "panel B got update"
+      ]
+    },
+    {
+      "name": "One listener left",
+      "kind": "value",
+      "expr": "listeners.size",
+      "expect": 1
+    }
+  ]
+}

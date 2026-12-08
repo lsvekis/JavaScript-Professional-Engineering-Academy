@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-143-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "No debug output in production",
+      "kind": "output",
+      "expect": [
+        "{id: 1, saved: true}"
+      ]
+    }
+  ]
+}

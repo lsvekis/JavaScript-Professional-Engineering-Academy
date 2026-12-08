@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A pagination helper",
+  "objective": "Write a reusable paginate function with links for the next and previous pages.",
+  "instructions": [
+    "Write `paginate(rows, query, basePath)`.",
+    "pages is at least 1, even for an empty list.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "12 rows, page 2, limit 5",
+  "expectedOutput": "{\"data\":[6,7,8,9,10],\"meta\":{\"page\":2,\"limit\":5,\"total\":12,\"pages\":3},\"links\":{\"next\":\"/orders?page=3&limit=5\",\"prev\":\"/orders?page=1&limit=5\"}}\n{\"page\":1,\"limit\":100,\"total\":12,\"pages\":1}",
+  "hints": [
+    "Number(query.get(\"limit\")) || 10, then Math.min(Math.max(...)).",
+    "pages = Math.max(1, Math.ceil(total / limit)).",
+    "const link = (p) => `${basePath}?page=${p}&limit=${limit}`;"
+  ],
+  "id": "exercise-112-c",
+  "dir": "exercises/exercise-112-c-paginate"
+}

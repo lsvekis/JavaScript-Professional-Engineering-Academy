@@ -1,0 +1,27 @@
+{
+  "id": "debug-006",
+  "slug": "points-never-increase",
+  "lesson": "lesson-006",
+  "level": 1,
+  "category": "Logic error",
+  "title": "The loyalty points never increase",
+  "problem": "A loyalty program should add 50 points per purchase. After three purchases the balance still shows 100.",
+  "reproduce": [
+    "Press **Run Code** and read the final balance.",
+    "Compare it with the expected 250.",
+    "Look at each line that should change the balance."
+  ],
+  "expected": "Points: 250",
+  "actual": "Points: 100",
+  "hints": [
+    "The value of points is printed correctly; it simply never changes. Which lines should change it?",
+    "`points + 50` calculates a new number but does not store it anywhere.",
+    "Store the result: `points = points + 50;` or `points += 50;`."
+  ],
+  "rootCause": "An expression statement such as `points + 50;` evaluates to 150 and discards the result. Only an assignment changes a variable.",
+  "prevention": [
+    "Every line meant to change a variable must contain = (or +=, -=).",
+    "Log the variable after each step when a value does not change.",
+    "Linters flag unused expressions (no-unused-expressions)."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-030",
+  "slug": "unknown-id-deletes-last",
+  "lesson": "lesson-030",
+  "level": 2,
+  "category": "Edge case",
+  "title": "Deleting an unknown contact deletes the last one",
+  "problem": "A stale button tries to delete contact 7, which no longer exists, and the last contact in the list disappears.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the index findIndex returns.",
+    "Look up what splice does with a negative start."
+  ],
+  "expected": "Contacts: Ada, Grace, Linus",
+  "actual": "Contacts: Ada, Grace",
+  "hints": [
+    "What does findIndex return when nothing matches?",
+    "splice(-1, 1) starts one from the end.",
+    "Return early when i is -1."
+  ],
+  "rootCause": "findIndex returns -1 for a missing item, and splice treats a negative start as counting from the end, so the last element was removed.",
+  "prevention": [
+    "Always handle the not-found case (-1, undefined) before using a search result.",
+    "Return a success value from update and delete functions.",
+    "Test operations with ids that do not exist."
+  ]
+}

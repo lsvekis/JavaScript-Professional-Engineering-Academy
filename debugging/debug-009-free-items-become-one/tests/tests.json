@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-009",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Quantity: 0",
+      "kind": "output",
+      "expect": [
+        "Quantity: 0"
+      ]
+    },
+    {
+      "name": "shown keeps 0",
+      "kind": "value",
+      "expr": "shown",
+      "expect": 0
+    }
+  ]
+}

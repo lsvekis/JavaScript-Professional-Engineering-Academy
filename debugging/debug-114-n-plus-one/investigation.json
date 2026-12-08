@@ -1,0 +1,28 @@
+{
+  "id": "debug-114",
+  "slug": "n-plus-one",
+  "lesson": "lesson-114",
+  "level": 5,
+  "category": "Databases",
+  "title": "The order list makes too many queries",
+  "env": "worker",
+  "problem": "Listing 3 orders with their customer names runs 4 queries; with 1,000 orders it would run 1,001. The report should use at most 2 queries.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the query count.",
+    "Find the query inside the loop."
+  ],
+  "expected": "Ada: 2 orders, Sam: 1 orders\nqueries: 2",
+  "actual": "queries: 4",
+  "hints": [
+    "How many queries run inside the loop?",
+    "Load all the customers you need once, before the loop.",
+    "Build a Map from id to name and look names up in memory (or use a JOIN in a full SQL database)."
+  ],
+  "rootCause": "A query ran inside the loop for every order (the N+1 problem), so the number of queries grew with the number of rows.",
+  "prevention": [
+    "Load related rows in one query (a JOIN or WHERE id IN (...)).",
+    "Count queries in tests for list endpoints.",
+    "Watch for await db calls inside loops."
+  ]
+}

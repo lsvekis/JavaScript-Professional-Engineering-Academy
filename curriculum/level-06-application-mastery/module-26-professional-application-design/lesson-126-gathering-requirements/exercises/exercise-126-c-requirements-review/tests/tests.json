@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-126-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds every issue",
+      "kind": "output",
+      "expect": [
+        "R4: missing days",
+        "R2: duplicate id",
+        "R2: vague wording",
+        "R5: vague wording",
+        "musts need 12 days, budget is 10"
+      ]
+    },
+    {
+      "name": "Clean list",
+      "kind": "value",
+      "expr": "review([{ id: \"A\", text: \"Export CSV\", priority: \"must\", days: 2 }], 5).length",
+      "expect": 0
+    }
+  ]
+}

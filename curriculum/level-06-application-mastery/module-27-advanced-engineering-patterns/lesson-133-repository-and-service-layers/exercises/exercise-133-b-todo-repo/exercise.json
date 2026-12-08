@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "A to-do repository",
+  "objective": "Write an in-memory repository with a small, purposeful interface.",
+  "instructions": [
+    "Write `createTodoRepo()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three todos",
+  "expectedOutput": "{id: 2, title: \"Fix bug\", done: true}\nnull\n[\"Write tests\", \"Deploy\"]",
+  "hints": [
+    "Keep a Map and a nextId counter inside the function.",
+    "complete sets done = true on the stored todo and returns a copy.",
+    "listOpen filters [...map.values()]."
+  ],
+  "id": "exercise-133-b",
+  "dir": "exercises/exercise-133-b-todo-repo"
+}

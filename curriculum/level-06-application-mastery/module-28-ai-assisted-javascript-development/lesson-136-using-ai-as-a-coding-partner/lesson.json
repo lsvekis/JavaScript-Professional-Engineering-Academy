@@ -1,0 +1,339 @@
+{
+  "number": 136,
+  "openingQuestion": "An AI assistant can write a function in seconds, explain an error or suggest tests. What should you hand it, what should you keep, and how do you stay the engineer responsible for the result?",
+  "objective": "Use an AI assistant as a coding partner: choose tasks it suits, give it the context it needs, work in small verified steps, and keep ownership of design, security and correctness.",
+  "prerequisites": [
+    "lesson-135"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "ai-assisted-development",
+    "ai-workflow"
+  ],
+  "starter": {
+    "code": "async function ask(prompt) {\n  const res = await fetch(\"https://api.example.com/ai/chat\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\", Authorization: \"Bearer demo-ai-key\" },\n    body: JSON.stringify({ prompt })\n  });\n  if (!res.ok) throw new Error(\"AI request failed: \" + res.status);\n  return (await res.json()).reply;\n}\nask(\"summarize: AI assistants predict likely code from patterns. They can be confidently wrong. You verify.\")\n  .then((reply) => console.log(\"AI says:\", reply))\n  .catch((e) => console.log(e.message));\n",
+    "note": "The code runner includes a practice AI endpoint, `POST https://api.example.com/ai/chat`, which needs the fictional key `Bearer demo-ai-key`. It is a small rule-based stand-in, not a real model: start a prompt with summarize:, classify:, extract:, tags: or code: and it answers predictably, so lessons and tests can check the results. It allows 5 requests per run and never contacts a real AI service. Never put a real API key in browser code."
+  },
+  "beginner": [
+    "An AI coding assistant is a **language model**: it predicts likely text (including code) from patterns in what it was trained on and what you give it. It does not run your code or know your project unless you show it.",
+    "It is good at **drafts and explanations**: boilerplate, examples, explaining an error message, suggesting test cases, renaming and reformatting.",
+    "It can be **confidently wrong**: invented functions, outdated APIs, subtle off-by-one errors, insecure patterns. Treat every answer as a suggestion from a fast junior colleague.",
+    "You stay responsible. Read the code, run it, test it, and only keep what you understand."
+  ],
+  "professional": [
+    "Work in **small steps**: one function or one change at a time, each verified by tests before the next. Large generated changes hide large mistakes.",
+    "Provide **context**: the relevant code, the error, versions, constraints and the expected behaviour. Missing context is the main cause of plausible but wrong answers.",
+    "Never paste **secrets**, customer data or private code into a tool your organisation has not approved. Check the data and licence policies.",
+    "Keep design decisions, security reviews and the final say on architecture with people. Use AI to explore options faster, not to skip thinking."
+  ],
+  "definitions": [
+    {
+      "term": "Language model",
+      "definition": "A system trained to predict likely next text from patterns in large amounts of text and code."
+    },
+    {
+      "term": "Prompt",
+      "definition": "The instructions and context you send to an AI model."
+    },
+    {
+      "term": "Hallucination",
+      "definition": "A confident but incorrect answer, such as an API that does not exist."
+    },
+    {
+      "term": "Context window",
+      "definition": "The amount of text a model can consider at once, including your prompt and its reply."
+    },
+    {
+      "term": "Human in the loop",
+      "definition": "A workflow where a person reviews and approves AI output before it is used."
+    }
+  ],
+  "visual": {
+    "object": "object-099",
+    "title": "AI-generated code verification laboratory",
+    "caption": "Run AI-written code against tests and see what a quick read would have missed."
+  },
+  "prediction": {
+    "code": "const suggested = [3, 1, 2].sort();\nconst numbers = [10, 9, 100].sort();\nconsole.log(suggested.join(), numbers.join());\n",
+    "question": "An assistant says sort() sorts numbers. What is printed?",
+    "options": [
+      "1,2,3 9,10,100",
+      "1,2,3 10,100,9",
+      "3,1,2 10,9,100",
+      "1,2,3 100,10,9"
+    ],
+    "answer": 1,
+    "explanation": "sort() compares strings by default: single digits look right, but \"10\" < \"100\" < \"9\"."
+  },
+  "debugging": "debug-136",
+  "scenario": {
+    "title": "A week with an AI pair",
+    "text": "A developer used an assistant for a week on a reporting feature. It wrote the CSV parser draft, 14 test cases and the JSDoc in minutes. Two suggestions were wrong (an API that does not exist and a date off by one month) and the tests caught both. The developer kept the design and the database queries in their own hands.",
+    "code": "const suggestions = 23, caughtByTests = 2;\nconsole.log(caughtByTests + \" of \" + suggestions + \" suggestions failed their tests\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-136-1",
+      "typeLabel": "Concept",
+      "question": "What is an AI coding assistant actually doing?",
+      "options": [
+        "Running your code",
+        "Predicting likely text and code from patterns and your prompt",
+        "Searching Stack Overflow live",
+        "Compiling"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It does not run it.",
+        "Correct.",
+        "Not necessarily.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-136-2",
+      "typeLabel": "Concept",
+      "question": "Which task is the best fit?",
+      "options": [
+        "Choosing the company's architecture",
+        "Drafting test cases you will review",
+        "Writing the encryption code unsupervised",
+        "Approving a pull request"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Human decision.",
+        "Correct: easy to verify.",
+        "High risk.",
+        "Human responsibility."
+      ]
+    },
+    {
+      "id": "q-136-3",
+      "typeLabel": "Identify the bug",
+      "question": "Suggested code calls str.capitalize(). What is likely?",
+      "options": [
+        "It works",
+        "A hallucinated method: strings have no capitalize()",
+        "A syntax error",
+        "A slow method"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "It parses fine.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-136-4",
+      "typeLabel": "Concept",
+      "question": "What should you never paste into an unapproved AI tool?",
+      "options": [
+        "A public error message",
+        "API keys and customer data",
+        "A small code snippet you wrote",
+        "A question"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Usually fine.",
+        "Correct.",
+        "Usually fine, check policy.",
+        "Fine."
+      ]
+    },
+    {
+      "id": "q-136-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Ask for a whole feature at once, or one small verified step at a time?",
+      "options": [
+        "Whole feature",
+        "Small verified steps",
+        "Neither",
+        "Ask twice and merge"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides mistakes.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-136-6",
+      "typeLabel": "Concept",
+      "question": "Who is responsible for AI-written code you commit?",
+      "options": [
+        "The AI vendor",
+        "You and your team",
+        "Nobody",
+        "The reviewer only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Shared, but you first."
+      ]
+    }
+  ],
+  "summary": [
+    "Assistants predict code; they do not know your project.",
+    "Use them for drafts, explanations and tests you can verify.",
+    "Give context, work in small steps and test everything.",
+    "Keep secrets out and ownership in."
+  ],
+  "relatedProject": "project-53",
+  "next": "lesson-137",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "using AI as a coding partner",
+      "prompt": "Context: I am learning using AI as a coding partner in JavaScript.\nTask: Explain working with an AI assistant using a fast, eager junior colleague as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "using AI as a coding partner drill",
+      "prompt": "Context: I have practised using AI as a coding partner.\nTask: Give me five tasks and ask which suit an AI assistant and why.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "using AI as a coding partner bug",
+      "prompt": "Context: The code my assistant wrote passes a quick look but fails in production.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "using AI as a coding partner practice",
+      "prompt": "Context: I finished the using AI as a coding partner exercises.\nTask: Give me three small tasks to do with an assistant and a verification step each.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "using AI as a coding partner review",
+      "prompt": "Context: Here is my code that uses using AI as a coding partner.\nTask: Review my AI-assisted workflow for missing verification, leaked secrets and oversized changes.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-136",
+  "title": "Using AI as a coding partner",
+  "slug": "lesson-136-using-ai-as-a-coding-partner",
+  "module": "M28",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Which tasks suit an assistant?",
+      "explanation": "A small rubric scores tasks by how easy they are to verify and how risky a mistake would be.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "good fit        Write JSDoc comments for a utility",
+        "good fit        Generate test cases for a date parser",
+        "keep human-led  Write the password hashing code",
+        "good fit        Explain a stack trace",
+        "keep human-led  Choose the database for the product"
+      ],
+      "mistakes": [
+        "Delegating the riskiest, least checkable work because it looks hardest."
+      ],
+      "challenge": "Add 'Refactor a 900-line file in one go' and score it honestly.",
+      "concepts": [
+        "AI workflow",
+        "risk"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "task planning",
+      "id": "ex-136-01",
+      "files": {
+        "js": "examples/ex-136-01-suitability.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Asking the practice assistant",
+      "explanation": "Send a prompt to the practice endpoint and read the reply and token usage.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 practice-model-1",
+        "reply: positive",
+        "tokens: 11 in, 1 out"
+      ],
+      "mistakes": [
+        "Ignoring token usage, which is how real AI services are billed."
+      ],
+      "challenge": "Change the text to a complaint and see the classification change.",
+      "concepts": [
+        "AI API",
+        "tokens"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "feedback tool",
+      "id": "ex-136-02",
+      "files": {
+        "js": "examples/ex-136-02-ask.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking an invented API",
+      "explanation": "An assistant suggested `list.last()`. A two-line check shows it does not exist.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Array.prototype.last exists? false",
+        "real alternatives: wed wed",
+        "suggestion was: const newest = bookings.last();"
+      ],
+      "mistakes": [
+        "Pasting the suggestion and finding the TypeError in production."
+      ],
+      "challenge": "Check whether `Object.groupBy` exists in this browser before using it.",
+      "concepts": [
+        "hallucination",
+        "verification"
+      ],
+      "difficulty": "beginner",
+      "feature": "AI-assisted development",
+      "appType": "code review",
+      "id": "ex-136-03",
+      "files": {
+        "js": "examples/ex-136-03-hallucinated.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Small verified steps",
+      "explanation": "Each step has a check; work stops at the first failing check instead of piling up changes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ parse CSV line",
+        "✓ trim cells",
+        "✗ convert numbers",
+        "stop: fix this step before asking for the next"
+      ],
+      "mistakes": [
+        "Accepting a 300-line generated change and debugging all of it at once."
+      ],
+      "challenge": "Fix the number step (replace the comma with a dot first) and run again.",
+      "concepts": [
+        "incremental development",
+        "verification"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI-assisted development",
+      "appType": "CSV import",
+      "id": "ex-136-04",
+      "files": {
+        "js": "examples/ex-136-04-small-steps.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-136-a",
+    "exercise-136-b",
+    "exercise-136-c"
+  ]
+}

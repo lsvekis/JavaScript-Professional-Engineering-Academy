@@ -1,0 +1,24 @@
+{
+  "investigation": "debug-027",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Cart keeps 3 items",
+      "kind": "output",
+      "expect": [
+        "Preview: Tea, Mug",
+        "Items in cart: 3"
+      ]
+    },
+    {
+      "name": "cart unchanged",
+      "kind": "value",
+      "expr": "cart",
+      "expect": [
+        "Tea",
+        "Mug",
+        "Cake"
+      ]
+    }
+  ]
+}

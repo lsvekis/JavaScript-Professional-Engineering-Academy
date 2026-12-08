@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-058",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints menu open: true",
+      "kind": "output",
+      "expect": [
+        "menu open: true"
+      ]
+    },
+    {
+      "name": "Clicking elsewhere closes it",
+      "kind": "value",
+      "expr": "(document.body.click(), menu.hidden)",
+      "expect": true
+    }
+  ]
+}

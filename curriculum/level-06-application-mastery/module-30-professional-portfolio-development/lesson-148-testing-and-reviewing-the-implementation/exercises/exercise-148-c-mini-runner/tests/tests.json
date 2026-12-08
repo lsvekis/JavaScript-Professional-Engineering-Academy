@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-148-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Runner report",
+      "kind": "output",
+      "expect": [
+        "\u2713 totals two items\n\u2713 empty cart is 0\n\u2717 rejects negative qty: negative total\n2 passed, 1 failed\nuntested: R4\nfailing requirements: R3"
+      ]
+    },
+    {
+      "name": "All good",
+      "kind": "value",
+      "expr": "(() => { const r = createRunner([\"A\"]); r.test(\"t\", [\"A\"], () => {}); return r.run().slice(-2).join(\"|\"); })()",
+      "expect": "untested: none|failing requirements: none"
+    }
+  ]
+}

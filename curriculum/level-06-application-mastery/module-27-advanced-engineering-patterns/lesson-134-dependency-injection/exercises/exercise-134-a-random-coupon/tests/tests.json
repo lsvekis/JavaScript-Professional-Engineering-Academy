@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-134-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Predictable coupon",
+      "kind": "output",
+      "expect": [
+        "SPRING-5500"
+      ]
+    },
+    {
+      "name": "Lowest value",
+      "kind": "value",
+      "expr": "makeCoupon(\"X\", () => 0)",
+      "expect": "X-1000"
+    }
+  ]
+}

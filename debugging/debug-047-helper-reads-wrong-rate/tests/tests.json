@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-047",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 100 -> 92",
+      "kind": "output",
+      "expect": [
+        "100 -> 92"
+      ]
+    },
+    {
+      "name": "line is correct",
+      "kind": "value",
+      "expr": "line",
+      "expect": "100 -> 92"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The listener that never leaves",
+  "objective": "See why unsubscribing matters and fix it.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "panel B got update",
+      "panel A got update, then panel B got update",
+      "Nothing",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Panel A never unsubscribed, so both listeners run."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make openPanel return the unsubscribe function, keep it for panel A and call it before opening panel B.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two panels",
+  "expectedOutput": "panel B got update",
+  "hints": [
+    "subscribe already returns a function.",
+    "return subscribe(...) from openPanel.",
+    "const closeA = openPanel(\"panel A\"); closeA();"
+  ],
+  "id": "exercise-131-a",
+  "dir": "exercises/exercise-131-a-leaky-listener"
+}

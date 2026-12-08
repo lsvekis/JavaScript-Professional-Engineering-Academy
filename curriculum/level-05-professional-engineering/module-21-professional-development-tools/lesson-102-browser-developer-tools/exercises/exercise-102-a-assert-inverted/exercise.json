@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The assertion fires for the wrong items",
+  "objective": "Use console.assert correctly.",
+  "prediction": {
+    "question": "Which items produce an assertion message?",
+    "options": [
+      "Mug",
+      "Lamp and Pen",
+      "All three",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "console.assert prints when the condition is FALSE. The condition should describe what must be true."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Rewrite the condition so it states what must be true (quantity is not negative), so only Mug is reported.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three items",
+  "expectedOutput": "Assertion failed: Mug has negative stock",
+  "hints": [
+    "When does console.assert print?",
+    "When its first argument is falsy.",
+    "console.assert(item.qty >= 0, ...)"
+  ],
+  "id": "exercise-102-a",
+  "dir": "exercises/exercise-102-a-assert-inverted"
+}

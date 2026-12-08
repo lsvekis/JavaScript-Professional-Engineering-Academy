@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-146-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Writes the brief",
+      "kind": "output",
+      "expect": [
+        "ShiftMate: for volunteer coordinators\nProblem: shift rotas live in group chats and get lost\nMVP: rota view, sign up, swap shifts (15 days)\nLater: SMS reminders\nSkills: ui, state, storage, testing\nRisk: fewer than 5 skills shown",
+        "no MVP features"
+      ]
+    },
+    {
+      "name": "Time risk",
+      "kind": "value",
+      "expr": "brief({ name: \"a\", user: \"b\", problem: \"c\", features: [{ name: \"f\", days: 9, mvp: true }], weeks: 1, skills: [1, 2, 3, 4, 5] }).at(-1)",
+      "expect": "Risk: MVP needs 9 days but only 5 are available"
+    },
+    {
+      "name": "Missing user",
+      "kind": "value",
+      "expr": "(() => { try { brief({ name: \"a\", features: [] }); } catch (e) { return e.message; } })()",
+      "expect": "user is required"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Enforce dependency rules",
+  "objective": "Check imports against a list of allowed layer dependencies.",
+  "instructions": [
+    "Write `violations(modules, rules)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five modules",
+  "expectedOutput": "CartPage (ui) may not import cartRepo (data)\nCart (domain) may not import checkout (application)",
+  "hints": [
+    "Loop over Object.entries(modules), then over each imports array.",
+    "Look up the imported module's layer.",
+    "Allowed when same layer or rules[from].includes(toLayer)."
+  ],
+  "id": "exercise-128-b",
+  "dir": "exercises/exercise-128-b-dependency-rules"
+}

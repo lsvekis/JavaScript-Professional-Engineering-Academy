@@ -1,0 +1,26 @@
+{
+  "id": "debug-004",
+  "slug": "object-object-in-log",
+  "lesson": "lesson-004",
+  "level": 1,
+  "category": "Unreadable output",
+  "title": "The cart log shows [object Object]",
+  "problem": "A developer logs the cart to check its contents, but the console only shows `Cart: [object Object]`, which hides the data needed to debug.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the first line with the second line: why does one show data and the other not?"
+  ],
+  "expected": "Cart: {items: 3, total: 135} on the first line, then Total: 135.",
+  "actual": "Cart: [object Object]",
+  "hints": [
+    "The second line works. What is different about how the first line passes its value to console.log?",
+    "`+` joins the label and the object into one string before console.log sees it.",
+    "Pass the object as its own argument: replace `+` with a comma."
+  ],
+  "rootCause": "The `+` operator converts the object to a string before logging. An ordinary object's default string form is `[object Object]`. When the object is passed as a separate argument, the console formats it and shows its properties.",
+  "prevention": [
+    "Log objects as separate arguments: `console.log(\"label:\", obj)`.",
+    "Use console.table for lists of records.",
+    "Use JSON.stringify(obj) when you need a text snapshot (Lesson 69)."
+  ]
+}

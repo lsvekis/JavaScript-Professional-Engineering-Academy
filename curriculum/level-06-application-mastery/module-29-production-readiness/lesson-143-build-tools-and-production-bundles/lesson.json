@@ -1,0 +1,338 @@
+{
+  "number": 143,
+  "openingQuestion": "Your source code is many small modules with comments and long names. Users need a few small, fast files that browsers can cache. What happens between the two?",
+  "objective": "Understand build tools and production bundles: resolve a module graph, bundle and split code, remove unused exports, minify, add content hashes for caching, replace environment values and keep source maps.",
+  "prerequisites": [
+    "lesson-142",
+    "lesson-094",
+    "lesson-105"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "production-readiness",
+    "build-tools"
+  ],
+  "starter": {
+    "code": "const modules = {\n  \"main.js\": { imports: [\"cart.js\", \"ui.js\"], size: 4 },\n  \"cart.js\": { imports: [\"money.js\"], size: 6 },\n  \"ui.js\": { imports: [\"money.js\"], size: 9 },\n  \"money.js\": { imports: [], size: 2 }\n};\nconst seen = new Set();\nconst visit = (f) => { if (seen.has(f)) return; seen.add(f); modules[f].imports.forEach(visit); };\nvisit(\"main.js\");\nconsole.log([...seen].join(\" -> \"), \"|\", [...seen].reduce((s, f) => s + modules[f].size, 0) + \" KB\");\n",
+    "note": "Production work is mostly checks: is it accessible, does it fit every screen, is the bundle small, does the pipeline stop bad builds, will you know when it breaks? Each check here is plain JavaScript you can run, the same logic real tools apply at larger scale."
+  },
+  "beginner": [
+    "A **build tool** (Vite, esbuild, webpack, Rollup) turns your source files into files ready for production.",
+    "**Bundling** follows `import` statements from an entry file and combines the modules it reaches, so the browser makes fewer requests.",
+    "**Minification** removes comments and whitespace and shortens names. The code behaves the same but downloads faster.",
+    "Production builds also replace values like `import.meta.env.MODE` and remove development-only code such as extra warnings."
+  ],
+  "professional": [
+    "**Tree shaking** drops exports nothing imports. It works best with ES modules and code without side effects at import time.",
+    "**Code splitting** with dynamic `import()` loads rarely used features (an admin panel, a chart library) only when needed.",
+    "**Content hashes** in file names (`app.3f9a2c.js`) let you cache files for a year: any change produces a new name.",
+    "Ship **source maps** to your error monitoring (not necessarily to the public) so minified stack traces can be read, and set a **bundle budget** that fails the build when files grow too large."
+  ],
+  "definitions": [
+    {
+      "term": "Bundler",
+      "definition": "A tool that follows imports from entry points and combines modules into output files."
+    },
+    {
+      "term": "Tree shaking",
+      "definition": "Removing exports that are never imported from the final bundle."
+    },
+    {
+      "term": "Code splitting",
+      "definition": "Breaking a bundle into chunks loaded on demand."
+    },
+    {
+      "term": "Content hash",
+      "definition": "A short hash of a file's contents added to its name for safe long-term caching."
+    },
+    {
+      "term": "Source map",
+      "definition": "A file that maps minified output back to the original source lines."
+    }
+  ],
+  "visual": {
+    "object": "object-075",
+    "title": "Module dependency graph",
+    "caption": "See which modules an entry point reaches and which chunks they end up in."
+  },
+  "prediction": {
+    "code": "const files = { \"app.js\": \"v2\", \"lib.js\": \"v1\" };\nconst previous = { \"app.js\": \"v1\", \"lib.js\": \"v1\" };\nconsole.log(Object.keys(files).filter((f) => files[f] !== previous[f]).length);\n",
+    "question": "With content hashes, how many files must users download again?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "All"
+    ],
+    "answer": 1,
+    "explanation": "Only app.js changed, so only its hashed name changes; lib.js stays cached."
+  },
+  "debugging": "debug-143",
+  "scenario": {
+    "title": "Halving a dashboard's JavaScript",
+    "text": "A dashboard shipped 1.1 MB of JavaScript. A bundle analysis showed a date library imported whole for one function and a charting library loaded on every page. Importing one function and moving charts behind a dynamic import cut the initial bundle to 480 KB. A budget in CI now fails any build where the main chunk grows past 200 KB gzipped.",
+    "code": "const beforeKB = 1100, afterKB = 480;\nconsole.log(\"initial JavaScript cut by \" + Math.round((1 - afterKB / beforeKB) * 100) + \"%\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-143-1",
+      "typeLabel": "Concept",
+      "question": "What does a bundler start from?",
+      "options": [
+        "Every file in the folder",
+        "Entry points, following their imports",
+        "node_modules",
+        "The HTML only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Partly."
+      ]
+    },
+    {
+      "id": "q-143-2",
+      "typeLabel": "Concept",
+      "question": "What does tree shaking remove?",
+      "options": [
+        "Comments",
+        "Exports nothing imports",
+        "Tests",
+        "Whitespace"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is minification.",
+        "Correct.",
+        "Not by itself.",
+        "Minification."
+      ]
+    },
+    {
+      "id": "q-143-3",
+      "typeLabel": "Concept",
+      "question": "Why add content hashes to file names?",
+      "options": [
+        "Security",
+        "So files can be cached for a long time and changed files get new names",
+        "Smaller files",
+        "SEO"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-143-4",
+      "typeLabel": "Identify the bug",
+      "question": "Users still run old JavaScript a week after a release. Most likely?",
+      "options": [
+        "Slow CDN",
+        "A long cache on a file whose name did not change",
+        "Minification",
+        "Source maps"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not usually.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-143-5",
+      "typeLabel": "Concept",
+      "question": "Why keep source maps?",
+      "options": [
+        "Faster loading",
+        "To read minified stack traces in error reports",
+        "SEO",
+        "Licensing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-143-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Load a heavy admin chart library on every page, or with dynamic import() when the admin page opens?",
+      "options": [
+        "Every page",
+        "Dynamic import",
+        "Never",
+        "Inline it in HTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Wasteful.",
+        "Correct.",
+        "Feature needed.",
+        "Worse."
+      ]
+    }
+  ],
+  "summary": [
+    "Bundlers follow imports from entry points.",
+    "Tree shake, minify and split code for smaller loads.",
+    "Hash file names for safe long-term caching.",
+    "Keep source maps and enforce bundle budgets."
+  ],
+  "relatedProject": "project-58",
+  "next": "lesson-144",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "build tools and production bundles",
+      "prompt": "Context: I am learning build tools and production bundles in JavaScript.\nTask: Explain bundling, tree shaking and hashing using packing a suitcase for a trip, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "build tools and production bundles drill",
+      "prompt": "Context: I have practised build tools and production bundles.\nTask: Give me four import statements and ask which defeat tree shaking.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "build tools and production bundles bug",
+      "prompt": "Context: My production bundle is huge and I do not know why.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "build tools and production bundles practice",
+      "prompt": "Context: I finished the build tools and production bundles exercises.\nTask: Give me three bundle problems to fix with splitting, tree shaking or budgets.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "build tools and production bundles review",
+      "prompt": "Context: Here is my code that uses build tools and production bundles.\nTask: Review my build configuration for missing hashing, source maps, budgets and code splitting.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-143",
+  "title": "Build tools and production bundles",
+  "slug": "lesson-143-build-tools-and-production-bundles",
+  "module": "M29",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Tree shaking unused exports",
+      "explanation": "Keep only the exports that something imports.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "removed money.js#parse 200 B",
+        "removed money.js#convert 900 B",
+        "removed dates.js#holidays 4000 B",
+        "bundle: 5450 B -> 350 B"
+      ],
+      "mistakes": [
+        "Importing a whole utility library as one object, which defeats tree shaking."
+      ],
+      "challenge": "Mark holidays as having side effects and keep it in the bundle.",
+      "concepts": [
+        "tree shaking",
+        "ES modules"
+      ],
+      "difficulty": "intermediate",
+      "feature": "build tools",
+      "appType": "bundle size",
+      "id": "ex-143-01",
+      "files": {
+        "js": "examples/ex-143-01-tree-shake.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A tiny minifier",
+      "explanation": "Strip comments and extra whitespace (real minifiers parse the code; this shows the idea).",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "function orderTotal(items){let total=0;for(const item of items){total+=item.price*item.qty;}return total;}",
+        "198 -> 106 characters",
+        "still works: 13"
+      ],
+      "mistakes": [
+        "Minifying with regular expressions in real projects; strings containing // break them. Use a real tool."
+      ],
+      "challenge": "Measure how much shorter it gets if names are shortened too.",
+      "concepts": [
+        "minification",
+        "bundle size"
+      ],
+      "difficulty": "intermediate",
+      "feature": "build tools",
+      "appType": "bundle size",
+      "id": "ex-143-02",
+      "files": {
+        "js": "examples/ex-143-02-minify.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Content hashes for caching",
+      "explanation": "Hash each file's contents into its name; only changed files get new names.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "app.js     new name, users download it",
+        "vendor.js  same name, cache kept"
+      ],
+      "mistakes": [
+        "Caching app.js for a year without a hash, so users keep old code after a release."
+      ],
+      "challenge": "Print the hashed names themselves.",
+      "concepts": [
+        "content hashing",
+        "caching"
+      ],
+      "difficulty": "advanced",
+      "feature": "build tools",
+      "appType": "deployment",
+      "id": "ex-143-03",
+      "files": {
+        "js": "examples/ex-143-03-hash.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Code splitting with dynamic import",
+      "explanation": "Load a heavy module only when it is needed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "before click, chart loaded: false",
+        "###\n#####\n##",
+        "after click, chart loaded: true"
+      ],
+      "mistakes": [
+        "Importing a 300 KB charting library on every page for one admin report."
+      ],
+      "challenge": "Cache the import promise so a second call does not import again.",
+      "concepts": [
+        "code splitting",
+        "dynamic import"
+      ],
+      "difficulty": "advanced",
+      "feature": "build tools",
+      "appType": "reports",
+      "id": "ex-143-04",
+      "files": {
+        "js": "examples/ex-143-04-split.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-143-a",
+    "exercise-143-b",
+    "exercise-143-c"
+  ]
+}

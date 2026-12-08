@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Instrument a function",
+  "objective": "Wrap any function so its calls are timed and summarised.",
+  "instructions": [
+    "Write `timed(name, fn, clock)`.",
+    "If fn returns a promise, record the time when it settles.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three sync calls and one async call",
+  "expectedOutput": "6 4 9\n{\"name\":\"add\",\"calls\":3,\"median\":5,\"max\":9}\n7 {\"name\":\"fetchUser\",\"calls\":1,\"median\":40,\"max\":40}",
+  "hints": [
+    "const start = clock(); const result = fn(...args);",
+    "if (result && typeof result.then === \"function\") return result.finally(() => record(clock() - start));",
+    "Attach stats as a property of the wrapper function."
+  ],
+  "id": "exercise-124-c",
+  "dir": "exercises/exercise-124-c-timing-wrapper"
+}

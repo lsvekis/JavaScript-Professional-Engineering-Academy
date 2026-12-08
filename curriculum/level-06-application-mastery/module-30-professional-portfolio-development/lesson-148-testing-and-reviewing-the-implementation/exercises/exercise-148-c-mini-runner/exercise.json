@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A mini test runner with coverage of requirements",
+  "objective": "Run tests tagged with requirement ids and report which requirements are untested or failing.",
+  "instructions": [
+    "Write `createRunner(requirements)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three tests, four requirements",
+  "expectedOutput": "✓ totals two items\n✓ empty cart is 0\n✗ rejects negative qty: negative total\n2 passed, 1 failed\nuntested: R4\nfailing requirements: R3",
+  "hints": [
+    "Store tests as { name, reqIds, fn }.",
+    "Collect a Set of covered ids and a Set of failing ids.",
+    "Filter the requirements array for the two summary lines."
+  ],
+  "id": "exercise-148-c",
+  "dir": "exercises/exercise-148-c-mini-runner"
+}

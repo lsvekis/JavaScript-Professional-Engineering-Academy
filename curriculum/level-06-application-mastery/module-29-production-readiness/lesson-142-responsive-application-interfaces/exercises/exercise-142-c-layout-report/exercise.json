@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A responsive layout report",
+  "objective": "Check a screen design against responsive rules at several widths.",
+  "instructions": [
+    "Write `report(design, widths)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three widths",
+  "expectedOutput": "360px: timetable wider than screen; close icon target too small\n800px: close icon target too small\n1280px: close icon target too small\n800px: single column",
+  "hints": [
+    "Build an array of problems for each width.",
+    "fixedWidths.filter((f) => f.width > width).",
+    "Join with \"; \" or use \"ok\" when empty."
+  ],
+  "id": "exercise-142-c",
+  "dir": "exercises/exercise-142-c-layout-report"
+}

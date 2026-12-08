@@ -1,0 +1,346 @@
+{
+  "number": 102,
+  "openingQuestion": "A page looks wrong, a request fails, and the console is full of messages. Where do professionals look first, and how do they find the cause quickly?",
+  "objective": "Use browser DevTools effectively: console methods, the Elements panel, the Network panel, breakpoints and the Performance tools.",
+  "prerequisites": [
+    "lesson-101",
+    "lesson-085"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "dev-tools",
+    "debugging"
+  ],
+  "starter": {
+    "code": "const orders = [{ id: \"ord-1\", total: 33.99, status: \"paid\" }, { id: \"ord-2\", total: 9.75, status: \"pending\" }];\nconsole.table(orders);\nconsole.group(\"Totals\");\nconsole.log(\"paid:\", orders.filter((o) => o.status === \"paid\").length);\nconsole.groupEnd();\nconsole.count(\"render\");\nconsole.count(\"render\");\n",
+    "note": "Open your own browser's DevTools (F12, or ⌘ + Option + I on a Mac) to try each panel on a real page."
+  },
+  "beginner": [
+    "**DevTools** are built into every browser. Open them with F12 (or ⌘ + Option + I). The main panels are **Console**, **Elements**, **Sources**, **Network** and **Performance**.",
+    "The **Console** shows logs and errors and lets you run JavaScript. Besides `console.log` there are `console.table`, `console.group`, `console.count`, `console.warn` and `console.error`.",
+    "The **Elements** panel shows the live DOM and the CSS applied to each element. You can edit both to try changes before writing code.",
+    "The **Network** panel lists every request with its status, size and timing. Click one to see headers, the request body and the response."
+  ],
+  "professional": [
+    "In **Sources**, set breakpoints (including conditional ones and breakpoints on DOM changes or on any caught exception), then step through code and watch values change.",
+    "Filter the Network panel by type or text, disable the cache, and throttle to a slow connection to see what real users on mobile networks experience.",
+    "The **Performance** panel records a timeline of scripting, rendering and painting; long tasks (over 50 ms) show where the page stops responding. `performance.mark` labels appear in it.",
+    "Use `console.assert` for invariants and `console.error` for real problems so they stand out; remove noisy debug logs before committing."
+  ],
+  "definitions": [
+    {
+      "term": "DevTools",
+      "definition": "The developer tools built into a browser for inspecting and debugging pages."
+    },
+    {
+      "term": "Console panel",
+      "definition": "Shows logged messages and errors and runs JavaScript in the page."
+    },
+    {
+      "term": "Elements panel",
+      "definition": "Shows and edits the live DOM tree and the CSS applied to it."
+    },
+    {
+      "term": "Network panel",
+      "definition": "Lists every request the page makes, with headers, bodies, status and timing."
+    },
+    {
+      "term": "Long task",
+      "definition": "Main-thread work longer than 50 ms, which delays input and rendering."
+    }
+  ],
+  "visual": {
+    "object": "object-096",
+    "title": "Performance measurement laboratory",
+    "caption": "Mark, measure and compare pieces of code, as the Performance panel does on a real page."
+  },
+  "prediction": {
+    "code": "console.assert(2 + 2 === 4, \"maths is broken\");\nconsole.log(\"done\");\n",
+    "question": "What is printed?",
+    "options": [
+      "Assertion failed: maths is broken, then done",
+      "done",
+      "Nothing",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The condition is true, so console.assert prints nothing."
+  },
+  "debugging": "debug-102",
+  "scenario": {
+    "title": "\"The save button does nothing\"",
+    "text": "A support ticket says saving fails silently. The developer opens DevTools: the Network panel shows the POST returning 422 with a validation message in the response body, while the page's code only checked for network errors. The fix takes five minutes because the panel showed exactly what the server said.",
+    "code": "const res = { status: 422, body: { error: \"Title is required\" } };\nconsole.log(res.status >= 400 ? \"Show: \" + res.body.error : \"Saved\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-102-1",
+      "typeLabel": "Concept",
+      "question": "Which panel shows a request's status and response body?",
+      "options": [
+        "Elements",
+        "Network",
+        "Console",
+        "Application"
+      ],
+      "answer": 1,
+      "explanations": [
+        "DOM and CSS.",
+        "Correct.",
+        "Logs.",
+        "Storage."
+      ]
+    },
+    {
+      "id": "q-102-2",
+      "typeLabel": "Concept",
+      "question": "When does console.assert print?",
+      "options": [
+        "When the condition is true",
+        "When the condition is false",
+        "Always",
+        "Never"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-102-3",
+      "typeLabel": "Concept",
+      "question": "What is a long task?",
+      "options": [
+        "A request over 1 MB",
+        "Main-thread work over 50 ms",
+        "A loop",
+        "A timer"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not necessarily.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-102-4",
+      "typeLabel": "Identify the bug",
+      "question": "A style change in the Elements panel vanished. Why?",
+      "options": [
+        "DevTools is broken",
+        "Edits in DevTools are not saved to your files",
+        "CSS is cached",
+        "The browser blocked it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: copy the change into your source.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-102-5",
+      "typeLabel": "Predict the output",
+      "question": "What does console.count(\"x\") print the second time?",
+      "options": [
+        "x",
+        "x: 2",
+        "2",
+        "x: 1"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It includes the count.",
+        "Correct.",
+        "It includes the label.",
+        "That is the first call."
+      ]
+    },
+    {
+      "id": "q-102-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Checking how a page behaves on a slow phone connection. Best?",
+      "options": [
+        "Guess",
+        "Network throttling in DevTools",
+        "Use a faster computer",
+        "Disable JavaScript"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Opposite.",
+        "Different test."
+      ]
+    }
+  ],
+  "summary": [
+    "DevTools are built into the browser.",
+    "Use the Console's table, group, count and assert.",
+    "Network shows every request with status and body.",
+    "Breakpoints and the Performance panel find logic and speed problems."
+  ],
+  "relatedProject": "project-49",
+  "next": "lesson-103",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "browser developer tools",
+      "prompt": "Context: I am learning browser developer tools in JavaScript.\nTask: Explain the DevTools panels using a car mechanic's diagnostic tools as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "browser developer tools drill",
+      "prompt": "Context: I have practised browser developer tools.\nTask: Give me five console method calls and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "browser developer tools bug",
+      "prompt": "Context: A request on my page fails and I cannot see why.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "browser developer tools practice",
+      "prompt": "Context: I finished the browser developer tools exercises.\nTask: Create three exercises using console methods and network logs.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "browser developer tools review",
+      "prompt": "Context: Here is my code that uses browser developer tools.\nTask: Review my debugging habits and suggest DevTools features I should use.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-102",
+  "title": "Browser developer tools",
+  "slug": "lesson-102-browser-developer-tools",
+  "module": "M21",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "More than console.log",
+      "explanation": "Tables, groups, counters and assertions make console output easier to read.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "│ (index) │ name  │ role     │\n├─────────┼───────┼──────────┤\n│ 0       │ \"Ada\" │ \"admin\"  │\n│ 1       │ \"Ben\" │ \"editor\" │",
+        "Permissions check",
+        "  checked: 1",
+        "  checked: 2",
+        "  Assertion failed: Ben is not an admin",
+        "2 users checked"
+      ],
+      "mistakes": [
+        "Logging huge objects instead of the few values you need."
+      ],
+      "challenge": "Add console.error for a user with no role.",
+      "concepts": [
+        "console.table",
+        "console.group",
+        "console.assert"
+      ],
+      "difficulty": "beginner",
+      "feature": "devtools",
+      "appType": "admin dashboard",
+      "id": "ex-102-01",
+      "files": {
+        "js": "examples/ex-102-01-console-methods.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Inspecting elements from code",
+      "explanation": "What the Elements panel shows: attributes, classes and computed styles.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "<button id=\"buy\" class=\"btn primary\" disabled=\"\">Buy now</button>",
+        "classes: btn, primary",
+        "disabled: true | cursor: not-allowed",
+        "after edit: <button id=\"buy\" class=\"btn primary\">Buy now</button>"
+      ],
+      "mistakes": [
+        "Editing in the Elements panel and forgetting that a reload throws the change away."
+      ],
+      "challenge": "Log the button's computed background colour.",
+      "concepts": [
+        "outerHTML",
+        "getComputedStyle"
+      ],
+      "difficulty": "beginner",
+      "feature": "devtools",
+      "appType": "checkout page",
+      "env": "dom",
+      "browserApi": "DOM",
+      "id": "ex-102-02",
+      "files": {
+        "js": "examples/ex-102-02-inspect-dom.js",
+        "html": "examples/ex-102-02-inspect-dom.html",
+        "css": "examples/ex-102-02-inspect-dom.css"
+      }
+    },
+    {
+      "title": "What the Network panel records",
+      "explanation": "Wrapping fetch shows the same details: method, URL, status and timing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "GET   /products/1   200 ",
+        "GET   /products/99  404 ",
+        "GET   /slow         200 (slow)",
+        "POST  /todos        422 "
+      ],
+      "mistakes": [
+        "Assuming the page made the request you think it did, without checking the Network panel."
+      ],
+      "challenge": "Also record the response's content-type.",
+      "concepts": [
+        "Network panel",
+        "status codes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "devtools",
+      "appType": "API debugging",
+      "id": "ex-102-03",
+      "files": {
+        "js": "examples/ex-102-03-network-log.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Marks and measures",
+      "explanation": "Named marks appear in the Performance panel and can be read from code.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "render list | entry type: measure | has duration: true",
+        "long task? no",
+        "html length: 34890"
+      ],
+      "mistakes": [
+        "Timing with Date.now(), which has coarse resolution."
+      ],
+      "challenge": "Measure a loop of 10 million and see whether it is a long task.",
+      "concepts": [
+        "performance.mark",
+        "performance.measure"
+      ],
+      "difficulty": "advanced",
+      "feature": "devtools",
+      "appType": "performance tuning",
+      "id": "ex-102-04",
+      "files": {
+        "js": "examples/ex-102-04-performance-marks.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-102-a",
+    "exercise-102-b",
+    "exercise-102-c"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-104",
+  "slug": "codeowners-order",
+  "lesson": "lesson-104",
+  "level": 5,
+  "category": "GitHub",
+  "title": "Payments changes skip the payments team",
+  "env": "worker",
+  "problem": "Changes to payment files should be reviewed by @payments, but the owners check assigns @frontend.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Find the rules that match web/payments/card.js.",
+    "Remember that the last matching rule wins."
+  ],
+  "expected": "web/payments/card.js -> @payments",
+  "actual": "web/payments/card.js -> @frontend",
+  "hints": [
+    "How many rules match the path?",
+    "Both do, and the later rule wins.",
+    "Put the more specific rule after the general one."
+  ],
+  "rootCause": "In CODEOWNERS the last matching pattern takes precedence. The general /web/ rule came after the specific payments rule and overrode it.",
+  "prevention": [
+    "Order rules from general to specific.",
+    "Test ownership for a few sample paths.",
+    "Review CODEOWNERS changes like code."
+  ]
+}

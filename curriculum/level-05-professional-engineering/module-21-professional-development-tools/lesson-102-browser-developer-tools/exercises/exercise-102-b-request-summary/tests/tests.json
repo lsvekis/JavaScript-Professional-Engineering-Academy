@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-102-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "{failed: [\"/api/user\", \"/api/orders\"], slowest: \"/img/hero.jpg\", totalKb: 837}"
+      ]
+    },
+    {
+      "name": "No failures",
+      "kind": "value",
+      "expr": "summarize([{ url: \"/a\", status: 204, ms: 1, kb: 0 }]).failed",
+      "expect": []
+    }
+  ]
+}

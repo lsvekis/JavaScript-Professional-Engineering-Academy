@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Test a retry with a mock",
+  "objective": "Use mock functions to test that a call is retried until it succeeds.",
+  "instructions": [
+    "Write the two tests with academy.fn mocks.",
+    "Use assert.rejects for the failure case.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two mocks",
+  "expectedOutput": "✓ retries until success\n✓ gives up after 3 attempts\n2 passed, 0 failed",
+  "hints": [
+    "const task = fn(async () => { ... });",
+    "assert.equal(await withRetry(task), \"ok\"); assert.equal(task.callCount, 3);",
+    "await assert.rejects(withRetry(task), /down/);"
+  ],
+  "id": "exercise-119-b",
+  "dir": "exercises/exercise-119-b-mock-retry"
+}

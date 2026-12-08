@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A configuration loader",
+  "objective": "Turn a schema into validated, typed, frozen configuration.",
+  "instructions": [
+    "Write `loadConfig(schema, env)`.",
+    "Report problems as `NAME is required`, `NAME must be a number` or `NAME must be true or false`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "schema and env",
+  "expectedOutput": "{\"PORT\":8080,\"DEBUG\":false,\"DATABASE_URL\":\"postgres://localhost/app\"}\nInvalid configuration: PORT must be a number; DEBUG must be true or false; DATABASE_URL is required",
+  "hints": [
+    "Loop over Object.entries(schema) in order.",
+    "Collect problems in an array; throw once at the end.",
+    "Convert with Number(raw) and raw === \"true\"."
+  ],
+  "id": "exercise-109-c",
+  "dir": "exercises/exercise-109-c-config-loader"
+}

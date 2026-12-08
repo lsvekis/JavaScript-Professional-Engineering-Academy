@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Plan milestones",
+  "objective": "Group ordered tasks into milestones that fit a capacity and report which one each feature lands in.",
+  "instructions": [
+    "Write `planMilestones(tasks, capacityDays)`.",
+    "A single task longer than capacity gets its own milestone.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six tasks, 8 days each",
+  "expectedOutput": "M1 7d skeleton, booking\nM2 8d cancel, reminders, waitlist\nM3 4d reports",
+  "hints": [
+    "Sort a copy by priority rank, keeping original order for ties (sort is stable).",
+    "Keep a current milestone object; push it when the next task does not fit.",
+    "Do not forget to push the last milestone."
+  ],
+  "id": "exercise-130-c",
+  "dir": "exercises/exercise-130-c-milestones"
+}

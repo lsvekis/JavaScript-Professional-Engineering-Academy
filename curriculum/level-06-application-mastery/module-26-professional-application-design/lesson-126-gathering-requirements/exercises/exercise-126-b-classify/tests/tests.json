@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-126-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Classifies",
+      "kind": "output",
+      "expect": [
+        "functional      A member can cancel a booking",
+        "non-functional  Pages meet WCAG 2.2 AA",
+        "non-functional  The API is available 99.9% of the month",
+        "functional      Staff can print the day's class list",
+        "non-functional  Search responds within 300 ms"
+      ]
+    },
+    {
+      "name": "Encrypted data",
+      "kind": "value",
+      "expr": "classify(\"Backups are ENCRYPTED at rest\")",
+      "expect": "non-functional"
+    }
+  ]
+}

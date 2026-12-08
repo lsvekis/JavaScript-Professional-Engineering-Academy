@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "One bad row stops the import",
+  "objective": "Move the try/catch so one bad record does not stop the rest.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "[\"Ada\", \"Sam\"]",
+      "import failed, then [\"Ada\"]",
+      "[\"Ada\"]",
+      "import failed, then []"
+    ],
+    "answer": 1,
+    "explanation": "The error on line 2 leaves the loop, so Sam is never imported."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Put the try/catch inside the loop and print `skipped line <n>` (1-based) for each bad line.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three lines",
+  "expectedOutput": "skipped line 2\n[\"Ada\", \"Sam\"]",
+  "hints": [
+    "The boundary should be around one line, not the whole loop.",
+    "Use lines.forEach((line, i) => ...) to know the number.",
+    "console.log(\"skipped line \" + (i + 1))"
+  ],
+  "id": "exercise-135-a",
+  "dir": "exercises/exercise-135-a-one-bad-row"
+}

@@ -1,0 +1,341 @@
+{
+  "number": 150,
+  "openingQuestion": "You have built, tested and published a complete application. How do you present it so others understand its value and your engineering, and how do you plan what comes next?",
+  "objective": "Present and extend a finished application: plan a short demo around a user story, explain technical decisions and trade-offs, tell clear problem-solving stories, gather feedback, and prioritise a roadmap for the next version.",
+  "prerequisites": [
+    "lesson-149"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "portfolio",
+    "presentation"
+  ],
+  "starter": {
+    "code": "const demo = [\n  { part: \"problem and user\", seconds: 30 },\n  { part: \"live walkthrough of the main journey\", seconds: 120 },\n  { part: \"one technical decision and its trade-off\", seconds: 60 },\n  { part: \"testing and quality\", seconds: 30 },\n  { part: \"what's next\", seconds: 30 }\n];\nconst total = demo.reduce((s, d) => s + d.seconds, 0);\ndemo.forEach((d) => console.log(String(d.seconds).padStart(3) + \"s\", d.part));\nconsole.log(\"total:\", total / 60, \"minutes\");\n",
+    "note": "This module is the capstone: you choose, build, test, document and present one complete application. The code here gives you working tools for each step (scoring ideas, wiring layers, checking quality, generating docs, planning a demo) that you can reuse on your own project."
+  },
+  "beginner": [
+    "A good **demo** follows a user: who they are, what they need, and the journey through your app that solves it. Features are shown in that story, not as a list.",
+    "Keep it short (about five minutes), rehearse it, and have a backup (screenshots or a recording) in case the network fails.",
+    "Be ready to explain **why** you made key choices, and what you would do differently. Trade-offs show engineering judgement.",
+    "Finish with **what's next**: a short, prioritised list of improvements."
+  ],
+  "professional": [
+    "Prepare two or three **problem-solving stories** in a Situation, Task, Action, Result shape: a bug you tracked down, a design you changed, a performance fix.",
+    "Use numbers where you can: test counts, load time, bundle size, accessibility score, users who tried it.",
+    "Collect **feedback** deliberately (a short form, observed sessions) and turn it into issues with clear acceptance criteria.",
+    "Prioritise the roadmap with a simple model such as **RICE** (Reach × Impact × Confidence ÷ Effort), and keep the application maintainable as it grows."
+  ],
+  "definitions": [
+    {
+      "term": "Demo script",
+      "definition": "A planned, timed sequence for presenting an application."
+    },
+    {
+      "term": "Trade-off",
+      "definition": "A choice that gains one quality at the cost of another."
+    },
+    {
+      "term": "STAR story",
+      "definition": "A structured account: Situation, Task, Action, Result."
+    },
+    {
+      "term": "Roadmap",
+      "definition": "A prioritised plan of future work."
+    },
+    {
+      "term": "RICE score",
+      "definition": "Reach × Impact × Confidence ÷ Effort, used to rank ideas."
+    }
+  ],
+  "visual": {
+    "object": "object-100",
+    "title": "Production readiness assessment",
+    "caption": "Review the finished application's readiness and plan the next version."
+  },
+  "prediction": {
+    "code": "const rice = (r, i, c, e) => r * i * c / e;\nconsole.log(rice(100, 2, 0.5, 2), rice(1000, 0.25, 1, 1));\n",
+    "question": "What is printed?",
+    "options": [
+      "50 250",
+      "100 250",
+      "50 25",
+      "200 250"
+    ],
+    "answer": 0,
+    "explanation": "100 × 2 × 0.5 ÷ 2 = 50; 1000 × 0.25 × 1 ÷ 1 = 250."
+  },
+  "debugging": "debug-150",
+  "scenario": {
+    "title": "The final presentation",
+    "text": "A learner presented ClassBook in five minutes: a member's story, a live booking on a phone, the decision to start with localStorage and move to an API, 64 tests and a 96 accessibility score, and a RICE-ranked roadmap. The panel's questions were all about the double-booking story, and the learner answered with the commit that fixed it.",
+    "code": "const minutes = 5, tests = 64, a11y = 96;\nconsole.log(minutes + \" minutes, \" + tests + \" tests, accessibility \" + a11y + \"/100\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-150-1",
+      "typeLabel": "Concept",
+      "question": "What should a demo be built around?",
+      "options": [
+        "A list of every feature",
+        "A user's journey that solves their problem",
+        "The code editor",
+        "The database schema"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to follow.",
+        "Correct.",
+        "Not first.",
+        "Not first."
+      ]
+    },
+    {
+      "id": "q-150-2",
+      "typeLabel": "Concept",
+      "question": "What does a STAR story contain?",
+      "options": [
+        "Stars and ratings",
+        "Situation, Task, Action, Result",
+        "Start, Test, Assert, Release",
+        "Summary, Timeline, Audience, Risks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-150-3",
+      "typeLabel": "Concept",
+      "question": "What does RICE help with?",
+      "options": [
+        "Testing",
+        "Prioritising ideas by reach, impact, confidence and effort",
+        "Styling",
+        "Deployment"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-150-4",
+      "typeLabel": "Identify the bug",
+      "question": "The demo fails because the venue Wi-Fi is down. What should you have prepared?",
+      "options": [
+        "Nothing",
+        "A recording or screenshots as a backup",
+        "A longer talk",
+        "A second laptop only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Risky.",
+        "Correct.",
+        "No.",
+        "Still needs network."
+      ]
+    },
+    {
+      "id": "q-150-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Explain decisions as 'it's best practice', or with the trade-off you accepted?",
+      "options": [
+        "Best practice",
+        "The trade-off and why it fitted",
+        "Avoid explaining",
+        "Blame the framework"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Shows little judgement.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-150-6",
+      "typeLabel": "Concept",
+      "question": "How should you use user feedback?",
+      "options": [
+        "Implement every comment",
+        "Group by theme, count, and write prioritised issues with acceptance criteria",
+        "Ignore it",
+        "Only read praise"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unfocused.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Demo a user's journey in about five minutes.",
+    "Explain decisions with their trade-offs and real numbers.",
+    "Prepare STAR stories about problems you solved.",
+    "Turn feedback into a RICE-prioritised roadmap."
+  ],
+  "relatedProject": "project-60",
+  "next": null,
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "presenting and extending an application",
+      "prompt": "Context: I am learning presenting and extending an application in JavaScript.\nTask: Explain demos, STAR stories and roadmaps using a chef presenting a new menu, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "presenting and extending an application drill",
+      "prompt": "Context: I have practised presenting and extending an application.\nTask: Give me a demo plan and ask what to cut to fit five minutes.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "presenting and extending an application bug",
+      "prompt": "Context: I freeze when asked about my technical decisions.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "presenting and extending an application practice",
+      "prompt": "Context: I finished the presenting and extending an application exercises.\nTask: Give me three projects to write a demo script, STAR story and roadmap for.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "presenting and extending an application review",
+      "prompt": "Context: Here is my code that uses presenting and extending an application.\nTask: Review my presentation plan for missing user story, vague results and an unprioritised roadmap.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-150",
+  "title": "Presenting and extending the finished application",
+  "slug": "lesson-150-presenting-and-extending-the-finished-application",
+  "module": "M30",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Fitting a demo into five minutes",
+      "explanation": "Check the plan against the time limit and trim the lowest-priority parts first.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "planned: 385 s",
+        "cut: Admin timetable editor",
+        "final: 295 s"
+      ],
+      "mistakes": [
+        "Showing every screen and running out of time before the interesting part."
+      ],
+      "challenge": "Lower the limit to 240 s and see what else goes.",
+      "concepts": [
+        "demo planning",
+        "time boxing"
+      ],
+      "difficulty": "beginner",
+      "feature": "presentation",
+      "appType": "portfolio demo",
+      "id": "ex-150-01",
+      "files": {
+        "js": "examples/ex-150-01-demo-timer.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Structuring a problem-solving story",
+      "explanation": "Check a STAR story has all four parts and a measurable result.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ situation: 10 words",
+        "✓ task: 10 words",
+        "✓ action: 26 words",
+        "✓ result: 12 words",
+        "measurable result: true",
+        "talk time ≈ 23 seconds"
+      ],
+      "mistakes": [
+        "Telling a story with no result, or a result with no numbers."
+      ],
+      "challenge": "Write a STAR story about a design decision you changed.",
+      "concepts": [
+        "STAR stories",
+        "communication"
+      ],
+      "difficulty": "beginner",
+      "feature": "presentation",
+      "appType": "interviews",
+      "id": "ex-150-02",
+      "files": {
+        "js": "examples/ex-150-02-star.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Prioritising the roadmap with RICE",
+      "explanation": "Score next-version ideas and sort them.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        " 200 Dark mode",
+        " 160 Waiting list",
+        "  94 Payments",
+        "   6 Instructor app"
+      ],
+      "mistakes": [
+        "Building the most exciting feature for 15 users first."
+      ],
+      "challenge": "Lower dark mode's confidence to 0.5 and see the order change.",
+      "concepts": [
+        "RICE",
+        "prioritisation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "roadmap",
+      "id": "ex-150-03",
+      "files": {
+        "js": "examples/ex-150-03-rice.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Turning feedback into issues",
+      "explanation": "Group raw feedback by theme and count it to find what matters most.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3 cancel",
+        "3 praise",
+        "2 waiting list",
+        "Issue: Make cancelling easy to find on mobile (3 reports). Acceptance: a member can cancel in two taps from the home screen."
+      ],
+      "mistakes": [
+        "Treating each comment as a separate request instead of finding themes."
+      ],
+      "challenge": "Add a 'payments' theme and some feedback that mentions it.",
+      "concepts": [
+        "feedback",
+        "issues"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "product feedback",
+      "id": "ex-150-04",
+      "files": {
+        "js": "examples/ex-150-04-feedback.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-150-a",
+    "exercise-150-b",
+    "exercise-150-c"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "debug-122",
+  "slug": "href-javascript",
+  "lesson": "lesson-122",
+  "level": 5,
+  "category": "Security",
+  "title": "A profile link runs script",
+  "env": "dom",
+  "html": "<p id=\"profile\"></p>\n",
+  "problem": "A user set their website to a javascript: URL. Clicking the profile link would run it. Only https links should be created.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the href of each link.",
+    "Check how the URL is validated."
+  ],
+  "expected": "links: 1\nhttps://sam.example/",
+  "actual": "links: 2 (one is javascript:)",
+  "hints": [
+    "Does startsWith catch upper case and spaces?",
+    "Block-lists miss variations.",
+    "Parse with new URL and allow only the https: protocol."
+  ],
+  "rootCause": "The check looked for the exact lower-case prefix javascript:, but browsers accept any case and leading spaces, so the hostile URL slipped through.",
+  "prevention": [
+    "Parse URLs with new URL() and allow-list protocols.",
+    "Never rely on string prefix checks for security.",
+    "Add a Content Security Policy as a second defence."
+  ]
+}

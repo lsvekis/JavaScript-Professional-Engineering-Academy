@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-112-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports all problems",
+      "kind": "output",
+      "expect": [
+        "[{\"field\":\"name\",\"message\":\"must be 2-60 characters\"},{\"field\":\"price\",\"message\":\"must be a positive number\"},{\"field\":\"category\",\"message\":\"must be one of lamps, desks, chairs\"},{\"field\":\"tags\",\"message\":\"must be an array of strings\"}]",
+        "[]"
+      ]
+    },
+    {
+      "name": "Price as text is invalid",
+      "kind": "value",
+      "expr": "validateProduct({ name: \"Lamp\", price: \"5\", category: \"lamps\" }).map((e) => e.field).join()",
+      "expect": "price"
+    }
+  ]
+}

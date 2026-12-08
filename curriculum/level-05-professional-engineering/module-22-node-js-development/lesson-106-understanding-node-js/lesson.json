@@ -1,0 +1,338 @@
+{
+  "number": 106,
+  "openingQuestion": "JavaScript started in the browser. What changes when the same language runs on a server or your laptop with no page, no window and no user clicking?",
+  "objective": "Explain what Node.js is, how it differs from the browser, how its event loop handles input and output without blocking, and what the process object provides.",
+  "prerequisites": [
+    "lesson-080",
+    "lesson-105"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "nodejs",
+    "runtime"
+  ],
+  "starter": {
+    "code": "// In Node.js: const process = globalThis.process;\nconst process = academy.process({ script: \"hello.js\" });\nconsole.log(\"Node\", process.version, \"on\", process.platform);\nconsole.log(\"script:\", process.argv[1]);\nconsole.log(\"working folder:\", process.cwd());\n",
+    "note": "The code runner is a browser, so these lessons use `academy`, a small stand-in for Node.js: `academy.fs(files)` works like `node:fs/promises` over files kept in memory, `academy.path` like `node:path`, and `academy.process(options)` gives a `process` object with argv, env and stdout. The same code runs in real Node.js after you swap the stand-ins for the real modules, as each example shows in a comment."
+  },
+  "beginner": [
+    "**Node.js** runs JavaScript outside the browser, using the same V8 engine as Chrome. You start a program with `node app.js` in a terminal.",
+    "Node has no `document`, `window` or DOM, because there is no page. Instead it has modules for **files**, **networking**, **processes** and more.",
+    "The global **process** object describes the running program: `process.argv` (the command-line words), `process.env` (environment variables), `process.cwd()` (the working folder) and `process.exit()`.",
+    "Like the browser, Node runs one piece of JavaScript at a time and uses an **event loop**: slow work such as reading a file happens in the background and your callback or promise runs when it is done."
+  ],
+  "professional": [
+    "Node is good at many simultaneous input/output tasks (servers, CLIs, build tools) because waiting for disk or network does not block the single JavaScript thread. CPU-heavy work does block it; move that to worker threads.",
+    "Use the promise APIs (`node:fs/promises`) with async/await. The `...Sync` functions block the whole program and belong only in short scripts and startup code.",
+    "Pin the Node version for a project (an `engines` field in package.json and an `.nvmrc` file) and use an LTS (long-term support) release in production.",
+    "Write code that can run in both places only where it makes sense, and detect features (`typeof process !== \"undefined\"`) rather than guessing the environment."
+  ],
+  "definitions": [
+    {
+      "term": "Node.js",
+      "definition": "A JavaScript runtime built on V8 for running JavaScript outside the browser."
+    },
+    {
+      "term": "Runtime",
+      "definition": "The environment that runs code and provides its built-in objects and APIs."
+    },
+    {
+      "term": "process",
+      "definition": "Node's global object describing the running program: argv, env, cwd, exit codes and standard streams."
+    },
+    {
+      "term": "Non-blocking I/O",
+      "definition": "Starting input or output work and continuing with other code until a callback or promise reports the result."
+    },
+    {
+      "term": "LTS",
+      "definition": "Long-term support: a Node release line that receives fixes for an extended period, recommended for production."
+    }
+  ],
+  "visual": {
+    "object": "object-084",
+    "title": "Node runtime explorer",
+    "caption": "See how process, modules, the event loop and background I/O fit together in a running Node program."
+  },
+  "prediction": {
+    "code": "const fs = academy.fs({ \"a.txt\": \"A\" });\nfs.readFile(\"a.txt\", \"utf8\").then(() => console.log(\"read\"));\nsetTimeout(() => console.log(\"timer\"), 0);\nconsole.log(\"sync\");\n",
+    "question": "What is printed first?",
+    "options": [
+      "read",
+      "timer",
+      "sync",
+      "It varies"
+    ],
+    "answer": 2,
+    "explanation": "Synchronous code always finishes before any callback. (Here the stand-in's read resolves as a microtask, so read comes before timer; with a real disk, read usually comes later.)"
+  },
+  "debugging": "debug-106",
+  "scenario": {
+    "title": "A nightly export script",
+    "text": "A small business runs `node export.js --since=2026-11-01` every night. The script reads the orders folder, builds a CSV and writes it for the accountant. Because file reads do not block, it can read many order files at once with Promise.all.",
+    "code": "const process = academy.process({ script: \"export.js\", args: [\"--since=2026-11-01\"] });\nconsole.log(process.argv.slice(2));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-106-1",
+      "typeLabel": "Concept",
+      "question": "Which of these exists in Node.js but not in a browser page?",
+      "options": [
+        "document",
+        "window",
+        "process",
+        "localStorage"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Browser only.",
+        "Browser only.",
+        "Correct.",
+        "Browser only (Node has none built in)."
+      ]
+    },
+    {
+      "id": "q-106-2",
+      "typeLabel": "Concept",
+      "question": "What is in process.argv[2] for `node app.js build --watch`?",
+      "options": [
+        "node",
+        "app.js",
+        "build",
+        "--watch"
+      ],
+      "answer": 2,
+      "explanations": [
+        "That is index 0.",
+        "That is index 1.",
+        "Correct.",
+        "That is index 3."
+      ]
+    },
+    {
+      "id": "q-106-3",
+      "typeLabel": "Concept",
+      "question": "Why can one Node process serve many users at once?",
+      "options": [
+        "It starts a thread per user",
+        "Waiting for I/O does not block the JavaScript thread",
+        "It is compiled to C",
+        "It caches every page"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-106-4",
+      "typeLabel": "Identify the bug",
+      "question": "A server calls readFileSync on every request and slows down under load. Why?",
+      "options": [
+        "readFileSync is deprecated",
+        "Each sync read blocks all other requests until it finishes",
+        "It returns a Buffer",
+        "It ignores errors"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is not.",
+        "Correct: use the promise API.",
+        "Not the issue.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-106-5",
+      "typeLabel": "Concept",
+      "question": "Which work blocks Node's event loop?",
+      "options": [
+        "Waiting for a database",
+        "A long CPU calculation",
+        "Waiting for a timer",
+        "Reading a file with fs/promises"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Waiting is non-blocking.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-106-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Detecting Node: `typeof window === \"undefined\"` or `typeof process !== \"undefined\" && process.versions?.node`?",
+      "options": [
+        "The first",
+        "The second",
+        "Both are equally good",
+        "Neither works"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Web workers also lack window.",
+        "Correct: it checks for Node itself.",
+        "No.",
+        "The second works."
+      ]
+    }
+  ],
+  "summary": [
+    "Node.js runs JavaScript outside the browser with V8.",
+    "There is no DOM; there are modules for files, networks and processes.",
+    "process gives argv, env, cwd and standard streams.",
+    "I/O does not block; CPU-heavy work does."
+  ],
+  "relatedProject": "project-41",
+  "next": "lesson-107",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Node.js and the runtime",
+      "prompt": "Context: I am learning Node.js and the runtime in JavaScript.\nTask: Explain how Node.js differs from browser JavaScript using a kitchen with one chef and many ovens as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Node.js and the runtime drill",
+      "prompt": "Context: I have practised Node.js and the runtime.\nTask: Give me five snippets mixing synchronous code, promises and timers in Node and ask for the output order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Node.js and the runtime bug",
+      "prompt": "Context: My Node script prints the default value instead of the one from the config file it reads.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Node.js and the runtime practice",
+      "prompt": "Context: I finished the Node.js and the runtime exercises.\nTask: Give me three small Node scripts to write that use process.argv and fs/promises.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Node.js and the runtime review",
+      "prompt": "Context: Here is my code that uses Node.js and the runtime.\nTask: Review my Node script for blocking calls and missing error handling.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-106",
+  "title": "Understanding Node.js",
+  "slug": "lesson-106-understanding-node-js",
+  "module": "M22",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Which runtime am I in?",
+      "explanation": "Feature detection checks for the objects each runtime provides instead of guessing.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "browser page",
+        "Node.js 22.11.0",
+        "web worker",
+        "unknown"
+      ],
+      "mistakes": [
+        "Checking typeof window to detect Node, which breaks in web workers and some test tools."
+      ],
+      "challenge": "Add a check for Deno (a Deno global object).",
+      "concepts": [
+        "feature detection",
+        "runtimes"
+      ],
+      "difficulty": "beginner",
+      "feature": "runtime",
+      "appType": "tooling",
+      "id": "ex-106-01",
+      "files": {
+        "js": "examples/ex-106-01-runtime-detect.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading a file does not block",
+      "explanation": "The read starts, other code runs, and the result arrives later through the promise.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1. start reading",
+        "2. keep working while the disk is busy",
+        "3. file has 2 lines"
+      ],
+      "mistakes": [
+        "Expecting the file contents on the line after readFile is called."
+      ],
+      "challenge": "Read two files and print which finishes first.",
+      "concepts": [
+        "event loop",
+        "promises",
+        "I/O"
+      ],
+      "difficulty": "intermediate",
+      "feature": "runtime",
+      "appType": "files",
+      "id": "ex-106-02",
+      "files": {
+        "js": "examples/ex-106-02-non-blocking.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Command-line arguments",
+      "explanation": "process.argv holds the node path, the script path, then the words the user typed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "script: /project/greet.js",
+        "HELLO, ADA!"
+      ],
+      "mistakes": [
+        "Reading process.argv[0] as the first user argument (it is the node executable)."
+      ],
+      "challenge": "Support a --times=3 option.",
+      "concepts": [
+        "process.argv",
+        "destructuring"
+      ],
+      "difficulty": "intermediate",
+      "feature": "runtime",
+      "appType": "CLI",
+      "id": "ex-106-03",
+      "files": {
+        "js": "examples/ex-106-03-argv.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Writing to standard output",
+      "explanation": "process.stdout.write prints without adding a newline, so you can build a line in pieces.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Pipeline: install → lint → test → build",
+        "warning: 1 test skipped",
+        "done"
+      ],
+      "mistakes": [
+        "Forgetting the final newline, so the shell prompt appears on the same line."
+      ],
+      "challenge": "Print a progress bar of # characters for 7 of 10 steps.",
+      "concepts": [
+        "stdout",
+        "stderr"
+      ],
+      "difficulty": "advanced",
+      "feature": "runtime",
+      "appType": "CLI",
+      "id": "ex-106-04",
+      "files": {
+        "js": "examples/ex-106-04-stdout.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-106-a",
+    "exercise-106-b",
+    "exercise-106-c"
+  ]
+}

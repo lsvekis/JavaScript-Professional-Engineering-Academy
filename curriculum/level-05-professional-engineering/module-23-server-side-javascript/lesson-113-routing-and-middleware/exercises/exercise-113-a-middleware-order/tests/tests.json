@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-113-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Parses first",
+      "kind": "output",
+      "expect": [
+        "order for lamp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "number": 124,
+  "openingQuestion": "\"The app feels slow\" is not something you can fix. How do you turn it into numbers that show exactly what is slow and whether your change helped?",
+  "objective": "Measure performance reliably: performance.now, marks and measures, repeated runs with median and percentiles, Core Web Vitals, and budgets that catch regressions.",
+  "prerequisites": [
+    "lesson-123",
+    "lesson-102"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "performance",
+    "measurement"
+  ],
+  "starter": {
+    "code": "const t0 = performance.now();\nlet total = 0;\nfor (let i = 0; i < 200000; i++) total += i % 7;\nconst ms = performance.now() - t0;\nconsole.log(\"total:\", total);\nconsole.log(\"took under a second?\", ms < 1000);\n",
+    "note": "Timings depend on the device and on what else it is doing, so examples print comparisons and counts rather than exact milliseconds."
+  },
+  "beginner": [
+    "**Measure before you optimise.** Guesses about what is slow are usually wrong; numbers show where time actually goes.",
+    "`performance.now()` returns a precise timestamp in milliseconds. Subtract a start time from an end time to measure a piece of work.",
+    "One measurement is noisy. Run the work several times and look at the **median** (the middle value), not only the average, which a single slow run can distort.",
+    "For web pages, Google's **Core Web Vitals** describe what users feel: **LCP** (how fast the main content appears), **INP** (how quickly the page responds to input) and **CLS** (how much the layout jumps)."
+  ],
+  "professional": [
+    "Use `performance.mark()` and `performance.measure()` to name spans of work; they appear in the DevTools Performance panel and can be collected with PerformanceObserver.",
+    "Report percentiles: p75 is the standard for Web Vitals, p95/p99 for server latency. Averages hide the slow experiences that users complain about.",
+    "Measure real users (RUM) as well as lab tests (Lighthouse): lab tests are repeatable, field data shows real devices and networks.",
+    "Set **performance budgets** (bundle size, LCP, API p95) and check them in CI so regressions fail the build instead of being discovered by users."
+  ],
+  "definitions": [
+    {
+      "term": "performance.now()",
+      "definition": "A high-resolution timestamp in milliseconds for measuring durations."
+    },
+    {
+      "term": "Median",
+      "definition": "The middle value of sorted measurements, less affected by outliers than the mean."
+    },
+    {
+      "term": "Percentile (p95)",
+      "definition": "The value below which 95% of measurements fall."
+    },
+    {
+      "term": "Core Web Vitals",
+      "definition": "Google's user-experience metrics: LCP, INP and CLS."
+    },
+    {
+      "term": "Performance budget",
+      "definition": "A limit on a metric (size, time) that a project agrees not to exceed."
+    }
+  ],
+  "visual": {
+    "object": "object-096",
+    "title": "Performance measurement lab",
+    "caption": "Run a task many times and see the spread of timings, the median and the percentiles."
+  },
+  "prediction": {
+    "code": "const runs = [10, 10, 10, 10, 1000];\nconst mean = runs.reduce((a, b) => a + b) / runs.length;\nconst median = [...runs].sort((a, b) => a - b)[2];\nconsole.log(mean, median);\n",
+    "question": "What is printed?",
+    "options": [
+      "10 10",
+      "208 10",
+      "208 1000",
+      "1000 10"
+    ],
+    "answer": 1,
+    "explanation": "One 1,000 ms run lifts the mean to 208 ms; the median stays at the typical 10 ms."
+  },
+  "debugging": "debug-124",
+  "scenario": {
+    "title": "Proving an optimisation worked",
+    "text": "A team believed their product page was slow because of images. Field data showed LCP p75 of 3.8 s, and a trace showed 1.2 s of JavaScript before the hero image even started loading. Preloading the image and deferring a chat widget brought p75 LCP to 2.1 s, confirmed in RUM a week later.",
+    "code": "const before = 3800, after = 2100;\nconsole.log(\"LCP p75 improved by \" + Math.round((1 - after / before) * 100) + \"%\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-124-1",
+      "typeLabel": "Concept",
+      "question": "Why measure before optimising?",
+      "options": [
+        "It is required",
+        "Guesses about bottlenecks are often wrong",
+        "Measuring makes code faster",
+        "To fill reports"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-124-2",
+      "typeLabel": "Concept",
+      "question": "Which summary is least affected by a single slow outlier?",
+      "options": [
+        "Mean",
+        "Median",
+        "Max",
+        "Sum"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Strongly affected.",
+        "Correct.",
+        "It is the outlier.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-124-3",
+      "typeLabel": "Concept",
+      "question": "What does INP measure?",
+      "options": [
+        "Load time",
+        "How quickly the page responds to user input",
+        "Layout shifts",
+        "Bundle size"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is LCP.",
+        "Correct.",
+        "That is CLS.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-124-4",
+      "typeLabel": "Identify the bug",
+      "question": "A benchmark runs each function once and the first one is always slower. Why?",
+      "options": [
+        "The CPU is cold",
+        "No warm-up: the first runs include compilation and optimisation",
+        "Arrays are slower",
+        "performance.now is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Partly, but the main reason is the JIT.",
+        "Correct: warm up and repeat.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-124-5",
+      "typeLabel": "Concept",
+      "question": "What is a performance budget?",
+      "options": [
+        "Money for servers",
+        "An agreed limit on a metric that CI can enforce",
+        "A profiler",
+        "A caching rule"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-124-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Report API speed as the average or as p95 latency?",
+      "options": [
+        "Average",
+        "p95 (and median)",
+        "Max only",
+        "Min only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hides slow requests.",
+        "Correct.",
+        "Too noisy.",
+        "Meaningless."
+      ]
+    }
+  ],
+  "summary": [
+    "Measure first; optimise what the numbers show.",
+    "Repeat runs and use median and percentiles.",
+    "Know LCP, INP and CLS for web pages.",
+    "Enforce budgets automatically."
+  ],
+  "relatedProject": "project-49",
+  "next": "lesson-125",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "measuring performance",
+      "prompt": "Context: I am learning measuring performance in JavaScript.\nTask: Explain median, percentiles and Web Vitals using commute times to work as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "measuring performance drill",
+      "prompt": "Context: I have practised measuring performance.\nTask: Give me five sets of timings and ask for the median and p95.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "measuring performance bug",
+      "prompt": "Context: My optimisation looked faster on my laptop but users see no difference.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "measuring performance practice",
+      "prompt": "Context: I finished the measuring performance exercises.\nTask: Give me three measurement exercises with fictional timing data.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "measuring performance review",
+      "prompt": "Context: Here is my code that uses measuring performance.\nTask: Review my benchmark for missing warm-up, single runs and misleading averages.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-124",
+  "title": "Measuring JavaScript performance",
+  "slug": "lesson-124-measuring-javascript-performance",
+  "module": "M25",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Median and percentiles",
+      "explanation": "Summarise repeated timings with the median and p95 instead of a single number.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "mean: 17.8 ms",
+        "median: 12 ms | p75: 13 ms | p95: 40 ms | max: 95 ms"
+      ],
+      "mistakes": [
+        "Reporting the mean only, which two slow runs pushed up by 45%."
+      ],
+      "challenge": "Compute p99 and explain why it equals the max here.",
+      "concepts": [
+        "median",
+        "percentiles"
+      ],
+      "difficulty": "beginner",
+      "feature": "performance",
+      "appType": "monitoring",
+      "id": "ex-124-01",
+      "files": {
+        "js": "examples/ex-124-01-stats.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A fair micro-benchmark",
+      "explanation": "Warm up, repeat, take the median and compare two approaches on the same data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "same answer: true 3000",
+        "Set faster than Array.includes: true"
+      ],
+      "mistakes": [
+        "Timing a single run without warm-up, which mostly measures the engine compiling the code."
+      ],
+      "challenge": "Increase the list to 10,000 and see how the gap grows.",
+      "concepts": [
+        "benchmarking",
+        "Set vs Array"
+      ],
+      "difficulty": "intermediate",
+      "feature": "performance",
+      "appType": "data processing",
+      "id": "ex-124-02",
+      "files": {
+        "js": "examples/ex-124-02-benchmark.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Marks and measures",
+      "explanation": "Name the phases of a task; the measures appear in DevTools' Performance panel.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "load measured: true",
+        "filter measured: true",
+        "expensive rows: 450"
+      ],
+      "mistakes": [
+        "Leaving thousands of marks in production code without clearing them (performance.clearMarks)."
+      ],
+      "challenge": "Use a PerformanceObserver to log each measure as it is recorded.",
+      "concepts": [
+        "performance.mark",
+        "User Timing"
+      ],
+      "difficulty": "intermediate",
+      "feature": "performance",
+      "appType": "dashboard",
+      "id": "ex-124-03",
+      "files": {
+        "js": "examples/ex-124-03-marks.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking a performance budget",
+      "explanation": "Compare measured values to agreed budgets and fail the check when one is exceeded.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✗ bundle.js (KB)   182.4 / 170",
+        "✓ LCP p75 (ms)      2140 / 2500",
+        "✗ INP p75 (ms)       240 / 200",
+        "✓ CLS p75           0.04 / 0.1",
+        "✓ API p95 (ms)       280 / 300",
+        "2 budget(s) exceeded: fail the build"
+      ],
+      "mistakes": [
+        "Measuring once at launch and never again, so the site slowly gets heavier."
+      ],
+      "challenge": "Add a 10% warning zone before a budget fails.",
+      "concepts": [
+        "budgets",
+        "Web Vitals"
+      ],
+      "difficulty": "advanced",
+      "feature": "performance",
+      "appType": "CI",
+      "id": "ex-124-04",
+      "files": {
+        "js": "examples/ex-124-04-budgets.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-124-a",
+    "exercise-124-b",
+    "exercise-124-c"
+  ]
+}

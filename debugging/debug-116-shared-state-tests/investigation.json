@@ -1,0 +1,28 @@
+{
+  "id": "debug-116",
+  "slug": "shared-state-tests",
+  "lesson": "lesson-116",
+  "level": 5,
+  "category": "Unit testing",
+  "title": "Tests pass alone but fail together",
+  "env": "worker",
+  "problem": "Each test passes when run by itself, but run together the second one fails.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the failing test's message.",
+    "Look for state shared between tests."
+  ],
+  "expected": "✓ adds an item\n✓ starts empty\n2 passed, 0 failed",
+  "actual": "✗ starts empty -> Expected 1 to equal 0",
+  "hints": [
+    "What is the cart's state when the second test starts?",
+    "Both tests use the same object.",
+    "Create a fresh cart in beforeEach."
+  ],
+  "rootCause": "Both tests shared one cart object, so the first test's change leaked into the second.",
+  "prevention": [
+    "Create fresh state in beforeEach.",
+    "Never rely on test order.",
+    "Run tests in random order occasionally to expose leaks."
+  ]
+}

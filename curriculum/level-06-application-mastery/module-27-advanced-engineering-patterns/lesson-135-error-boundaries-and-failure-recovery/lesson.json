@@ -1,0 +1,341 @@
+{
+  "number": 135,
+  "openingQuestion": "In production something always fails: a network call, a bad record, a full disk. How do you stop one failure from taking down the whole application, and recover gracefully?",
+  "objective": "Design for failure: draw error boundaries around features, classify errors as expected or unexpected, recover with retries, fallbacks and circuit breakers, and report errors with useful context.",
+  "prerequisites": [
+    "lesson-134",
+    "lesson-085"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "engineering-patterns",
+    "failure-recovery"
+  ],
+  "starter": {
+    "code": "const widgets = [\n  { name: \"schedule\", render: () => \"6 classes today\" },\n  { name: \"weather\", render: () => { throw new Error(\"API timeout\"); } },\n  { name: \"news\", render: () => \"Studio closed on Monday\" }\n];\nfor (const w of widgets) {\n  try { console.log(w.name + \": \" + w.render()); }\n  catch (e) { console.log(w.name + \": unavailable (\" + e.message + \")\"); }\n}\n",
+    "note": "Patterns are named, reusable answers to problems that keep coming back. Each one here runs as plain JavaScript, so you can see exactly what it does before you use it in a larger application."
+  },
+  "beginner": [
+    "An **error boundary** is a place where you catch errors from one part of the application so the rest keeps working. One broken widget should not blank the whole dashboard.",
+    "Some errors are **expected** (invalid input, not found, network timeout) and should be handled with a clear message. Others are **unexpected** (bugs) and should be reported and fixed.",
+    "**Recovery** options include trying again (retry), using a sensible default or cached value (fallback), and showing the user what still works.",
+    "Never hide errors silently. Even when you recover, record what happened so someone can investigate."
+  ],
+  "professional": [
+    "Retry only **transient** failures (timeouts, 503) and only **idempotent** operations, with backoff and a limit. Retrying a 400 or a payment can make things worse.",
+    "A **circuit breaker** stops calling a dependency that keeps failing, fails fast for a cool-down period, then lets a test request through. It protects both sides.",
+    "Use timeouts on every external call; a call that never answers is worse than one that fails.",
+    "Report errors with context (operation, ids, attempt, user-safe message) to logging or monitoring, and show users a calm message with a next step, never a stack trace."
+  ],
+  "definitions": [
+    {
+      "term": "Error boundary",
+      "definition": "A point where errors from one part of a system are caught so other parts keep working."
+    },
+    {
+      "term": "Transient failure",
+      "definition": "A failure likely to succeed if tried again later, such as a timeout."
+    },
+    {
+      "term": "Fallback",
+      "definition": "A safe alternative result used when the normal one fails."
+    },
+    {
+      "term": "Circuit breaker",
+      "definition": "A wrapper that stops calling a failing dependency for a while and fails fast instead."
+    },
+    {
+      "term": "Graceful degradation",
+      "definition": "Keeping core features working while optional ones are unavailable."
+    }
+  ],
+  "visual": {
+    "object": "object-069",
+    "title": "Retry and backoff explorer",
+    "caption": "Watch retries, backoff and give-up limits handle transient failures."
+  },
+  "prediction": {
+    "code": "function safe(fn, fallback) { try { return fn(); } catch { return fallback; } }\nconsole.log(safe(() => JSON.parse(\"[1,2]\").length, 0), safe(() => JSON.parse(\"oops\"), 0));\n",
+    "question": "What is printed?",
+    "options": [
+      "2 0",
+      "2 undefined",
+      "0 0",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "The first parse succeeds (length 2); the second throws and the fallback 0 is returned."
+  },
+  "debugging": "debug-135",
+  "scenario": {
+    "title": "A dashboard that survives an outage",
+    "text": "When a weather provider went down for an hour, a studio's dashboard used to show a blank page. After adding a boundary around each widget, a two-second timeout and a cached fallback, the schedule and bookings stayed usable, the weather card said 'Weather unavailable, last updated 09:00', and the error report named the provider and the time it failed.",
+    "code": "const widgets = 5, failed = 1;\nconsole.log((widgets - failed) + \" of \" + widgets + \" widgets still working\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-135-1",
+      "typeLabel": "Concept",
+      "question": "What does an error boundary do?",
+      "options": [
+        "Prevents all errors",
+        "Catches errors from one part so the rest keeps working",
+        "Logs to the console only",
+        "Retries forever"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Impossible.",
+        "Correct.",
+        "Not only.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-135-2",
+      "typeLabel": "Concept",
+      "question": "Which failure should you retry?",
+      "options": [
+        "400 Bad Request",
+        "A timeout on an idempotent GET",
+        "A validation error",
+        "A 401"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Will fail again.",
+        "Correct.",
+        "Will fail again.",
+        "Needs sign-in, not retry."
+      ]
+    },
+    {
+      "id": "q-135-3",
+      "typeLabel": "Concept",
+      "question": "What does a circuit breaker do when open?",
+      "options": [
+        "Calls more often",
+        "Fails fast without calling the dependency",
+        "Restarts the server",
+        "Caches forever"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Opposite.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-135-4",
+      "typeLabel": "Identify the bug",
+      "question": "One bad CSV line stops a 10,000-line import. Fix?",
+      "options": [
+        "Bigger server",
+        "Move the try/catch inside the loop and record skipped lines",
+        "Remove the try/catch",
+        "Retry the whole import"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Worse.",
+        "Same result."
+      ]
+    },
+    {
+      "id": "q-135-5",
+      "typeLabel": "Compare two solutions",
+      "question": "Show users the stack trace, or a calm message plus a reported error with context?",
+      "options": [
+        "Stack trace",
+        "Calm message plus report",
+        "Nothing",
+        "An alert()"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Leaks internals.",
+        "Correct.",
+        "Hides the failure.",
+        "Poor UX."
+      ]
+    },
+    {
+      "id": "q-135-6",
+      "typeLabel": "Concept",
+      "question": "Why add a timeout to external calls?",
+      "options": [
+        "Speed",
+        "A call that never answers blocks the feature forever",
+        "To use less memory",
+        "It is required by fetch"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not exactly.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Draw error boundaries around features.",
+    "Handle expected errors clearly; report unexpected ones.",
+    "Retry only transient failures, with backoff and limits.",
+    "Use timeouts, fallbacks and circuit breakers to degrade gracefully."
+  ],
+  "relatedProject": "project-57",
+  "next": "lesson-136",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "error boundaries and failure recovery",
+      "prompt": "Context: I am learning error boundaries and failure recovery in JavaScript.\nTask: Explain error boundaries and circuit breakers using the fuses in a house as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "error boundaries and failure recovery drill",
+      "prompt": "Context: I have practised error boundaries and failure recovery.\nTask: Give me four failure scenarios and ask which need retry, fallback or a report.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "error boundaries and failure recovery bug",
+      "prompt": "Context: One failing API call makes my whole page blank.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "error boundaries and failure recovery practice",
+      "prompt": "Context: I finished the error boundaries and failure recovery exercises.\nTask: Give me three features to make resilient with boundaries and fallbacks.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "error boundaries and failure recovery review",
+      "prompt": "Context: Here is my code that uses error boundaries and failure recovery.\nTask: Review my error handling for silent catches, unbounded retries and leaked internals.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-135",
+  "title": "Error boundaries and failure recovery",
+  "slug": "lesson-135-error-boundaries-and-failure-recovery",
+  "module": "M27",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A boundary per feature",
+      "explanation": "Wrap each feature so its failure becomes a fallback and a report.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"Ada Park\", \"Bookings are unavailable right now\", \"\"]",
+        "[\"bookings: Error\", \"offers: SyntaxError\"]"
+      ],
+      "mistakes": [
+        "Wrapping the whole page in one try/catch, so any failure blanks everything."
+      ],
+      "challenge": "Make the boundary async so it also catches rejected promises.",
+      "concepts": [
+        "error boundaries",
+        "graceful degradation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "dashboard",
+      "id": "ex-135-01",
+      "files": {
+        "js": "examples/ex-135-01-boundary.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Expected versus unexpected errors",
+      "explanation": "Expected errors become clear messages; unexpected ones are reported as bugs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{status: 200, body: \"ok\"}",
+        "{status: 409, body: {error: \"Class is full\"}}",
+        "REPORT bug: TypeError",
+        "{status: 500, body: {error: \"Something went wrong. Please try again.\"}}"
+      ],
+      "mistakes": [
+        "Showing users the raw TypeError message from a bug."
+      ],
+      "challenge": "Add a NotFound subclass with status 404.",
+      "concepts": [
+        "error classification",
+        "AppError"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "REST API",
+      "id": "ex-135-02",
+      "files": {
+        "js": "examples/ex-135-02-classify.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Retry transient failures with backoff",
+      "explanation": "The practice API's flaky endpoint fails twice, then succeeds.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "attempt 1 failed (503), waiting 20 ms",
+        "attempt 2 failed (503), waiting 40 ms",
+        "ok on attempt 3"
+      ],
+      "mistakes": [
+        "Retrying every error, including 400 Bad Request, and never giving up."
+      ],
+      "challenge": "Set fails=5 and see the retry give up after three attempts.",
+      "concepts": [
+        "retry",
+        "backoff",
+        "transient failures"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "network client",
+      "id": "ex-135-03",
+      "files": {
+        "js": "examples/ex-135-03-retry.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A circuit breaker",
+      "explanation": "After three failures the breaker opens and fails fast until the cool-down ends.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "t=0 failed: 503",
+        "t=0 failed: 503",
+        "t=0 failed: 503",
+        "t=0 fast fail (open)",
+        "t=0 fast fail (open)",
+        "t=1500 ok"
+      ],
+      "mistakes": [
+        "Hammering a struggling service with retries from every user at once."
+      ],
+      "challenge": "Add a state() method that returns closed, open or half-open.",
+      "concepts": [
+        "circuit breaker",
+        "resilience"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "service client",
+      "id": "ex-135-04",
+      "files": {
+        "js": "examples/ex-135-04-breaker.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-135-a",
+    "exercise-135-b",
+    "exercise-135-c"
+  ]
+}

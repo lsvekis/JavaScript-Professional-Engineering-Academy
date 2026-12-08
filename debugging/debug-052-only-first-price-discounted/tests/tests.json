@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-052",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the discounted prices",
+      "kind": "output",
+      "expect": [
+        "9.00, 18.00, 36.00"
+      ]
+    },
+    {
+      "name": "Last price changed",
+      "kind": "value",
+      "expr": "document.querySelectorAll(\".price\")[2].textContent",
+      "expect": "36.00"
+    }
+  ]
+}

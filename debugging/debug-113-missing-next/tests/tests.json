@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-113",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Request is answered",
+      "kind": "output",
+      "expect": [
+        "log GET /products",
+        "200 [\"lamp\"]"
+      ]
+    }
+  ]
+}

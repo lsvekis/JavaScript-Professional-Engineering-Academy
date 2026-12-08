@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Money in cents",
+  "objective": "Convert prices to integer cents and total them exactly.",
+  "instructions": [
+    "Write `toCents` and `formatCents`.",
+    "Avoid floating-point sums: convert to cents first.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three prices",
+  "expectedOutput": "130029 $1,300.29",
+  "hints": [
+    "Remove $ and commas, then Math.round(Number(text) * 100).",
+    "Use (cents / 100).toLocaleString(\"en-US\", { minimumFractionDigits: 2 }) or Intl.NumberFormat.",
+    "new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" }).format(cents / 100)"
+  ],
+  "id": "exercise-129-b",
+  "dir": "exercises/exercise-129-b-money-cents"
+}

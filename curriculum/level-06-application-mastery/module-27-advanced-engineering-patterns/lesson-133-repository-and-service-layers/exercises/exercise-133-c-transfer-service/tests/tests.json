@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-133-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Rules enforced, data consistent",
+      "kind": "output",
+      "expect": [
+        "{from: 70, to: 90}",
+        "Not enough points",
+        "Unknown account zoe",
+        "Cannot transfer to the same account",
+        "Points must be a positive whole number",
+        "70 90"
+      ]
+    },
+    {
+      "name": "Works with any repository",
+      "kind": "value",
+      "expr": "(() => { const saved = []; const fake = { get: (id) => ({ id, points: 10 }), save: (a) => saved.push(a.id) }; createTransferService(fake).transfer(\"x\", \"y\", 3); return saved.join(); })()",
+      "expect": "x,y"
+    }
+  ]
+}

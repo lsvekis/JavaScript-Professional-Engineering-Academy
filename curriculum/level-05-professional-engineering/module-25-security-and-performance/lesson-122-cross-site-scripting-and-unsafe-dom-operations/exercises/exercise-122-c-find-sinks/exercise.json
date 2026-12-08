@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "Scan code for XSS sinks",
+  "objective": "Write a reviewer tool that flags dangerous DOM sinks in source code.",
+  "instructions": [
+    "Write `findSinks(source)` with a list of { name, re } rules.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "seven lines of code",
+  "expectedOutput": "line 2: innerHTML\nline 5: setTimeout\nline 7: insertAdjacentHTML",
+  "hints": [
+    "Rules like { name: \"innerHTML\", re: /\\.innerHTML\\s*=/ }.",
+    "setTimeout with a string: /setTimeout\\(\\s*[\"'`]/",
+    "Skip lines where line.trim().startsWith(\"//\")."
+  ],
+  "id": "exercise-122-c",
+  "dir": "exercises/exercise-122-c-find-sinks"
+}

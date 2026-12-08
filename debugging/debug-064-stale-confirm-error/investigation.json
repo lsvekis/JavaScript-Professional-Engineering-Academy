@@ -1,0 +1,29 @@
+{
+  "id": "debug-064",
+  "slug": "stale-confirm-error",
+  "lesson": "lesson-064",
+  "level": 3,
+  "category": "Cross-field validation",
+  "title": "Matching passwords still show an error",
+  "env": "dom",
+  "html": "<form id=\"f\">\n  <input name=\"pw\" type=\"password\">\n  <input name=\"confirm\" type=\"password\">\n</form>\n",
+  "problem": "If the confirm box is typed first and then the password is corrected to match, the form still says the passwords do not match.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log confirm.validationMessage after each step.",
+    "Ask which field changes trigger the check."
+  ],
+  "expected": "valid: true",
+  "actual": "valid: false",
+  "hints": [
+    "Which events run checkMatch?",
+    "Changing the password does not re-run the check.",
+    "Listen for input on both fields."
+  ],
+  "rootCause": "The match rule depends on both fields but was only re-checked when the confirm field changed, leaving a stale custom error.",
+  "prevention": [
+    "Re-run cross-field rules when any field they read changes.",
+    "Or validate the whole form on submit as well as live.",
+    "Test edits in different orders."
+  ]
+}

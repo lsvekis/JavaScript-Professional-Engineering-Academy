@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-139-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds differences",
+      "kind": "output",
+      "expect": [
+        "[{input: [\"7\"], before: {error: \"TypeError\"}, after: \"$7.00\"}, {input: [null], before: {error: \"TypeError\"}, after: \"$0.00\"}]"
+      ]
+    },
+    {
+      "name": "Identical functions",
+      "kind": "value",
+      "expr": "compareBehaviour((a, b) => a + b, (a, b) => b + a, [[1, 2], [3, 4]]).length",
+      "expect": 0
+    }
+  ]
+}

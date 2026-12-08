@@ -1,0 +1,15 @@
+{
+  "exercise": "exercise-145-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Mean, p90 and max",
+      "kind": "output",
+      "expect": [
+        "mean: 590 ms",
+        "p90: 100 ms",
+        "max: 5000 ms"
+      ]
+    }
+  ]
+}

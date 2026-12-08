@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-105-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Validates both",
+      "kind": "output",
+      "expect": [
+        "[]",
+        "[\"name must be lowercase with no spaces\", \"version must be MAJOR.MINOR.PATCH\", \"missing test script\", \"eslint belongs in devDependencies\"]"
+      ]
+    },
+    {
+      "name": "Missing scripts object",
+      "kind": "value",
+      "expr": "validatePackage({ name: \"x\", version: \"1.0.0\" })",
+      "expect": [
+        "missing test script"
+      ]
+    }
+  ]
+}

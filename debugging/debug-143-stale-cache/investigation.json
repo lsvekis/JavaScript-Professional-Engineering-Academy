@@ -1,0 +1,28 @@
+{
+  "id": "debug-143",
+  "slug": "stale-cache",
+  "lesson": "lesson-143",
+  "level": 6,
+  "category": "Build tools",
+  "title": "Users keep the old version after a release",
+  "env": "worker",
+  "problem": "After every release some users run old code for days. The build script names files with a hash, but the name does not change when the content does.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the names for v1 and v2.",
+    "Look at what the hash is calculated from."
+  ],
+  "expected": "v1: app.a689.js\nv2: app.aa4a.js\nchanged: true",
+  "actual": "v1 and v2 have the same name",
+  "hints": [
+    "What is passed to hash()?",
+    "The file name, which never changes.",
+    "Hash the content instead."
+  ],
+  "rootCause": "The hash was computed from the file name instead of its content, so every release produced the same name and browsers kept the long-cached old file.",
+  "prevention": [
+    "Hash the output content.",
+    "Test that changing content changes the name.",
+    "Never long-cache files without content hashes (e.g. index.html)."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Do not reveal which part was wrong",
+  "objective": "Return one message for an unknown user and a wrong password.",
+  "prediction": {
+    "question": "What can an attacker learn from the first two messages?",
+    "options": [
+      "Nothing",
+      "Which emails have accounts",
+      "The password",
+      "The hash"
+    ],
+    "answer": 1,
+    "explanation": "Different messages reveal whether an email is registered (account enumeration)."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Return `Invalid email or password` for both failures.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three sign-ins",
+  "expectedOutput": "Invalid email or password\nInvalid email or password\nWelcome",
+  "hints": [
+    "What differs between the two failure messages?",
+    "Use one generic message.",
+    "if (!users[email] || users[email] !== hash(password)) return \"Invalid email or password\";"
+  ],
+  "id": "exercise-115-a",
+  "dir": "exercises/exercise-115-a-same-message"
+}

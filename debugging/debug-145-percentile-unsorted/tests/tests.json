@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-145",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Correct percentile",
+      "kind": "output",
+      "expect": [
+        "p95: 1800 ms"
+      ]
+    }
+  ]
+}

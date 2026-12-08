@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-119-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Test passes",
+      "kind": "output",
+      "expect": [
+        "\u2713 renews only due subscriptions",
+        "1 passed, 0 failed"
+      ]
+    },
+    {
+      "name": "Extra case: nothing due",
+      "kind": "value",
+      "expr": "createSubscriptions({ store: { listActive: async () => [{ id: 9, email: \"x\", renewsOn: \"2027-01-01\", plan: \"P\" }], extend: async () => {} }, mailer: { send: async () => {} }, now: () => new Date(\"2026-12-07T00:00:00Z\") }).renewDue().then((ids) => ids.length)",
+      "expect": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-105-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "npm test runs",
+      "kind": "output",
+      "expect": [
+        "running: node --test"
+      ]
+    }
+  ]
+}

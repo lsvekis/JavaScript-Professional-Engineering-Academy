@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A tiny scenario runner",
+  "objective": "Run Given/When/Then text against step definitions, like Cucumber.",
+  "instructions": [
+    "Write `runScenario(text, steps)`.",
+    "Strip the first word (Given/When/Then/And) before matching.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four steps, the last fails",
+  "expectedOutput": "✓ Given a cart with 2 items costing 50\n✓ When I apply the code \"SAVE10\"\n✓ Then the total is 40\n✗ And the total is 45 -> Expected 40 to equal 45",
+  "hints": [
+    "const world = {};",
+    "const body = line.replace(/^(Given|When|Then|And)\\s+/, \"\");",
+    "const m = body.match(step.re); step.fn(world, ...m.slice(1));"
+  ],
+  "id": "exercise-127-c",
+  "dir": "exercises/exercise-127-c-scenario-runner"
+}

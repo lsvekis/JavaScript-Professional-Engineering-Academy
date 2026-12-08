@@ -1,0 +1,18 @@
+{
+  "investigation": "debug-001",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both banner lines are printed",
+      "kind": "output",
+      "expect": [
+        "Welcome to the JavaScript store",
+        "Today's special: 3 for 2"
+      ]
+    },
+    {
+      "name": "No syntax or runtime error",
+      "kind": "noError"
+    }
+  ]
+}

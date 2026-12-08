@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-108-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Keeps all lines",
+      "kind": "output",
+      "expect": [
+        "[\"started\", \"user signed in\", \"stopped\"]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-122",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Only https links",
+      "kind": "output",
+      "expect": [
+        "links: 1",
+        "https://sam.example/"
+      ]
+    }
+  ]
+}

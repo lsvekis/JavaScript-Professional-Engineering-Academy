@@ -1,0 +1,340 @@
+{
+  "number": 118,
+  "openingQuestion": "What if you wrote the test before the code? Does it slow you down, or does it make the design clearer?",
+  "objective": "Apply test-driven development: red, green, refactor; grow behaviour in small steps from tests; and refactor safely with tests as a safety net.",
+  "prerequisites": [
+    "lesson-117"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "testing",
+    "tdd"
+  ],
+  "starter": {
+    "code": "const { assert } = academy;\nconst t = academy.tests();\n// RED: this test describes behaviour that does not exist yet.\nfunction fizz(n) { return String(n); }\nt.test(\"3 gives Fizz\", () => assert.equal(fizz(3), \"Fizz\"));\nt.test(\"4 gives 4\", () => assert.equal(fizz(4), \"4\"));\nt.run();\n",
+    "note": "The code runner cannot install test frameworks, so these lessons use `academy.assert` (like `node:assert`), `academy.tests()` (a small runner with describe, test, beforeEach and run, like `node:test`, Vitest or Jest) and `academy.fn()` (a mock function like `vi.fn()` or `jest.fn()`). The test code you write is the same shape as in those tools."
+  },
+  "beginner": [
+    "**Test-driven development (TDD)** repeats a short cycle: write a failing test (**red**), write just enough code to pass it (**green**), then tidy the code while the tests stay green (**refactor**).",
+    "Writing the test first makes you decide exactly what the function should do, with concrete examples, before you think about how.",
+    "Take small steps: one new behaviour per cycle. If a step feels big, write a smaller test first.",
+    "The growing set of tests becomes a safety net: you can restructure the code freely and find out in seconds if anything changed."
+  ],
+  "professional": [
+    "Watch the test fail first: a test that has never failed may be testing nothing (a typo in the name, a missing await, an assertion that cannot fail).",
+    "\"Just enough to pass\" sometimes means a hard-coded answer; the next test forces generalisation. This keeps the code from guessing at features nobody asked for.",
+    "Refactor both code and tests: remove duplication, improve names, extract helpers, but change behaviour only in the red step.",
+    "TDD fits pure logic (pricing, parsing, validation, state machines) especially well. For UI and exploratory work, a spike first and tests after can be more practical."
+  ],
+  "definitions": [
+    {
+      "term": "TDD",
+      "definition": "Test-driven development: writing a failing test, then the code to pass it, then refactoring."
+    },
+    {
+      "term": "Red",
+      "definition": "The TDD step where a new test fails because the behaviour does not exist yet."
+    },
+    {
+      "term": "Green",
+      "definition": "The step where the simplest code makes all tests pass."
+    },
+    {
+      "term": "Refactor",
+      "definition": "Improving code structure without changing its behaviour."
+    },
+    {
+      "term": "Safety net",
+      "definition": "A suite of tests that detects unintended behaviour changes."
+    }
+  ],
+  "visual": {
+    "object": "object-089",
+    "title": "Unit test assertion lab",
+    "caption": "Run the red, green, refactor cycle: add a failing assertion, make it pass, then tidy the code with the tests still green."
+  },
+  "prediction": {
+    "code": "const { assert } = academy;\nconst t = academy.tests();\nconst double = (n) => n * 2;\nt.test(\"doubles\", () => { double(2) === 4; });\nt.test(\"doubles wrongly\", () => { double(2) === 5; });\nt.run();\n",
+    "question": "What is the summary line?",
+    "options": [
+      "1 passed, 1 failed",
+      "2 passed, 0 failed",
+      "0 passed, 2 failed",
+      "No output"
+    ],
+    "answer": 1,
+    "explanation": "A comparison without assert does nothing, so both tests pass. Seeing a test fail first catches this."
+  },
+  "debugging": "debug-118",
+  "scenario": {
+    "title": "TDD for a tax rule change",
+    "text": "A payroll team must apply a new tax band from January. They write failing tests for the new band and the boundaries first, then change the calculation until every old and new test passes, and ship with confidence that existing payslips are unchanged.",
+    "code": "const bands = [[0, 0], [12570, 0.2], [50270, 0.4]];\nconsole.log(bands.length + \" bands, tests first\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-118-1",
+      "typeLabel": "Concept",
+      "question": "What is the order of the TDD cycle?",
+      "options": [
+        "Green, red, refactor",
+        "Red, green, refactor",
+        "Refactor, red, green",
+        "Code, test, ship"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "That is test-after."
+      ]
+    },
+    {
+      "id": "q-118-2",
+      "typeLabel": "Concept",
+      "question": "Why watch a new test fail first?",
+      "options": [
+        "Tradition",
+        "To prove the test can detect the missing behaviour",
+        "To slow down",
+        "Runners require it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-118-3",
+      "typeLabel": "Concept",
+      "question": "What changes during the refactor step?",
+      "options": [
+        "Behaviour",
+        "Structure, with behaviour unchanged",
+        "The tests' expectations",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not in refactor.",
+        "Correct.",
+        "Only if they were wrong.",
+        "Code improves."
+      ]
+    },
+    {
+      "id": "q-118-4",
+      "typeLabel": "Identify the bug",
+      "question": "assert.ok(total, 120) passes even when total is 200. Why?",
+      "options": [
+        "ok is broken",
+        "ok only checks truthiness; 120 is a message",
+        "Numbers are coerced",
+        "Tests are cached"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: use equal.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-118-5",
+      "typeLabel": "Concept",
+      "question": "In the green step you should write...",
+      "options": [
+        "The final, elegant design",
+        "The simplest code that passes",
+        "More tests",
+        "Documentation"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That comes in refactor.",
+        "Correct.",
+        "That is red.",
+        "Later."
+      ]
+    },
+    {
+      "id": "q-118-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Big steps with many new tests at once, or one small behaviour per cycle?",
+      "options": [
+        "Big steps",
+        "Small steps",
+        "No tests",
+        "Only end-to-end"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Harder to debug.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Red: write a failing test.",
+    "Green: write the simplest passing code.",
+    "Refactor with the tests green.",
+    "Small steps build a safety net."
+  ],
+  "relatedProject": "project-47",
+  "next": "lesson-119",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "test-driven development",
+      "prompt": "Context: I am learning test-driven development in JavaScript.\nTask: Explain red-green-refactor using a builder who checks each brick with a level before laying the next as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "test-driven development drill",
+      "prompt": "Context: I have practised test-driven development.\nTask: Give me five tiny TDD steps and ask what the next failing test should be.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "test-driven development bug",
+      "prompt": "Context: My test passes even when I break the code on purpose.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "test-driven development practice",
+      "prompt": "Context: I finished the test-driven development exercises.\nTask: Give me a TDD kata (a small problem) with a list of tests to write in order.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "test-driven development review",
+      "prompt": "Context: Here is my code that uses test-driven development.\nTask: Review my TDD history for steps that were too big or tests that never failed.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-118",
+  "title": "Test-driven development",
+  "slug": "lesson-118-test-driven-development",
+  "module": "M24",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Red, then green",
+      "explanation": "The first run shows the failing test; the second version adds just enough code.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "red    1 passed, 1 failed 3 gives Fizz",
+        "green  2 passed, 0 failed "
+      ],
+      "mistakes": [
+        "Writing lots of code before running any test, then debugging everything at once."
+      ],
+      "challenge": "Add the next red test: 5 gives Buzz.",
+      "concepts": [
+        "TDD",
+        "red-green-refactor"
+      ],
+      "difficulty": "beginner",
+      "feature": "testing",
+      "appType": "kata",
+      "id": "ex-118-01",
+      "files": {
+        "js": "examples/ex-118-01-red-green.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Growing behaviour test by test",
+      "explanation": "Each new test forces a small change; earlier tests keep earlier behaviour safe.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ seconds",
+        "✓ minutes",
+        "✓ combined",
+        "✓ all units",
+        "✓ rejects junk",
+        "✓ rejects empty",
+        "6 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Adding features no test asked for, such as days, without a test."
+      ],
+      "challenge": "Add a test for \"90m\" and decide whether it should be allowed.",
+      "concepts": [
+        "incremental design",
+        "regular expressions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "timer app",
+      "id": "ex-118-02",
+      "files": {
+        "js": "examples/ex-118-02-grow-behaviour.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Refactoring with a safety net",
+      "explanation": "Two versions of the same function; the same tests prove the refactor kept behaviour.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "before refactor 8/8",
+        "after refactor  8/8"
+      ],
+      "mistakes": [
+        "Refactoring without tests and silently changing a boundary (>= became >)."
+      ],
+      "challenge": "Change a >= to > in gradeNew and see which tests catch it.",
+      "concepts": [
+        "refactoring",
+        "safety net"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "gradebook",
+      "id": "ex-118-03",
+      "files": {
+        "js": "examples/ex-118-03-refactor-safely.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A TDD kata: a shopping cart",
+      "explanation": "Tests written first describe the cart; the implementation is the simplest code that passes them all.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ cart > starts empty",
+        "✓ cart > adds quantities of the same item",
+        "✓ cart > totals in cents",
+        "✓ cart > removes an item",
+        "4 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Storing prices as floating-point dollars and getting totals like 11.990000000000002."
+      ],
+      "challenge": "Test-drive a discount code: write the failing test first.",
+      "concepts": [
+        "TDD kata",
+        "describe"
+      ],
+      "difficulty": "advanced",
+      "feature": "testing",
+      "appType": "shopping cart",
+      "id": "ex-118-04",
+      "files": {
+        "js": "examples/ex-118-04-kata-cart.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-118-a",
+    "exercise-118-b",
+    "exercise-118-c"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "investigation": "debug-107",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "One line per job",
+      "kind": "output",
+      "expect": [
+        "job 1 saved",
+        "job 2 saved",
+        "job 3 saved"
+      ]
+    }
+  ]
+}

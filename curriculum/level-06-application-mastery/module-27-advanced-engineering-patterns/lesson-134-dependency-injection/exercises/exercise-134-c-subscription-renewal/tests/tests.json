@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-134-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Renews and reports",
+      "kind": "output",
+      "expect": [
+        "{renewed: 1, failed: 1}",
+        "[1] [\"ada: Renewed\", \"sam: Payment failed: card expired\"]"
+      ]
+    },
+    {
+      "name": "Uses the injected clock",
+      "kind": "value",
+      "expr": "(() => { let asked; const j = createRenewalJob({ subscriptions: { dueBefore: (t) => { asked = t; return []; }, extend() {} }, billing: {}, mailer: {}, clock: () => 42 }); j.run(); return asked; })()",
+      "expect": 42
+    },
+    {
+      "name": "No global clock",
+      "kind": "check",
+      "code": "return !/Date\\.now\\(\\)/.test(__jspa.source);"
+    }
+  ]
+}

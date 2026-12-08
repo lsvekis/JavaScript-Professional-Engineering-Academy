@@ -1,0 +1,343 @@
+{
+  "number": 126,
+  "openingQuestion": "Most failed software projects were built well; they just built the wrong thing. How do you find out what an application really needs to do before you write it?",
+  "objective": "Gather and write requirements: separate problems from solutions, write functional and non-functional requirements that can be tested, set scope with MoSCoW priorities and record assumptions and constraints.",
+  "prerequisites": [
+    "lesson-125"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "application-design",
+    "requirements"
+  ],
+  "starter": {
+    "code": "const requirements = [\n  { id: \"R1\", text: \"A member can book a class up to 7 days ahead\", type: \"functional\", priority: \"must\" },\n  { id: \"R2\", text: \"The schedule page loads in under 2 seconds on 4G\", type: \"non-functional\", priority: \"should\" },\n  { id: \"R3\", text: \"Members can pay with gift cards\", type: \"functional\", priority: \"could\" }\n];\nfor (const r of requirements) console.log(r.id, r.priority.toUpperCase().padEnd(6), r.type.padEnd(14), r.text);\n",
+    "note": "Planning lessons still run code: requirements, stories, architecture rules and schedules are written as data so you can check them automatically, the way professional teams lint their designs and plans."
+  },
+  "beginner": [
+    "A **requirement** says what the application must do or how well it must do it, in words the client and the developers both understand.",
+    "**Functional** requirements describe behaviour (\"a member can cancel a booking\"). **Non-functional** requirements describe qualities: speed, security, accessibility, availability.",
+    "Start from the **problem**, not a solution: \"members miss classes because they forget\" leads to better ideas than \"add push notifications\".",
+    "Good requirements are **testable**: \"fast\" is not testable; \"the page shows results within 1 second for 95% of searches\" is."
+  ],
+  "professional": [
+    "Interview real users, watch them work and collect examples. Write down **assumptions** (\"members have a smartphone\") and **constraints** (\"must run on the existing hosting\") so they can be checked.",
+    "Prioritise with **MoSCoW** (Must, Should, Could, Won't this time). An explicit Won't list protects the schedule as much as the Must list guides it.",
+    "Give each requirement an id and keep it traceable to stories, tests and code, so you can see what a change affects and what is not yet covered.",
+    "Ambiguous words (fast, easy, secure, some, etc.) are warnings. Replace them with numbers, examples or a definition both sides agree on."
+  ],
+  "definitions": [
+    {
+      "term": "Requirement",
+      "definition": "A statement of what a system must do or a quality it must have."
+    },
+    {
+      "term": "Functional requirement",
+      "definition": "A requirement describing behaviour the system performs."
+    },
+    {
+      "term": "Non-functional requirement",
+      "definition": "A requirement describing a quality such as performance, security or accessibility."
+    },
+    {
+      "term": "MoSCoW",
+      "definition": "A prioritisation scheme: Must have, Should have, Could have, Won't have this time."
+    },
+    {
+      "term": "Scope",
+      "definition": "The agreed boundary of what will and will not be built."
+    }
+  ],
+  "visual": {
+    "object": "object-098",
+    "title": "Application architecture designer",
+    "caption": "Turn requirements into components and see which part of the design satisfies each one."
+  },
+  "prediction": {
+    "code": "const reqs = [{ p: \"must\" }, { p: \"must\" }, { p: \"could\" }, { p: \"wont\" }];\nconst counts = reqs.reduce((c, r) => ({ ...c, [r.p]: (c[r.p] || 0) + 1 }), {});\nconsole.log(counts.must, counts.should ?? 0, counts.wont);\n",
+    "question": "What is printed?",
+    "options": [
+      "2 0 1",
+      "2 undefined 1",
+      "1 0 1",
+      "2 1 1"
+    ],
+    "answer": 0,
+    "explanation": "There are two musts, no shoulds (so ?? gives 0) and one won't."
+  },
+  "debugging": "debug-126",
+  "scenario": {
+    "title": "A booking system for a fitness studio",
+    "text": "A studio owner asks for \"an app like the big gyms have\". After two interviews and a morning at the front desk, the team writes 14 requirements, marks 6 as Must, and agrees that payments stay in the existing till for this release. The first version ships in five weeks.",
+    "code": "const must = 6, total = 14;\nconsole.log(must + \" of \" + total + \" requirements are must-haves\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-126-1",
+      "typeLabel": "Concept",
+      "question": "Which is a non-functional requirement?",
+      "options": [
+        "A user can reset their password",
+        "Pages load in under 2 seconds on 4G",
+        "Admins can delete posts",
+        "Users can upload photos"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Behaviour.",
+        "Correct: a quality.",
+        "Behaviour.",
+        "Behaviour."
+      ]
+    },
+    {
+      "id": "q-126-2",
+      "typeLabel": "Concept",
+      "question": "What does the W in MoSCoW mean?",
+      "options": [
+        "Wanted",
+        "Won't have this time",
+        "Would be nice",
+        "Weekly"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "That is Could.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-126-3",
+      "typeLabel": "Concept",
+      "question": "Which requirement is testable?",
+      "options": [
+        "The app is user-friendly",
+        "Checkout takes at most 3 steps",
+        "Search is fast",
+        "The design is modern"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Vague.",
+        "Correct.",
+        "Vague.",
+        "Vague."
+      ]
+    },
+    {
+      "id": "q-126-4",
+      "typeLabel": "Identify the bug",
+      "question": "A team built every requested feature but users still miss classes. What went wrong?",
+      "options": [
+        "Bad code",
+        "They started from solutions, not the problem",
+        "Too many tests",
+        "Wrong framework"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not necessarily.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-126-5",
+      "typeLabel": "Concept",
+      "question": "Why record assumptions?",
+      "options": [
+        "To fill documents",
+        "So they can be checked before the design depends on them",
+        "Clients require it",
+        "To estimate cost"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Partly, but no."
+      ]
+    },
+    {
+      "id": "q-126-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Everything is a Must, or a clear Must list with an explicit Won't list?",
+      "options": [
+        "Everything Must",
+        "Clear Must and Won't lists",
+        "No priorities",
+        "Only Coulds"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Nothing can be cut.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Start from the problem and the people.",
+    "Write functional and non-functional requirements that can be tested.",
+    "Prioritise with MoSCoW and name what is out of scope.",
+    "Record assumptions and constraints; trace requirements to tests."
+  ],
+  "relatedProject": "project-51",
+  "next": "lesson-127",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "software requirements",
+      "prompt": "Context: I am learning software requirements in JavaScript.\nTask: Explain functional and non-functional requirements using planning a wedding venue as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "software requirements drill",
+      "prompt": "Context: I have practised software requirements.\nTask: Give me five requirements and ask which are vague and how to fix them.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "software requirements bug",
+      "prompt": "Context: My client keeps saying the app is not what they wanted.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "software requirements practice",
+      "prompt": "Context: I finished the software requirements exercises.\nTask: Give me three small product briefs to turn into prioritised requirements.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "software requirements review",
+      "prompt": "Context: Here is my code that uses software requirements.\nTask: Review my requirements list for vague wording, missing priorities and untestable items.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-126",
+  "title": "Gathering requirements",
+  "slug": "lesson-126-gathering-requirements",
+  "module": "M26",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Finding ambiguous requirements",
+      "explanation": "A simple checker flags words that make a requirement untestable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "R1 vague: fast, easy",
+        "R2 testable",
+        "R3 vague: some, as needed",
+        "R4 testable"
+      ],
+      "mistakes": [
+        "Accepting \"fast\" and arguing later about what it meant."
+      ],
+      "challenge": "Rewrite R3 so it names the reports and who can export them.",
+      "concepts": [
+        "requirements",
+        "testability"
+      ],
+      "difficulty": "beginner",
+      "feature": "planning",
+      "appType": "requirements review",
+      "id": "ex-126-01",
+      "files": {
+        "js": "examples/ex-126-01-ambiguity.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Scope with MoSCoW",
+      "explanation": "Group requirements by priority and check that the Musts fit the time available.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "MUST   R1, R2  6 days planned",
+        "SHOULD R3      3 days planned",
+        "COULD  R4      5 days does not fit",
+        "WONT   R5      30 days (not this release)",
+        "planned: 9 of 10 days"
+      ],
+      "mistakes": [
+        "Treating every requirement as a must, so nothing can be cut when time runs short."
+      ],
+      "challenge": "Move R4 to should and see what no longer fits.",
+      "concepts": [
+        "MoSCoW",
+        "scope"
+      ],
+      "difficulty": "beginner",
+      "feature": "planning",
+      "appType": "fitness studio",
+      "id": "ex-126-02",
+      "files": {
+        "js": "examples/ex-126-02-moscow.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Tracing requirements to tests",
+      "explanation": "Each requirement should be covered by at least one test; the matrix shows gaps.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "R1 2 test(s)",
+        "R2 1 test(s)",
+        "R3 1 test(s)",
+        "R4 NOT COVERED"
+      ],
+      "mistakes": [
+        "Discovering at release time that a must-have requirement was never tested."
+      ],
+      "challenge": "Add a test for R4 and re-run.",
+      "concepts": [
+        "traceability",
+        "coverage"
+      ],
+      "difficulty": "intermediate",
+      "feature": "planning",
+      "appType": "quality",
+      "id": "ex-126-03",
+      "files": {
+        "js": "examples/ex-126-03-traceability.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "From problem to requirements",
+      "explanation": "Model a problem statement, users and goals, then derive candidate requirements.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Goal: no-show rate 20% -> 10%",
+        "✓ Email a reminder 24 hours before a booked class",
+        "✗ Send SMS reminders (conflicts with: no budget for SMS)",
+        "✓ Front desk sees no-shows per class",
+        "Check assumption: members check email daily"
+      ],
+      "mistakes": [
+        "Starting from a feature idea and never stating the problem or how success is measured."
+      ],
+      "challenge": "Add a goal for front-desk time saved and a requirement that supports it.",
+      "concepts": [
+        "problem statements",
+        "constraints",
+        "assumptions"
+      ],
+      "difficulty": "advanced",
+      "feature": "planning",
+      "appType": "fitness studio",
+      "id": "ex-126-04",
+      "files": {
+        "js": "examples/ex-126-04-problem-first.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-126-a",
+    "exercise-126-b",
+    "exercise-126-c"
+  ]
+}

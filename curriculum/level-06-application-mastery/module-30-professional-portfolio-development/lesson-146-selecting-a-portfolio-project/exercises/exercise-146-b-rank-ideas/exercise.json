@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Rank project ideas",
+  "objective": "Write a weighted ranking function with a feasibility veto.",
+  "instructions": [
+    "Write `rank(ideas, weights)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four ideas",
+  "expectedOutput": "[\"Clinic booking\", \"Allotment planner\", \"Budget tracker\"]",
+  "hints": [
+    "Filter out feasible < 2 first.",
+    "score = sum of weights[k] * idea[k].",
+    "Sort by score, then name.localeCompare."
+  ],
+  "id": "exercise-146-b",
+  "dir": "exercises/exercise-146-b-rank-ideas"
+}

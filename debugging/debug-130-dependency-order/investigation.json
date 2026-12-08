@@ -1,0 +1,28 @@
+{
+  "id": "debug-130",
+  "slug": "dependency-order",
+  "lesson": "lesson-130",
+  "level": 6,
+  "category": "Planning",
+  "title": "The schedule starts tasks too early",
+  "env": "worker",
+  "problem": "The schedule says the UI can start on day 2, but it depends on the API, which only finishes on day 5.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the start of ui against the finish of api.",
+    "Look at the order tasks are processed in."
+  ],
+  "expected": "db 0-1\napi 1-5\nui 5-8",
+  "actual": "ui starts before api finishes",
+  "hints": [
+    "What is finish.api when ui is processed?",
+    "ui comes first in the list, so api has no finish yet and ?? 0 hides that.",
+    "Compute dependencies first (recursively) instead of relying on list order."
+  ],
+  "rootCause": "Tasks were processed in list order, and a missing dependency finish defaulted to 0, so ui was scheduled before api had been calculated.",
+  "prevention": [
+    "Order tasks topologically or compute recursively.",
+    "Fail loudly on unknown or uncalculated dependencies instead of defaulting to 0.",
+    "Check that every task starts after all its dependencies finish."
+  ]
+}

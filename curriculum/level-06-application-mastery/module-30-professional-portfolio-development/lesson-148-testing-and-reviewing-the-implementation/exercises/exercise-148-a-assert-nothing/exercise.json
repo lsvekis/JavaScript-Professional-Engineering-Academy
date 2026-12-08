@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The test that cannot fail",
+  "objective": "Spot a test without an assertion and add one.",
+  "prediction": {
+    "question": "What is printed?",
+    "options": [
+      "✓ slugify works",
+      "✗ slugify works",
+      "Nothing",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "The test calls slugify but never checks the result, so it passes no matter what slugify returns."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the test throw `Error(\"got <result>\")` unless slugify(\"Hello World\") === \"hello-world\".",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "one test",
+  "expectedOutput": "✓ slugify works",
+  "hints": [
+    "Store the result.",
+    "if (got !== \"hello-world\") throw new Error(\"got \" + got);",
+    "Try breaking slugify to see the test fail."
+  ],
+  "id": "exercise-148-a",
+  "dir": "exercises/exercise-148-a-assert-nothing"
+}

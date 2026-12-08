@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-116-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Test passes",
+      "kind": "output",
+      "expect": [
+        "\u2713 keeps even numbers",
+        "1 passed, 0 failed"
+      ]
+    }
+  ]
+}

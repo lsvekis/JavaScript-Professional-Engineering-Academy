@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Earliest start and finish",
+  "objective": "Compute each task's earliest start and finish from its dependencies.",
+  "instructions": [
+    "Write `schedule(tasks)` with a recursive helper and memoisation.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four tasks",
+  "expectedOutput": "{\"ui\":{\"start\":5,\"finish\":8},\"api\":{\"start\":3,\"finish\":5},\"db\":{\"start\":0,\"finish\":1},\"auth\":{\"start\":1,\"finish\":3}}",
+  "hints": [
+    "const byId = new Map(tasks.map((t) => [t.id, t]));",
+    "function calc(id) { if (result[id]) return result[id]; ... }",
+    "start = Math.max(0, ...t.after.map((a) => calc(a).finish))"
+  ],
+  "id": "exercise-130-b",
+  "dir": "exercises/exercise-130-b-schedule"
+}

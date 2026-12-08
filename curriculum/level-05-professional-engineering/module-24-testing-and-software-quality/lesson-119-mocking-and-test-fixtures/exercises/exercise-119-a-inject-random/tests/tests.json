@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-119-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Deterministic roll",
+      "kind": "output",
+      "expect": [
+        "in range",
+        "first roll: 6"
+      ]
+    },
+    {
+      "name": "Lowest value is 1",
+      "kind": "value",
+      "expr": "rollDice(() => 0)",
+      "expect": 1
+    }
+  ]
+}

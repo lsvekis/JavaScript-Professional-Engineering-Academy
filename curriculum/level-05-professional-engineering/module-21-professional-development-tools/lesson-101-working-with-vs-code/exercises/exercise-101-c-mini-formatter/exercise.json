@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A tiny formatter",
+  "objective": "Apply formatting rules the way Format on Save does.",
+  "instructions": [
+    "Write `format(text)` as a pure function.",
+    "Apply the rules in the order listed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "messy source",
+  "expectedOutput": "\"function hi() {\\n  return 1;\\n}\\n\\nhi();\\n\"",
+  "hints": [
+    "line.replace(/^\\t+/, (tabs) => \"  \".repeat(tabs.length))",
+    "Remove trailing spaces with /[ \\t]+$/.",
+    "Collapse blank lines with /\\n{3,}/g → \"\\n\\n\", then trim the end and add one \\n."
+  ],
+  "id": "exercise-101-c",
+  "dir": "exercises/exercise-101-c-mini-formatter"
+}

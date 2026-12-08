@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "npm test says no test specified",
+  "objective": "Name scripts so npm shortcuts find them.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "running: node --test",
+      "Error: no test specified",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "npm test looks for a script named exactly test."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix package.json (the `pkg` object) so `npm test` finds the script.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "scripts",
+  "expectedOutput": "running: node --test",
+  "hints": [
+    "What name does npm test look for?",
+    "test, singular.",
+    "Rename the tests key to test."
+  ],
+  "id": "exercise-105-a",
+  "dir": "exercises/exercise-105-a-test-script-name"
+}

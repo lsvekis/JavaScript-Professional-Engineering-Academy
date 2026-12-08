@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-137-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Library works",
+      "kind": "output",
+      "expect": [
+        "Write 5 unit tests for slugify covering empty strings.",
+        "Missing values: level, error",
+        "[{name: \"explain\", uses: 0, acceptance: \"-\"}, {name: \"tests\", uses: 3, acceptance: \"67%\"}]"
+      ]
+    },
+    {
+      "name": "Duplicate names",
+      "kind": "value",
+      "expr": "(() => { const l = createPromptLibrary(); l.add(\"a\", \"x\"); try { l.add(\"a\", \"y\"); } catch (e) { return e.message; } })()",
+      "expect": "Template a exists"
+    },
+    {
+      "name": "Repeated key",
+      "kind": "value",
+      "expr": "(() => { const l = createPromptLibrary(); l.add(\"r\", \"{x}+{x}\"); return l.render(\"r\", { x: 2 }); })()",
+      "expect": "2+2"
+    }
+  ]
+}

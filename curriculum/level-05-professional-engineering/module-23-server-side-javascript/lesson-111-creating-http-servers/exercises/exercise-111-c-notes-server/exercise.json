@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A notes server",
+  "objective": "Build a small server with list, create and read endpoints, validation and 404s.",
+  "instructions": [
+    "Write `createNotesServer()` using academy.createServer.",
+    "Store notes in an array inside the function, trimmed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five requests",
+  "expectedOutput": "POST /notes 201 {\"id\":1,\"text\":\"Buy milk\"}\nPOST /notes 400 {\"error\":\"text is required\"}\nGET /notes 200 [{\"id\":1,\"text\":\"Buy milk\"}]\nGET /notes/1 200 {\"id\":1,\"text\":\"Buy milk\"}\nGET /notes/7 404 {\"error\":\"Not found\"}",
+  "hints": [
+    "Write a send(res, status, data) helper first.",
+    "Match /notes/:id with /^\\/notes\\/(\\d+)$/.",
+    "Read the body with await req.text() and JSON.parse in try/catch."
+  ],
+  "id": "exercise-111-c",
+  "dir": "exercises/exercise-111-c-notes-server"
+}

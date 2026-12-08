@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-111-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Sends JSON with headers",
+      "kind": "output",
+      "expect": [
+        "200 application/json; charset=utf-8 27 {\"city\":\"Z\u00fcrich\",\"temp\":4}"
+      ]
+    },
+    {
+      "name": "Uses the status",
+      "kind": "value",
+      "expr": "academy.createServer((q, r) => sendJson(r, 418, [])).request(\"GET\", \"/\").then((r) => r.status + \" \" + r.body)",
+      "expect": "418 []"
+    }
+  ]
+}

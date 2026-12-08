@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-101-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only real calls",
+      "kind": "output",
+      "expect": [
+        "console.log on lines: [3]"
+      ]
+    },
+    {
+      "name": "Indented code still counts",
+      "kind": "value",
+      "expr": "noConsole([\"  console.log(1)\"])",
+      "expect": [
+        1
+      ]
+    }
+  ]
+}

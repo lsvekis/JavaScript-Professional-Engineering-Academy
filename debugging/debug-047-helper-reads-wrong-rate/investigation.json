@@ -1,0 +1,27 @@
+{
+  "id": "debug-047",
+  "slug": "helper-reads-wrong-rate",
+  "lesson": "lesson-047",
+  "level": 2,
+  "category": "Lexical scope",
+  "title": "The helper uses the wrong exchange rate",
+  "problem": "The conversion for euros should use the euro rate set in convertToEuro, but the result uses the default rate of 1.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Note which rate the helper uses.",
+    "Check where applyRate is written and where rate is declared."
+  ],
+  "expected": "100 -> 92",
+  "actual": "100 -> 100",
+  "hints": [
+    "Which rate does applyRate see from where it is written?",
+    "Scope is lexical: the caller's local rate is invisible to applyRate.",
+    "Pass the rate in as a parameter."
+  ],
+  "rootCause": "applyRate looked up rate from where it was written (the global scope), not from convertToEuro, which called it.",
+  "prevention": [
+    "Pass values a helper needs as parameters.",
+    "Avoid reusing the same name at different levels.",
+    "Remember lookup depends on where code is written."
+  ]
+}

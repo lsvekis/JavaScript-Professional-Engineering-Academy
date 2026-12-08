@@ -1,0 +1,20 @@
+{
+  "type": "C",
+  "title": "An accessibility linter",
+  "objective": "Write a checker that reports common accessibility problems in a page with rule ids.",
+  "env": "dom",
+  "html": "<h1>Book a class</h1>\n<h3>Today</h3>\n<img src=\"data:,\" alt=\"\">\n<img src=\"data:,\">\n<a href=\"/terms\">click here</a>\n<input id=\"name\"><label for=\"name\">Name</label>\n<input id=\"code\" aria-label=\"Discount code\">\n<input id=\"notes\">\n<button></button>\n<div tabindex=\"3\">Promo</div>\n",
+  "instructions": [
+    "Write `lint(root)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a page fragment",
+  "expectedOutput": "img-alt: <img> missing alt\nlabel: #notes\nbutton-name: button 1\nlink-text: click here\nheading-order: h1 -> h3\ntabindex: div tabindex=3",
+  "hints": [
+    "Use root.querySelectorAll for each rule.",
+    "Headings: querySelectorAll(\"h1,h2,h3,h4,h5,h6\") and Number(tagName[1]).",
+    "tabindex: querySelectorAll(\"[tabindex]\") and Number(el.getAttribute(\"tabindex\")) > 0."
+  ],
+  "id": "exercise-141-c",
+  "dir": "exercises/exercise-141-c-a11y-linter"
+}

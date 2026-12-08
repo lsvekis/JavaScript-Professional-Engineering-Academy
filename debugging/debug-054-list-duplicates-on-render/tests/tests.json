@@ -1,0 +1,23 @@
+{
+  "investigation": "debug-054",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints Items shown: 3",
+      "kind": "output",
+      "expect": [
+        "Items shown: 3"
+      ]
+    },
+    {
+      "name": "No duplicates",
+      "kind": "value",
+      "expr": "[...document.querySelectorAll(\"#tasks li\")].map((li) => li.textContent)",
+      "expect": [
+        "Pay rent",
+        "Buy milk",
+        "Call Sam"
+      ]
+    }
+  ]
+}

@@ -172,82 +172,82 @@
 
 ### Module 21: Professional Development Tools
 
-- Lesson 101: Working with VS Code (planned)
-- Lesson 102: Browser developer tools (planned)
-- Lesson 103: Git fundamentals (planned)
-- Lesson 104: GitHub repositories and collaboration (planned)
-- Lesson 105: npm, package.json and project dependencies (planned)
+- Lesson 101: [Working with VS Code](level-05-professional-engineering/module-21-professional-development-tools/lesson-101-working-with-vs-code/)
+- Lesson 102: [Browser developer tools](level-05-professional-engineering/module-21-professional-development-tools/lesson-102-browser-developer-tools/)
+- Lesson 103: [Git fundamentals](level-05-professional-engineering/module-21-professional-development-tools/lesson-103-git-fundamentals/)
+- Lesson 104: [GitHub repositories and collaboration](level-05-professional-engineering/module-21-professional-development-tools/lesson-104-github-repositories-and-collaboration/)
+- Lesson 105: [npm, package.json and project dependencies](level-05-professional-engineering/module-21-professional-development-tools/lesson-105-npm-package-json-and-project-dependencies/)
 
 ### Module 22: Node.js Development
 
-- Lesson 106: Understanding Node.js (planned)
-- Lesson 107: Node.js modules and runtime behavior (planned)
-- Lesson 108: Working with files and directories (planned)
-- Lesson 109: Environment variables and configuration (planned)
-- Lesson 110: Building command-line applications (planned)
+- Lesson 106: [Understanding Node.js](level-05-professional-engineering/module-22-node-js-development/lesson-106-understanding-node-js/)
+- Lesson 107: [Node.js modules and runtime behavior](level-05-professional-engineering/module-22-node-js-development/lesson-107-node-js-modules-and-runtime-behavior/)
+- Lesson 108: [Working with files and directories](level-05-professional-engineering/module-22-node-js-development/lesson-108-working-with-files-and-directories/)
+- Lesson 109: [Environment variables and configuration](level-05-professional-engineering/module-22-node-js-development/lesson-109-environment-variables-and-configuration/)
+- Lesson 110: [Building command-line applications](level-05-professional-engineering/module-22-node-js-development/lesson-110-building-command-line-applications/)
 
 ### Module 23: Server-Side JavaScript
 
-- Lesson 111: Creating HTTP servers (planned)
-- Lesson 112: REST API design (planned)
-- Lesson 113: Routing and middleware (planned)
-- Lesson 114: Database integration fundamentals (planned)
-- Lesson 115: Authentication and authorization concepts (planned)
+- Lesson 111: [Creating HTTP servers](level-05-professional-engineering/module-23-server-side-javascript/lesson-111-creating-http-servers/)
+- Lesson 112: [REST API design](level-05-professional-engineering/module-23-server-side-javascript/lesson-112-rest-api-design/)
+- Lesson 113: [Routing and middleware](level-05-professional-engineering/module-23-server-side-javascript/lesson-113-routing-and-middleware/)
+- Lesson 114: [Database integration fundamentals](level-05-professional-engineering/module-23-server-side-javascript/lesson-114-database-integration-fundamentals/)
+- Lesson 115: [Authentication and authorization concepts](level-05-professional-engineering/module-23-server-side-javascript/lesson-115-authentication-and-authorization-concepts/)
 
 ### Module 24: Testing and Software Quality
 
-- Lesson 116: Unit testing (planned)
-- Lesson 117: Integration testing (planned)
-- Lesson 118: Test-driven development (planned)
-- Lesson 119: Mocking and test fixtures (planned)
-- Lesson 120: Regression testing and continuous integration (planned)
+- Lesson 116: [Unit testing](level-05-professional-engineering/module-24-testing-and-software-quality/lesson-116-unit-testing/)
+- Lesson 117: [Integration testing](level-05-professional-engineering/module-24-testing-and-software-quality/lesson-117-integration-testing/)
+- Lesson 118: [Test-driven development](level-05-professional-engineering/module-24-testing-and-software-quality/lesson-118-test-driven-development/)
+- Lesson 119: [Mocking and test fixtures](level-05-professional-engineering/module-24-testing-and-software-quality/lesson-119-mocking-and-test-fixtures/)
+- Lesson 120: [Regression testing and continuous integration](level-05-professional-engineering/module-24-testing-and-software-quality/lesson-120-regression-testing-and-continuous-integration/)
 
 ### Module 25: Security and Performance
 
-- Lesson 121: Input validation and output encoding (planned)
-- Lesson 122: Cross-site scripting and unsafe DOM operations (planned)
-- Lesson 123: Secrets, permissions and dependency security (planned)
-- Lesson 124: Measuring JavaScript performance (planned)
-- Lesson 125: Profiling, optimization and memory management (planned)
+- Lesson 121: [Input validation and output encoding](level-05-professional-engineering/module-25-security-and-performance/lesson-121-input-validation-and-output-encoding/)
+- Lesson 122: [Cross-site scripting and unsafe DOM operations](level-05-professional-engineering/module-25-security-and-performance/lesson-122-cross-site-scripting-and-unsafe-dom-operations/)
+- Lesson 123: [Secrets, permissions and dependency security](level-05-professional-engineering/module-25-security-and-performance/lesson-123-secrets-permissions-and-dependency-security/)
+- Lesson 124: [Measuring JavaScript performance](level-05-professional-engineering/module-25-security-and-performance/lesson-124-measuring-javascript-performance/)
+- Lesson 125: [Profiling, optimization and memory management](level-05-professional-engineering/module-25-security-and-performance/lesson-125-profiling-optimization-and-memory-management/)
 
 ## Level 6: Application Development Mastery
 
 ### Module 26: Professional Application Design
 
-- Lesson 126: Gathering requirements (planned)
-- Lesson 127: Defining acceptance criteria (planned)
-- Lesson 128: Designing application architecture (planned)
-- Lesson 129: Modeling application data (planned)
-- Lesson 130: Planning implementation milestones (planned)
+- Lesson 126: [Gathering requirements](level-06-application-mastery/module-26-professional-application-design/lesson-126-gathering-requirements/)
+- Lesson 127: [Defining acceptance criteria](level-06-application-mastery/module-26-professional-application-design/lesson-127-defining-acceptance-criteria/)
+- Lesson 128: [Designing application architecture](level-06-application-mastery/module-26-professional-application-design/lesson-128-designing-application-architecture/)
+- Lesson 129: [Modeling application data](level-06-application-mastery/module-26-professional-application-design/lesson-129-modeling-application-data/)
+- Lesson 130: [Planning implementation milestones](level-06-application-mastery/module-26-professional-application-design/lesson-130-planning-implementation-milestones/)
 
 ### Module 27: Advanced Engineering Patterns
 
-- Lesson 131: Observer and publish-subscribe patterns (planned)
-- Lesson 132: Strategy and factory patterns (planned)
-- Lesson 133: Repository and service layers (planned)
-- Lesson 134: Dependency injection (planned)
-- Lesson 135: Error boundaries and failure recovery (planned)
+- Lesson 131: [Observer and publish-subscribe patterns](level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-131-observer-and-publish-subscribe-patterns/)
+- Lesson 132: [Strategy and factory patterns](level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-132-strategy-and-factory-patterns/)
+- Lesson 133: [Repository and service layers](level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-133-repository-and-service-layers/)
+- Lesson 134: [Dependency injection](level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-134-dependency-injection/)
+- Lesson 135: [Error boundaries and failure recovery](level-06-application-mastery/module-27-advanced-engineering-patterns/lesson-135-error-boundaries-and-failure-recovery/)
 
 ### Module 28: AI-Assisted JavaScript Development
 
-- Lesson 136: Using AI as a coding partner (planned)
-- Lesson 137: Creating precise development prompts (planned)
-- Lesson 138: Reviewing and verifying AI-generated code (planned)
-- Lesson 139: Debugging and refactoring with AI (planned)
-- Lesson 140: Integrating AI into JavaScript applications (planned)
+- Lesson 136: [Using AI as a coding partner](level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-136-using-ai-as-a-coding-partner/)
+- Lesson 137: [Creating precise development prompts](level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-137-creating-precise-development-prompts/)
+- Lesson 138: [Reviewing and verifying AI-generated code](level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-138-reviewing-and-verifying-ai-generated-code/)
+- Lesson 139: [Debugging and refactoring with AI](level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-139-debugging-and-refactoring-with-ai/)
+- Lesson 140: [Integrating AI into JavaScript applications](level-06-application-mastery/module-28-ai-assisted-javascript-development/lesson-140-integrating-ai-into-javascript-applications/)
 
 ### Module 29: Production Readiness
 
-- Lesson 141: Accessibility engineering (planned)
-- Lesson 142: Responsive application interfaces (planned)
-- Lesson 143: Build tools and production bundles (planned)
-- Lesson 144: Deployment and continuous integration (planned)
-- Lesson 145: Monitoring, maintenance and documentation (planned)
+- Lesson 141: [Accessibility engineering](level-06-application-mastery/module-29-production-readiness/lesson-141-accessibility-engineering/)
+- Lesson 142: [Responsive application interfaces](level-06-application-mastery/module-29-production-readiness/lesson-142-responsive-application-interfaces/)
+- Lesson 143: [Build tools and production bundles](level-06-application-mastery/module-29-production-readiness/lesson-143-build-tools-and-production-bundles/)
+- Lesson 144: [Deployment and continuous integration](level-06-application-mastery/module-29-production-readiness/lesson-144-deployment-and-continuous-integration/)
+- Lesson 145: [Monitoring, maintenance and documentation](level-06-application-mastery/module-29-production-readiness/lesson-145-monitoring-maintenance-and-documentation/)
 
 ### Module 30: Professional Portfolio Development
 
-- Lesson 146: Selecting a portfolio project (planned)
-- Lesson 147: Building a complete application (planned)
-- Lesson 148: Testing and reviewing the implementation (planned)
-- Lesson 149: Documenting and publishing the project (planned)
-- Lesson 150: Presenting and extending the finished application (planned)
+- Lesson 146: [Selecting a portfolio project](level-06-application-mastery/module-30-professional-portfolio-development/lesson-146-selecting-a-portfolio-project/)
+- Lesson 147: [Building a complete application](level-06-application-mastery/module-30-professional-portfolio-development/lesson-147-building-a-complete-application/)
+- Lesson 148: [Testing and reviewing the implementation](level-06-application-mastery/module-30-professional-portfolio-development/lesson-148-testing-and-reviewing-the-implementation/)
+- Lesson 149: [Documenting and publishing the project](level-06-application-mastery/module-30-professional-portfolio-development/lesson-149-documenting-and-publishing-the-project/)
+- Lesson 150: [Presenting and extending the finished application](level-06-application-mastery/module-30-professional-portfolio-development/lesson-150-presenting-and-extending-the-finished-application/)

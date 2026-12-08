@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Move the rule out of the UI",
+  "objective": "Move a business rule from a UI handler into a domain function that can be tested alone.",
+  "prediction": {
+    "question": "What is the second line printed?",
+    "options": [
+      "true false",
+      "no domain function",
+      "An error",
+      "Booked"
+    ],
+    "answer": 1,
+    "explanation": "The rule only exists inside the handler."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Write `canBook(daysAhead)` returning true for 7 or fewer days.",
+    "Use it inside onBookClick.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "9 days ahead",
+  "expectedOutput": "Too far ahead\ntrue false",
+  "hints": [
+    "Which part is a business rule?",
+    "A pure function of the number of days.",
+    "const canBook = (daysAhead) => daysAhead <= 7;"
+  ],
+  "id": "exercise-128-a",
+  "dir": "exercises/exercise-128-a-move-rule"
+}

@@ -1,0 +1,339 @@
+{
+  "number": 117,
+  "openingQuestion": "Every function passes its unit tests, yet the app is broken. How do you test that the pieces work together?",
+  "objective": "Write integration tests that exercise several modules together, such as an API with its router, validation and database, with real requests and isolated test data.",
+  "prerequisites": [
+    "lesson-116",
+    "lesson-114"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "testing",
+    "integration-testing"
+  ],
+  "starter": {
+    "code": "const { assert } = academy;\nconst t = academy.tests();\nconst server = academy.createServer((req, res) => { res.setHeader(\"Content-Type\", \"application/json\"); res.end(JSON.stringify({ ok: true })); });\nt.test(\"GET /health answers ok\", async () => {\n  const r = await server.request(\"GET\", \"/health\");\n  assert.equal(r.status, 200);\n  assert.deepEqual(r.json(), { ok: true });\n});\nt.run();\n",
+    "note": "The code runner cannot install test frameworks, so these lessons use `academy.assert` (like `node:assert`), `academy.tests()` (a small runner with describe, test, beforeEach and run, like `node:test`, Vitest or Jest) and `academy.fn()` (a mock function like `vi.fn()` or `jest.fn()`). The test code you write is the same shape as in those tools."
+  },
+  "beginner": [
+    "An **integration test** checks that several parts work together: for example a request goes through the router, validation and database and comes back with the right response.",
+    "Unit tests are many, small and fast; integration tests are fewer and slower but catch problems in the connections: wrong field names, missing awaits, wrong status codes.",
+    "Each integration test should start from a known state: a fresh database (or one rebuilt from **fixtures**) so tests do not depend on each other.",
+    "Test from the outside, as a client would: send a request, then check the status, headers and body, and, if needed, what was stored."
+  ],
+  "professional": [
+    "In Node, start the real app on a random port (or use a library such as supertest) and use an in-memory or containerised test database, created per test file or per test.",
+    "Prefer testing behaviour through public interfaces over checking internal calls. Then refactoring the internals does not break the tests.",
+    "Keep a small number of end-to-end tests (a real browser, such as Playwright) for the most important user journeys: sign-in, checkout.",
+    "The **testing pyramid** (or trophy) is a guide: many unit tests, a good layer of integration tests, a few end-to-end tests."
+  ],
+  "definitions": [
+    {
+      "term": "Integration test",
+      "definition": "A test that checks several components working together."
+    },
+    {
+      "term": "End-to-end test",
+      "definition": "A test that drives the whole system as a user would, often in a real browser."
+    },
+    {
+      "term": "Test isolation",
+      "definition": "Each test sets up its own data and does not depend on other tests."
+    },
+    {
+      "term": "Fixture",
+      "definition": "Known test data loaded before a test runs."
+    },
+    {
+      "term": "Testing pyramid",
+      "definition": "A guideline to have many unit tests, fewer integration tests and few end-to-end tests."
+    }
+  ],
+  "visual": {
+    "object": "object-090",
+    "title": "Integration test explorer",
+    "caption": "Follow one test request through router, validation and database, and see which layer a failure comes from."
+  },
+  "prediction": {
+    "code": "const { assert } = academy;\nconst t = academy.tests({ quiet: true });\nt.test(\"a\", async () => { await null; assert.equal(1, 2); });\nt.test(\"b\", () => { Promise.resolve().then(() => assert.equal(1, 2)).catch(() => {}); });\nt.run().then((r) => console.log(r.passed, r.failed));\n",
+    "question": "What is printed?",
+    "options": [
+      "0 2",
+      "1 1",
+      "2 0",
+      "1 0"
+    ],
+    "answer": 1,
+    "explanation": "Test a awaits, so its failure is caught. Test b does not return its promise, so the runner sees it pass."
+  },
+  "debugging": "debug-117",
+  "scenario": {
+    "title": "Catching a broken checkout before release",
+    "text": "An online shop's unit tests all passed after a refactor, but the integration test for POST /checkout failed: the cart module now sent priceCents while the payment module still read price. The test caught it in CI, ten minutes after the push.",
+    "code": "const cart = { priceCents: 1999 };\nconsole.log(\"payment reads:\", cart.price);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-117-1",
+      "typeLabel": "Concept",
+      "question": "What does an integration test check?",
+      "options": [
+        "One function alone",
+        "Several parts working together",
+        "Only the UI",
+        "Code style"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a unit test.",
+        "Correct.",
+        "That is end-to-end.",
+        "That is linting."
+      ]
+    },
+    {
+      "id": "q-117-2",
+      "typeLabel": "Concept",
+      "question": "Why give each integration test a fresh database?",
+      "options": [
+        "Speed",
+        "So tests do not depend on each other's data",
+        "It is required",
+        "To save memory"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-117-3",
+      "typeLabel": "Concept",
+      "question": "In the testing pyramid, which tests are most numerous?",
+      "options": [
+        "End-to-end",
+        "Integration",
+        "Unit",
+        "Manual"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Fewest.",
+        "Middle.",
+        "Correct.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-117-4",
+      "typeLabel": "Identify the bug",
+      "question": "An async test with .then() and no return always passes. Why?",
+      "options": [
+        "The runner is broken",
+        "The test finishes before the assertion runs",
+        "Promises cannot fail",
+        "assert is async"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: await or return the promise.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-117-5",
+      "typeLabel": "Concept",
+      "question": "What is a fixture?",
+      "options": [
+        "A bug",
+        "Known test data loaded before a test",
+        "A test runner",
+        "A CI server"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-117-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Test an API by calling its internal functions, or by sending requests?",
+      "options": [
+        "Internal functions",
+        "Requests through the public interface",
+        "Neither",
+        "Only manually"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Misses routing and parsing bugs.",
+        "Correct.",
+        "No.",
+        "Not repeatable."
+      ]
+    }
+  ],
+  "summary": [
+    "Integration tests check pieces working together.",
+    "Test from the outside: requests in, responses out.",
+    "Start each test from known, isolated data.",
+    "Await everything asynchronous."
+  ],
+  "relatedProject": "project-47",
+  "next": "lesson-118",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "integration testing",
+      "prompt": "Context: I am learning integration testing in JavaScript.\nTask: Explain integration tests using a car that passes each part inspection but still has to be test-driven as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "integration testing drill",
+      "prompt": "Context: I have practised integration testing.\nTask: Give me five test scenarios and ask whether each is a unit, integration or end-to-end test.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "integration testing bug",
+      "prompt": "Context: My API tests pass locally but fail when run together.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "integration testing practice",
+      "prompt": "Context: I finished the integration testing exercises.\nTask: Give me three integration tests to write for a small fictional API.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "integration testing review",
+      "prompt": "Context: Here is my code that uses integration testing.\nTask: Review my integration tests for shared state, missing awaits and checks of internals instead of behaviour.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-117",
+  "title": "Integration testing",
+  "slug": "lesson-117-integration-testing",
+  "module": "M24",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Testing an API through requests",
+      "explanation": "Build the app with a fresh database for each test, then talk to it like a client.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ creates and lists an item",
+        "✓ rejects duplicates with 409",
+        "✓ starts with an empty list",
+        "3 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Sharing one database across tests so their order changes the results."
+      ],
+      "challenge": "Add a test for the 400 response when name is missing.",
+      "concepts": [
+        "integration tests",
+        "beforeEach"
+      ],
+      "difficulty": "beginner",
+      "feature": "testing",
+      "appType": "inventory API",
+      "id": "ex-117-01",
+      "files": {
+        "js": "examples/ex-117-01-api-test.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Unit tests pass, integration fails",
+      "explanation": "Each piece is correct alone, but they disagree about a field name.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ unit: validate accepts an email",
+        "✓ unit: toUser copies the email",
+        "✗ integration: sign-up with a valid form -> Expected 400 to equal 201",
+        "2 passed, 1 failed"
+      ],
+      "mistakes": [
+        "Assuming that passing unit tests mean the feature works."
+      ],
+      "challenge": "Fix the mismatch by validating the form before mapping it (or validating emailAddress).",
+      "concepts": [
+        "integration",
+        "contracts between modules"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "sign-up",
+      "id": "ex-117-02",
+      "files": {
+        "js": "examples/ex-117-02-layers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Testing a script with a real (in-memory) file system",
+      "explanation": "The report script reads files and writes a summary; the test checks the written file.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ writes totals per region",
+        "✓ fails clearly when the input is missing",
+        "2 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Testing file scripts against your real home folder."
+      ],
+      "challenge": "Add a test for a CSV with only the header row.",
+      "concepts": [
+        "integration",
+        "file system",
+        "rejects"
+      ],
+      "difficulty": "intermediate",
+      "feature": "testing",
+      "appType": "reporting",
+      "id": "ex-117-03",
+      "files": {
+        "js": "examples/ex-117-03-files-integration.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A user journey test",
+      "explanation": "Sign up, sign in and use a protected route in one test, as a real client would.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "✓ sign up, sign in, then see my account",
+        "1 passed, 0 failed"
+      ],
+      "mistakes": [
+        "Writing only happy-path journeys; include the 401 before sign-in too."
+      ],
+      "challenge": "Add a step that signs in with the wrong password and expects 401.",
+      "concepts": [
+        "user journeys",
+        "end-to-end"
+      ],
+      "difficulty": "advanced",
+      "feature": "testing",
+      "appType": "accounts",
+      "id": "ex-117-04",
+      "files": {
+        "js": "examples/ex-117-04-journey.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-117-a",
+    "exercise-117-b",
+    "exercise-117-c"
+  ]
+}

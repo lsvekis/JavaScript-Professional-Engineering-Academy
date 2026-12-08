@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-108-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Adds every file",
+      "kind": "output",
+      "expect": [
+        "site: 23 bytes"
+      ]
+    },
+    {
+      "name": "Empty folder",
+      "kind": "value",
+      "expr": "folderSize(academy.fs({ \"e/\": \"\" }), \"e\")",
+      "expect": 0
+    }
+  ]
+}

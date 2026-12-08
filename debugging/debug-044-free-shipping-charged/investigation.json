@@ -1,0 +1,27 @@
+{
+  "id": "debug-044",
+  "slug": "free-shipping-charged",
+  "lesson": "lesson-044",
+  "level": 2,
+  "category": "Fallback",
+  "title": "Free shipping gets charged",
+  "problem": "Some products have a shipping cost of 0, but checkout charges the standard 4.99 for them.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the shipping value for the ebook.",
+    "Look at how the fallback is written."
+  ],
+  "expected": "Ebook shipping: 0",
+  "actual": "Ebook shipping: 4.99",
+  "hints": [
+    "What does 0 || 4.99 evaluate to?",
+    "|| treats 0 as missing.",
+    "Use ?? so only a missing shipping value falls back."
+  ],
+  "rootCause": "|| replaces every falsy value, including the valid shipping cost 0.",
+  "prevention": [
+    "Use ?? when 0, \"\" or false are valid values.",
+    "Write a test with a zero value.",
+    "Decide explicitly what 'missing' means for each field."
+  ]
+}

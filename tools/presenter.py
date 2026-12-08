@@ -130,6 +130,34 @@ demos = [
    S("The page sends an array to a worker and gets the squares back as a message.", "Point at the console.", "squares from the worker: [1, 4, 9, 16].", selector=".console"),
    S("While the worker is busy for 300 ms, timers on the page keep ticking.", "Click Main thread stays free.", "The console says the page stayed responsive.", text="Main thread stays free"),
  ]},
+ {"id": "demo-29", "title": "Following a request through middleware", "page": "objects/087-middleware-execution-visualizer/", "minutes": 4, "objective": "Show middleware running in and back out, and an error handler wrapping a failing handler.", "steps": [
+   S("Each middleware logs on the way in, calls next(), then logs on the way out.", "Point at the console for Onion.", "timer in -> logger in -> auth in -> handler -> auth out -> logger out -> timer out.", selector=".console"),
+   S("An error thrown deep inside is caught by the handler that wraps it.", "Click Error handling.", "The console shows 500 caught: database offline.", text="Error handling"),
+ ]},
+ {"id": "demo-30", "title": "Why placeholders stop SQL injection", "page": "objects/088-database-query-explorer/", "minutes": 4, "objective": "Show a string-built query returning every row and the parameterised query returning none.", "steps": [
+   S("The attacker's text closes the quote and adds OR '1'='1', which is true for every row.", "Click Injection.", "string-built: 2 rows.", text="Injection"),
+   S("With a ? placeholder the same text is only a value to compare, so nothing matches.", "Point at the second console line.", "parameterised: 0 rows.", selector=".console"),
+ ]},
+ {"id": "demo-31", "title": "Pin a bug with a regression test", "page": "objects/093-regression-investigation-studio/", "minutes": 4, "objective": "Show reproducing a bug, a failing test, and the same test passing after the fix.", "steps": [
+   S("The bug report: prices over $1,000 come out wrong. Reproduce it first.", "Point at the console for Reproduce.", "$1,299.00 -> 1.", selector=".console"),
+   S("The regression test fails with the buggy parser and passes with the fix.", "Click Pin and fix.", "buggy 1 passed, 1 failed; fixed 2 passed, 0 failed.", text="Pin and fix"),
+ ]},
+ {"id": "demo-32", "title": "Text, not HTML", "page": "objects/095-xss-prevention-explorer/", "minutes": 3, "objective": "Show that innerHTML creates elements from hostile text while textContent does not.", "steps": [
+   S("The same string is inserted three ways.", "Point at the console for Sinks.", "a: 0 elements, b: 2, c: 2.", selector=".console"),
+   S("Links need URL checks too: javascript: in any case is blocked.", "Click Links.", "Only the https and http links are allowed.", text="Links"),
+ ]},
+ {"id": "demo-33", "title": "Layers and dependency rules", "page": "objects/098-application-architecture-designer/", "minutes": 4, "objective": "Show a layered design, a dependency that breaks the rules, and a feature traced through the layers.", "steps": [
+   S("Each import is checked: layers may only depend on layers below them.", "Point at the console for Layer rules.", "The last import, Booking (domain) -> TimetableView (ui), is marked ✗.", selector=".console"),
+   S("Follow one booking from the button to the database and back.", "Click Trace a feature.", "4 of 6 steps run on the server, where rules cannot be bypassed.", text="Trace a feature"),
+ ]},
+ {"id": "demo-34", "title": "Verifying AI-generated code", "page": "objects/099-ai-generated-code-verification-laboratory/", "minutes": 4, "objective": "Show requirement tests catching a plausible generated bug, and a refactor that changes behaviour.", "steps": [
+   S("The suggested sum looks fine, but tests written from the requirement fail for every non-empty list.", "Point at the console for Requirement tests.", "Only the empty list passes.", selector=".console"),
+   S("A tidy refactor to a default parameter changes the result for 0 and null.", "Click Refactor check.", "Two lines are marked CHANGED.", text="Refactor check"),
+ ]},
+ {"id": "demo-35", "title": "Is it ready for production?", "page": "objects/100-production-readiness-assessment/", "minutes": 4, "objective": "Score an application against a readiness checklist and show error budgets.", "steps": [
+   S("Each area lists what is still missing; the total decides the grade.", "Point at the console for Readiness score.", "score 68% not ready.", selector=".console"),
+   S("Six bad minutes used more than the whole month's error budget.", "Click Service levels.", "error budget used 468 of 300 = 156%.", text="Service levels"),
+ ]},
 ]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "presenter", "demos.json")
 json.dump(demos, open(out, "w"), indent=1, ensure_ascii=False)

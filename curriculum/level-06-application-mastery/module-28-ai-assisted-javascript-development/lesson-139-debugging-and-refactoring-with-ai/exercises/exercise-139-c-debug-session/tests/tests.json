@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-139-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Summarises the session",
+      "kind": "output",
+      "expect": [
+        "Bug: expected total 30, got total 1020\nh1 items list is empty: ruled out\nh2 prices are strings: confirmed\nh3 tax applied twice: untested\nNext: fix prices are strings"
+      ]
+    },
+    {
+      "name": "All ruled out",
+      "kind": "value",
+      "expr": "(() => { const s = createSession({ expected: 1, actual: 2 }); const h = s.hypothesis(\"x\"); s.experiment(h, \"\", false); return s.summary().at(-1); })()",
+      "expect": "Next: new hypotheses needed"
+    },
+    {
+      "name": "Unknown id",
+      "kind": "value",
+      "expr": "(() => { try { createSession({}).experiment(\"h9\", \"\", true); } catch (e) { return e.message; } })()",
+      "expect": "Unknown hypothesis h9"
+    }
+  ]
+}

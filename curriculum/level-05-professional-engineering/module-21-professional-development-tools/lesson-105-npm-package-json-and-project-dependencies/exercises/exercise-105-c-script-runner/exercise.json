@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Run scripts like npm",
+  "objective": "Expand script references and pre/post hooks.",
+  "instructions": [
+    "Write `runScript(scripts, name)` recursively.",
+    "Treat `npm test` and `npm start` as `npm run test` and `npm run start`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "check",
+  "expectedOutput": "[\"eslint .\", \"node --test\", \"vite build\"]",
+  "hints": [
+    "Split each command on \" && \".",
+    "Match /^npm (?:run )?(\\w[\\w:-]*)$/ to find references.",
+    "Collect pre, main and post in a helper that returns an array, and flatten."
+  ],
+  "id": "exercise-105-c",
+  "dir": "exercises/exercise-105-c-script-runner"
+}

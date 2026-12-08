@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Check against .env.example",
+  "objective": "Report variables that .env.example lists but the environment is missing.",
+  "instructions": [
+    "Write `missingVars(exampleText, env)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": ".env.example and env",
+  "expectedOutput": "[\"DATABASE_URL\", \"API_KEY\"]",
+  "hints": [
+    "Split into lines and skip blanks and # comments.",
+    "The name is the text before the first =.",
+    "Keep names where !env[name]."
+  ],
+  "id": "exercise-109-b",
+  "dir": "exercises/exercise-109-b-env-example"
+}

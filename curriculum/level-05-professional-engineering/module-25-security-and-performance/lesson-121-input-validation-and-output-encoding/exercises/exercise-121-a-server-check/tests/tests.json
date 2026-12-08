@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-121-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Validates on the server",
+      "kind": "output",
+      "expect": [
+        "Added 2 \u00d7 pen",
+        "Invalid quantity"
+      ]
+    },
+    {
+      "name": "Decimals rejected",
+      "kind": "value",
+      "expr": "addToCart({ sku: \"x\", qty: \"1.5\" })",
+      "expect": "Invalid quantity"
+    },
+    {
+      "name": "Text rejected",
+      "kind": "value",
+      "expr": "addToCart({ sku: \"x\", qty: \"lots\" })",
+      "expect": "Invalid quantity"
+    }
+  ]
+}

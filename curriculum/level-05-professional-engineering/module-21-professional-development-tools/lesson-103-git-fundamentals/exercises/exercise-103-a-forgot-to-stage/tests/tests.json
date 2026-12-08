@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-103-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "The fix is committed",
+      "kind": "output",
+      "expect": [
+        "committed",
+        "[\"clean:     cart.js\"]"
+      ]
+    }
+  ]
+}

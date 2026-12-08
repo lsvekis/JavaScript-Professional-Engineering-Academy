@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A pull request checklist",
+  "objective": "Automate a pull request review checklist.",
+  "instructions": [
+    "Write `reviewPR(pr)`.",
+    "Report problems in the order listed.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two pull requests",
+  "expectedOutput": "fix: round cart totals -> ready to merge\nUpdate stuff -> title must start with feat:, fix:, docs: or test:; description is empty; too large: 470 lines; checks failing; needs an approval",
+  "hints": [
+    "/^(feat|fix|docs|test):/.test(pr.title)",
+    "const size = pr.additions + pr.deletions;",
+    "pr.checks.some((c) => c !== \"pass\")"
+  ],
+  "id": "exercise-104-b",
+  "dir": "exercises/exercise-104-b-pr-checklist"
+}

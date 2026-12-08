@@ -1,0 +1,28 @@
+{
+  "id": "debug-131",
+  "slug": "skipped-listener",
+  "lesson": "lesson-131",
+  "level": 6,
+  "category": "Patterns",
+  "title": "A listener is skipped after another unsubscribes",
+  "env": "worker",
+  "problem": "Three listeners handle the first event. The first one unsubscribes itself as it runs, and then the second one never runs.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the lines printed for the first event.",
+    "Look at how emit loops over the array."
+  ],
+  "expected": "once: first\nlog: first\nstats: first\nlog: second\nstats: second",
+  "actual": "once: first\nstats: first\n…",
+  "hints": [
+    "What happens to the indexes when an item is removed during the loop?",
+    "After splice, the second listener moves to index 0, but i is already 1.",
+    "Loop over a copy of the array."
+  ],
+  "rootCause": "emit looped over the live array by index; when the first listener removed itself, the others shifted left and the loop skipped one.",
+  "prevention": [
+    "Iterate over a copy of the listener list.",
+    "Test listeners that unsubscribe during an event.",
+    "Prefer a Set and copy it with [...set]."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-106-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "poem.txt: 2 lines, 6 words, 31 chars"
+      ]
+    },
+    {
+      "name": "Empty file",
+      "kind": "value",
+      "expr": "stats(academy.fs({ \"e.txt\": \"\" }), \"e.txt\").then((s) => JSON.stringify(s))",
+      "expect": "{\"lines\":0,\"words\":0,\"chars\":0}"
+    },
+    {
+      "name": "No trailing newline",
+      "kind": "value",
+      "expr": "stats(academy.fs({ \"a.txt\": \"one\\ntwo three\" }), \"a.txt\").then((s) => s.lines + \"/\" + s.words)",
+      "expect": "2/3"
+    }
+  ]
+}

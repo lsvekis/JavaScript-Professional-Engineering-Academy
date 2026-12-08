@@ -1,0 +1,28 @@
+{
+  "id": "debug-145",
+  "slug": "percentile-unsorted",
+  "lesson": "lesson-145",
+  "level": 6,
+  "category": "Monitoring",
+  "title": "The p95 latency is impossibly low",
+  "env": "worker",
+  "problem": "The dashboard shows p95 = 45 ms even though several requests took over a second.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print the array the percentile is read from.",
+    "Check whether it is sorted."
+  ],
+  "expected": "p95: 1800 ms",
+  "actual": "p95: 45 ms",
+  "hints": [
+    "A percentile is a position in what kind of list?",
+    "The list is in arrival order, not sorted.",
+    "Sort a copy numerically first."
+  ],
+  "rootCause": "The percentile was read from the unsorted list of measurements, so it returned whatever value happened to be at that position.",
+  "prevention": [
+    "Sort a copy numerically before computing percentiles.",
+    "Test percentile code with a known distribution.",
+    "Compare p95 with max as a sanity check."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-123",
+  "slug": "scope-wildcard",
+  "lesson": "lesson-123",
+  "level": 5,
+  "category": "Security",
+  "title": "A read-only key can delete orders",
+  "env": "worker",
+  "problem": "The dashboard's key has the scope orders:read, but it was allowed to call orders:delete.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check the decision for each scope.",
+    "Look at how scopes are matched."
+  ],
+  "expected": "orders:read -> allowed\norders:delete -> denied",
+  "actual": "orders:read -> allowed\norders:delete -> allowed",
+  "hints": [
+    "What does s.split(\":\")[0] give for orders:read?",
+    "Only the resource name is compared, not the action.",
+    "Compare whole scopes exactly."
+  ],
+  "rootCause": "The check compared only the resource part of the scope (orders), so any action on orders was allowed for a read-only key.",
+  "prevention": [
+    "Match permissions exactly and deny by default.",
+    "Test that each key is refused for actions outside its scopes.",
+    "Keep scope lists small and explicit."
+  ]
+}

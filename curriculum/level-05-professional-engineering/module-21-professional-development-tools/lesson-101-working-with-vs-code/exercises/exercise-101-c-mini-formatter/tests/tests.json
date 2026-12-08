@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-101-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Formats the file",
+      "kind": "output",
+      "expect": [
+        "\"function hi() {\\n  return 1;\\n}\\n\\nhi();\\n\""
+      ]
+    },
+    {
+      "name": "Formatting twice changes nothing",
+      "kind": "value",
+      "expr": "format(format(\"a  \\n\\n\\n\\tb\")) === format(\"a  \\n\\n\\n\\tb\")",
+      "expect": true
+    }
+  ]
+}

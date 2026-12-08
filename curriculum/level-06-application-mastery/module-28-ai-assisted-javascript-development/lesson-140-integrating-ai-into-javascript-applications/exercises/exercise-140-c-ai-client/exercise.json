@@ -1,0 +1,18 @@
+{
+  "type": "C",
+  "title": "A robust AI client",
+  "objective": "Write a client for the practice endpoint with validation, error mapping, caching and a fallback.",
+  "instructions": [
+    "Write `createAiClient`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five calls",
+  "expectedOutput": "positive\npositive\ninvalid-input\nnegative\nneeds-review\n{requests: 2, cacheHits: 1, fallbacks: 0} {requests: 1, cacheHits: 0, fallbacks: 1}",
+  "hints": [
+    "Keep a Map cache and three counters in the closure.",
+    "Count a request before the fetch.",
+    "Wrap the fetch in try/catch so network errors also use the fallback."
+  ],
+  "id": "exercise-140-c",
+  "dir": "exercises/exercise-140-c-ai-client"
+}

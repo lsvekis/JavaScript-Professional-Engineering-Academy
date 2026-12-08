@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-139",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Input unchanged",
+      "kind": "output",
+      "expect": [
+        "top: 92",
+        "board: Ada 75, Sam 92, Zoe 81"
+      ]
+    }
+  ]
+}

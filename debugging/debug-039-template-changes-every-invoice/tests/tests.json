@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-039",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Ada Grace",
+      "kind": "output",
+      "expect": [
+        "Ada Grace"
+      ]
+    },
+    {
+      "name": "Template untouched",
+      "kind": "value",
+      "expr": "template.customer.name",
+      "expect": ""
+    }
+  ]
+}

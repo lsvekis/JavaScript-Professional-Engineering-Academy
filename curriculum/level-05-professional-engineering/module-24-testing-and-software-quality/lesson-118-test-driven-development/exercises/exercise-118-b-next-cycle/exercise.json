@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "The next TDD cycle",
+  "objective": "Make new failing tests pass without breaking the existing ones.",
+  "instructions": [
+    "Run to see which tests are red.",
+    "Change only `plural` until all six pass.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six tests",
+  "expectedOutput": "✓ one cat\n✓ two cats\n✓ zero cats\n✓ three cities\n✓ two days\n✓ irregular\n6 passed, 0 failed",
+  "hints": [
+    "Handle n === 1 first, then the irregular map.",
+    "A word ending in a consonant + y: /[^aeiou]y$/.",
+    "word.slice(0, -1) + \"ies\""
+  ],
+  "id": "exercise-118-b",
+  "dir": "exercises/exercise-118-b-next-cycle"
+}

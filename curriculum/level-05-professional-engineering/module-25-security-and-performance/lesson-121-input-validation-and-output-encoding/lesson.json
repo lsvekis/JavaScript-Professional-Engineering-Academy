@@ -1,0 +1,341 @@
+{
+  "number": 121,
+  "openingQuestion": "Every form field, URL and API body is controlled by someone else. How do you accept that input without letting it break or take over your application?",
+  "objective": "Validate input on the server with allow-lists and schemas, normalise before checking, and encode output for its context (HTML, attributes, URLs, JSON) so data is never treated as code.",
+  "prerequisites": [
+    "lesson-115",
+    "lesson-120"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "security",
+    "input-validation"
+  ],
+  "starter": {
+    "code": "function escapeHtml(text) {\n  return String(text).replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\n}\nconst comment = '<img src=x onerror=\"alert(1)\">Nice post!';\nconsole.log(escapeHtml(comment));\n",
+    "note": "All attack strings in these lessons are harmless practice inputs run inside the sandbox. Use them only on code you own or are authorised to test."
+  },
+  "beginner": [
+    "**Never trust input.** Anything from a user, a URL, a cookie, a file or another system can be wrong by accident or crafted on purpose.",
+    "**Validate** input when it arrives: check type, length, format and allowed values, and reject what does not fit with a clear message. Browser validation helps users, but the **server must check again** because anyone can bypass the browser.",
+    "Prefer **allow-lists** (only these values are accepted) over block-lists (these values are refused). Attackers find what a block-list forgot.",
+    "**Encode output** for where it goes: text placed in HTML must have `<`, `>`, `&` and quotes escaped so the browser shows it as text instead of running it."
+  ],
+  "professional": [
+    "Validate with a schema (Zod, Valibot, JSON Schema) at every boundary and work with the parsed, typed result afterwards, never the raw input.",
+    "Normalise before validating: trim, Unicode-normalise (NFC), lower-case emails. Otherwise \"Admin\" and \"admin\" or look-alike characters slip past checks.",
+    "Encoding depends on context: HTML text, HTML attributes, URLs (`encodeURIComponent`), JavaScript strings and CSS each need different escaping. Templating engines and frameworks do it by default; do not bypass them.",
+    "Limit sizes everywhere (body size, string length, array length, nesting) to stop resource-exhaustion attacks, and reject unexpected fields to avoid mass-assignment bugs (`role: \"admin\"`)."
+  ],
+  "definitions": [
+    {
+      "term": "Input validation",
+      "definition": "Checking that incoming data has the expected type, format and range before using it."
+    },
+    {
+      "term": "Allow-list",
+      "definition": "A list of permitted values; everything else is rejected."
+    },
+    {
+      "term": "Output encoding",
+      "definition": "Converting data so it is treated as text in its output context, such as escaping < as &lt; in HTML."
+    },
+    {
+      "term": "Normalisation",
+      "definition": "Converting input to a standard form (trimmed, consistent case and Unicode form) before checking it."
+    },
+    {
+      "term": "Mass assignment",
+      "definition": "A bug where extra fields in a request body overwrite properties the client should not control."
+    }
+  ],
+  "visual": {
+    "object": "object-094",
+    "title": "Input sanitization lab",
+    "caption": "Type inputs and see how validation, normalisation and context-specific encoding transform them."
+  },
+  "prediction": {
+    "code": "const input = \"<b>hi</b>\";\nconst safe = input.replace(/</g, \"&lt;\");\nconsole.log(safe, safe.length);\n",
+    "question": "What is printed?",
+    "options": [
+      "<b>hi</b> 9",
+      "&lt;b>hi&lt;/b> 15",
+      "&lt;b&gt;hi&lt;/b&gt; 21",
+      "hi 2"
+    ],
+    "answer": 1,
+    "explanation": "Only < was replaced (6 extra characters); > is left alone."
+  },
+  "debugging": "debug-121",
+  "scenario": {
+    "title": "A sign-up form under attack",
+    "text": "Bots post thousands of sign-ups with 10,000-character names, emails with HTML and extra fields like isAdmin. The server's schema rejects oversized and malformed values, strips unknown fields and lower-cases emails, so the database only ever sees clean, expected data.",
+    "code": "const body = { name: \"x\".repeat(10000), isAdmin: true };\nconsole.log(body.name.length > 100 ? \"rejected: name too long\" : \"ok\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-121-1",
+      "typeLabel": "Concept",
+      "question": "Why validate on the server if the form already has validation?",
+      "options": [
+        "It is faster",
+        "Requests can be sent without the form",
+        "Browsers forget rules",
+        "It is not needed"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "It is essential."
+      ]
+    },
+    {
+      "id": "q-121-2",
+      "typeLabel": "Concept",
+      "question": "Which is more robust?",
+      "options": [
+        "A block-list of bad values",
+        "An allow-list of good values",
+        "Both are equal",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Misses variations.",
+        "Correct.",
+        "No.",
+        "Allow-lists work."
+      ]
+    },
+    {
+      "id": "q-121-3",
+      "typeLabel": "Concept",
+      "question": "What does &lt; display as in HTML?",
+      "options": [
+        "&lt;",
+        "<",
+        "Nothing",
+        "lt"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is decoded.",
+        "Correct: shown as text.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-121-4",
+      "typeLabel": "Identify the bug",
+      "question": "A sign-up handler saves req.body directly; a user sends role: \"admin\". What happened?",
+      "options": [
+        "XSS",
+        "Mass assignment",
+        "SQL injection",
+        "CSRF"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: pick allowed fields only.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-121-5",
+      "typeLabel": "Concept",
+      "question": "Which function encodes a value for a URL query?",
+      "options": [
+        "escapeHtml",
+        "encodeURIComponent",
+        "JSON.stringify",
+        "btoa"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Wrong context.",
+        "Correct.",
+        "Wrong context.",
+        "That is Base64."
+      ]
+    },
+    {
+      "id": "q-121-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Validate first and then trim, or trim and normalise first and then validate?",
+      "options": [
+        "Validate first",
+        "Normalise first",
+        "Either",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "\" admin\" may pass a check it should fail.",
+        "Correct.",
+        "Order matters.",
+        "Both steps matter."
+      ]
+    }
+  ],
+  "summary": [
+    "Treat all input as untrusted and validate it on the server.",
+    "Use allow-lists and schemas; reject unknown fields.",
+    "Normalise before checking.",
+    "Encode output for its exact context."
+  ],
+  "relatedProject": "project-48",
+  "next": "lesson-122",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "input validation and output encoding",
+      "prompt": "Context: I am learning input validation and output encoding in JavaScript.\nTask: Explain validation and output encoding using airport baggage checks and labels as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "input validation and output encoding drill",
+      "prompt": "Context: I have practised input validation and output encoding.\nTask: Give me five inputs and contexts and ask how each should be encoded.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "input validation and output encoding bug",
+      "prompt": "Context: Users with apostrophes in their names break my HTML page.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "input validation and output encoding practice",
+      "prompt": "Context: I finished the input validation and output encoding exercises.\nTask: Give me three validation exercises with fictional form data, including malicious inputs.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "input validation and output encoding review",
+      "prompt": "Context: Here is my code that uses input validation and output encoding.\nTask: Review my request handler for missing server-side checks, unknown fields and unencoded output.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-121",
+  "title": "Input validation and output encoding",
+  "slug": "lesson-121-input-validation-and-output-encoding",
+  "module": "M25",
+  "level": 5,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Allow-lists beat block-lists",
+      "explanation": "A block-list misses variations; an allow-list accepts only what is known to be safe.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ada_99                 block-list: accept | allow-list: accept",
+        "<script>x</script>     block-list: reject | allow-list: reject",
+        "<SCRIPT >x             block-list: accept | allow-list: reject",
+        "<img src=x onerror=1>  block-list: accept | allow-list: reject",
+        "a                      block-list: accept | allow-list: reject",
+        "Ada Lovelace           block-list: accept | allow-list: reject"
+      ],
+      "mistakes": [
+        "Trying to list every dangerous string instead of describing what is allowed."
+      ],
+      "challenge": "Allow upper-case letters by normalising with toLowerCase first.",
+      "concepts": [
+        "allow-list",
+        "validation"
+      ],
+      "difficulty": "beginner",
+      "feature": "security",
+      "appType": "sign-up",
+      "id": "ex-121-01",
+      "files": {
+        "js": "examples/ex-121-01-allow-list.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Validating with a schema",
+      "explanation": "A small schema validator checks types and ranges, strips unknown fields and returns all errors.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"ok\":true,\"data\":{\"email\":\"ada@example.com\",\"age\":36,\"plan\":\"pro\"}}",
+        "{\"ok\":false,\"errors\":[\"email must be an email\",\"age must be a number\",\"plan must be one of free, pro\"]}"
+      ],
+      "mistakes": [
+        "Passing the raw request body (with role: \"admin\") straight to the database."
+      ],
+      "challenge": "Add an optional field that may be missing.",
+      "concepts": [
+        "schema validation",
+        "mass assignment"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "sign-up",
+      "id": "ex-121-02",
+      "files": {
+        "js": "examples/ex-121-02-schema.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Encoding depends on context",
+      "explanation": "The same value needs different encoding in HTML text, an attribute, a URL and JSON.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "HTML text: <p>Tom &amp; &quot;Jerry&quot; &lt;b&gt;&#39;s&lt;/b&gt;</p>",
+        "attribute: <input value=\"Tom &amp; &quot;Jerry&quot; &lt;b&gt;&#39;s&lt;/b&gt;\">",
+        "URL:       /search?q=Tom%20%26%20%22Jerry%22%20%3Cb%3E's%3C%2Fb%3E",
+        "JSON:      {\"q\":\"Tom & \\\"Jerry\\\" <b>'s</b>\"}"
+      ],
+      "mistakes": [
+        "Using HTML escaping for a URL, or URL encoding for HTML."
+      ],
+      "challenge": "Add escaping for a value placed inside a <script> block as JSON (escape <).",
+      "concepts": [
+        "output encoding",
+        "contexts"
+      ],
+      "difficulty": "intermediate",
+      "feature": "security",
+      "appType": "search",
+      "id": "ex-121-03",
+      "files": {
+        "js": "examples/ex-121-03-contexts.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Normalise before you compare",
+      "explanation": "Look-alike and differently encoded strings can pass a naive uniqueness check.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "\"Admin\"                naive taken: false | careful taken: true",
+        "\" ada@example.com\"     naive taken: false | careful taken: true",
+        "\"café\"                naive taken: false | careful taken: true",
+        "\"ADA@EXAMPLE.COM\"      naive taken: false | careful taken: true"
+      ],
+      "mistakes": [
+        "Storing user names exactly as typed and comparing them without normalising."
+      ],
+      "challenge": "Also reject names that contain invisible characters such as \\u200b.",
+      "concepts": [
+        "Unicode normalisation",
+        "uniqueness"
+      ],
+      "difficulty": "advanced",
+      "feature": "security",
+      "appType": "accounts",
+      "id": "ex-121-04",
+      "files": {
+        "js": "examples/ex-121-04-normalise.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-121-a",
+    "exercise-121-b",
+    "exercise-121-c"
+  ]
+}

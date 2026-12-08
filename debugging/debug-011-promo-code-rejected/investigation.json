@@ -1,0 +1,27 @@
+{
+  "id": "debug-011",
+  "slug": "promo-code-rejected",
+  "lesson": "lesson-011",
+  "level": 1,
+  "category": "Logic error",
+  "title": "A valid promo code is rejected",
+  "problem": "Shoppers who type `save10` get \"Invalid code\" even though SAVE10 is a valid promotion.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the typed code and the valid code side by side.",
+    "Compare them character by character."
+  ],
+  "expected": "Code accepted",
+  "actual": "Invalid code",
+  "hints": [
+    "=== needs every character to match exactly.",
+    "The typed value has spaces and lowercase letters.",
+    "Normalise it first: `typed.trim().toUpperCase()`."
+  ],
+  "rootCause": "Strict string comparison is case- and whitespace-sensitive. User input must be normalised before it is compared with stored values.",
+  "prevention": [
+    "Normalise user input once (trim, case) before using it.",
+    "Test with spaces and mixed case.",
+    "Store codes in one canonical case."
+  ]
+}

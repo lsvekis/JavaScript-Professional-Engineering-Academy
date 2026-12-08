@@ -1,0 +1,335 @@
+{
+  "number": 140,
+  "openingQuestion": "Adding an AI feature, such as summarising a support ticket, means calling a model from your own application. How do you do it safely, reliably and without leaking your API key?",
+  "objective": "Integrate AI into a JavaScript application: call a model API from a server-side layer, keep keys secret, validate and constrain outputs, handle errors, rate limits and timeouts, and design a fallback when the AI is unavailable.",
+  "prerequisites": [
+    "lesson-139",
+    "lesson-112",
+    "lesson-123"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "ai-assisted-development",
+    "ai-integration"
+  ],
+  "starter": {
+    "code": "async function ask(prompt) {\n  const res = await fetch(\"https://api.example.com/ai/chat\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\", Authorization: \"Bearer demo-ai-key\" },\n    body: JSON.stringify({ prompt })\n  });\n  if (!res.ok) throw new Error(\"AI request failed: \" + res.status);\n  return (await res.json()).reply;\n}\nask(\"classify: My order arrived late and the box was broken\")\n  .then((label) => console.log(\"ticket label:\", label))\n  .catch((e) => console.log(e.message));\n",
+    "note": "The code runner includes a practice AI endpoint, `POST https://api.example.com/ai/chat`, which needs the fictional key `Bearer demo-ai-key`. It is a small rule-based stand-in, not a real model: start a prompt with summarize:, classify:, extract:, tags: or code: and it answers predictably, so lessons and tests can check the results. It allows 5 requests per run and never contacts a real AI service. Never put a real API key in browser code."
+  },
+  "beginner": [
+    "An AI feature is an **HTTP call**: your code sends a prompt (often as JSON messages) to a model API and receives a reply plus usage information.",
+    "The **API key** must stay on your server. Browser code is public: anyone can read a key in it and spend your money. The browser calls *your* server, which calls the model.",
+    "Model output is **untrusted text**. Validate it like user input before you store it, show it or act on it, and never insert it as HTML without escaping.",
+    "Plan for failure: the AI service can be slow, rate-limited or down. Your feature should time out and fall back to something sensible."
+  ],
+  "professional": [
+    "Ask for **structured output** (a label from a fixed list, or JSON with a schema) and check it. Retry once or fall back when it does not match.",
+    "Respect **rate limits** (429 with Retry-After), set timeouts, cache repeated requests and track token usage to control cost.",
+    "Protect against **prompt injection**: user-supplied text can contain instructions. Keep system instructions separate, limit what the model's output can trigger, and never let it run code or send data on its own.",
+    "Log prompts and outputs carefully (without personal data), tell users when content is AI-generated, and keep a human review step for decisions that matter."
+  ],
+  "definitions": [
+    {
+      "term": "Model API",
+      "definition": "An HTTP service that accepts prompts and returns model-generated replies."
+    },
+    {
+      "term": "Server-side proxy",
+      "definition": "Your own server endpoint that calls the model with a secret key on behalf of the browser."
+    },
+    {
+      "term": "Structured output",
+      "definition": "A reply in a fixed format, such as a label from a list or JSON matching a schema."
+    },
+    {
+      "term": "Rate limit",
+      "definition": "A cap on how many requests a client may send in a period, often answered with HTTP 429."
+    },
+    {
+      "term": "Prompt injection",
+      "definition": "Untrusted text that tries to override the instructions given to a model."
+    }
+  ],
+  "visual": {
+    "object": "object-099",
+    "title": "AI-generated code verification laboratory",
+    "caption": "Follow a request from the browser through your server to the model, with validation on the way back."
+  },
+  "prediction": {
+    "code": "const allowed = [\"positive\", \"negative\", \"neutral\"];\nconst replies = [\"positive\", \"Positive\", \"I think it's negative\"];\nconsole.log(replies.map((r) => allowed.includes(r)).join(\" \"));\n",
+    "question": "What is printed?",
+    "options": [
+      "true true true",
+      "true false false",
+      "true true false",
+      "false false false"
+    ],
+    "answer": 1,
+    "explanation": "includes is an exact match: only the first reply is a valid label as-is."
+  },
+  "debugging": "debug-140",
+  "scenario": {
+    "title": "AI summaries in a support tool",
+    "text": "A support team added one-sentence ticket summaries. The browser calls /api/summary; the server holds the key, trims tickets to 2,000 characters, removes email addresses, sets a 5-second timeout and caches by ticket id. When the provider rate-limited them during a busy morning, agents saw 'Summary unavailable' and the ticket text, and nothing else broke.",
+    "code": "const tickets = 1200, cacheHits = 430;\nconsole.log((tickets - cacheHits) + \" model calls for \" + tickets + \" tickets\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-140-1",
+      "typeLabel": "Concept",
+      "question": "Where must the model API key live?",
+      "options": [
+        "In the browser bundle",
+        "On your server, read from configuration",
+        "In localStorage",
+        "In the HTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Public.",
+        "Correct.",
+        "Readable by scripts.",
+        "Public."
+      ]
+    },
+    {
+      "id": "q-140-2",
+      "typeLabel": "Concept",
+      "question": "How should you treat a model's reply?",
+      "options": [
+        "As trusted",
+        "As untrusted input to validate before use",
+        "As HTML",
+        "As code to eval"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "XSS risk.",
+        "Never."
+      ]
+    },
+    {
+      "id": "q-140-3",
+      "typeLabel": "Concept",
+      "question": "What does HTTP 429 mean?",
+      "options": [
+        "Not found",
+        "Too many requests: slow down and retry later",
+        "Server error",
+        "Unauthorized"
+      ],
+      "answer": 1,
+      "explanations": [
+        "404.",
+        "Correct.",
+        "500.",
+        "401."
+      ]
+    },
+    {
+      "id": "q-140-4",
+      "typeLabel": "Identify the bug",
+      "question": "A label column contains 'Sure! The sentiment is positive.' Why?",
+      "options": [
+        "Database bug",
+        "The app stored the raw reply without validating it against allowed labels",
+        "Wrong font",
+        "Cache"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-140-5",
+      "typeLabel": "Concept",
+      "question": "What is prompt injection?",
+      "options": [
+        "A faster prompt",
+        "Untrusted text that tries to override the app's instructions",
+        "A SQL attack",
+        "A CSS bug"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Different attack.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-140-6",
+      "typeLabel": "Compare two solutions",
+      "question": "When the AI service is down: show an error page, or keep the feature usable with a fallback?",
+      "options": [
+        "Error page",
+        "Fallback with a clear note",
+        "Retry forever",
+        "Hide the page"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Poor UX.",
+        "Correct.",
+        "Makes it worse.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Call models from your server; keep keys secret.",
+    "Validate structured output; treat replies as untrusted.",
+    "Handle timeouts, 401s and 429s; cache and track usage.",
+    "Separate instructions from user content and design fallbacks."
+  ],
+  "relatedProject": "project-59",
+  "next": "lesson-141",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "integrating AI into JavaScript applications",
+      "prompt": "Context: I am learning integrating AI into JavaScript applications in JavaScript.\nTask: Explain a server-side AI proxy using a receptionist who calls a specialist on your behalf as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "integrating AI into JavaScript applications drill",
+      "prompt": "Context: I have practised integrating AI into JavaScript applications.\nTask: Give me four AI integration snippets and ask which leak keys or trust output.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "integrating AI into JavaScript applications bug",
+      "prompt": "Context: My AI feature breaks when the provider is slow or rate-limits me.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "integrating AI into JavaScript applications practice",
+      "prompt": "Context: I finished the integrating AI into JavaScript applications exercises.\nTask: Give me three AI features to design with validation, limits and fallbacks.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "integrating AI into JavaScript applications review",
+      "prompt": "Context: Here is my code that uses integrating AI into JavaScript applications.\nTask: Review my AI integration for exposed keys, unvalidated output, missing timeouts and prompt injection risks.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-140",
+  "title": "Integrating AI into JavaScript applications",
+  "slug": "lesson-140-integrating-ai-into-javascript-applications",
+  "module": "M28",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A server-side proxy keeps the key secret",
+      "explanation": "The browser calls your server; only the server knows the key.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 {\"summary\":\"Ticket 512: the yoga class was double-booked.\"}",
+        "400 {\"error\":\"text is required (max 2000 characters)\"}"
+      ],
+      "mistakes": [
+        "Calling the model straight from browser code with the key in a script tag."
+      ],
+      "challenge": "Add a per-user limit of 3 summaries a minute in the proxy.",
+      "concepts": [
+        "server-side proxy",
+        "secrets"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI integration",
+      "appType": "support tool",
+      "id": "ex-140-01",
+      "files": {
+        "js": "examples/ex-140-01-proxy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Validate the model's answer",
+      "explanation": "Only accept a label from the allowed list; otherwise use a safe default.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "positive",
+        "negative",
+        "\"Tags: great, teacher, thanks\" -> needs-review"
+      ],
+      "mistakes": [
+        "Storing whatever text comes back as if it were a valid category."
+      ],
+      "challenge": "Accept 'Positive.' by normalising punctuation before checking.",
+      "concepts": [
+        "output validation",
+        "structured output"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI integration",
+      "appType": "feedback tool",
+      "id": "ex-140-02",
+      "files": {
+        "js": "examples/ex-140-02-validate-output.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Handling rate limits",
+      "explanation": "The practice endpoint allows 5 calls per run; the sixth gets 429 with Retry-After.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 200 200 200 200 429",
+        "retry after 1 second(s); queue the request or show a message"
+      ],
+      "mistakes": [
+        "Retrying a 429 immediately in a tight loop."
+      ],
+      "challenge": "Stop sending after the first 429 and report how many succeeded.",
+      "concepts": [
+        "rate limits",
+        "429"
+      ],
+      "difficulty": "intermediate",
+      "feature": "AI integration",
+      "appType": "batch processing",
+      "id": "ex-140-03",
+      "files": {
+        "js": "examples/ex-140-03-rate-limit.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Prompt injection in user content",
+      "explanation": "User text tries to change the instructions; the app keeps instructions separate and checks the output.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "roles: system, user",
+        "label: neutral"
+      ],
+      "mistakes": [
+        "Concatenating user text into your instructions and acting on whatever comes back."
+      ],
+      "challenge": "Try a user text that includes the word 'broken' and see the label.",
+      "concepts": [
+        "prompt injection",
+        "security"
+      ],
+      "difficulty": "advanced",
+      "feature": "AI integration",
+      "appType": "support tool",
+      "id": "ex-140-04",
+      "files": {
+        "js": "examples/ex-140-04-injection.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-140-a",
+    "exercise-140-b",
+    "exercise-140-c"
+  ]
+}

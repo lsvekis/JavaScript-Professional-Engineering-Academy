@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-121-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Renders safely",
+      "kind": "output",
+      "expect": [
+        "<li><b>Eve&lt;script&gt;</b>: Click &lt;a href=&quot;x&quot;&gt;here&lt;/a&gt; &amp; win</li>"
+      ]
+    },
+    {
+      "name": "No double escaping order bug",
+      "kind": "value",
+      "expr": "escapeHtml(\"&lt;\")",
+      "expect": "&amp;lt;"
+    },
+    {
+      "name": "Numbers",
+      "kind": "value",
+      "expr": "escapeHtml(42)",
+      "expect": "42"
+    }
+  ]
+}

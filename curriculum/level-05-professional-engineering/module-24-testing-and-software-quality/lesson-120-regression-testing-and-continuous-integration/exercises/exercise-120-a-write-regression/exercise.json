@@ -1,0 +1,31 @@
+{
+  "type": "A",
+  "title": "Turn a bug report into a test",
+  "objective": "Write a failing regression test, then fix the bug.",
+  "prediction": {
+    "question": "What does greet(\"O'Neil\") return now?",
+    "options": [
+      "Hello, O'Neil!",
+      "Hello, O Neil!",
+      "Hello, ONeil!",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "Splitting on non-letters removes the apostrophe and joins the parts with a space."
+  },
+  "instructions": [
+    "Predict, then add a test named `regression #88: keeps apostrophes` expecting `Hello, O'Neil!`.",
+    "Run it and watch it fail (red).",
+    "Fix greet so both tests pass: only collapse runs of whitespace.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "O'Neil",
+  "expectedOutput": "✓ greets a simple name\n✓ regression #88: keeps apostrophes\n2 passed, 0 failed",
+  "hints": [
+    "Write the test before touching greet.",
+    "Names can contain apostrophes and hyphens.",
+    "name.trim().split(/\\s+/).join(\" \")"
+  ],
+  "id": "exercise-120-a",
+  "dir": "exercises/exercise-120-a-write-regression"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "debug-036",
+  "slug": "points-never-update",
+  "lesson": "lesson-036",
+  "level": 2,
+  "category": "Typo",
+  "title": "Loyalty points never update",
+  "problem": "After a purchase the customer should have 150 points, but the screen still shows 100.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the whole customer object after the update.",
+    "Compare the property names."
+  ],
+  "expected": "Points: 150",
+  "actual": "Points: 100",
+  "hints": [
+    "Log customer. How many point-like properties are there?",
+    "Assigning to a misspelled key silently creates a new property.",
+    "Assign to customer.points."
+  ],
+  "rootCause": "A typo in the property name created a new property `point` instead of updating `points`; JavaScript does not warn about this.",
+  "prevention": [
+    "Log the whole object after updates.",
+    "Use constants or TypeScript for property names in larger apps.",
+    "Object.seal(obj) makes adding unknown properties fail in strict mode."
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "number": 149,
+  "openingQuestion": "A great application nobody can run, understand or find is invisible. What turns a repository into a project people can try, trust and evaluate in five minutes?",
+  "objective": "Document and publish a project: write a README with purpose, screenshots, setup and architecture, document decisions and APIs, choose a licence, check the repository for secrets, and deploy a live demo with correct paths.",
+  "prerequisites": [
+    "lesson-148",
+    "lesson-145"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "portfolio",
+    "publishing"
+  ],
+  "starter": {
+    "code": "const readme = [\"# ClassBook\", \"Book fitness classes from your phone.\", \"## Live demo\", \"## Getting started\", \"## Features\", \"## Architecture\", \"## Testing\", \"## Licence\"];\nconst wanted = [\"## Live demo\", \"## Getting started\", \"## Features\", \"## Architecture\", \"## Testing\", \"## Licence\", \"## Screenshots\"];\nconsole.log(\"missing:\", wanted.filter((h) => !readme.includes(h)));\n",
+    "note": "This module is the capstone: you choose, build, test, document and present one complete application. The code here gives you working tools for each step (scoring ideas, wiring layers, checking quality, generating docs, planning a demo) that you can reuse on your own project."
+  },
+  "beginner": [
+    "The **README** is your project's front door: what it is, who it is for, a screenshot, a live demo link and how to run it locally.",
+    "Getting-started steps must work on a fresh machine: prerequisites, install, configure (with an example `.env.example`, never real secrets), run, test.",
+    "Explain the **architecture** briefly: the main parts and how data flows. A small diagram helps.",
+    "Choose a **licence** so others know what they may do with your code; without one, nobody may legally reuse it."
+  ],
+  "professional": [
+    "Record important **decisions** (ADRs) and known limitations honestly; reviewers value judgement more than perfection.",
+    "Scan the repository and its history for **secrets** before publishing; a key committed once stays in the history until it is rotated.",
+    "Deploy a **live demo** with seeded, fictional data. On static hosts with a sub-path (e.g. GitHub Pages), make asset paths relative or set the base path.",
+    "Add a short **changelog**, issue templates or a contribution note if others might use it, and pin the README's key facts at the top."
+  ],
+  "definitions": [
+    {
+      "term": "README",
+      "definition": "The main document explaining what a project is and how to use it."
+    },
+    {
+      "term": "Architecture decision record",
+      "definition": "A short document recording a significant decision, its context and consequences."
+    },
+    {
+      "term": "Licence",
+      "definition": "The legal terms under which others may use, change and share the code."
+    },
+    {
+      "term": "Live demo",
+      "definition": "A publicly reachable deployment of the project with sample data."
+    },
+    {
+      "term": "Base path",
+      "definition": "The URL prefix under which a site is served, such as /my-project/."
+    }
+  ],
+  "visual": {
+    "object": "object-100",
+    "title": "Production readiness assessment",
+    "caption": "Score the project's documentation, publishing and demo readiness."
+  },
+  "prediction": {
+    "code": "const base = \"https://example.github.io/app/\";\nconsole.log([\"a.js\", \"/a.js\", \"../a.js\"].map((p) => new URL(p, base).pathname).join(\" \"));\n",
+    "question": "What is printed?",
+    "options": [
+      "/app/a.js /a.js /a.js",
+      "/app/a.js /app/a.js /a.js",
+      "/app/a.js /a.js /app/a.js",
+      "/a.js /a.js /a.js"
+    ],
+    "answer": 0,
+    "explanation": "Relative paths resolve from /app/; /a.js is root-relative; ../ goes up one folder to /."
+  },
+  "debugging": "debug-149",
+  "scenario": {
+    "title": "Publishing a capstone",
+    "text": "Before sharing a capstone link, a learner ran a pre-publish check. It found a test Stripe key in a config file, a missing licence and a demo that loaded no CSS under GitHub Pages because of absolute paths. After rotating the key, adding an MIT licence and switching to relative paths, the README showed a screenshot, a live demo, setup in four commands and a short architecture diagram.",
+    "code": "const problemsFound = 3, minutesToFix = 40;\nconsole.log(problemsFound + \" publishing problems fixed in \" + minutesToFix + \" minutes\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-149-1",
+      "typeLabel": "Concept",
+      "question": "What should be at the top of a README?",
+      "options": [
+        "The licence text",
+        "What the project is, who it is for, a screenshot and a demo link",
+        "The changelog",
+        "Contributor list"
+      ],
+      "answer": 1,
+      "explanations": [
+        "At the end.",
+        "Correct.",
+        "Later.",
+        "Later."
+      ]
+    },
+    {
+      "id": "q-149-2",
+      "typeLabel": "Concept",
+      "question": "What goes in .env.example?",
+      "options": [
+        "Your real keys",
+        "The variable names with empty or fake values",
+        "Nothing",
+        "The database"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Never.",
+        "Correct.",
+        "It documents config.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-149-3",
+      "typeLabel": "Concept",
+      "question": "What does publishing code with no licence mean?",
+      "options": [
+        "Public domain",
+        "All rights reserved: others may not legally reuse it",
+        "MIT by default",
+        "GPL by default"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-149-4",
+      "typeLabel": "Identify the bug",
+      "question": "The demo works locally but loads no scripts on GitHub Pages. Likely?",
+      "options": [
+        "Slow host",
+        "Absolute /paths that ignore the /project/ base path",
+        "Too many files",
+        "Missing README"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-149-5",
+      "typeLabel": "Concept",
+      "question": "You committed an API key last month and removed it today. Is it safe?",
+      "options": [
+        "Yes",
+        "No: it is still in Git history; rotate the key",
+        "Only if private",
+        "If you force-push"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Still risky.",
+        "Still copied elsewhere."
+      ]
+    },
+    {
+      "id": "q-149-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Hide known limitations, or list them honestly in the README?",
+      "options": [
+        "Hide them",
+        "List them with planned fixes",
+        "Delete the features",
+        "Ignore"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Reviewers notice.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Write a README with purpose, demo, screenshot, setup, architecture and testing.",
+    "Choose a licence and record decisions and limitations.",
+    "Scan for secrets; publish only example config.",
+    "Deploy a live demo with correct base paths."
+  ],
+  "relatedProject": "project-60",
+  "next": "lesson-150",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "documenting and publishing a project",
+      "prompt": "Context: I am learning documenting and publishing a project in JavaScript.\nTask: Explain READMEs, licences and live demos using a museum exhibit (label, guide, opening hours) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "documenting and publishing a project drill",
+      "prompt": "Context: I have practised documenting and publishing a project.\nTask: Give me three READMEs and ask what each is missing.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "documenting and publishing a project bug",
+      "prompt": "Context: Nobody tries my projects even when I share the link.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "documenting and publishing a project practice",
+      "prompt": "Context: I finished the documenting and publishing a project exercises.\nTask: Give me a project to write a full README, ADR and publishing checklist for.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "documenting and publishing a project review",
+      "prompt": "Context: Here is my code that uses documenting and publishing a project.\nTask: Review my repository for README gaps, secrets, missing licence and broken demo paths.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-149",
+  "title": "Documenting and publishing the project",
+  "slug": "lesson-149-documenting-and-publishing-the-project",
+  "module": "M30",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Generating a README skeleton",
+      "explanation": "Build a README from project facts so nothing important is forgotten.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "# ClassBook | ## Features | ## Getting started | ## Testing | ## Built with | ## Licence",
+        "29 lines"
+      ],
+      "mistakes": [
+        "A README that only says 'my project' and the framework name."
+      ],
+      "challenge": "Add an Architecture section generated from a list of layers.",
+      "concepts": [
+        "README",
+        "documentation"
+      ],
+      "difficulty": "beginner",
+      "feature": "publishing",
+      "appType": "portfolio",
+      "id": "ex-149-01",
+      "files": {
+        "js": "examples/ex-149-01-readme.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Scanning files for secrets before publishing",
+      "explanation": "Search files for patterns that look like credentials.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ignored   .env: Stripe-style key",
+        "PUBLISHED config.json: hard-coded password"
+      ],
+      "mistakes": [
+        "Committing .env and deleting it later, leaving the key in Git history."
+      ],
+      "challenge": "Add a check that .env.example has no values after the = sign.",
+      "concepts": [
+        "secrets",
+        "publishing"
+      ],
+      "difficulty": "intermediate",
+      "feature": "publishing",
+      "appType": "repository",
+      "id": "ex-149-02",
+      "files": {
+        "js": "examples/ex-149-02-secrets-scan.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fixing asset paths for a sub-path deployment",
+      "explanation": "Absolute paths break when the site lives under /classbook/.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "/app.js                -> /app.js                  404 on GitHub Pages",
+        "./style.css            -> /classbook/style.css     ok",
+        "img/logo.svg           -> /classbook/img/logo.svg  ok",
+        "/classbook/data.json   -> /classbook/data.json     ok"
+      ],
+      "mistakes": [
+        "Testing only on localhost at the root path."
+      ],
+      "challenge": "Rewrite /app.js so it works under the base path.",
+      "concepts": [
+        "deployment",
+        "URLs"
+      ],
+      "difficulty": "intermediate",
+      "feature": "publishing",
+      "appType": "GitHub Pages",
+      "id": "ex-149-03",
+      "files": {
+        "js": "examples/ex-149-03-base-path.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Choosing a licence",
+      "explanation": "A small decision helper for common open-source licences.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "simple, permissive: [\"MIT\", \"Apache-2.0\"]",
+        "permissive + patents: [\"Apache-2.0\"]",
+        "changes must stay open: [\"GPL-3.0\"]"
+      ],
+      "mistakes": [
+        "Publishing with no licence, which legally means 'all rights reserved'."
+      ],
+      "challenge": "Add MPL-2.0 (file-level share-alike) to the list.",
+      "concepts": [
+        "licensing",
+        "open source"
+      ],
+      "difficulty": "beginner",
+      "feature": "publishing",
+      "appType": "repository",
+      "id": "ex-149-04",
+      "files": {
+        "js": "examples/ex-149-04-licence.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-149-a",
+    "exercise-149-b",
+    "exercise-149-c"
+  ]
+}

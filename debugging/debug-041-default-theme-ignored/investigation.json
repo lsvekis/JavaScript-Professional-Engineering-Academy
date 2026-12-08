@@ -1,0 +1,27 @@
+{
+  "id": "debug-041",
+  "slug": "default-theme-ignored",
+  "lesson": "lesson-041",
+  "level": 2,
+  "category": "Defaults",
+  "title": "The default theme never applies",
+  "problem": "Users without a saved theme should get \"light\", but the app shows \"Theme: null\".",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the saved settings object.",
+    "Check which values trigger a destructuring default."
+  ],
+  "expected": "Theme: light",
+  "actual": "Theme: null",
+  "hints": [
+    "What value does theme have in saved?",
+    "A destructuring default is used only for undefined.",
+    "Use ?? to fall back for both null and undefined."
+  ],
+  "rootCause": "The stored theme was null. Destructuring defaults only replace undefined, so null passed straight through.",
+  "prevention": [
+    "Know which empty values your data uses (null or undefined).",
+    "Use ?? when null should also fall back.",
+    "Normalise stored data when you load it."
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "number": 145,
+  "openingQuestion": "The application is live. How will you find out it is slow or failing before your users tell you, and how will the next developer understand and maintain it?",
+  "objective": "Keep an application healthy: write structured logs, track metrics such as error rate and latency percentiles, alert on symptoms users feel, maintain dependencies and technical debt, and document the system with READMEs, API docs, runbooks and changelogs.",
+  "prerequisites": [
+    "lesson-144",
+    "lesson-124"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "production-readiness",
+    "monitoring-documentation"
+  ],
+  "starter": {
+    "code": "const log = (level, message, fields = {}) => console.log(JSON.stringify({ time: \"2026-06-01T09:00:00Z\", level, message, ...fields }));\nlog(\"info\", \"booking created\", { bookingId: \"bk_17\", classId: 42, ms: 38 });\nlog(\"error\", \"payment failed\", { bookingId: \"bk_18\", reason: \"card_declined\" });\n",
+    "note": "Production work is mostly checks: is it accessible, does it fit every screen, is the bundle small, does the pipeline stop bad builds, will you know when it breaks? Each check here is plain JavaScript you can run, the same logic real tools apply at larger scale."
+  },
+  "beginner": [
+    "**Monitoring** tells you how the application behaves in production: is it up, how fast is it, how often does it fail?",
+    "**Structured logs** are JSON objects with fields (level, message, ids, duration). Tools can search and count them; free text is hard to search.",
+    "**Metrics** are numbers over time: requests per minute, error rate, response time. **Alerts** notify a person when a metric crosses a threshold.",
+    "**Documentation** lets others (and you, later) use and change the system: a README that gets a new developer running, API docs, and notes on decisions."
+  ],
+  "professional": [
+    "Measure latency with **percentiles** (p50, p95, p99), not averages: an average hides the slow requests that annoy users.",
+    "Alert on **symptoms** (error rate, latency, failed checkouts) with sensible windows, not on every exception; noisy alerts get ignored.",
+    "Never log secrets or personal data. Add a **correlation id** to every log line of a request so one user's journey can be followed across services.",
+    "Plan **maintenance**: scheduled dependency updates, a visible technical-debt list, deprecation warnings before removals, **runbooks** for common incidents and a **changelog** for every release."
+  ],
+  "definitions": [
+    {
+      "term": "Structured logging",
+      "definition": "Logging machine-readable records with named fields instead of free text."
+    },
+    {
+      "term": "Percentile",
+      "definition": "The value below which a given percentage of measurements fall, such as p95 latency."
+    },
+    {
+      "term": "Alert",
+      "definition": "An automatic notification when a monitored condition indicates a problem."
+    },
+    {
+      "term": "Runbook",
+      "definition": "Step-by-step instructions for handling a known operational situation."
+    },
+    {
+      "term": "Technical debt",
+      "definition": "Shortcuts in code or design that make future changes slower until they are paid back."
+    }
+  ],
+  "visual": {
+    "object": "object-100",
+    "title": "Production readiness assessment",
+    "caption": "Score an application's monitoring, alerting and documentation against a production checklist."
+  },
+  "prediction": {
+    "code": "const sorted = [10, 20, 30, 40, 1000];\nconst p = (q) => sorted[Math.ceil(q / 100 * sorted.length) - 1];\nconsole.log(p(50), p(80), p(99));\n",
+    "question": "What is printed?",
+    "options": [
+      "30 40 1000",
+      "20 40 1000",
+      "30 1000 1000",
+      "30 40 40"
+    ],
+    "answer": 0,
+    "explanation": "ceil(2.5)=3 -> 30; ceil(4)=4 -> 40; ceil(4.95)=5 -> 1000."
+  },
+  "debugging": "debug-145",
+  "scenario": {
+    "title": "Catching a slowdown before customers did",
+    "text": "A booking API had an alert on p95 latency above 400 ms for five minutes. One Monday it fired at 07:52: a new index was missing after a migration. The runbook linked from the alert listed the three checks to make, the on-call developer found the missing index in ten minutes, and the morning rush started at 08:30 with normal response times.",
+    "code": "const alertAt = \"07:52\", fixedAt = \"08:04\", rushAt = \"08:30\";\nconsole.log(\"fixed at \" + fixedAt + \", \" + 26 + \" minutes before the rush\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-145-1",
+      "typeLabel": "Concept",
+      "question": "Why use p95 instead of the average response time?",
+      "options": [
+        "It is smaller",
+        "It shows what slow requests are like; averages hide them",
+        "Tools require it",
+        "It is cheaper"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-145-2",
+      "typeLabel": "Concept",
+      "question": "What makes a log structured?",
+      "options": [
+        "Colour",
+        "Named fields in a machine-readable format such as JSON",
+        "Timestamps only",
+        "Uppercase levels"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "Not enough.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-145-3",
+      "typeLabel": "Concept",
+      "question": "What should an alert be based on?",
+      "options": [
+        "Every exception",
+        "Symptoms users feel, over a time window",
+        "CPU only",
+        "Log volume"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too noisy.",
+        "Correct.",
+        "Not the user's view.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-145-4",
+      "typeLabel": "Identify the bug",
+      "question": "Customer card numbers appear in the log search. Fix?",
+      "options": [
+        "Delete logs weekly",
+        "Redact sensitive fields in the logger before writing",
+        "Encrypt the screen",
+        "Log less often"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Too late.",
+        "Correct.",
+        "No.",
+        "Still leaks."
+      ]
+    },
+    {
+      "id": "q-145-5",
+      "typeLabel": "Concept",
+      "question": "What is a runbook?",
+      "options": [
+        "A fitness plan",
+        "Step-by-step instructions for handling a known operational situation",
+        "The test suite",
+        "A changelog"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-145-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Docs in a wiki edited by hand, or docs generated from code comments and kept in the repository?",
+      "options": [
+        "Wiki only",
+        "Generated and versioned with the code",
+        "No docs",
+        "Slides"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Drifts from the code.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Log structured JSON with correlation ids and no secrets.",
+    "Track error rates and latency percentiles.",
+    "Alert on user-facing symptoms over windows.",
+    "Maintain dependencies, debt lists, runbooks, READMEs and changelogs."
+  ],
+  "relatedProject": "project-58",
+  "next": "lesson-146",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "monitoring, maintenance and documentation",
+      "prompt": "Context: I am learning monitoring, maintenance and documentation in JavaScript.\nTask: Explain monitoring, alerts and runbooks using a hospital's patient monitors and procedures, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "monitoring, maintenance and documentation drill",
+      "prompt": "Context: I have practised monitoring, maintenance and documentation.\nTask: Give me four log lines and alert rules and ask which are useful or dangerous.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "monitoring, maintenance and documentation bug",
+      "prompt": "Context: We find out about outages from customer emails.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "monitoring, maintenance and documentation practice",
+      "prompt": "Context: I finished the monitoring, maintenance and documentation exercises.\nTask: Give me three services to design monitoring, alerts and a runbook for.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "monitoring, maintenance and documentation review",
+      "prompt": "Context: Here is my code that uses monitoring, maintenance and documentation.\nTask: Review my logging, alerts and documentation for missing context, leaked data, noisy alerts and stale docs.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-145",
+  "title": "Monitoring, maintenance and documentation",
+  "slug": "lesson-145-monitoring-maintenance-and-documentation",
+  "module": "M29",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Averages hide slow requests",
+      "explanation": "Compare the mean with p50, p95 and p99 for a set of response times.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "mean 219 ms",
+        "p50 44 ms | p95 1200 ms | p99 2400 ms",
+        "requests over 1 s: 2 of 20"
+      ],
+      "mistakes": [
+        "Reporting the mean, which describes no real request."
+      ],
+      "challenge": "Remove the two slow requests and compare how much each statistic moves.",
+      "concepts": [
+        "percentiles",
+        "latency"
+      ],
+      "difficulty": "intermediate",
+      "feature": "monitoring",
+      "appType": "API performance",
+      "id": "ex-145-01",
+      "files": {
+        "js": "examples/ex-145-01-percentiles.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A structured logger with redaction and correlation ids",
+      "explanation": "Every line is JSON, sensitive fields are hidden and a request id ties lines together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{\"level\":\"info\",\"message\":\"login\",\"service\":\"bookings\",\"requestId\":\"req-7f3a\",\"user\":\"ada\",\"password\":\"[redacted]\"}",
+        "{\"level\":\"error\",\"message\":\"payment failed\",\"service\":\"bookings\",\"requestId\":\"req-7f3a\",\"cardNumber\":\"[redacted]\",\"reason\":\"declined\"}"
+      ],
+      "mistakes": [
+        "Logging whole request bodies, including passwords and card numbers."
+      ],
+      "challenge": "Add a time field from an injected clock.",
+      "concepts": [
+        "structured logging",
+        "redaction",
+        "correlation ids"
+      ],
+      "difficulty": "advanced",
+      "feature": "monitoring",
+      "appType": "API server",
+      "id": "ex-145-02",
+      "files": {
+        "js": "examples/ex-145-02-logger.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Alerting on error rate over a window",
+      "explanation": "Alert only when the error rate stays high for several minutes, not on one bad minute.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "minute 1: 0.6% ok",
+        "minute 2: 7.7% watch",
+        "minute 3: 0.4% ok",
+        "minute 4: 6.1% watch",
+        "minute 5: 7.1% watch",
+        "minute 6: 5.5% ALERT"
+      ],
+      "mistakes": [
+        "Paging someone for every single exception, until alerts are ignored."
+      ],
+      "challenge": "Change the rule to 'at least 3 of the last 5 minutes'.",
+      "concepts": [
+        "alerting",
+        "error rate"
+      ],
+      "difficulty": "intermediate",
+      "feature": "monitoring",
+      "appType": "on-call",
+      "id": "ex-145-03",
+      "files": {
+        "js": "examples/ex-145-03-alert.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Generating docs from JSDoc comments",
+      "explanation": "Extract function documentation into a Markdown table.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "| Function | Description |\n| --- | --- |\n| `createBooking(memberId, classId)` | Creates a booking for a member. |\n| `cancelBooking(bookingId)` | Cancels a booking and frees the place. |",
+        "undocumented exports: [\"internalHelper\"]"
+      ],
+      "mistakes": [
+        "Writing API docs by hand in a wiki that drifts away from the code."
+      ],
+      "challenge": "Fail the docs build when an export has no comment.",
+      "concepts": [
+        "documentation",
+        "JSDoc"
+      ],
+      "difficulty": "advanced",
+      "feature": "documentation",
+      "appType": "API reference",
+      "id": "ex-145-04",
+      "files": {
+        "js": "examples/ex-145-04-docs.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-145-a",
+    "exercise-145-b",
+    "exercise-145-c"
+  ]
+}

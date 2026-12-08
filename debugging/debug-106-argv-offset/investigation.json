@@ -1,0 +1,28 @@
+{
+  "id": "debug-106",
+  "slug": "argv-offset",
+  "lesson": "lesson-106",
+  "level": 5,
+  "category": "Node runtime",
+  "title": "The greeting uses the wrong name",
+  "env": "worker",
+  "problem": "Running `node greet.js Ada` should print Hello, Ada! but prints a file path instead.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Print the whole process.argv array.",
+    "Count which index holds the user's word."
+  ],
+  "expected": "Hello, Ada!",
+  "actual": "Hello, /project/greet.js!",
+  "hints": [
+    "What are the first two entries of process.argv?",
+    "Index 0 is node, index 1 is the script, user words start at 2.",
+    "Use process.argv[2], or process.argv.slice(2)."
+  ],
+  "rootCause": "process.argv starts with the node executable and the script path; the code read index 1, the script, instead of index 2.",
+  "prevention": [
+    "Always slice(2) before reading user arguments.",
+    "Log process.argv once when writing a new CLI.",
+    "Use a small argument parser (or node:util parseArgs)."
+  ]
+}

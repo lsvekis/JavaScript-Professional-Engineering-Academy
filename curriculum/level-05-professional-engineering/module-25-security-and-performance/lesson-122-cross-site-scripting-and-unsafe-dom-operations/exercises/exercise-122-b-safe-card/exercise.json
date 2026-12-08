@@ -1,0 +1,22 @@
+{
+  "type": "B",
+  "title": "A safe profile card",
+  "objective": "Build a profile card from untrusted data with safe DOM APIs.",
+  "env": "dom",
+  "html": "<div id=\"cards\"></div>\n",
+  "css": "\n",
+  "instructions": [
+    "Write `renderCard(profile)`.",
+    "Validate the website with new URL() inside try/catch.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two profiles",
+  "expectedOutput": "1 0 Ada <b>L</b>",
+  "hints": [
+    "const card = document.createElement(\"article\"); card.className = \"card\";",
+    "new URL(website).protocol === \"https:\"",
+    "Append the link only when the check passes."
+  ],
+  "id": "exercise-122-b",
+  "dir": "exercises/exercise-122-b-safe-card"
+}

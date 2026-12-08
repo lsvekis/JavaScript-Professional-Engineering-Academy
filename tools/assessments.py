@@ -282,6 +282,10 @@ data = [
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from assessments_l4 import ASSESS4
 data += ASSESS4
+from assessments_l5 import ASSESS5
+data += ASSESS5
+from assessments_l6 import ASSESS6
+data += ASSESS6
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assessments", "assessments.json")
 json.dump(data, open(out, "w"), indent=1, ensure_ascii=False)
 print("assessments", len(data))

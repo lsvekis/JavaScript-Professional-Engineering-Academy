@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Escape for HTML",
+  "objective": "Write an HTML escaping function and use it to build safe markup.",
+  "instructions": [
+    "Write `escapeHtml` and `renderComment`.",
+    "Escape & first or use a single replace with a lookup table.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a comment with markup",
+  "expectedOutput": "<li><b>Eve&lt;script&gt;</b>: Click &lt;a href=&quot;x&quot;&gt;here&lt;/a&gt; &amp; win</li>",
+  "hints": [
+    "One regex: /[&<>\"']/g with a lookup object.",
+    "String(value) handles numbers and null.",
+    "return `<li><b>${escapeHtml(author)}</b>: ${escapeHtml(text)}</li>`;"
+  ],
+  "id": "exercise-121-b",
+  "dir": "exercises/exercise-121-b-escape-html"
+}

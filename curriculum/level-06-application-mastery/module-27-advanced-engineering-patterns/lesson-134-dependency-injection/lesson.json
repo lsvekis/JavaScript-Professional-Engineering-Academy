@@ -1,0 +1,338 @@
+{
+  "number": 134,
+  "openingQuestion": "A function that creates its own database connection, clock and email client is hard to test and impossible to reuse. What if it received them instead?",
+  "objective": "Apply dependency injection: pass collaborators in through parameters or constructors, compose the application in one place, swap real implementations for fakes in tests, and avoid hidden globals.",
+  "prerequisites": [
+    "lesson-133",
+    "lesson-119"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "engineering-patterns",
+    "dependency-injection"
+  ],
+  "starter": {
+    "code": "function createGreeter({ clock }) {\n  return { greet: (name) => (clock().getHours() < 12 ? \"Good morning, \" : \"Good afternoon, \") + name };\n}\nconst fixedMorning = () => new Date(2026, 0, 5, 9, 0);\nconst fixedAfternoon = () => new Date(2026, 0, 5, 15, 0);\nconsole.log(createGreeter({ clock: fixedMorning }).greet(\"Ada\"));\nconsole.log(createGreeter({ clock: fixedAfternoon }).greet(\"Ada\"));\n",
+    "note": "Patterns are named, reusable answers to problems that keep coming back. Each one here runs as plain JavaScript, so you can see exactly what it does before you use it in a larger application."
+  },
+  "beginner": [
+    "A **dependency** is anything your code needs to do its job: a repository, a clock, a random number source, an HTTP client.",
+    "**Dependency injection** means your code receives its dependencies instead of creating or importing them itself: `createService({ repo, clock })`.",
+    "Injected dependencies can be swapped: the real database in production, an in-memory one in tests; the real clock in production, a fixed date in tests.",
+    "The **composition root** is the one place (often `main.js` or `app.js`) where real objects are created and wired together."
+  ],
+  "professional": [
+    "Prefer injecting through factory parameters or constructors. Avoid service locators and global singletons, which hide what a module needs.",
+    "Inject *time*, *randomness*, *ids* and *environment* too: they are the most common reasons tests are flaky.",
+    "Depend on the smallest interface you need (`{ send }`), not a whole SDK. That keeps fakes tiny and makes replacements easy.",
+    "You rarely need a DI container in JavaScript. Plain functions and objects are enough until the wiring itself becomes large."
+  ],
+  "definitions": [
+    {
+      "term": "Dependency",
+      "definition": "Something a piece of code needs from outside to do its work."
+    },
+    {
+      "term": "Dependency injection",
+      "definition": "Passing dependencies into code instead of having the code create or look them up."
+    },
+    {
+      "term": "Composition root",
+      "definition": "The single place where the application's real objects are created and connected."
+    },
+    {
+      "term": "Fake",
+      "definition": "A simple working implementation used in tests in place of a real dependency."
+    },
+    {
+      "term": "Hidden dependency",
+      "definition": "A dependency used through a global or import that the caller cannot see or replace."
+    }
+  ],
+  "visual": {
+    "object": "object-091",
+    "title": "Mock and fixture laboratory",
+    "caption": "Replace a real dependency with a fake and see which calls the code makes."
+  },
+  "prediction": {
+    "code": "const make = ({ now }) => () => now() + 1;\nconst f = make({ now: () => 10 });\nconsole.log(f(), f());\n",
+    "question": "What is printed?",
+    "options": [
+      "11 12",
+      "11 11",
+      "10 11",
+      "NaN NaN"
+    ],
+    "answer": 1,
+    "explanation": "The injected clock always returns 10, so both calls give 11."
+  },
+  "debugging": "debug-134",
+  "scenario": {
+    "title": "A test suite that failed every January",
+    "text": "A team's invoice tests failed every new year because the code called new Date() inside the due-date function. After injecting a clock, each test sets the exact date it needs, including leap years and the 31st of the month, and the suite has not failed on a date change since.",
+    "code": "const datesTested = [\"2028-02-29\", \"2026-01-31\", \"2026-12-31\"];\nconsole.log(datesTested.length + \" fixed dates under test\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-134-1",
+      "typeLabel": "Concept",
+      "question": "What is dependency injection?",
+      "options": [
+        "Importing every module",
+        "Passing a piece of code the things it needs instead of having it create them",
+        "Adding packages with npm",
+        "Using eval"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-134-2",
+      "typeLabel": "Concept",
+      "question": "Which is most often a hidden dependency that makes tests flaky?",
+      "options": [
+        "A constant",
+        "The current time",
+        "A pure function",
+        "A string"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-134-3",
+      "typeLabel": "Concept",
+      "question": "What is the composition root?",
+      "options": [
+        "The first file in node_modules",
+        "The one place where real objects are created and wired together",
+        "The root DOM node",
+        "The database"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-134-4",
+      "typeLabel": "Compare two solutions",
+      "question": "createMailer() inside the service, or { mailer } passed to it?",
+      "options": [
+        "Inside",
+        "Passed in",
+        "A global variable",
+        "Both"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to replace.",
+        "Correct.",
+        "Hidden.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-134-5",
+      "typeLabel": "Concept",
+      "question": "Why depend on { send } instead of a full email SDK?",
+      "options": [
+        "Fewer imports",
+        "The fake is tiny and the real implementation can change",
+        "It is faster",
+        "SDKs are insecure"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-134-6",
+      "typeLabel": "Identify the bug",
+      "question": "A test sends real emails. The most likely cause?",
+      "options": [
+        "Wrong assertion",
+        "The service imports the real mailer instead of receiving one",
+        "Network is fast",
+        "The test is async"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Pass dependencies in; do not create them inside.",
+    "Inject time, randomness and ids too.",
+    "Wire real objects in one composition root.",
+    "Swap in fakes and mocks for tests."
+  ],
+  "relatedProject": "project-58",
+  "next": "lesson-135",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "dependency injection",
+      "prompt": "Context: I am learning dependency injection in JavaScript.\nTask: Explain dependency injection using a chef who is handed ingredients versus one who goes shopping, as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "dependency injection drill",
+      "prompt": "Context: I have practised dependency injection.\nTask: Give me four functions and ask which hidden dependencies they have.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "dependency injection bug",
+      "prompt": "Context: My tests break depending on the date and time.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "dependency injection practice",
+      "prompt": "Context: I finished the dependency injection exercises.\nTask: Give me three services to refactor so their dependencies are injected.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "dependency injection review",
+      "prompt": "Context: Here is my code that uses dependency injection.\nTask: Review my modules for hidden dependencies, globals and wiring scattered across files.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-134",
+  "title": "Dependency injection",
+  "slug": "lesson-134-dependency-injection",
+  "module": "M27",
+  "level": 6,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Hidden dependencies make tests flaky",
+      "explanation": "A function that reads the real clock gives different answers on different days.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "injected, before: false",
+        "injected, after: true",
+        "hidden result depends on today: boolean"
+      ],
+      "mistakes": [
+        "Writing a test that passes until the date in it is reached."
+      ],
+      "challenge": "Inject the clock into a function that formats 'x days ago'.",
+      "concepts": [
+        "dependency injection",
+        "clocks"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "deadlines",
+      "id": "ex-134-01",
+      "files": {
+        "js": "examples/ex-134-01-hidden.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Injecting through a factory",
+      "explanation": "The service lists its needs in its parameter list.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{ok: true, id: \"u101\"}",
+        "{ok: false, error: \"already registered\"}",
+        "[\"ada@example.com | Welcome! Your id is u101\"]"
+      ],
+      "mistakes": [
+        "Calling crypto.randomUUID() inside the service, so ids cannot be predicted in tests."
+      ],
+      "challenge": "Add a clock dependency and store a createdAt date.",
+      "concepts": [
+        "dependency injection",
+        "fakes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "sign-up",
+      "id": "ex-134-02",
+      "files": {
+        "js": "examples/ex-134-02-constructor.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A composition root",
+      "explanation": "All real wiring happens in one function.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[info] note 1 added",
+        "[info] note 2 added",
+        "[\"Buy chalk\", \"Book room\"]",
+        "[\"silent\"]"
+      ],
+      "mistakes": [
+        "Creating a database connection at import time in every module."
+      ],
+      "challenge": "Move notesService into its own factory that receives notesRepo and logger.",
+      "concepts": [
+        "composition root",
+        "wiring"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "notes app",
+      "id": "ex-134-03",
+      "files": {
+        "js": "examples/ex-134-03-root.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Fakes and mocks from the academy runtime",
+      "explanation": "Use academy.fn to record calls to an injected dependency.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "reminded 1",
+        "[[\"ada@example.com\", \"Starts soon: Yoga\"]]"
+      ],
+      "mistakes": [
+        "Sending real emails from a test because the mailer was imported, not injected."
+      ],
+      "challenge": "Add a test that no email is sent when the list is empty.",
+      "concepts": [
+        "mocks",
+        "fakes",
+        "dependency injection"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "reminders",
+      "id": "ex-134-04",
+      "files": {
+        "js": "examples/ex-134-04-fake-vs-mock.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-134-a",
+    "exercise-134-b",
+    "exercise-134-c"
+  ]
+}

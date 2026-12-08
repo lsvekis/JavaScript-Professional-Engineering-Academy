@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-109-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Lists missing names",
+      "kind": "output",
+      "expect": [
+        "[\"DATABASE_URL\", \"API_KEY\"]"
+      ]
+    },
+    {
+      "name": "Nothing missing",
+      "kind": "value",
+      "expr": "missingVars(\"A=1\", { A: \"x\" }).length",
+      "expect": 0
+    }
+  ]
+}

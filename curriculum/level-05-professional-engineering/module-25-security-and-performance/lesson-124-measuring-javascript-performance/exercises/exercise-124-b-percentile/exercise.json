@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "A percentile function",
+  "objective": "Compute percentiles using the nearest-rank method.",
+  "instructions": [
+    "Write `percentile(values, p)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "ten latencies",
+  "expectedOutput": "100 300 1500 null",
+  "hints": [
+    "const sorted = [...values].sort((a, b) => a - b);",
+    "Math.max(1, Math.ceil(p / 100 * sorted.length))",
+    "if (!values.length) return null;"
+  ],
+  "id": "exercise-124-b",
+  "dir": "exercises/exercise-124-b-percentile"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The merged file still has conflict markers",
+  "objective": "Resolve a conflict completely.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "The resolved code",
+      "still conflicted",
+      "An error",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "It removed the losing line but left the three marker lines in the file."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Remove the marker lines as well, keeping SHIPPING = 7.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "a conflicted file",
+  "expectedOutput": "const TAX = 0.13; const SHIPPING = 7; const CURRENCY = 'CAD';",
+  "hints": [
+    "What else must go besides the losing line?",
+    "Every <<<<<<<, ======= and >>>>>>> line.",
+    "Filter out lines matching the marker pattern too."
+  ],
+  "id": "exercise-104-a",
+  "dir": "exercises/exercise-104-a-conflict-markers-left"
+}

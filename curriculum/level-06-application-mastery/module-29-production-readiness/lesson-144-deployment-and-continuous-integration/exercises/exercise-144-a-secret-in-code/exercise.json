@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The configuration in the code",
+  "objective": "Move an environment-specific value to configuration.",
+  "prediction": {
+    "question": "Running in staging, what is printed?",
+    "options": [
+      "https://staging-api.example.com/orders",
+      "https://api.example.com/orders",
+      "undefined/orders",
+      "An error"
+    ],
+    "answer": 1,
+    "explanation": "The hard-coded production URL ignores the environment, so staging calls production."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Read the URL from env.API_BASE_URL instead of hard-coding it.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "staging environment",
+  "expectedOutput": "https://staging-api.example.com/orders",
+  "hints": [
+    "Remove the hard-coded value.",
+    "const API_BASE_URL = env.API_BASE_URL;",
+    "Real apps read process.env and validate it at start-up."
+  ],
+  "id": "exercise-144-a",
+  "dir": "exercises/exercise-144-a-secret-in-code"
+}

@@ -1,0 +1,18 @@
+{
+  "exercise": "exercise-141-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Finds every problem",
+      "kind": "output",
+      "expect": [
+        "img-alt: <img> missing alt",
+        "label: #notes",
+        "button-name: button 1",
+        "link-text: click here",
+        "heading-order: h1 -> h3",
+        "tabindex: div tabindex=3"
+      ]
+    }
+  ]
+}

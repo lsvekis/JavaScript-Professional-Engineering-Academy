@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-049",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the welcome",
+      "kind": "output",
+      "expect": [
+        "Welcome to Shop"
+      ]
+    },
+    {
+      "name": "message",
+      "kind": "value",
+      "expr": "message",
+      "expect": "Welcome to Shop"
+    }
+  ]
+}

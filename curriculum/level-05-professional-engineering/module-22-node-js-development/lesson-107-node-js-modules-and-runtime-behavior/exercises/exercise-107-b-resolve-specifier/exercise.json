@@ -1,0 +1,18 @@
+{
+  "type": "B",
+  "title": "Resolve an import",
+  "objective": "Classify import specifiers the way Node's resolver does.",
+  "instructions": [
+    "Write `kind(specifier)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "six specifiers",
+  "expectedOutput": "node:fs       builtin\n./util.js     relative\n../lib/db.js  relative\n/srv/app.js   absolute\nexpress       package\n@acme/ui      package",
+  "hints": [
+    "Check the prefixes in order.",
+    "startsWith(\"./\") || startsWith(\"../\") is relative.",
+    "if (s.startsWith(\"node:\")) return \"builtin\";"
+  ],
+  "id": "exercise-107-b",
+  "dir": "exercises/exercise-107-b-resolve-specifier"
+}
