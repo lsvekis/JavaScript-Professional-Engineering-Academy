@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A Rectangle class",
+  "objective": "Write a class with a getter and a static method.",
+  "instructions": [
+    "Define `Rectangle` above the test lines.",
+    "Use `get area()` (a getter, not a method) and `static square(side)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "3x4",
+  "expectedOutput": "3x4 12\n6x8 48\n5x5 25",
+  "hints": [
+    "class Rectangle { constructor(width, height) { ... } }",
+    "get area() { return this.width * this.height; }",
+    "static square(side) { return new Rectangle(side, side); }"
+  ],
+  "id": "exercise-087-b",
+  "dir": "exercises/exercise-087-b-rectangle-class"
+}

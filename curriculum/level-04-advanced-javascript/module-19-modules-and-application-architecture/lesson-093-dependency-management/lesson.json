@@ -1,0 +1,337 @@
+{
+  "number": 93,
+  "openingQuestion": "Your project uses a date library, a chart library and a test runner, each with its own dependencies. How do you know which versions you are running, and whether an update will break things?",
+  "objective": "Read package.json, explain dependencies and devDependencies, interpret semantic versioning ranges, and understand lockfiles, installs and audits.",
+  "prerequisites": [
+    "lesson-092"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "dependencies",
+    "tooling"
+  ],
+  "starter": {
+    "code": "const pkg = JSON.parse(`{\n  \"name\": \"weather-dashboard\",\n  \"version\": \"1.4.0\",\n  \"scripts\": { \"start\": \"vite\", \"test\": \"vitest run\" },\n  \"dependencies\": { \"chart-lib\": \"^3.2.1\", \"date-tools\": \"~2.30.0\" },\n  \"devDependencies\": { \"vitest\": \"^1.6.0\" }\n}`);\nconsole.log(pkg.name + \"@\" + pkg.version);\nconsole.log(\"runtime:\", Object.keys(pkg.dependencies));\nconsole.log(\"development:\", Object.keys(pkg.devDependencies));\n",
+    "note": "Package names here are fictional. This lesson reads package data; installing packages happens in a terminal with npm."
+  },
+  "beginner": [
+    "A **dependency** is code written by someone else that your project uses. **npm** is the standard tool for installing them from the npm registry.",
+    "`package.json` describes your project: its name, version, **scripts** (`npm run test`), **dependencies** (needed when the app runs) and **devDependencies** (needed only while developing, like test runners).",
+    "`npm install` downloads packages into `node_modules/` and records exact versions in `package-lock.json`. Commit the lockfile; never commit `node_modules`.",
+    "Versions follow **semantic versioning**: `MAJOR.MINOR.PATCH`. Patch fixes bugs, minor adds features without breaking anything, major may break your code."
+  ],
+  "professional": [
+    "Ranges: `^3.2.1` accepts any 3.x.x from 3.2.1 up (no new major); `~2.30.0` accepts 2.30.x only; `3.2.1` pins exactly. For 0.x versions, `^0.4.2` only accepts 0.4.x because anything can break before 1.0.",
+    "The lockfile makes installs reproducible: everyone, including CI, gets the same tree. Use `npm ci` in automated builds; it installs exactly what the lockfile says.",
+    "Each dependency brings its own dependencies (transitive ones). `npm audit` reports known vulnerabilities; `npm outdated` shows what can be updated.",
+    "Before adding a package, ask whether a few lines of your own code would do, and check its size, maintenance and licence. Every dependency is code you trust to run."
+  ],
+  "definitions": [
+    {
+      "term": "Dependency",
+      "definition": "An external package your project needs to run or to be developed."
+    },
+    {
+      "term": "package.json",
+      "definition": "The file that lists a project's metadata, scripts and dependencies."
+    },
+    {
+      "term": "Semantic versioning",
+      "definition": "MAJOR.MINOR.PATCH numbering where each part signals the kind of change."
+    },
+    {
+      "term": "Version range",
+      "definition": "A rule such as ^1.2.0 or ~1.2.0 describing which versions are acceptable."
+    },
+    {
+      "term": "Lockfile",
+      "definition": "package-lock.json, which records the exact versions installed so installs are reproducible."
+    }
+  ],
+  "visual": {
+    "object": "object-075",
+    "title": "Module dependency graph",
+    "caption": "Explore a package's dependency tree, including the transitive dependencies it brings along."
+  },
+  "prediction": {
+    "code": "// package.json says \"chart-lib\": \"^3.2.1\"\n// Available: 3.2.1, 3.8.0, 4.0.0\n// Which version does a fresh install (no lockfile) choose?\n",
+    "question": "Which version is installed?",
+    "options": [
+      "3.2.1",
+      "3.8.0",
+      "4.0.0",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "The caret accepts any 3.x version from 3.2.1 up, and npm picks the highest match. 4.0.0 is a new major and is excluded."
+  },
+  "debugging": "debug-093",
+  "scenario": {
+    "title": "\"It works on my machine\"",
+    "text": "A build broke on the CI server but worked on every laptop. The team had not committed package-lock.json, so CI installed a newer minor version of a dependency that had a bug. Committing the lockfile and using npm ci made every install identical.",
+    "code": "const lock = { \"date-tools\": \"2.30.1\" };\nconsole.log(\"CI installs exactly \" + lock[\"date-tools\"]);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-093-1",
+      "typeLabel": "Concept",
+      "question": "Where does a test runner belong?",
+      "options": [
+        "dependencies",
+        "devDependencies",
+        "scripts",
+        "node_modules only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is not needed at runtime.",
+        "Correct.",
+        "Scripts run it but do not list it.",
+        "It must be declared."
+      ]
+    },
+    {
+      "id": "q-093-2",
+      "typeLabel": "Concept",
+      "question": "What does a MAJOR version change signal?",
+      "options": [
+        "Bug fixes",
+        "New compatible features",
+        "Changes that may break your code",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Patch.",
+        "Minor.",
+        "Correct.",
+        "It signals a lot."
+      ]
+    },
+    {
+      "id": "q-093-3",
+      "typeLabel": "Predict the output",
+      "question": "Does ~1.4.2 accept 1.5.0?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with --force",
+        "Only for 0.x"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Tilde fixes the minor.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-093-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do two developers get different versions?",
+      "options": [
+        "npm is broken",
+        "The lockfile is not committed",
+        "The package name is wrong",
+        "Different editors"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is not.",
+        "Correct.",
+        "It installs.",
+        "Unrelated."
+      ]
+    },
+    {
+      "id": "q-093-5",
+      "typeLabel": "Concept",
+      "question": "Should node_modules be committed?",
+      "options": [
+        "Yes",
+        "No: commit package.json and the lockfile",
+        "Only on Fridays",
+        "Only the biggest packages"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is huge and rebuilt by npm.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-093-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You need to pad a string with zeros. Better?",
+      "options": [
+        "Install a padding package",
+        "Use the built-in padStart",
+        "Copy code from a forum",
+        "Write a 50-line function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unneeded dependency.",
+        "Correct.",
+        "Risky.",
+        "Unneeded."
+      ]
+    }
+  ],
+  "summary": [
+    "package.json lists scripts, dependencies and devDependencies.",
+    "Semantic versions are MAJOR.MINOR.PATCH.",
+    "^ allows minor updates, ~ only patches.",
+    "Commit the lockfile, audit regularly and add dependencies with care."
+  ],
+  "relatedProject": "project-39",
+  "next": "lesson-094",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "dependency management with npm",
+      "prompt": "Context: I am learning dependency management with npm in JavaScript.\nTask: Explain package.json, semver and lockfiles using a recipe and its ingredients as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "dependency management with npm drill",
+      "prompt": "Context: I have practised dependency management with npm.\nTask: Give me five version ranges and versions and ask which match.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "dependency management with npm bug",
+      "prompt": "Context: My build works locally but fails on the server after npm install.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "dependency management with npm practice",
+      "prompt": "Context: I finished the dependency management with npm exercises.\nTask: Create three exercises on semver ranges and dependency trees.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "dependency management with npm review",
+      "prompt": "Context: Here is my code that uses dependency management with npm.\nTask: Review my package.json for misplaced dependencies and risky ranges.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-093",
+  "title": "Dependency management",
+  "slug": "lesson-093-dependency-management",
+  "module": "M19",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Reading a version",
+      "explanation": "A version is three numbers that each mean something.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{major: 3, minor: 2, patch: 1}",
+        "3.2.1 -> 3.2.4: patch: bug fixes",
+        "3.2.1 -> 3.5.0: minor: new features, compatible",
+        "3.2.1 -> 4.0.0: major: may break your code",
+        "3.2.1 -> 3.2.1: same version"
+      ],
+      "mistakes": [
+        "Comparing versions as strings: \"3.10.0\" < \"3.9.0\" alphabetically."
+      ],
+      "challenge": "Compare 3.9.0 and 3.10.0 as numbers.",
+      "concepts": [
+        "semver"
+      ],
+      "difficulty": "beginner",
+      "feature": "dependencies",
+      "appType": "release notes",
+      "id": "ex-093-01",
+      "files": {
+        "js": "examples/ex-093-01-semver-parse.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Which versions does a range accept?",
+      "explanation": "Caret allows minor and patch updates; tilde allows only patches.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "^3.2.1 3.2.1, 3.2.9, 3.9.0",
+        "~3.2.1 3.2.1, 3.2.9",
+        "3.2.1  3.2.1",
+        "^0.4.2 accepts 0.5.0? false"
+      ],
+      "mistakes": [
+        "Assuming ^ always means any minor update, even for 0.x versions."
+      ],
+      "challenge": "Add a >= range.",
+      "concepts": [
+        "^ caret",
+        "~ tilde",
+        "ranges"
+      ],
+      "difficulty": "intermediate",
+      "feature": "dependencies",
+      "appType": "package manager",
+      "id": "ex-093-02",
+      "files": {
+        "js": "examples/ex-093-02-ranges.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Transitive dependencies",
+      "explanation": "Installing one package can bring many more.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "chart-lib brings: color-utils, math-kit",
+        "date-tools brings: locale-data",
+        "packages installed: 5"
+      ],
+      "mistakes": [
+        "Counting only the packages listed in package.json."
+      ],
+      "challenge": "Add a dependency to math-kit and recount.",
+      "concepts": [
+        "transitive dependencies"
+      ],
+      "difficulty": "intermediate",
+      "feature": "dependencies",
+      "appType": "package manager",
+      "id": "ex-093-03",
+      "files": {
+        "js": "examples/ex-093-03-tree.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An audit report",
+      "explanation": "Compare installed versions with advisories to find what needs updating.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "HIGH math-kit@1.0.2: Prototype pollution in merge() (fix: >= 1.0.5)",
+        "1 vulnerable package(s)"
+      ],
+      "mistakes": [
+        "Ignoring audit warnings for transitive dependencies."
+      ],
+      "challenge": "Add an advisory for chart-lib below 3.3.0.",
+      "concepts": [
+        "npm audit",
+        "security"
+      ],
+      "difficulty": "advanced",
+      "feature": "dependencies",
+      "appType": "security review",
+      "id": "ex-093-04",
+      "files": {
+        "js": "examples/ex-093-04-audit.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-093-a",
+    "exercise-093-b",
+    "exercise-093-c"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The refactor changed the result",
+  "objective": "Keep behaviour identical while refactoring.",
+  "prediction": {
+    "question": "What does the first line print?",
+    "options": [
+      "A B C F A",
+      "C C C F C",
+      "A A A F A",
+      "F F F F F"
+    ],
+    "answer": 1,
+    "explanation": "The table is checked from the lowest band, so every score of 70 or more matches C first."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the refactored `grade` so it matches `gradeOld` for every score (keep the table approach).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five scores",
+  "expectedOutput": "A B C F A\nsame: true",
+  "hints": [
+    "Which band is checked first?",
+    "The first matching band wins, so order matters.",
+    "List the bands from highest minimum to lowest."
+  ],
+  "id": "exercise-095-a",
+  "dir": "exercises/exercise-095-a-refactor-changed-behaviour"
+}

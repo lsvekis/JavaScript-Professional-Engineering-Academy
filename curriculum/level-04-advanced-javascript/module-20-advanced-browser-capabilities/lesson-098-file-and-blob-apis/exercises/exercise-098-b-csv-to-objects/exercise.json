@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Parse a CSV file",
+  "objective": "Read a File and turn its rows into objects.",
+  "env": "dom",
+  "html": "<label>Choose a file <input type=\"file\" id=\"file\" accept=\".csv,text/csv\"></label>\n<p id=\"out\"></p>\n",
+  "instructions": [
+    "Write `parseCsvFile(file)` using `await file.text()`.",
+    "Number conversion: a trimmed cell that is not empty and `!isNaN(Number(cell))` becomes a number.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "products.csv",
+  "expectedOutput": "[{name: \"Desk lamp\", price: 24.99, stock: 12}, {name: \"Notebook\", price: 4.5, stock: 40}]",
+  "hints": [
+    "const lines = text.split(/\\r?\\n/).filter((l) => l.trim());",
+    "const headers = lines[0].split(\",\").map((h) => h.trim());",
+    "Object.fromEntries(headers.map((h, i) => [h, convert(cells[i])]))"
+  ],
+  "id": "exercise-098-b",
+  "dir": "exercises/exercise-098-b-csv-to-objects"
+}

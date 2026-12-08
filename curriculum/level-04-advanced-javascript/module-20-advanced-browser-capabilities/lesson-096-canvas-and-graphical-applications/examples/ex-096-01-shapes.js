@@ -1,0 +1,16 @@
+const ctx = document.querySelector("#c").getContext("2d");
+ctx.fillStyle = "#e0f2fe";
+ctx.fillRect(0, 0, 200, 120);
+ctx.fillStyle = "#16a34a";
+ctx.beginPath();
+ctx.moveTo(30, 100);
+ctx.lineTo(70, 30);
+ctx.lineTo(110, 100);
+ctx.closePath();
+ctx.fill();
+ctx.fillStyle = "#1e293b";
+ctx.font = "16px sans-serif";
+ctx.fillText("Peak", 120, 60);
+const [r, g, b] = ctx.getImageData(70, 80, 1, 1).data;
+console.log("pixel inside the triangle:", r, g, b);
+console.log("text width:", Math.round(ctx.measureText("Peak").width) > 0);

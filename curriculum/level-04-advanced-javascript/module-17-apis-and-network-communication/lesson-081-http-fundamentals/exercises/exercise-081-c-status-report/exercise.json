@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "An API health report",
+  "objective": "Send requests and summarise responses.",
+  "instructions": [
+    "Write `checkEndpoints(paths)` as an async function returning an array of `path -> status statusText` lines.",
+    "Print each line, then `<n> of <total> succeeded` counting `res.ok`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four paths",
+  "expectedOutput": "/products/1 -> 200 OK\n/products/99 -> 404 Not Found\n/weather -> 400 Bad Request\n/users -> 200 OK\n2 of 4 succeeded",
+  "hints": [
+    "for (const path of paths) { const res = await fetch(\"https://api.example.com\" + path); ... }",
+    "Keep a count of res.ok responses.",
+    "Return { lines, ok } or count from the lines."
+  ],
+  "id": "exercise-081-c",
+  "dir": "exercises/exercise-081-c-status-report"
+}

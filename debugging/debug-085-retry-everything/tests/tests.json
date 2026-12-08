@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-085",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Fails fast with the status",
+      "kind": "output",
+      "expect": [
+        "attempts: 1, error: HTTP 404"
+      ]
+    }
+  ]
+}

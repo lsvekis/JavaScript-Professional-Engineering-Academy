@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-077-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Three steps and finished",
+      "kind": "output",
+      "expect": [
+        "step 1",
+        "step 2",
+        "step 3",
+        "finished"
+      ]
+    },
+    {
+      "name": "Uses setInterval and clearInterval",
+      "kind": "check",
+      "code": "return /setInterval/.test(__jspa.source) && /clearInterval/.test(__jspa.source)",
+      "expectText": "both are used"
+    }
+  ]
+}

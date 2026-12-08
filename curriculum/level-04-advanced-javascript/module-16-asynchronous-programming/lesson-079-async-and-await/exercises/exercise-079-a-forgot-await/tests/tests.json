@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-079-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the price",
+      "kind": "output",
+      "expect": [
+        "Price: $24.99"
+      ]
+    }
+  ]
+}

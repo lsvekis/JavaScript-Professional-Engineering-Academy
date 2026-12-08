@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A checkout client",
+  "objective": "Send an order and handle every outcome.",
+  "instructions": [
+    "Write `placeOrder(cart)`.",
+    "Handle 201, 422 and other statuses as described, formatting the total with two decimals.",
+    "Print the three results and press **Run Tests**."
+  ],
+  "sampleInput": "three carts",
+  "expectedOutput": "Order ord-1001: $30.00\nProblem: An order needs at least one item.\nProblem: Quantity must be a whole number of at least 1.",
+  "hints": [
+    "const res = await fetch(url, { method: \"POST\", headers, body: JSON.stringify({ items: cart }) });",
+    "const data = await res.json();",
+    "if (res.status === 201) return \"Order \" + data.id + \": $\" + data.total.toFixed(2);"
+  ],
+  "id": "exercise-084-c",
+  "dir": "exercises/exercise-084-c-checkout-client"
+}

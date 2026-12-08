@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Notification types",
+  "objective": "Use extends, super and overriding.",
+  "instructions": [
+    "Write the three classes; subclasses must call `super(...)` in their constructors.",
+    "Give each class a `level` getter or field used by `format()` so the subclasses do not repeat the formatting.",
+    "`Alert.format()` must call `super.format()`. Press **Run Tests**."
+  ],
+  "sampleInput": "three notifications",
+  "expectedOutput": "[info] Saved\n[warning] Low disk\n[warning] Server down (code 503)",
+  "hints": [
+    "Put format() once in Notification using this.level.",
+    "get level() { return \"info\"; } in Notification and \"warning\" in Warning.",
+    "Alert: format() { return super.format() + \" (code \" + this.code + \")\"; }"
+  ],
+  "id": "exercise-087-c",
+  "dir": "exercises/exercise-087-c-notification-classes"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A three-step countdown",
+  "objective": "Schedule several timers and predict their order.",
+  "instructions": [
+    "Complete `countdown()` so it prints `3`, `2`, `1`, `Lift off!` in that order.",
+    "Use setTimeout with growing delays (0, 30, 60, 90 ms) or a loop that computes them.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "3\n2\n1\nLift off!",
+  "hints": [
+    "setTimeout(() => console.log(\"2\"), 30);",
+    "A loop: for (let i = 3; i >= 1; i--) setTimeout(() => console.log(String(i)), (3 - i) * 30);",
+    "The last timer prints Lift off! at 90 ms."
+  ],
+  "id": "exercise-076-b",
+  "dir": "exercises/exercise-076-b-countdown"
+}

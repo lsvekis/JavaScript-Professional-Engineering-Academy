@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-088",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Limit holds",
+      "kind": "output",
+      "expect": [
+        "3 members, add blocked: Team is full"
+      ]
+    }
+  ]
+}

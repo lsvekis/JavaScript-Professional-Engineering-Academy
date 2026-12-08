@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The server says the body is not JSON",
+  "objective": "Serialise the body and set the content type.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "201 created",
+      "415 Send JSON with the header Content-Type: application/json.",
+      "400 undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "An object body becomes the text \"[object Object]\" with a text/plain type, so the API refuses it with 415."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Send the todo as JSON with the right header so it prints `201 created`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "{ title: \"Buy stamps\" }",
+  "expectedOutput": "201 created",
+  "hints": [
+    "What does fetch do with an object body?",
+    "body: JSON.stringify({ title: \"Buy stamps\" })",
+    "headers: { \"Content-Type\": \"application/json\" }"
+  ],
+  "id": "exercise-084-a",
+  "dir": "exercises/exercise-084-a-object-body"
+}

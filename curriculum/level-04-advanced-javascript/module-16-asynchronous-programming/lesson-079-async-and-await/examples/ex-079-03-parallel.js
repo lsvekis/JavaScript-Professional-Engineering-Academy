@@ -1,0 +1,10 @@
+const later = (ms, value) => new Promise((r) => setTimeout(() => r(value), ms));
+let t = Date.now();
+const a = await later(40, "weather");
+const b = await later(40, "news");
+const sequential = Date.now() - t;
+t = Date.now();
+const [c, d] = await Promise.all([later(40, "weather"), later(40, "news")]);
+const parallel = Date.now() - t;
+console.log(a, b, c, d);
+console.log("parallel was faster:", parallel < sequential);

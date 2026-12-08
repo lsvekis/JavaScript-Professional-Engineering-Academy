@@ -1,0 +1,28 @@
+{
+  "id": "debug-079",
+  "slug": "foreach-async-total",
+  "lesson": "lesson-079",
+  "level": 4,
+  "category": "Async loops",
+  "title": "The cart total is $0.00",
+  "env": "worker",
+  "problem": "A cart page fetches each product's price and adds them up, but the total always prints as $0.00.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log inside the callback to see when each price arrives.",
+    "Compare the time of the total with the time of the prices."
+  ],
+  "expected": "Total: $43.24",
+  "actual": "Total: $0.00",
+  "hints": [
+    "Does forEach wait for promises returned by its callback?",
+    "cartTotal returns before any price has arrived.",
+    "Use Promise.all(ids.map(price)) or a for...of loop with await."
+  ],
+  "rootCause": "forEach ignores the promises returned by an async callback, so cartTotal returned 0 before any price was added.",
+  "prevention": [
+    "Never use forEach with async callbacks when you need the results.",
+    "Use Promise.all with map for parallel work, or for...of for sequential work.",
+    "Check that the value you return was produced after the awaits."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-083-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints all pages",
+      "kind": "output",
+      "expect": [
+        "page 1/2: Notebook, Water bottle",
+        "page 2/2: Plant pot"
+      ]
+    },
+    {
+      "name": "search returns the page count",
+      "kind": "value",
+      "expr": "search(\"pen\", 1).then((r) => [r.names, r.pages])",
+      "expect": [
+        [
+          "Gel pens"
+        ],
+        1
+      ]
+    }
+  ]
+}

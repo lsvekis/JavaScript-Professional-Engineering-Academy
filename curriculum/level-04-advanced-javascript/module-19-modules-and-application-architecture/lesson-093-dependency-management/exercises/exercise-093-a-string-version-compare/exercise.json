@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The newest version is wrong",
+  "objective": "Compare versions numerically.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "newest: 1.10.0",
+      "newest: 1.9.0",
+      "newest: 1.2.5",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "sort() compares strings character by character, and \"9\" comes after \"1\"."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Sort the versions numerically by major, then minor, then patch, so `1.10.0` is the newest.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three versions",
+  "expectedOutput": "newest: 1.10.0",
+  "hints": [
+    "Split each version into numbers.",
+    "Compare major, then minor, then patch.",
+    "sort((a, b) => { const x = a.split(\".\").map(Number), y = ...; return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; })"
+  ],
+  "id": "exercise-093-a",
+  "dir": "exercises/exercise-093-a-string-version-compare"
+}

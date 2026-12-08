@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-092-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints only the UI line",
+      "kind": "output",
+      "expect": [
+        "Your cart: $21.50"
+      ]
+    },
+    {
+      "name": "cartTotal returns a number",
+      "kind": "value",
+      "expr": "cartTotal([{ price: 2, qty: 3 }])",
+      "expect": 6
+    }
+  ]
+}

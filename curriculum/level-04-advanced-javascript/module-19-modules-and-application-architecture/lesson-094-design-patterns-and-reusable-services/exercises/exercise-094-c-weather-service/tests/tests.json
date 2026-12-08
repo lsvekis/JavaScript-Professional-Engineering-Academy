@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-094-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints results and events",
+      "kind": "output",
+      "expect": [
+        "Toronto: 4\u00b0C Cloudy",
+        "Toronto: 4\u00b0C Cloudy",
+        "Paris: No weather for Paris",
+        "network loads: Toronto"
+      ]
+    },
+    {
+      "name": "Works with a fake fetch",
+      "kind": "value",
+      "expr": "createWeatherService({ fetchFn: async () => ({ ok: true, json: async () => ({ city: \"Test\", tempC: 1, condition: \"Fog\" }) }), emitter: createEmitter() }).current(\"Test\").then((w) => w.summary)",
+      "expect": "Fog"
+    }
+  ]
+}

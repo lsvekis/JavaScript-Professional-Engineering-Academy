@@ -1,0 +1,340 @@
+{
+  "number": 78,
+  "openingQuestion": "Instead of handing over a callback, what if an asynchronous function gave you back an object that stands for the future result?",
+  "objective": "Create and consume promises, chain then, catch and finally, convert callback code to promises, and use Promise.all, allSettled, race and any.",
+  "prerequisites": [
+    "lesson-077"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "async",
+    "promises"
+  ],
+  "starter": {
+    "code": "const delay = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));\ndelay(30, \"coffee ready\")\n  .then((msg) => console.log(msg))\n  .finally(() => console.log(\"machine off\"));\nconsole.log(\"waiting...\");\n",
+    "note": "A promise is returned immediately; then registers what to do when it is fulfilled."
+  },
+  "beginner": [
+    "A **promise** is an object that represents a value that will be ready later. It starts **pending**, then becomes **fulfilled** with a value or **rejected** with an error. It settles only once.",
+    "`promise.then(fn)` runs `fn` with the value when it is fulfilled. `promise.catch(fn)` runs `fn` with the error when it is rejected. `finally` runs in both cases.",
+    "You create a promise with `new Promise((resolve, reject) => { ... })`: call `resolve(value)` on success or `reject(error)` on failure.",
+    "`then` returns a **new** promise, so steps can be **chained**: whatever a handler returns is passed to the next `then`, and one `catch` at the end handles errors from any step."
+  ],
+  "professional": [
+    "Return from every `then` that starts more async work; a missing `return` breaks the chain, so the next step gets `undefined` and errors escape the catch.",
+    "Throwing inside a handler rejects the chain, exactly like calling reject. Always reject with `Error` objects so stack traces and `.message` work.",
+    "`Promise.all` runs promises together and fails fast on the first rejection; `allSettled` waits for all and reports each outcome; `race` settles with the first to settle; `any` fulfils with the first success.",
+    "Promise handlers always run asynchronously (as microtasks, Lesson 80), even for promises that are already settled, so ordering is predictable."
+  ],
+  "definitions": [
+    {
+      "term": "Promise",
+      "definition": "An object representing the eventual result of an asynchronous operation."
+    },
+    {
+      "term": "Pending / fulfilled / rejected",
+      "definition": "The three states of a promise; it settles once, to fulfilled or rejected."
+    },
+    {
+      "term": "then / catch / finally",
+      "definition": "Methods that register handlers for success, failure and either outcome, each returning a new promise."
+    },
+    {
+      "term": "Promise chain",
+      "definition": "A sequence of then calls where each handler's return value feeds the next."
+    },
+    {
+      "term": "Promise.all",
+      "definition": "Waits for all promises and fulfils with an array of values, or rejects on the first failure."
+    }
+  ],
+  "visual": {
+    "object": "object-058",
+    "title": "Promise state visualizer",
+    "caption": "Create promises that fulfil or reject after a delay and watch them move from pending to settled, and which handlers run."
+  },
+  "prediction": {
+    "code": "Promise.resolve(1)\n  .then((x) => x + 1)\n  .then((x) => { throw new Error(\"at \" + x); })\n  .then(() => console.log(\"skipped?\"))\n  .catch((e) => console.log(e.message));\n",
+    "question": "What is printed?",
+    "options": [
+      "skipped?",
+      "at 2",
+      "at 1",
+      "skipped? then at 2"
+    ],
+    "answer": 1,
+    "explanation": "The throw rejects the chain, so the next then is skipped and catch receives the error from step 2."
+  },
+  "debugging": "debug-078",
+  "scenario": {
+    "title": "Loading a product page",
+    "text": "A product page needs the product, its reviews and stock levels. The team starts all three requests at once with Promise.allSettled, renders the product as soon as possible and shows a friendly note if reviews fail, instead of a blank page.",
+    "code": "const later = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));\nPromise.all([later(10, \"Desk lamp\"), later(20, \"4.6 stars\")]).then(([p, r]) => console.log(p + \" - \" + r));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-078-1",
+      "typeLabel": "Concept",
+      "question": "Which are the three states of a promise?",
+      "options": [
+        "start, run, end",
+        "pending, fulfilled, rejected",
+        "open, closed, error",
+        "waiting, done, failed forever"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-078-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "2",
+        "undefined",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Incremented.",
+        "Correct.",
+        "It returns x + 1.",
+        "It logs."
+      ],
+      "code": "Promise.resolve(1).then((x) => x + 1).then(console.log);"
+    },
+    {
+      "id": "q-078-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the error not caught?",
+      "options": [
+        "catch is misspelled",
+        "The inner promise is not returned, so its rejection is outside the chain",
+        "Errors cannot be caught",
+        "then needs two arguments"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is fine.",
+        "Correct.",
+        "They can.",
+        "Optional."
+      ],
+      "code": "getUser().then((u) => { loadOrders(u.id); }).catch(handle);"
+    },
+    {
+      "id": "q-078-4",
+      "typeLabel": "Concept",
+      "question": "Promise.all receives three promises and one rejects. What happens?",
+      "options": [
+        "It fulfils with two values",
+        "It rejects with that error",
+        "It waits forever",
+        "It ignores the failure"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is allSettled-like.",
+        "Correct: fail fast.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-078-5",
+      "typeLabel": "Concept",
+      "question": "Which combinator gives the first promise to settle, success or failure?",
+      "options": [
+        "all",
+        "any",
+        "race",
+        "allSettled"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Waits for all.",
+        "First success only.",
+        "Correct.",
+        "Waits for all."
+      ]
+    },
+    {
+      "id": "q-078-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Two independent requests are needed. Which is faster?",
+      "options": [
+        "Await one, then start the other",
+        "Start both and use Promise.all",
+        "Use setTimeout",
+        "Use a while loop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Sequential waiting adds up.",
+        "Correct.",
+        "Unrelated.",
+        "Blocks."
+      ]
+    }
+  ],
+  "summary": [
+    "A promise stands for a future value: pending, then fulfilled or rejected.",
+    "then, catch and finally return new promises and can be chained.",
+    "Return from handlers to keep the chain connected; throw to reject.",
+    "Promise.all, allSettled, race and any combine several promises."
+  ],
+  "relatedProject": "project-34",
+  "next": "lesson-079",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "promises",
+      "prompt": "Context: I am learning promises in JavaScript.\nTask: Explain promises using an order ticket at a cafe as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "promises drill",
+      "prompt": "Context: I have practised promises.\nTask: Give me five promise chains with then, catch and finally and ask what they print.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "promises bug",
+      "prompt": "Context: My then receives undefined although the previous step loads data.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "promises practice",
+      "prompt": "Context: I finished the promises exercises.\nTask: Create three exercises on creating promises, chaining and Promise.all.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "promises review",
+      "prompt": "Context: Here is my code that uses promises.\nTask: Review my promise code for missing returns, swallowed errors and sequential work that could run in parallel.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-078",
+  "title": "Promises",
+  "slug": "lesson-078-promises",
+  "module": "M16",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Creating and using a promise",
+      "explanation": "resolve fulfils the promise; then receives the value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "rolled 4",
+        "failed: Seed must be positive"
+      ],
+      "mistakes": [
+        "Calling resolve and reject both; only the first call counts."
+      ],
+      "challenge": "Add a finally that prints \"done\" for both rolls.",
+      "concepts": [
+        "new Promise",
+        "resolve",
+        "reject"
+      ],
+      "difficulty": "beginner",
+      "feature": "promises",
+      "appType": "board game",
+      "id": "ex-078-01",
+      "files": {
+        "js": "examples/ex-078-01-create.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Chaining steps",
+      "explanation": "Each then returns a value (or a promise) for the next step; one catch handles any failure.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "caught Too big: 42",
+        "chain finished"
+      ],
+      "mistakes": [
+        "Nesting then inside then instead of returning and chaining."
+      ],
+      "challenge": "Change 4 to 3 and predict the output.",
+      "concepts": [
+        "chaining",
+        "throw in then"
+      ],
+      "difficulty": "intermediate",
+      "feature": "promises",
+      "appType": "order pipeline",
+      "id": "ex-078-02",
+      "files": {
+        "js": "examples/ex-078-02-chain.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Turning a callback API into a promise",
+      "explanation": "Wrap the callback function once; everything else uses the promise.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "theme = dark",
+        "Unknown setting font"
+      ],
+      "mistakes": [
+        "Forgetting to reject on error, which leaves the promise pending forever."
+      ],
+      "challenge": "Write a generic promisify(fn) helper.",
+      "concepts": [
+        "promisify",
+        "callbacks to promises"
+      ],
+      "difficulty": "intermediate",
+      "feature": "promises",
+      "appType": "settings service",
+      "id": "ex-078-03",
+      "files": {
+        "js": "examples/ex-078-03-promisify.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Running promises together",
+      "explanation": "all fails fast; allSettled reports every outcome; race takes the first to settle; any takes the first success.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "all: A,B",
+        "all failed: server down",
+        "allSettled: fulfilled,rejected",
+        "race: fast",
+        "any: backup"
+      ],
+      "mistakes": [
+        "Using Promise.all when one failure should not hide the other results."
+      ],
+      "challenge": "Use allSettled to print the reason of each rejection.",
+      "concepts": [
+        "Promise.all",
+        "allSettled",
+        "race",
+        "any"
+      ],
+      "difficulty": "advanced",
+      "feature": "promises",
+      "appType": "dashboard loader",
+      "id": "ex-078-04",
+      "files": {
+        "js": "examples/ex-078-04-combinators.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-078-a",
+    "exercise-078-b",
+    "exercise-078-c"
+  ]
+}

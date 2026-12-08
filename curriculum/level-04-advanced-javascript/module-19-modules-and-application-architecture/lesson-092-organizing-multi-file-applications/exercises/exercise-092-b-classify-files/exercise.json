@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Which layer is it?",
+  "objective": "Classify code by responsibility.",
+  "instructions": [
+    "Write `layerFor(description)`.",
+    "Use a table of layers and keywords rather than a long if chain.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four jobs",
+  "expectedOutput": "api: Fetch products from the server\nui: Render the cart as HTML\nlogic: Calculate tax and discounts\nstate: Store the current state and notify subscribers",
+  "hints": [
+    "const rules = [[\"api\", [\"fetch\", ...]], [\"ui\", [...]], [\"state\", [...]]];",
+    "const text = description.toLowerCase();",
+    "Return the first layer whose keywords include one found in text; otherwise \"logic\"."
+  ],
+  "id": "exercise-092-b",
+  "dir": "exercises/exercise-092-b-classify-files"
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-094-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Morning greeting",
+      "kind": "output",
+      "expect": [
+        "Good morning, Ada"
+      ]
+    },
+    {
+      "name": "Afternoon with an injected clock",
+      "kind": "value",
+      "expr": "createGreeter({ now: () => new Date(2026, 0, 1, 15, 0) }).greet(\"Ben\")",
+      "expect": "Good afternoon, Ben"
+    }
+  ]
+}

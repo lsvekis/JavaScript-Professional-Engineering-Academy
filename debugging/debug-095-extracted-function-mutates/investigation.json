@@ -1,0 +1,28 @@
+{
+  "id": "debug-095",
+  "slug": "extracted-function-mutates",
+  "lesson": "lesson-095",
+  "level": 4,
+  "category": "Refactoring",
+  "title": "The refactor changed the original data",
+  "env": "worker",
+  "problem": "A sorting step was extracted into its own function during a refactor. Now the original list order is lost, and the \"as entered\" view shows the sorted order.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the two lines.",
+    "Check whether the extracted function changes its input."
+  ],
+  "expected": "as entered: Pens, Lamp, Mug\nby price: Pens, Mug, Lamp",
+  "actual": "as entered: Pens, Mug, Lamp\nby price: Pens, Mug, Lamp",
+  "hints": [
+    "Does sort return a new array?",
+    "No: it sorts in place and returns the same array.",
+    "Copy first: [...list].sort(...) or list.toSorted(...)."
+  ],
+  "rootCause": "The extracted function called sort on its argument, which reorders the caller's array in place, so the refactor introduced a side effect.",
+  "prevention": [
+    "Keep extracted functions pure: copy before sorting or changing.",
+    "Run the characterization tests after every refactoring step.",
+    "Prefer toSorted, toReversed and spread copies."
+  ]
+}

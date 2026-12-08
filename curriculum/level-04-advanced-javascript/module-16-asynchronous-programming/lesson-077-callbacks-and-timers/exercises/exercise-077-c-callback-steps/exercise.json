@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Three dependent steps",
+  "objective": "Chain error-first callbacks and stop at the first error.",
+  "instructions": [
+    "Write `checkout(done)` that runs the three steps in order with callbacks.",
+    "If any step reports an error, call `done(error)` and stop.",
+    "Call it and print `Failed: Card limit is $30` (the cart totals $35). Press **Run Tests**."
+  ],
+  "sampleInput": "cart totals 35",
+  "expectedOutput": "Failed: Card limit is $30",
+  "hints": [
+    "getCart((err, cart) => { if (err) return done(err); total(cart, ...) })",
+    "Each level checks err first and returns done(err).",
+    "checkout((err, receipt) => console.log(err ? \"Failed: \" + err.message : \"Receipt: \" + receipt));"
+  ],
+  "id": "exercise-077-c",
+  "dir": "exercises/exercise-077-c-callback-steps"
+}

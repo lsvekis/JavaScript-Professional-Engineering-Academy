@@ -1,0 +1,346 @@
+{
+  "number": 97,
+  "openingQuestion": "A button starts a heavy calculation and the whole page freezes: no scrolling, no typing. How can JavaScript work hard without blocking the page?",
+  "objective": "Run heavy work in Web Workers: create workers, exchange messages, wrap them in promises, handle errors, and understand structured cloning and transfer.",
+  "prerequisites": [
+    "lesson-080",
+    "lesson-078"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "web-workers",
+    "performance"
+  ],
+  "starter": {
+    "code": "const source = \"onmessage = (e) => { let sum = 0; for (let i = 1; i <= e.data; i++) sum += i; postMessage(sum); };\";\nconst worker = new Worker(URL.createObjectURL(new Blob([source], { type: \"text/javascript\" })));\nconst result = await new Promise((resolve) => {\n  worker.onmessage = (e) => resolve(e.data);\n  worker.postMessage(1000000);\n});\nconsole.log(\"sum:\", result);\nworker.terminate();\n",
+    "html": "<p>The sum is calculated in a worker thread.</p>\n",
+    "note": "Each worker here is built from a Blob URL, so the whole example fits in one file. In a real project you would usually write new Worker(\"worker.js\", { type: \"module\" }).",
+    "env": "dom"
+  },
+  "beginner": [
+    "JavaScript in a page runs on one **main thread**, which also handles clicks and drawing. A long calculation there freezes the page.",
+    "A **Web Worker** runs a script on a separate thread. Heavy work moves there and the page stays responsive.",
+    "The page and the worker talk only by **messages**: `worker.postMessage(data)` sends, and `onmessage = (event) => ...` receives `event.data`.",
+    "Workers have no access to the DOM (`document`, `window`). They compute and send results back; the page updates the screen."
+  ],
+  "professional": [
+    "Messages are copied with the **structured clone** algorithm: objects, arrays, Maps, Dates and typed arrays survive; functions and DOM nodes cannot be sent.",
+    "Large binary data (an `ArrayBuffer`) can be **transferred** instead of copied: `postMessage(buffer, [buffer])`. It moves instantly but becomes unusable (length 0) on the sending side.",
+    "Wrap request and response in a promise with an id per request, so several calls can be in flight and each `await` gets the right answer.",
+    "Listen for `error` events, `terminate()` workers you no longer need, and only use a worker when the work is long enough to outweigh the cost of starting it and copying data."
+  ],
+  "definitions": [
+    {
+      "term": "Main thread",
+      "definition": "The thread that runs page scripts, handles events and renders the page."
+    },
+    {
+      "term": "Web Worker",
+      "definition": "A script running on a background thread that communicates with the page through messages."
+    },
+    {
+      "term": "postMessage",
+      "definition": "Sends data to a worker or from a worker back to the page."
+    },
+    {
+      "term": "Structured clone",
+      "definition": "The algorithm that copies message data between threads."
+    },
+    {
+      "term": "Transferable",
+      "definition": "An object, such as an ArrayBuffer, whose ownership can move to another thread without copying."
+    }
+  ],
+  "visual": {
+    "object": "object-078",
+    "title": "Web Worker communication explorer",
+    "caption": "Send messages between the page and a worker and watch the main thread stay free."
+  },
+  "prediction": {
+    "code": "const buf = new ArrayBuffer(8);\nworker.postMessage(buf, [buf]);\nconsole.log(buf.byteLength);\n",
+    "question": "What is printed?",
+    "options": [
+      "8",
+      "0",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The buffer was transferred, so the page no longer owns its memory and its length becomes 0."
+  },
+  "debugging": "debug-097",
+  "scenario": {
+    "title": "Filtering a large photo",
+    "text": "An image editor applies filters to 12-megapixel photos. Running the filter on the main thread froze the page for two seconds. Moving it into a worker, and transferring the pixel buffer instead of copying it, kept the sliders and buttons responsive while a progress bar showed the work.",
+    "code": "const pixels = 12_000_000 * 4;\nconsole.log((pixels / 1024 / 1024).toFixed(0) + \" MB of pixel data\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-097-1",
+      "typeLabel": "Concept",
+      "question": "Why use a Web Worker?",
+      "options": [
+        "To access the DOM faster",
+        "To run heavy work without blocking the page",
+        "To store data",
+        "To make requests"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Workers have no DOM.",
+        "Correct.",
+        "No.",
+        "fetch works on the main thread too."
+      ]
+    },
+    {
+      "id": "q-097-2",
+      "typeLabel": "Concept",
+      "question": "How do the page and a worker communicate?",
+      "options": [
+        "Shared variables",
+        "Messages with postMessage",
+        "The DOM",
+        "Cookies"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They do not share variables.",
+        "Correct.",
+        "No DOM in workers.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-097-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the worker throw?",
+      "options": [
+        "postMessage is wrong",
+        "document is not available in a worker",
+        "The loop is too long",
+        "Blob URLs fail"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is fine.",
+        "Correct.",
+        "Not the error.",
+        "They work."
+      ],
+      "code": "onmessage = () => { document.body.textContent = \"done\"; };"
+    },
+    {
+      "id": "q-097-4",
+      "typeLabel": "Predict the output",
+      "question": "What happens?",
+      "options": [
+        "The function arrives",
+        "A DataCloneError",
+        "undefined arrives",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Functions cannot be cloned.",
+        "Correct.",
+        "It throws first.",
+        "It throws."
+      ],
+      "code": "worker.postMessage({ fn: () => 1 });"
+    },
+    {
+      "id": "q-097-5",
+      "typeLabel": "Concept",
+      "question": "What does transferring an ArrayBuffer do?",
+      "options": [
+        "Copies it",
+        "Moves it without copying and empties the sender's buffer",
+        "Shares it",
+        "Deletes it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not a copy.",
+        "Correct.",
+        "That is SharedArrayBuffer.",
+        "It moves."
+      ]
+    },
+    {
+      "id": "q-097-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Several requests to one worker can overlap. Which matches replies correctly?",
+      "options": [
+        "One shared resolve variable",
+        "A request id with a Map of waiting promises",
+        "setTimeout",
+        "A global flag"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Replies get mixed up.",
+        "Correct.",
+        "Guessing.",
+        "Not enough."
+      ]
+    }
+  ],
+  "summary": [
+    "Workers run code on a background thread.",
+    "Communicate with postMessage and message events.",
+    "Data is copied by structured clone or transferred.",
+    "Workers cannot touch the DOM; the page renders results."
+  ],
+  "relatedProject": "project-37",
+  "next": "lesson-098",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "Web Workers",
+      "prompt": "Context: I am learning Web Workers in JavaScript.\nTask: Explain Web Workers using a restaurant kitchen and the front of house as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "Web Workers drill",
+      "prompt": "Context: I have practised Web Workers.\nTask: Give me five worker messaging snippets and ask what each side receives.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "Web Workers bug",
+      "prompt": "Context: My page freezes while processing a large file.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "Web Workers practice",
+      "prompt": "Context: I finished the Web Workers exercises.\nTask: Create three exercises on worker messages, promises and transfers.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "Web Workers review",
+      "prompt": "Context: Here is my code that uses Web Workers.\nTask: Review my worker code for DOM access, missing error handling and unnecessary copies.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-097",
+  "title": "Web Workers",
+  "slug": "lesson-097-web-workers",
+  "module": "M20",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A worker round trip",
+      "explanation": "Send a number, get a result, with the page free in the meantime.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "message sent; the page is still free",
+        "9592 primes below 100,000"
+      ],
+      "mistakes": [
+        "Trying to use document inside the worker."
+      ],
+      "challenge": "Time the calculation inside the worker with performance.now().",
+      "concepts": [
+        "Worker",
+        "postMessage",
+        "onmessage"
+      ],
+      "difficulty": "beginner",
+      "feature": "web workers",
+      "appType": "image processing",
+      "env": "dom",
+      "browserApi": "Web Workers",
+      "id": "ex-097-01",
+      "files": {
+        "js": "examples/ex-097-01-first-worker.js",
+        "html": "examples/ex-097-01-first-worker.html"
+      }
+    },
+    {
+      "title": "Messages are copies",
+      "explanation": "Changing the original after sending does not change what the worker received.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{items: 1, when: true, map: true, name: \"ord-1\"}",
+        "DataCloneError"
+      ],
+      "mistakes": [
+        "Expecting the worker to see later changes, or trying to send a function."
+      ],
+      "challenge": "Send a Set and check it arrives.",
+      "concepts": [
+        "structured clone",
+        "DataCloneError"
+      ],
+      "difficulty": "intermediate",
+      "feature": "web workers",
+      "appType": "order processing",
+      "env": "dom",
+      "browserApi": "Web Workers",
+      "id": "ex-097-02",
+      "files": {
+        "js": "examples/ex-097-02-clone.js",
+        "html": "examples/ex-097-02-clone.html"
+      }
+    },
+    {
+      "title": "A promise-based worker client",
+      "explanation": "Ids match each reply to its request, so calls can overlap.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[144, \"rekrow\"]",
+        "caught: Task failed on purpose"
+      ],
+      "mistakes": [
+        "Using one shared onmessage resolver, so overlapping calls get each other's answers."
+      ],
+      "challenge": "Add a sum task for arrays.",
+      "concepts": [
+        "promises",
+        "request ids"
+      ],
+      "difficulty": "advanced",
+      "feature": "web workers",
+      "appType": "data dashboard",
+      "env": "dom",
+      "browserApi": "Web Workers",
+      "id": "ex-097-03",
+      "files": {
+        "js": "examples/ex-097-03-rpc.js",
+        "html": "examples/ex-097-03-rpc.html"
+      }
+    },
+    {
+      "title": "Transferring a buffer",
+      "explanation": "A transferred ArrayBuffer moves to the worker without copying and is emptied on the page.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "after sending, page length: 0",
+        "inverted: [255, 155, 55, 0]"
+      ],
+      "mistakes": [
+        "Using a buffer after transferring it."
+      ],
+      "challenge": "Send a copy instead and compare the lengths.",
+      "concepts": [
+        "transferables",
+        "ArrayBuffer"
+      ],
+      "difficulty": "advanced",
+      "feature": "web workers",
+      "appType": "image processing",
+      "env": "dom",
+      "browserApi": "Web Workers",
+      "id": "ex-097-04",
+      "files": {
+        "js": "examples/ex-097-04-transfer.js",
+        "html": "examples/ex-097-04-transfer.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-097-a",
+    "exercise-097-b",
+    "exercise-097-c"
+  ]
+}

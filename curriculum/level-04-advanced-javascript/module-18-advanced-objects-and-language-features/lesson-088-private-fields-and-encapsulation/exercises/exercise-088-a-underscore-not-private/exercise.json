@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The score can be cheated",
+  "objective": "Use a private field so the score only changes through the rules.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "5",
+      "9999",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The underscore is only a naming convention; any code can still assign to _points."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Store the points in a private `#points` field so outside code cannot change them. The assignment to `_points` must have no effect on `points`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "add 5, then cheat",
+  "expectedOutput": "5",
+  "hints": [
+    "Replace this._points with a private field.",
+    "Declare #points = 0; at the top of the class.",
+    "Use this.#points in add and in the getter."
+  ],
+  "id": "exercise-088-a",
+  "dir": "exercises/exercise-088-a-underscore-not-private"
+}

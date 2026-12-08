@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Two modules that depend on each other in one direction",
+  "objective": "Build a module that imports another.",
+  "instructions": [
+    "Create both module URLs; the second module's source must contain `import { convert } from \"<currencyUrl>\"`.",
+    "Print the two price tags.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "29.99 EUR, 10 JPY",
+  "expectedOutput": "29.99 USD = 26.99 EUR\n10 USD = 1500 JPY",
+  "hints": [
+    "Use a template literal to put currencyUrl inside the second source: import { convert } from \"${currencyUrl}\";",
+    "Math.round(amount * RATES[to] * 100) / 100",
+    "const { default: priceTag } = await import(priceUrl);"
+  ],
+  "id": "exercise-091-c",
+  "dir": "exercises/exercise-091-c-module-graph"
+}

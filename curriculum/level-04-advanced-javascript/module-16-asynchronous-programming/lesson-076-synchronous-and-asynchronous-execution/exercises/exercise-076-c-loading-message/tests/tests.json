@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-076-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints loading, then the score",
+      "kind": "output",
+      "expect": [
+        "Loading score...",
+        "Score: 87 (pass)"
+      ]
+    },
+    {
+      "name": "verdict rule",
+      "kind": "value",
+      "expr": "[verdict(50), verdict(49)]",
+      "expect": [
+        "pass",
+        "fail"
+      ]
+    }
+  ]
+}

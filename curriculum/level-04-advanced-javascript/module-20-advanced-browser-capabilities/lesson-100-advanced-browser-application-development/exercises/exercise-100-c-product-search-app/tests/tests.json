@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-100-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Runs the demo",
+      "kind": "output",
+      "expect": [
+        "Type at least 2 letters",
+        "1 result(s) | Gel pens - $3.25",
+        "No products match zzz",
+        "requests: 3"
+      ]
+    },
+    {
+      "name": "The status is announced",
+      "kind": "value",
+      "expr": "document.querySelector(\"#status\").getAttribute(\"role\")",
+      "expect": "status"
+    }
+  ]
+}

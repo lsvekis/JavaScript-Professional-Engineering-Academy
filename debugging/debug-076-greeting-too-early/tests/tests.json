@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-076",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Hello, Lin",
+      "kind": "output",
+      "expect": [
+        "Hello, Lin"
+      ]
+    }
+  ]
+}

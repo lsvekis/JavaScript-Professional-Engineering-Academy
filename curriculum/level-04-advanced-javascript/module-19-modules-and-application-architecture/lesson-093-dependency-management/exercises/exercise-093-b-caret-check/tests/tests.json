@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-093-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the checks",
+      "kind": "output",
+      "expect": [
+        "[true, true, false, false]",
+        "[true, false]",
+        "true false true"
+      ]
+    },
+    {
+      "name": "Numeric comparison",
+      "kind": "value",
+      "expr": "satisfies(\"2.10.0\", \"^2.9.0\")",
+      "expect": true
+    },
+    {
+      "name": "Tilde lower bound",
+      "kind": "value",
+      "expr": "satisfies(\"2.4.0\", \"~2.4.1\")",
+      "expect": false
+    }
+  ]
+}

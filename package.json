@@ -1,0 +1,20 @@
+{
+  "name": "javascript-professional-academy",
+  "version": "0.6.0",
+  "repository": { "type": "git", "url": "https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy.git" },
+  "private": true,
+  "description": "JavaScript Professional Engineering Academy by Laurence Svekis: lessons, runnable examples, guided exercises, debugging investigations and projects, built into a static website.",
+  "author": "Laurence Svekis",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "docs": "node scripts/generate-docs.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test:projects": "node scripts/test-projects.mjs",
+    "build": "node scripts/build-site.mjs",
+    "test:browser": "node tests/browser/smoke.cjs && node tests/browser/functional.cjs",
+    "coverage": "node scripts/coverage.mjs",
+    "serve": "cd dist && python3 -m http.server 8765",
+    "check": "npm run docs && npm run validate && npm run test:projects && npm run build"
+  },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

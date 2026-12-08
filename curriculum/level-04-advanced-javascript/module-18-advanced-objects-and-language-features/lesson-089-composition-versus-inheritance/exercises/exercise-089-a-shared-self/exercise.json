@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Every robot says the same name",
+  "objective": "Give each composed part the right object.",
+  "prediction": {
+    "question": "What does the starter print first?",
+    "options": [
+      "I am R1",
+      "I am R2",
+      "I am",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "talk reads the shared outer variable name, which was overwritten by the second robot."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make `talk` use each robot's own name, so the output is `I am R1` then `I am R2`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two robots",
+  "expectedOutput": "I am R1\nI am R2",
+  "hints": [
+    "Which name does talk read?",
+    "The single outer variable, not the robot's property.",
+    "Use this.name inside talk (or build talk from a self parameter)."
+  ],
+  "id": "exercise-089-a",
+  "dir": "exercises/exercise-089-a-shared-self"
+}

@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-086-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Separate inventories",
+      "kind": "output",
+      "expect": [
+        "Ana: sword",
+        "Bo: map"
+      ]
+    },
+    {
+      "name": "items is an own property",
+      "kind": "value",
+      "expr": "Object.hasOwn(makePlayer(\"Cy\"), \"items\")",
+      "expect": true
+    }
+  ]
+}

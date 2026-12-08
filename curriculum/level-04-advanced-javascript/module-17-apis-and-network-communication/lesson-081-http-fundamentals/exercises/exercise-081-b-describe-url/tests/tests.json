@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-081-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both descriptions",
+      "kind": "output",
+      "expect": [
+        "GET /products (2 params: category, sort) on api.example.com",
+        "DELETE /todos/3 (0 params) on api.example.com"
+      ]
+    },
+    {
+      "name": "One parameter",
+      "kind": "value",
+      "expr": "describeRequest(\"GET\", \"https://api.example.com/weather?city=Oslo\")",
+      "expect": "GET /weather (1 params: city) on api.example.com"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-089",
+  "slug": "mixin-name-clash",
+  "lesson": "lesson-089",
+  "level": 4,
+  "category": "Composition",
+  "title": "The widget forgot how to save",
+  "env": "worker",
+  "problem": "A form widget mixes in validation and saving. Saving should report the stored data, but it returns the validation result instead.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "List the method names of each mixin.",
+    "Check the order of Object.assign."
+  ],
+  "expected": "valid: true\nsaved: {\"title\":\"Notes\"}",
+  "actual": "valid: true\nsaved: true",
+  "hints": [
+    "Both mixins define a method with the same name.",
+    "Object.assign overwrites earlier properties with later ones.",
+    "Give each behaviour a distinct, descriptive method name."
+  ],
+  "rootCause": "Both mixins used the method name run, so the later one silently replaced the earlier one when they were combined.",
+  "prevention": [
+    "Give mixin methods specific names.",
+    "Prefer delegation to named collaborators over mixing in many methods.",
+    "Test each behaviour after composing."
+  ]
+}

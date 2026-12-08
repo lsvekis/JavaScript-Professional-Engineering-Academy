@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-097-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the counts",
+      "kind": "output",
+      "expect": [
+        "3 1 5"
+      ]
+    },
+    {
+      "name": "countWords returns a promise",
+      "kind": "value",
+      "expr": "countWords(\"a a b\").then((c) => c.a)",
+      "expect": 2
+    }
+  ]
+}

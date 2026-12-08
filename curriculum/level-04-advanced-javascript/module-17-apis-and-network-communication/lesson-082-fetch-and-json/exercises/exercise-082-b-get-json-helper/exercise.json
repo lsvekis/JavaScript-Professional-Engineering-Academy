@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Write getJSON",
+  "objective": "Centralise fetch, status checks and parsing.",
+  "instructions": [
+    "Complete `getJSON(path)`.",
+    "Return the data for ok responses; throw `HTTP <status>: <error>` otherwise, using the `error` field of the JSON body.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "/users/2, /users/7",
+  "expectedOutput": "Ben Ito\nHTTP 404: User 7 not found",
+  "hints": [
+    "const res = await fetch(\"https://api.example.com\" + path);",
+    "const data = await res.json();",
+    "if (!res.ok) throw new Error(\"HTTP \" + res.status + \": \" + data.error);"
+  ],
+  "id": "exercise-082-b",
+  "dir": "exercises/exercise-082-b-get-json-helper"
+}

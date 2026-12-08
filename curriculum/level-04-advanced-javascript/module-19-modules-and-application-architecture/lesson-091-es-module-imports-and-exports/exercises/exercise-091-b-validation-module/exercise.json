@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A validation module",
+  "objective": "Write module source with named exports and use it.",
+  "instructions": [
+    "Fill in the module source with the three named exports.",
+    "`validate` must use the other two functions.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two forms",
+  "expectedOutput": "[]\n[\"name is required\", \"email is invalid\"]",
+  "hints": [
+    "Inside a template literal, avoid backticks in the module code: use quotes.",
+    "export function isEmail(t) { return /^[^@]+@[^@]+\\.[^@]+$/.test(t); }",
+    "validate checks name first, then email, pushing messages into an array."
+  ],
+  "id": "exercise-091-b",
+  "dir": "exercises/exercise-091-b-validation-module"
+}

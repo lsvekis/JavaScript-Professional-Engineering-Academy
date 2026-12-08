@@ -1,0 +1,4779 @@
+[
+  {
+    "id": "term-001",
+    "term": "JavaScript",
+    "beginner": "The programming language of the web. You write instructions as text and a JavaScript engine carries them out.",
+    "technical": "A dynamically typed, multi-paradigm language standardised as ECMAScript (ECMA-262).",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": "console.log(\"Hello\");"
+  },
+  {
+    "id": "term-002",
+    "term": "ECMAScript",
+    "beginner": "The official name of the standard that defines the JavaScript language.",
+    "technical": "ECMA-262, published yearly by Ecma TC39 (ES2015, ES2016, …). Hosts add APIs on top of it.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-003",
+    "term": "JavaScript engine",
+    "beginner": "The program that reads JavaScript and runs it, built into browsers and Node.js.",
+    "technical": "V8, SpiderMonkey and JavaScriptCore parse source, compile it (often just-in-time) and execute it.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-004",
+    "term": "Host environment",
+    "beginner": "The place where JavaScript runs, such as a browser or Node.js, which adds its own features.",
+    "technical": "The embedding that provides global objects and APIs (DOM, fetch, fs) and the event loop.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-005",
+    "term": "Browser",
+    "beginner": "A program for viewing websites. Every modern browser contains a JavaScript engine.",
+    "technical": "A host that exposes Web APIs (DOM, CSSOM, fetch, storage) to page scripts.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-006",
+    "term": "Node.js",
+    "beginner": "A program that runs JavaScript outside the browser, for servers and command-line tools.",
+    "technical": "A V8-based runtime with an event loop (libuv) and modules such as fs, http and path.",
+    "lessons": [
+      "lesson-001",
+      "lesson-106"
+    ],
+    "example": "node app.js"
+  },
+  {
+    "id": "term-007",
+    "term": "Web API",
+    "beginner": "A feature a browser adds to JavaScript, such as changing the page or storing data.",
+    "technical": "Interfaces defined by web standards (WHATWG, W3C) and exposed by browser hosts.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-008",
+    "term": "DOM",
+    "beginner": "The browser's live model of a web page, which JavaScript can read and change.",
+    "technical": "The Document Object Model: a tree of Node objects representing the parsed document.",
+    "lessons": [
+      "lesson-001",
+      "lesson-051"
+    ],
+    "example": "document.querySelector(\"#status\").textContent = \"Hi\";"
+  },
+  {
+    "id": "term-009",
+    "term": "Console",
+    "beginner": "A text panel where programs print messages, used to see results and find problems.",
+    "technical": "The Console API (console.log, warn, error, table, group) defined by the WHATWG Console Standard.",
+    "lessons": [
+      "lesson-001",
+      "lesson-004"
+    ],
+    "example": "console.log(\"total:\", 42);"
+  },
+  {
+    "id": "term-010",
+    "term": "Sandbox",
+    "beginner": "A sealed-off area where code runs without access to the rest of the page or your data.",
+    "technical": "Here: a Worker inside an iframe with sandbox=\"allow-scripts\" and no allow-same-origin, giving an opaque origin.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-011",
+    "term": "Web Worker",
+    "beginner": "A background helper that runs JavaScript separately from the page, so heavy work does not freeze it.",
+    "technical": "A separate agent with its own global scope and event loop; communicates via postMessage; no DOM.",
+    "lessons": [
+      "lesson-001",
+      "lesson-097"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-012",
+    "term": "Program",
+    "beginner": "A list of instructions a computer carries out.",
+    "technical": "A Script or Module: a sequence of statements evaluated by the engine.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-013",
+    "term": "Source code",
+    "beginner": "The text of a program as people write and read it.",
+    "technical": "The program text before parsing and compilation.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-014",
+    "term": "Run (execute)",
+    "beginner": "To make the computer carry out a program's instructions.",
+    "technical": "Evaluation of the parsed program by the engine.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-015",
+    "term": "Output",
+    "beginner": "What a program shows as a result, for example lines in the console.",
+    "technical": "Observable effects: console messages, DOM changes, files, network responses.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-016",
+    "term": "String",
+    "beginner": "A piece of text, written in quotes: \"Hello\" or 'Hello'.",
+    "technical": "An immutable sequence of UTF-16 code units; one of the primitive types.",
+    "lessons": [
+      "lesson-002",
+      "lesson-007"
+    ],
+    "example": "const name = \"Ada\";"
+  },
+  {
+    "id": "term-017",
+    "term": "Number",
+    "beginner": "A numeric value such as 42 or 4.5, written without quotes.",
+    "technical": "An IEEE 754 double-precision floating-point value; integers are exact up to 2^53 − 1.",
+    "lessons": [
+      "lesson-002",
+      "lesson-008"
+    ],
+    "example": "const price = 4.5;"
+  },
+  {
+    "id": "term-018",
+    "term": "Concatenation",
+    "beginner": "Joining strings together with +.",
+    "technical": "String concatenation via the + operator when either operand is a string after ToPrimitive.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": "\"Java\" + \"Script\" // \"JavaScript\""
+  },
+  {
+    "id": "term-019",
+    "term": "Variable",
+    "beginner": "A named box that stores a value so you can use or change it later.",
+    "technical": "A binding between an identifier and a value in an environment record.",
+    "lessons": [
+      "lesson-002",
+      "lesson-006"
+    ],
+    "example": "let score = 10;"
+  },
+  {
+    "id": "term-020",
+    "term": "let",
+    "beginner": "The keyword that creates a variable whose value can change.",
+    "technical": "Declares a block-scoped, reassignable binding subject to the temporal dead zone.",
+    "lessons": [
+      "lesson-002",
+      "lesson-006"
+    ],
+    "example": "let count = 0;\ncount = count + 1;"
+  },
+  {
+    "id": "term-021",
+    "term": "const",
+    "beginner": "The keyword that creates a variable that cannot be given a new value.",
+    "technical": "Declares a block-scoped binding that cannot be reassigned (its object can still be mutated).",
+    "lessons": [
+      "lesson-002",
+      "lesson-006"
+    ],
+    "example": "const taxRate = 0.1;"
+  },
+  {
+    "id": "term-022",
+    "term": "Assignment",
+    "beginner": "Storing a value in a variable with =.",
+    "technical": "The = operator evaluates its right-hand side and stores the result in the left-hand reference.",
+    "lessons": [
+      "lesson-002",
+      "lesson-003"
+    ],
+    "example": "total = total + 5;"
+  },
+  {
+    "id": "term-023",
+    "term": "Keyword",
+    "beginner": "A word with a special meaning in JavaScript, such as let, const or if.",
+    "technical": "A reserved word in the grammar that cannot be used as an identifier.",
+    "lessons": [
+      "lesson-002"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-024",
+    "term": "Identifier",
+    "beginner": "The name you give a variable or function.",
+    "technical": "A name token matching IdentifierName rules; case-sensitive.",
+    "lessons": [
+      "lesson-002",
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-025",
+    "term": "Case-sensitive",
+    "beginner": "Capital and small letters count as different: total and Total are two different names.",
+    "technical": "Identifiers are compared code unit by code unit.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-026",
+    "term": "Statement",
+    "beginner": "A complete instruction, such as declaring a variable or printing something.",
+    "technical": "A syntactic unit of execution: declarations, expression statements, control flow.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "let total = 0;"
+  },
+  {
+    "id": "term-027",
+    "term": "Expression",
+    "beginner": "Code that produces a value, such as 3 + 4.",
+    "technical": "Any syntactic construct that evaluates to a value.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "price * quantity"
+  },
+  {
+    "id": "term-028",
+    "term": "Operator",
+    "beginner": "A symbol that works on values, such as + or *.",
+    "technical": "A token that combines operands: arithmetic, comparison, logical, assignment and others.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-029",
+    "term": "Operand",
+    "beginner": "A value an operator works on: in 3 + 4, the operands are 3 and 4.",
+    "technical": "An input expression to an operator.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-030",
+    "term": "Operator precedence",
+    "beginner": "The rules that decide which part of an expression is worked out first.",
+    "technical": "Grammar-defined binding strength; ties are resolved by associativity.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "4 + 6 * 2 // 16"
+  },
+  {
+    "id": "term-031",
+    "term": "Parentheses (grouping)",
+    "beginner": "Brackets ( ) that make part of an expression happen first.",
+    "technical": "The grouping operator; it overrides precedence.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "(4 + 6) * 2 // 20"
+  },
+  {
+    "id": "term-032",
+    "term": "Remainder",
+    "beginner": "What is left over after division, found with %.",
+    "technical": "The % operator returns the remainder with the sign of the dividend.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "10 % 4 // 2"
+  },
+  {
+    "id": "term-033",
+    "term": "Comment",
+    "beginner": "A note in code that JavaScript ignores, written with // or /* */.",
+    "technical": "Text removed during tokenising; it has no effect at runtime.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "// explains why the discount is applied first"
+  },
+  {
+    "id": "term-034",
+    "term": "Semicolon",
+    "beginner": "The ; that ends a statement. Often optional, but commonly used for clarity.",
+    "technical": "Statement terminator; Automatic Semicolon Insertion fills in many omitted semicolons.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-035",
+    "term": "Automatic Semicolon Insertion (ASI)",
+    "beginner": "JavaScript's habit of adding some missing semicolons for you.",
+    "technical": "Parser rules that insert semicolons at line breaks in specific situations, with known pitfalls.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-036",
+    "term": "Expression statement",
+    "beginner": "A line that is just an expression, such as a function call.",
+    "technical": "A statement consisting of an expression evaluated for its side effects; its value is discarded.",
+    "lessons": [
+      "lesson-003"
+    ],
+    "example": "console.log(\"Hi\");"
+  },
+  {
+    "id": "term-037",
+    "term": "console.log",
+    "beginner": "Prints values to the console, separated by spaces.",
+    "technical": "Logs arguments at the log level; formatting is host-specific.",
+    "lessons": [
+      "lesson-001",
+      "lesson-004"
+    ],
+    "example": "console.log(\"a\", 1);"
+  },
+  {
+    "id": "term-038",
+    "term": "console.warn",
+    "beginner": "Prints a warning, usually shown in yellow.",
+    "technical": "Logs at the warn level.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": "console.warn(\"Low stock\");"
+  },
+  {
+    "id": "term-039",
+    "term": "console.error",
+    "beginner": "Prints an error message, usually shown in red.",
+    "technical": "Logs at the error level; monitoring tools often collect these.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": "console.error(\"Payment failed\");"
+  },
+  {
+    "id": "term-040",
+    "term": "console.table",
+    "beginner": "Prints a list of records as a table.",
+    "technical": "Displays tabular data for arrays and objects.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": "console.table([{ a: 1 }, { a: 2 }]);"
+  },
+  {
+    "id": "term-041",
+    "term": "console.group",
+    "beginner": "Indents the following console lines until console.groupEnd().",
+    "technical": "Starts a new inline group in the console log.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-042",
+    "term": "Label",
+    "beginner": "Text printed next to a value so you know what it is.",
+    "technical": "A descriptive first argument to a logging call.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": "console.log(\"subtotal:\", subtotal);"
+  },
+  {
+    "id": "term-043",
+    "term": "Log level",
+    "beginner": "How important a console message is: log, info, warn or error.",
+    "technical": "Severity metadata used for filtering and monitoring.",
+    "lessons": [
+      "lesson-004"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-044",
+    "term": "Object",
+    "beginner": "A collection of named values, written with { }.",
+    "technical": "A collection of properties keyed by strings or symbols, with a prototype.",
+    "lessons": [
+      "lesson-004",
+      "lesson-036"
+    ],
+    "example": "const cart = { items: 3 };"
+  },
+  {
+    "id": "term-045",
+    "term": "Array",
+    "beginner": "A numbered list of values, written with [ ].",
+    "technical": "An exotic object with integer-indexed properties and a length.",
+    "lessons": [
+      "lesson-004",
+      "lesson-026"
+    ],
+    "example": "const prices = [25, 40, 15];"
+  },
+  {
+    "id": "term-046",
+    "term": "Error",
+    "beginner": "A message from JavaScript saying something went wrong, with a type, a message and a line.",
+    "technical": "An Error object with name, message and stack, thrown to signal an exceptional condition.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-047",
+    "term": "Error message",
+    "beginner": "The text that explains what went wrong.",
+    "technical": "The message property of an Error object.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-048",
+    "term": "SyntaxError",
+    "beginner": "The code breaks a grammar rule, so JavaScript cannot read it and nothing runs.",
+    "technical": "An early error raised while parsing the script.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": "console.log(\"missing bracket\";"
+  },
+  {
+    "id": "term-049",
+    "term": "ReferenceError",
+    "beginner": "The code uses a name that does not exist, often because of a typo.",
+    "technical": "Thrown when an identifier cannot be resolved or is in its temporal dead zone.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": "console.log(totl);"
+  },
+  {
+    "id": "term-050",
+    "term": "TypeError",
+    "beginner": "A value was used in a way its type does not allow.",
+    "technical": "Thrown when an operation is applied to a value of an inappropriate type.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": "const n = 5; n();"
+  },
+  {
+    "id": "term-051",
+    "term": "RangeError",
+    "beginner": "A value is outside the allowed range.",
+    "technical": "Thrown when a numeric argument is outside its permitted range.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": "\"ab\".repeat(-1);"
+  },
+  {
+    "id": "term-052",
+    "term": "Runtime error",
+    "beginner": "An error that happens while the program is running.",
+    "technical": "An exception thrown during evaluation (as opposed to an early/parse error).",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-053",
+    "term": "Logic error",
+    "beginner": "A mistake that makes a program give the wrong result without any error message.",
+    "technical": "Incorrect behaviour from valid code; found by tests and investigation.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-054",
+    "term": "Bug",
+    "beginner": "A mistake in a program that makes it behave differently from what was intended.",
+    "technical": "A defect: a deviation between specified and actual behaviour.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-055",
+    "term": "Debugging",
+    "beginner": "Finding and fixing the cause of a bug.",
+    "technical": "Hypothesis-driven investigation: reproduce, isolate, inspect, fix, verify.",
+    "lessons": [
+      "lesson-005",
+      "lesson-102"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-056",
+    "term": "Stack trace",
+    "beginner": "The list of function calls that led to an error, with line numbers.",
+    "technical": "The error's stack property: frames from the throw site outwards.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-057",
+    "term": "Line number",
+    "beginner": "The position of a line in the code, used by error messages to point at the problem.",
+    "technical": "A source location reported by the parser or in stack frames.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-058",
+    "term": "Reproduce",
+    "beginner": "Make a bug happen again on purpose, so you can study it.",
+    "technical": "Establish a reliable sequence of steps that triggers the defect.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-059",
+    "term": "Test",
+    "beginner": "A small check that runs code and compares what happens with what should happen.",
+    "technical": "An automated assertion of expected behaviour.",
+    "lessons": [
+      "lesson-005",
+      "lesson-116"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-060",
+    "term": "Assertion",
+    "beginner": "A statement in a test that says what must be true.",
+    "technical": "A check that throws or reports failure when its condition is false.",
+    "lessons": [
+      "lesson-116"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-061",
+    "term": "Acceptance test",
+    "beginner": "A test that checks a whole feature works the way a user needs.",
+    "technical": "An end-to-end check against acceptance criteria, often through the UI.",
+    "lessons": [
+      "lesson-127"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-062",
+    "term": "Boundary value",
+    "beginner": "A value at the edge of what is allowed, such as 0 or 99 for a quantity limit.",
+    "technical": "Inputs at and around partition limits, where off-by-one defects cluster.",
+    "lessons": [
+      "lesson-118"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-063",
+    "term": "Function",
+    "beginner": "A named block of code you can run whenever you need it.",
+    "technical": "A callable object with its own scope; created by declarations, expressions or arrows.",
+    "lessons": [
+      "lesson-021"
+    ],
+    "example": "function add(a, b) { return a + b; }"
+  },
+  {
+    "id": "term-064",
+    "term": "Return value",
+    "beginner": "The value a function hands back when it finishes.",
+    "technical": "The completion value produced by a return statement (undefined by default).",
+    "lessons": [
+      "lesson-023"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-065",
+    "term": "Pure function",
+    "beginner": "A function that only uses its inputs and returns a result, without changing anything else.",
+    "technical": "A function without side effects whose output depends only on its arguments.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-066",
+    "term": "State",
+    "beginner": "All the data an application remembers at a moment, such as the items in a cart.",
+    "technical": "The mutable data model from which the UI is derived.",
+    "lessons": [
+      "lesson-066"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-067",
+    "term": "localStorage",
+    "beginner": "A small browser storage area that keeps text even after the page is closed.",
+    "technical": "A synchronous Storage object scoped to the origin; values are strings.",
+    "lessons": [
+      "lesson-068"
+    ],
+    "example": "localStorage.setItem(\"k\", \"v\");"
+  },
+  {
+    "id": "term-068",
+    "term": "JSON",
+    "beginner": "A text format for data that looks like JavaScript objects and arrays.",
+    "technical": "JavaScript Object Notation (RFC 8259); JSON.stringify and JSON.parse convert to and from text.",
+    "lessons": [
+      "lesson-069"
+    ],
+    "example": "JSON.stringify({ a: 1 }) // '{\"a\":1}'"
+  },
+  {
+    "id": "term-069",
+    "term": "Template literal",
+    "beginner": "A string written with backticks that can include values with ${ }.",
+    "technical": "A literal with substitutions and multi-line support, delimited by backticks.",
+    "lessons": [
+      "lesson-007"
+    ],
+    "example": "`Total: ${total}`"
+  },
+  {
+    "id": "term-070",
+    "term": "typeof",
+    "beginner": "An operator that tells you what kind of value something is.",
+    "technical": "Returns a string naming the operand's type (\"number\", \"string\", \"object\", …).",
+    "lessons": [
+      "lesson-001",
+      "lesson-010"
+    ],
+    "example": "typeof 42 // \"number\""
+  },
+  {
+    "id": "term-071",
+    "term": "Math.max",
+    "beginner": "Returns the largest of the numbers you give it.",
+    "technical": "Math.max(...values); returns -Infinity with no arguments and NaN if any argument is NaN.",
+    "lessons": [
+      "lesson-005"
+    ],
+    "example": "Math.max(4, 9, 2) // 9"
+  },
+  {
+    "id": "term-072",
+    "term": "Floating point",
+    "beginner": "The way computers store decimal numbers, which can cause tiny rounding differences such as 0.1 + 0.2 = 0.30000000000000004.",
+    "technical": "IEEE 754 binary64 arithmetic cannot represent most decimal fractions exactly.",
+    "lessons": [
+      "lesson-008"
+    ],
+    "example": "0.1 + 0.2"
+  },
+  {
+    "id": "term-073",
+    "term": "Refactor",
+    "beginner": "Improve how code is written without changing what it does.",
+    "technical": "Behaviour-preserving restructuring, protected by tests.",
+    "lessons": [
+      "lesson-095"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-074",
+    "term": "Prompt",
+    "beginner": "The instructions you give an AI assistant.",
+    "technical": "Input text that conditions a language model's output; good prompts state context, task, constraints and tests.",
+    "lessons": [
+      "lesson-137"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-075",
+    "term": "Vibe Learning",
+    "beginner": "Laurence Svekis's learning approach: discover, predict, understand, experiment, build, test, explain, reflect, extend.",
+    "technical": "An active-learning cycle used throughout the academy.",
+    "lessons": [
+      "lesson-001"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-076",
+    "term": "Declaration",
+    "beginner": "The statement that creates a variable, such as `let count = 0;`.",
+    "technical": "Introduced in Lesson 6: Variables with let and const. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-006"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-077",
+    "term": "camelCase",
+    "beginner": "A naming style that joins words and capitalises each word after the first: `cartTotal`.",
+    "technical": "Introduced in Lesson 6: Variables with let and const. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-006"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-078",
+    "term": "Method",
+    "beginner": "A function that belongs to a value, called with a dot: `text.trim()`.",
+    "technical": "Introduced in Lesson 7: Strings and template literals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-007"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-079",
+    "term": "Index",
+    "beginner": "The position of a character, starting at 0.",
+    "technical": "Introduced in Lesson 7: Strings and template literals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-007"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-080",
+    "term": "Escape sequence",
+    "beginner": "A backslash code for a special character, such as `\\n` (new line) or `\\\"` (a quote).",
+    "technical": "Introduced in Lesson 7: Strings and template literals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-007"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-081",
+    "term": "NaN",
+    "beginner": "\"Not a Number\": the result of a calculation that has no numeric answer.",
+    "technical": "Introduced in Lesson 8: Numbers and mathematical operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-008"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-082",
+    "term": "Math",
+    "beginner": "A built-in object with mathematical functions such as Math.round and Math.max.",
+    "technical": "Introduced in Lesson 8: Numbers and mathematical operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-008"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-083",
+    "term": "toFixed",
+    "beginner": "Formats a number as a string with a fixed number of decimals.",
+    "technical": "Introduced in Lesson 8: Numbers and mathematical operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-008"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-084",
+    "term": "Exponent operator (**)",
+    "beginner": "Raises a number to a power: `3 ** 2` is 9.",
+    "technical": "Introduced in Lesson 8: Numbers and mathematical operations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-008"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-085",
+    "term": "Boolean",
+    "beginner": "A value that is either true or false.",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-086",
+    "term": "undefined",
+    "beginner": "The value of something that has not been given a value.",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-087",
+    "term": "null",
+    "beginner": "A value that means \"intentionally empty\".",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-088",
+    "term": "Truthy",
+    "beginner": "A value that counts as true in a condition.",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-089",
+    "term": "Falsy",
+    "beginner": "A value that counts as false: false, 0, \"\", null, undefined and NaN.",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-090",
+    "term": "Logical NOT (!)",
+    "beginner": "Flips a value's truthiness: `!true` is false.",
+    "technical": "Introduced in Lesson 9: Booleans, null and undefined. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-009"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-091",
+    "term": "Type conversion",
+    "beginner": "Changing a value from one type to another, such as text to number.",
+    "technical": "Introduced in Lesson 10: Type conversion and type checking. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-010"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-092",
+    "term": "Implicit coercion",
+    "beginner": "A conversion JavaScript performs automatically, such as \"5\" * 2 → 10.",
+    "technical": "Introduced in Lesson 10: Type conversion and type checking. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-010"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-093",
+    "term": "parseInt / parseFloat",
+    "beginner": "Read a whole number / decimal from the start of a string.",
+    "technical": "Introduced in Lesson 10: Type conversion and type checking. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-010"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-094",
+    "term": "Number()",
+    "beginner": "Converts a value to a number, or NaN if the whole value is not numeric.",
+    "technical": "Introduced in Lesson 10: Type conversion and type checking. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-010"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-095",
+    "term": "Comparison operator",
+    "beginner": "An operator that compares two values and gives true or false.",
+    "technical": "Introduced in Lesson 11: Comparison operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-011"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-096",
+    "term": "Strict equality (===)",
+    "beginner": "True when two values have the same type and value.",
+    "technical": "Introduced in Lesson 11: Comparison operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-011"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-097",
+    "term": "Loose equality (==)",
+    "beginner": "Converts types before comparing; can give surprising results.",
+    "technical": "Introduced in Lesson 11: Comparison operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-011"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-098",
+    "term": "!==",
+    "beginner": "Strict not-equal.",
+    "technical": "Introduced in Lesson 11: Comparison operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-011"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-099",
+    "term": "Lexicographic order",
+    "beginner": "Comparing text character by character, like a dictionary but by character code.",
+    "technical": "Introduced in Lesson 11: Comparison operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-011"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-100",
+    "term": "Logical AND (&&)",
+    "beginner": "True when both conditions are true.",
+    "technical": "Introduced in Lesson 12: Logical operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-012"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-101",
+    "term": "Logical OR (||)",
+    "beginner": "True when at least one condition is true.",
+    "technical": "Introduced in Lesson 12: Logical operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-012"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-102",
+    "term": "Short-circuit evaluation",
+    "beginner": "Stopping a logical expression as soon as its result is known.",
+    "technical": "Introduced in Lesson 12: Logical operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-012"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-103",
+    "term": "Truth table",
+    "beginner": "A table listing the result of a logical operator for every combination of inputs.",
+    "technical": "Introduced in Lesson 12: Logical operators. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-012"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-104",
+    "term": "if statement",
+    "beginner": "Runs a block only when its condition is true.",
+    "technical": "Introduced in Lesson 13: If, else if and else. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-013"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-105",
+    "term": "else",
+    "beginner": "The block that runs when no earlier condition was true.",
+    "technical": "Introduced in Lesson 13: If, else if and else. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-013"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-106",
+    "term": "else if",
+    "beginner": "An extra condition checked when the previous ones were false.",
+    "technical": "Introduced in Lesson 13: If, else if and else. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-013"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-107",
+    "term": "Block",
+    "beginner": "Statements grouped in { } that run together.",
+    "technical": "Introduced in Lesson 13: If, else if and else. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-013"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-108",
+    "term": "Guard clause",
+    "beginner": "An early check that handles an invalid case first so the main code stays simple.",
+    "technical": "Introduced in Lesson 13: If, else if and else. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-013"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-109",
+    "term": "switch",
+    "beginner": "Compares one value with several cases and runs the matching one.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-110",
+    "term": "case",
+    "beginner": "A value in a switch to compare against.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-111",
+    "term": "break",
+    "beginner": "Stops a switch (or loop) immediately.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-112",
+    "term": "default",
+    "beginner": "The switch branch that runs when no case matches.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-113",
+    "term": "Fall-through",
+    "beginner": "Running into the next case because break was left out.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-114",
+    "term": "Conditional (ternary) operator",
+    "beginner": "`condition ? a : b`: chooses a value in one expression.",
+    "technical": "Introduced in Lesson 14: Switch statements and conditional expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-014"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-115",
+    "term": "Requirement",
+    "beginner": "A statement of what the program must do.",
+    "technical": "Introduced in Lesson 15: Building decision-making applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-015"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-116",
+    "term": "Decision table",
+    "beginner": "A table of condition combinations and the expected result for each.",
+    "technical": "Introduced in Lesson 15: Building decision-making applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-015"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-117",
+    "term": "Magic number",
+    "beginner": "An unexplained number in code; replace it with a named constant.",
+    "technical": "Introduced in Lesson 15: Building decision-making applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-015"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-118",
+    "term": "Edge case",
+    "beginner": "An unusual input, such as zero, empty text or the largest allowed value.",
+    "technical": "Introduced in Lesson 15: Building decision-making applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-015"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-119",
+    "term": "Loop",
+    "beginner": "Code that repeats a block while a condition stays true.",
+    "technical": "Introduced in Lesson 16: For loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-016"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-120",
+    "term": "Iteration",
+    "beginner": "One pass through the body of a loop.",
+    "technical": "Introduced in Lesson 16: For loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-016"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-121",
+    "term": "Loop counter",
+    "beginner": "The variable, often i, that changes each iteration and controls when the loop stops.",
+    "technical": "Introduced in Lesson 16: For loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-016"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-122",
+    "term": "Increment (i++)",
+    "beginner": "Adds one to a variable.",
+    "technical": "Introduced in Lesson 16: For loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-016"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-123",
+    "term": "for...of",
+    "beginner": "A loop that gives each element of an array or string in turn.",
+    "technical": "Introduced in Lesson 16: For loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-016"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-124",
+    "term": "while loop",
+    "beginner": "A loop that repeats while its condition is true, checking before each pass.",
+    "technical": "Introduced in Lesson 17: While and do-while loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-017"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-125",
+    "term": "do...while loop",
+    "beginner": "A loop that runs its body once, then repeats while its condition is true.",
+    "technical": "Introduced in Lesson 17: While and do-while loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-017"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-126",
+    "term": "Infinite loop",
+    "beginner": "A loop whose condition never becomes false.",
+    "technical": "Introduced in Lesson 17: While and do-while loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-017"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-127",
+    "term": "Sentinel value",
+    "beginner": "A special value, such as \"quit\" or -1, that signals a loop to stop.",
+    "technical": "Introduced in Lesson 17: While and do-while loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-017"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-128",
+    "term": "Loop guard",
+    "beginner": "An extra condition, such as a maximum number of attempts, that stops a loop safely.",
+    "technical": "Introduced in Lesson 17: While and do-while loops. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-017"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-129",
+    "term": "continue",
+    "beginner": "Skips the rest of the current iteration and moves to the next.",
+    "technical": "Introduced in Lesson 18: Break and continue. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-018"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-130",
+    "term": "Early exit",
+    "beginner": "Stopping a loop as soon as the answer is known.",
+    "technical": "Introduced in Lesson 18: Break and continue. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-018"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-131",
+    "term": "Flag",
+    "beginner": "A boolean variable that records whether something happened.",
+    "technical": "Introduced in Lesson 18: Break and continue. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-018"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-132",
+    "term": "Nested loop",
+    "beginner": "A loop placed inside the body of another loop.",
+    "technical": "Introduced in Lesson 19: Nested loops and patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-019"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-133",
+    "term": "Outer loop",
+    "beginner": "The loop that contains another loop.",
+    "technical": "Introduced in Lesson 19: Nested loops and patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-019"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-134",
+    "term": "Inner loop",
+    "beginner": "The loop inside; it runs fully for each outer iteration.",
+    "technical": "Introduced in Lesson 19: Nested loops and patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-019"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-135",
+    "term": "Grid (2D array)",
+    "beginner": "An array of arrays, read with grid[row][col].",
+    "technical": "Introduced in Lesson 19: Nested loops and patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-019"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-136",
+    "term": "Quadratic time",
+    "beginner": "Work that grows with the square of the input size, typical of nested loops over the same list.",
+    "technical": "Introduced in Lesson 19: Nested loops and patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-019"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-137",
+    "term": "Accumulator pattern",
+    "beginner": "A variable that collects a result, such as a sum, across iterations.",
+    "technical": "Introduced in Lesson 20: Solving problems with iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-020"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-138",
+    "term": "Counter pattern",
+    "beginner": "A variable that counts how many items meet a condition.",
+    "technical": "Introduced in Lesson 20: Solving problems with iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-020"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-139",
+    "term": "Maximum pattern",
+    "beginner": "Keeping the largest value seen so far and replacing it when a larger one appears.",
+    "technical": "Introduced in Lesson 20: Solving problems with iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-020"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-140",
+    "term": "Linear search",
+    "beginner": "Checking items one by one until a match is found.",
+    "technical": "Introduced in Lesson 20: Solving problems with iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-020"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-141",
+    "term": "Function declaration",
+    "beginner": "A statement that defines a named function: function name() {}.",
+    "technical": "Introduced in Lesson 21: Function declarations and expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-021"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-142",
+    "term": "Function expression",
+    "beginner": "A function created as a value, often stored in a variable.",
+    "technical": "Introduced in Lesson 21: Function declarations and expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-021"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-143",
+    "term": "Call (invoke)",
+    "beginner": "Running a function by writing its name followed by brackets.",
+    "technical": "Introduced in Lesson 21: Function declarations and expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-021"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-144",
+    "term": "Hoisting",
+    "beginner": "Function declarations are available before their line in the code.",
+    "technical": "Introduced in Lesson 21: Function declarations and expressions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-021"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-145",
+    "term": "Parameter",
+    "beginner": "A named input listed in a function definition.",
+    "technical": "Introduced in Lesson 22: Parameters and arguments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-022"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-146",
+    "term": "Argument",
+    "beginner": "The actual value passed to a function when it is called.",
+    "technical": "Introduced in Lesson 22: Parameters and arguments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-022"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-147",
+    "term": "Default parameter",
+    "beginner": "A value used when an argument is missing (undefined).",
+    "technical": "Introduced in Lesson 22: Parameters and arguments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-022"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-148",
+    "term": "Rest parameter",
+    "beginner": "...name collects remaining arguments into an array.",
+    "technical": "Introduced in Lesson 22: Parameters and arguments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-022"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-149",
+    "term": "Pass by value",
+    "beginner": "The function receives a copy of a primitive value.",
+    "technical": "Introduced in Lesson 22: Parameters and arguments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-022"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-150",
+    "term": "return statement",
+    "beginner": "Ends the function and gives back a value.",
+    "technical": "Introduced in Lesson 23: Return values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-023"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-151",
+    "term": "Side effect",
+    "beginner": "A change outside the function, such as printing or modifying a global.",
+    "technical": "Introduced in Lesson 23: Return values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-023"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-152",
+    "term": "Early return",
+    "beginner": "Returning at the start of a function when input is invalid or a simple case applies.",
+    "technical": "Introduced in Lesson 23: Return values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-023"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-153",
+    "term": "Arrow function",
+    "beginner": "A compact function expression written with =>.",
+    "technical": "Introduced in Lesson 24: Arrow functions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-024"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-154",
+    "term": "Concise body",
+    "beginner": "An arrow function body without braces; its expression is returned.",
+    "technical": "Introduced in Lesson 24: Arrow functions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-024"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-155",
+    "term": "Block body",
+    "beginner": "An arrow function body in braces; it needs an explicit return.",
+    "technical": "Introduced in Lesson 24: Arrow functions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-024"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-156",
+    "term": "Callback",
+    "beginner": "A function passed to another function to be called later.",
+    "technical": "Introduced in Lesson 24: Arrow functions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-024"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-157",
+    "term": "Lexical this",
+    "beginner": "Arrow functions use the this of the code around them.",
+    "technical": "Introduced in Lesson 24: Arrow functions. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-024"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-158",
+    "term": "Decomposition",
+    "beginner": "Breaking a problem into smaller parts, each solved by its own function.",
+    "technical": "Introduced in Lesson 25: Combining functions into applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-159",
+    "term": "Composition",
+    "beginner": "Combining functions so the output of one becomes the input of the next.",
+    "technical": "Introduced in Lesson 25: Combining functions into applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-160",
+    "term": "Single responsibility",
+    "beginner": "A function should have one clear job.",
+    "technical": "Introduced in Lesson 25: Combining functions into applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-161",
+    "term": "Helper function",
+    "beginner": "A small function that supports a larger task.",
+    "technical": "Introduced in Lesson 25: Combining functions into applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-162",
+    "term": "Unit test",
+    "beginner": "A check that one function returns the expected value for a given input.",
+    "technical": "Introduced in Lesson 25: Combining functions into applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-025"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-163",
+    "term": "Element",
+    "beginner": "One value stored in an array.",
+    "technical": "Introduced in Lesson 26: Creating and accessing arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-026"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-164",
+    "term": "length",
+    "beginner": "The number of elements in an array.",
+    "technical": "Introduced in Lesson 26: Creating and accessing arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-026"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-165",
+    "term": "at()",
+    "beginner": "Reads an element by index; negative numbers count from the end.",
+    "technical": "Introduced in Lesson 26: Creating and accessing arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-026"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-166",
+    "term": "push / pop",
+    "beginner": "Add to or remove from the end of an array.",
+    "technical": "Introduced in Lesson 27: Adding and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-027"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-167",
+    "term": "unshift / shift",
+    "beginner": "Add to or remove from the start of an array.",
+    "technical": "Introduced in Lesson 27: Adding and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-027"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-168",
+    "term": "splice",
+    "beginner": "Removes or inserts elements at any index, changing the array.",
+    "technical": "Introduced in Lesson 27: Adding and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-027"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-169",
+    "term": "slice",
+    "beginner": "Returns a copy of part of an array without changing it.",
+    "technical": "Introduced in Lesson 27: Adding and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-027"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-170",
+    "term": "Mutation",
+    "beginner": "Changing an existing value in place instead of creating a new one.",
+    "technical": "Introduced in Lesson 27: Adding and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-027"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-171",
+    "term": "includes",
+    "beginner": "Returns true when an array contains a value.",
+    "technical": "Introduced in Lesson 28: Searching and sorting arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-028"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-172",
+    "term": "indexOf",
+    "beginner": "Returns the index of the first matching value, or -1.",
+    "technical": "Introduced in Lesson 28: Searching and sorting arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-028"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-173",
+    "term": "find / findIndex",
+    "beginner": "Return the first element (or its index) that passes a test function.",
+    "technical": "Introduced in Lesson 28: Searching and sorting arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-028"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-174",
+    "term": "Compare function",
+    "beginner": "A function given to sort that decides which of two elements comes first.",
+    "technical": "Introduced in Lesson 28: Searching and sorting arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-028"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-175",
+    "term": "Stable sort",
+    "beginner": "A sort that keeps equal elements in their original order.",
+    "technical": "Introduced in Lesson 28: Searching and sorting arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-028"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-176",
+    "term": "entries()",
+    "beginner": "Returns [index, value] pairs for an array.",
+    "technical": "Introduced in Lesson 29: Iterating over collections. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-029"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-177",
+    "term": "Iterable",
+    "beginner": "A value that for...of can loop over, such as an array, string, Set or Map.",
+    "technical": "Introduced in Lesson 29: Iterating over collections. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-029"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-178",
+    "term": "for...in",
+    "beginner": "A loop over an object's property names; not intended for arrays.",
+    "technical": "Introduced in Lesson 29: Iterating over collections. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-029"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-179",
+    "term": "Array of objects",
+    "beginner": "A list where each element is an object with the same properties.",
+    "technical": "Introduced in Lesson 29: Iterating over collections. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-029"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-180",
+    "term": "Collection",
+    "beginner": "A group of similar items, usually stored as an array of objects.",
+    "technical": "Introduced in Lesson 30: Building collection-based applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-030"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-181",
+    "term": "Unique id",
+    "beginner": "A value that identifies exactly one item in a collection.",
+    "technical": "Introduced in Lesson 30: Building collection-based applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-030"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-182",
+    "term": "CRUD",
+    "beginner": "Create, Read, Update, Delete: the basic operations on a collection.",
+    "technical": "Introduced in Lesson 30: Building collection-based applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-030"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-183",
+    "term": "Render",
+    "beginner": "Turning data into output that a person sees.",
+    "technical": "Introduced in Lesson 30: Building collection-based applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-030"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-184",
+    "term": "forEach",
+    "beginner": "Calls a function once for each element of an array.",
+    "technical": "Introduced in Lesson 31: forEach and iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-031"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-185",
+    "term": "Inline function",
+    "beginner": "A function written directly where it is passed as an argument.",
+    "technical": "Introduced in Lesson 31: forEach and iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-031"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-186",
+    "term": "Higher-order function",
+    "beginner": "A function that takes or returns another function.",
+    "technical": "Introduced in Lesson 31: forEach and iteration. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-031"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-187",
+    "term": "map",
+    "beginner": "Creates a new array from the return value of a function called on each element.",
+    "technical": "Introduced in Lesson 32: map and transformations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-032"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-188",
+    "term": "Transformation",
+    "beginner": "Turning each input value into an output value.",
+    "technical": "Introduced in Lesson 32: map and transformations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-032"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-189",
+    "term": "Projection",
+    "beginner": "Mapping objects to just the properties you need, such as names.",
+    "technical": "Introduced in Lesson 32: map and transformations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-032"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-190",
+    "term": "Implicit return",
+    "beginner": "An arrow function without braces returns its expression.",
+    "technical": "Introduced in Lesson 32: map and transformations. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-032"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-191",
+    "term": "filter",
+    "beginner": "Returns a new array with only the elements that pass a test.",
+    "technical": "Introduced in Lesson 33: filter and selection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-033"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-192",
+    "term": "Predicate",
+    "beginner": "A function that returns true or false for one value.",
+    "technical": "Introduced in Lesson 33: filter and selection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-033"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-193",
+    "term": "some",
+    "beginner": "True when at least one element passes the test.",
+    "technical": "Introduced in Lesson 33: filter and selection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-033"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-194",
+    "term": "every",
+    "beginner": "True when all elements pass the test.",
+    "technical": "Introduced in Lesson 33: filter and selection. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-033"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-195",
+    "term": "reduce",
+    "beginner": "Combines all elements into one value by repeatedly calling a function.",
+    "technical": "Introduced in Lesson 34: reduce and aggregation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-034"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-196",
+    "term": "Accumulator",
+    "beginner": "The running result passed from one reduce call to the next.",
+    "technical": "Introduced in Lesson 34: reduce and aggregation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-034"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-197",
+    "term": "Initial value",
+    "beginner": "The accumulator's starting value, passed as reduce's second argument.",
+    "technical": "Introduced in Lesson 34: reduce and aggregation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-034"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-198",
+    "term": "Reducer",
+    "beginner": "The function that takes the accumulator and one element and returns the new accumulator.",
+    "technical": "Introduced in Lesson 34: reduce and aggregation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-034"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-199",
+    "term": "Aggregation",
+    "beginner": "Combining many values into a summary such as a total, count or average.",
+    "technical": "Introduced in Lesson 34: reduce and aggregation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-034"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-200",
+    "term": "Method chaining",
+    "beginner": "Calling a method on the result of the previous method call.",
+    "technical": "Introduced in Lesson 35: Combining array methods into processing pipelines. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-035"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-201",
+    "term": "Pipeline",
+    "beginner": "A sequence of steps where each step's output is the next step's input.",
+    "technical": "Introduced in Lesson 35: Combining array methods into processing pipelines. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-035"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-202",
+    "term": "Intermediate result",
+    "beginner": "The value produced partway through a pipeline.",
+    "technical": "Introduced in Lesson 35: Combining array methods into processing pipelines. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-035"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-203",
+    "term": "Tap",
+    "beginner": "A temporary step that logs a value without changing it, used for debugging.",
+    "technical": "Introduced in Lesson 35: Combining array methods into processing pipelines. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-035"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-204",
+    "term": "Declarative code",
+    "beginner": "Code that says what result you want rather than how to loop for it.",
+    "technical": "Introduced in Lesson 35: Combining array methods into processing pipelines. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-035"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-205",
+    "term": "Property",
+    "beginner": "A key and its value inside an object.",
+    "technical": "Introduced in Lesson 36: Creating JavaScript objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-036"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-206",
+    "term": "Key",
+    "beginner": "The name of a property.",
+    "technical": "Introduced in Lesson 36: Creating JavaScript objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-036"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-207",
+    "term": "Dot notation",
+    "beginner": "Reading or writing a property with object.key.",
+    "technical": "Introduced in Lesson 36: Creating JavaScript objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-036"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-208",
+    "term": "Object literal",
+    "beginner": "Creating an object directly with curly braces.",
+    "technical": "Introduced in Lesson 36: Creating JavaScript objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-036"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-209",
+    "term": "Bracket notation",
+    "beginner": "Reading or writing a property with obj[expression].",
+    "technical": "Introduced in Lesson 37: Properties, methods and dynamic keys. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-037"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-210",
+    "term": "Computed key",
+    "beginner": "A property name calculated from an expression in [ ] inside an object literal.",
+    "technical": "Introduced in Lesson 37: Properties, methods and dynamic keys. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-037"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-211",
+    "term": "Object.entries",
+    "beginner": "Returns an array of [key, value] pairs for an object.",
+    "technical": "Introduced in Lesson 37: Properties, methods and dynamic keys. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-037"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-212",
+    "term": "this",
+    "beginner": "Inside a regular method, the object the method was called on.",
+    "technical": "Introduced in Lesson 37: Properties, methods and dynamic keys. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-037"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-213",
+    "term": "Nested object",
+    "beginner": "An object stored as a property value inside another object.",
+    "technical": "Introduced in Lesson 38: Nested objects and arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-038"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-214",
+    "term": "Path",
+    "beginner": "The sequence of keys and indexes that leads to a value, such as order.items[0].price.",
+    "technical": "Introduced in Lesson 38: Nested objects and arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-038"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-215",
+    "term": "Accessor function",
+    "beginner": "A small function that reads a value from a known place in a data structure.",
+    "technical": "Introduced in Lesson 38: Nested objects and arrays. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-038"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-216",
+    "term": "Reference",
+    "beginner": "A pointer to an object in memory; copying it does not copy the object.",
+    "technical": "Introduced in Lesson 39: Object copying and reference behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-039"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-217",
+    "term": "Shallow copy",
+    "beginner": "A new top-level object whose nested objects are still shared.",
+    "technical": "Introduced in Lesson 39: Object copying and reference behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-039"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-218",
+    "term": "Deep copy",
+    "beginner": "A copy in which every nested object is also copied.",
+    "technical": "Introduced in Lesson 39: Object copying and reference behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-039"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-219",
+    "term": "structuredClone",
+    "beginner": "A built-in function that makes a deep copy of data.",
+    "technical": "Introduced in Lesson 39: Object copying and reference behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-039"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-220",
+    "term": "Immutable update",
+    "beginner": "Creating a changed copy instead of modifying the original.",
+    "technical": "Introduced in Lesson 39: Object copying and reference behavior. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-039"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-221",
+    "term": "Entity",
+    "beginner": "A kind of thing in the problem, such as a book or a customer.",
+    "technical": "Introduced in Lesson 40: Modeling real-world information. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-040"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-222",
+    "term": "Data model",
+    "beginner": "The set of entities, their properties and how they are linked.",
+    "technical": "Introduced in Lesson 40: Modeling real-world information. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-040"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-223",
+    "term": "Foreign key",
+    "beginner": "A property that stores another record's id to link them.",
+    "technical": "Introduced in Lesson 40: Modeling real-world information. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-040"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-224",
+    "term": "Factory function",
+    "beginner": "A function that creates objects with a consistent shape.",
+    "technical": "Introduced in Lesson 40: Modeling real-world information. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-040"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-225",
+    "term": "Derived value",
+    "beginner": "A value calculated from stored data instead of stored itself.",
+    "technical": "Introduced in Lesson 40: Modeling real-world information. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-040"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-226",
+    "term": "Destructuring",
+    "beginner": "Syntax that unpacks values from arrays or properties from objects into variables.",
+    "technical": "Introduced in Lesson 41: Destructuring. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-041"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-227",
+    "term": "Object destructuring",
+    "beginner": "Unpacking properties by name with const { a, b } = obj.",
+    "technical": "Introduced in Lesson 41: Destructuring. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-041"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-228",
+    "term": "Array destructuring",
+    "beginner": "Unpacking elements by position with const [a, b] = list.",
+    "technical": "Introduced in Lesson 41: Destructuring. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-041"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-229",
+    "term": "Default value",
+    "beginner": "A fallback used when the unpacked value is undefined.",
+    "technical": "Introduced in Lesson 41: Destructuring. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-041"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-230",
+    "term": "Parameter destructuring",
+    "beginner": "Destructuring an argument directly in a function's parameter list.",
+    "technical": "Introduced in Lesson 41: Destructuring. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-041"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-231",
+    "term": "Spread syntax",
+    "beginner": "... used to expand an array or object into individual elements or properties.",
+    "technical": "Introduced in Lesson 42: Spread and rest syntax. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-042"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-232",
+    "term": "Rest element",
+    "beginner": "...name in a destructuring pattern, collecting the remaining items or properties.",
+    "technical": "Introduced in Lesson 42: Spread and rest syntax. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-042"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-233",
+    "term": "Optional chaining",
+    "beginner": "The ?. operator, which returns undefined instead of throwing when the left side is null or undefined.",
+    "technical": "Introduced in Lesson 43: Optional chaining. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-043"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-234",
+    "term": "Nullish",
+    "beginner": "Either null or undefined.",
+    "technical": "Introduced in Lesson 43: Optional chaining. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-043"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-235",
+    "term": "Short-circuit",
+    "beginner": "Stopping evaluation early once the result is known.",
+    "technical": "Introduced in Lesson 43: Optional chaining. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-043"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-236",
+    "term": "Nullish coalescing",
+    "beginner": "The ?? operator, which returns its right side only when the left side is null or undefined.",
+    "technical": "Introduced in Lesson 44: Nullish coalescing and default values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-044"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-237",
+    "term": "Logical assignment",
+    "beginner": "The ??=, ||= and &&= operators, which assign only under a condition.",
+    "technical": "Introduced in Lesson 44: Nullish coalescing and default values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-044"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-238",
+    "term": "Set",
+    "beginner": "A collection of unique values.",
+    "technical": "Introduced in Lesson 45: Sets, Maps and modern collection patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-045"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-239",
+    "term": "Membership check",
+    "beginner": "Testing whether a value is in a collection, e.g. set.has(value).",
+    "technical": "Introduced in Lesson 45: Sets, Maps and modern collection patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-045"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-240",
+    "term": "Entries",
+    "beginner": "The [key, value] pairs of a Map or object.",
+    "technical": "Introduced in Lesson 45: Sets, Maps and modern collection patterns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-045"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-241",
+    "term": "Scope",
+    "beginner": "The region of code where a variable is visible.",
+    "technical": "Introduced in Lesson 46: Global, function and block scope. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-046"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-242",
+    "term": "Global scope",
+    "beginner": "The outermost scope, visible to all code.",
+    "technical": "Introduced in Lesson 46: Global, function and block scope. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-046"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-243",
+    "term": "Function scope",
+    "beginner": "Variables visible only inside the function that declares them.",
+    "technical": "Introduced in Lesson 46: Global, function and block scope. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-046"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-244",
+    "term": "Block scope",
+    "beginner": "let and const visible only inside the { } block that declares them.",
+    "technical": "Introduced in Lesson 46: Global, function and block scope. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-046"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-245",
+    "term": "Shadowing",
+    "beginner": "An inner variable hiding an outer variable with the same name.",
+    "technical": "Introduced in Lesson 46: Global, function and block scope. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-046"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-246",
+    "term": "Lexical scope",
+    "beginner": "Scope decided by where code is written in the source.",
+    "technical": "Introduced in Lesson 47: Lexical environments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-047"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-247",
+    "term": "Scope chain",
+    "beginner": "The sequence of outer scopes searched when a name is looked up.",
+    "technical": "Introduced in Lesson 47: Lexical environments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-047"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-248",
+    "term": "Lexical environment",
+    "beginner": "The engine's record of a scope's names plus a link to its outer environment.",
+    "technical": "Introduced in Lesson 47: Lexical environments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-047"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-249",
+    "term": "Outer environment",
+    "beginner": "The scope that surrounds the current one in the source code.",
+    "technical": "Introduced in Lesson 47: Lexical environments. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-047"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-250",
+    "term": "Closure",
+    "beginner": "A function plus the outer variables it keeps access to from where it was defined.",
+    "technical": "Introduced in Lesson 48: Closures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-048"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-251",
+    "term": "Private state",
+    "beginner": "Data reachable only through the functions that close over it.",
+    "technical": "Introduced in Lesson 48: Closures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-048"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-252",
+    "term": "Function factory",
+    "beginner": "A function that creates and returns configured functions.",
+    "technical": "Introduced in Lesson 48: Closures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-048"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-253",
+    "term": "Captured variable",
+    "beginner": "An outer variable that a closure keeps alive and can read or change.",
+    "technical": "Introduced in Lesson 48: Closures. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-048"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-254",
+    "term": "Temporal dead zone",
+    "beginner": "The period before a let, const or class declaration runs, when accessing it throws a ReferenceError.",
+    "technical": "Introduced in Lesson 49: Hoisting and the temporal dead zone. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-049"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-255",
+    "term": "Execution context",
+    "beginner": "The environment in which one piece of code runs: its variables, scope link and this.",
+    "technical": "Introduced in Lesson 50: Understanding execution contexts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-050"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-256",
+    "term": "Call stack",
+    "beginner": "The stack of execution contexts for functions that are currently running.",
+    "technical": "Introduced in Lesson 50: Understanding execution contexts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-050"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-257",
+    "term": "Stack overflow",
+    "beginner": "A RangeError when too many nested calls fill the call stack.",
+    "technical": "Introduced in Lesson 50: Understanding execution contexts. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-050"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-258",
+    "term": "Node",
+    "beginner": "Any item in the DOM tree: an element, a text node or a comment.",
+    "technical": "Introduced in Lesson 51: Understanding the DOM tree. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-051"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-259",
+    "term": "Text node",
+    "beginner": "A node holding the text between tags, including whitespace.",
+    "technical": "Introduced in Lesson 51: Understanding the DOM tree. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-051"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-260",
+    "term": "Parent, child and sibling",
+    "beginner": "Relationships in the DOM tree: the container, the elements directly inside, and elements at the same level.",
+    "technical": "Introduced in Lesson 51: Understanding the DOM tree. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-051"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-261",
+    "term": "Selector",
+    "beginner": "A CSS pattern such as #id, .class or tag that matches elements.",
+    "technical": "Introduced in Lesson 52: Selecting elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-052"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-262",
+    "term": "querySelector",
+    "beginner": "Returns the first element matching a selector, or null.",
+    "technical": "Introduced in Lesson 52: Selecting elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-052"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-263",
+    "term": "querySelectorAll",
+    "beginner": "Returns a static NodeList of all elements matching a selector.",
+    "technical": "Introduced in Lesson 52: Selecting elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-052"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-264",
+    "term": "NodeList",
+    "beginner": "A list-like collection of nodes with length and forEach.",
+    "technical": "Introduced in Lesson 52: Selecting elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-052"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-265",
+    "term": "textContent",
+    "beginner": "The text inside an element; assigning it replaces the content with plain text.",
+    "technical": "Introduced in Lesson 53: Reading and changing content. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-053"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-266",
+    "term": "innerHTML",
+    "beginner": "The HTML markup inside an element; assigning it parses the string as HTML.",
+    "technical": "Introduced in Lesson 53: Reading and changing content. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-053"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-267",
+    "term": "value",
+    "beginner": "The current text of a form field, always a string.",
+    "technical": "Introduced in Lesson 53: Reading and changing content. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-053"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-268",
+    "term": "XSS",
+    "beginner": "Cross-site scripting: running attacker-supplied code by inserting untrusted HTML into a page.",
+    "technical": "Introduced in Lesson 53: Reading and changing content. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-053"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-269",
+    "term": "createElement",
+    "beginner": "Creates a new element node that is not yet in the page.",
+    "technical": "Introduced in Lesson 54: Creating and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-054"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-270",
+    "term": "append / prepend",
+    "beginner": "Insert nodes or text at the end or start of an element.",
+    "technical": "Introduced in Lesson 54: Creating and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-054"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-271",
+    "term": "remove",
+    "beginner": "Takes an element out of the DOM.",
+    "technical": "Introduced in Lesson 54: Creating and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-054"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-272",
+    "term": "replaceChildren",
+    "beginner": "Replaces all of an element's children with the given nodes.",
+    "technical": "Introduced in Lesson 54: Creating and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-054"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-273",
+    "term": "template element",
+    "beginner": "An HTML element whose content is inert until cloned with JavaScript.",
+    "technical": "Introduced in Lesson 54: Creating and removing elements. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-054"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-274",
+    "term": "classList",
+    "beginner": "An element's list of CSS classes with add, remove, toggle and contains.",
+    "technical": "Introduced in Lesson 55: Updating styles, attributes and classes. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-055"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-275",
+    "term": "Attribute",
+    "beginner": "A name-value pair written on an HTML tag, such as href or alt.",
+    "technical": "Introduced in Lesson 55: Updating styles, attributes and classes. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-055"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-276",
+    "term": "dataset",
+    "beginner": "Access to an element's data-* attributes as properties.",
+    "technical": "Introduced in Lesson 55: Updating styles, attributes and classes. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-055"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-277",
+    "term": "Boolean attribute",
+    "beginner": "An attribute such as disabled or hidden that is on whenever it is present.",
+    "technical": "Introduced in Lesson 55: Updating styles, attributes and classes. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-055"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-278",
+    "term": "ARIA attribute",
+    "beginner": "An aria-* attribute that communicates role and state to assistive technology.",
+    "technical": "Introduced in Lesson 55: Updating styles, attributes and classes. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-055"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-279",
+    "term": "Event",
+    "beginner": "A signal from the browser that something happened, such as a click or a key press.",
+    "technical": "Introduced in Lesson 56: Event listeners. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-056"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-280",
+    "term": "Event listener",
+    "beginner": "A function registered with addEventListener that runs when a given event happens on an element.",
+    "technical": "Introduced in Lesson 56: Event listeners. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-056"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-281",
+    "term": "Event type",
+    "beginner": "The name of an event, such as \"click\", \"input\" or \"keydown\".",
+    "technical": "Introduced in Lesson 56: Event listeners. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-056"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-282",
+    "term": "removeEventListener",
+    "beginner": "Stops a listener; it needs the same event type and the same function reference that was added.",
+    "technical": "Introduced in Lesson 56: Event listeners. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-056"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-283",
+    "term": "once option",
+    "beginner": "{ once: true } makes a listener remove itself after it runs one time.",
+    "technical": "Introduced in Lesson 56: Event listeners. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-056"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-284",
+    "term": "Event object",
+    "beginner": "The object passed to a listener describing the event: its type, target and details.",
+    "technical": "Introduced in Lesson 57: Event objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-057"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-285",
+    "term": "event.target",
+    "beginner": "The element where the event started, such as the exact element that was clicked.",
+    "technical": "Introduced in Lesson 57: Event objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-057"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-286",
+    "term": "event.currentTarget",
+    "beginner": "The element whose listener is currently running.",
+    "technical": "Introduced in Lesson 57: Event objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-057"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-287",
+    "term": "preventDefault",
+    "beginner": "A method that cancels the browser's default action for the event.",
+    "technical": "Introduced in Lesson 57: Event objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-057"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-288",
+    "term": "Modifier key",
+    "beginner": "Shift, Ctrl, Alt or Meta, reported by shiftKey, ctrlKey, altKey and metaKey.",
+    "technical": "Introduced in Lesson 57: Event objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-057"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-289",
+    "term": "Event propagation",
+    "beginner": "The path an event travels through the DOM: down in the capture phase and up in the bubble phase.",
+    "technical": "Introduced in Lesson 58: Event bubbling and capturing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-058"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-290",
+    "term": "Bubbling",
+    "beginner": "The phase in which an event travels from the target up through its ancestors.",
+    "technical": "Introduced in Lesson 58: Event bubbling and capturing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-058"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-291",
+    "term": "Capturing",
+    "beginner": "The phase in which an event travels from the window down to the target, before bubbling.",
+    "technical": "Introduced in Lesson 58: Event bubbling and capturing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-058"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-292",
+    "term": "stopPropagation",
+    "beginner": "A method that stops an event from reaching any further elements.",
+    "technical": "Introduced in Lesson 58: Event bubbling and capturing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-058"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-293",
+    "term": "eventPhase",
+    "beginner": "A number showing the current phase: 1 capture, 2 at target, 3 bubble.",
+    "technical": "Introduced in Lesson 58: Event bubbling and capturing. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-058"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-294",
+    "term": "Event delegation",
+    "beginner": "Handling events for many child elements with one listener on a common ancestor.",
+    "technical": "Introduced in Lesson 59: Event delegation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-059"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-295",
+    "term": "closest",
+    "beginner": "A method that returns the element itself or its nearest ancestor matching a selector, or null.",
+    "technical": "Introduced in Lesson 59: Event delegation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-059"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-296",
+    "term": "Action attribute",
+    "beginner": "A data- attribute such as data-action=\"delete\" used to route clicks in a delegated handler.",
+    "technical": "Introduced in Lesson 59: Event delegation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-059"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-297",
+    "term": "contains",
+    "beginner": "A method that reports whether a node is inside another node (or is that node).",
+    "technical": "Introduced in Lesson 59: Event delegation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-059"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-298",
+    "term": "Component",
+    "beginner": "A reusable piece of interface with its own markup, state and behaviour.",
+    "technical": "Introduced in Lesson 60: Building interactive components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-060"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-299",
+    "term": "Component state",
+    "beginner": "The values a component keeps, such as which tab is active, that decide what it shows.",
+    "technical": "Introduced in Lesson 60: Building interactive components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-060"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-300",
+    "term": "render function",
+    "beginner": "A function that updates the DOM so it matches the current state.",
+    "technical": "Introduced in Lesson 60: Building interactive components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-060"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-301",
+    "term": "aria-expanded",
+    "beginner": "An attribute telling assistive technology whether a control's related content is open.",
+    "technical": "Introduced in Lesson 60: Building interactive components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-060"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-302",
+    "term": "CustomEvent",
+    "beginner": "An event you create with your own name and a detail payload, dispatched like a built-in event.",
+    "technical": "Introduced in Lesson 60: Building interactive components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-060"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-303",
+    "term": "Form control",
+    "beginner": "An element that collects input, such as input, select, textarea or a button.",
+    "technical": "Introduced in Lesson 61: Reading form values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-061"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-304",
+    "term": "checked",
+    "beginner": "A boolean property telling whether a checkbox or radio button is selected.",
+    "technical": "Introduced in Lesson 61: Reading form values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-061"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-305",
+    "term": "form.elements",
+    "beginner": "A collection of a form's controls, accessible by name or index.",
+    "technical": "Introduced in Lesson 61: Reading form values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-061"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-306",
+    "term": "FormData",
+    "beginner": "An object that collects a form's named values as key/value pairs.",
+    "technical": "Introduced in Lesson 61: Reading form values. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-061"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-307",
+    "term": "input event",
+    "beginner": "Fires every time a field's value changes.",
+    "technical": "Introduced in Lesson 62: Input events and form submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-062"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-308",
+    "term": "change event",
+    "beginner": "Fires when a change is committed, such as leaving a field or choosing an option.",
+    "technical": "Introduced in Lesson 62: Input events and form submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-062"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-309",
+    "term": "submit event",
+    "beginner": "Fires on a form when it is submitted with Enter or a submit button.",
+    "technical": "Introduced in Lesson 62: Input events and form submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-062"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-310",
+    "term": "requestSubmit",
+    "beginner": "A form method that submits the form the way a user would, including validation and the submit event.",
+    "technical": "Introduced in Lesson 62: Input events and form submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-062"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-311",
+    "term": "form.reset",
+    "beginner": "A method that puts every control back to its initial value.",
+    "technical": "Introduced in Lesson 62: Input events and form submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-062"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-312",
+    "term": "Constraint validation",
+    "beginner": "The browser's built-in checking of rules such as required, type, min, max and pattern.",
+    "technical": "Introduced in Lesson 63: Native browser validation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-063"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-313",
+    "term": "checkValidity",
+    "beginner": "A method that returns whether a field or form passes its constraints, firing invalid events for failures.",
+    "technical": "Introduced in Lesson 63: Native browser validation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-063"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-314",
+    "term": "ValidityState",
+    "beginner": "The object in field.validity with a flag for each kind of failure and a valid summary flag.",
+    "technical": "Introduced in Lesson 63: Native browser validation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-063"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-315",
+    "term": "pattern attribute",
+    "beginner": "A regular expression the whole value must match.",
+    "technical": "Introduced in Lesson 63: Native browser validation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-063"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-316",
+    "term": "novalidate",
+    "beginner": "A form attribute that turns off automatic validation on submit.",
+    "technical": "Introduced in Lesson 63: Native browser validation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-063"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-317",
+    "term": "Validator function",
+    "beginner": "A function that takes a value and returns an error message, or an empty string when the value is valid.",
+    "technical": "Introduced in Lesson 64: Custom validation rules. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-064"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-318",
+    "term": "setCustomValidity",
+    "beginner": "A method that marks a field invalid with a custom message, or valid again with an empty string.",
+    "technical": "Introduced in Lesson 64: Custom validation rules. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-064"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-319",
+    "term": "customError",
+    "beginner": "The validity flag that is true while a custom message is set.",
+    "technical": "Introduced in Lesson 64: Custom validation rules. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-064"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-320",
+    "term": "Cross-field validation",
+    "beginner": "Rules that compare two or more fields, such as matching passwords.",
+    "technical": "Introduced in Lesson 64: Custom validation rules. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-064"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-321",
+    "term": "Server-side validation",
+    "beginner": "Checking data again on the server, because client checks can be bypassed.",
+    "technical": "Introduced in Lesson 64: Custom validation rules. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-064"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-322",
+    "term": "aria-describedby",
+    "beginner": "An attribute that links an element to the ids of elements that describe it, such as an error message.",
+    "technical": "Introduced in Lesson 65: Accessible form feedback. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-065"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-323",
+    "term": "aria-invalid",
+    "beginner": "An attribute telling assistive technology that a field's value is invalid.",
+    "technical": "Introduced in Lesson 65: Accessible form feedback. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-065"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-324",
+    "term": "Live region",
+    "beginner": "An area marked with aria-live or role=\"status\" whose text changes are announced by screen readers.",
+    "technical": "Introduced in Lesson 65: Accessible form feedback. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-065"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-325",
+    "term": "Focus management",
+    "beginner": "Moving keyboard focus deliberately, for example to the first invalid field.",
+    "technical": "Introduced in Lesson 65: Accessible form feedback. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-065"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-326",
+    "term": "Error summary",
+    "beginner": "A list of all errors at the top of a form, usually with links to each field.",
+    "technical": "Introduced in Lesson 65: Accessible form feedback. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-065"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-327",
+    "term": "Application state",
+    "beginner": "The data an app keeps in memory that decides what it shows and how it behaves.",
+    "technical": "Introduced in Lesson 66: Understanding application state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-066"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-328",
+    "term": "Source of truth",
+    "beginner": "The single place where a piece of data is stored and from which everything else is derived.",
+    "technical": "Introduced in Lesson 66: Understanding application state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-066"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-329",
+    "term": "Update function",
+    "beginner": "A named function that is the only way a particular part of the state changes.",
+    "technical": "Introduced in Lesson 66: Understanding application state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-066"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-330",
+    "term": "Store",
+    "beginner": "An object that holds state, applies updates and notifies subscribers about changes.",
+    "technical": "Introduced in Lesson 66: Understanding application state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-066"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-331",
+    "term": "Re-render",
+    "beginner": "To run the render function again after the state changes.",
+    "technical": "Introduced in Lesson 67: Rendering interfaces from state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-067"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-332",
+    "term": "XSS (cross-site scripting)",
+    "beginner": "An attack where untrusted text is inserted as HTML and runs as code in the page.",
+    "technical": "Introduced in Lesson 67: Rendering interfaces from state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-067"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-333",
+    "term": "Escaping",
+    "beginner": "Converting special characters such as < and & so text is shown, not interpreted as HTML.",
+    "technical": "Introduced in Lesson 67: Rendering interfaces from state. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-067"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-334",
+    "term": "sessionStorage",
+    "beginner": "Browser storage with the same API that lasts only for one tab's session.",
+    "technical": "Introduced in Lesson 68: Local storage and session storage. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-068"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-335",
+    "term": "Origin",
+    "beginner": "The combination of scheme, host and port that storage and security rules are scoped to.",
+    "technical": "Introduced in Lesson 68: Local storage and session storage. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-068"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-336",
+    "term": "Quota",
+    "beginner": "The maximum amount of data the browser lets a site store.",
+    "technical": "Introduced in Lesson 68: Local storage and session storage. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-068"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-337",
+    "term": "Persistence",
+    "beginner": "Keeping data after the page or program that created it has stopped.",
+    "technical": "Introduced in Lesson 68: Local storage and session storage. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-068"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-338",
+    "term": "Serialization",
+    "beginner": "Converting data in memory into a format such as a JSON string for storage or transfer.",
+    "technical": "Introduced in Lesson 69: JSON serialization. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-069"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-339",
+    "term": "JSON.stringify",
+    "beginner": "A method that converts a value into a JSON string.",
+    "technical": "Introduced in Lesson 69: JSON serialization. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-069"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-340",
+    "term": "JSON.parse",
+    "beginner": "A method that converts JSON text back into a JavaScript value; it throws on invalid input.",
+    "technical": "Introduced in Lesson 69: JSON serialization. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-069"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-341",
+    "term": "Reviver",
+    "beginner": "A function passed to JSON.parse that can transform values as they are read.",
+    "technical": "Introduced in Lesson 69: JSON serialization. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-069"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-342",
+    "term": "IndexedDB",
+    "beginner": "A browser database for storing large amounts of structured data, accessed asynchronously.",
+    "technical": "Introduced in Lesson 70: IndexedDB fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-070"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-343",
+    "term": "Object store",
+    "beginner": "A named collection of records in an IndexedDB database, similar to a table.",
+    "technical": "Introduced in Lesson 70: IndexedDB fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-070"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-344",
+    "term": "keyPath",
+    "beginner": "The property of each record used as its unique key.",
+    "technical": "Introduced in Lesson 70: IndexedDB fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-070"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-345",
+    "term": "Transaction",
+    "beginner": "A group of database operations on chosen stores that succeed or fail together.",
+    "technical": "Introduced in Lesson 70: IndexedDB fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-070"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-346",
+    "term": "Separation of concerns",
+    "beginner": "Organising code so each part has one responsibility, such as data, rules or display.",
+    "technical": "Introduced in Lesson 71: Separating data, logic and presentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-071"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-347",
+    "term": "Data layer",
+    "beginner": "Code that holds, loads and saves the application's data.",
+    "technical": "Introduced in Lesson 71: Separating data, logic and presentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-071"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-348",
+    "term": "Logic layer",
+    "beginner": "Plain functions with the app's rules, such as calculations, filters and validation, without DOM access.",
+    "technical": "Introduced in Lesson 71: Separating data, logic and presentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-071"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-349",
+    "term": "Presentation layer",
+    "beginner": "Code that renders the interface and handles user events.",
+    "technical": "Introduced in Lesson 71: Separating data, logic and presentation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-071"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-350",
+    "term": "Reusable component",
+    "beginner": "A function or class that builds a piece of interface from data and options so it can be used many times.",
+    "technical": "Introduced in Lesson 72: Reusable UI components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-072"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-351",
+    "term": "Props",
+    "beginner": "The data and options passed into a component.",
+    "technical": "Introduced in Lesson 72: Reusable UI components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-072"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-352",
+    "term": "Callback prop",
+    "beginner": "A function passed into a component that it calls to report events, such as onSelect.",
+    "technical": "Introduced in Lesson 72: Reusable UI components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-072"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-353",
+    "term": "Web Component",
+    "beginner": "A custom HTML element defined with customElements.define.",
+    "technical": "Introduced in Lesson 72: Reusable UI components. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-072"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-354",
+    "term": "State-driven rendering",
+    "beginner": "Rendering the interface entirely from state, and changing the interface only by changing state.",
+    "technical": "Introduced in Lesson 73: State-driven rendering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-073"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-355",
+    "term": "Action",
+    "beginner": "An object describing a change, usually with a type and data.",
+    "technical": "Introduced in Lesson 73: State-driven rendering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-073"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-356",
+    "term": "Dispatch",
+    "beginner": "Sending an action to the store so the reducer can apply it.",
+    "technical": "Introduced in Lesson 73: State-driven rendering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-073"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-357",
+    "term": "Subscriber",
+    "beginner": "A function the store calls after each change, typically a view's render.",
+    "technical": "Introduced in Lesson 73: State-driven rendering. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-073"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-358",
+    "term": "Search",
+    "beginner": "Keeping only items whose text matches a query.",
+    "technical": "Introduced in Lesson 74: Filtering, searching and pagination. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-074"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-359",
+    "term": "Pagination",
+    "beginner": "Splitting a long list into pages and showing one page at a time.",
+    "technical": "Introduced in Lesson 74: Filtering, searching and pagination. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-074"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-360",
+    "term": "Page count",
+    "beginner": "The number of pages, Math.ceil(total / pageSize).",
+    "technical": "Introduced in Lesson 74: Filtering, searching and pagination. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-074"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-361",
+    "term": "aria-current",
+    "beginner": "An attribute marking the current item in a set, such as the current page link.",
+    "technical": "Introduced in Lesson 74: Filtering, searching and pagination. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-074"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-362",
+    "term": "Maintainability",
+    "beginner": "How easily code can be understood, changed and verified over time.",
+    "technical": "Introduced in Lesson 75: Building maintainable browser applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-075"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-363",
+    "term": "Configuration",
+    "beginner": "Named constants and settings kept in one place instead of scattered literal values.",
+    "technical": "Introduced in Lesson 75: Building maintainable browser applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-075"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-364",
+    "term": "Dependency injection",
+    "beginner": "Passing the things a function or module needs as parameters instead of reaching for globals.",
+    "technical": "Introduced in Lesson 75: Building maintainable browser applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-075"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-365",
+    "term": "Data migration",
+    "beginner": "Converting saved data from an older format to the current one when it is loaded.",
+    "technical": "Introduced in Lesson 75: Building maintainable browser applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-075"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-366",
+    "term": "Synchronous code",
+    "beginner": "Code that runs in order, each statement finishing before the next starts.",
+    "technical": "Introduced in Lesson 76: Synchronous and asynchronous execution. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-076"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-367",
+    "term": "Asynchronous code",
+    "beginner": "Code that starts work now and handles its result later, letting other code run in the meantime.",
+    "technical": "Introduced in Lesson 76: Synchronous and asynchronous execution. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-076"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-368",
+    "term": "Blocking",
+    "beginner": "Synchronous work that keeps the single JavaScript thread busy, so nothing else can run until it ends.",
+    "technical": "Introduced in Lesson 76: Synchronous and asynchronous execution. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-076"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-369",
+    "term": "setTimeout",
+    "beginner": "A function that schedules a callback to run after at least the given number of milliseconds.",
+    "technical": "Introduced in Lesson 76: Synchronous and asynchronous execution. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-076"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-370",
+    "term": "Single-threaded",
+    "beginner": "Running one piece of JavaScript at a time on one call stack.",
+    "technical": "Introduced in Lesson 76: Synchronous and asynchronous execution. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-076"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-371",
+    "term": "setInterval",
+    "beginner": "Calls a function repeatedly with a fixed delay until it is cleared.",
+    "technical": "Introduced in Lesson 77: Callbacks and timers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-077"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-372",
+    "term": "clearTimeout / clearInterval",
+    "beginner": "Cancel a scheduled timer using the id it returned.",
+    "technical": "Introduced in Lesson 77: Callbacks and timers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-077"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-373",
+    "term": "Error-first callback",
+    "beginner": "A callback whose first argument is an error (or null) and second is the result.",
+    "technical": "Introduced in Lesson 77: Callbacks and timers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-077"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-374",
+    "term": "Debounce",
+    "beginner": "Delay running a function until events have stopped arriving for a set time.",
+    "technical": "Introduced in Lesson 77: Callbacks and timers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-077"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-375",
+    "term": "Promise",
+    "beginner": "An object representing the eventual result of an asynchronous operation.",
+    "technical": "Introduced in Lesson 78: Promises. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-078"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-376",
+    "term": "Pending / fulfilled / rejected",
+    "beginner": "The three states of a promise; it settles once, to fulfilled or rejected.",
+    "technical": "Introduced in Lesson 78: Promises. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-078"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-377",
+    "term": "then / catch / finally",
+    "beginner": "Methods that register handlers for success, failure and either outcome, each returning a new promise.",
+    "technical": "Introduced in Lesson 78: Promises. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-078"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-378",
+    "term": "Promise chain",
+    "beginner": "A sequence of then calls where each handler's return value feeds the next.",
+    "technical": "Introduced in Lesson 78: Promises. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-078"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-379",
+    "term": "Promise.all",
+    "beginner": "Waits for all promises and fulfils with an array of values, or rejects on the first failure.",
+    "technical": "Introduced in Lesson 78: Promises. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-078"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-380",
+    "term": "async function",
+    "beginner": "A function declared with async that always returns a promise.",
+    "technical": "Introduced in Lesson 79: Async and await. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-079"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-381",
+    "term": "await",
+    "beginner": "Pauses an async function until a promise settles, then gives its value or throws its error.",
+    "technical": "Introduced in Lesson 79: Async and await. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-079"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-382",
+    "term": "Sequential awaiting",
+    "beginner": "Awaiting operations one after another, so each starts after the previous finishes.",
+    "technical": "Introduced in Lesson 79: Async and await. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-079"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-383",
+    "term": "Parallel awaiting",
+    "beginner": "Starting several operations first and awaiting them together, usually with Promise.all.",
+    "technical": "Introduced in Lesson 79: Async and await. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-079"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-384",
+    "term": "Top-level await",
+    "beginner": "Using await outside any function, allowed in modules.",
+    "technical": "Introduced in Lesson 79: Async and await. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-079"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-385",
+    "term": "Event loop",
+    "beginner": "The mechanism that takes tasks from queues and runs them when the call stack is empty.",
+    "technical": "Introduced in Lesson 80: The event loop and task queues. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-080"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-386",
+    "term": "Task (macrotask)",
+    "beginner": "A queued unit of work such as a timer callback or an event handler.",
+    "technical": "Introduced in Lesson 80: The event loop and task queues. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-080"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-387",
+    "term": "Microtask",
+    "beginner": "A high-priority queued callback, such as a promise reaction, run right after the current task.",
+    "technical": "Introduced in Lesson 80: The event loop and task queues. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-080"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-388",
+    "term": "queueMicrotask",
+    "beginner": "A function that adds a callback to the microtask queue.",
+    "technical": "Introduced in Lesson 80: The event loop and task queues. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-080"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-389",
+    "term": "HTTP request",
+    "beginner": "A message from client to server with a method, URL, headers and an optional body.",
+    "technical": "Introduced in Lesson 81: HTTP fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-081"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-390",
+    "term": "HTTP response",
+    "beginner": "The server's answer, with a status code, headers and a body.",
+    "technical": "Introduced in Lesson 81: HTTP fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-081"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-391",
+    "term": "Status code",
+    "beginner": "A three-digit number describing the result, such as 200 OK, 404 Not Found or 500 Internal Server Error.",
+    "technical": "Introduced in Lesson 81: HTTP fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-081"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-392",
+    "term": "HTTP method",
+    "beginner": "The action requested: GET, POST, PUT, PATCH, DELETE and others.",
+    "technical": "Introduced in Lesson 81: HTTP fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-081"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-393",
+    "term": "Header",
+    "beginner": "A name and value pair carrying extra information about a request or response.",
+    "technical": "Introduced in Lesson 81: HTTP fundamentals. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-081"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-394",
+    "term": "fetch",
+    "beginner": "The browser function that sends an HTTP request and returns a promise for the Response.",
+    "technical": "Introduced in Lesson 82: Fetch and JSON. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-082"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-395",
+    "term": "Response.json()",
+    "beginner": "Reads the body and parses it as JSON, returning a promise.",
+    "technical": "Introduced in Lesson 82: Fetch and JSON. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-082"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-396",
+    "term": "Response.text()",
+    "beginner": "Reads the body as a string, returning a promise.",
+    "technical": "Introduced in Lesson 82: Fetch and JSON. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-082"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-397",
+    "term": "res.ok",
+    "beginner": "True when the status is between 200 and 299.",
+    "technical": "Introduced in Lesson 82: Fetch and JSON. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-082"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-398",
+    "term": "Body consumed",
+    "beginner": "A response body can be read only once; a second read throws.",
+    "technical": "Introduced in Lesson 82: Fetch and JSON. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-082"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-399",
+    "term": "Query parameter",
+    "beginner": "A name=value pair in the part of a URL after ?, used to filter, sort or page.",
+    "technical": "Introduced in Lesson 83: Query parameters and request headers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-083"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-400",
+    "term": "URLSearchParams",
+    "beginner": "A built-in object that reads, builds and encodes query strings.",
+    "technical": "Introduced in Lesson 83: Query parameters and request headers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-083"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-401",
+    "term": "URL encoding",
+    "beginner": "Replacing special characters such as spaces and & with %XX codes so they are safe in a URL.",
+    "technical": "Introduced in Lesson 83: Query parameters and request headers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-083"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-402",
+    "term": "Authorization header",
+    "beginner": "A request header that carries credentials such as a bearer token.",
+    "technical": "Introduced in Lesson 83: Query parameters and request headers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-083"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-403",
+    "term": "Request body",
+    "beginner": "The data sent with a request, such as a JSON string.",
+    "technical": "Introduced in Lesson 84: POST requests and data submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-084"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-404",
+    "term": "201 Created",
+    "beginner": "The status for a successfully created resource, often with a Location header.",
+    "technical": "Introduced in Lesson 84: POST requests and data submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-084"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-405",
+    "term": "422 Unprocessable Content",
+    "beginner": "The status for well-formed data that fails validation.",
+    "technical": "Introduced in Lesson 84: POST requests and data submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-084"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-406",
+    "term": "Idempotent",
+    "beginner": "Safe to repeat: doing it twice has the same effect as once. POST is not idempotent.",
+    "technical": "Introduced in Lesson 84: POST requests and data submission. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-084"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-407",
+    "term": "AbortController",
+    "beginner": "An object whose signal can cancel fetch requests and other async work.",
+    "technical": "Introduced in Lesson 85: Network failures, cancellation and retries. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-085"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-408",
+    "term": "AbortError",
+    "beginner": "The error a cancelled fetch rejects with.",
+    "technical": "Introduced in Lesson 85: Network failures, cancellation and retries. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-085"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-409",
+    "term": "Timeout",
+    "beginner": "Giving up on an operation after a set time.",
+    "technical": "Introduced in Lesson 85: Network failures, cancellation and retries. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-085"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-410",
+    "term": "Retry with backoff",
+    "beginner": "Trying a failed operation again after increasing delays.",
+    "technical": "Introduced in Lesson 85: Network failures, cancellation and retries. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-085"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-411",
+    "term": "Race condition",
+    "beginner": "A bug where the result depends on which of several async operations finishes first.",
+    "technical": "Introduced in Lesson 85: Network failures, cancellation and retries. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-085"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-412",
+    "term": "Prototype",
+    "beginner": "The object another object inherits properties from when it does not have them itself.",
+    "technical": "Introduced in Lesson 86: Prototypes and inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-086"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-413",
+    "term": "Prototype chain",
+    "beginner": "The series of prototype links JavaScript follows when looking up a property.",
+    "technical": "Introduced in Lesson 86: Prototypes and inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-086"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-414",
+    "term": "Own property",
+    "beginner": "A property stored directly on an object rather than inherited.",
+    "technical": "Introduced in Lesson 86: Prototypes and inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-086"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-415",
+    "term": "Object.create",
+    "beginner": "Creates a new object with the given prototype.",
+    "technical": "Introduced in Lesson 86: Prototypes and inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-086"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-416",
+    "term": "Class",
+    "beginner": "A blueprint that defines the constructor and methods for a kind of object.",
+    "technical": "Introduced in Lesson 87: Classes and constructors. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-087"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-417",
+    "term": "Instance",
+    "beginner": "An object created from a class with new.",
+    "technical": "Introduced in Lesson 87: Classes and constructors. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-087"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-418",
+    "term": "Constructor",
+    "beginner": "The special method that runs when a new instance is created.",
+    "technical": "Introduced in Lesson 87: Classes and constructors. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-087"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-419",
+    "term": "extends / super",
+    "beginner": "extends makes a subclass; super calls the parent's constructor or methods.",
+    "technical": "Introduced in Lesson 87: Classes and constructors. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-087"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-420",
+    "term": "Static member",
+    "beginner": "A property or method on the class itself rather than on its instances.",
+    "technical": "Introduced in Lesson 87: Classes and constructors. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-087"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-421",
+    "term": "Encapsulation",
+    "beginner": "Hiding internal state and allowing changes only through the object's own methods.",
+    "technical": "Introduced in Lesson 88: Private fields and encapsulation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-088"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-422",
+    "term": "Private field",
+    "beginner": "A class field named with # that only code inside the class can access.",
+    "technical": "Introduced in Lesson 88: Private fields and encapsulation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-088"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-423",
+    "term": "Public API",
+    "beginner": "The methods and properties other code is meant to use.",
+    "technical": "Introduced in Lesson 88: Private fields and encapsulation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-088"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-424",
+    "term": "Invariant",
+    "beginner": "A rule that must always be true for an object, such as a balance never being negative.",
+    "technical": "Introduced in Lesson 88: Private fields and encapsulation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-088"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-425",
+    "term": "Defensive copy",
+    "beginner": "A copy returned instead of the internal data, so callers cannot change the original.",
+    "technical": "Introduced in Lesson 88: Private fields and encapsulation. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-088"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-426",
+    "term": "Inheritance",
+    "beginner": "Reusing behaviour by making one class extend another (an \"is a\" relationship).",
+    "technical": "Introduced in Lesson 89: Composition versus inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-089"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-427",
+    "term": "Delegation",
+    "beginner": "Forwarding work to a contained object instead of doing it yourself.",
+    "technical": "Introduced in Lesson 89: Composition versus inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-089"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-428",
+    "term": "Mixin",
+    "beginner": "A set of methods copied onto an object or class to add behaviour.",
+    "technical": "Introduced in Lesson 89: Composition versus inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-089"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-429",
+    "term": "Fragile base class",
+    "beginner": "The problem where changing a parent class unexpectedly breaks its many children.",
+    "technical": "Introduced in Lesson 89: Composition versus inheritance. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-089"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-430",
+    "term": "Iterator",
+    "beginner": "An object whose next() method returns { value, done } results one at a time.",
+    "technical": "Introduced in Lesson 90: Iterators, generators and iterable objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-090"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-431",
+    "term": "Generator function",
+    "beginner": "A function* that can pause at each yield and resume on the next call to next().",
+    "technical": "Introduced in Lesson 90: Iterators, generators and iterable objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-090"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-432",
+    "term": "yield",
+    "beginner": "Produces one value from a generator and pauses it.",
+    "technical": "Introduced in Lesson 90: Iterators, generators and iterable objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-090"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-433",
+    "term": "Lazy evaluation",
+    "beginner": "Computing values only when they are needed.",
+    "technical": "Introduced in Lesson 90: Iterators, generators and iterable objects. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-090"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-434",
+    "term": "ES module",
+    "beginner": "A JavaScript file with its own scope that shares values through import and export.",
+    "technical": "Introduced in Lesson 91: ES module imports and exports. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-091"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-435",
+    "term": "Named export",
+    "beginner": "A value exported under its own name and imported with braces.",
+    "technical": "Introduced in Lesson 91: ES module imports and exports. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-091"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-436",
+    "term": "Default export",
+    "beginner": "The single main value of a module, imported without braces under any name.",
+    "technical": "Introduced in Lesson 91: ES module imports and exports. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-091"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-437",
+    "term": "Live binding",
+    "beginner": "An import that always reflects the exporting module's current value.",
+    "technical": "Introduced in Lesson 91: ES module imports and exports. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-091"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-438",
+    "term": "Dynamic import",
+    "beginner": "import(path), which loads a module at runtime and returns a promise for its namespace.",
+    "technical": "Introduced in Lesson 91: ES module imports and exports. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-091"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-439",
+    "term": "Layer",
+    "beginner": "A group of modules with the same kind of responsibility, such as UI or data access.",
+    "technical": "Introduced in Lesson 92: Organizing multi-file applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-092"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-440",
+    "term": "Entry point",
+    "beginner": "The module that starts the application and connects the other parts.",
+    "technical": "Introduced in Lesson 92: Organizing multi-file applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-092"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-441",
+    "term": "Circular dependency",
+    "beginner": "Two or more modules that import each other, directly or indirectly.",
+    "technical": "Introduced in Lesson 92: Organizing multi-file applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-092"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-442",
+    "term": "Barrel file",
+    "beginner": "An index module that re-exports the public parts of a folder.",
+    "technical": "Introduced in Lesson 92: Organizing multi-file applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-092"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-443",
+    "term": "Dependency",
+    "beginner": "An external package your project needs to run or to be developed.",
+    "technical": "Introduced in Lesson 93: Dependency management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-093"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-444",
+    "term": "package.json",
+    "beginner": "The file that lists a project's metadata, scripts and dependencies.",
+    "technical": "Introduced in Lesson 93: Dependency management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-093"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-445",
+    "term": "Semantic versioning",
+    "beginner": "MAJOR.MINOR.PATCH numbering where each part signals the kind of change.",
+    "technical": "Introduced in Lesson 93: Dependency management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-093"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-446",
+    "term": "Version range",
+    "beginner": "A rule such as ^1.2.0 or ~1.2.0 describing which versions are acceptable.",
+    "technical": "Introduced in Lesson 93: Dependency management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-093"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-447",
+    "term": "Lockfile",
+    "beginner": "package-lock.json, which records the exact versions installed so installs are reproducible.",
+    "technical": "Introduced in Lesson 93: Dependency management. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-093"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-448",
+    "term": "Design pattern",
+    "beginner": "A reusable, named solution to a recurring design problem.",
+    "technical": "Introduced in Lesson 94: Design patterns and reusable services. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-094"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-449",
+    "term": "Factory",
+    "beginner": "A function or method that creates and returns configured objects.",
+    "technical": "Introduced in Lesson 94: Design patterns and reusable services. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-094"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-450",
+    "term": "Observer",
+    "beginner": "A pattern where subscribers are notified when an event occurs.",
+    "technical": "Introduced in Lesson 94: Design patterns and reusable services. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-094"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-451",
+    "term": "Strategy",
+    "beginner": "A pattern where interchangeable algorithms are selected at runtime.",
+    "technical": "Introduced in Lesson 94: Design patterns and reusable services. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-094"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-452",
+    "term": "Refactoring",
+    "beginner": "Improving code structure without changing its external behaviour.",
+    "technical": "Introduced in Lesson 95: Refactoring and separation of concerns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-095"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-453",
+    "term": "Code smell",
+    "beginner": "A surface sign that code may need restructuring, such as duplication or long functions.",
+    "technical": "Introduced in Lesson 95: Refactoring and separation of concerns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-095"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-454",
+    "term": "Characterization test",
+    "beginner": "A test that records what existing code currently does, to protect it during changes.",
+    "technical": "Introduced in Lesson 95: Refactoring and separation of concerns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-095"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-455",
+    "term": "Extract function",
+    "beginner": "Moving a block of code into a named function and calling it.",
+    "technical": "Introduced in Lesson 95: Refactoring and separation of concerns. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-095"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-456",
+    "term": "Canvas",
+    "beginner": "An HTML element that provides a bitmap surface for drawing with JavaScript.",
+    "technical": "Introduced in Lesson 96: Canvas and graphical applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-096"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-457",
+    "term": "Rendering context",
+    "beginner": "The object returned by getContext that holds the drawing methods and current styles.",
+    "technical": "Introduced in Lesson 96: Canvas and graphical applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-096"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-458",
+    "term": "requestAnimationFrame",
+    "beginner": "A browser function that runs a callback before the next repaint, used for smooth animation.",
+    "technical": "Introduced in Lesson 96: Canvas and graphical applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-096"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-459",
+    "term": "ImageData",
+    "beginner": "An object holding the RGBA values of a rectangle of canvas pixels.",
+    "technical": "Introduced in Lesson 96: Canvas and graphical applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-096"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-460",
+    "term": "Main thread",
+    "beginner": "The thread that runs page scripts, handles events and renders the page.",
+    "technical": "Introduced in Lesson 97: Web Workers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-097"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-461",
+    "term": "postMessage",
+    "beginner": "Sends data to a worker or from a worker back to the page.",
+    "technical": "Introduced in Lesson 97: Web Workers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-097"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-462",
+    "term": "Structured clone",
+    "beginner": "The algorithm that copies message data between threads.",
+    "technical": "Introduced in Lesson 97: Web Workers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-097"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-463",
+    "term": "Transferable",
+    "beginner": "An object, such as an ArrayBuffer, whose ownership can move to another thread without copying.",
+    "technical": "Introduced in Lesson 97: Web Workers. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-097"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-464",
+    "term": "Blob",
+    "beginner": "An immutable chunk of raw data with a MIME type.",
+    "technical": "Introduced in Lesson 98: File and Blob APIs. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-098"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-465",
+    "term": "File",
+    "beginner": "A Blob with a file name and last-modified date, usually chosen by the user.",
+    "technical": "Introduced in Lesson 98: File and Blob APIs. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-098"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-466",
+    "term": "MIME type",
+    "beginner": "A label such as text/csv or image/png describing the format of data.",
+    "technical": "Introduced in Lesson 98: File and Blob APIs. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-098"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-467",
+    "term": "Object URL",
+    "beginner": "A temporary blob: URL created with URL.createObjectURL that points at a Blob in memory.",
+    "technical": "Introduced in Lesson 98: File and Blob APIs. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-098"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-468",
+    "term": "Blob.slice",
+    "beginner": "Creates a new Blob for a byte range of an existing one without copying it.",
+    "technical": "Introduced in Lesson 98: File and Blob APIs. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-098"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-469",
+    "term": "Service worker",
+    "beginner": "A background script that can intercept network requests for its site and work offline.",
+    "technical": "Introduced in Lesson 99: Service workers and offline applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-099"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-470",
+    "term": "Cache Storage",
+    "beginner": "A browser store of request and response pairs, used by service workers and pages.",
+    "technical": "Introduced in Lesson 99: Service workers and offline applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-099"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-471",
+    "term": "App shell",
+    "beginner": "The minimal HTML, CSS and JavaScript needed to show the interface, cached for offline use.",
+    "technical": "Introduced in Lesson 99: Service workers and offline applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-099"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-472",
+    "term": "Cache first",
+    "beginner": "A strategy that answers from the cache and only uses the network on a miss.",
+    "technical": "Introduced in Lesson 99: Service workers and offline applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-099"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-473",
+    "term": "Network first",
+    "beginner": "A strategy that tries the network and falls back to the cache when it fails.",
+    "technical": "Introduced in Lesson 99: Service workers and offline applications. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-099"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-474",
+    "term": "Feature detection",
+    "beginner": "Checking whether a capability exists before using it.",
+    "technical": "Introduced in Lesson 100: Advanced browser application development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-100"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-475",
+    "term": "Progressive enhancement",
+    "beginner": "Building a working core experience first and adding richer features where supported.",
+    "technical": "Introduced in Lesson 100: Advanced browser application development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-100"
+    ],
+    "example": null
+  },
+  {
+    "id": "term-476",
+    "term": "Cleanup",
+    "beginner": "Releasing listeners, timers, workers and requests when they are no longer needed.",
+    "technical": "Introduced in Lesson 100: Advanced browser application development. See its professional explanation for engine-level detail.",
+    "lessons": [
+      "lesson-100"
+    ],
+    "example": null
+  }
+]

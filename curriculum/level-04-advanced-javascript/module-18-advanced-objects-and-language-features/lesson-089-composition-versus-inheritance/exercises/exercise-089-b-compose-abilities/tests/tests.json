@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-089-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the actions",
+      "kind": "output",
+      "expect": [
+        "Knight hits orc for 7",
+        "30 Cleric hits bat for 3",
+        "undefined"
+      ]
+    },
+    {
+      "name": "No abilities",
+      "kind": "value",
+      "expr": "Object.keys(createCharacter(\"Rock\", { hp: 1 }))",
+      "expect": [
+        "name",
+        "hp"
+      ]
+    }
+  ]
+}

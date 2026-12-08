@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-088-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the clamped target",
+      "kind": "output",
+      "expect": [
+        "30",
+        "Target must be 10 to 30",
+        "30"
+      ]
+    },
+    {
+      "name": "down stops at 10",
+      "kind": "value",
+      "expr": "(() => { const x = new Thermostat(); x.target = 10; x.down(); return x.target; })()",
+      "expect": 10
+    },
+    {
+      "name": "Rejects 20.5",
+      "kind": "value",
+      "expr": "(() => { try { new Thermostat().target = 20.5; return \"accepted\"; } catch (e) { return e.name; } })()",
+      "expect": "RangeError"
+    }
+  ]
+}

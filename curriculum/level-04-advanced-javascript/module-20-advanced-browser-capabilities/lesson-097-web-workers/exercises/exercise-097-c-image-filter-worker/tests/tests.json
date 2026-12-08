@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-097-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the gray values",
+      "kind": "output",
+      "expect": [
+        "77,77,77",
+        "28,28,28"
+      ]
+    },
+    {
+      "name": "Uses a worker",
+      "kind": "check",
+      "code": "return /new Worker\\(/.test(__jspa.source) && /postMessage\\([^)]*\\[/.test(__jspa.source)",
+      "expectText": "a worker and a transfer list are used"
+    }
+  ]
+}

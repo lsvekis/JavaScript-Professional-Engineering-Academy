@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-082-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 2 outdoor products",
+      "kind": "output",
+      "expect": [
+        "2 outdoor products"
+      ]
+    }
+  ]
+}

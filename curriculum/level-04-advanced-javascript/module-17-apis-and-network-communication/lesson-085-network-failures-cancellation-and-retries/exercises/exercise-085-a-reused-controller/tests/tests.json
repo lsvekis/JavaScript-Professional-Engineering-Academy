@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-085-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both searches succeed",
+      "kind": "output",
+      "expect": [
+        "lamp: 1 results",
+        "mug: 1 results"
+      ]
+    }
+  ]
+}

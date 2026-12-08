@@ -1,0 +1,15 @@
+{
+  "exercise": "exercise-098-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Cleans and links the file",
+      "kind": "output",
+      "expect": [
+        "3 lines kept, 3 removed",
+        "clean-list.csv false true",
+        "\"a,1\\nb,2\\nc,3\\n\""
+      ]
+    }
+  ]
+}

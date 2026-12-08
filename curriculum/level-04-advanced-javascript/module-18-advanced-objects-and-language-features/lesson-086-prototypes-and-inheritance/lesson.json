@@ -1,0 +1,346 @@
+{
+  "number": 86,
+  "openingQuestion": "An array you just made already has map, filter and push. You never wrote them, so where do they come from?",
+  "objective": "Explain prototypes and the prototype chain, create objects with Object.create, and tell own properties from inherited ones.",
+  "prerequisites": [
+    "lesson-040",
+    "lesson-045"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "prototypes",
+    "objects"
+  ],
+  "starter": {
+    "code": "const animal = { describe() { return this.name + \" says \" + this.sound; } };\nconst cat = Object.create(animal);\ncat.name = \"Mochi\";\ncat.sound = \"meow\";\nconsole.log(cat.describe());\nconsole.log(Object.getPrototypeOf(cat) === animal);\n",
+    "note": "cat has no describe method of its own. JavaScript finds it on the prototype."
+  },
+  "beginner": [
+    "Every object has a hidden link to another object called its **prototype**. When you read a property the object does not have, JavaScript looks on the prototype, then on the prototype's prototype, and so on.",
+    "That series of links is the **prototype chain**. It ends at `Object.prototype`, whose own prototype is `null`.",
+    "`Object.create(proto)` makes a new, empty object whose prototype is `proto`. It is the most direct way to see inheritance at work.",
+    "Arrays get `map` and `push` from `Array.prototype`; plain objects get `toString` and `hasOwnProperty` from `Object.prototype`."
+  ],
+  "professional": [
+    "Reading walks the chain, but **writing** always creates or changes an **own** property on the object itself. Assigning `cat.sound = \"purr\"` never changes the prototype.",
+    "`Object.hasOwn(obj, key)` (or `obj.hasOwnProperty(key)`) tells own properties from inherited ones. `in` and `for...in` include inherited enumerable properties; `Object.keys` does not.",
+    "Methods on a prototype are shared by every object that links to it, which saves memory. Data that should differ per object belongs on the object itself, never on the shared prototype.",
+    "Avoid changing built-in prototypes (`Array.prototype.myThing = ...`). It affects every array in the page and can clash with future versions of the language."
+  ],
+  "definitions": [
+    {
+      "term": "Prototype",
+      "definition": "The object another object inherits properties from when it does not have them itself."
+    },
+    {
+      "term": "Prototype chain",
+      "definition": "The series of prototype links JavaScript follows when looking up a property."
+    },
+    {
+      "term": "Own property",
+      "definition": "A property stored directly on an object rather than inherited."
+    },
+    {
+      "term": "Object.create",
+      "definition": "Creates a new object with the given prototype."
+    },
+    {
+      "term": "Shadowing",
+      "definition": "An own property hiding a property with the same name further up the chain."
+    }
+  ],
+  "visual": {
+    "object": "object-070",
+    "title": "Prototype chain visualizer",
+    "caption": "Build objects with Object.create and watch each property lookup walk the chain."
+  },
+  "prediction": {
+    "code": "const proto = { n: 1 };\nconst obj = Object.create(proto);\nobj.n++;\nconsole.log(obj.n, proto.n);\n",
+    "question": "What is printed?",
+    "options": [
+      "2 2",
+      "2 1",
+      "1 1",
+      "NaN 1"
+    ],
+    "answer": 1,
+    "explanation": "obj.n++ reads 1 from the prototype, then writes 2 as an own property on obj. The prototype keeps 1."
+  },
+  "debugging": "debug-086",
+  "scenario": {
+    "title": "Defaults for a settings screen",
+    "text": "A team stores default settings once and lets each user override only what they change. Linking user settings to the defaults with a prototype means a lookup finds the user's value first and falls back to the default, and resetting a value is just deleting the own property.",
+    "code": "const defaults = { theme: \"light\" };\nconst mine = Object.create(defaults);\nmine.theme = \"dark\";\ndelete mine.theme;\nconsole.log(mine.theme);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-086-1",
+      "typeLabel": "Concept",
+      "question": "Where does JavaScript look when an object lacks a property?",
+      "options": [
+        "Nowhere: it throws",
+        "In the global scope",
+        "On the object's prototype, then up the chain",
+        "In the most recently created object"
+      ],
+      "answer": 2,
+      "explanations": [
+        "It returns undefined at the end.",
+        "That is variables, not properties.",
+        "Correct.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-086-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "map is inherited.",
+        "Correct: map lives on Array.prototype.",
+        "hasOwn returns a boolean.",
+        "It is valid."
+      ],
+      "code": "console.log(Object.hasOwn([], \"map\"));"
+    },
+    {
+      "id": "q-086-3",
+      "typeLabel": "Concept",
+      "question": "What does assigning to an inherited property do?",
+      "options": [
+        "Changes the prototype",
+        "Creates an own property that shadows it",
+        "Throws",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Writes never go up the chain.",
+        "Correct.",
+        "Only for read-only properties in strict mode.",
+        "It does create a property."
+      ]
+    },
+    {
+      "id": "q-086-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do all users share one list?",
+      "options": [
+        "Object.create is wrong",
+        "The array lives on the shared prototype",
+        "push is broken",
+        "this is undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It works.",
+        "Correct: per-object data belongs on each object.",
+        "It works.",
+        "It is the user."
+      ],
+      "code": "const proto = { list: [] };\nconst u1 = Object.create(proto), u2 = Object.create(proto);"
+    },
+    {
+      "id": "q-086-5",
+      "typeLabel": "Concept",
+      "question": "Where does the prototype chain end?",
+      "options": [
+        "At Array.prototype",
+        "At the global object",
+        "At Object.prototype, whose prototype is null",
+        "It never ends"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Only arrays pass through it.",
+        "No.",
+        "Correct.",
+        "It always ends."
+      ]
+    },
+    {
+      "id": "q-086-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which copies only an object's own properties?",
+      "options": [
+        "for...in",
+        "Object.keys or spread",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "for...in includes inherited enumerable keys.",
+        "Correct.",
+        "for...in does not.",
+        "Object.keys does."
+      ]
+    }
+  ],
+  "summary": [
+    "Objects inherit through a chain of prototypes.",
+    "Lookups walk the chain; writes create own properties.",
+    "Object.hasOwn tells own from inherited.",
+    "Shared prototypes should hold methods, not per-object data."
+  ],
+  "relatedProject": "project-39",
+  "next": "lesson-087",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "prototypes and the prototype chain",
+      "prompt": "Context: I am learning prototypes and the prototype chain in JavaScript.\nTask: Explain the prototype chain using a family recipe book as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "prototypes and the prototype chain drill",
+      "prompt": "Context: I have practised prototypes and the prototype chain.\nTask: Give me five prototype lookups to predict.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "prototypes and the prototype chain bug",
+      "prompt": "Context: All my objects share one array and I don't know why.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "prototypes and the prototype chain practice",
+      "prompt": "Context: I finished the prototypes and the prototype chain exercises.\nTask: Create three exercises on Object.create and own properties.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "prototypes and the prototype chain review",
+      "prompt": "Context: Here is my code that uses prototypes and the prototype chain.\nTask: Review my code for data that was put on a shared prototype.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-086",
+  "title": "Prototypes and inheritance",
+  "slug": "lesson-086-prototypes-and-inheritance",
+  "module": "M18",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Walking the chain",
+      "explanation": "The lookup stops at the first object that has the property.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "middle",
+        "Hello from base",
+        "true",
+        "true",
+        "null"
+      ],
+      "mistakes": [
+        "Expecting the deepest object to win: the closest one wins."
+      ],
+      "challenge": "Give leaf its own kind and predict the first line.",
+      "concepts": [
+        "prototype chain",
+        "Object.getPrototypeOf"
+      ],
+      "difficulty": "beginner",
+      "feature": "prototypes",
+      "appType": "object model",
+      "id": "ex-086-01",
+      "files": {
+        "js": "examples/ex-086-01-lookup.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Own or inherited?",
+      "explanation": "Object.hasOwn checks only the object itself; in also looks up the chain.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "light large",
+        "hasOwn theme: false",
+        "hasOwn size: true",
+        "theme in settings: true",
+        "keys: [\"size\"]",
+        "for...in: [\"size\", \"theme\"]"
+      ],
+      "mistakes": [
+        "Using for...in to copy an object and accidentally copying inherited properties."
+      ],
+      "challenge": "Change defaults.theme and log settings.theme.",
+      "concepts": [
+        "Object.hasOwn",
+        "in",
+        "Object.keys"
+      ],
+      "difficulty": "intermediate",
+      "feature": "prototypes",
+      "appType": "settings panel",
+      "id": "ex-086-02",
+      "files": {
+        "js": "examples/ex-086-02-own-vs-inherited.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Writing creates an own property",
+      "explanation": "Assignment never reaches up the chain: it shadows instead.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "5 0 0",
+        "[\"shared!\"] [\"shared!\"]"
+      ],
+      "mistakes": [
+        "Putting arrays or objects on a shared prototype: mutating them affects every object."
+      ],
+      "challenge": "Give each object its own tags array instead.",
+      "concepts": [
+        "shadowing",
+        "shared state"
+      ],
+      "difficulty": "advanced",
+      "feature": "prototypes",
+      "appType": "object model",
+      "id": "ex-086-03",
+      "files": {
+        "js": "examples/ex-086-03-write-shadows.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Built-in prototypes",
+      "explanation": "Arrays, strings and functions inherit their methods the same way.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "false function",
+        "true",
+        "true",
+        "true"
+      ],
+      "mistakes": [
+        "Thinking each array carries its own copy of every method."
+      ],
+      "challenge": "Check where function.call comes from.",
+      "concepts": [
+        "Array.prototype",
+        "built-ins"
+      ],
+      "difficulty": "beginner",
+      "feature": "prototypes",
+      "appType": "language internals",
+      "id": "ex-086-04",
+      "files": {
+        "js": "examples/ex-086-04-built-ins.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-086-a",
+    "exercise-086-b",
+    "exercise-086-c"
+  ]
+}

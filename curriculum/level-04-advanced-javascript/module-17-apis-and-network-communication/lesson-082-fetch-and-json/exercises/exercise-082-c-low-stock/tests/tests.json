@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-082-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "Low stock (under 10):",
+        "- Water bottle: 0 (sold out)",
+        "- Plant pot: 3",
+        "- Camping mug: 7"
+      ]
+    },
+    {
+      "name": "lowStock rule",
+      "kind": "value",
+      "expr": "lowStock([{ stock: 9 }, { stock: 10 }, { stock: 2 }]).map((p) => p.stock)",
+      "expect": [
+        2,
+        9
+      ]
+    }
+  ]
+}

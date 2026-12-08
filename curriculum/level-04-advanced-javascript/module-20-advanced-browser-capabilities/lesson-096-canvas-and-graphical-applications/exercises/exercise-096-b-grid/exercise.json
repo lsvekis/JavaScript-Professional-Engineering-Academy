@@ -1,0 +1,22 @@
+{
+  "type": "B",
+  "title": "Draw a grid",
+  "objective": "Use loops and coordinates to draw lines.",
+  "env": "dom",
+  "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+  "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+  "instructions": [
+    "Write `drawGrid(ctx, size)` using `ctx.canvas.width` and `ctx.canvas.height`.",
+    "Draw each line on a half pixel (`x + 0.5`) so it is crisp, and count the lines.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "size 40 on 200x120",
+  "expectedOutput": "{vertical: 4, horizontal: 2}",
+  "hints": [
+    "for (let x = size; x < width; x += size) { ... }",
+    "ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, height); ctx.stroke();",
+    "Count lines in two variables and return them."
+  ],
+  "id": "exercise-096-b",
+  "dir": "exercises/exercise-096-b-grid"
+}

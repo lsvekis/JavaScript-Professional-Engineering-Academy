@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-098-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the objects",
+      "kind": "output",
+      "expect": [
+        "[{name: \"Desk lamp\", price: 24.99, stock: 12}, {name: \"Notebook\", price: 4.5, stock: 40}]"
+      ]
+    },
+    {
+      "name": "Windows line endings",
+      "kind": "value",
+      "expr": "parseCsvFile(new File([\"a,b\\r\\n1,x\\r\\n\"], \"w.csv\")).then((r) => r[0])",
+      "expect": {
+        "a": 1,
+        "b": "x"
+      }
+    }
+  ]
+}

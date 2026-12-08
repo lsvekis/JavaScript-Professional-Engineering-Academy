@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-083-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both results",
+      "kind": "output",
+      "expect": [
+        "Ada Park (Pro)",
+        "Not signed in (401)"
+      ]
+    },
+    {
+      "name": "No token in the URL",
+      "kind": "check",
+      "code": "return !/profile\\?/.test(__jspa.source)",
+      "expectText": "the token is sent as a header"
+    }
+  ]
+}

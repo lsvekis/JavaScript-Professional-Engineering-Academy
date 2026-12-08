@@ -1,0 +1,353 @@
+{
+  "number": 99,
+  "openingQuestion": "On a train with no signal, some web apps still open and show your notes, while others show a dinosaur. What makes the difference?",
+  "objective": "Explain service workers and offline-first design: the service worker lifecycle, the Cache Storage API, caching strategies, online and offline events, and update handling.",
+  "prerequisites": [
+    "lesson-085",
+    "lesson-097",
+    "lesson-073"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "offline",
+    "service-workers"
+  ],
+  "starter": {
+    "code": "console.log(\"online:\", navigator.onLine);\nconsole.log(\"service workers here:\", \"serviceWorker\" in navigator);\nlet cachesHere;\ntry { cachesHere = typeof caches !== \"undefined\"; } catch (e) { cachesHere = \"blocked (\" + e.name + \")\"; }\nconsole.log(\"caches here:\", cachesHere);\n// In your own site, registration looks like this:\nconst registration = `if (\"serviceWorker\" in navigator) {\n  navigator.serviceWorker.register(\"/sw.js\");\n}`;\nconsole.log(registration.split(\"\\n\")[1].trim());\n",
+    "html": "<p>Status: <strong id=\"status\">online</strong></p>\n<ul id=\"log\"></ul>\n",
+    "note": "The code runner is a sandboxed page without service workers or Cache Storage, so this lesson's examples use a small cache stand-in with the same methods. The downloadable example includes a real sw.js to try on your own site.",
+    "env": "dom"
+  },
+  "beginner": [
+    "A **service worker** is a script the browser runs in the background for your site. It sits between your pages and the network and can answer requests itself.",
+    "With the **Cache Storage API** (`caches.open`, `cache.put`, `cache.match`) a service worker saves responses, so pages and data can load with no connection.",
+    "Service workers need **HTTPS** (or localhost) and are registered from a page with `navigator.serviceWorker.register(\"/sw.js\")`.",
+    "`navigator.onLine` and the `online` and `offline` events tell a page when the connection changes, so it can show a message or queue changes."
+  ],
+  "professional": [
+    "Lifecycle: **install** (pre-cache the app shell), **activate** (delete old caches), then **fetch** events for every request in scope. A new version waits until old tabs close unless you call `skipWaiting()`.",
+    "Strategies: **cache first** for versioned static files, **network first** for data that should be fresh, and **stale-while-revalidate** to answer instantly from cache and refresh in the background.",
+    "Version cache names (`app-v3`) and delete old ones on activate, or users keep stale files forever. Never cache personal API responses in a shared cache without thinking about sign-out.",
+    "Offline-first apps also queue user changes (in IndexedDB, Lesson 74) and send them when the `online` event fires. `navigator.onLine === true` only means a network exists, not that the server is reachable."
+  ],
+  "definitions": [
+    {
+      "term": "Service worker",
+      "definition": "A background script that can intercept network requests for its site and work offline."
+    },
+    {
+      "term": "Cache Storage",
+      "definition": "A browser store of request and response pairs, used by service workers and pages."
+    },
+    {
+      "term": "App shell",
+      "definition": "The minimal HTML, CSS and JavaScript needed to show the interface, cached for offline use."
+    },
+    {
+      "term": "Cache first",
+      "definition": "A strategy that answers from the cache and only uses the network on a miss."
+    },
+    {
+      "term": "Network first",
+      "definition": "A strategy that tries the network and falls back to the cache when it fails."
+    }
+  ],
+  "visual": {
+    "object": "object-080",
+    "title": "Offline cache explorer",
+    "caption": "Switch the network on and off and watch each caching strategy answer requests."
+  },
+  "prediction": {
+    "code": "// sw.js uses cache first for /app.js.\n// You deploy a new app.js but keep the cache name \"app-v1\".\n",
+    "question": "What do returning visitors get?",
+    "options": [
+      "The new app.js",
+      "The old cached app.js",
+      "An error",
+      "A blank page"
+    ],
+    "answer": 1,
+    "explanation": "Cache first answers from the cache, and nothing deleted the old entry. Change the cache name and clean up old caches on activate."
+  },
+  "debugging": "debug-099",
+  "scenario": {
+    "title": "Field inspections without signal",
+    "text": "Inspectors fill in checklists in basements with no mobile signal. The app's service worker caches the interface, each checklist is saved to IndexedDB and queued, and the queue is sent when the online event fires, so no inspection is lost.",
+    "code": "// On a page this listener goes on window; an EventTarget stands in here.\nconst connection = new EventTarget();\nconst queue = [\"checklist-17\"];\nconnection.addEventListener(\"online\", () => console.log(\"sending\", queue.length));\nconnection.dispatchEvent(new Event(\"online\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-099-1",
+      "typeLabel": "Concept",
+      "question": "What can a service worker do?",
+      "options": [
+        "Change the DOM directly",
+        "Intercept network requests and answer from a cache",
+        "Run on any http:// site",
+        "Replace JavaScript"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It has no DOM.",
+        "Correct.",
+        "It needs HTTPS or localhost.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-099-2",
+      "typeLabel": "Concept",
+      "question": "Which event is used to pre-cache the app shell?",
+      "options": [
+        "fetch",
+        "install",
+        "activate",
+        "message"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Fetch serves requests.",
+        "Correct.",
+        "Activate cleans up.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-099-3",
+      "typeLabel": "Concept",
+      "question": "Which strategy suits frequently changing data?",
+      "options": [
+        "Cache only",
+        "Cache first",
+        "Network first",
+        "Never cache"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Never fresh.",
+        "Stale data.",
+        "Correct.",
+        "Then no offline support."
+      ]
+    },
+    {
+      "id": "q-099-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do users keep getting the old version?",
+      "options": [
+        "fetch is slow",
+        "The cache name never changes and old caches are not deleted",
+        "HTTPS is missing",
+        "The page is too big"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the cause.",
+        "Correct.",
+        "Then it would not install.",
+        "No."
+      ],
+      "code": "const CACHE = \"app\"; // never versioned"
+    },
+    {
+      "id": "q-099-5",
+      "typeLabel": "Predict the output",
+      "question": "Calling res.json() and then cache.put(url, res). What happens?",
+      "options": [
+        "Works",
+        "A TypeError: the body was already used",
+        "The cache stores an empty response",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Bodies can be read once.",
+        "Correct: clone first.",
+        "It throws.",
+        "It throws."
+      ]
+    },
+    {
+      "id": "q-099-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Instant load and fresh data on the next visit?",
+      "options": [
+        "Network first",
+        "Stale-while-revalidate",
+        "Cache only",
+        "No service worker"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Waits for the network.",
+        "Correct.",
+        "Never refreshes.",
+        "No offline support."
+      ]
+    }
+  ],
+  "summary": [
+    "Service workers intercept requests and enable offline apps.",
+    "Install caches the shell; activate removes old caches.",
+    "Choose cache first, network first or stale-while-revalidate per resource.",
+    "Queue offline changes and sync on the online event."
+  ],
+  "relatedProject": "project-38",
+  "next": "lesson-100",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "service workers and offline apps",
+      "prompt": "Context: I am learning service workers and offline apps in JavaScript.\nTask: Explain service workers and caching strategies using a personal assistant who keeps copies of documents as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "service workers and offline apps drill",
+      "prompt": "Context: I have practised service workers and offline apps.\nTask: Give me five resources and ask which caching strategy each needs.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "service workers and offline apps bug",
+      "prompt": "Context: My site keeps showing an old version after I deploy.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "service workers and offline apps practice",
+      "prompt": "Context: I finished the service workers and offline apps exercises.\nTask: Create three exercises on caching strategies and offline queues.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "service workers and offline apps review",
+      "prompt": "Context: Here is my code that uses service workers and offline apps.\nTask: Review my service worker for missing cache versioning and unsafe caching.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-099",
+  "title": "Service workers and offline applications",
+  "slug": "lesson-099-service-workers-and-offline-applications",
+  "module": "M20",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A service worker file",
+      "explanation": "The three events every offline-capable service worker handles.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "handles: install, activate, fetch",
+        "cache name: notes-v2"
+      ],
+      "mistakes": [
+        "Forgetting event.waitUntil, so the browser finishes installing before the cache is filled."
+      ],
+      "challenge": "Add a message event that calls self.skipWaiting().",
+      "concepts": [
+        "service worker lifecycle",
+        "install",
+        "activate",
+        "fetch"
+      ],
+      "difficulty": "beginner",
+      "feature": "offline",
+      "appType": "offline notes",
+      "env": "dom",
+      "browserApi": "Service Worker",
+      "id": "ex-099-01",
+      "files": {
+        "js": "examples/ex-099-01-lifecycle.js",
+        "html": "examples/ex-099-01-lifecycle.html"
+      }
+    },
+    {
+      "title": "Cache first",
+      "explanation": "Answer from the cache when possible; fetch and store on a miss.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "network Desk lamp",
+        "cache Desk lamp (while offline)",
+        "miss while offline: Failed to fetch"
+      ],
+      "mistakes": [
+        "Using cache first for data that changes, so users never see updates."
+      ],
+      "challenge": "Cache only responses with res.ok.",
+      "concepts": [
+        "cache first",
+        "Cache Storage"
+      ],
+      "difficulty": "intermediate",
+      "feature": "offline",
+      "appType": "offline notes",
+      "env": "dom",
+      "browserApi": "Cache Storage",
+      "id": "ex-099-02",
+      "files": {
+        "js": "examples/ex-099-02-cache-first.js",
+        "html": "examples/ex-099-02-cache-first.html"
+      }
+    },
+    {
+      "title": "Network first with a cache fallback",
+      "explanation": "Fresh data when online; the last good copy when offline.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "online: network, Oslo -3°C",
+        "offline: cache, Oslo -3°C",
+        "cached: [\"https://api.example.com/weather?city=Oslo\"]"
+      ],
+      "mistakes": [
+        "Reading the body before caching it: a body can only be read once, so clone first."
+      ],
+      "challenge": "Show the age of cached data.",
+      "concepts": [
+        "network first",
+        "fallback"
+      ],
+      "difficulty": "intermediate",
+      "feature": "offline",
+      "appType": "weather dashboard",
+      "env": "dom",
+      "browserApi": "Cache Storage",
+      "id": "ex-099-03",
+      "files": {
+        "js": "examples/ex-099-03-network-first.js",
+        "html": "examples/ex-099-03-network-first.html"
+      }
+    },
+    {
+      "title": "Online and offline events with a queue",
+      "explanation": "Queue changes while offline and send them when the connection returns.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "queued: Buy stamps",
+        "queued: Call Ben",
+        "status: offline | queued: 2",
+        "saved #4: Buy stamps",
+        "saved #5: Call Ben",
+        "queue empty"
+      ],
+      "mistakes": [
+        "Losing changes made offline because they were only sent once."
+      ],
+      "challenge": "Store the queue in localStorage so it survives a reload.",
+      "concepts": [
+        "online/offline events",
+        "sync queue"
+      ],
+      "difficulty": "advanced",
+      "feature": "offline",
+      "appType": "offline notes",
+      "env": "dom",
+      "browserApi": "Network Information",
+      "id": "ex-099-04",
+      "files": {
+        "js": "examples/ex-099-04-online-events.js",
+        "html": "examples/ex-099-04-online-events.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-099-a",
+    "exercise-099-b",
+    "exercise-099-c"
+  ]
+}

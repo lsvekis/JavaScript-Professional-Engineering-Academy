@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Loading, then the result",
+  "objective": "Show a loading state while waiting for asynchronous data.",
+  "instructions": [
+    "Call `loadScore` with a callback.",
+    "Print `Loading score...` immediately and `Score: 87 (pass)` when the score arrives (`fail` below 50).",
+    "Write the pass/fail rule as a function `verdict(score)` and press **Run Tests**."
+  ],
+  "sampleInput": "87",
+  "expectedOutput": "Loading score...\nScore: 87 (pass)",
+  "hints": [
+    "console.log(\"Loading score...\") goes before or after the call; either way it prints first.",
+    "loadScore((score) => console.log(\"Score: \" + score + \" (\" + verdict(score) + \")\"));",
+    "const verdict = (s) => (s >= 50 ? \"pass\" : \"fail\");"
+  ],
+  "id": "exercise-076-c",
+  "dir": "exercises/exercise-076-c-loading-message"
+}

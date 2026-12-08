@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The weather search drops the units",
+  "objective": "Encode parameters with URLSearchParams.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "city=Oslo#north units=f",
+      "city=Oslo units=undefined",
+      "city=Oslo#north units=undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "# starts the URL fragment, so everything after it, including &units=f, never reaches the server."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Build the URL with `URL` and `searchParams` so both parameters arrive intact.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "Oslo#north",
+  "expectedOutput": "city=Oslo#north units=f",
+  "hints": [
+    "const url = new URL(\"https://api.example.com/echo\");",
+    "url.searchParams.set(\"city\", city);",
+    "url.searchParams.set(\"units\", \"f\"); then fetch(url)."
+  ],
+  "id": "exercise-083-a",
+  "dir": "exercises/exercise-083-a-unencoded-city"
+}

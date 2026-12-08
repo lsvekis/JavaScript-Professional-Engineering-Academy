@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Clean a file and offer a download",
+  "objective": "Read, transform and export a file.",
+  "env": "dom",
+  "html": "<label>Choose a file <input type=\"file\" id=\"file\" accept=\".csv,text/csv\"></label>\n<p id=\"out\"></p>\n<a id=\"download\" hidden>Download cleaned file</a>\n",
+  "instructions": [
+    "Create `let done; const finished = new Promise((r) => (done = r));` and call `done()` at the end of the handler.",
+    "Count removed lines as duplicates plus empty lines.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "list.csv with duplicates",
+  "expectedOutput": "3 lines kept, 3 removed\nclean-list.csv false true\n\"a,1\\nb,2\\nc,3\\n\"",
+  "hints": [
+    "const lines = text.split(\"\\n\").map((l) => l.trim());",
+    "Use a Set to keep only the first copy of each non-empty line.",
+    "removed = lines.length - kept.length (count the final empty line from the trailing newline too, then check your numbers against the expected output)."
+  ],
+  "id": "exercise-098-c",
+  "dir": "exercises/exercise-098-c-clean-and-download"
+}

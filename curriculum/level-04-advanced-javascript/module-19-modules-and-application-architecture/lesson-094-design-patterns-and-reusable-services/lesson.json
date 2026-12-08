@@ -1,0 +1,340 @@
+{
+  "number": 94,
+  "openingQuestion": "Three pages each fetch products, cache them and show errors in their own slightly different way. How do you write that once and reuse it everywhere?",
+  "objective": "Apply common design patterns (factory, observer, strategy, adapter, singleton module) and build reusable services with injected dependencies.",
+  "prerequisites": [
+    "lesson-089",
+    "lesson-091",
+    "lesson-082"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "design-patterns",
+    "architecture"
+  ],
+  "starter": {
+    "code": "function createEmitter() {\n  const handlers = {};\n  return {\n    on(event, fn) { (handlers[event] ??= []).push(fn); },\n    emit(event, data) { (handlers[event] || []).forEach((fn) => fn(data)); }\n  };\n}\nconst bus = createEmitter();\nbus.on(\"saved\", (doc) => console.log(\"saved \" + doc.title));\nbus.emit(\"saved\", { title: \"Notes\" });\n",
+    "note": "The observer pattern: parts of an app react to events without knowing who sent them."
+  },
+  "beginner": [
+    "A **design pattern** is a named, proven solution to a common design problem. Knowing the names helps teams talk about code.",
+    "**Factory**: a function that creates and returns objects, hiding the details of how they are built.",
+    "**Observer** (events, pub/sub): objects subscribe to events and are notified when they happen, so senders and receivers stay independent.",
+    "**Strategy**: interchangeable functions for one job (for example, different sort orders or pricing rules) chosen at runtime."
+  ],
+  "professional": [
+    "**Adapter**: wrap an awkward API so the rest of your app sees the shape it expects. When the API changes, only the adapter changes.",
+    "**Singleton**: one shared instance. In JavaScript, a module that exports an instance already is one, since modules run once.",
+    "A **service** bundles one capability (products, auth, storage) behind a small API. Pass its dependencies in (`createProductService({ fetch, cache })`) so tests can supply fakes; this is **dependency injection**.",
+    "Patterns are tools, not goals. Use one when it removes duplication or coupling you actually have; an unnecessary pattern is just extra indirection."
+  ],
+  "definitions": [
+    {
+      "term": "Design pattern",
+      "definition": "A reusable, named solution to a recurring design problem."
+    },
+    {
+      "term": "Factory",
+      "definition": "A function or method that creates and returns configured objects."
+    },
+    {
+      "term": "Observer",
+      "definition": "A pattern where subscribers are notified when an event occurs."
+    },
+    {
+      "term": "Strategy",
+      "definition": "A pattern where interchangeable algorithms are selected at runtime."
+    },
+    {
+      "term": "Dependency injection",
+      "definition": "Passing an object's collaborators in from outside instead of creating them inside."
+    }
+  ],
+  "visual": {
+    "object": "object-072",
+    "title": "Composition laboratory",
+    "caption": "Wire services together and swap a real dependency for a test double."
+  },
+  "prediction": {
+    "code": "const rules = { a: (n) => n + 1, b: (n) => n * 2 };\nconst run = (name, n) => (rules[name] ?? ((x) => x))(n);\nconsole.log(run(\"b\", 5), run(\"c\", 5));\n",
+    "question": "What is printed?",
+    "options": [
+      "10 5",
+      "6 5",
+      "10 undefined",
+      "It throws"
+    ],
+    "answer": 0,
+    "explanation": "Strategy b doubles; the unknown strategy c falls back to the identity function."
+  },
+  "debugging": "debug-094",
+  "scenario": {
+    "title": "One product service, many pages",
+    "text": "A store had product-fetching code copied into the catalogue, the cart and the search page, each with its own bugs. A single product service with caching and error handling, created once in main.js and passed to each page, removed three copies and made every page faster.",
+    "code": "const service = { get: async (id) => ({ id, name: \"Notebook\" }) };\nconsole.log((await service.get(2)).name);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-094-1",
+      "typeLabel": "Concept",
+      "question": "Which pattern notifies subscribers when something happens?",
+      "options": [
+        "Factory",
+        "Observer",
+        "Adapter",
+        "Strategy"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Creates objects.",
+        "Correct.",
+        "Converts interfaces.",
+        "Swaps algorithms."
+      ]
+    },
+    {
+      "id": "q-094-2",
+      "typeLabel": "Concept",
+      "question": "What does an adapter do?",
+      "options": [
+        "Creates singletons",
+        "Converts one interface or data shape into the one your code expects",
+        "Caches results",
+        "Sorts data"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-094-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is this service hard to test?",
+      "options": [
+        "It uses async",
+        "It creates its own fetch and cache inside",
+        "It returns objects",
+        "It has two methods"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Async is fine.",
+        "Correct: inject them.",
+        "Fine.",
+        "Fine."
+      ],
+      "code": "function createService() { const cache = new Map(); return { get: (id) => fetch(\"/api/\" + id) }; }"
+    },
+    {
+      "id": "q-094-4",
+      "typeLabel": "Predict the output",
+      "question": "How many network calls happen?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The first get fetches.",
+        "Correct: the second comes from the cache.",
+        "Cached.",
+        "No."
+      ],
+      "code": "await products.get(2); await products.get(2);"
+    },
+    {
+      "id": "q-094-5",
+      "typeLabel": "Concept",
+      "question": "How is a singleton usually made in modern JavaScript?",
+      "options": [
+        "A class with a static instance only",
+        "A module that exports one instance",
+        "A global variable",
+        "It is impossible"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Possible but more ceremony.",
+        "Correct: modules run once.",
+        "Avoid globals.",
+        "It is possible."
+      ]
+    },
+    {
+      "id": "q-094-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A new discount rule is needed every month. Better?",
+      "options": [
+        "Add another else if each month",
+        "A strategy table keyed by rule name",
+        "Copy the checkout function",
+        "Hard-code in the UI"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Grows forever.",
+        "Correct.",
+        "Duplication.",
+        "Wrong layer."
+      ]
+    }
+  ],
+  "summary": [
+    "Patterns give names to proven solutions.",
+    "Factory, observer, strategy and adapter solve common problems.",
+    "Services wrap one capability behind a small API.",
+    "Inject dependencies so services can be reused and tested."
+  ],
+  "relatedProject": "project-40",
+  "next": "lesson-095",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "design patterns and services",
+      "prompt": "Context: I am learning design patterns and services in JavaScript.\nTask: Explain the observer, strategy and adapter patterns using a newsroom as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "design patterns and services drill",
+      "prompt": "Context: I have practised design patterns and services.\nTask: Give me five problems and ask which pattern fits each.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "design patterns and services bug",
+      "prompt": "Context: My event listeners keep firing after the view is closed.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "design patterns and services practice",
+      "prompt": "Context: I finished the design patterns and services exercises.\nTask: Create three exercises on factories, observers and injected services.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "design patterns and services review",
+      "prompt": "Context: Here is my code that uses design patterns and services.\nTask: Review my code for duplicated API logic that should be a service.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-094",
+  "title": "Design patterns and reusable services",
+  "slug": "lesson-094-design-patterns-and-reusable-services",
+  "module": "M19",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Strategy: swappable pricing rules",
+      "explanation": "The checkout does not change when a new rule is added.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "regular: $51.99",
+        "member: $49.39",
+        "sale: $41.99"
+      ],
+      "mistakes": [
+        "A growing if/else chain that must be edited for every new rule."
+      ],
+      "challenge": "Add a student strategy.",
+      "concepts": [
+        "strategy pattern",
+        "lookup tables"
+      ],
+      "difficulty": "beginner",
+      "feature": "patterns",
+      "appType": "checkout",
+      "id": "ex-094-01",
+      "files": {
+        "js": "examples/ex-094-01-strategy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Observer with unsubscribe",
+      "explanation": "Subscribers can leave; the emitter never needs to know who they are.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "badge shows 2",
+        "saved 2 items",
+        "saved 3 items"
+      ],
+      "mistakes": [
+        "Never removing listeners, so old views keep reacting (a memory leak)."
+      ],
+      "challenge": "Add a once(event, fn) method.",
+      "concepts": [
+        "observer",
+        "events",
+        "unsubscribe"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "shopping cart",
+      "id": "ex-094-02",
+      "files": {
+        "js": "examples/ex-094-02-observer.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Adapter: one shape for two sources",
+      "explanation": "Each adapter turns a different API response into the same shape.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lisbon: 19°C, Sunny",
+        "Oslo: -3°C, Snow"
+      ],
+      "mistakes": [
+        "Spreading knowledge of an API's field names all over the UI."
+      ],
+      "challenge": "Add an adapter for a third format.",
+      "concepts": [
+        "adapter pattern",
+        "normalization"
+      ],
+      "difficulty": "intermediate",
+      "feature": "patterns",
+      "appType": "weather dashboard",
+      "id": "ex-094-03",
+      "files": {
+        "js": "examples/ex-094-03-adapter.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A reusable service with injected dependencies",
+      "explanation": "The service gets fetch and a cache from outside, so a test can count calls.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Notebook Notebook network calls: 1",
+        "Product 99: HTTP 404"
+      ],
+      "mistakes": [
+        "Creating fetch and the cache inside the service, so tests cannot observe or replace them."
+      ],
+      "challenge": "Add an invalidate(id) method.",
+      "concepts": [
+        "services",
+        "dependency injection",
+        "caching"
+      ],
+      "difficulty": "advanced",
+      "feature": "patterns",
+      "appType": "product catalogue",
+      "id": "ex-094-04",
+      "files": {
+        "js": "examples/ex-094-04-service.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-094-a",
+    "exercise-094-b",
+    "exercise-094-c"
+  ]
+}

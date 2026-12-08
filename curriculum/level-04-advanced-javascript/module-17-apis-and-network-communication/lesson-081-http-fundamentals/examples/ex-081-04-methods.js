@@ -1,0 +1,11 @@
+const api = "https://api.example.com/todos";
+const json = { "Content-Type": "application/json" };
+let res = await fetch(api);
+console.log("GET", res.status, (await res.json()).length, "todos");
+res = await fetch(api, { method: "POST", headers: json, body: JSON.stringify({ title: "Learn HTTP" }) });
+const created = await res.json();
+console.log("POST", res.status, created.id, res.headers.get("Location"));
+res = await fetch(api + "/" + created.id, { method: "PATCH", headers: json, body: JSON.stringify({ done: true }) });
+console.log("PATCH", res.status, (await res.json()).done);
+res = await fetch(api + "/" + created.id, { method: "DELETE" });
+console.log("DELETE", res.status);

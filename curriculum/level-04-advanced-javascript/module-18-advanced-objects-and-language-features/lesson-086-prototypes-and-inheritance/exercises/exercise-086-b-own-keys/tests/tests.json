@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-086-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the split",
+      "kind": "output",
+      "expect": [
+        "{own: [\"size\", \"price\"], inherited: [\"color\"]}"
+      ]
+    },
+    {
+      "name": "Plain object",
+      "kind": "value",
+      "expr": "splitKeys({ a: 1 })",
+      "expect": {
+        "own": [
+          "a"
+        ],
+        "inherited": []
+      }
+    }
+  ]
+}

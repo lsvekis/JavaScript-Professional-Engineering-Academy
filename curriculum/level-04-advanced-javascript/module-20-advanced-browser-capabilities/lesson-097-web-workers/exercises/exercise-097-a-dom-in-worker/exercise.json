@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The worker cannot update the page",
+  "objective": "Keep DOM work on the main thread.",
+  "env": "dom",
+  "html": "<p id=\"out\">waiting</p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 35",
+      "waiting",
+      "undefined",
+      "Total: 0"
+    ],
+    "answer": 1,
+    "explanation": "document does not exist in a worker, so the worker throws and the page never gets a total."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the worker send the total back with `postMessage(total)` and let the page update the paragraph.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "[5, 10, 20]",
+  "expectedOutput": "Total: 35",
+  "hints": [
+    "Which thread owns the DOM?",
+    "Workers only compute and send messages.",
+    "Replace the document line in the worker with postMessage(total);"
+  ],
+  "id": "exercise-097-a",
+  "dir": "exercises/exercise-097-a-dom-in-worker"
+}

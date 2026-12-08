@@ -1,0 +1,337 @@
+{
+  "number": 89,
+  "openingQuestion": "A Duck class flies and swims. Then you need a RubberDuck that swims but cannot fly, and a Penguin that swims but is not a duck. Does inheritance still fit?",
+  "objective": "Compare inheritance and composition, build objects from small behaviours and collaborating parts, and choose the right tool for a design.",
+  "prerequisites": [
+    "lesson-087",
+    "lesson-088"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "composition",
+    "oop"
+  ],
+  "starter": {
+    "code": "const canSwim = (o) => ({ swim: () => o.name + \" swims\" });\nconst canFly = (o) => ({ fly: () => o.name + \" flies\" });\nfunction makeDuck(name) {\n  const self = { name };\n  return Object.assign(self, canSwim(self), canFly(self));\n}\nconst d = makeDuck(\"Daisy\");\nconsole.log(d.swim(), \"|\", d.fly());\n",
+    "note": "The duck is assembled from abilities instead of inheriting them from a parent class."
+  },
+  "beginner": [
+    "**Inheritance** says \"is a\": a Circle *is a* Shape. The child gets everything the parent has.",
+    "**Composition** says \"has a\" or \"can do\": a Car *has an* Engine; a Duck *can* swim. You build objects out of smaller parts.",
+    "Deep inheritance trees become hard to change: a new kind of object that fits two branches at once has nowhere to go.",
+    "With composition you pick only the behaviours you need and swap parts without changing the whole family."
+  ],
+  "professional": [
+    "\"Favour composition over inheritance\" is a guideline, not a ban. Inheritance is a good fit for shallow, stable \"is a\" relationships such as custom Error classes.",
+    "**Delegation**: an object holds a collaborator and forwards calls to it (`this.#logger.log(...)`). The collaborator can be replaced in tests with a fake.",
+    "Mixins copy behaviour onto an object or class (`Object.assign`). They are convenient but can clash on names; prefer small, explicit parts.",
+    "Passing dependencies into a constructor (`new OrderService(api, logger)`) instead of creating them inside makes each part testable on its own (Lesson 94)."
+  ],
+  "definitions": [
+    {
+      "term": "Inheritance",
+      "definition": "Reusing behaviour by making one class extend another (an \"is a\" relationship)."
+    },
+    {
+      "term": "Composition",
+      "definition": "Building objects from smaller parts they contain or use (a \"has a\" relationship)."
+    },
+    {
+      "term": "Delegation",
+      "definition": "Forwarding work to a contained object instead of doing it yourself."
+    },
+    {
+      "term": "Mixin",
+      "definition": "A set of methods copied onto an object or class to add behaviour."
+    },
+    {
+      "term": "Fragile base class",
+      "definition": "The problem where changing a parent class unexpectedly breaks its many children."
+    }
+  ],
+  "visual": {
+    "object": "object-072",
+    "title": "Composition laboratory",
+    "caption": "Assemble objects from behaviours and compare the result with an inheritance tree."
+  },
+  "prediction": {
+    "code": "const a = { hi() { return \"A\"; } };\nconst b = { hi() { return \"B\"; } };\nconst o = Object.assign({}, a, b);\nconsole.log(o.hi());\n",
+    "question": "What is printed?",
+    "options": [
+      "A",
+      "B",
+      "AB",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Object.assign copies left to right, so b's hi overwrites a's. Name clashes are a known risk of mixins."
+  },
+  "debugging": "debug-089",
+  "scenario": {
+    "title": "Payment providers",
+    "text": "A shop first wrote StripeCheckout and PaypalCheckout as subclasses of Checkout. Adding gift cards meant a third copy of the subclass logic. Switching to one Checkout that receives a payment provider object let the team add providers without touching the checkout, and test it with a fake provider.",
+    "code": "class Checkout { constructor(provider) { this.provider = provider; } pay(n) { return this.provider.charge(n); } }\nconsole.log(new Checkout({ charge: (n) => \"charged \" + n }).pay(10));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-089-1",
+      "typeLabel": "Concept",
+      "question": "Which relationship suits composition?",
+      "options": [
+        "A Circle is a Shape",
+        "A Car has an Engine",
+        "A TypeError is an Error",
+        "None"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is inheritance.",
+        "Correct.",
+        "Inheritance.",
+        "Composition fits has-a."
+      ]
+    },
+    {
+      "id": "q-089-2",
+      "typeLabel": "Concept",
+      "question": "What is a sign that inheritance is the wrong tool?",
+      "options": [
+        "A subclass overrides a method only to throw",
+        "The class has a constructor",
+        "There are two methods",
+        "The class uses getters"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: the parent promised too much.",
+        "Normal.",
+        "Normal.",
+        "Normal."
+      ]
+    },
+    {
+      "id": "q-089-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "fly",
+        "undefined",
+        "function",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not given.",
+        "Correct: the penguin never got fly.",
+        "It was not copied.",
+        "Reading is safe."
+      ],
+      "code": "const penguin = create(\"Pip\", swimmer);\nconsole.log(typeof penguin.fly);"
+    },
+    {
+      "id": "q-089-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do tests send real emails?",
+      "options": [
+        "The Notifier creates its own EmailClient inside the constructor",
+        "send is async",
+        "Tests are wrong",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: inject the client.",
+        "Not the cause.",
+        "The design is.",
+        "It is a problem."
+      ],
+      "code": "class Notifier { constructor() { this.client = new EmailClient(); } }"
+    },
+    {
+      "id": "q-089-5",
+      "typeLabel": "Concept",
+      "question": "What is delegation?",
+      "options": [
+        "Copying methods",
+        "Forwarding work to a contained object",
+        "Extending a class",
+        "Deleting methods"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is a mixin.",
+        "Correct.",
+        "Inheritance.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-089-6",
+      "typeLabel": "Compare two solutions",
+      "question": "You need custom error types. Better?",
+      "options": [
+        "class ValidationError extends Error",
+        "Compose an error from abilities",
+        "Use strings",
+        "Use numbers"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: a stable is-a relationship.",
+        "Overkill.",
+        "Loses stack traces.",
+        "Loses meaning."
+      ]
+    }
+  ],
+  "summary": [
+    "Inheritance models is-a; composition models has-a and can-do.",
+    "Deep inheritance trees are hard to change.",
+    "Compose objects from small parts and pass collaborators in.",
+    "Use inheritance for shallow, stable relationships."
+  ],
+  "relatedProject": "project-39",
+  "next": "lesson-090",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "composition versus inheritance",
+      "prompt": "Context: I am learning composition versus inheritance in JavaScript.\nTask: Explain composition and inheritance using LEGO and family trees as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "composition versus inheritance drill",
+      "prompt": "Context: I have practised composition versus inheritance.\nTask: Give me five designs and ask whether each should use inheritance or composition.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "composition versus inheritance bug",
+      "prompt": "Context: My subclass has to override methods just to disable them.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "composition versus inheritance practice",
+      "prompt": "Context: I finished the composition versus inheritance exercises.\nTask: Create three exercises on composing objects and delegating.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "composition versus inheritance review",
+      "prompt": "Context: Here is my code that uses composition versus inheritance.\nTask: Review my class hierarchy and suggest where composition would be simpler.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-089",
+  "title": "Composition versus inheritance",
+  "slug": "lesson-089-composition-versus-inheritance",
+  "module": "M18",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "When the tree stops fitting",
+      "explanation": "A RubberDuck inherits fly, which is wrong for it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Daisy swims, Daisy flies",
+        "Error: Squeaky cannot fly"
+      ],
+      "mistakes": [
+        "Overriding a method just to throw: a sign the parent promised too much."
+      ],
+      "challenge": "Add a Penguin and decide where it belongs.",
+      "concepts": [
+        "inheritance",
+        "Liskov substitution"
+      ],
+      "difficulty": "beginner",
+      "feature": "composition",
+      "appType": "game characters",
+      "id": "ex-089-01",
+      "files": {
+        "js": "examples/ex-089-01-tree-problem.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Composing abilities",
+      "explanation": "Each object gets exactly the abilities it needs.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Daisy: swim, fly, speak",
+        "Squeaky: swim, speak",
+        "Pip: swim",
+        "undefined"
+      ],
+      "mistakes": [
+        "Copying abilities that refer to the wrong object: pass self in."
+      ],
+      "challenge": "Add a diver ability and give it to the penguin.",
+      "concepts": [
+        "composition",
+        "factory functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "composition",
+      "appType": "game characters",
+      "id": "ex-089-02",
+      "files": {
+        "js": "examples/ex-089-02-compose.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Delegating to a collaborator",
+      "explanation": "The service holds a logger and forwards to it; tests can pass a fake.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[log] paid 12.00",
+        "[\"paid 5.50\"]"
+      ],
+      "mistakes": [
+        "Creating the logger inside the class, so tests cannot replace it."
+      ],
+      "challenge": "Add a SilentLogger that ignores messages.",
+      "concepts": [
+        "delegation",
+        "dependency injection"
+      ],
+      "difficulty": "intermediate",
+      "feature": "composition",
+      "appType": "checkout service",
+      "id": "ex-089-03",
+      "files": {
+        "js": "examples/ex-089-03-delegation.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Has-a versus is-a",
+      "explanation": "A Car is not an Engine; it has one, which can be swapped.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Roadster goes vroom 600",
+        "Roadster goes hum 400"
+      ],
+      "mistakes": [
+        "Making Car extend Engine because it uses one."
+      ],
+      "challenge": "Add a HybridEngine.",
+      "concepts": [
+        "has-a",
+        "swappable parts"
+      ],
+      "difficulty": "advanced",
+      "feature": "composition",
+      "appType": "configurator",
+      "id": "ex-089-04",
+      "files": {
+        "js": "examples/ex-089-04-has-a.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-089-a",
+    "exercise-089-b",
+    "exercise-089-c"
+  ]
+}

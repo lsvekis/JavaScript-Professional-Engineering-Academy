@@ -1,0 +1,28 @@
+{
+  "id": "debug-081",
+  "slug": "status-string-compare",
+  "lesson": "lesson-081",
+  "level": 4,
+  "category": "HTTP status",
+  "title": "Every product looks missing",
+  "env": "worker",
+  "problem": "A stock checker should print each product's stock, but it reports every product as missing, even ones that exist.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log res.status and typeof res.status.",
+    "Compare with the value in the if."
+  ],
+  "expected": "Desk lamp: 12 in stock\nProduct 99: missing",
+  "actual": "Product 1: missing\nProduct 99: missing",
+  "hints": [
+    "What type is res.status?",
+    "It is the number 200, and === never equals a number to a string.",
+    "Compare with res.ok (or the number 200)."
+  ],
+  "rootCause": "res.status is a number, but it was compared with the string \"200\" using strict equality, so the success branch never ran.",
+  "prevention": [
+    "Use res.ok for success checks.",
+    "Remember status is a number.",
+    "Test both a success and a failure response."
+  ]
+}

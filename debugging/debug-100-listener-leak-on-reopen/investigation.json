@@ -1,0 +1,29 @@
+{
+  "id": "debug-100",
+  "slug": "listener-leak-on-reopen",
+  "lesson": "lesson-100",
+  "level": 4,
+  "category": "Browser apps",
+  "title": "Each reopen counts clicks twice",
+  "env": "dom",
+  "html": "<button id=\"like\">Like</button>\n",
+  "problem": "A panel adds a click listener every time it opens. After opening it three times, one click is counted three times.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the listeners after reopening.",
+    "Check what close() removes."
+  ],
+  "expected": "likes after one click: 1",
+  "actual": "likes after one click: 3",
+  "hints": [
+    "How many listeners are on the button after three opens?",
+    "close() never removes the listener added by openPanel.",
+    "Pass an AbortController's signal to addEventListener and abort it in close()."
+  ],
+  "rootCause": "Each openPanel call added a new listener, and close() did not remove it, so old panels kept counting clicks.",
+  "prevention": [
+    "Pair every addEventListener with cleanup.",
+    "Use an AbortSignal for all of a view's listeners.",
+    "Test opening and closing a view several times."
+  ]
+}

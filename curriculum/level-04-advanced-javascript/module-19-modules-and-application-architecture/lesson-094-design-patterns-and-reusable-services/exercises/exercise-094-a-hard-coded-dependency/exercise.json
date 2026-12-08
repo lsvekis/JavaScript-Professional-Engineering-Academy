@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The test hits the real clock",
+  "objective": "Inject a dependency so the code can be tested.",
+  "prediction": {
+    "question": "Is the output always \"Good morning, Ada\"?",
+    "options": [
+      "Yes",
+      "No: it depends on the real time",
+      "It throws",
+      "It prints nothing"
+    ],
+    "answer": 1,
+    "explanation": "createGreeter ignores the now option and reads the real clock."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make `createGreeter({ now })` use the injected `now` function (default: `() => new Date()`) so the output is always `Good morning, Ada`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "9 AM",
+  "expectedOutput": "Good morning, Ada",
+  "hints": [
+    "Accept an options object in createGreeter.",
+    "function createGreeter({ now = () => new Date() } = {})",
+    "Use now().getHours()."
+  ],
+  "id": "exercise-094-a",
+  "dir": "exercises/exercise-094-a-hard-coded-dependency"
+}

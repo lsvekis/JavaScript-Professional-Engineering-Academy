@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-080-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints first, second, third",
+      "kind": "output",
+      "expect": [
+        "first",
+        "second",
+        "third"
+      ]
+    },
+    {
+      "name": "third comes from a timer",
+      "kind": "check",
+      "code": "return /setTimeout\\(\\s*\\(\\)\\s*=>\\s*console\\.log\\(\\\"third\\\"\\)/.test(__jspa.source)",
+      "expectText": "setTimeout(() => console.log(\"third\"), \u2026)"
+    },
+    {
+      "name": "second comes from a promise",
+      "kind": "check",
+      "code": "return /then\\(\\s*\\(\\)\\s*=>\\s*console\\.log\\(\\\"second\\\"\\)/.test(__jspa.source)",
+      "expectText": ".then(() => console.log(\"second\"))"
+    }
+  ]
+}

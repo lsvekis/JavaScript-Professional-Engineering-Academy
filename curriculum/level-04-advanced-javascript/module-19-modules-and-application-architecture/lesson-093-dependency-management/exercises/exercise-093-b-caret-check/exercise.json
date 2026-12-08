@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Does the update fit the range?",
+  "objective": "Implement caret and tilde ranges.",
+  "instructions": [
+    "Write `satisfies(version, range)`.",
+    "Compare versions as numbers, never as strings.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "ranges",
+  "expectedOutput": "[true, true, false, false]\n[true, false]\ntrue false true",
+  "hints": [
+    "Write compare(a, b) that returns negative, 0 or positive.",
+    "The first character of the range tells you the kind.",
+    "Check the version is not lower than the base before checking major and minor."
+  ],
+  "id": "exercise-093-b",
+  "dir": "exercises/exercise-093-b-caret-check"
+}

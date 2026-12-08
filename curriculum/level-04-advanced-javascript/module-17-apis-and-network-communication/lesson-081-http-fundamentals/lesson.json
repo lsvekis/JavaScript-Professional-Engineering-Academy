@@ -1,0 +1,347 @@
+{
+  "number": 81,
+  "openingQuestion": "When a page shows \"404 Not Found\" or a form says \"Saved\", what actually travelled between the browser and the server?",
+  "objective": "Describe HTTP requests and responses: URLs, methods, headers, bodies and status codes, and read them from a fetch Response.",
+  "prerequisites": [
+    "lesson-079",
+    "lesson-069"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "http",
+    "networking"
+  ],
+  "starter": {
+    "code": "const res = await fetch(\"https://api.example.com/products/2\");\nconsole.log(res.status, res.statusText, res.ok);\nconsole.log(res.headers.get(\"content-type\"));\nconsole.log(await res.text());\n",
+    "note": "Requests to https://api.example.com are answered by the academy's practice API with fictional data, so they work offline and never reach a real server."
+  },
+  "beginner": [
+    "**HTTP** is the language browsers and servers use. The browser sends a **request**; the server sends back a **response**.",
+    "A request has a **method** (what to do: `GET` reads, `POST` creates, `PATCH`/`PUT` change, `DELETE` removes), a **URL** (which resource), **headers** (extra information) and sometimes a **body** (data).",
+    "A response has a **status code**, headers and a body. 2xx means success, 3xx redirection, 4xx a problem with the request (404 not found), 5xx a problem on the server.",
+    "In JavaScript, `fetch(url)` sends a request and gives you a `Response` object with `status`, `ok` (true for 200 to 299), `headers` and methods to read the body."
+  ],
+  "professional": [
+    "`new URL(text)` splits an address into protocol, host, pathname, search (query string) and hash, and builds URLs safely without string surgery.",
+    "GET, PUT and DELETE are **idempotent**: repeating them has the same effect as doing them once. POST is not, which matters for retries (Lesson 85).",
+    "Headers are case-insensitive. `Content-Type` describes the body (`application/json`), `Accept` says what the client wants back, and `Authorization` carries credentials.",
+    "Browsers enforce CORS: a page can only read responses from another origin if that server allows it. The practice API avoids this; real APIs document their CORS rules."
+  ],
+  "definitions": [
+    {
+      "term": "HTTP request",
+      "definition": "A message from client to server with a method, URL, headers and an optional body."
+    },
+    {
+      "term": "HTTP response",
+      "definition": "The server's answer, with a status code, headers and a body."
+    },
+    {
+      "term": "Status code",
+      "definition": "A three-digit number describing the result, such as 200 OK, 404 Not Found or 500 Internal Server Error."
+    },
+    {
+      "term": "HTTP method",
+      "definition": "The action requested: GET, POST, PUT, PATCH, DELETE and others."
+    },
+    {
+      "term": "Header",
+      "definition": "A name and value pair carrying extra information about a request or response."
+    }
+  ],
+  "visual": {
+    "object": "object-065",
+    "title": "HTTP response explorer",
+    "caption": "Send requests to the practice API and inspect each response's status, headers and body."
+  },
+  "prediction": {
+    "code": "const res = await fetch(\"https://api.example.com/products/99\");\nconsole.log(res.ok, res.status);\n",
+    "question": "What is printed?",
+    "options": [
+      "It throws a 404 error",
+      "false 404",
+      "true 404",
+      "undefined undefined"
+    ],
+    "answer": 1,
+    "explanation": "fetch only rejects when the request cannot be made at all. A 404 is a normal response with ok set to false."
+  },
+  "debugging": "debug-081",
+  "scenario": {
+    "title": "Reading an API's documentation",
+    "text": "A developer joining a team reads the orders API documentation: GET /orders/:id reads an order, POST /orders creates one and returns 201 with a Location header, and 422 means a validation error. Knowing the methods and status codes tells them exactly how to call it and what to expect back.",
+    "code": "const r = await fetch(\"https://api.example.com/orders\", { method: \"GET\" });\nconsole.log(r.status, (await r.json()).error);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-081-1",
+      "typeLabel": "Concept",
+      "question": "Which method is used to read a resource?",
+      "options": [
+        "POST",
+        "GET",
+        "DELETE",
+        "PATCH"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Creates.",
+        "Correct.",
+        "Removes.",
+        "Changes."
+      ]
+    },
+    {
+      "id": "q-081-2",
+      "typeLabel": "Concept",
+      "question": "What does a 5xx status mean?",
+      "options": [
+        "Success",
+        "Redirect",
+        "A client error",
+        "A server error"
+      ],
+      "answer": 3,
+      "explanations": [
+        "2xx.",
+        "3xx.",
+        "4xx.",
+        "Correct."
+      ]
+    },
+    {
+      "id": "q-081-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed for a 201 response?",
+      "options": [
+        "true",
+        "false",
+        "201",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: 200 to 299 are ok.",
+        "201 is a success.",
+        "That is status.",
+        "ok is a boolean."
+      ],
+      "code": "console.log(res.ok);"
+    },
+    {
+      "id": "q-081-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does every created todo look like a failure?",
+      "options": [
+        "POST is wrong",
+        "The check only accepts status 200",
+        "The body is missing",
+        "fetch failed"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is correct.",
+        "Correct: use res.ok.",
+        "It is present.",
+        "It succeeded."
+      ],
+      "code": "if (res.status !== 200) showError();"
+    },
+    {
+      "id": "q-081-5",
+      "typeLabel": "Concept",
+      "question": "Which header describes the format of the body you send?",
+      "options": [
+        "Accept",
+        "Content-Type",
+        "Location",
+        "Host"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Accept is what you want back.",
+        "Correct.",
+        "Points to a new resource.",
+        "Set by the browser."
+      ]
+    },
+    {
+      "id": "q-081-6",
+      "typeLabel": "Compare two solutions",
+      "question": "How should you read the category from a URL?",
+      "options": [
+        "address.split(\"category=\")[1]",
+        "new URL(address).searchParams.get(\"category\")",
+        "A regular expression on the whole page",
+        "eval"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Fragile.",
+        "Correct.",
+        "Unrelated.",
+        "Never."
+      ]
+    }
+  ],
+  "summary": [
+    "HTTP requests have a method, URL, headers and an optional body.",
+    "Responses have a status code, headers and a body.",
+    "res.ok is true for every 2xx status.",
+    "Use the URL API to read and build addresses."
+  ],
+  "relatedProject": "project-32",
+  "next": "lesson-082",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "HTTP requests and responses",
+      "prompt": "Context: I am learning HTTP requests and responses in JavaScript.\nTask: Explain HTTP methods, status codes and headers using a library as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "HTTP requests and responses drill",
+      "prompt": "Context: I have practised HTTP requests and responses.\nTask: Give me five fetch calls to a fictional API and ask which status each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "HTTP requests and responses bug",
+      "prompt": "Context: My code reports an error although the server created the item.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "HTTP requests and responses practice",
+      "prompt": "Context: I finished the HTTP requests and responses exercises.\nTask: Create three exercises on reading statuses, headers and URLs.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "HTTP requests and responses review",
+      "prompt": "Context: Here is my code that uses HTTP requests and responses.\nTask: Review my API client code for wrong status checks and fragile URL handling.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-081",
+  "title": "HTTP fundamentals",
+  "slug": "lesson-081-http-fundamentals",
+  "module": "M17",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The parts of a URL",
+      "explanation": "The URL constructor splits an address into named parts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "protocol: https:",
+        "host: api.example.com",
+        "path: /products",
+        "query: ?category=office&sort=price",
+        "category: office",
+        "hash: #top"
+      ],
+      "mistakes": [
+        "Cutting URLs apart with split(\"?\"), which breaks on unusual input."
+      ],
+      "challenge": "Change the URL and read the sort parameter.",
+      "concepts": [
+        "URL",
+        "query string"
+      ],
+      "difficulty": "beginner",
+      "feature": "HTTP",
+      "appType": "API client",
+      "id": "ex-081-01",
+      "files": {
+        "js": "examples/ex-081-01-url-parts.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Reading a response",
+      "explanation": "status, ok, headers and the body are all on the Response object.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "status: 200 OK",
+        "ok: true",
+        "type: application/json; charset=utf-8",
+        "body: Desk lamp 24.99"
+      ],
+      "mistakes": [
+        "Reading the body twice: the second read throws because a body can only be consumed once."
+      ],
+      "challenge": "Request /products/99 and compare the status.",
+      "concepts": [
+        "Response",
+        "status",
+        "headers"
+      ],
+      "difficulty": "beginner",
+      "feature": "HTTP",
+      "appType": "product page",
+      "id": "ex-081-02",
+      "files": {
+        "js": "examples/ex-081-02-response.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Status code families",
+      "explanation": "The first digit tells you what kind of answer it is.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 OK - success - ok: true",
+        "201 Created - success - ok: true",
+        "404 Not Found - client error - ok: false",
+        "422 Unprocessable Content - client error - ok: false",
+        "503 Service Unavailable - server error - ok: false"
+      ],
+      "mistakes": [
+        "Treating only 200 as success, so 201 Created looks like a failure."
+      ],
+      "challenge": "Add 401 and 500 to the list.",
+      "concepts": [
+        "status codes",
+        "res.ok"
+      ],
+      "difficulty": "intermediate",
+      "feature": "HTTP",
+      "appType": "API monitor",
+      "id": "ex-081-03",
+      "files": {
+        "js": "examples/ex-081-03-status-classes.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Methods on one resource",
+      "explanation": "GET reads, POST creates, PATCH changes and DELETE removes; the status tells you what happened.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "GET 200 3 todos",
+        "POST 201 4 /todos/4",
+        "PATCH 200 true",
+        "DELETE 204"
+      ],
+      "mistakes": [
+        "Using GET with a body, which fetch refuses."
+      ],
+      "challenge": "GET the deleted todo and check the status.",
+      "concepts": [
+        "methods",
+        "REST"
+      ],
+      "difficulty": "advanced",
+      "feature": "HTTP",
+      "appType": "task manager",
+      "id": "ex-081-04",
+      "files": {
+        "js": "examples/ex-081-04-methods.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-081-a",
+    "exercise-081-b",
+    "exercise-081-c"
+  ]
+}

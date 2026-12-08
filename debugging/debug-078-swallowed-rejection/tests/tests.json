@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-078",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports the failure",
+      "kind": "output",
+      "expect": [
+        "Save failed: Disk quota exceeded"
+      ]
+    }
+  ]
+}

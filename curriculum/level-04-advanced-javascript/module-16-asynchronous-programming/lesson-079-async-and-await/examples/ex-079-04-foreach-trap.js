@@ -1,0 +1,10 @@
+const later = (ms, value) => new Promise((r) => setTimeout(() => r(value), ms));
+const ids = [3, 1, 2];
+let total = 0;
+ids.forEach(async (id) => { total += await later(id * 5, id); });
+console.log("after forEach:", total);
+total = 0;
+for (const id of ids) total += await later(id * 5, id);
+console.log("after for...of:", total);
+const all = await Promise.all(ids.map((id) => later(id * 5, id * 10)));
+console.log("parallel map:", all.join(","));

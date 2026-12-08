@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-089",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Validates and saves",
+      "kind": "output",
+      "expect": [
+        "valid: true",
+        "saved: {\"title\":\"Notes\"}"
+      ]
+    }
+  ]
+}

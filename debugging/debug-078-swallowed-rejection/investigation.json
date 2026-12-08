@@ -1,0 +1,28 @@
+{
+  "id": "debug-078",
+  "slug": "swallowed-rejection",
+  "lesson": "lesson-078",
+  "level": 4,
+  "category": "Promises",
+  "title": "A failed save reports success",
+  "env": "worker",
+  "problem": "Saving a document fails on the server, but the page still says \"Saved!\" and the error disappears.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Add a catch that logs the error.",
+    "Find the step that does not pass the save's promise along."
+  ],
+  "expected": "Save failed: Disk quota exceeded",
+  "actual": "Saved!",
+  "hints": [
+    "What does the first then return?",
+    "The save promise is neither returned nor allowed to reject: an empty catch hides the error.",
+    "Return save(d) and let the chain's catch handle failures."
+  ],
+  "rootCause": "The handler started the save without returning it and attached an empty catch, so the chain continued immediately and the rejection was swallowed.",
+  "prevention": [
+    "Return every promise from then handlers.",
+    "Never add empty catch handlers.",
+    "Handle errors once, at the end of the chain or where you can recover."
+  ]
+}

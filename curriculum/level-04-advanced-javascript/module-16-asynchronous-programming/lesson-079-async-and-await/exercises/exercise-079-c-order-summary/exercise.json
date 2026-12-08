@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "An order summary from three requests",
+  "objective": "Combine parallel requests with await.",
+  "instructions": [
+    "Write `orderSummary(ids)` as an async function.",
+    "Fetch all products in parallel with `Promise.all` and `map`.",
+    "Return `<count> items, $<total>` with two decimals, print it for `[1, 2, 5]`, and press **Run Tests**."
+  ],
+  "sampleInput": "[1, 2, 5]",
+  "expectedOutput": "3 items, $39.24",
+  "hints": [
+    "const products = await Promise.all(ids.map(async (id) => (await fetch(url + id)).json()));",
+    "const total = products.reduce((s, p) => s + p.price, 0);",
+    "return products.length + \" items, $\" + total.toFixed(2);"
+  ],
+  "id": "exercise-079-c",
+  "dir": "exercises/exercise-079-c-order-summary"
+}

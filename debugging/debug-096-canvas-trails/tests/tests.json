@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-096",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Old frames are cleared",
+      "kind": "output",
+      "expect": [
+        "start pixel cleared: true"
+      ]
+    }
+  ]
+}

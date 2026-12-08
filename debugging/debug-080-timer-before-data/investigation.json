@@ -1,0 +1,28 @@
+{
+  "id": "debug-080",
+  "slug": "timer-before-data",
+  "lesson": "lesson-080",
+  "level": 4,
+  "category": "Event loop",
+  "title": "The report prints before the data arrives",
+  "env": "worker",
+  "problem": "A report is printed with setTimeout(..., 0) to \"wait until the data has loaded\", but the data comes from the practice API and is not there yet.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log when the data arrives and when the report prints.",
+    "Ask what a 0 ms timer actually waits for."
+  ],
+  "expected": "Report: 3 users",
+  "actual": "Report: 0 users",
+  "hints": [
+    "What does a 0 ms timer wait for?",
+    "Only for the current script and its microtasks, not for a network response.",
+    "Wait for the promise itself: await it or print inside the last then."
+  ],
+  "rootCause": "The code guessed that a 0 ms timer would run after the network request, but the timer runs as soon as the script and microtasks finish, long before the response arrives.",
+  "prevention": [
+    "Wait for the promise you depend on, never for an arbitrary delay.",
+    "Remember a 0 ms timer only waits for the current task and microtasks.",
+    "Chain or await dependent steps."
+  ]
+}

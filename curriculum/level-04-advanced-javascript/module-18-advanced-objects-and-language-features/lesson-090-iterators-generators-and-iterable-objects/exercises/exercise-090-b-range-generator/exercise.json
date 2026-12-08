@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A range generator",
+  "objective": "Write a generator with parameters.",
+  "instructions": [
+    "Write `function* range(start, end, step = 1)` above the test lines.",
+    "Throw the RangeError when step is 0 (it is fine for the error to appear when iteration starts).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three ranges",
+  "expectedOutput": "[0, 1, 2, 3, 4]\n[10, 7, 4, 1]\n[2, 2.5]",
+  "hints": [
+    "if (step === 0) throw new RangeError(\"step cannot be 0\");",
+    "Choose the condition by the sign of step.",
+    "for (let n = start; step > 0 ? n < end : n > end; n += step) yield n;"
+  ],
+  "id": "exercise-090-b",
+  "dir": "exercises/exercise-090-b-range-generator"
+}

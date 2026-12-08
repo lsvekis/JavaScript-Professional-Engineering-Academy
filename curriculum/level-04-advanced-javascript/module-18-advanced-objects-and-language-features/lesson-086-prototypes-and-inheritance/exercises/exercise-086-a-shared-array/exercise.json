@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Every player shares one inventory",
+  "objective": "Keep per-object data off the prototype.",
+  "prediction": {
+    "question": "What does the starter print for Ana?",
+    "options": [
+      "Ana: sword",
+      "Ana: sword, map",
+      "Ana: map",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "items lives on the shared prototype, so both players push into the same array."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Give every player its own `items` array so the inventories are separate.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two players",
+  "expectedOutput": "Ana: sword\nBo: map",
+  "hints": [
+    "Where does this.items live?",
+    "On playerProto, which every player shares.",
+    "Set p.items = [] inside makePlayer."
+  ],
+  "id": "exercise-086-a",
+  "dir": "exercises/exercise-086-a-shared-array"
+}

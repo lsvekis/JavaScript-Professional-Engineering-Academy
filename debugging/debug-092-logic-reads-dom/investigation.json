@@ -1,0 +1,28 @@
+{
+  "id": "debug-092",
+  "slug": "logic-reads-dom",
+  "lesson": "lesson-092",
+  "level": 4,
+  "category": "Architecture",
+  "title": "The discount rule cannot be reused",
+  "env": "worker",
+  "problem": "A discount function works on the page but fails in the reporting script, which has no page. It should be a reusable logic function.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error.",
+    "Find where the function gets its input from."
+  ],
+  "expected": "report: 90, 45",
+  "actual": "ReferenceError: document is not defined",
+  "hints": [
+    "Where does the code value come from?",
+    "The logic reaches into the DOM, which only exists on the page.",
+    "Pass the code in as a parameter; let the UI layer read the input."
+  ],
+  "rootCause": "The logic function read its input from the DOM, so it depended on the UI layer and could not run anywhere else.",
+  "prevention": [
+    "Pass inputs to logic functions as parameters.",
+    "Keep DOM access in UI modules.",
+    "Test logic functions outside the page."
+  ]
+}

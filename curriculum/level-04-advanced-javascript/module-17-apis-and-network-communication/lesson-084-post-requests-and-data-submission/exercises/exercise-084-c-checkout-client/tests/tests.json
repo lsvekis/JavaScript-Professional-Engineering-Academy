@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-084-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the three outcomes",
+      "kind": "output",
+      "expect": [
+        "Order ord-1001: $30.00",
+        "Problem: An order needs at least one item.",
+        "Problem: Quantity must be a whole number of at least 1."
+      ]
+    },
+    {
+      "name": "Unknown product",
+      "kind": "value",
+      "expr": "placeOrder([{ id: 9, qty: 1 }])",
+      "expect": "Problem: Unknown product 9"
+    }
+  ]
+}

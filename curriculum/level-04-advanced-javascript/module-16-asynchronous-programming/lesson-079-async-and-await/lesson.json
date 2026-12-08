@@ -1,0 +1,338 @@
+{
+  "number": 79,
+  "openingQuestion": "Promise chains work, but could asynchronous code read from top to bottom like normal code, with try/catch for errors?",
+  "objective": "Write async functions, await promises, handle errors with try/catch, and choose between sequential and parallel awaiting.",
+  "prerequisites": [
+    "lesson-078"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "async",
+    "async-await"
+  ],
+  "starter": {
+    "code": "const delay = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function brewTea() {\n  console.log(\"boiling water\");\n  await delay(20);\n  console.log(\"steeping\");\n  await delay(20);\n  return \"tea is ready\";\n}\nbrewTea().then(console.log);\nconsole.log(\"setting the table\");\n",
+    "note": "await pauses brewTea only; the rest of the program carries on (\"setting the table\" prints second)."
+  },
+  "beginner": [
+    "An **async function** (`async function load() {}`) always returns a promise. Whatever it returns becomes the promise's value.",
+    "Inside it, **`await promise`** pauses that function until the promise settles and gives you its value, so asynchronous steps read top to bottom.",
+    "If the awaited promise rejects, `await` **throws**. Use `try { ... } catch (error) { ... }` around awaits to handle failures.",
+    "Pausing with await does not freeze the page: only that function waits, and other code keeps running."
+  ],
+  "professional": [
+    "`await` one after another runs operations sequentially. For independent work, start them first and await together: `const [a, b] = await Promise.all([loadA(), loadB()])`.",
+    "`array.forEach(async ...)` does not wait for anything. Use `for...of` with await for sequential work, or `Promise.all(array.map(async ...))` for parallel work.",
+    "Modules and the academy's code runner allow **top-level await**; in classic scripts await only works inside async functions.",
+    "Forgetting `await` is a classic bug: you get a Promise object instead of the data, and errors become unhandled rejections. Linters can flag floating promises."
+  ],
+  "definitions": [
+    {
+      "term": "async function",
+      "definition": "A function declared with async that always returns a promise."
+    },
+    {
+      "term": "await",
+      "definition": "Pauses an async function until a promise settles, then gives its value or throws its error."
+    },
+    {
+      "term": "Sequential awaiting",
+      "definition": "Awaiting operations one after another, so each starts after the previous finishes."
+    },
+    {
+      "term": "Parallel awaiting",
+      "definition": "Starting several operations first and awaiting them together, usually with Promise.all."
+    },
+    {
+      "term": "Top-level await",
+      "definition": "Using await outside any function, allowed in modules."
+    }
+  ],
+  "visual": {
+    "object": "object-060",
+    "title": "Async/await execution explorer",
+    "caption": "Step through an async function and see where it pauses at each await and what runs elsewhere meanwhile."
+  },
+  "prediction": {
+    "code": "async function f() {\n  console.log(\"2\");\n  await null;\n  console.log(\"4\");\n}\nconsole.log(\"1\");\nf();\nconsole.log(\"3\");\n",
+    "question": "In what order are the numbers printed?",
+    "options": [
+      "1 2 3 4",
+      "1 2 4 3",
+      "1 3 2 4",
+      "2 1 3 4"
+    ],
+    "answer": 0,
+    "explanation": "f runs synchronously until its first await, then pauses; 3 prints, and f resumes afterwards."
+  },
+  "debugging": "debug-079",
+  "scenario": {
+    "title": "Importing a contact list",
+    "text": "An address-book app imports contacts one by one because the server limits writes, so it uses for...of with await and shows progress. Lookups that are independent, such as checking avatars, run in parallel with Promise.all.",
+    "code": "const save = (c) => new Promise((r) => setTimeout(() => r(c), 5));\nfor (const c of [\"Ada\", \"Ben\", \"Cy\"]) console.log(\"saved \" + await save(c));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-079-1",
+      "typeLabel": "Concept",
+      "question": "What does an async function return?",
+      "options": [
+        "Its value directly",
+        "Always a promise",
+        "undefined",
+        "A callback"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is wrapped.",
+        "Correct.",
+        "Only if nothing is returned, wrapped in a promise.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-079-2",
+      "typeLabel": "Concept",
+      "question": "What happens when an awaited promise rejects?",
+      "options": [
+        "await returns undefined",
+        "await throws the error",
+        "The program stops forever",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: use try/catch.",
+        "No.",
+        "It throws."
+      ]
+    },
+    {
+      "id": "q-079-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is count still 0 when logged?",
+      "options": [
+        "count is a const",
+        "forEach does not wait for the async callbacks",
+        "await is missing on console.log",
+        "fetch is broken"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is a let.",
+        "Correct.",
+        "Not needed.",
+        "Not the issue."
+      ],
+      "code": "let count = 0;\nids.forEach(async (id) => { await save(id); count++; });\nconsole.log(count);"
+    },
+    {
+      "id": "q-079-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "A B",
+        "B A",
+        "A",
+        "B"
+      ],
+      "answer": 1,
+      "explanations": [
+        "g pauses at await.",
+        "Correct.",
+        "Both print.",
+        "Both print."
+      ],
+      "code": "async function g() { await null; console.log(\"A\"); }\ng();\nconsole.log(\"B\");"
+    },
+    {
+      "id": "q-079-5",
+      "typeLabel": "Concept",
+      "question": "How do you run two independent awaits in parallel?",
+      "options": [
+        "Await them one after another",
+        "Start both, then await Promise.all",
+        "Use two async keywords",
+        "You cannot"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is sequential.",
+        "Correct.",
+        "No.",
+        "You can."
+      ]
+    },
+    {
+      "id": "q-079-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Ten uploads must happen in order. Which loop fits?",
+      "options": [
+        "forEach(async ...)",
+        "for...of with await",
+        "Promise.race",
+        "setInterval"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Does not wait.",
+        "Correct.",
+        "Takes the first only.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "async functions return promises; await pauses only that function.",
+    "A rejected await throws, so use try/catch.",
+    "Await independent work together with Promise.all.",
+    "Use for...of for sequential loops; forEach does not wait."
+  ],
+  "relatedProject": "project-31",
+  "next": "lesson-080",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "async and await",
+      "prompt": "Context: I am learning async and await in JavaScript.\nTask: Explain async and await by rewriting a short promise chain step by step.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "async and await drill",
+      "prompt": "Context: I have practised async and await.\nTask: Give me five async functions and ask what order their logs appear in.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "async and await bug",
+      "prompt": "Context: My async function returns [object Promise] where I expected data.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "async and await practice",
+      "prompt": "Context: I finished the async and await exercises.\nTask: Create three exercises on await, try/catch and Promise.all.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "async and await review",
+      "prompt": "Context: Here is my code that uses async and await.\nTask: Review my async code for missing awaits, unnecessary sequential waits and unhandled errors.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-079",
+  "title": "Async and await",
+  "slug": "lesson-079-async-and-await",
+  "module": "M16",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Await reads like normal code",
+      "explanation": "Each await waits for one promise; the function's return becomes the promise value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true",
+        "Ada (Pro)"
+      ],
+      "mistakes": [
+        "Expecting an async function to return a plain value."
+      ],
+      "challenge": "Add a third await for the account's country.",
+      "concepts": [
+        "async",
+        "await"
+      ],
+      "difficulty": "beginner",
+      "feature": "async/await",
+      "appType": "account page",
+      "id": "ex-079-01",
+      "files": {
+        "js": "examples/ex-079-01-basic.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Errors with try/catch",
+      "explanation": "A rejected promise makes await throw, so ordinary try/catch handles it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "product: Notebook",
+        "done with /products/2",
+        "could not load: HTTP 404 for /products/99",
+        "done with /products/99"
+      ],
+      "mistakes": [
+        "Wrapping only part of the awaits, so some errors escape."
+      ],
+      "challenge": "Show the server's error message from the JSON body.",
+      "concepts": [
+        "try/catch",
+        "error handling",
+        "fetch"
+      ],
+      "difficulty": "intermediate",
+      "feature": "async/await",
+      "appType": "product page",
+      "id": "ex-079-02",
+      "files": {
+        "js": "examples/ex-079-02-try-catch.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Sequential versus parallel",
+      "explanation": "Independent requests are faster when started together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "weather news weather news",
+        "parallel was faster: true"
+      ],
+      "mistakes": [
+        "Awaiting independent requests one by one out of habit."
+      ],
+      "challenge": "Add a third request to both versions.",
+      "concepts": [
+        "Promise.all",
+        "performance"
+      ],
+      "difficulty": "intermediate",
+      "feature": "async/await",
+      "appType": "dashboard",
+      "id": "ex-079-03",
+      "files": {
+        "js": "examples/ex-079-03-parallel.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "forEach does not wait",
+      "explanation": "forEach ignores the promises its callback returns; for...of with await runs in order.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "after forEach: 0",
+        "after for...of: 6",
+        "parallel map: 30,10,20"
+      ],
+      "mistakes": [
+        "Using forEach with async callbacks and expecting it to wait."
+      ],
+      "challenge": "Collect results in input order with for...of.",
+      "concepts": [
+        "loops with await",
+        "forEach"
+      ],
+      "difficulty": "advanced",
+      "feature": "async/await",
+      "appType": "batch import",
+      "id": "ex-079-04",
+      "files": {
+        "js": "examples/ex-079-04-foreach-trap.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-079-a",
+    "exercise-079-b",
+    "exercise-079-c"
+  ]
+}

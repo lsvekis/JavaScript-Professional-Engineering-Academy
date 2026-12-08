@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-087-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three formats",
+      "kind": "output",
+      "expect": [
+        "[info] Saved",
+        "[warning] Low disk",
+        "[warning] Server down (code 503)"
+      ]
+    },
+    {
+      "name": "Alert is a Notification",
+      "kind": "value",
+      "expr": "new Alert(\"x\", 1) instanceof Notification",
+      "expect": true
+    },
+    {
+      "name": "Uses super.format",
+      "kind": "check",
+      "code": "return /super\\.format\\(/.test(__jspa.source)",
+      "expectText": "super.format() is used"
+    }
+  ]
+}

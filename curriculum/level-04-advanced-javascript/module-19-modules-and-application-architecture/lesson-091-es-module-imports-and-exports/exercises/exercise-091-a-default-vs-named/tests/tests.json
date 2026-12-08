@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-091-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the date",
+      "kind": "output",
+      "expect": [
+        "2026-12-02 Wed"
+      ]
+    }
+  ]
+}

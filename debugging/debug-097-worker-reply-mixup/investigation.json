@@ -1,0 +1,29 @@
+{
+  "id": "debug-097",
+  "slug": "worker-reply-mixup",
+  "lesson": "lesson-097",
+  "level": 4,
+  "category": "Web Workers",
+  "title": "Answers arrive for the wrong question",
+  "env": "dom",
+  "html": "<p>Two calculations</p>\n",
+  "problem": "Two calculations are sent to a worker at the same time. The slow one (a sum) should give 5050 and the fast one (a double) 42, but both promises receive the same answer.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare each label with its value.",
+    "Check how each reply is matched to its request."
+  ],
+  "expected": "sum: 5050, double: 42",
+  "actual": "sum: 42, double: 42",
+  "hints": [
+    "How many onmessage handlers exist after the second call?",
+    "The second call replaced the first handler, so the first promise never gets its reply.",
+    "Use one handler and a Map from request id to resolve function."
+  ],
+  "rootCause": "Each call replaced worker.onmessage, so only the latest promise could ever resolve, and replies were not matched to requests by id.",
+  "prevention": [
+    "Register one message handler per worker.",
+    "Tag each request with an id and keep a Map of pending promises.",
+    "Test overlapping calls where the first one is slower."
+  ]
+}

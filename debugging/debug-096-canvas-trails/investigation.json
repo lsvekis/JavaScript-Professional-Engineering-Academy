@@ -1,0 +1,30 @@
+{
+  "id": "debug-096",
+  "slug": "canvas-trails",
+  "lesson": "lesson-096",
+  "level": 4,
+  "category": "Canvas",
+  "title": "The moving box leaves a trail",
+  "env": "dom",
+  "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+  "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+  "problem": "A box should move across the canvas, but every old position stays visible, leaving a smear.",
+  "reproduce": [
+    "Press **Run Code** and look at the preview.",
+    "Check the pixel where the box started.",
+    "Look at what each frame does before drawing."
+  ],
+  "expected": "start pixel cleared: true",
+  "actual": "start pixel cleared: false",
+  "hints": [
+    "Canvas keeps every pixel you draw.",
+    "Nothing removes the previous frame.",
+    "Call ctx.clearRect(0, 0, canvas.width, canvas.height) at the start of each frame."
+  ],
+  "rootCause": "Each frame drew the box at its new position without clearing the canvas, so all earlier frames stayed on screen.",
+  "prevention": [
+    "Clear (or repaint the background) at the start of every frame.",
+    "Structure animations as clear, update, draw.",
+    "Check the preview while developing animations."
+  ]
+}

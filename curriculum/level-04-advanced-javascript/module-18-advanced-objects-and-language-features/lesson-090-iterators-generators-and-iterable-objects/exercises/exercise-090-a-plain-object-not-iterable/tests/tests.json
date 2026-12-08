@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-090-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints each score",
+      "kind": "output",
+      "expect": [
+        "ana: 7",
+        "bo: 9",
+        "cy: 4"
+      ]
+    },
+    {
+      "name": "Spread works",
+      "kind": "value",
+      "expr": "[...scores].length",
+      "expect": 3
+    }
+  ]
+}

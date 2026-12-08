@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The chain loses its value",
+  "objective": "Return values from then handlers.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "doubled: 10",
+      "doubled: undefined",
+      "doubled: 5",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The first handler has a block body with no return, so the next then receives undefined."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the chain so it prints `doubled: 10`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "5",
+  "expectedOutput": "doubled: 10",
+  "hints": [
+    "What does the first handler return?",
+    "Add return before delay(...).",
+    "Or use a concise arrow: (n) => delay(10, n * 2)."
+  ],
+  "id": "exercise-078-a",
+  "dir": "exercises/exercise-078-a-missing-return"
+}

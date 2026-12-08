@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-086-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the description",
+      "kind": "output",
+      "expect": [
+        "theme=light (app), fontSize=18 (user), language=fr (team)"
+      ]
+    },
+    {
+      "name": "Team layer",
+      "kind": "value",
+      "expr": "describe(teamSettings)",
+      "expect": "theme=light (app), fontSize=14 (app), language=fr (team)"
+    }
+  ]
+}

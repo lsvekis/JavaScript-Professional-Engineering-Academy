@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-100-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Shows the latest search",
+      "kind": "output",
+      "expect": [
+        "lamp: Desk lamp"
+      ]
+    }
+  ]
+}

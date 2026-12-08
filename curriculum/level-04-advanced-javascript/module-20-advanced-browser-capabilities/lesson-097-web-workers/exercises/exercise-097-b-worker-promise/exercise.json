@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Wrap a worker in a promise",
+  "objective": "Turn a message round trip into an awaitable function.",
+  "env": "dom",
+  "html": "<p>Word counter</p>\n",
+  "instructions": [
+    "Create the worker once, outside `countWords`.",
+    "`countWords(text)` posts the text and resolves with `event.data` from the next message (use `{ once: true }`).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "The cat and the hat. The end!",
+  "expectedOutput": "3 1 5",
+  "hints": [
+    "const worker = new Worker(URL.createObjectURL(new Blob([source], { type: \"text/javascript\" })));",
+    "return new Promise((resolve) => { worker.addEventListener(\"message\", (e) => resolve(e.data), { once: true }); worker.postMessage(text); });",
+    "Await countWords as in the test line."
+  ],
+  "id": "exercise-097-b",
+  "dir": "exercises/exercise-097-b-worker-promise"
+}

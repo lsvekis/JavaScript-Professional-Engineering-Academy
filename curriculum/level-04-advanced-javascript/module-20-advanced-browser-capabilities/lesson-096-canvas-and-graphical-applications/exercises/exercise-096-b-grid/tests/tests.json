@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-096-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Counts the lines",
+      "kind": "output",
+      "expect": [
+        "{vertical: 4, horizontal: 2}"
+      ]
+    },
+    {
+      "name": "A line is drawn at x = 40",
+      "kind": "value",
+      "expr": "ctx.getImageData(40, 10, 1, 1).data[3] > 0",
+      "expect": true
+    },
+    {
+      "name": "No line at x = 20",
+      "kind": "value",
+      "expr": "ctx.getImageData(20, 10, 1, 1).data[3]",
+      "expect": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-080",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the real count",
+      "kind": "output",
+      "expect": [
+        "Report: 3 users"
+      ]
+    },
+    {
+      "name": "No timer guessing",
+      "kind": "check",
+      "code": "return !/setTimeout/.test(__jspa.source)",
+      "expectText": "setTimeout is not used to wait"
+    }
+  ]
+}

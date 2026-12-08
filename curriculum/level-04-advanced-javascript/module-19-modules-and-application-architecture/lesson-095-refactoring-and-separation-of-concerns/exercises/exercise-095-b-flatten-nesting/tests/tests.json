@@ -1,0 +1,31 @@
+{
+  "exercise": "exercise-095-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Same prices",
+      "kind": "output",
+      "expect": [
+        "5, 8, 9, 12"
+      ]
+    },
+    {
+      "name": "Negative age",
+      "kind": "value",
+      "expr": "(() => { try { ticketPrice(-1); } catch (e) { return e.name; } })()",
+      "expect": "RangeError"
+    },
+    {
+      "name": "Missing age",
+      "kind": "value",
+      "expr": "(() => { try { ticketPrice(); } catch (e) { return e.message; } })()",
+      "expect": "age is required"
+    },
+    {
+      "name": "No else in ticketPrice",
+      "kind": "check",
+      "code": "const src = String(ticketPrice); return !/\\belse\\b/.test(src)",
+      "expectText": "ticketPrice has no else"
+    }
+  ]
+}

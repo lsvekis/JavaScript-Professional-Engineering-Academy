@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-100-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Only the last call of each burst runs",
+      "kind": "output",
+      "expect": [
+        "[\"abc\", \"abcd\"]"
+      ]
+    },
+    {
+      "name": "Separate timers",
+      "kind": "value",
+      "expr": "new Promise((resolve) => { const got = []; const a = debounce((x) => got.push(x), 10), b = debounce((x) => got.push(x), 10); a(\"A\"); b(\"B\"); setTimeout(() => resolve(got.sort()), 60); })",
+      "expect": [
+        "A",
+        "B"
+      ]
+    }
+  ]
+}

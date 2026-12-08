@@ -1,0 +1,27 @@
+{
+  "exercise": "exercise-090-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three ranges",
+      "kind": "output",
+      "expect": [
+        "[0, 1, 2, 3, 4]",
+        "[10, 7, 4, 1]",
+        "[2, 2.5]"
+      ]
+    },
+    {
+      "name": "Step 0 throws",
+      "kind": "value",
+      "expr": "(() => { try { [...range(0, 1, 0)]; return \"no error\"; } catch (e) { return e.message; } })()",
+      "expect": "step cannot be 0"
+    },
+    {
+      "name": "Is a generator",
+      "kind": "value",
+      "expr": "typeof range(0, 1).next",
+      "expect": "function"
+    }
+  ]
+}

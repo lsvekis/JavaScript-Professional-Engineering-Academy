@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Flatten the nesting",
+  "objective": "Rewrite nested conditionals as guard clauses.",
+  "instructions": [
+    "Write `ticketPrice` using early returns and throws.",
+    "Do not use `else`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four visitors",
+  "expectedOutput": "5, 8, 9, 12",
+  "hints": [
+    "Start with the error cases: if (age === undefined) throw ...",
+    "Then if (age < 12) return 5; if (isMember) return 8;",
+    "Finally return day === \"Tue\" ? 9 : 12;"
+  ],
+  "id": "exercise-095-b",
+  "dir": "exercises/exercise-095-b-flatten-nesting"
+}

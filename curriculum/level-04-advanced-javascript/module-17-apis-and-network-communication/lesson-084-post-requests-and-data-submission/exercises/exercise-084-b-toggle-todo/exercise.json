@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Toggle a todo",
+  "objective": "Read, then PATCH a resource.",
+  "instructions": [
+    "Complete `toggleTodo(id)` with a GET followed by a PATCH that flips `done`.",
+    "Use JSON with the right Content-Type and return the text from the PATCH response.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "1, 2",
+  "expectedOutput": "Read the fetch chapter: not done\nBuild the weather widget: done",
+  "hints": [
+    "const todo = await (await fetch(url)).json();",
+    "fetch(url, { method: \"PATCH\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ done: !todo.done }) })",
+    "const t = await res.json(); return t.title + \": \" + (t.done ? \"done\" : \"not done\");"
+  ],
+  "id": "exercise-084-b",
+  "dir": "exercises/exercise-084-b-toggle-todo"
+}

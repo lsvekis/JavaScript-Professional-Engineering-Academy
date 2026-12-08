@@ -1,0 +1,28 @@
+{
+  "id": "debug-082",
+  "slug": "error-body-as-data",
+  "lesson": "lesson-082",
+  "level": 4,
+  "category": "fetch",
+  "title": "The profile says Hello, undefined",
+  "env": "worker",
+  "problem": "A greeting loads user 5, which does not exist. Instead of the fallback message, the page shows \"Hello, undefined\" and the catch never runs.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log res.status before reading the body.",
+    "Look at what the JSON body contains for a 404."
+  ],
+  "expected": "Could not load user 5 (404)",
+  "actual": "Hello, undefined",
+  "hints": [
+    "Does fetch reject for a 404?",
+    "No: the error body { error: ... } is parsed as if it were a user.",
+    "Check res.ok before treating the body as data."
+  ],
+  "rootCause": "fetch resolves for 404 responses, so the error body was parsed and used as user data; the catch block only runs for network failures.",
+  "prevention": [
+    "Check res.ok on every response.",
+    "Treat error bodies as errors, not data.",
+    "Test with ids that do not exist."
+  ]
+}

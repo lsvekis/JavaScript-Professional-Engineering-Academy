@@ -1,0 +1,336 @@
+{
+  "number": 77,
+  "openingQuestion": "You want the page to save a draft every few seconds, stop when the user leaves, and react once a file has finished loading. How do you tell JavaScript what to do later?",
+  "objective": "Pass callbacks to timers and asynchronous functions, cancel timers with clearTimeout and clearInterval, handle errors with error-first callbacks, and recognise callback nesting problems.",
+  "prerequisites": [
+    "lesson-076",
+    "lesson-023"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "async",
+    "callbacks"
+  ],
+  "starter": {
+    "code": "let ticks = 0;\nconst id = setInterval(() => {\n  ticks++;\n  console.log(\"autosave #\" + ticks);\n  if (ticks === 3) {\n    clearInterval(id);\n    console.log(\"autosave stopped\");\n  }\n}, 20);\n",
+    "note": "setInterval repeats a callback; keeping its id lets you stop it with clearInterval."
+  },
+  "beginner": [
+    "A **callback** is a function you pass to other code so it can call you back later: `setTimeout(save, 1000)` calls `save` after a second.",
+    "`setTimeout` and `setInterval` return an **id**. Pass it to `clearTimeout` or `clearInterval` to cancel the timer.",
+    "`setInterval(fn, ms)` calls `fn` again and again until you clear it. Always plan how an interval stops.",
+    "Many asynchronous functions take a callback that receives the result. A common Node.js style is **error-first**: `callback(error, result)`, with `error` null when things went well."
+  ],
+  "professional": [
+    "Passing `save()` instead of `save` runs the function immediately and schedules its return value. Pass the function itself, or wrap it: `() => save(draft)`.",
+    "Nested callbacks for steps that depend on each other drift to the right and duplicate error handling (\"callback hell\"). Named functions help; promises (Lesson 78) fix the structure.",
+    "Debouncing (restart a timer on every event) and throttling (allow at most one call per period) are timer patterns used for search boxes, resize handlers and autosave.",
+    "A callback API should call back exactly once, always asynchronously (never sometimes sync, sometimes async), and report errors through the callback rather than throwing."
+  ],
+  "definitions": [
+    {
+      "term": "Callback",
+      "definition": "A function passed to other code to be called later, often with a result."
+    },
+    {
+      "term": "setInterval",
+      "definition": "Calls a function repeatedly with a fixed delay until it is cleared."
+    },
+    {
+      "term": "clearTimeout / clearInterval",
+      "definition": "Cancel a scheduled timer using the id it returned."
+    },
+    {
+      "term": "Error-first callback",
+      "definition": "A callback whose first argument is an error (or null) and second is the result."
+    },
+    {
+      "term": "Debounce",
+      "definition": "Delay running a function until events have stopped arriving for a set time."
+    }
+  ],
+  "visual": {
+    "object": "object-057",
+    "title": "Callback execution explorer",
+    "caption": "Schedule callbacks with different delays, cancel some, and see when each one runs."
+  },
+  "prediction": {
+    "code": "const id = setTimeout(() => console.log(\"A\"), 20);\nsetTimeout(() => console.log(\"B\"), 10);\nclearTimeout(id);\nconsole.log(\"C\");\n",
+    "question": "What is printed?",
+    "options": [
+      "C B",
+      "C B A",
+      "A B C",
+      "B C"
+    ],
+    "answer": 0,
+    "explanation": "C is synchronous. The A timer is cancelled before it fires; B runs after 10 ms."
+  },
+  "debugging": "debug-077",
+  "scenario": {
+    "title": "Autosave in a writing app",
+    "text": "A writing app saves drafts with a debounced timer: each keystroke restarts a two-second countdown, so the server receives one save after the writer pauses rather than one per letter. Leaving the page clears the timer.",
+    "code": "let timer;\nfunction onType(text) {\n  clearTimeout(timer);\n  timer = setTimeout(() => console.log(\"saved: \" + text), 30);\n}\nonType(\"Hel\"); onType(\"Hello\"); onType(\"Hello!\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-077-1",
+      "typeLabel": "Concept",
+      "question": "What is a callback?",
+      "options": [
+        "A function passed to other code to be called later",
+        "A timer id",
+        "An error object",
+        "A loop"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "Ids identify timers.",
+        "Errors may be passed to callbacks.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-077-2",
+      "typeLabel": "Identify the bug",
+      "question": "Why is the message saved immediately?",
+      "options": [
+        "setTimeout needs a string",
+        "save(msg) is called now and its result is scheduled",
+        "1000 is too short",
+        "msg is undefined"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It takes a function.",
+        "Correct: pass () => save(msg).",
+        "Not the issue.",
+        "It is defined."
+      ],
+      "code": "setTimeout(save(msg), 1000);"
+    },
+    {
+      "id": "q-077-3",
+      "typeLabel": "Concept",
+      "question": "What do you need to stop a setInterval?",
+      "options": [
+        "The callback",
+        "The id it returned",
+        "The delay",
+        "Nothing, it stops itself"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not enough.",
+        "Correct.",
+        "No.",
+        "It repeats forever."
+      ]
+    },
+    {
+      "id": "q-077-4",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "error null",
+        "null 5",
+        "5 null",
+        "undefined 5"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No error here.",
+        "Correct: error-first.",
+        "Order is (error, result).",
+        "The error is null."
+      ],
+      "code": "function load(cb) { setTimeout(() => cb(null, 5), 0); }\nload((err, value) => console.log(err, value));"
+    },
+    {
+      "id": "q-077-5",
+      "typeLabel": "Concept",
+      "question": "What does debouncing do?",
+      "options": [
+        "Runs a function on every event",
+        "Waits until events stop for a while, then runs once",
+        "Runs exactly once ever",
+        "Cancels all timers"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the problem it solves.",
+        "Correct.",
+        "It can run many times.",
+        "Only its own timer."
+      ]
+    },
+    {
+      "id": "q-077-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Three steps depend on each other. Which is easier to maintain?",
+      "options": [
+        "Deeply nested anonymous callbacks",
+        "Named functions or promises with one place for errors",
+        "Global variables and timers",
+        "One huge function"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to follow.",
+        "Correct.",
+        "Fragile.",
+        "Hard to test."
+      ]
+    }
+  ],
+  "summary": [
+    "A callback is a function handed over to be called later.",
+    "Keep timer ids to cancel timers with clearTimeout and clearInterval.",
+    "Error-first callbacks report (error, result).",
+    "Debouncing restarts a timer so only the last event acts."
+  ],
+  "relatedProject": "project-35",
+  "next": "lesson-078",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "callbacks and timers",
+      "prompt": "Context: I am learning callbacks and timers in JavaScript.\nTask: Explain callbacks, setTimeout and setInterval with a kitchen timer analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "callbacks and timers drill",
+      "prompt": "Context: I have practised callbacks and timers.\nTask: Give me five programs using timers and clearTimeout and ask what they print.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "callbacks and timers bug",
+      "prompt": "Context: My setInterval never stops although I call clearInterval.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "callbacks and timers practice",
+      "prompt": "Context: I finished the callbacks and timers exercises.\nTask: Create three exercises on timers, cancelling and error-first callbacks.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "callbacks and timers review",
+      "prompt": "Context: Here is my code that uses callbacks and timers.\nTask: Review my callback code for nesting, missing error checks and timers that never stop.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-077",
+  "title": "Callbacks and timers",
+  "slug": "lesson-077-callbacks-and-timers",
+  "module": "M16",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Pass the function, do not call it",
+      "explanation": "Writing greet() runs it now; writing greet or an arrow function hands it over for later.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Hello, now",
+        "scheduled",
+        "Hello, timer"
+      ],
+      "mistakes": [
+        "Writing setTimeout(save(), 1000), which saves immediately."
+      ],
+      "challenge": "Pass an argument through setTimeout's third parameter instead of an arrow function.",
+      "concepts": [
+        "callbacks",
+        "function references"
+      ],
+      "difficulty": "beginner",
+      "feature": "callbacks and timers",
+      "appType": "notifications",
+      "id": "ex-077-01",
+      "files": {
+        "js": "examples/ex-077-01-pass-function.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Cancelling a timer",
+      "explanation": "clearTimeout stops a scheduled callback that has not run yet.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "one reminder scheduled, one cancelled",
+        "Reminder: meeting in 5 minutes"
+      ],
+      "mistakes": [
+        "Losing the timer id, which makes cancelling impossible."
+      ],
+      "challenge": "Cancel the reminder as well when a flag is true.",
+      "concepts": [
+        "clearTimeout",
+        "timer ids"
+      ],
+      "difficulty": "beginner",
+      "feature": "callbacks and timers",
+      "appType": "calendar",
+      "id": "ex-077-02",
+      "files": {
+        "js": "examples/ex-077-02-cancel.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Error-first callbacks",
+      "explanation": "The callback receives an error or a result, never both.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Found: Ben",
+        "Error: No user 9"
+      ],
+      "mistakes": [
+        "Ignoring the error argument and using a null result."
+      ],
+      "challenge": "Add a check that id is a number and report a TypeError through the callback.",
+      "concepts": [
+        "error-first",
+        "callback contracts"
+      ],
+      "difficulty": "intermediate",
+      "feature": "callbacks and timers",
+      "appType": "user lookup",
+      "id": "ex-077-03",
+      "files": {
+        "js": "examples/ex-077-03-error-first.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Debouncing a search box",
+      "explanation": "Each keystroke restarts the timer, so only the last one triggers a search.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Searching for: java"
+      ],
+      "mistakes": [
+        "Sending a request on every keystroke, which floods the server."
+      ],
+      "challenge": "Add a leading option that also searches on the first keystroke.",
+      "concepts": [
+        "debounce",
+        "closures",
+        "clearTimeout"
+      ],
+      "difficulty": "advanced",
+      "feature": "callbacks and timers",
+      "appType": "search box",
+      "id": "ex-077-04",
+      "files": {
+        "js": "examples/ex-077-04-debounce.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-077-a",
+    "exercise-077-b",
+    "exercise-077-c"
+  ]
+}

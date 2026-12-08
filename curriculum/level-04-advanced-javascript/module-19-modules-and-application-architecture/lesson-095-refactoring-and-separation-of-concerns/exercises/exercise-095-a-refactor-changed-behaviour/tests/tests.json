@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-095-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Matches the old behaviour",
+      "kind": "output",
+      "expect": [
+        "A B C F A",
+        "same: true"
+      ]
+    },
+    {
+      "name": "Boundary 80",
+      "kind": "value",
+      "expr": "grade(80)",
+      "expect": "B"
+    }
+  ]
+}

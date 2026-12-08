@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-099-b",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Finds old versions",
+      "kind": "output",
+      "expect": [
+        "[\"notes-v1\", \"notes-v2\"]",
+        "[]"
+      ]
+    },
+    {
+      "name": "Keeps other prefixes",
+      "kind": "value",
+      "expr": "oldCaches([\"app-v1\", \"x-v1\"], \"app-v2\", \"app-v\")",
+      "expect": [
+        "app-v1"
+      ]
+    }
+  ]
+}

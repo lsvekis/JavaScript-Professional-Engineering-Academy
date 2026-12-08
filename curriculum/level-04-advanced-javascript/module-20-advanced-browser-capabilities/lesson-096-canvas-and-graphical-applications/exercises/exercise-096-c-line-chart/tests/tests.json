@@ -1,0 +1,34 @@
+{
+  "exercise": "exercise-096-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the points",
+      "kind": "output",
+      "expect": [
+        "10,80 55,30 100,60 145,10 190,50"
+      ]
+    },
+    {
+      "name": "toPoints is pure",
+      "kind": "value",
+      "expr": "toPoints([0, 5], 100, 60, 0)",
+      "expect": [
+        {
+          "x": 0,
+          "y": 60
+        },
+        {
+          "x": 100,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "name": "Something is drawn at the highest point",
+      "kind": "value",
+      "expr": "ctx.getImageData(145, 10, 1, 1).data[3] > 0",
+      "expect": true
+    }
+  ]
+}

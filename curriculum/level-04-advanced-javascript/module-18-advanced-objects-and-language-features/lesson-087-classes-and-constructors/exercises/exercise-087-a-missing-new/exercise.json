@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The account has no balance",
+  "objective": "Create instances with new and use this correctly.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Ben: 50",
+      "TypeError then Ben: 0",
+      "Ben: 0",
+      "undefined: NaN"
+    ],
+    "answer": 1,
+    "explanation": "The method was detached from the object, so this is undefined inside it (class bodies are strict) and reading this.balance throws."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Call the method on the instance so the deposit reaches the account and the output is `Ben: 50`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "deposit 50",
+  "expectedOutput": "Ben: 50",
+  "hints": [
+    "What is this when you call deposit(50) on its own?",
+    "It is undefined: the method lost its object.",
+    "Call acc.deposit(50), or bind it: acc.deposit.bind(acc)."
+  ],
+  "id": "exercise-087-a",
+  "dir": "exercises/exercise-087-a-missing-new"
+}

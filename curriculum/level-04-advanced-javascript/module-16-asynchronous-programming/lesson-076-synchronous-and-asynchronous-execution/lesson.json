@@ -1,0 +1,336 @@
+{
+  "number": 76,
+  "openingQuestion": "A page asks a server for your profile and the answer takes half a second. Should everything on the page freeze while it waits?",
+  "objective": "Explain the difference between synchronous and asynchronous code, predict the order of output when work is scheduled for later, and recognise code that blocks the page.",
+  "prerequisites": [
+    "lesson-050",
+    "lesson-056"
+  ],
+  "estimatedMinutes": 40,
+  "skills": [
+    "async",
+    "execution-order"
+  ],
+  "starter": {
+    "code": "console.log(\"1. Order placed\");\nsetTimeout(() => console.log(\"3. Confirmation email sent\"), 100);\nconsole.log(\"2. Thank-you page shown\");\n",
+    "note": "Run it. The timer is set second but its message prints last: setTimeout schedules work for later and the program carries on."
+  },
+  "beginner": [
+    "**Synchronous** code runs one line after another. Each line finishes before the next one starts, so the output follows the order of the code.",
+    "Some work takes time: waiting for a server, a timer or a file. **Asynchronous** code starts that work, carries on with the next lines, and handles the result later.",
+    "`setTimeout(fn, ms)` is the simplest asynchronous tool: it asks JavaScript to call `fn` after at least `ms` milliseconds. The code after it runs straight away.",
+    "JavaScript runs your code on **one thread**. While a long loop runs, nothing else can happen: no clicks, no timers, no screen updates. That is called **blocking**."
+  ],
+  "professional": [
+    "The runtime (browser or Node.js) does the waiting: timers, network and disk run outside your JavaScript, and when they finish a callback is queued. Lesson 80 shows the queues in detail.",
+    "A delay is a minimum, not a promise: a 0 ms timer still waits until the current code has finished, and a busy thread delays every timer.",
+    "Values produced asynchronously are not available on the next line. Code that needs them must run inside the callback, after an `await`, or in a `.then` handler (Lessons 77 to 79).",
+    "Long synchronous work (big loops, heavy parsing) should be split into chunks, moved to a Web Worker (Lesson 97) or avoided, because it freezes the interface for every user."
+  ],
+  "definitions": [
+    {
+      "term": "Synchronous code",
+      "definition": "Code that runs in order, each statement finishing before the next starts."
+    },
+    {
+      "term": "Asynchronous code",
+      "definition": "Code that starts work now and handles its result later, letting other code run in the meantime."
+    },
+    {
+      "term": "Blocking",
+      "definition": "Synchronous work that keeps the single JavaScript thread busy, so nothing else can run until it ends."
+    },
+    {
+      "term": "setTimeout",
+      "definition": "A function that schedules a callback to run after at least the given number of milliseconds."
+    },
+    {
+      "term": "Single-threaded",
+      "definition": "Running one piece of JavaScript at a time on one call stack."
+    }
+  ],
+  "visual": {
+    "object": "object-056",
+    "title": "Call stack visualizer",
+    "caption": "Watch functions being pushed onto and popped off the call stack, and see that a timer's callback only runs once the stack is empty."
+  },
+  "prediction": {
+    "code": "console.log(\"one\");\nsetTimeout(() => console.log(\"two\"), 0);\nsetTimeout(() => console.log(\"three\"), 0);\nconsole.log(\"four\");\n",
+    "question": "In what order are the lines printed?",
+    "options": [
+      "one two three four",
+      "one four two three",
+      "one four three two",
+      "four one two three"
+    ],
+    "answer": 1,
+    "explanation": "The synchronous lines run first. Timers with the same delay run in the order they were scheduled."
+  },
+  "debugging": "debug-076",
+  "scenario": {
+    "title": "Keeping a checkout responsive",
+    "text": "An online shop calculates shipping options from a remote service. Instead of freezing the page while waiting, it shows a loading message, lets the shopper keep editing the cart, and fills in the options when the answer arrives.",
+    "code": "console.log(\"Calculating shipping...\");\nsetTimeout(() => console.log(\"Standard $4.99 | Express $12.50\"), 60);\nconsole.log(\"Cart is still editable\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-076-1",
+      "typeLabel": "Concept",
+      "question": "What does synchronous mean?",
+      "options": [
+        "Code that runs later",
+        "Each statement finishes before the next starts",
+        "Code that runs in parallel",
+        "Code inside a timer"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is asynchronous.",
+        "Correct.",
+        "JavaScript runs one thing at a time.",
+        "Timer callbacks are asynchronous."
+      ]
+    },
+    {
+      "id": "q-076-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "A B C",
+        "A C B",
+        "B A C",
+        "C A B"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The timer waits.",
+        "Correct.",
+        "A prints first.",
+        "The timer runs last."
+      ],
+      "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");"
+    },
+    {
+      "id": "q-076-3",
+      "typeLabel": "Concept",
+      "question": "Why does a long loop freeze a page?",
+      "options": [
+        "Loops are slow by design",
+        "JavaScript runs one thing at a time on one thread",
+        "The browser crashes",
+        "Timers stop working forever"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "It does not crash.",
+        "They run once the loop ends."
+      ]
+    },
+    {
+      "id": "q-076-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this print undefined?",
+      "options": [
+        "setTimeout is misspelled",
+        "The log runs before the timer sets data",
+        "data is a const",
+        "Arrow functions cannot set variables"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is spelled correctly.",
+        "Correct.",
+        "It is a let.",
+        "They can."
+      ],
+      "code": "let data;\nsetTimeout(() => { data = 5; }, 10);\nconsole.log(data);"
+    },
+    {
+      "id": "q-076-5",
+      "typeLabel": "Concept",
+      "question": "What does the delay in setTimeout(fn, 100) guarantee?",
+      "options": [
+        "fn runs exactly 100 ms later",
+        "fn runs at least 100 ms later",
+        "fn runs at most 100 ms later",
+        "fn runs 100 times"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It can be later if the thread is busy.",
+        "Correct.",
+        "Never earlier.",
+        "It runs once."
+      ]
+    },
+    {
+      "id": "q-076-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A button starts a heavy calculation. Which approach keeps the page responsive?",
+      "options": [
+        "A bigger while loop",
+        "Moving the work to a Web Worker or splitting it into chunks",
+        "Calling it twice",
+        "Using var instead of let"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That blocks longer.",
+        "Correct.",
+        "Twice the blocking.",
+        "Unrelated."
+      ]
+    }
+  ],
+  "summary": [
+    "Synchronous code runs line by line; asynchronous work finishes later.",
+    "setTimeout schedules a callback and the program continues.",
+    "Values produced later are not available on the next line.",
+    "Long synchronous work blocks the single JavaScript thread."
+  ],
+  "relatedProject": "project-31",
+  "next": "lesson-077",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "synchronous and asynchronous code",
+      "prompt": "Context: I am learning synchronous and asynchronous code in JavaScript.\nTask: Explain synchronous versus asynchronous code using a restaurant order as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "synchronous and asynchronous code drill",
+      "prompt": "Context: I have practised synchronous and asynchronous code.\nTask: Give me five short programs mixing console.log and setTimeout and ask me for the output order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "synchronous and asynchronous code bug",
+      "prompt": "Context: My variable is still empty when I log it, although a timer sets it.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "synchronous and asynchronous code practice",
+      "prompt": "Context: I finished the synchronous and asynchronous code exercises.\nTask: Create three exercises about predicting the order of timers and logs.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "synchronous and asynchronous code review",
+      "prompt": "Context: Here is my code that uses synchronous and asynchronous code.\nTask: Review my code and point out places where I use asynchronous results too early or block the page.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-076",
+  "title": "Synchronous and asynchronous execution",
+  "slug": "lesson-076-synchronous-and-asynchronous-execution",
+  "module": "M16",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Sync and async output order",
+      "explanation": "Synchronous lines run first; the timer callback runs afterwards.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "A: start",
+        "B: end of the script",
+        "C: timer finished"
+      ],
+      "mistakes": [
+        "Expecting a 0 ms timer to run immediately. It still waits until the current code is finished."
+      ],
+      "challenge": "Add a second timer with 50 ms and predict where it prints.",
+      "concepts": [
+        "setTimeout",
+        "execution order"
+      ],
+      "difficulty": "beginner",
+      "feature": "asynchronous basics",
+      "appType": "checkout",
+      "id": "ex-076-01",
+      "files": {
+        "js": "examples/ex-076-01-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A value that is not ready yet",
+      "explanation": "The variable is only filled in when the timer fires, so reading it straight away gives the old value.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "right after scheduling: null",
+        "inside the timer: Ada"
+      ],
+      "mistakes": [
+        "Using a value on the next line when it is produced asynchronously."
+      ],
+      "challenge": "Move the second console.log into the timer.",
+      "concepts": [
+        "timing",
+        "callbacks"
+      ],
+      "difficulty": "beginner",
+      "feature": "asynchronous basics",
+      "appType": "profile page",
+      "id": "ex-076-02",
+      "files": {
+        "js": "examples/ex-076-02-not-ready.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Blocking work delays everything",
+      "explanation": "A long loop keeps the thread busy, so the 0 ms timer has to wait for it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "loop finished: true",
+        "timer ran after the loop: true"
+      ],
+      "mistakes": [
+        "Running heavy loops in response to clicks, which freezes the page."
+      ],
+      "challenge": "Change 30 to 100. Does the timer order change?",
+      "concepts": [
+        "blocking",
+        "single thread"
+      ],
+      "difficulty": "intermediate",
+      "feature": "asynchronous basics",
+      "appType": "report generator",
+      "id": "ex-076-03",
+      "files": {
+        "js": "examples/ex-076-03-blocking.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A first network request",
+      "explanation": "fetch starts a request and the program continues; await pauses this code until the answer arrives. The academy answers requests to api.example.com with practice data.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "requesting user 1",
+        "received: Ada Park (admin)"
+      ],
+      "mistakes": [
+        "Forgetting await, which gives a Promise instead of the data."
+      ],
+      "challenge": "Request user 2 instead.",
+      "concepts": [
+        "fetch",
+        "await"
+      ],
+      "difficulty": "intermediate",
+      "feature": "asynchronous basics",
+      "appType": "user directory",
+      "id": "ex-076-04",
+      "files": {
+        "js": "examples/ex-076-04-fetch-preview.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-076-a",
+    "exercise-076-b",
+    "exercise-076-c"
+  ]
+}

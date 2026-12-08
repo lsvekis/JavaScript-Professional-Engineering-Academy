@@ -1,0 +1,4301 @@
+[
+ {
+  "id": "diagnostic",
+  "slug": "diagnostic",
+  "kind": "diagnostic",
+  "title": "Find your JavaScript level",
+  "description": "Twelve questions, about five minutes. Your answers place you on the roadmap; every lesson stays open whatever the result.",
+  "questions": [
+   {
+    "id": "d-01",
+    "band": "foundations",
+    "skill": "Output",
+    "question": "What does this print?",
+    "options": [
+     "2 + 3",
+     "5",
+     "23",
+     "An error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Without quotes, 2 + 3 is calculated.",
+     "Correct: the expression is evaluated, then printed.",
+     "That would happen with the string \"2\" + 3.",
+     "This is valid JavaScript."
+    ],
+    "code": "console.log(2 + 3);"
+   },
+   {
+    "id": "d-02",
+    "band": "foundations",
+    "skill": "Errors",
+    "question": "A program has a SyntaxError on line 3. What happens to lines 1 and 2?",
+    "options": [
+     "They run normally",
+     "They do not run either",
+     "Only line 1 runs",
+     "They run twice"
+    ],
+    "answer": 1,
+    "explanations": [
+     "A SyntaxError stops the whole program before it starts.",
+     "Correct: JavaScript reads the whole program first, so nothing runs.",
+     "Nothing runs at all.",
+     "Nothing runs at all."
+    ]
+   },
+   {
+    "id": "d-03",
+    "band": "foundations",
+    "skill": "Statements",
+    "question": "Which line is an expression that produces a value?",
+    "options": [
+     "let total;",
+     "price * 2",
+     "if (x) {}",
+     "// note"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is a declaration statement.",
+     "Correct: it evaluates to a number.",
+     "That is a statement.",
+     "Comments are ignored."
+    ]
+   },
+   {
+    "id": "d-04",
+    "band": "core",
+    "skill": "Variables",
+    "question": "What does this print?",
+    "options": [
+     "10",
+     "15",
+     "An error",
+     "undefined"
+    ],
+    "answer": 2,
+    "explanations": [
+     "const cannot be reassigned.",
+     "const cannot be reassigned.",
+     "Correct: TypeError: Assignment to constant variable.",
+     "The program stops with an error."
+    ],
+    "code": "const score = 10;\nscore = 15;\nconsole.log(score);"
+   },
+   {
+    "id": "d-05",
+    "band": "core",
+    "skill": "Types",
+    "question": "What does this print?",
+    "options": [
+     "7",
+     "\"34\"",
+     "34",
+     "NaN"
+    ],
+    "answer": 2,
+    "explanations": [
+     "+ with a string joins text.",
+     "The console shows strings without quotes.",
+     "Correct: \"3\" + 4 joins to the string 34.",
+     "Joining does not produce NaN."
+    ],
+    "code": "console.log(\"3\" + 4);"
+   },
+   {
+    "id": "d-06",
+    "band": "core",
+    "skill": "Functions",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "12",
+     "an error",
+     "6"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: the function calculates but does not return, so the result is undefined.",
+     "The value is never returned.",
+     "It runs without an error.",
+     "The value is never returned."
+    ],
+    "code": "function double(n) {\n  n * 2;\n}\nconsole.log(double(6));"
+   },
+   {
+    "id": "d-07",
+    "band": "intermediate",
+    "skill": "Arrays",
+    "question": "What does this print?",
+    "options": [
+     "[2, 4, 6]",
+     "[1, 2, 3]",
+     "12",
+     "6"
+    ],
+    "answer": 3,
+    "explanations": [
+     "filter would not change values; map would.",
+     "reduce combines values.",
+     "That would be the sum doubled.",
+     "Correct: reduce adds 1 + 2 + 3."
+    ],
+    "code": "const total = [1, 2, 3].reduce((sum, n) => sum + n, 0);\nconsole.log(total);"
+   },
+   {
+    "id": "d-08",
+    "band": "intermediate",
+    "skill": "Objects",
+    "question": "What does this print?",
+    "options": [
+     "Pen",
+     "undefined",
+     "an error",
+     "price"
+    ],
+    "answer": 1,
+    "explanations": [
+     "There is no name property.",
+     "Correct: reading a missing property gives undefined.",
+     "Reading a missing property is not an error.",
+     "Dot notation reads the property's value."
+    ],
+    "code": "const item = { title: \"Pen\", price: 2 };\nconsole.log(item.name);"
+   },
+   {
+    "id": "d-09",
+    "band": "intermediate",
+    "skill": "Closures",
+    "question": "What does this print?",
+    "options": [
+     "1 1",
+     "1 2",
+     "0 1",
+     "an error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The counter remembers its value between calls.",
+     "Correct: the inner function keeps its own count variable (a closure).",
+     "count is incremented before it is returned.",
+     "This is valid code."
+    ],
+    "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());"
+   },
+   {
+    "id": "d-10",
+    "band": "web",
+    "skill": "DOM",
+    "question": "Which line safely shows a product name typed by a user?",
+    "options": [
+     "el.innerHTML = name;",
+     "el.textContent = name;",
+     "document.write(name);",
+     "el.outerHTML = name;"
+    ],
+    "answer": 1,
+    "explanations": [
+     "innerHTML parses HTML, so it can run injected markup.",
+     "Correct: textContent treats the value as plain text.",
+     "document.write parses HTML and is discouraged.",
+     "outerHTML parses HTML too."
+    ]
+   },
+   {
+    "id": "d-11",
+    "band": "web",
+    "skill": "Events",
+    "question": "When does the message print?",
+    "options": [
+     "Immediately",
+     "Only when the button is clicked",
+     "Never",
+     "When the page closes"
+    ],
+    "answer": 1,
+    "explanations": [
+     "addEventListener registers the function for later.",
+     "Correct: the listener runs on each click.",
+     "It runs on each click.",
+     "It runs on each click."
+    ],
+    "code": "button.addEventListener(\"click\", () => {\n  console.log(\"clicked\");\n});"
+   },
+   {
+    "id": "d-12",
+    "band": "web",
+    "skill": "Async",
+    "question": "In what order are the lines printed?",
+    "options": [
+     "A B C",
+     "A C B",
+     "B A C",
+     "C B A"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The timer callback waits for the current code to finish.",
+     "Correct: setTimeout schedules B after the current script, even with 0 ms.",
+     "A is printed first.",
+     "A is printed first."
+    ],
+    "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");"
+   }
+  ],
+  "bands": [
+   {
+    "id": "foundations",
+    "title": "Running code, output and errors",
+    "threshold": 0.67,
+    "recommend": "Start with Module 1, Lesson 1. It builds the habits every later lesson relies on: running code, reading output and reading errors.",
+    "url": "lessons/lesson-001-what-is-javascript/",
+    "cta": "Start Lesson 1"
+   },
+   {
+    "id": "core",
+    "title": "Variables, types and functions",
+    "threshold": 0.67,
+    "recommend": "You know the basics. Continue with Module 2 (variables, strings, numbers and types), then Modules 3 to 5 on decisions, loops and functions, and build the Tip Calculator.",
+    "url": "lessons/lesson-006-variables-with-let-and-const/",
+    "cta": "Go to Lesson 6"
+   },
+   {
+    "id": "intermediate",
+    "title": "Arrays, objects and closures",
+    "threshold": 0.67,
+    "recommend": "Your foundations are solid. Build the Shopping Cart project, which uses arrays, objects and state; Level 2 lessons are planned and listed on the roadmap.",
+    "url": "projects/project-09-shopping-cart-price-calculator/",
+    "cta": "Open the Shopping Cart project"
+   },
+   {
+    "id": "web",
+    "title": "DOM, events and asynchronous code",
+    "threshold": 0.67,
+    "recommend": "You are ready for interactive web applications. Build the later Shopping Cart stages (DOM, events, state, persistence, testing) and use the Playground's browser page mode.",
+    "url": "projects/project-09-shopping-cart-price-calculator/#studio",
+    "cta": "Open the Project Studio"
+   }
+  ]
+ },
+ {
+  "id": "assessment-module-01",
+  "slug": "module-01-mastery",
+  "kind": "mastery",
+  "module": "M01",
+  "title": "Module 1 mastery assessment",
+  "description": "Ten questions and a practical task covering Lessons 1 to 5: hosts, output, statements, the console and reading errors.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m1-01",
+    "band": "m",
+    "skill": "Hosts",
+    "question": "Which feature is provided by the browser, not by the JavaScript language?",
+    "options": [
+     "Arrays",
+     "document.querySelector",
+     "if statements",
+     "Numbers"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Arrays are part of the language.",
+     "Correct: the DOM is a browser API.",
+     "Control flow is part of the language.",
+     "Numbers are part of the language."
+    ]
+   },
+   {
+    "id": "m1-02",
+    "band": "m",
+    "skill": "Output",
+    "question": "What does this print?",
+    "options": [
+     "Total: 10",
+     "Total:10",
+     "Total: 5 5",
+     "Total: 55"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: console.log puts one space between values.",
+     "There is a space between the values.",
+     "5 + 5 is calculated first.",
+     "Both are numbers, so they are added."
+    ],
+    "code": "console.log(\"Total:\", 5 + 5);"
+   },
+   {
+    "id": "m1-03",
+    "band": "m",
+    "skill": "Statements",
+    "question": "How many statements are on this line?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The semicolon ends the first statement.",
+     "Correct: two statements separated by a semicolon.",
+     "There are two.",
+     "There are two."
+    ],
+    "code": "let a = 1; console.log(a);"
+   },
+   {
+    "id": "m1-04",
+    "band": "m",
+    "skill": "Comments",
+    "question": "What does this print?",
+    "options": [
+     "1 then 2",
+     "Only 2",
+     "Only 1",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The first line is a comment.",
+     "Correct: the commented line does not run.",
+     "The first line is commented out.",
+     "The second line runs."
+    ],
+    "code": "// console.log(1);\nconsole.log(2);"
+   },
+   {
+    "id": "m1-05",
+    "band": "m",
+    "skill": "Errors",
+    "question": "What kind of error does this produce?",
+    "options": [
+     "SyntaxError",
+     "ReferenceError",
+     "TypeError",
+     "No error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The code is grammatically valid.",
+     "Correct: totl is not defined.",
+     "A TypeError is about using a value wrongly.",
+     "totl was never declared."
+    ],
+    "code": "const total = 10;\nconsole.log(totl);"
+   },
+   {
+    "id": "m1-06",
+    "band": "m",
+    "skill": "Errors",
+    "question": "The console says: TypeError: price is not a function. What is the most likely cause?",
+    "options": [
+     "A missing quote",
+     "Parentheses after a name that holds a number",
+     "A misspelled variable",
+     "An infinite loop"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That would be a SyntaxError.",
+     "Correct: () calls a value as a function.",
+     "That would be a ReferenceError.",
+     "That would time out."
+    ]
+   },
+   {
+    "id": "m1-07",
+    "band": "m",
+    "skill": "Console",
+    "question": "Which method shows an array of objects as rows and columns?",
+    "options": [
+     "console.log",
+     "console.table",
+     "console.group",
+     "console.error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "log prints the structure.",
+     "Correct.",
+     "group indents lines.",
+     "error prints in the error style."
+    ]
+   },
+   {
+    "id": "m1-08",
+    "band": "m",
+    "skill": "Expressions",
+    "question": "What does this print?",
+    "options": [
+     "16",
+     "20",
+     "12",
+     "14"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: * finishes before +, so 4 + 12.",
+     "That needs parentheses: (4 + 6) * 2.",
+     "That is only 6 * 2.",
+     "Check the precedence again."
+    ],
+    "code": "console.log(4 + 6 * 2);"
+   },
+   {
+    "id": "m1-09",
+    "band": "m",
+    "skill": "Debugging",
+    "question": "What is the best first step when code does not behave as expected?",
+    "options": [
+     "Rewrite it from scratch",
+     "Reproduce the problem and read the exact output or error",
+     "Ask someone else to fix it",
+     "Add more code"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Rewriting hides the cause.",
+     "Correct: reproduce, then locate.",
+     "Investigate first; then ask with evidence.",
+     "More code adds more places for bugs."
+    ]
+   },
+   {
+    "id": "m1-10",
+    "band": "m",
+    "skill": "Mindset",
+    "question": "A fix makes the error disappear but the total is still wrong. What next?",
+    "options": [
+     "Done: no error means it works",
+     "Compare the actual output with the expected output and investigate",
+     "Delete the console.log lines",
+     "Restart the browser"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No error does not mean correct.",
+     "Correct: verify behaviour, not just the absence of errors.",
+     "Output is your evidence.",
+     "That does not change the code."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Fix and finish the receipt",
+   "instructions": [
+    "The program should print a two-line receipt for 3 notebooks at 4.5 each.",
+    "Fix the syntax error first (read the error message: it names the line).",
+    "Then complete the second line so it prints `Total: 13.5`, calculated from price and quantity (do not type 13.5).",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const item = \"Notebook\";\nconst price = 4.5;\nconst quantity = 3;\n\nconsole.log(quantity + \" x \" + item);\nconsole.log(\"Total: \" + );\n",
+   "tests": [
+    {
+     "name": "The program runs without errors",
+     "kind": "noError"
+    },
+    {
+     "name": "Prints the receipt",
+     "kind": "output",
+     "expect": [
+      "3 x Notebook",
+      "Total: 13.5"
+     ]
+    },
+    {
+     "name": "The total is calculated, not typed",
+     "kind": "check",
+     "code": "return !/13\\.5/.test(__jspa.source) && /price\\s*\\*\\s*quantity|quantity\\s*\\*\\s*price/.test(__jspa.source)",
+     "expectText": "price * quantity appears and 13.5 does not"
+    }
+   ],
+   "solution": "const item = \"Notebook\";\nconst price = 4.5;\nconst quantity = 3;\n\nconsole.log(quantity + \" x \" + item);\nconsole.log(\"Total: \" + price * quantity);\n"
+  }
+ },
+ {
+  "id": "assessment-module-02",
+  "slug": "module-02-mastery",
+  "kind": "mastery",
+  "module": "M02",
+  "title": "Module 2 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 6 to 10: variables, strings, template literals, numbers, booleans and type conversion.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m2-01",
+    "band": "m",
+    "skill": "Variables",
+    "question": "Which declaration should hold a tax rate that never changes?",
+    "options": [
+     "let",
+     "const",
+     "var",
+     "No declaration"
+    ],
+    "answer": 1,
+    "explanations": [
+     "let allows reassignment, which is not needed.",
+     "Correct: const signals the value will not be reassigned.",
+     "var is legacy and function-scoped.",
+     "Undeclared variables are errors in strict code."
+    ]
+   },
+   {
+    "id": "m2-02",
+    "band": "m",
+    "skill": "Strings",
+    "question": "What does this print?",
+    "options": [
+     "ADA",
+     "Ada",
+     "ada",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: trim removes the spaces, toUpperCase capitalises.",
+     "toUpperCase changes every letter.",
+     "The letters become capitals.",
+     "Both methods exist on strings."
+    ],
+    "code": "console.log(\"  ada \".trim().toUpperCase());"
+   },
+   {
+    "id": "m2-03",
+    "band": "m",
+    "skill": "Template literals",
+    "question": "What does this print?",
+    "options": [
+     "Total: $12",
+     "Total: ${price * 2}",
+     "Total: $6 * 2",
+     "Total: 12"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: the expression inside ${ } is evaluated.",
+     "Backticks evaluate ${ }.",
+     "The multiplication happens first.",
+     "The $ before ${ is literal text."
+    ],
+    "code": "const price = 6;\nconsole.log(`Total: $${price * 2}`);"
+   },
+   {
+    "id": "m2-04",
+    "band": "m",
+    "skill": "Numbers",
+    "question": "What does this print?",
+    "options": [
+     "0.3",
+     "0.30000000000000004",
+     "0.30",
+     "NaN"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Binary floating point cannot store 0.1 exactly.",
+     "Correct.",
+     "No rounding happens automatically.",
+     "Both are numbers."
+    ],
+    "code": "console.log(0.1 + 0.2);"
+   },
+   {
+    "id": "m2-05",
+    "band": "m",
+    "skill": "Numbers",
+    "question": "Which rounds 12.345 to a money string with two decimals?",
+    "options": [
+     "Math.round(12.345)",
+     "12.345.toFixed(2)",
+     "parseInt(12.345)",
+     "String(12.345)"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That gives 12.",
+     "Correct: toFixed returns the string \"12.35\" (or \"12.34\" for some values due to binary rounding).",
+     "That gives 12.",
+     "That keeps all decimals."
+    ]
+   },
+   {
+    "id": "m2-06",
+    "band": "m",
+    "skill": "Booleans",
+    "question": "Which value is falsy?",
+    "options": [
+     "\"0\"",
+     "[]",
+     "0",
+     "\"false\""
+    ],
+    "answer": 2,
+    "explanations": [
+     "A non-empty string is truthy.",
+     "Arrays are always truthy.",
+     "Correct.",
+     "A non-empty string is truthy."
+    ]
+   },
+   {
+    "id": "m2-07",
+    "band": "m",
+    "skill": "Types",
+    "question": "What does this print?",
+    "options": [
+     "NaN",
+     "0",
+     "undefined",
+     "\"\""
+    ],
+    "answer": 1,
+    "explanations": [
+     "Number(\"\") is a well-known trap.",
+     "Correct: the empty string converts to 0.",
+     "Number always returns a number.",
+     "Number returns a number, not a string."
+    ],
+    "code": "console.log(Number(\"\"));"
+   },
+   {
+    "id": "m2-08",
+    "band": "m",
+    "skill": "Types",
+    "question": "What does this print?",
+    "options": [
+     "8",
+     "\"53\"",
+     "53",
+     "2"
+    ],
+    "answer": 2,
+    "explanations": [
+     "+ with a string joins.",
+     "The console shows strings without quotes.",
+     "Correct: \"5\" + 3 joins to the text 53.",
+     "That would be subtraction."
+    ],
+    "code": "console.log(\"5\" + 3);"
+   }
+  ],
+  "practical": {
+   "title": "Format a welcome message",
+   "instructions": [
+    "The program should print `Welcome, Ada Lovelace! You have 3 items worth $13.50.`",
+    "Clean the typed name (spaces and capitals) so it prints `Ada Lovelace` exactly.",
+    "Calculate the value from price and quantity and format it with toFixed(2).",
+    "Use one template literal for the message.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const typedFirst = \"  ada \";\nconst typedLast = \"LOVELACE\";\nconst price = 4.5;\nconst quantity = \"3\";\n\nconsole.log(\"Welcome, \" + typedFirst + \" \" + typedLast + \"!\");\n",
+   "tests": [
+    {
+     "name": "Prints the welcome message",
+     "kind": "output",
+     "expect": [
+      "Welcome, Ada Lovelace! You have 3 items worth $13.50."
+     ]
+    },
+    {
+     "name": "Uses a template literal",
+     "kind": "check",
+     "code": "return /`[^`]*\\$\\{/.test(__jspa.source)",
+     "expectText": "a template literal with ${ }"
+    },
+    {
+     "name": "The total is calculated",
+     "kind": "check",
+     "code": "return !/13\\.5/.test(__jspa.source) && /toFixed\\(2\\)/.test(__jspa.source)",
+     "expectText": "toFixed(2) and no typed 13.5"
+    }
+   ],
+   "solution": "const typedFirst = \"  ada \";\nconst typedLast = \"LOVELACE\";\nconst price = 4.5;\nconst quantity = \"3\";\n\nconst cap = (s) => s.trim().charAt(0).toUpperCase() + s.trim().slice(1).toLowerCase();\nconst qty = Number(quantity);\nconsole.log(`Welcome, ${cap(typedFirst)} ${cap(typedLast)}! You have ${qty} items worth $${(price * qty).toFixed(2)}.`);\n"
+  }
+ },
+ {
+  "id": "assessment-module-03",
+  "slug": "module-03-mastery",
+  "kind": "mastery",
+  "module": "M03",
+  "title": "Module 3 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 11 to 15: comparisons, logical operators, if/else, switch and decision rules.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m3-01",
+    "band": "m",
+    "skill": "Comparison",
+    "question": "What does this print?",
+    "options": [
+     "true",
+     "false"
+    ],
+    "answer": 1,
+    "explanations": [
+     "=== compares types too.",
+     "Correct: a string never strictly equals a number."
+    ],
+    "code": "console.log(\"7\" === 7);"
+   },
+   {
+    "id": "m3-02",
+    "band": "m",
+    "skill": "Logical operators",
+    "question": "What does this print?",
+    "options": [
+     "true",
+     "false",
+     "\"Guest\"",
+     "\"\""
+    ],
+    "answer": 2,
+    "explanations": [
+     "|| returns an operand, not always a boolean.",
+     "|| returns an operand.",
+     "Correct: \"\" is falsy, so the right side is returned.",
+     "The left side is falsy, so it is skipped."
+    ],
+    "code": "const name = \"\";\nconsole.log(name || \"Guest\");"
+   },
+   {
+    "id": "m3-03",
+    "band": "m",
+    "skill": "Conditionals",
+    "question": "With total = 75, what is printed?",
+    "options": [
+     "9.99",
+     "4.99",
+     "0",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "75 is at least 50.",
+     "Correct: the first true condition is total >= 50.",
+     "75 is below 100.",
+     "One branch always runs."
+    ],
+    "code": "const total = 75;\nif (total >= 100) console.log(0);\nelse if (total >= 50) console.log(4.99);\nelse console.log(9.99);"
+   },
+   {
+    "id": "m3-04",
+    "band": "m",
+    "skill": "Conditionals",
+    "question": "What is wrong with this order?",
+    "options": [
+     "Nothing",
+     "The >= 50 check catches 120 before the >= 100 check",
+     "else is missing",
+     "=== should be used"
+    ],
+    "answer": 1,
+    "explanations": [
+     "120 gets the wrong rate.",
+     "Correct: check the highest band first.",
+     "else is present.",
+     "Ranges need >=."
+    ],
+    "code": "if (total >= 50) rate = 4.99;\nelse if (total >= 100) rate = 0;\nelse rate = 9.99;"
+   },
+   {
+    "id": "m3-05",
+    "band": "m",
+    "skill": "Switch",
+    "question": "What is printed when plan is \"pro\"?",
+    "options": [
+     "12",
+     "12 then 30",
+     "30",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "There is no break after the pro case.",
+     "Correct: execution falls through into the team case.",
+     "The pro case runs first.",
+     "The pro case matches."
+    ],
+    "code": "switch (plan) {\n  case \"pro\":\n    console.log(12);\n  case \"team\":\n    console.log(30);\n    break;\n}"
+   },
+   {
+    "id": "m3-06",
+    "band": "m",
+    "skill": "Ternary",
+    "question": "What does this print?",
+    "options": [
+     "adult",
+     "minor",
+     "true",
+     "17"
+    ],
+    "answer": 1,
+    "explanations": [
+     "17 is not >= 18.",
+     "Correct.",
+     "The ternary returns one of the two strings.",
+     "It returns a label."
+    ],
+    "code": "const age = 17;\nconsole.log(age >= 18 ? \"adult\" : \"minor\");"
+   },
+   {
+    "id": "m3-07",
+    "band": "m",
+    "skill": "Boundaries",
+    "question": "A rule says \"15 or older\". Which ages must you test?",
+    "options": [
+     "15 only",
+     "14, 15 and 16",
+     "1 and 100",
+     "Any one age"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Also test either side.",
+     "Correct: just below, exactly at and just above the boundary.",
+     "Those miss the boundary.",
+     "One age cannot show an off-by-one error."
+    ]
+   },
+   {
+    "id": "m3-08",
+    "band": "m",
+    "skill": "Truthiness",
+    "question": "Why does `if (quantity)` reject a valid quantity of 0?",
+    "options": [
+     "0 is not a number",
+     "0 is falsy",
+     "if needs ===",
+     "quantity is a string"
+    ],
+    "answer": 1,
+    "explanations": [
+     "0 is a number.",
+     "Correct: check quantity >= 0 or Number.isFinite(quantity) instead.",
+     "if accepts any expression.",
+     "It is a number here."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Delivery fee rules",
+   "instructions": [
+    "Members always get free delivery.",
+    "Otherwise orders of $50 or more cost $4.99, and smaller orders cost $9.99.",
+    "Set `fee` for each customer with if / else if / else and print the three fees as `0 4.99 9.99`.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const customers = [\n  { member: true, total: 20 },\n  { member: false, total: 50 },\n  { member: false, total: 49.99 }\n];\nconst fees = [];\nfor (const c of customers) {\n  let fee = 9.99;\n  // TODO: apply the rules\n  fees.push(fee);\n}\nconsole.log(fees.join(\" \"));\n",
+   "tests": [
+    {
+     "name": "Prints the three fees",
+     "kind": "output",
+     "expect": [
+      "0 4.99 9.99"
+     ]
+    },
+    {
+     "name": "Uses else if",
+     "kind": "check",
+     "code": "return /else\\s+if/.test(__jspa.source)",
+     "expectText": "an else if branch"
+    }
+   ],
+   "solution": "const customers = [\n  { member: true, total: 20 },\n  { member: false, total: 50 },\n  { member: false, total: 49.99 }\n];\nconst fees = [];\nfor (const c of customers) {\n  let fee;\n  if (c.member) fee = 0;\n  else if (c.total >= 50) fee = 4.99;\n  else fee = 9.99;\n  fees.push(fee);\n}\nconsole.log(fees.join(\" \"));\n"
+  }
+ },
+ {
+  "id": "assessment-module-04",
+  "slug": "module-04-mastery",
+  "kind": "mastery",
+  "module": "M04",
+  "title": "Module 4 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 16 to 20: for, while and do...while loops, break and continue, nested loops and loop patterns.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m4-01",
+    "band": "m",
+    "skill": "for loops",
+    "question": "How many lines are printed?",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "0"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Count 0 to 4.",
+     "Correct.",
+     "The condition is < 5.",
+     "The condition starts true."
+    ],
+    "code": "for (let i = 0; i < 5; i++) console.log(i);"
+   },
+   {
+    "id": "m4-02",
+    "band": "m",
+    "skill": "Arrays",
+    "question": "Why does this print undefined at the end?",
+    "options": [
+     "i starts at 0",
+     "<= reads one index past the end",
+     "for...of is needed",
+     "The array is empty"
+    ],
+    "answer": 1,
+    "explanations": [
+     "0 is correct.",
+     "Correct: use i < list.length.",
+     "Not required.",
+     "It has items."
+    ],
+    "code": "const list = [\"a\", \"b\"];\nfor (let i = 0; i <= list.length; i++) console.log(list[i]);"
+   },
+   {
+    "id": "m4-03",
+    "band": "m",
+    "skill": "while loops",
+    "question": "What is printed?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "It never ends"
+    ],
+    "answer": 1,
+    "explanations": [
+     "One more doubling happens.",
+     "Correct: 1 → 2 → 4 → 8 → 16, four passes.",
+     "Count the passes.",
+     "n grows each pass."
+    ],
+    "code": "let n = 1, steps = 0;\nwhile (n < 10) { n *= 2; steps++; }\nconsole.log(steps);"
+   },
+   {
+    "id": "m4-04",
+    "band": "m",
+    "skill": "do...while",
+    "question": "How many times does the body run when the condition is false from the start?",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "Forever"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is while.",
+     "Correct.",
+     "Only once.",
+     "The condition is false."
+    ]
+   },
+   {
+    "id": "m4-05",
+    "band": "m",
+    "skill": "break and continue",
+    "question": "What is printed?",
+    "options": [
+     "1 2 3 4",
+     "1 3",
+     "1 3 4",
+     "1"
+    ],
+    "answer": 1,
+    "explanations": [
+     "2 is skipped and 4 is never reached.",
+     "Correct: continue skips 2, break stops at 4.",
+     "break stops at 4.",
+     "continue does not stop the loop."
+    ],
+    "code": "let out = \"\";\nfor (let i = 1; i <= 5; i++) {\n  if (i === 2) continue;\n  if (i === 4) break;\n  out += i + \" \";\n}\nconsole.log(out.trim());"
+   },
+   {
+    "id": "m4-06",
+    "band": "m",
+    "skill": "Nested loops",
+    "question": "How many times does the inner body run?",
+    "options": [
+     "8",
+     "15",
+     "5",
+     "3"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Multiply, do not add.",
+     "Correct: 3 × 5.",
+     "That is the inner count.",
+     "That is the outer count."
+    ],
+    "code": "for (let r = 0; r < 3; r++)\n  for (let c = 0; c < 5; c++) {/* body */}"
+   },
+   {
+    "id": "m4-07",
+    "band": "m",
+    "skill": "Patterns",
+    "question": "Why is this maximum wrong for [-4, -9]?",
+    "options": [
+     "It should use <",
+     "max starts at 0, which is not in the data",
+     "for...of skips negatives",
+     "Math.max is required"
+    ],
+    "answer": 1,
+    "explanations": [
+     "> is right for a maximum.",
+     "Correct: start from the first element.",
+     "It reads every value.",
+     "A loop works."
+    ],
+    "code": "let max = 0;\nfor (const v of data) if (v > max) max = v;"
+   },
+   {
+    "id": "m4-08",
+    "band": "m",
+    "skill": "Edge cases",
+    "question": "An average of an empty list prints NaN. What is the fix?",
+    "options": [
+     "Use parseInt",
+     "Check the length before dividing",
+     "Use a while loop",
+     "Start sum at 1"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not related.",
+     "Correct: decide what an empty list returns.",
+     "The loop type is not the problem.",
+     "That would make every average wrong."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Weekly step report",
+   "instructions": [
+    "Use one loop over `steps` to find the total, the number of days with at least 10000 steps and the best day.",
+    "Print `Total 61500, goal met on 3 days, best 14000`.",
+    "Do not type the answers: calculate them.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const steps = [8000, 12000, 9500, 14000, 6000, 10000, 2000];\nconst GOAL = 10000;\n",
+   "tests": [
+    {
+     "name": "Prints the report",
+     "kind": "output",
+     "expect": [
+      "Total 61500, goal met on 3 days, best 14000"
+     ]
+    },
+    {
+     "name": "Uses a loop",
+     "kind": "check",
+     "code": "return /\\b(for|while)\\s*\\(/.test(__jspa.source) && !/61500/.test(__jspa.source)",
+     "expectText": "a loop and no typed total"
+    }
+   ],
+   "solution": "const steps = [8000, 12000, 9500, 14000, 6000, 10000, 2000];\nconst GOAL = 10000;\nlet total = 0, goalDays = 0, best = steps[0];\nfor (const s of steps) {\n  total += s;\n  if (s >= GOAL) goalDays++;\n  if (s > best) best = s;\n}\nconsole.log(`Total ${total}, goal met on ${goalDays} days, best ${best}`);\n"
+  }
+ },
+ {
+  "id": "assessment-module-05",
+  "slug": "module-05-mastery",
+  "kind": "mastery",
+  "module": "M05",
+  "title": "Module 5 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 21 to 25: declarations, parameters, return values, arrow functions and composing functions.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m5-01",
+    "band": "m",
+    "skill": "Functions",
+    "question": "What does this print?",
+    "options": [
+     "Hi",
+     "Nothing",
+     "[Function hi]",
+     "An error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The function is never called.",
+     "Correct: add hi() to run it.",
+     "The function is not logged.",
+     "Defining a function is valid."
+    ],
+    "code": "function hi() { console.log(\"Hi\"); }"
+   },
+   {
+    "id": "m5-02",
+    "band": "m",
+    "skill": "Hoisting",
+    "question": "Which can be called before the line where it is defined?",
+    "options": [
+     "const f = () => {}",
+     "function f() {}",
+     "const f = function () {}",
+     "None"
+    ],
+    "answer": 1,
+    "explanations": [
+     "const is not available before its line.",
+     "Correct: declarations are hoisted.",
+     "const is not available before its line.",
+     "Declarations can."
+    ]
+   },
+   {
+    "id": "m5-03",
+    "band": "m",
+    "skill": "Parameters",
+    "question": "What does this print?",
+    "options": [
+     "Ada, Canada",
+     "Ada, undefined",
+     "Ada, null",
+     "An error"
+    ],
+    "answer": 2,
+    "explanations": [
+     "The default is not used for null.",
+     "null was passed.",
+     "Correct: defaults only replace undefined.",
+     "This is valid."
+    ],
+    "code": "function label(name, country = \"Canada\") {\n  console.log(`${name}, ${country}`);\n}\nlabel(\"Ada\", null);"
+   },
+   {
+    "id": "m5-04",
+    "band": "m",
+    "skill": "Return",
+    "question": "What does this print?",
+    "options": [
+     "NaN",
+     "10",
+     "undefined",
+     "5"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: add() returns undefined and undefined + 5 is NaN.",
+     "Nothing is returned.",
+     "The + produces NaN.",
+     "The sum is NaN."
+    ],
+    "code": "function add(a, b) { console.log(a + b); }\nconsole.log(add(2, 3) + 5);"
+   },
+   {
+    "id": "m5-05",
+    "band": "m",
+    "skill": "Arrow functions",
+    "question": "What does this print?",
+    "options": [
+     "16",
+     "undefined",
+     "An error",
+     "4"
+    ],
+    "answer": 1,
+    "explanations": [
+     "A block body needs return.",
+     "Correct.",
+     "This is valid.",
+     "The body runs but returns nothing."
+    ],
+    "code": "const sq = (n) => { n * n; };\nconsole.log(sq(4));"
+   },
+   {
+    "id": "m5-06",
+    "band": "m",
+    "skill": "Arrow functions",
+    "question": "Which returns an object { id: 1 }?",
+    "options": [
+     "() => { id: 1 }",
+     "() => ({ id: 1 })",
+     "() => [id: 1]",
+     "() => id: 1"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Braces start a block body.",
+     "Correct: wrap the object in parentheses.",
+     "That is not valid.",
+     "That is not valid."
+    ]
+   },
+   {
+    "id": "m5-07",
+    "band": "m",
+    "skill": "Composition",
+    "question": "What does this print?",
+    "options": [
+     "11",
+     "12",
+     "10",
+     "22"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: half(20) is 10, then plus one is 11.",
+     "half runs first.",
+     "One is added afterwards.",
+     "Nothing is doubled."
+    ],
+    "code": "const half = (n) => n / 2;\nconst plusOne = (n) => n + 1;\nconsole.log(plusOne(half(20)));"
+   },
+   {
+    "id": "m5-08",
+    "band": "m",
+    "skill": "Design",
+    "question": "Which function name best follows single responsibility?",
+    "options": [
+     "readCalculateAndShow",
+     "calculateTip",
+     "handleEverything",
+     "stuff"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Three jobs.",
+     "Correct.",
+     "Too broad.",
+     "Says nothing."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Bill splitter functions",
+   "instructions": [
+    "Write `tipFor(bill, percent)` and `share(bill, percent, people = 1)` that return numbers and do not print.",
+    "`share` must use `tipFor`.",
+    "Print `share(90, 20, 4).toFixed(2)` and `share(30, 10).toFixed(2)`: `27.00` and `33.00`.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "// write tipFor and share here\n\nconsole.log(share(90, 20, 4).toFixed(2));\nconsole.log(share(30, 10).toFixed(2));\n",
+   "tests": [
+    {
+     "name": "Prints both shares",
+     "kind": "output",
+     "expect": [
+      "27.00",
+      "33.00"
+     ]
+    },
+    {
+     "name": "tipFor returns the tip",
+     "kind": "value",
+     "expr": "tipFor(50, 10)",
+     "expect": 5
+    },
+    {
+     "name": "share uses a default of 1 person",
+     "kind": "value",
+     "expr": "share(10, 0)",
+     "expect": 10
+    },
+    {
+     "name": "share calls tipFor",
+     "kind": "check",
+     "code": "const i = __jspa.source.search(/share\\s*(=|\\()/); return i >= 0 && /tipFor\\s*\\(/.test(__jspa.source.slice(i))",
+     "expectText": "share calls tipFor"
+    }
+   ],
+   "solution": "const tipFor = (bill, percent) => bill * percent / 100;\nfunction share(bill, percent, people = 1) {\n  return (bill + tipFor(bill, percent)) / people;\n}\n\nconsole.log(share(90, 20, 4).toFixed(2));\nconsole.log(share(30, 10).toFixed(2));\n"
+  }
+ },
+ {
+  "id": "assessment-module-06",
+  "slug": "module-06-mastery",
+  "kind": "mastery",
+  "module": "M06",
+  "title": "Module 6 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 26 to 30: creating and accessing arrays, adding and removing items, searching, sorting and iterating.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m6-01",
+    "band": "m",
+    "skill": "Arrays",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "\"c\"",
+     "\"b\"",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: brackets do not count from the end.",
+     "Use at(-1) for that.",
+     "Not this index.",
+     "Reading a missing index is not an error."
+    ],
+    "code": "const a = [\"a\", \"b\", \"c\"];\nconsole.log(a[-1]);"
+   },
+   {
+    "id": "m6-02",
+    "band": "m",
+    "skill": "Arrays",
+    "question": "What does push return?",
+    "options": [
+     "The new length",
+     "The added item",
+     "The array",
+     "undefined"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "pop returns an item; push returns the length.",
+     "It returns a number.",
+     "It returns the length."
+    ],
+    "code": "const list = [\"x\"];\nconsole.log(list.push(\"y\"));"
+   },
+   {
+    "id": "m6-03",
+    "band": "m",
+    "skill": "Mutation",
+    "question": "Which method leaves the original array unchanged?",
+    "options": [
+     "splice",
+     "sort",
+     "slice",
+     "reverse"
+    ],
+    "answer": 2,
+    "explanations": [
+     "splice mutates.",
+     "sort mutates.",
+     "Correct.",
+     "reverse mutates."
+    ]
+   },
+   {
+    "id": "m6-04",
+    "band": "m",
+    "skill": "Sorting",
+    "question": "What does this print?",
+    "options": [
+     "[1, 5, 10]",
+     "[1, 10, 5]",
+     "[10, 5, 1]",
+     "[5, 1, 10]"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That needs a compare function.",
+     "Correct: the default sort compares text.",
+     "Not descending.",
+     "Not this order."
+    ],
+    "code": "console.log([10, 5, 1].sort());"
+   },
+   {
+    "id": "m6-05",
+    "band": "m",
+    "skill": "Searching",
+    "question": "What does this print?",
+    "options": [
+     "-1",
+     "1",
+     "true",
+     "undefined"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: indexOf uses ===, and the objects are different.",
+     "No match is found.",
+     "indexOf returns a number.",
+     "It returns -1."
+    ],
+    "code": "const items = [{ id: 1 }];\nconsole.log(items.indexOf({ id: 1 }));"
+   },
+   {
+    "id": "m6-06",
+    "band": "m",
+    "skill": "Searching",
+    "question": "Which finds the first product with stock 0?",
+    "options": [
+     "products.filter((p) => p.stock === 0)",
+     "products.find((p) => p.stock === 0)",
+     "products.includes(0)",
+     "products.indexOf(0)"
+    ],
+    "answer": 1,
+    "explanations": [
+     "filter returns all of them in an array.",
+     "Correct.",
+     "Compares whole items with 0.",
+     "Compares whole items with 0."
+    ]
+   },
+   {
+    "id": "m6-07",
+    "band": "m",
+    "skill": "Iteration",
+    "question": "What does this print?",
+    "options": [
+     "0 a 1 b",
+     "a b",
+     "0 1",
+     "[0, \"a\"] [1, \"b\"]"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "entries also gives indexes.",
+     "entries also gives values.",
+     "The pairs are destructured."
+    ],
+    "code": "let out = \"\";\nfor (const [i, v] of [\"a\", \"b\"].entries()) out += i + \" \" + v + \" \";\nconsole.log(out.trim());"
+   },
+   {
+    "id": "m6-08",
+    "band": "m",
+    "skill": "Design",
+    "question": "A function must return a cart with one item removed, without changing the caller's array. Which is right?",
+    "options": [
+     "cart.splice(i, 1); return cart;",
+     "return cart.filter((_, j) => j !== i);",
+     "delete cart[i]; return cart;",
+     "cart.length--; return cart;"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Mutates the caller's array.",
+     "Correct: filter returns a new array.",
+     "Leaves a hole and mutates.",
+     "Removes the wrong item and mutates."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Playlist manager",
+   "instructions": [
+    "Write `addSong(list, song)` that returns a new array with song at the end, unless it is already there (then return a copy unchanged).",
+    "Write `removeSong(list, song)` that returns a new array without that song.",
+    "Neither function may change `list`. Print the two lines shown in the starter.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const playlist = [\"Intro\", \"Rain\"];\n// write addSong and removeSong here\n\nconsole.log(addSong(playlist, \"Sun\"));\nconsole.log(removeSong(playlist, \"Intro\"), playlist);\n",
+   "tests": [
+    {
+     "name": "Prints the lists",
+     "kind": "output",
+     "expect": [
+      "[\"Intro\", \"Rain\", \"Sun\"]",
+      "[\"Rain\"] [\"Intro\", \"Rain\"]"
+     ]
+    },
+    {
+     "name": "No duplicates",
+     "kind": "value",
+     "expr": "addSong([\"A\"], \"A\")",
+     "expect": [
+      "A"
+     ]
+    },
+    {
+     "name": "Returns a new array",
+     "kind": "value",
+     "expr": "(() => { const l = [\"A\"]; return addSong(l, \"A\") !== l && removeSong(l, \"B\") !== l; })()",
+     "expect": true
+    }
+   ],
+   "solution": "const playlist = [\"Intro\", \"Rain\"];\nconst addSong = (list, song) => list.includes(song) ? [...list] : [...list, song];\nconst removeSong = (list, song) => list.filter((s) => s !== song);\n\nconsole.log(addSong(playlist, \"Sun\"));\nconsole.log(removeSong(playlist, \"Intro\"), playlist);\n"
+  }
+ },
+ {
+  "id": "assessment-module-07",
+  "slug": "module-07-mastery",
+  "kind": "mastery",
+  "module": "M07",
+  "title": "Module 7 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 31 to 35: forEach, map, filter, reduce and processing pipelines.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m7-01",
+    "band": "m",
+    "skill": "forEach",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "[2, 4]",
+     "[1, 2]",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: forEach always returns undefined.",
+     "That would be map.",
+     "Not returned.",
+     "Valid."
+    ],
+    "code": "const r = [1, 2].forEach((n) => n * 2);\nconsole.log(r);"
+   },
+   {
+    "id": "m7-02",
+    "band": "m",
+    "skill": "map",
+    "question": "What does this print?",
+    "options": [
+     "[2, 4, 6]",
+     "[undefined, undefined, undefined]",
+     "undefined",
+     "[1, 2, 3]"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The block body has no return.",
+     "Correct.",
+     "map always returns an array.",
+     "The values are replaced."
+    ],
+    "code": "console.log([1, 2, 3].map((n) => { n * 2; }));"
+   },
+   {
+    "id": "m7-03",
+    "band": "m",
+    "skill": "filter",
+    "question": "What does this print?",
+    "options": [
+     "[1, 2, \"a\"]",
+     "[0, \"\", null]",
+     "[1, 2]",
+     "[]"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: falsy values are dropped.",
+     "Those are the dropped ones.",
+     "\"a\" is truthy.",
+     "Some values are truthy."
+    ],
+    "code": "console.log([0, 1, 2, \"\", \"a\", null].filter((x) => x));"
+   },
+   {
+    "id": "m7-04",
+    "band": "m",
+    "skill": "reduce",
+    "question": "What does this print?",
+    "options": [
+     "10",
+     "6",
+     "4",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: 0 + 1 + 2 + 3 + 4.",
+     "Missing the last item.",
+     "That is the last item only.",
+     "Valid."
+    ],
+    "code": "console.log([1, 2, 3, 4].reduce((t, n) => t + n, 0));"
+   },
+   {
+    "id": "m7-05",
+    "band": "m",
+    "skill": "reduce",
+    "question": "Why does this throw a TypeError?",
+    "options": [
+     "reduce of an empty array with no initial value",
+     "t is const",
+     "The callback is wrong",
+     "Arrays cannot be reduced"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: pass 0 as the initial value.",
+     "Not relevant.",
+     "The callback is fine.",
+     "They can."
+    ],
+    "code": "const total = [].reduce((t, n) => t + n);"
+   },
+   {
+    "id": "m7-06",
+    "band": "m",
+    "skill": "Callbacks",
+    "question": "What is a callback?",
+    "options": [
+     "A function passed to another function to be called by it",
+     "A function that calls itself",
+     "A return value",
+     "An error handler only"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "That is recursion.",
+     "Not a function.",
+     "Callbacks have many uses."
+    ]
+   },
+   {
+    "id": "m7-07",
+    "band": "m",
+    "skill": "Pipelines",
+    "question": "What does this print?",
+    "options": [
+     "[20, 40]",
+     "[10, 30]",
+     "60",
+     "[2, 4]"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "filter keeps the even numbers.",
+     "There is no reduce.",
+     "map multiplies them."
+    ],
+    "code": "console.log([1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * 10));"
+   },
+   {
+    "id": "m7-08",
+    "band": "m",
+    "skill": "Design",
+    "question": "Which pipeline reads most clearly?",
+    "options": [
+     "One reduce doing filtering, mapping and summing",
+     "filter, then map, then reduce with named callbacks",
+     "A for loop with five flags",
+     "Nested forEach calls pushing into outer arrays"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Hard to read and test.",
+     "Correct.",
+     "Harder to follow.",
+     "Side effects everywhere."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Order revenue pipeline",
+   "instructions": [
+    "Use filter, map and reduce (no loops) to calculate revenue from orders whose status is \"paid\".",
+    "Each order's revenue is `qty * price`. Print `Revenue: 74.5`.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const orders = [\n  { status: \"paid\", qty: 2, price: 12.5 },\n  { status: \"refunded\", qty: 1, price: 30 },\n  { status: \"paid\", qty: 3, price: 16.5 }\n];\n// calculate revenue here\n",
+   "tests": [
+    {
+     "name": "Prints the revenue",
+     "kind": "output",
+     "expect": [
+      "Revenue: 74.5"
+     ]
+    },
+    {
+     "name": "Uses filter, map and reduce",
+     "kind": "check",
+     "code": "return /\\.filter\\(/.test(__jspa.source) && /\\.map\\(/.test(__jspa.source) && /\\.reduce\\(/.test(__jspa.source) && !/\\b(for|while)\\s*\\(/.test(__jspa.source)",
+     "expectText": "filter, map and reduce, no loops"
+    }
+   ],
+   "solution": "const orders = [\n  { status: \"paid\", qty: 2, price: 12.5 },\n  { status: \"refunded\", qty: 1, price: 30 },\n  { status: \"paid\", qty: 3, price: 16.5 }\n];\nconst revenue = orders\n  .filter((o) => o.status === \"paid\")\n  .map((o) => o.qty * o.price)\n  .reduce((sum, r) => sum + r, 0);\nconsole.log(`Revenue: ${revenue}`);\n"
+  }
+ },
+ {
+  "id": "assessment-module-08",
+  "slug": "module-08-mastery",
+  "kind": "mastery",
+  "module": "M08",
+  "title": "Module 8 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 36 to 40: objects, methods and dynamic keys, nested data, references and copying, and data modeling.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m8-01",
+    "band": "m",
+    "skill": "Objects",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "An error",
+     "null",
+     "\"\""
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: a missing property is undefined.",
+     "Reading a missing property is not an error.",
+     "It is undefined.",
+     "It is undefined."
+    ],
+    "code": "const u = { name: \"Ada\" };\nconsole.log(u.email);"
+   },
+   {
+    "id": "m8-02",
+    "band": "m",
+    "skill": "Dynamic keys",
+    "question": "What does this print?",
+    "options": [
+     "dark",
+     "undefined",
+     "theme",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: brackets use the variable's value.",
+     "The key exists.",
+     "The value is printed.",
+     "Valid."
+    ],
+    "code": "const s = { theme: \"dark\" };\nconst key = \"theme\";\nconsole.log(s[key]);"
+   },
+   {
+    "id": "m8-03",
+    "band": "m",
+    "skill": "Methods",
+    "question": "What does this print?",
+    "options": [
+     "Hi, Ada",
+     "Hi, undefined",
+     "An error",
+     "Hi, this.name"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: this is the object before the dot.",
+     "The method is called on user.",
+     "Valid.",
+     "Template literals insert values."
+    ],
+    "code": "const user = { name: \"Ada\", greet() { return `Hi, ${this.name}`; } };\nconsole.log(user.greet());"
+   },
+   {
+    "id": "m8-04",
+    "band": "m",
+    "skill": "Nested data",
+    "question": "Why does this throw?",
+    "options": [
+     "order.customer is undefined",
+     "name is reserved",
+     "order is const",
+     "Dot notation is invalid"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: reading .name of undefined throws.",
+     "It is not reserved.",
+     "Not relevant.",
+     "It is valid."
+    ],
+    "code": "const order = { id: 1 };\nconsole.log(order.customer.name);"
+   },
+   {
+    "id": "m8-05",
+    "band": "m",
+    "skill": "References",
+    "question": "What does this print?",
+    "options": [
+     "5",
+     "2",
+     "undefined",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: both names refer to one object.",
+     "The object was changed through b.",
+     "It has a value.",
+     "Valid."
+    ],
+    "code": "const a = { seats: 2 };\nconst b = a;\nb.seats = 5;\nconsole.log(a.seats);"
+   },
+   {
+    "id": "m8-06",
+    "band": "m",
+    "skill": "Copying",
+    "question": "After `const c = { ...o }`, which is still shared with o?",
+    "options": [
+     "Nested arrays and objects",
+     "Nothing",
+     "Only strings",
+     "Everything"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: spread is shallow.",
+     "Nested values are shared.",
+     "Strings are copied values.",
+     "The top level is new."
+    ]
+   },
+   {
+    "id": "m8-07",
+    "band": "m",
+    "skill": "Equality",
+    "question": "What does this print?",
+    "options": [
+     "false",
+     "true",
+     "undefined",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: different objects.",
+     "=== compares references.",
+     "It is a boolean.",
+     "Valid."
+    ],
+    "code": "console.log({ id: 1 } === { id: 1 });"
+   },
+   {
+    "id": "m8-08",
+    "band": "m",
+    "skill": "Data modeling",
+    "question": "Orders store a productId. Why not also store the product name in each order line?",
+    "options": [
+     "The name would be duplicated and could go out of date",
+     "Strings are not allowed in arrays",
+     "It would make the order faster",
+     "It is required"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: one source of truth.",
+     "They are allowed.",
+     "Not the concern.",
+     "It is not."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Contact book update",
+   "instructions": [
+    "Write `updateContact(contacts, id, changes)` that returns a new array where the contact with that id is replaced by a new object merging changes into it.",
+    "Do not change the original array or any original contact object.",
+    "Print `updateContact(contacts, 2, { phone: \"555-0199\" })[1]` and `contacts[1].phone`.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const contacts = [\n  { id: 1, name: \"Ada\", phone: \"555-0100\" },\n  { id: 2, name: \"Grace\", phone: \"555-0101\" }\n];\n// write updateContact here\n\nconsole.log(updateContact(contacts, 2, { phone: \"555-0199\" })[1]);\nconsole.log(contacts[1].phone);\n",
+   "tests": [
+    {
+     "name": "Prints the update",
+     "kind": "output",
+     "expect": [
+      "{id: 2, name: \"Grace\", phone: \"555-0199\"}",
+      "555-0101"
+     ]
+    },
+    {
+     "name": "Unchanged contacts are reused",
+     "kind": "value",
+     "expr": "updateContact(contacts, 2, {})[0] === contacts[0]",
+     "expect": true
+    },
+    {
+     "name": "Changed contact is a new object",
+     "kind": "value",
+     "expr": "updateContact(contacts, 2, {})[1] !== contacts[1]",
+     "expect": true
+    }
+   ],
+   "solution": "const contacts = [\n  { id: 1, name: \"Ada\", phone: \"555-0100\" },\n  { id: 2, name: \"Grace\", phone: \"555-0101\" }\n];\nconst updateContact = (list, id, changes) => list.map((c) => c.id === id ? { ...c, ...changes } : c);\n\nconsole.log(updateContact(contacts, 2, { phone: \"555-0199\" })[1]);\nconsole.log(contacts[1].phone);\n"
+  }
+ },
+ {
+  "id": "assessment-module-09",
+  "slug": "module-09-mastery",
+  "kind": "mastery",
+  "module": "M09",
+  "title": "Module 9 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 41 to 45: destructuring, spread and rest, optional chaining, nullish coalescing and defaults, Sets and Maps.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m9-01",
+    "band": "m",
+    "skill": "Destructuring",
+    "question": "What does this print?",
+    "options": [
+     "Ada London",
+     "undefined undefined",
+     "name city",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "The keys match.",
+     "Values are printed.",
+     "Valid."
+    ],
+    "code": "const { name, city } = { name: \"Ada\", city: \"London\" };\nconsole.log(name, city);"
+   },
+   {
+    "id": "m9-02",
+    "band": "m",
+    "skill": "Destructuring",
+    "question": "What does this print?",
+    "options": [
+     "null",
+     "light",
+     "undefined",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: defaults apply only to undefined.",
+     "null is not replaced.",
+     "The value is null.",
+     "Valid."
+    ],
+    "code": "const { theme = \"light\" } = { theme: null };\nconsole.log(theme);"
+   },
+   {
+    "id": "m9-03",
+    "band": "m",
+    "skill": "Spread",
+    "question": "What does this print?",
+    "options": [
+     "team",
+     "free",
+     "undefined",
+     "[free, team]"
+    ],
+    "answer": 1,
+    "explanations": [
+     "...a comes last and overwrites plan.",
+     "Correct.",
+     "plan exists.",
+     "It is one value."
+    ],
+    "code": "const a = { plan: \"free\" };\nconsole.log({ plan: \"team\", ...a }.plan);"
+   },
+   {
+    "id": "m9-04",
+    "band": "m",
+    "skill": "Rest",
+    "question": "What does this print?",
+    "options": [
+     "[2, 3]",
+     "3",
+     "[1, 2, 3]",
+     "2"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "rest collects all remaining.",
+     "first took 1.",
+     "rest is an array."
+    ],
+    "code": "function f(first, ...rest) { return rest; }\nconsole.log(f(1, 2, 3));"
+   },
+   {
+    "id": "m9-05",
+    "band": "m",
+    "skill": "Optional chaining",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "A TypeError",
+     "null",
+     "An empty string"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "?. prevents it.",
+     "It gives undefined.",
+     "It gives undefined."
+    ],
+    "code": "const u = {};\nconsole.log(u.address?.city);"
+   },
+   {
+    "id": "m9-06",
+    "band": "m",
+    "skill": "Nullish coalescing",
+    "question": "What does this print?",
+    "options": [
+     "0 10",
+     "10 10",
+     "0 0",
+     "10 0"
+    ],
+    "answer": 3,
+    "explanations": [
+     "|| replaces 0.",
+     "?? keeps 0.",
+     "|| replaces 0.",
+     "Correct."
+    ],
+    "code": "const v = 0;\nconsole.log(v || 10, v ?? 10);"
+   },
+   {
+    "id": "m9-07",
+    "band": "m",
+    "skill": "Set",
+    "question": "What does this print?",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "1"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: duplicates are removed.",
+     "\"a\" appears twice.",
+     "Only unique values count.",
+     "There are two."
+    ],
+    "code": "console.log(new Set([\"a\", \"b\", \"a\"]).size);"
+   },
+   {
+    "id": "m9-08",
+    "band": "m",
+    "skill": "Map",
+    "question": "Why does this print undefined?",
+    "options": [
+     "Bracket assignment does not add a Map entry",
+     "Maps cannot store numbers",
+     "get needs two arguments",
+     "The key is misspelled"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: use m.set(\"a\", 1).",
+     "They can.",
+     "It takes one.",
+     "It is spelled the same."
+    ],
+    "code": "const m = new Map();\nm[\"a\"] = 1;\nconsole.log(m.get(\"a\"));"
+   }
+  ],
+  "practical": {
+   "title": "Survey tag report",
+   "instructions": [
+    "Write `tagReport(responses)` where each response is `{ user, tags }` and tags may be missing.",
+    "Return a Map from each tag to the number of responses that used it (count a tag once per response), in first-seen order.",
+    "Use optional chaining or ?? for missing tags, a Set to de-duplicate, and Map set/get. Print the report for the starter data.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const responses = [\n  { user: \"u1\", tags: [\"fast\", \"cheap\", \"fast\"] },\n  { user: \"u2\" },\n  { user: \"u3\", tags: [\"cheap\"] }\n];\n// write tagReport here\n\nconsole.log(tagReport(responses));\n",
+   "tests": [
+    {
+     "name": "Prints the report",
+     "kind": "output",
+     "expect": [
+      "Map(2) {\"fast\" => 1, \"cheap\" => 2}"
+     ]
+    },
+    {
+     "name": "Empty input",
+     "kind": "value",
+     "expr": "tagReport([]).size",
+     "expect": 0
+    },
+    {
+     "name": "Uses Set and Map",
+     "kind": "check",
+     "code": "return /new Set\\(/.test(__jspa.source) && /new Map\\(/.test(__jspa.source)",
+     "expectText": "new Set and new Map"
+    }
+   ],
+   "solution": "const responses = [\n  { user: \"u1\", tags: [\"fast\", \"cheap\", \"fast\"] },\n  { user: \"u2\" },\n  { user: \"u3\", tags: [\"cheap\"] }\n];\nfunction tagReport(list) {\n  const counts = new Map();\n  for (const r of list) {\n    for (const tag of new Set(r.tags ?? [])) {\n      counts.set(tag, (counts.get(tag) ?? 0) + 1);\n    }\n  }\n  return counts;\n}\n\nconsole.log(tagReport(responses));\n"
+  }
+ },
+ {
+  "id": "assessment-module-10",
+  "slug": "module-10-mastery",
+  "kind": "mastery",
+  "module": "M10",
+  "title": "Module 10 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 46 to 50: scope, lexical environments, closures, hoisting and the temporal dead zone, and execution contexts.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m10-01",
+    "band": "m",
+    "skill": "Scope",
+    "question": "What does this print?",
+    "options": [
+     "A ReferenceError is thrown",
+     "inside",
+     "undefined",
+     "null"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: msg is block-scoped.",
+     "It is not visible here.",
+     "It throws.",
+     "It throws."
+    ],
+    "code": "if (true) { const msg = \"inside\"; }\nconsole.log(msg);"
+   },
+   {
+    "id": "m10-02",
+    "band": "m",
+    "skill": "Scope",
+    "question": "What does this print?",
+    "options": [
+     "3",
+     "0",
+     "A ReferenceError",
+     "undefined"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: var is function-scoped and leaks out of the loop.",
+     "i ends at 3.",
+     "var does not throw here.",
+     "It has a value."
+    ],
+    "code": "for (var i = 0; i < 3; i++) {}\nconsole.log(i);"
+   },
+   {
+    "id": "m10-03",
+    "band": "m",
+    "skill": "Lexical scope",
+    "question": "What does this print?",
+    "options": [
+     "outer",
+     "local",
+     "undefined",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: lookup follows where show was written.",
+     "show cannot see run's variable.",
+     "It is found.",
+     "Valid."
+    ],
+    "code": "const label = \"outer\";\nfunction show() { return label; }\nfunction run() { const label = \"local\"; return show(); }\nconsole.log(run());"
+   },
+   {
+    "id": "m10-04",
+    "band": "m",
+    "skill": "Closures",
+    "question": "What does this print?",
+    "options": [
+     "3",
+     "1",
+     "2",
+     "0"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: c keeps its own n.",
+     "n keeps counting.",
+     "Three calls were made.",
+     "++n is at least 1."
+    ],
+    "code": "function counter() { let n = 0; return () => ++n; }\nconst c = counter();\nc(); c();\nconsole.log(c());"
+   },
+   {
+    "id": "m10-05",
+    "band": "m",
+    "skill": "Closures",
+    "question": "What does this print?",
+    "options": [
+     "[3, 3, 3]",
+     "[0, 1, 2]",
+     "[undefined, undefined, undefined]",
+     "An error"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: one shared var i.",
+     "That is the let version.",
+     "i has a value.",
+     "Valid."
+    ],
+    "code": "const fns = [];\nfor (var i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map((f) => f()));"
+   },
+   {
+    "id": "m10-06",
+    "band": "m",
+    "skill": "Hoisting",
+    "question": "What does this print?",
+    "options": [
+     "undefined",
+     "5",
+     "A ReferenceError",
+     "null"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: var is hoisted as undefined.",
+     "The assignment has not run.",
+     "var does not throw.",
+     "It is undefined."
+    ],
+    "code": "console.log(x);\nvar x = 5;"
+   },
+   {
+    "id": "m10-07",
+    "band": "m",
+    "skill": "TDZ",
+    "question": "What happens?",
+    "options": [
+     "ReferenceError: Cannot access 'y' before initialization",
+     "undefined is printed",
+     "5 is printed",
+     "TypeError"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: y is in its temporal dead zone.",
+     "let does not start as undefined.",
+     "Not yet assigned.",
+     "It is a ReferenceError."
+    ],
+    "code": "console.log(y);\nlet y = 5;"
+   },
+   {
+    "id": "m10-08",
+    "band": "m",
+    "skill": "Call stack",
+    "question": "What does this print?",
+    "options": [
+     "7",
+     "8",
+     "6",
+     "9"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: c returns 3, b 6, a 7.",
+     "Trace the inner calls first.",
+     "a adds 1.",
+     "b doubles 3."
+    ],
+    "code": "function a() { return b() + 1; }\nfunction b() { return c() * 2; }\nfunction c() { return 3; }\nconsole.log(a());"
+   }
+  ],
+  "practical": {
+   "title": "Private attempt counter",
+   "instructions": [
+    "Write `createLogin(password, maxAttempts = 3)` that returns an object with `attempt(guess)` and `remaining()`.",
+    "`attempt` returns \"welcome\" for the right password, \"wrong\" for a wrong one (using up an attempt), and \"locked\" once no attempts remain.",
+    "The password and attempt count must live in a closure, not as properties of the returned object.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "// write createLogin here\n\nconst login = createLogin(\"tea\", 2);\nconsole.log(login.attempt(\"cake\"), login.attempt(\"pie\"), login.attempt(\"tea\"), login.remaining());\n",
+   "tests": [
+    {
+     "name": "Prints the attempts",
+     "kind": "output",
+     "expect": [
+      "wrong wrong locked 0"
+     ]
+    },
+    {
+     "name": "Correct password",
+     "kind": "value",
+     "expr": "createLogin(\"x\").attempt(\"x\")",
+     "expect": "welcome"
+    },
+    {
+     "name": "State is private",
+     "kind": "value",
+     "expr": "Object.keys(createLogin(\"x\")).sort()",
+     "expect": [
+      "attempt",
+      "remaining"
+     ]
+    }
+   ],
+   "solution": "function createLogin(password, maxAttempts = 3) {\n  let left = maxAttempts;\n  return {\n    attempt(guess) {\n      if (left <= 0) return \"locked\";\n      if (guess === password) return \"welcome\";\n      left -= 1;\n      return \"wrong\";\n    },\n    remaining: () => left\n  };\n}\n\nconst login = createLogin(\"tea\", 2);\nconsole.log(login.attempt(\"cake\"), login.attempt(\"pie\"), login.attempt(\"tea\"), login.remaining());\n"
+  }
+ },
+ {
+  "id": "assessment-module-11",
+  "slug": "module-11-mastery",
+  "kind": "mastery",
+  "module": "M11",
+  "title": "Module 11 mastery assessment",
+  "description": "Eight questions and a browser practical covering Lessons 51 to 55: the DOM tree, selecting elements, changing content, creating and removing elements, and attributes and classes.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m11-01",
+    "band": "m",
+    "skill": "DOM tree",
+    "question": "For `<ul id=\"m\">\\n  <li>A</li>\\n</ul>`, what does this print?",
+    "options": [
+     "3 1",
+     "1 1",
+     "2 1",
+     "3 3"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: two whitespace text nodes plus the li; children counts only the li.",
+     "childNodes includes the whitespace text.",
+     "There is whitespace before and after the li.",
+     "children skips text nodes."
+    ],
+    "code": "const m = document.getElementById(\"m\");\nconsole.log(m.childNodes.length, m.children.length);"
+   },
+   {
+    "id": "m11-02",
+    "band": "m",
+    "skill": "Selectors",
+    "question": "What does querySelector return when nothing matches?",
+    "options": [
+     "undefined",
+     "null",
+     "An empty NodeList",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It returns null.",
+     "Correct.",
+     "That is querySelectorAll.",
+     "Only invalid selectors throw."
+    ]
+   },
+   {
+    "id": "m11-03",
+    "band": "m",
+    "skill": "Selectors",
+    "question": "Which selector matches only li elements that are direct children of #menu?",
+    "options": [
+     "#menu li",
+     "#menu > li",
+     "li#menu",
+     "#menu + li"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Also matches nested li elements.",
+     "Correct.",
+     "An li with id menu.",
+     "The next sibling of #menu."
+    ]
+   },
+   {
+    "id": "m11-04",
+    "band": "m",
+    "skill": "Content",
+    "question": "What does this show on the page?",
+    "options": [
+     "Hi in bold",
+     "<b>Hi</b> as text",
+     "Nothing",
+     "An error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "textContent never parses HTML.",
+     "Correct.",
+     "The text is shown.",
+     "Valid code."
+    ],
+    "code": "document.querySelector(\"p\").textContent = \"<b>Hi</b>\";"
+   },
+   {
+    "id": "m11-05",
+    "band": "m",
+    "skill": "Creating elements",
+    "question": "An li already in list A is appended to list B. Where is it?",
+    "options": [
+     "In both",
+     "Only in B",
+     "Only in A",
+     "Nowhere"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Elements are not copied.",
+     "Correct: append moves it.",
+     "It moved.",
+     "It is in B."
+    ]
+   },
+   {
+    "id": "m11-06",
+    "band": "m",
+    "skill": "Rendering",
+    "question": "Why do items appear twice after rendering again?",
+    "options": [
+     "render appends without removing old items",
+     "createElement copies",
+     "textContent duplicates",
+     "li cannot be reused"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: use replaceChildren.",
+     "It creates one element.",
+     "It does not.",
+     "Not the issue."
+    ],
+    "code": "function render() {\n  for (const t of items) list.append(make(t));\n}\nrender();\nrender();"
+   },
+   {
+    "id": "m11-07",
+    "band": "m",
+    "skill": "Classes",
+    "question": "What is the class list after this runs on `<p class=\"note\">`?",
+    "options": [
+     "note",
+     "note active",
+     "active",
+     "note active active"
+    ],
+    "answer": 1,
+    "explanations": [
+     "toggle ran three times.",
+     "Correct: add, then toggle off, then toggle on.",
+     "note stays.",
+     "Classes are unique."
+    ],
+    "code": "p.classList.add(\"active\");\np.classList.toggle(\"active\");\np.classList.toggle(\"active\");"
+   },
+   {
+    "id": "m11-08",
+    "band": "m",
+    "skill": "Attributes",
+    "question": "Why does the button stay disabled?",
+    "options": [
+     "The disabled attribute is present, whatever its value",
+     "false is not a string",
+     "setAttribute does not work on buttons",
+     "The button needs an id"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: remove the attribute or set button.disabled = false.",
+     "Not the issue.",
+     "It works.",
+     "Not required."
+    ],
+    "code": "button.setAttribute(\"disabled\", \"false\");"
+   }
+  ],
+  "practical": {
+   "title": "Render a price list",
+   "instructions": [
+    "Write `renderPrices(list, products)` that replaces the contents of the `ul` with one li per product, reading `Name: $price` with the price shown with two decimals.",
+    "Use createElement and textContent (no innerHTML), and do not duplicate items when it is called again.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "// write renderPrices here\n\nconst list = document.querySelector(\"#prices\");\nrenderPrices(list, [{ name: \"Tea\", price: 4 }, { name: \"Mug\", price: 12.5 }]);\nconsole.log(list.textContent);\n",
+   "tests": [
+    {
+     "name": "Prints the list",
+     "kind": "output",
+     "expect": [
+      "Tea: $4.00Mug: $12.50"
+     ]
+    },
+    {
+     "name": "No duplicates",
+     "kind": "value",
+     "expr": "(renderPrices(list, [{ name: \"A\", price: 1 }]), list.children.length)",
+     "expect": 1
+    },
+    {
+     "name": "Names are text, not HTML",
+     "kind": "value",
+     "expr": "(renderPrices(list, [{ name: \"<b>X</b>\", price: 1 }]), list.querySelectorAll(\"b\").length)",
+     "expect": 0
+    }
+   ],
+   "solution": "function renderPrices(list, products) {\n  list.replaceChildren(...products.map((p) => {\n    const li = document.createElement(\"li\");\n    li.textContent = p.name + \": $\" + p.price.toFixed(2);\n    return li;\n  }));\n}\n\nconst list = document.querySelector(\"#prices\");\nrenderPrices(list, [{ name: \"Tea\", price: 4 }, { name: \"Mug\", price: 12.5 }]);\nconsole.log(list.textContent);\n",
+   "env": "dom",
+   "html": "<ul id=\"prices\"><li>old</li></ul>\n"
+  }
+ },
+ {
+  "id": "assessment-module-12",
+  "slug": "module-12-mastery",
+  "kind": "mastery",
+  "module": "M12",
+  "title": "Module 12 mastery assessment",
+  "description": "Eight questions and a browser practical covering Lessons 56 to 60: event listeners, event objects, bubbling and capturing, delegation and interactive components.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m12-01",
+    "band": "m",
+    "skill": "Listeners",
+    "question": "Why does nothing happen when the button is clicked?",
+    "options": [
+     "save() runs once and its result is registered",
+     "click is not an event",
+     "Buttons cannot have listeners",
+     "It needs { once: true }"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: pass save, not save().",
+     "It is.",
+     "They can.",
+     "Not required."
+    ],
+    "code": "button.addEventListener(\"click\", save());"
+   },
+   {
+    "id": "m12-02",
+    "band": "m",
+    "skill": "Listeners",
+    "question": "What is printed?",
+    "options": [
+     "A B",
+     "B",
+     "A",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The property holds one handler.",
+     "Correct: the second assignment replaced the first.",
+     "It was replaced.",
+     "B runs."
+    ],
+    "code": "btn.onclick = () => console.log(\"A\");\nbtn.onclick = () => console.log(\"B\");\nbtn.click();"
+   },
+   {
+    "id": "m12-03",
+    "band": "m",
+    "skill": "Event object",
+    "question": "A listener on a ul logs `event.target.tagName, event.currentTarget.tagName`. An li is clicked. What is printed?",
+    "options": [
+     "LI UL",
+     "UL UL",
+     "LI LI",
+     "UL LI"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "target is where the click started.",
+     "currentTarget is the ul.",
+     "Reversed."
+    ]
+   },
+   {
+    "id": "m12-04",
+    "band": "m",
+    "skill": "preventDefault",
+    "question": "What does event.preventDefault() do?",
+    "options": [
+     "Stops bubbling",
+     "Cancels the browser's default action",
+     "Removes the listener",
+     "Stops other listeners"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is stopPropagation.",
+     "Correct.",
+     "No.",
+     "That is stopImmediatePropagation."
+    ]
+   },
+   {
+    "id": "m12-05",
+    "band": "m",
+    "skill": "Propagation",
+    "question": "Listeners on #a (outer) and #b (inner) log their ids. #b is clicked. What is printed?",
+    "options": [
+     "a b",
+     "b a",
+     "b",
+     "a"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That would be capture order.",
+     "Correct: bubbling goes outwards.",
+     "It bubbles to #a too.",
+     "#b runs first."
+    ]
+   },
+   {
+    "id": "m12-06",
+    "band": "m",
+    "skill": "Propagation",
+    "question": "Why does the form's input listener never run in this test?",
+    "options": [
+     "The event was created without bubbles: true",
+     "input does not exist",
+     "forms cannot listen",
+     "dispatchEvent needs two arguments"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "It exists.",
+     "They can.",
+     "One is enough."
+    ],
+    "code": "form.addEventListener(\"input\", log);\nfield.dispatchEvent(new Event(\"input\"));"
+   },
+   {
+    "id": "m12-07",
+    "band": "m",
+    "skill": "Delegation",
+    "question": "Why is id sometimes undefined in this delegated handler?",
+    "options": [
+     "The click may land on an element inside the li",
+     "dataset is not supported",
+     "Delegation does not work for li",
+     "id must be a number"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: use event.target.closest(\"li\").",
+     "It is.",
+     "It does.",
+     "Strings are fine."
+    ],
+    "code": "list.addEventListener(\"click\", (e) => {\n  const id = e.target.dataset.id;\n});"
+   },
+   {
+    "id": "m12-08",
+    "band": "m",
+    "skill": "Components",
+    "question": "Two like buttons are built by the same function, but liking the second updates the first count. What is the likely bug?",
+    "options": [
+     "The component uses document.querySelector instead of searching inside its root",
+     "Closures are shared",
+     "Buttons cannot be reused",
+     "textContent is slow"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "Each call has its own closure.",
+     "They can.",
+     "Not the issue."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Delegated to-do toggles",
+   "instructions": [
+    "Add **one** click listener to `#todos`.",
+    "Clicking anywhere inside an li toggles the `done` class on that li; clicks outside an li do nothing.",
+    "Keep `countDone()` returning the number of li elements with the done class. Press **Run Code and Tests**."
+   ],
+   "starter": "const todos = document.querySelector(\"#todos\");\nconst countDone = () => todos.querySelectorAll(\"li.done\").length;\n// add one delegated listener here\n\ntodos.querySelector(\"b\").click();\nconsole.log(countDone());\n",
+   "tests": [
+    {
+     "name": "Clicking inner text toggles",
+     "kind": "output",
+     "expect": [
+      "1"
+     ]
+    },
+    {
+     "name": "Toggles back",
+     "kind": "value",
+     "expr": "(todos.children[0].click(), countDone())",
+     "expect": 0
+    },
+    {
+     "name": "One listener",
+     "kind": "check",
+     "code": "return (__jspa.source.match(/addEventListener/g) || []).length === 1",
+     "expectText": "exactly one addEventListener"
+    }
+   ],
+   "solution": "const todos = document.querySelector(\"#todos\");\nconst countDone = () => todos.querySelectorAll(\"li.done\").length;\ntodos.addEventListener(\"click\", (event) => {\n  const li = event.target.closest(\"li\");\n  if (li && todos.contains(li)) li.classList.toggle(\"done\");\n});\n\ntodos.querySelector(\"b\").click();\nconsole.log(countDone());\n",
+   "env": "dom",
+   "html": "<ul id=\"todos\">\n  <li><b>Buy</b> milk</li>\n  <li><b>Call</b> Sam</li>\n</ul>\n"
+  }
+ },
+ {
+  "id": "assessment-module-13",
+  "slug": "module-13-mastery",
+  "kind": "mastery",
+  "module": "M13",
+  "title": "Module 13 mastery assessment",
+  "description": "Eight questions and a browser practical covering Lessons 61 to 65: reading form values, input events and submission, native and custom validation, and accessible feedback.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m13-01",
+    "band": "m",
+    "skill": "Form values",
+    "question": "Two number inputs hold 4 and 5. What does `a.value + b.value` give?",
+    "options": [
+     "9",
+     "\"45\"",
+     "NaN",
+     "20"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Values are strings.",
+     "Correct.",
+     "Not NaN.",
+     "No multiplication."
+    ]
+   },
+   {
+    "id": "m13-02",
+    "band": "m",
+    "skill": "Form values",
+    "question": "How do you tell whether a checkbox is ticked?",
+    "options": [
+     "checkbox.value",
+     "checkbox.checked",
+     "checkbox.selected",
+     "checkbox.on"
+    ],
+    "answer": 1,
+    "explanations": [
+     "value is fixed text.",
+     "Correct.",
+     "For options.",
+     "Not a property."
+    ]
+   },
+   {
+    "id": "m13-03",
+    "band": "m",
+    "skill": "FormData",
+    "question": "An unchecked checkbox named terms: what does `new FormData(form).has(\"terms\")` return?",
+    "options": [
+     "true",
+     "false",
+     "null",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It is left out.",
+     "Correct.",
+     "has returns a boolean.",
+     "Valid."
+    ]
+   },
+   {
+    "id": "m13-04",
+    "band": "m",
+    "skill": "Submission",
+    "question": "Why does pressing Enter reload the page?",
+    "options": [
+     "The logic is on the button's click, not the form's submit, so nothing calls preventDefault",
+     "Enter is not allowed",
+     "Forms always reload",
+     "The input needs a name"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "It is allowed.",
+     "preventDefault stops it.",
+     "Not the issue."
+    ],
+    "code": "addButton.addEventListener(\"click\", (e) => { e.preventDefault(); add(); });"
+   },
+   {
+    "id": "m13-05",
+    "band": "m",
+    "skill": "Events",
+    "question": "Which event fires on every keystroke in a text field?",
+    "options": [
+     "change",
+     "input",
+     "submit",
+     "blur"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Only when committed.",
+     "Correct.",
+     "Only on forms.",
+     "When focus leaves."
+    ]
+   },
+   {
+    "id": "m13-06",
+    "band": "m",
+    "skill": "Validation",
+    "question": "An input has pattern=\"[0-9]{3}\" and value \"1234\". What is validity.patternMismatch?",
+    "options": [
+     "false",
+     "true",
+     "undefined",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The whole value must match.",
+     "Correct.",
+     "It is a boolean.",
+     "Valid."
+    ]
+   },
+   {
+    "id": "m13-07",
+    "band": "m",
+    "skill": "Custom validation",
+    "question": "Why does the field stay invalid after it is corrected?",
+    "options": [
+     "The custom error is never cleared with an empty string",
+     "length is wrong",
+     "setCustomValidity needs two arguments",
+     "input does not fire"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "Fine.",
+     "One argument.",
+     "It fires."
+    ],
+    "code": "if (v.length < 3) field.setCustomValidity(\"Too short\");"
+   },
+   {
+    "id": "m13-08",
+    "band": "m",
+    "skill": "Accessibility",
+    "question": "Which pair links an error message to a field for screen readers?",
+    "options": [
+     "aria-describedby on the field and aria-invalid=\"true\"",
+     "A red border and an icon",
+     "A placeholder",
+     "title on the form"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "Not perceivable by everyone.",
+     "Not a label or a message.",
+     "Not announced reliably."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Validate a sign-up form",
+   "instructions": [
+    "Handle `submit` on `#signup` (preventDefault).",
+    "Show `Required` in the field's `<id>-error` element for an empty field, `Invalid` for any other problem, and `\"\"` when valid; set or remove `aria-invalid`; focus the first invalid field.",
+    "Set `#status` to `N error(s)` or `Welcome!`. Press **Run Code and Tests**."
+   ],
+   "starter": "const form = document.querySelector(\"#signup\");\nconst status = document.querySelector(\"#status\");\n// handle submit here\n\nform.elements.email.value = \"not-an-email\";\nform.requestSubmit();\nconsole.log(status.textContent, document.activeElement.id);\n",
+   "tests": [
+    {
+     "name": "Reports both errors",
+     "kind": "output",
+     "expect": [
+      "2 error(s) user"
+     ]
+    },
+    {
+     "name": "Messages",
+     "kind": "value",
+     "expr": "[document.querySelector(\"#user-error\").textContent, document.querySelector(\"#email-error\").textContent, document.querySelector(\"#email\").getAttribute(\"aria-invalid\")]",
+     "expect": [
+      "Required",
+      "Invalid",
+      "true"
+     ]
+    },
+    {
+     "name": "Valid form welcomes",
+     "kind": "value",
+     "expr": "(form.elements.user.value = \"ana\", form.elements.email.value = \"ana@example.com\", form.requestSubmit(), [status.textContent, document.querySelector(\"#user\").hasAttribute(\"aria-invalid\")])",
+     "expect": [
+      "Welcome!",
+      false
+     ]
+    }
+   ],
+   "solution": "const form = document.querySelector(\"#signup\");\nconst status = document.querySelector(\"#status\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const invalid = [];\n  for (const el of [...form.elements].filter((x) => x.name)) {\n    const v = el.validity;\n    const message = v.valueMissing ? \"Required\" : v.valid ? \"\" : \"Invalid\";\n    document.getElementById(el.id + \"-error\").textContent = message;\n    if (message) { el.setAttribute(\"aria-invalid\", \"true\"); invalid.push(el); }\n    else el.removeAttribute(\"aria-invalid\");\n  }\n  if (invalid.length) invalid[0].focus();\n  status.textContent = invalid.length ? invalid.length + \" error(s)\" : \"Welcome!\";\n});\n\nform.elements.email.value = \"not-an-email\";\nform.requestSubmit();\nconsole.log(status.textContent, document.activeElement.id);\n",
+   "env": "dom",
+   "html": "<form id=\"signup\" novalidate>\n  <label for=\"user\">Username</label> <input id=\"user\" name=\"user\" required aria-describedby=\"user-error\">\n  <p id=\"user-error\"></p>\n  <label for=\"email\">Email</label> <input id=\"email\" name=\"email\" type=\"email\" required aria-describedby=\"email-error\">\n  <p id=\"email-error\"></p>\n  <button>Join</button>\n</form>\n<p id=\"status\" role=\"status\"></p>\n"
+  }
+ },
+ {
+  "id": "assessment-module-14",
+  "slug": "module-14-mastery",
+  "kind": "mastery",
+  "module": "M14",
+  "title": "Module 14 mastery assessment",
+  "description": "Eight questions and a browser practical covering Lessons 66 to 70: application state, rendering from state, local and session storage, JSON and IndexedDB.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m14-01",
+    "band": "m",
+    "skill": "State",
+    "question": "Why compute a cart total instead of storing it?",
+    "options": [
+     "It is faster",
+     "A derived value cannot disagree with the items",
+     "Totals cannot be stored",
+     "JSON cannot hold numbers"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the reason.",
+     "Correct.",
+     "They can.",
+     "It can."
+    ]
+   },
+   {
+    "id": "m14-02",
+    "band": "m",
+    "skill": "Rendering",
+    "question": "Why avoid innerHTML when rendering user names?",
+    "options": [
+     "It is slower",
+     "Names containing markup become real elements (XSS risk)",
+     "It cannot show text",
+     "It removes listeners only"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the main reason.",
+     "Correct.",
+     "It can.",
+     "That is a different issue."
+    ]
+   },
+   {
+    "id": "m14-03",
+    "band": "m",
+    "skill": "Storage",
+    "question": "What does `localStorage.getItem(\"missing\")` return?",
+    "options": [
+     "undefined",
+     "null",
+     "\"\"",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It returns null.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m14-04",
+    "band": "m",
+    "skill": "Storage",
+    "question": "What is printed?",
+    "options": [
+     "falsy",
+     "truthy",
+     "false",
+     "An error"
+    ],
+    "answer": 1,
+    "explanations": [
+     "\"false\" is a non-empty string.",
+     "Correct.",
+     "The condition picks a label.",
+     "Valid."
+    ],
+    "code": "localStorage.setItem(\"on\", false);\nconsole.log(localStorage.getItem(\"on\") ? \"truthy\" : \"falsy\");"
+   },
+   {
+    "id": "m14-05",
+    "band": "m",
+    "skill": "JSON",
+    "question": "What does this print?",
+    "options": [
+     "{\"a\":1,\"b\":undefined}",
+     "{\"a\":1}",
+     "{\"a\":1,\"b\":null}",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "undefined is not JSON.",
+     "Correct: the property is dropped.",
+     "Only array slots become null.",
+     "Valid."
+    ],
+    "code": "console.log(JSON.stringify({ a: 1, b: undefined }));"
+   },
+   {
+    "id": "m14-06",
+    "band": "m",
+    "skill": "JSON",
+    "question": "Why should JSON.parse of stored data be wrapped in try/catch?",
+    "options": [
+     "It is asynchronous",
+     "Invalid or old data makes it throw a SyntaxError",
+     "It needs a reviver",
+     "It returns a string"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It is synchronous.",
+     "Correct.",
+     "Optional.",
+     "It returns a value."
+    ]
+   },
+   {
+    "id": "m14-07",
+    "band": "m",
+    "skill": "IndexedDB",
+    "question": "Where can you create object stores?",
+    "options": [
+     "Anywhere",
+     "Only in onupgradeneeded",
+     "In a readonly transaction",
+     "In onsuccess"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Restricted.",
+     "Correct.",
+     "No.",
+     "Too late."
+    ]
+   },
+   {
+    "id": "m14-08",
+    "band": "m",
+    "skill": "IndexedDB",
+    "question": "Why does this put throw ReadOnlyError?",
+    "options": [
+     "transaction() defaults to readonly",
+     "put does not exist",
+     "The key is wrong",
+     "IndexedDB is read-only"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: pass \"readwrite\".",
+     "It exists.",
+     "Not the issue.",
+     "It is writable."
+    ],
+    "code": "db.transaction(\"notes\").objectStore(\"notes\").put(note);"
+   }
+  ],
+  "practical": {
+   "title": "Persist a to-do list",
+   "instructions": [
+    "Write `saveTodos(todos)` and `loadTodos()` using localStorage under the key `todos` and JSON.",
+    "`loadTodos` returns `[]` when nothing is stored, when the text is not valid JSON, or when it is not an array.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "// write saveTodos and loadTodos here\n\nconsole.log(loadTodos().length);\nsaveTodos([{ text: \"Read\", done: true }]);\nconsole.log(loadTodos()[0].done);\n",
+   "tests": [
+    {
+     "name": "Prints 0 then true",
+     "kind": "output",
+     "expect": [
+      "0",
+      "true"
+     ]
+    },
+    {
+     "name": "Bad JSON gives []",
+     "kind": "value",
+     "expr": "(localStorage.setItem(\"todos\", \"{bad\"), loadTodos())",
+     "expect": []
+    },
+    {
+     "name": "Non-array gives []",
+     "kind": "value",
+     "expr": "(localStorage.setItem(\"todos\", \"{\\\"a\\\":1}\"), loadTodos())",
+     "expect": []
+    }
+   ],
+   "solution": "function saveTodos(todos) {\n  localStorage.setItem(\"todos\", JSON.stringify(todos));\n}\nfunction loadTodos() {\n  try {\n    const data = JSON.parse(localStorage.getItem(\"todos\"));\n    return Array.isArray(data) ? data : [];\n  } catch {\n    return [];\n  }\n}\n\nconsole.log(loadTodos().length);\nsaveTodos([{ text: \"Read\", done: true }]);\nconsole.log(loadTodos()[0].done);\n",
+   "env": "dom",
+   "html": "<p>Storage practical</p>\n"
+  }
+ },
+ {
+  "id": "assessment-module-15",
+  "slug": "module-15-mastery",
+  "kind": "mastery",
+  "module": "M15",
+  "title": "Module 15 mastery assessment",
+  "description": "Eight questions and a browser practical covering Lessons 71 to 75: separating data, logic and presentation, reusable components, state-driven rendering, search and pagination, and maintainable applications.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m15-01",
+    "band": "m",
+    "skill": "Architecture",
+    "question": "Which layer should hold the rule \"free shipping over $50\"?",
+    "options": [
+     "Presentation",
+     "Logic",
+     "HTML",
+     "CSS"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It only displays.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m15-02",
+    "band": "m",
+    "skill": "Architecture",
+    "question": "Why keep logic functions free of DOM access?",
+    "options": [
+     "They run faster",
+     "They can be tested and reused without a page",
+     "The DOM is read-only",
+     "Browsers require it"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not the point.",
+     "Correct.",
+     "It is not.",
+     "They do not."
+    ]
+   },
+   {
+    "id": "m15-03",
+    "band": "m",
+    "skill": "Components",
+    "question": "Why does every card show the same title?",
+    "options": [
+     "The component ignores its parameter and reads a global",
+     "map is broken",
+     "append copies",
+     "h3 is read-only"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "It works.",
+     "It does not.",
+     "No."
+    ],
+    "code": "const current = { title: \"Lamp\" };\nfunction Card(item) {\n  return Object.assign(document.createElement(\"h3\"), { textContent: current.title });\n}"
+   },
+   {
+    "id": "m15-04",
+    "band": "m",
+    "skill": "Reducers",
+    "question": "What is printed?",
+    "options": [
+     "13",
+     "12",
+     "10",
+     "11"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Only two adds.",
+     "Correct: the unknown action returns the state unchanged.",
+     "Two adds ran.",
+     "Two adds ran."
+    ],
+    "code": "const reducer = (s, a) => (a.type === \"add\" ? s + 1 : s);\nconsole.log([{ type: \"add\" }, { type: \"noop\" }, { type: \"add\" }].reduce(reducer, 10));"
+   },
+   {
+    "id": "m15-05",
+    "band": "m",
+    "skill": "Reducers",
+    "question": "What is wrong with this reducer?",
+    "options": [
+     "It mutates the old state and returns the same array",
+     "push does not exist",
+     "It must be async",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: return [...state, item].",
+     "It exists.",
+     "Reducers are synchronous.",
+     "Mutation breaks change detection."
+    ],
+    "code": "case \"add\": state.push(action.item); return state;"
+   },
+   {
+    "id": "m15-06",
+    "band": "m",
+    "skill": "Pagination",
+    "question": "Which expression gives page n (counting from 1) of size s?",
+    "options": [
+     "list.slice(n * s, n * s + s)",
+     "list.slice((n - 1) * s, n * s)",
+     "list.splice((n - 1) * s, s)",
+     "list.slice(n, s)"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Skips a page.",
+     "Correct.",
+     "splice changes the list.",
+     "Not pages."
+    ]
+   },
+   {
+    "id": "m15-07",
+    "band": "m",
+    "skill": "Search",
+    "question": "After searching from page 3, the list is empty although there are matches. What is the fix?",
+    "options": [
+     "Reset the page to 1 when the query changes",
+     "Sort the results",
+     "Use innerHTML",
+     "Increase the page size"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "Unrelated.",
+     "Unrelated.",
+     "Hides the bug."
+    ]
+   },
+   {
+    "id": "m15-08",
+    "band": "m",
+    "skill": "Maintainability",
+    "question": "Why pass storage into startApp(root, storage) instead of using localStorage inside it?",
+    "options": [
+     "It is required",
+     "Tests can pass a fake and storage can change later",
+     "localStorage is slow",
+     "It saves memory"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not required.",
+     "Correct.",
+     "Not the point.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A searchable, paged list",
+   "instructions": [
+    "Write a pure `view(items, state)` that searches names (case-insensitive, trimmed), clamps `state.page` to the available pages (at least 1), and returns `{ shown, page, pages, total }` with `state.size` items per page.",
+    "Write `render()` that shows `view(...).shown` in `#list` and `Page P of N (T results)` in `#status`.",
+    "Press **Run Code and Tests** until every test passes."
+   ],
+   "starter": "const names = [\"Ada\", \"Alan\", \"Grace\", \"Linus\", \"Anita\", \"Radia\", \"Ken\"];\nconst state = { q: \"a\", page: 9, size: 2 };\n// write view and render here\n\nrender();\nconsole.log(document.querySelector(\"#status\").textContent, document.querySelector(\"#list\").textContent);\n",
+   "tests": [
+    {
+     "name": "Clamps to the last page",
+     "kind": "output",
+     "expect": [
+      "Page 3 of 3 (5 results) Radia"
+     ]
+    },
+    {
+     "name": "view is pure",
+     "kind": "value",
+     "expr": "(() => { const s = { q: \"\", page: 1, size: 3 }; const v = view(names, s); return [v.pages, v.shown, s.page]; })()",
+     "expect": [
+      3,
+      [
+       "Ada",
+       "Alan",
+       "Grace"
+      ],
+      1
+     ]
+    },
+    {
+     "name": "No results",
+     "kind": "value",
+     "expr": "(() => { const v = view(names, { q: \"zz\", page: 2, size: 2 }); return [v.page, v.pages, v.total, v.shown]; })()",
+     "expect": [
+      1,
+      1,
+      0,
+      []
+     ]
+    }
+   ],
+   "solution": "const names = [\"Ada\", \"Alan\", \"Grace\", \"Linus\", \"Anita\", \"Radia\", \"Ken\"];\nconst state = { q: \"a\", page: 9, size: 2 };\nfunction view(items, s) {\n  const q = s.q.trim().toLowerCase();\n  const found = items.filter((n) => n.toLowerCase().includes(q));\n  const pages = Math.max(1, Math.ceil(found.length / s.size));\n  const page = Math.min(Math.max(1, s.page), pages);\n  return { shown: found.slice((page - 1) * s.size, page * s.size), page, pages, total: found.length };\n}\nfunction render() {\n  const v = view(names, state);\n  document.querySelector(\"#list\").replaceChildren(...v.shown.map((n) => Object.assign(document.createElement(\"li\"), { textContent: n })));\n  document.querySelector(\"#status\").textContent = `Page ${v.page} of ${v.pages} (${v.total} results)`;\n}\n\nrender();\nconsole.log(document.querySelector(\"#status\").textContent, document.querySelector(\"#list\").textContent);\n",
+   "env": "dom",
+   "html": "<p id=\"status\"></p>\n<ul id=\"list\"></ul>\n"
+  }
+ },
+ {
+  "id": "assessment-module-16",
+  "slug": "module-16-mastery",
+  "kind": "mastery",
+  "module": "M16",
+  "title": "Module 16 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 76 to 80: synchronous and asynchronous code, callbacks and timers, promises, async/await and the event loop.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m16-01",
+    "band": "m",
+    "skill": "Execution order",
+    "question": "In what order are the lines printed?",
+    "options": [
+     "A B C D",
+     "A D C B",
+     "A C D B",
+     "A D B C"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Timers and promises wait.",
+     "Correct: sync, then the microtask, then the timer.",
+     "D is synchronous.",
+     "Microtasks run before timers."
+    ],
+    "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");"
+   },
+   {
+    "id": "m16-02",
+    "band": "m",
+    "skill": "Promises",
+    "question": "What does this print?",
+    "options": [
+     "1",
+     "2",
+     "undefined",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: the first settlement wins.",
+     "Later calls are ignored.",
+     "It has a value.",
+     "then runs."
+    ],
+    "code": "new Promise((res) => { res(1); res(2); }).then(console.log);"
+   },
+   {
+    "id": "m16-03",
+    "band": "m",
+    "skill": "async/await",
+    "question": "What does an async function return?",
+    "options": [
+     "Its return value",
+     "A promise",
+     "undefined",
+     "A callback"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It is wrapped.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m16-04",
+    "band": "m",
+    "skill": "Promise chains",
+    "question": "Why does the second then receive undefined?",
+    "options": [
+     "then is broken",
+     "The first callback does not return the promise",
+     "load fails",
+     "Promises cannot chain"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It works.",
+     "Correct.",
+     "It succeeds.",
+     "They can."
+    ],
+    "code": "p.then(() => { load(); }).then((data) => console.log(data));"
+   },
+   {
+    "id": "m16-05",
+    "band": "m",
+    "skill": "Combinators",
+    "question": "Which waits for every promise and never rejects?",
+    "options": [
+     "Promise.all",
+     "Promise.race",
+     "Promise.allSettled",
+     "Promise.any"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Rejects on the first failure.",
+     "Settles with the first.",
+     "Correct.",
+     "Rejects if all fail."
+    ]
+   },
+   {
+    "id": "m16-06",
+    "band": "m",
+    "skill": "Event loop",
+    "question": "Why does a 0 ms timer run 200 ms late?",
+    "options": [
+     "Timers are inaccurate",
+     "A long synchronous loop blocked the main thread",
+     "0 means never",
+     "The browser was idle"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not by that much.",
+     "Correct.",
+     "No.",
+     "It was busy."
+    ]
+   },
+   {
+    "id": "m16-07",
+    "band": "m",
+    "skill": "async/await",
+    "question": "Two independent requests take 1 s each. Fastest correct way?",
+    "options": [
+     "await one, then the other",
+     "await Promise.all([a(), b()])",
+     "Use callbacks",
+     "setTimeout"
+    ],
+    "answer": 1,
+    "explanations": [
+     "About 2 s.",
+     "Correct: about 1 s.",
+     "Not faster.",
+     "No."
+    ]
+   },
+   {
+    "id": "m16-08",
+    "band": "m",
+    "skill": "Errors",
+    "question": "How do you handle a rejected await?",
+    "options": [
+     "if/else",
+     "try/catch around the await",
+     "It cannot fail",
+     "window.onerror only"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not for exceptions.",
+     "Correct.",
+     "It can.",
+     "Last resort."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "Load in parallel with a timeout",
+   "instructions": [
+    "`delay(ms, value)` is provided. Write `withTimeout(promise, ms)` that rejects with `Error(\"Timed out\")` if the promise takes longer than `ms`.",
+    "Write async `loadAll()` that runs `delay(30, \"a\")` and `delay(40, \"b\")` at the same time, each with a 100 ms timeout, and returns the array of results.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "const delay = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));\n// write withTimeout and loadAll here\n\nconsole.log(await loadAll());\n",
+   "tests": [
+    {
+     "name": "Loads both",
+     "kind": "output",
+     "expect": [
+      "[\"a\", \"b\"]"
+     ]
+    },
+    {
+     "name": "Times out",
+     "kind": "value",
+     "expr": "withTimeout(delay(200, 1), 20).then(() => \"no timeout\", (e) => e.message)",
+     "expect": "Timed out"
+    },
+    {
+     "name": "Passes fast values",
+     "kind": "value",
+     "expr": "withTimeout(delay(5, 7), 50)",
+     "expect": 7
+    }
+   ],
+   "solution": "const delay = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));\nfunction withTimeout(promise, ms) {\n  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(\"Timed out\")), ms))]);\n}\nasync function loadAll() {\n  return Promise.all([withTimeout(delay(30, \"a\"), 100), withTimeout(delay(40, \"b\"), 100)]);\n}\n\nconsole.log(await loadAll());\n"
+  }
+ },
+ {
+  "id": "assessment-module-17",
+  "slug": "module-17-mastery",
+  "kind": "mastery",
+  "module": "M17",
+  "title": "Module 17 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 81 to 85: HTTP fundamentals, fetch and JSON, query parameters and headers, POST requests, and failures, cancellation and retries.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m17-01",
+    "band": "m",
+    "skill": "HTTP",
+    "question": "fetch gets a 404 response. What happens?",
+    "options": [
+     "It rejects",
+     "It resolves with res.ok false",
+     "It returns null",
+     "It retries"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Only network failures reject.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m17-02",
+    "band": "m",
+    "skill": "HTTP",
+    "question": "Which status family means a server problem?",
+    "options": [
+     "2xx",
+     "3xx",
+     "4xx",
+     "5xx"
+    ],
+    "answer": 3,
+    "explanations": [
+     "Success.",
+     "Redirect.",
+     "Client error.",
+     "Correct."
+    ]
+   },
+   {
+    "id": "m17-03",
+    "band": "m",
+    "skill": "Fetch",
+    "question": "What is missing?",
+    "options": [
+     "await before res.json()",
+     "A method",
+     "A header",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: json() returns a promise.",
+     "GET is the default.",
+     "Not needed.",
+     "data is a promise."
+    ],
+    "code": "const res = await fetch(url);\nconst data = res.json();\nconsole.log(data.name);"
+   },
+   {
+    "id": "m17-04",
+    "band": "m",
+    "skill": "Query parameters",
+    "question": "Safest way to add a search term to a URL?",
+    "options": [
+     "String concatenation",
+     "url.searchParams.set(\"q\", term)",
+     "Put it in the body",
+     "A cookie"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Breaks on & and spaces.",
+     "Correct: it encodes.",
+     "Not for GET.",
+     "No."
+    ]
+   },
+   {
+    "id": "m17-05",
+    "band": "m",
+    "skill": "POST",
+    "question": "The server answers 415. Likely cause?",
+    "options": [
+     "Wrong URL",
+     "Missing Content-Type: application/json",
+     "Too much data",
+     "No network"
+    ],
+    "answer": 1,
+    "explanations": [
+     "That would be 404.",
+     "Correct.",
+     "That would be 413.",
+     "It responded."
+    ]
+   },
+   {
+    "id": "m17-06",
+    "band": "m",
+    "skill": "POST",
+    "question": "Why does the server receive a string inside a string?",
+    "options": [
+     "The body was JSON.stringify'd twice",
+     "fetch adds quotes",
+     "POST is wrong",
+     "Headers"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "It does not.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m17-07",
+    "band": "m",
+    "skill": "Resilience",
+    "question": "Which response is worth retrying?",
+    "options": [
+     "404",
+     "422",
+     "503",
+     "401"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Permanent.",
+     "Fix the data.",
+     "Correct: temporary.",
+     "Needs credentials."
+    ]
+   },
+   {
+    "id": "m17-08",
+    "band": "m",
+    "skill": "Cancellation",
+    "question": "What does fetch do when its signal aborts?",
+    "options": [
+     "Resolves with null",
+     "Rejects with an AbortError",
+     "Ignores it",
+     "Retries"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A careful API client",
+   "instructions": [
+    "Write async `getJSON(path)` that fetches `https://api.example.com` + path, and throws `Error(\"HTTP <status>: <server error>\")` when the response is not ok (the server's message is in the JSON body's `error` field).",
+    "Write async `orderTotal(items)` that POSTs `{ items }` as JSON to `/orders` and returns the `total` from the reply.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write getJSON and orderTotal here\n\nconsole.log((await getJSON(\"/products/2\")).name);\nconsole.log(await orderTotal([{ id: 2, qty: 2 }]));\n",
+   "tests": [
+    {
+     "name": "Reads and posts",
+     "kind": "output",
+     "expect": [
+      "Notebook",
+      "9"
+     ]
+    },
+    {
+     "name": "Reports server errors",
+     "kind": "value",
+     "expr": "getJSON(\"/products/99\").then(() => \"no error\", (e) => e.message)",
+     "expect": "HTTP 404: Product 99 not found"
+    },
+    {
+     "name": "Order validation errors are reported",
+     "kind": "value",
+     "expr": "orderTotal([]).then(() => \"no error\", (e) => e.message)",
+     "expect": "HTTP 422: An order needs at least one item."
+    }
+   ],
+   "solution": "async function request(path, options) {\n  const res = await fetch(\"https://api.example.com\" + path, options);\n  const body = await res.json();\n  if (!res.ok) throw new Error(\"HTTP \" + res.status + \": \" + body.error);\n  return body;\n}\nconst getJSON = (path) => request(path);\nasync function orderTotal(items) {\n  const order = await request(\"/orders\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ items }) });\n  return order.total;\n}\n\nconsole.log((await getJSON(\"/products/2\")).name);\nconsole.log(await orderTotal([{ id: 2, qty: 2 }]));\n"
+  }
+ },
+ {
+  "id": "assessment-module-18",
+  "slug": "module-18-mastery",
+  "kind": "mastery",
+  "module": "M18",
+  "title": "Module 18 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 86 to 90: prototypes, classes, private fields, composition versus inheritance, and iterators and generators.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m18-01",
+    "band": "m",
+    "skill": "Prototypes",
+    "question": "What does this print?",
+    "options": [
+     "true",
+     "false"
+    ],
+    "answer": 1,
+    "explanations": [
+     "map is inherited.",
+     "Correct: it lives on Array.prototype."
+    ],
+    "code": "console.log(Object.hasOwn([], \"map\"));"
+   },
+   {
+    "id": "m18-02",
+    "band": "m",
+    "skill": "Prototypes",
+    "question": "Why do all objects share one list?",
+    "options": [
+     "The array is on the shared prototype",
+     "Object.create copies",
+     "push is wrong",
+     "Strict mode"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "It links, not copies.",
+     "No.",
+     "No."
+    ],
+    "code": "const proto = { list: [] };\nconst a = Object.create(proto), b = Object.create(proto);\na.list.push(1);"
+   },
+   {
+    "id": "m18-03",
+    "band": "m",
+    "skill": "Classes",
+    "question": "What must a subclass constructor do before using this?",
+    "options": [
+     "Nothing",
+     "Call super()",
+     "Return this",
+     "Call new"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It throws otherwise.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m18-04",
+    "band": "m",
+    "skill": "Classes",
+    "question": "Why is this undefined inside the method?",
+    "options": [
+     "The method was passed as a callback and lost its object",
+     "Classes have no this",
+     "Strict mode is off",
+     "It is static"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: use an arrow or bind.",
+     "They do.",
+     "Classes are strict.",
+     "It is not."
+    ],
+    "code": "setTimeout(this.tick, 100);"
+   },
+   {
+    "id": "m18-05",
+    "band": "m",
+    "skill": "Encapsulation",
+    "question": "Which field can only be used inside the class?",
+    "options": [
+     "_balance",
+     "#balance",
+     "balance",
+     "static balance"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Only a convention.",
+     "Correct.",
+     "Public.",
+     "On the class, public."
+    ]
+   },
+   {
+    "id": "m18-06",
+    "band": "m",
+    "skill": "Encapsulation",
+    "question": "Why can callers still break the rules?",
+    "options": [
+     "The getter returns the private array itself",
+     "# is wrong",
+     "The class has no constructor",
+     "JSON"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: return a copy.",
+     "It is right.",
+     "Not needed.",
+     "No."
+    ],
+    "code": "get items() { return this.#items; }"
+   },
+   {
+    "id": "m18-07",
+    "band": "m",
+    "skill": "Composition",
+    "question": "A Car uses an Engine. Best model?",
+    "options": [
+     "class Car extends Engine",
+     "Car has an engine property (composition)",
+     "Engine extends Car",
+     "One global object"
+    ],
+    "answer": 1,
+    "explanations": [
+     "A car is not an engine.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m18-08",
+    "band": "m",
+    "skill": "Generators",
+    "question": "What does this print?",
+    "options": [
+     "[1, 2, 3]",
+     "[1, 2]",
+     "[3]",
+     "[]"
+    ],
+    "answer": 1,
+    "explanations": [
+     "The return value is not included.",
+     "Correct.",
+     "No.",
+     "No."
+    ],
+    "code": "function* g() { yield 1; yield 2; return 3; }\nconsole.log([...g()]);"
+   }
+  ],
+  "practical": {
+   "title": "An iterable, encapsulated playlist",
+   "instructions": [
+    "Write `class Playlist` with a private `#songs` array, `add(title)` (throws `TypeError(\"Title is required\")` for empty titles and returns `this`), a `size` getter and a `*[Symbol.iterator]()` that yields the titles.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "// write the Playlist class here\n\nconst list = new Playlist().add(\"Intro\").add(\"Theme\");\nconsole.log(list.size, [...list].join(\" > \"));\n",
+   "tests": [
+    {
+     "name": "Adds and iterates",
+     "kind": "output",
+     "expect": [
+      "2 Intro > Theme"
+     ]
+    },
+    {
+     "name": "Songs are private",
+     "kind": "value",
+     "expr": "Object.keys(new Playlist().add(\"x\")).length",
+     "expect": 0
+    },
+    {
+     "name": "Validates titles",
+     "kind": "value",
+     "expr": "(() => { try { new Playlist().add(\"\"); return \"accepted\"; } catch (e) { return e.name; } })()",
+     "expect": "TypeError"
+    }
+   ],
+   "solution": "class Playlist {\n  #songs = [];\n  add(title) {\n    if (!title) throw new TypeError(\"Title is required\");\n    this.#songs.push(title);\n    return this;\n  }\n  get size() { return this.#songs.length; }\n  *[Symbol.iterator]() { yield* this.#songs; }\n}\n\nconst list = new Playlist().add(\"Intro\").add(\"Theme\");\nconsole.log(list.size, [...list].join(\" > \"));\n"
+  }
+ },
+ {
+  "id": "assessment-module-19",
+  "slug": "module-19-mastery",
+  "kind": "mastery",
+  "module": "M19",
+  "title": "Module 19 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 91 to 95: ES modules, organizing multi-file applications, dependency management, design patterns and services, and refactoring.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m19-01",
+    "band": "m",
+    "skill": "Modules",
+    "question": "How is a default export imported?",
+    "options": [
+     "import { x } from \"./a.js\"",
+     "import x from \"./a.js\"",
+     "require(\"./a.js\")",
+     "include \"./a.js\""
+    ],
+    "answer": 1,
+    "explanations": [
+     "That is a named export.",
+     "Correct.",
+     "CommonJS.",
+     "No."
+    ]
+   },
+   {
+    "id": "m19-02",
+    "band": "m",
+    "skill": "Modules",
+    "question": "Two files import counter.js. How many times does it run?",
+    "options": [
+     "Once",
+     "Twice",
+     "Never",
+     "Every call"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct: modules are evaluated once.",
+     "Shared instance.",
+     "It runs.",
+     "No."
+    ]
+   },
+   {
+    "id": "m19-03",
+    "band": "m",
+    "skill": "Architecture",
+    "question": "Which import breaks the layering rule?",
+    "options": [
+     "ui -> logic",
+     "logic -> ui",
+     "main -> ui",
+     "api -> nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Fine.",
+     "Correct: logic must not depend on the UI.",
+     "Fine.",
+     "Fine."
+    ]
+   },
+   {
+    "id": "m19-04",
+    "band": "m",
+    "skill": "Dependencies",
+    "question": "Does ^2.4.0 accept 3.0.0?",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "answer": 1,
+    "explanations": [
+     "A new major is excluded.",
+     "Correct."
+    ]
+   },
+   {
+    "id": "m19-05",
+    "band": "m",
+    "skill": "Dependencies",
+    "question": "What makes every install identical?",
+    "options": [
+     "node_modules in git",
+     "A committed lockfile with npm ci",
+     "Using ~ everywhere",
+     "Deleting package.json"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Never commit it.",
+     "Correct.",
+     "Still ranges.",
+     "No."
+    ]
+   },
+   {
+    "id": "m19-06",
+    "band": "m",
+    "skill": "Patterns",
+    "question": "Which pattern lets subscribers react to events?",
+    "options": [
+     "Factory",
+     "Observer",
+     "Adapter",
+     "Singleton"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Creates.",
+     "Correct.",
+     "Converts.",
+     "One instance."
+    ]
+   },
+   {
+    "id": "m19-07",
+    "band": "m",
+    "skill": "Patterns",
+    "question": "Why pass fetch into a service instead of calling it directly?",
+    "options": [
+     "Speed",
+     "Tests can supply a fake",
+     "Required by browsers",
+     "Smaller files"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct: dependency injection.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m19-08",
+    "band": "m",
+    "skill": "Refactoring",
+    "question": "What must stay the same during a refactor?",
+    "options": [
+     "The code",
+     "The behaviour",
+     "The file names",
+     "Nothing"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Structure changes.",
+     "Correct.",
+     "They can change.",
+     "Behaviour must."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A service with injected dependencies",
+   "instructions": [
+    "Write `createCatalog({ fetchFn })` returning `{ get(id) }`. `get` fetches `https://api.example.com/products/<id>` with `fetchFn`, caches results by id, and throws `Error(\"Product <id> not found\")` when the response is not ok.",
+    "Press **Run Code and Tests**."
+   ],
+   "starter": "let calls = 0;\nconst countingFetch = (url) => { calls++; return fetch(url); };\n// write createCatalog here\n\nconst catalog = createCatalog({ fetchFn: countingFetch });\nconsole.log((await catalog.get(3)).name, (await catalog.get(3)).name, calls);\n",
+   "tests": [
+    {
+     "name": "Caches results",
+     "kind": "output",
+     "expect": [
+      "Water bottle Water bottle 1"
+     ]
+    },
+    {
+     "name": "Works with a fake fetch",
+     "kind": "value",
+     "expr": "createCatalog({ fetchFn: async () => ({ ok: true, json: async () => ({ name: \"Fake\" }) }) }).get(1).then((p) => p.name)",
+     "expect": "Fake"
+    },
+    {
+     "name": "Missing product",
+     "kind": "value",
+     "expr": "createCatalog({ fetchFn: fetch }).get(42).then(() => \"no error\", (e) => e.message)",
+     "expect": "Product 42 not found"
+    }
+   ],
+   "solution": "let calls = 0;\nconst countingFetch = (url) => { calls++; return fetch(url); };\nfunction createCatalog({ fetchFn }) {\n  const cache = new Map();\n  return {\n    async get(id) {\n      if (cache.has(id)) return cache.get(id);\n      const res = await fetchFn(\"https://api.example.com/products/\" + id);\n      if (!res.ok) throw new Error(\"Product \" + id + \" not found\");\n      const product = await res.json();\n      cache.set(id, product);\n      return product;\n    }\n  };\n}\n\nconst catalog = createCatalog({ fetchFn: countingFetch });\nconsole.log((await catalog.get(3)).name, (await catalog.get(3)).name, calls);\n"
+  }
+ },
+ {
+  "id": "assessment-module-20",
+  "slug": "module-20-mastery",
+  "kind": "mastery",
+  "module": "M20",
+  "title": "Module 20 mastery assessment",
+  "description": "Eight questions and a practical task covering Lessons 96 to 100: canvas, Web Workers, the File and Blob APIs, service workers and offline apps, and robust browser applications.",
+  "passMark": 80,
+  "questions": [
+   {
+    "id": "m20-01",
+    "band": "m",
+    "skill": "Canvas",
+    "question": "Where is (0, 0) on a canvas?",
+    "options": [
+     "Centre",
+     "Top-left",
+     "Bottom-left",
+     "Bottom-right"
+    ],
+    "answer": 1,
+    "explanations": [
+     "No.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m20-02",
+    "band": "m",
+    "skill": "Canvas",
+    "question": "Why do old frames stay visible?",
+    "options": [
+     "The canvas is not cleared each frame",
+     "fillRect is slow",
+     "requestAnimationFrame is wrong",
+     "CSS"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "No.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m20-03",
+    "band": "m",
+    "skill": "Web Workers",
+    "question": "Can a worker change the DOM?",
+    "options": [
+     "Yes",
+     "No: it sends results back with postMessage"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Workers have no DOM.",
+     "Correct."
+    ]
+   },
+   {
+    "id": "m20-04",
+    "band": "m",
+    "skill": "Web Workers",
+    "question": "What happens to a transferred ArrayBuffer on the sending side?",
+    "options": [
+     "Nothing",
+     "Its byteLength becomes 0",
+     "It is copied",
+     "It throws"
+    ],
+    "answer": 1,
+    "explanations": [
+     "It moves.",
+     "Correct.",
+     "Transfers do not copy.",
+     "No."
+    ]
+   },
+   {
+    "id": "m20-05",
+    "band": "m",
+    "skill": "Files",
+    "question": "Where are files chosen in an input?",
+    "options": [
+     "input.value",
+     "input.files",
+     "document.files",
+     "input.text"
+    ],
+    "answer": 1,
+    "explanations": [
+     "A fake path.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   },
+   {
+    "id": "m20-06",
+    "band": "m",
+    "skill": "Offline",
+    "question": "Which strategy suits frequently changing data?",
+    "options": [
+     "Cache only",
+     "Cache first",
+     "Network first",
+     "Never cache"
+    ],
+    "answer": 2,
+    "explanations": [
+     "Stale.",
+     "Stale.",
+     "Correct.",
+     "No offline support."
+    ]
+   },
+   {
+    "id": "m20-07",
+    "band": "m",
+    "skill": "Offline",
+    "question": "Why cache only responses with res.ok?",
+    "options": [
+     "Errors would be served from the cache later",
+     "It is faster",
+     "Required by the API",
+     "No reason"
+    ],
+    "answer": 0,
+    "explanations": [
+     "Correct.",
+     "No.",
+     "No.",
+     "There is."
+    ]
+   },
+   {
+    "id": "m20-08",
+    "band": "m",
+    "skill": "Browser apps",
+    "question": "How do you stop old search results from replacing new ones?",
+    "options": [
+     "Debounce only",
+     "Abort the previous request",
+     "Use innerHTML",
+     "Use setInterval"
+    ],
+    "answer": 1,
+    "explanations": [
+     "Not enough on its own.",
+     "Correct.",
+     "No.",
+     "No."
+    ]
+   }
+  ],
+  "practical": {
+   "title": "A debounced, cancellable search",
+   "instructions": [
+    "Write `debounce(fn, ms)`.",
+    "Write async `search(term)` that cancels any previous search with an AbortController, fetches `https://api.example.com/products?q=<term>` (encoded), writes the product names joined by `, ` into `#results`, and ignores AbortErrors.",
+    "Run the demo: only the last term should produce results. Press **Run Code and Tests**."
+   ],
+   "starter": "// write debounce and search here\n\nconst run = debounce(search, 50);\nrun(\"l\"); run(\"la\"); run(\"lamp\");\nawait new Promise((r) => setTimeout(r, 200));\nconsole.log(document.querySelector(\"#results\").textContent);\n",
+   "tests": [
+    {
+     "name": "Shows the last search",
+     "kind": "output",
+     "expect": [
+      "Desk lamp"
+     ]
+    },
+    {
+     "name": "Cancels the earlier search",
+     "kind": "value",
+     "expr": "Promise.all([search(\"pen\"), search(\"mug\")]).then(() => document.querySelector(\"#results\").textContent)",
+     "expect": "Camping mug"
+    }
+   ],
+   "solution": "function debounce(fn, ms) {\n  let timer;\n  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };\n}\nlet controller;\nasync function search(term) {\n  controller?.abort();\n  controller = new AbortController();\n  try {\n    const res = await fetch(\"https://api.example.com/products?q=\" + encodeURIComponent(term), { signal: controller.signal });\n    const list = await res.json();\n    document.querySelector(\"#results\").textContent = list.map((p) => p.name).join(\", \");\n  } catch (e) {\n    if (e.name !== \"AbortError\") throw e;\n  }\n}\n\nconst run = debounce(search, 50);\nrun(\"l\"); run(\"la\"); run(\"lamp\");\nawait new Promise((r) => setTimeout(r, 200));\nconsole.log(document.querySelector(\"#results\").textContent);\n",
+   "env": "dom",
+   "html": "<input id=\"q\" aria-label=\"Search\">\n<p id=\"results\"></p>\n"
+  }
+ }
+]

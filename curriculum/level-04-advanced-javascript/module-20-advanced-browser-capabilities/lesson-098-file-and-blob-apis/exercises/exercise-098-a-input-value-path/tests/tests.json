@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-098-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Prints the real file name",
+      "kind": "output",
+      "expect": [
+        "You chose orders.csv (3 bytes)"
+      ]
+    }
+  ]
+}

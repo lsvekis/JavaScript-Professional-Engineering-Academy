@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The poll never stops",
+  "objective": "Stop an interval at the right time.",
+  "prediction": {
+    "question": "Why does the starter keep printing until the academy stops it?",
+    "options": [
+      "clearInterval is misspelled",
+      "The if runs once, before any check has happened",
+      "15 ms is too short",
+      "checks is a const"
+    ],
+    "answer": 1,
+    "explanation": "The if statement is synchronous: it runs once when checks is still 0, so clearInterval is never called."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Stop the interval after exactly 3 checks.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "checking messages (1)\nchecking messages (2)\nchecking messages (3)",
+  "hints": [
+    "Where should the condition be checked?",
+    "Inside the callback, after checks++.",
+    "if (checks === 3) clearInterval(id);"
+  ],
+  "id": "exercise-077-a",
+  "dir": "exercises/exercise-077-a-interval-never-stops"
+}

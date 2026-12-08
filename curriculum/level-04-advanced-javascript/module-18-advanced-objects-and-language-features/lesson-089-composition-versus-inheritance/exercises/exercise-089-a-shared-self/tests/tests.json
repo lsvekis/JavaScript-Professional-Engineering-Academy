@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-089-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Each robot has its own name",
+      "kind": "output",
+      "expect": [
+        "I am R1",
+        "I am R2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A low-stock report",
+  "objective": "Load JSON and transform it into a report.",
+  "instructions": [
+    "Fetch all products and write `lowStock(products)` that keeps stock under 10, sorted lowest first.",
+    "Print the heading and one line per product; a stock of 0 adds ` (sold out)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "6 products",
+  "expectedOutput": "Low stock (under 10):\n- Water bottle: 0 (sold out)\n- Plant pot: 3\n- Camping mug: 7",
+  "hints": [
+    "const products = await (await fetch(\"https://api.example.com/products\")).json();",
+    "products.filter((p) => p.stock < 10).sort((a, b) => a.stock - b.stock)",
+    "p.stock === 0 ? \" (sold out)\" : \"\""
+  ],
+  "id": "exercise-082-c",
+  "dir": "exercises/exercise-082-c-low-stock"
+}

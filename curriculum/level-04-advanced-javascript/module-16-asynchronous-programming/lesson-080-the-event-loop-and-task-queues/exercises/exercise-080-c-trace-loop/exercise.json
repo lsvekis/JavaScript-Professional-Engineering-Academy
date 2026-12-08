@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Record the event loop order",
+  "objective": "Predict and verify a mixed program.",
+  "instructions": [
+    "Add the four pieces of code in any order you like so the trace reads `sync, async start, micro, async end, task`.",
+    "Wait for everything (for example `await new Promise((r) => setTimeout(r, 10))`) before printing.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "sync, async start, micro, async end, task",
+  "hints": [
+    "setTimeout(() => trace.push(\"task\"), 0);",
+    "Schedule the then before calling the async function, so micro is queued first.",
+    "async function run() { trace.push(\"async start\"); await null; trace.push(\"async end\"); }"
+  ],
+  "id": "exercise-080-c",
+  "dir": "exercises/exercise-080-c-trace-loop"
+}

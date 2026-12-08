@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A shape factory",
+  "objective": "Use a factory with a registry of creators.",
+  "instructions": [
+    "Write `creators` and `createShape(spec)`.",
+    "Adding a new shape must only need a new entry in `creators`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three specs",
+  "expectedOutput": "circle area 12.57\nsquare area 9\nrect area 10",
+  "hints": [
+    "const creators = { circle: (s) => Math.PI * s.r ** 2, ... } can return the raw area.",
+    "createShape looks up creators[spec.type] and throws when missing.",
+    "Round with Math.round(x * 100) / 100."
+  ],
+  "id": "exercise-094-b",
+  "dir": "exercises/exercise-094-b-shape-factory"
+}

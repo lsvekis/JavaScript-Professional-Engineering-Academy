@@ -1,0 +1,337 @@
+{
+  "number": 88,
+  "openingQuestion": "Anyone can type account.balance = 1000000. How do you build an object whose important data can only change through the rules you wrote?",
+  "objective": "Encapsulate state with private fields and methods (#), expose a small public API, and validate every change.",
+  "prerequisites": [
+    "lesson-087"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "encapsulation",
+    "classes"
+  ],
+  "starter": {
+    "code": "class Wallet {\n  #balance = 0;\n  deposit(n) { this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst w = new Wallet();\nw.deposit(20);\nconsole.log(w.balance);\ntry { w.balance = 1000; } catch (e) { console.log(e.name + \": \" + e.message); }\nconsole.log(w.balance);\n",
+    "note": "There is no setter for balance, so the assignment fails (a TypeError in strict mode), and #balance cannot be reached from outside at all."
+  },
+  "beginner": [
+    "**Encapsulation** means keeping an object's internal data hidden and letting other code change it only through methods that enforce the rules.",
+    "A field whose name starts with `#` is **private**: only code inside the class body can read or write it. `w.#balance` outside the class is a syntax error.",
+    "Private **methods** (`#validate()`) work the same way: helpers the outside world does not need to know about.",
+    "Expose what callers need with ordinary methods and getters. If there is no setter, the value is read-only from outside."
+  ],
+  "professional": [
+    "Private fields are truly private: they do not appear in `Object.keys`, JSON or the console's property list, and a subclass cannot reach the parent's `#fields` either.",
+    "`#field in obj` checks whether an object was created by the class (a brand check), which is safer than `instanceof` across frames.",
+    "Before `#`, developers used an `_underscore` naming convention or closures. The underscore is only a hint: anyone can still change `_balance`.",
+    "Keep the public API small and validate in one place. Return copies (`[...this.#items]`) rather than internal arrays, or callers can change your state behind your back."
+  ],
+  "definitions": [
+    {
+      "term": "Encapsulation",
+      "definition": "Hiding internal state and allowing changes only through the object's own methods."
+    },
+    {
+      "term": "Private field",
+      "definition": "A class field named with # that only code inside the class can access."
+    },
+    {
+      "term": "Public API",
+      "definition": "The methods and properties other code is meant to use."
+    },
+    {
+      "term": "Invariant",
+      "definition": "A rule that must always be true for an object, such as a balance never being negative."
+    },
+    {
+      "term": "Defensive copy",
+      "definition": "A copy returned instead of the internal data, so callers cannot change the original."
+    }
+  ],
+  "visual": {
+    "object": "object-071",
+    "title": "Class instance explorer",
+    "caption": "Compare public and private fields: see what the outside world can read and what stays hidden."
+  },
+  "prediction": {
+    "code": "class A { #x = 1; getX() { return this.#x; } }\nconst a = new A();\nconsole.log(a.getX(), a.x, Object.keys(a).length);\n",
+    "question": "What is printed?",
+    "options": [
+      "1 1 1",
+      "1 undefined 0",
+      "1 undefined 1",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "#x is only reachable inside the class. a.x is a different, missing property, and private fields are not listed as keys."
+  },
+  "debugging": "debug-088",
+  "scenario": {
+    "title": "Protecting a shopping cart",
+    "text": "A checkout team found that one widget wrote cart.items = [] directly, skipping the code that recalculated discounts. Making items private and exposing add, remove and a copied items getter meant every change went through the discount logic again.",
+    "code": "class Cart { #items = []; add(i) { this.#items.push(i); } get items() { return [...this.#items]; } }\nconst c = new Cart(); c.add(\"pen\"); c.items.length = 0;\nconsole.log(c.items.length);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-088-1",
+      "typeLabel": "Concept",
+      "question": "What makes a class field private?",
+      "options": [
+        "An underscore prefix",
+        "A # prefix",
+        "The private keyword",
+        "Object.freeze"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only a convention.",
+        "Correct.",
+        "JavaScript has no private keyword.",
+        "Freezing is different."
+      ]
+    },
+    {
+      "id": "q-088-2",
+      "typeLabel": "Predict the output",
+      "question": "What happens?",
+      "options": [
+        "It prints the value",
+        "It prints undefined",
+        "A SyntaxError: private fields cannot be used outside the class",
+        "It prints null"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Not reachable.",
+        "It is not a lookup at all.",
+        "Correct.",
+        "No."
+      ],
+      "code": "class A { #x = 1; }\nconsole.log(new A().#x);"
+    },
+    {
+      "id": "q-088-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why can callers still break the playlist rules?",
+      "options": [
+        "The field is not private",
+        "The getter returns the internal array itself",
+        "push is wrong",
+        "The class needs a constructor"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is private.",
+        "Correct: return a copy.",
+        "It is not.",
+        "Not needed."
+      ],
+      "code": "get songs() { return this.#songs; }"
+    },
+    {
+      "id": "q-088-4",
+      "typeLabel": "Concept",
+      "question": "What is an invariant?",
+      "options": [
+        "A constant",
+        "A rule that must always hold for the object",
+        "A static method",
+        "A private method"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Related but not the same.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-088-5",
+      "typeLabel": "Concept",
+      "question": "Do private fields appear in JSON.stringify?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if public",
+        "Only in strict mode"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They do not.",
+        "Correct.",
+        "Private fields never do.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-088-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Where should validation live?",
+      "options": [
+        "In every caller",
+        "In one private method used by the public methods",
+        "Nowhere",
+        "In the getter"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Callers forget.",
+        "Correct.",
+        "No.",
+        "Getters read."
+      ]
+    }
+  ],
+  "summary": [
+    "Encapsulation hides state behind a small public API.",
+    "#fields and #methods are only reachable inside the class.",
+    "Validate changes in one place to keep invariants true.",
+    "Return copies, not internal arrays or objects."
+  ],
+  "relatedProject": "project-38",
+  "next": "lesson-089",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "private fields and encapsulation",
+      "prompt": "Context: I am learning private fields and encapsulation in JavaScript.\nTask: Explain encapsulation using a vending machine as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "private fields and encapsulation drill",
+      "prompt": "Context: I have practised private fields and encapsulation.\nTask: Give me five private-field snippets to predict.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "private fields and encapsulation bug",
+      "prompt": "Context: Other code keeps changing my object's data directly.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "private fields and encapsulation practice",
+      "prompt": "Context: I finished the private fields and encapsulation exercises.\nTask: Create three exercises on private fields, setters and defensive copies.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "private fields and encapsulation review",
+      "prompt": "Context: Here is my code that uses private fields and encapsulation.\nTask: Review my class for leaked internals and missing validation.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-088",
+  "title": "Private fields and encapsulation",
+  "slug": "lesson-088-private-fields-and-encapsulation",
+  "module": "M18",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A private field",
+      "explanation": "The balance can only change through deposit and withdraw, which enforce the rules.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "70",
+        "Insufficient funds",
+        "[\"owner\"] {\"owner\":\"Cy\"}"
+      ],
+      "mistakes": [
+        "Expecting private fields to appear in JSON or Object.keys."
+      ],
+      "challenge": "Add a history of transactions.",
+      "concepts": [
+        "#private",
+        "invariants"
+      ],
+      "difficulty": "beginner",
+      "feature": "encapsulation",
+      "appType": "banking app",
+      "id": "ex-088-01",
+      "files": {
+        "js": "examples/ex-088-01-private-field.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Private helper methods",
+      "explanation": "Validation lives in one private method that every public method uses.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "3",
+        "TypeError: A name is required",
+        "RangeError: Quantity must be a whole number of at least 1",
+        "RangeError: Only 3 mug left"
+      ],
+      "mistakes": [
+        "Repeating the same validation in every method."
+      ],
+      "challenge": "Add a private #log method.",
+      "concepts": [
+        "private methods",
+        "validation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "encapsulation",
+      "appType": "inventory system",
+      "id": "ex-088-02",
+      "files": {
+        "js": "examples/ex-088-02-private-method.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Return copies, not internals",
+      "explanation": "A getter that returns the internal array lets callers break the rules.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "2",
+        "4 Intro, Theme, Hacked 2, Hacked 3"
+      ],
+      "mistakes": [
+        "Thinking a private field protects data you hand out by reference."
+      ],
+      "challenge": "Remove leakySongs and freeze the copy instead.",
+      "concepts": [
+        "defensive copy",
+        "references"
+      ],
+      "difficulty": "advanced",
+      "feature": "encapsulation",
+      "appType": "music player",
+      "id": "ex-088-03",
+      "files": {
+        "js": "examples/ex-088-03-defensive-copy.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Brand checks with #field in",
+      "explanation": "Only objects created by the class have its private fields.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true false",
+        "true false"
+      ],
+      "mistakes": [
+        "Trusting an object because it has a property with the right name."
+      ],
+      "challenge": "Add a Token with a different secret and compare.",
+      "concepts": [
+        "brand check",
+        "#field in"
+      ],
+      "difficulty": "advanced",
+      "feature": "encapsulation",
+      "appType": "authentication",
+      "id": "ex-088-04",
+      "files": {
+        "js": "examples/ex-088-04-brand-check.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-088-a",
+    "exercise-088-b",
+    "exercise-088-c"
+  ]
+}

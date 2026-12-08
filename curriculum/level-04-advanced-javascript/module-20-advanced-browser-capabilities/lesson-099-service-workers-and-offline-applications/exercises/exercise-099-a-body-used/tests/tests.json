@@ -1,0 +1,14 @@
+{
+  "exercise": "exercise-099-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Loads and caches",
+      "kind": "output",
+      "expect": [
+        "Gel pens",
+        "cached: 1"
+      ]
+    }
+  ]
+}

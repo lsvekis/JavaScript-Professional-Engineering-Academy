@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-099-c",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Stale first, then refreshed",
+      "kind": "output",
+      "expect": [
+        "network: Build the weather widget",
+        "cache: Build the weather widget",
+        "refreshed: Build the weather app"
+      ]
+    },
+    {
+      "name": "The cache holds the new title",
+      "kind": "value",
+      "expr": "cache.match(\"https://api.example.com/todos/2\").then((r) => r.json()).then((t) => t.title)",
+      "expect": "Build the weather app"
+    }
+  ]
+}

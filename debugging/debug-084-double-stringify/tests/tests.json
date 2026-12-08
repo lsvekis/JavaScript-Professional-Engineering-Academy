@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-084",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Creates the order",
+      "kind": "output",
+      "expect": [
+        "201 ord-1001"
+      ]
+    }
+  ]
+}

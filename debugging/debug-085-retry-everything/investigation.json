@@ -1,0 +1,28 @@
+{
+  "id": "debug-085",
+  "slug": "retry-everything",
+  "lesson": "lesson-085",
+  "level": 4,
+  "category": "Retries",
+  "title": "A missing product takes forever to report",
+  "env": "worker",
+  "problem": "Loading a product that does not exist should fail quickly with \"HTTP 404\". Instead the client retries again and again before giving up with a vague message.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the attempts it makes.",
+    "Ask which statuses can ever succeed on a retry."
+  ],
+  "expected": "attempts: 1, error: HTTP 404",
+  "actual": "attempts: 4, error: Gave up",
+  "hints": [
+    "Will a 404 ever turn into a 200 by asking again?",
+    "The loop retries every failure, permanent or not.",
+    "Throw immediately for statuses that are not temporary."
+  ],
+  "rootCause": "The retry loop treated every non-ok status as temporary, so permanent errors such as 404 were retried and their real status was lost.",
+  "prevention": [
+    "Retry only network errors, 408, 429 and 5xx.",
+    "Report the real status when giving up.",
+    "Test the retry logic with both temporary and permanent failures."
+  ]
+}

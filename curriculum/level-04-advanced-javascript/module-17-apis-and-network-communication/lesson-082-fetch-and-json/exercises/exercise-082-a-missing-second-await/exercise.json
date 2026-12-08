@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The list has no length",
+  "objective": "Await the body as well as the response.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "2 outdoor products",
+      "undefined outdoor products",
+      "0 outdoor products",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "res.json() returns a promise, and a promise has no length property."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the code so it prints `2 outdoor products`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "category=outdoor",
+  "expectedOutput": "2 outdoor products",
+  "hints": [
+    "What does res.json() return?",
+    "A promise.",
+    "const products = await res.json();"
+  ],
+  "id": "exercise-082-a",
+  "dir": "exercises/exercise-082-a-missing-second-await"
+}

@@ -1,0 +1,343 @@
+{
+  "number": 80,
+  "openingQuestion": "A promise and a 0 ms timer are both ready at the same moment. Which callback runs first, and who decides?",
+  "objective": "Describe the event loop, the call stack, the task queue and the microtask queue, and use them to predict the order of synchronous code, promise callbacks and timers.",
+  "prerequisites": [
+    "lesson-079"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "async",
+    "event-loop"
+  ],
+  "starter": {
+    "code": "console.log(\"1 script\");\nsetTimeout(() => console.log(\"4 timer (task)\"), 0);\nPromise.resolve().then(() => console.log(\"3 promise (microtask)\"));\nconsole.log(\"2 script\");\n",
+    "note": "Synchronous code first, then every microtask, then the next task such as a timer."
+  },
+  "beginner": [
+    "The **call stack** holds the functions running right now. JavaScript runs one thing at a time, until the stack is empty.",
+    "When a timer fires or an event happens, its callback waits in the **task queue** (also called the macrotask queue).",
+    "Promise callbacks (`then`, `catch`, code after `await`) go into the **microtask queue**, which has priority.",
+    "The **event loop** repeats: run one task until the stack is empty, then run **all** microtasks, then (in browsers) update the screen, then take the next task."
+  ],
+  "professional": [
+    "Because microtasks run before the next task, a promise callback always beats a 0 ms timer, and code after `await` resumes before pending timers.",
+    "Microtasks can starve the page: a loop of promises that keep queueing more microtasks never lets timers, events or rendering run.",
+    "`queueMicrotask(fn)` queues a microtask directly. To yield to rendering and input, schedule a task (`setTimeout`) or use `requestAnimationFrame` for drawing (Lesson 96).",
+    "Node.js has the same model with extra phases (timers, I/O callbacks, `setImmediate`) and `process.nextTick`, which runs even before promise microtasks."
+  ],
+  "definitions": [
+    {
+      "term": "Event loop",
+      "definition": "The mechanism that takes tasks from queues and runs them when the call stack is empty."
+    },
+    {
+      "term": "Call stack",
+      "definition": "The list of function calls currently running, most recent on top."
+    },
+    {
+      "term": "Task (macrotask)",
+      "definition": "A queued unit of work such as a timer callback or an event handler."
+    },
+    {
+      "term": "Microtask",
+      "definition": "A high-priority queued callback, such as a promise reaction, run right after the current task."
+    },
+    {
+      "term": "queueMicrotask",
+      "definition": "A function that adds a callback to the microtask queue."
+    }
+  ],
+  "visual": {
+    "object": "object-061",
+    "title": "Event loop laboratory",
+    "caption": "Step through a program and watch callbacks move between the call stack, the microtask queue and the task queue."
+  },
+  "prediction": {
+    "code": "setTimeout(() => console.log(\"T\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"P1\");\n  setTimeout(() => console.log(\"T2\"), 0);\n});\nconsole.log(\"S\");\n",
+    "question": "What is the output order?",
+    "options": [
+      "S P1 T T2",
+      "S T P1 T2",
+      "P1 S T T2",
+      "S P1 T2 T"
+    ],
+    "answer": 0,
+    "explanation": "S is synchronous, P1 is a microtask, then the tasks run in the order they were queued: T before T2."
+  },
+  "debugging": "debug-080",
+  "scenario": {
+    "title": "Why the spinner never appeared",
+    "text": "A developer showed a loading spinner and then processed 50,000 records in a chain of promise callbacks. The spinner never appeared, because microtasks kept the browser from rendering. Splitting the work into setTimeout chunks let the page paint between chunks.",
+    "code": "const log = [];\nsetTimeout(() => log.push(\"paint\"), 0);\nawait new Promise((r) => setTimeout(r, 0));\nlog.push(\"chunk\");\nconsole.log(log.join(\" then \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-080-1",
+      "typeLabel": "Concept",
+      "question": "Which runs first after the current script finishes?",
+      "options": [
+        "setTimeout callbacks",
+        "Promise callbacks (microtasks)",
+        "requestAnimationFrame",
+        "Event listeners for future clicks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Tasks wait for microtasks.",
+        "Correct.",
+        "Rendering comes after microtasks.",
+        "They are tasks."
+      ]
+    },
+    {
+      "id": "q-080-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1 2 3",
+        "1 3 2",
+        "3 1 2",
+        "2 1 3"
+      ],
+      "answer": 1,
+      "explanations": [
+        "The then waits.",
+        "Correct.",
+        "1 is first.",
+        "No."
+      ],
+      "code": "console.log(1);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);"
+    },
+    {
+      "id": "q-080-3",
+      "typeLabel": "Concept",
+      "question": "When does the event loop take the next task?",
+      "options": [
+        "Immediately",
+        "When the call stack is empty and the microtask queue is drained",
+        "Every 4 ms",
+        "When the user clicks"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "Clicks are tasks too."
+      ]
+    },
+    {
+      "id": "q-080-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the page never repaint during this loop?",
+      "options": [
+        "setTimeout is missing a delay",
+        "Each step queues a microtask, so the browser never gets to render",
+        "Promises are slow",
+        "The loop has a syntax error"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not used here.",
+        "Correct.",
+        "Not the issue.",
+        "It runs."
+      ],
+      "code": "async function work() { for (let i = 0; i < 1e5; i++) { update(i); await Promise.resolve(); } }"
+    },
+    {
+      "id": "q-080-5",
+      "typeLabel": "Concept",
+      "question": "Code after await resumes as...",
+      "options": [
+        "a task",
+        "a microtask",
+        "a new thread",
+        "a synchronous call"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No threads.",
+        "Later."
+      ]
+    },
+    {
+      "id": "q-080-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which lets user clicks be handled between chunks of work?",
+      "options": [
+        "await Promise.resolve() between chunks",
+        "await new Promise((r) => setTimeout(r, 0)) between chunks",
+        "A while loop",
+        "queueMicrotask"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Microtasks do not yield to tasks.",
+        "Correct.",
+        "Blocks.",
+        "Still a microtask."
+      ]
+    }
+  ],
+  "summary": [
+    "The call stack runs one thing; queued callbacks wait for it to empty.",
+    "Promise callbacks and code after await are microtasks.",
+    "All microtasks run before the next task such as a timer.",
+    "Yield with a task (setTimeout) to let the page render and respond."
+  ],
+  "relatedProject": "project-35",
+  "next": "lesson-081",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "the event loop",
+      "prompt": "Context: I am learning the event loop in JavaScript.\nTask: Explain the call stack, task queue and microtask queue with a restaurant kitchen analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "the event loop drill",
+      "prompt": "Context: I have practised the event loop.\nTask: Give me five programs mixing setTimeout, promises and await, and ask for the output order.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "the event loop bug",
+      "prompt": "Context: My loading spinner never shows while a long promise chain runs.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "the event loop practice",
+      "prompt": "Context: I finished the the event loop exercises.\nTask: Create three exercises that ask me to predict and then verify event loop order.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "the event loop review",
+      "prompt": "Context: Here is my code that uses the event loop.\nTask: Review my code for work that blocks rendering or depends on fragile timing.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-080",
+  "title": "The event loop and task queues",
+  "slug": "lesson-080-the-event-loop-and-task-queues",
+  "module": "M16",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Script, microtasks, tasks",
+      "explanation": "All synchronous code, then all microtasks, then the timer.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "A sync",
+        "B sync",
+        "C microtask",
+        "D then",
+        "E timeout"
+      ],
+      "mistakes": [
+        "Assuming setTimeout(fn, 0) runs before promise callbacks."
+      ],
+      "challenge": "Add a second setTimeout and a second then and predict.",
+      "concepts": [
+        "event loop",
+        "microtasks",
+        "tasks"
+      ],
+      "difficulty": "beginner",
+      "feature": "event loop",
+      "appType": "order processing",
+      "id": "ex-080-01",
+      "files": {
+        "js": "examples/ex-080-01-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Microtasks queued by microtasks",
+      "explanation": "New microtasks run before the next task, even if they are queued later.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "then 1",
+        "microtask from then 1",
+        "then 2",
+        "timer"
+      ],
+      "mistakes": [
+        "Thinking a timer can slip in between chained thens."
+      ],
+      "challenge": "Add a setTimeout inside then 1 and predict where it prints.",
+      "concepts": [
+        "microtask queue",
+        "chaining"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event loop",
+      "appType": "checkout",
+      "id": "ex-080-02",
+      "files": {
+        "js": "examples/ex-080-02-nested.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Where await resumes",
+      "explanation": "Code after await is a microtask: it runs after the current script but before timers.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "1 script",
+        "2 step starts",
+        "3 script continues",
+        "4 step resumes",
+        "5 timer"
+      ],
+      "mistakes": [
+        "Expecting await null to pause until timers have run."
+      ],
+      "challenge": "Add a second await and a then on step() and predict.",
+      "concepts": [
+        "await",
+        "microtasks"
+      ],
+      "difficulty": "intermediate",
+      "feature": "event loop",
+      "appType": "background sync",
+      "id": "ex-080-03",
+      "files": {
+        "js": "examples/ex-080-03-await-order.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Yielding to keep the page responsive",
+      "explanation": "Splitting work into chunks with setTimeout lets other tasks run in between; awaiting promises does not.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "microtask chunks: chunk 0 | chunk 1",
+        "task chunks: chunk 0 | click handled | chunk 1"
+      ],
+      "mistakes": [
+        "Thinking await Promise.resolve() lets clicks or rendering happen."
+      ],
+      "challenge": "Process 5 chunks and see where the click lands.",
+      "concepts": [
+        "yielding",
+        "responsiveness"
+      ],
+      "difficulty": "advanced",
+      "feature": "event loop",
+      "appType": "large import",
+      "id": "ex-080-04",
+      "files": {
+        "js": "examples/ex-080-04-yield.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-080-a",
+    "exercise-080-b",
+    "exercise-080-c"
+  ]
+}

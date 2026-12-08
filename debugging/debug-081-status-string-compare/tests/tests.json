@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-081",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints stock and missing",
+      "kind": "output",
+      "expect": [
+        "Desk lamp: 12 in stock",
+        "Product 99: missing"
+      ]
+    }
+  ]
+}

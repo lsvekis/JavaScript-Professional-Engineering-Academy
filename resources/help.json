@@ -1,0 +1,209 @@
+[
+  {
+    "id": "getting-started",
+    "title": "Getting started",
+    "body": [
+      "Start with **Start My First JavaScript Lesson** on the home page, or take the three-minute mission there first.",
+      "Each lesson begins with a small working example. Press **Run Code** and watch the console.",
+      "Your work is saved automatically in this browser. Nothing is sent to a server and no account is needed."
+    ]
+  },
+  {
+    "id": "learning-modes",
+    "title": "Learning modes",
+    "body": [
+      "**Guided Learning** shows step-by-step instructions, predictions and hints.",
+      "**Independent Exploration** hides guidance so you can experiment; every example stays editable.",
+      "**Professional Engineering** puts requirements and tests first, with minimal guidance.",
+      "Switch modes in the header at any time. Your progress is kept."
+    ]
+  },
+  {
+    "id": "navigation",
+    "title": "Navigation",
+    "body": [
+      "The header links to Learn (the roadmap), Projects, Playground, Debugging, Reference and Help.",
+      "Lessons have a section list on the left (top on small screens) and a suggested next lesson at the end.",
+      "**What should I do next?** (bottom right) recommends an activity based on what you have demonstrated."
+    ]
+  },
+  {
+    "id": "running-javascript",
+    "title": "Running JavaScript",
+    "body": [
+      "**Run Code** (or Ctrl+Enter / ⌘+Enter in the editor) runs the code in a sandbox.",
+      "Plain JavaScript runs in a Web Worker; examples marked *Browser page* run in a sandboxed preview frame.",
+      "Runs stop after 5 seconds, and loops stop after 2,000,000 repetitions, so an infinite loop cannot freeze the page.",
+      "**Reset** restores the original code; **Copy Code** and **Download Source** give you the file."
+    ]
+  },
+  {
+    "id": "understanding-errors",
+    "title": "Understanding errors",
+    "body": [
+      "Errors show their type, message and line, and the line is highlighted in the editor.",
+      "**Explain Error** gives a plain-language explanation and an investigation plan.",
+      "A SyntaxError means nothing ran. A runtime error means lines before it ran and lines after it did not."
+    ]
+  },
+  {
+    "id": "guided-exercises",
+    "title": "Guided exercises",
+    "body": [
+      "Each lesson has three exercises: A (explore and modify), B (complete the implementation) and C (build independently).",
+      "**Run Tests** checks behaviour, not identical code: any solution that passes is correct.",
+      "**Show Hint** reveals three levels of hints: concept, direction, then partial code.",
+      "**Reveal Solution** becomes available after you run the tests at least once. Passing after revealing it is recorded separately and does not count toward mastery."
+    ]
+  },
+  {
+    "id": "project-checkpoints",
+    "title": "Project checkpoints",
+    "body": [
+      "Projects are split into stages. Each stage has a starter version and a complete version, kept separately so earlier versions are never overwritten.",
+      "**Load Starter** and **Load Complete** replace the editor files (your current work is saved first under the stage).",
+      "Every stage, the starter, the solution and the whole project can be downloaded as a ZIP."
+    ]
+  },
+  {
+    "id": "tests",
+    "title": "Tests",
+    "body": [
+      "Test results show the name, expected result, actual result and whether it passed. Results are announced to screen readers.",
+      "Some exercises include *extra cases* that check your code with different values. They are not secret: you can read them in the downloaded tests.json.",
+      "Client-side tests help you learn; they cannot prevent tampering and are not an exam."
+    ]
+  },
+  {
+    "id": "debugging",
+    "title": "Debugging investigations",
+    "body": [
+      "Each investigation gives a realistic problem, broken code, reproduction steps, expected and actual behaviour.",
+      "Use Run Code, Explain Error, Visualize and labelled console.log lines to investigate, then **Verify Fix**.",
+      "The root cause, corrected source and prevention advice appear after you solve the case, or on request."
+    ]
+  },
+  {
+    "id": "github-downloads",
+    "title": "GitHub and downloads",
+    "body": [
+      "Every lesson, exercise and project is also stored as plain files in the companion GitHub repository, JavaScript-Professional-Engineering-Academy (https://github.com/lsvekis/JavaScript-Professional-Engineering-Academy).",
+      "You can download the whole repository from GitHub, or use the ZIP downloads on each page.",
+      "Downloaded browser projects open directly from index.html; Node.js tests run with `node --test`."
+    ]
+  },
+  {
+    "id": "nodejs-setup",
+    "title": "Node.js setup",
+    "body": [
+      "Install the current LTS release from nodejs.org. Check it with `node --version` in a terminal.",
+      "Project tests use Node's built-in test runner: from the project folder run `node --test`.",
+      "Level 5 server lessons will include complete local projects; Node.js programs cannot run inside this website."
+    ]
+  },
+  {
+    "id": "npm-setup",
+    "title": "npm setup",
+    "body": [
+      "npm is installed with Node.js. Check it with `npm --version`.",
+      "The projects built so far need no npm packages at all. Later projects will list every dependency in package.json and explain why it is needed."
+    ]
+  },
+  {
+    "id": "browser-limitations",
+    "title": "Browser limitations",
+    "body": [
+      "The sandbox cannot read this page, your saved progress, cookies or files.",
+      "In the sandbox, localStorage and sessionStorage are memory-only stand-ins: they start empty for each run of an example. The Local storage inspector learning object keeps them between runs so you can simulate a page reload.",
+      "IndexedDB in the sandbox is also a memory-only stand-in with the same API (open, object stores, indexes, transactions, requests and cursors), because a sandboxed frame has no real IndexedDB. Downloaded lesson files use your browser's real IndexedDB.",
+      "Test runs (Run Tests and Verify) always start with empty storage, so a value saved by one run cannot change the result of the next.",
+      "The preview is a separate frame, and browsers ignore element.focus() there until you click inside it. The sandbox remembers the element your code focused and reports it as document.activeElement (with focus and focusin events), so focus management code behaves as on a real page; the visible focus ring may not appear until you click the preview.",
+      "If a form is submitted without event.preventDefault(), a real page would load a new page. The preview stops that navigation and prints a note in the console instead.",
+      "The Execution Visualizer shows instrumented runs of your code (each statement and the variables in scope). It is an educational model, not the engine's internal debugger; async functions and generators are run but not drawn on the call stack.",
+      "Column numbers are not shown for runtime errors because the code is instrumented for loop protection; line numbers are accurate.",
+      "The sandbox has no service workers or Cache Storage, so the offline lessons use a small stand-in cache with the same methods. Workers, canvas, files and Blob URLs work normally."
+    ]
+  },
+  {
+    "id": "practice-api",
+    "title": "The practice API",
+    "body": [
+      "Lessons from Module 17 on call `fetch(\"https://api.example.com/...\")`. The code runner answers these requests itself with fictional data, so they work offline and never reach a real server.",
+      "Endpoints: `/products` (filters `category`, `q`, `maxPrice`, `inStock`, `sort=price`, `limit`, `page`), `/products/:id`, `/users`, `/weather?city=` (Toronto, Lisbon, Oslo), `POST /orders`, `POST /feedback`, `/todos` (GET, POST, PATCH, DELETE), `/echo`, `/profile` (needs `Authorization: Bearer demo-token`).",
+      "Testing endpoints: `/status/:code`, `/slow?ms=`, `/flaky?key=&fails=`, `/text`, `/broken-json`, `/network-error`. Add `?delay=ms` to any request to slow it down.",
+      "The data resets on every run. Requests to any other host are refused; download an example to call real APIs from your own browser."
+    ]
+  },
+  {
+    "id": "api-requests",
+    "title": "API requests",
+    "body": [
+      "Level 4 covers fetch, JSON and network failures. Lessons will use local sample responses so they work offline, and clearly label any request to an external service.",
+      "None of the current lessons make network requests."
+    ]
+  },
+  {
+    "id": "ai-prompts",
+    "title": "AI prompts",
+    "body": [
+      "Every lesson ends with reusable prompts that state context, task, constraints, expected behaviour and testing.",
+      "Use AI to explain and review, then verify: run the code, run the tests and read the result yourself.",
+      "No AI service is connected to the academy and nothing you type is sent anywhere."
+    ]
+  },
+  {
+    "id": "local-storage",
+    "title": "Local storage and privacy",
+    "body": [
+      "Progress is stored in this browser with IndexedDB (or localStorage if IndexedDB is unavailable).",
+      "On the Portfolio page you can export your data as a JSON file, import it on another device, or delete it all."
+    ]
+  },
+  {
+    "id": "progress-tracking",
+    "title": "Progress and mastery",
+    "body": [
+      "Each lesson moves through Not started, Explored, Practiced, Demonstrated and Mastered.",
+      "Explored: you opened it or ran an example. Practiced: you passed an exercise or made a prediction. Demonstrated: all three exercises pass and at least 70% of the knowledge check was right first time. Mastered: demonstrated, the debugging investigation solved and at least 90% on the knowledge check.",
+      "Viewing a page never counts as mastery. Nothing is locked: you can open any available lesson."
+    ]
+  },
+  {
+    "id": "portfolio",
+    "title": "Portfolio development",
+    "body": [
+      "The Portfolio page lists your completed lessons, exercises, investigations and projects.",
+      "Add your own projects with a description, technologies, links and lessons learned, then export a README for GitHub.",
+      "Academy completion is not an accredited certification."
+    ]
+  },
+  {
+    "id": "accessibility",
+    "title": "Accessibility",
+    "body": [
+      "Everything works with a keyboard. In the code editor, Tab indents; press Esc and then Tab to move on.",
+      "Test results and run summaries are announced to screen readers.",
+      "The site follows your system's light/dark and reduced-motion settings; the theme button overrides them.",
+      "The editor is a standard text area, so screen readers and magnifiers work with it."
+    ]
+  },
+  {
+    "id": "presenter-mode",
+    "title": "Presenter Mode",
+    "body": [
+      "Presenter Mode shows a demonstration's narration beside the live academy page.",
+      "**Reset Demo** reopens the demonstration's starting page. Demos use their own pages, so your saved work is not overwritten.",
+      "Each demonstration has its own address and a CSV export for video production."
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "Troubleshooting",
+    "body": [
+      "Nothing happens when I press Run Code: check that JavaScript is enabled and reload the page. The first run loads the sandbox, which can take a second.",
+      "My saved work disappeared: private windows and cleared site data remove browser storage. Export your progress regularly from the Portfolio page.",
+      "The preview is blank: open the console panel below it; an error in the code stops the rest of the script.",
+      "Still stuck: reset the example and try again, then compare with the lesson's expected output."
+    ]
+  }
+]

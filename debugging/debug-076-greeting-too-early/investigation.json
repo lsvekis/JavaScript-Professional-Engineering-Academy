@@ -1,0 +1,28 @@
+{
+  "id": "debug-076",
+  "slug": "greeting-too-early",
+  "lesson": "lesson-076",
+  "level": 4,
+  "category": "Async timing",
+  "title": "The greeting says Hello, guest",
+  "env": "worker",
+  "problem": "A page loads the user's name asynchronously and should greet them by name, but it always says \"Hello, guest\".",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Note when the greeting prints compared with when the name arrives.",
+    "Log inside the callback."
+  ],
+  "expected": "Hello, Lin",
+  "actual": "Hello, guest",
+  "hints": [
+    "When does the callback run?",
+    "The greeting is printed before the 30 ms timer fires.",
+    "Greet inside the callback, where the name exists."
+  ],
+  "rootCause": "The greeting ran synchronously, before the asynchronous callback had replaced the default name.",
+  "prevention": [
+    "Use asynchronous results inside the callback, after await, or in then.",
+    "Do not rely on a variable being updated by code that has not run yet.",
+    "Log inside and outside callbacks to see the real order."
+  ]
+}

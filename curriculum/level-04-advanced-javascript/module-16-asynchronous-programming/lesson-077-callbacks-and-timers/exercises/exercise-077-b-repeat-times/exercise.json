@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Repeat a callback n times",
+  "objective": "Write a reusable timer helper that takes a callback.",
+  "instructions": [
+    "Complete `repeat(fn, times, ms, done)` with setInterval.",
+    "It calls `fn(1)`, `fn(2)` ... `fn(times)` and then `done()`, and stops the interval.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "times = 3",
+  "expectedOutput": "step 1\nstep 2\nstep 3\nfinished",
+  "hints": [
+    "let i = 0; const id = setInterval(() => { ... }, ms);",
+    "i++; fn(i); if (i === times) { clearInterval(id); done(); }",
+    "Use clearInterval before calling done."
+  ],
+  "id": "exercise-077-b",
+  "dir": "exercises/exercise-077-b-repeat-times"
+}

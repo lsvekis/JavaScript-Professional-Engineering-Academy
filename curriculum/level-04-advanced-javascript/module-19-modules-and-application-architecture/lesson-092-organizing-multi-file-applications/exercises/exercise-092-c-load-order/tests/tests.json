@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-092-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the load order",
+      "kind": "output",
+      "expect": [
+        "logic.js, format.js, ui.js, api.js, main.js"
+      ]
+    },
+    {
+      "name": "Detects a cycle",
+      "kind": "value",
+      "expr": "(() => { try { loadOrder({ \"a.js\": [\"b.js\"], \"b.js\": [\"a.js\"] }); } catch (e) { return e.message; } })()",
+      "expect": "Circular import: a.js -> b.js -> a.js"
+    }
+  ]
+}

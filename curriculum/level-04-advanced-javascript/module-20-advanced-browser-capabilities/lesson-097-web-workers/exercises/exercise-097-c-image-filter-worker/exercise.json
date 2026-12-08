@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "A grayscale filter in a worker",
+  "objective": "Process canvas pixels on a background thread.",
+  "env": "dom",
+  "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+  "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+  "instructions": [
+    "Write the worker source and `async function grayscale(ctx)`.",
+    "Transfer the buffer both ways (`postMessage(buffer, [buffer])`).",
+    "Print `77,77,77` and `28,28,28`. Press **Run Tests**."
+  ],
+  "sampleInput": "red and blue halves",
+  "expectedOutput": "77,77,77\n28,28,28",
+  "hints": [
+    "const image = ctx.getImageData(0, 0, w, h); send image.data.buffer.",
+    "In the worker: const px = new Uint8ClampedArray(e.data); loop i += 4.",
+    "Back on the page: new ImageData(new Uint8ClampedArray(buffer), w, h) then ctx.putImageData(image, 0, 0)."
+  ],
+  "id": "exercise-097-c",
+  "dir": "exercises/exercise-097-c-image-filter-worker"
+}

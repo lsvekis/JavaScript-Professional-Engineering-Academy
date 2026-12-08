@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-079-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both results",
+      "kind": "output",
+      "expect": [
+        "Cy Moreau",
+        "Unknown user"
+      ]
+    },
+    {
+      "name": "Returns a promise of a name",
+      "kind": "value",
+      "expr": "loadUserName(1)",
+      "expect": "Ada Park"
+    }
+  ]
+}

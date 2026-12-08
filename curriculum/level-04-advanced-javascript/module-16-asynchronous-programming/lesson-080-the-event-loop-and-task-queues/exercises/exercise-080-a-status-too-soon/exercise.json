@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Status checked before the promise",
+  "objective": "Wait for a microtask before reading the result.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "status: ok",
+      "status: pending",
+      "status: undefined",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The then callback is a microtask; it runs after the synchronous console.log."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make the program print `status: ok` by reading status after the promise has settled (await it, or log inside then).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "status: ok",
+  "hints": [
+    "When does the then callback run?",
+    "After all synchronous code.",
+    "await the promise before logging."
+  ],
+  "id": "exercise-080-a",
+  "dir": "exercises/exercise-080-a-status-too-soon"
+}

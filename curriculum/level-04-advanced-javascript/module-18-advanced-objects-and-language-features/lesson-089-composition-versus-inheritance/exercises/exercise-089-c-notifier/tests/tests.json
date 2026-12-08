@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-089-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both results",
+      "kind": "output",
+      "expect": [
+        "[\"email: Your order shipped\"]",
+        "[\"email: Your order is out for delivery today\", \"sms: Your order is out fo\"]"
+      ]
+    },
+    {
+      "name": "Works with a fake channel",
+      "kind": "value",
+      "expr": "new Notifier([{ send: (m) => m.length }]).notify(\"abc\")",
+      "expect": [
+        3
+      ]
+    }
+  ]
+}

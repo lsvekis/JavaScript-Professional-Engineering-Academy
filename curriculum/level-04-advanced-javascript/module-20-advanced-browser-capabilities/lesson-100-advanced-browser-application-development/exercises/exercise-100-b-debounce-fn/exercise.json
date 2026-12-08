@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Write debounce",
+  "objective": "Implement a reusable debounce helper.",
+  "env": "dom",
+  "html": "<input id=\"q\" placeholder=\"Search products\" aria-label=\"Search products\">\n<p id=\"status\" role=\"status\"></p>\n<ul id=\"results\"></ul>\n",
+  "instructions": [
+    "Write `debounce(fn, ms)` with a timer variable inside it (a closure).",
+    "Clear the previous timer on each call.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "four calls",
+  "expectedOutput": "[\"abc\", \"abcd\"]",
+  "hints": [
+    "function debounce(fn, ms) { let timer; return (...args) => { ... }; }",
+    "clearTimeout(timer);",
+    "timer = setTimeout(() => fn(...args), ms);"
+  ],
+  "id": "exercise-100-b",
+  "dir": "exercises/exercise-100-b-debounce-fn"
+}

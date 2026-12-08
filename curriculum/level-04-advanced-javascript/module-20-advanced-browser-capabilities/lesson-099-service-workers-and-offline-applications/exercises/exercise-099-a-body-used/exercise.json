@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "Caching breaks the response",
+  "objective": "Clone a response before reading it twice.",
+  "env": "dom",
+  "html": "<p>Status: <strong id=\"status\">online</strong></p>\n<ul id=\"log\"></ul>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Gel pens then cached: 1",
+      "TypeError",
+      "undefined",
+      "cached: 0"
+    ],
+    "answer": 1,
+    "explanation": "The body was already read by res.json(), so cloning it inside cache.put fails with a TypeError."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Store a copy for the cache before reading the body, so the output is `Gel pens` and `cached: 1`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "product 4",
+  "expectedOutput": "Gel pens\ncached: 1",
+  "hints": [
+    "Can a response body be read twice?",
+    "No: once res.json() has run, the body is used.",
+    "await cache.put(url, res.clone()); before const data = await res.json();"
+  ],
+  "id": "exercise-099-a",
+  "dir": "exercises/exercise-099-a-body-used"
+}

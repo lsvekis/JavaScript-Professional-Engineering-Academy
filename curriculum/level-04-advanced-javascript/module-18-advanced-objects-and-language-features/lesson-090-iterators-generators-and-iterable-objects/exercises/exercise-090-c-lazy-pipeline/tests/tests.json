@@ -1,0 +1,32 @@
+{
+  "exercise": "exercise-090-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints squares and reads",
+      "kind": "output",
+      "expect": [
+        "[4, 16, 36, 64]",
+        "read 8 numbers"
+      ]
+    },
+    {
+      "name": "take is lazy",
+      "kind": "value",
+      "expr": "[...take(naturals(), 2)]",
+      "expect": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "filter works on arrays",
+      "kind": "value",
+      "expr": "[...filter([1, 2, 3, 4], (n) => n > 2)]",
+      "expect": [
+        3,
+        4
+      ]
+    }
+  ]
+}

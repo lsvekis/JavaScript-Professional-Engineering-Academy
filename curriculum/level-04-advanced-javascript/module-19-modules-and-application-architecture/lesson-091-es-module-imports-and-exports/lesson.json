@@ -1,0 +1,339 @@
+{
+  "number": 91,
+  "openingQuestion": "Your app.js is 2,000 lines long and every function can see every variable. How do professional projects split code into files that only share what they choose to?",
+  "objective": "Use ES module syntax: named and default exports, import forms, namespaces, live bindings, module scope and dynamic import().",
+  "prerequisites": [
+    "lesson-079",
+    "lesson-075"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "modules",
+    "architecture"
+  ],
+  "starter": {
+    "code": "const mod = (code) => \"data:text/javascript,\" + encodeURIComponent(code + \"\\n// \" + Math.random());\nconst math = await import(mod(\"export const add = (a, b) => a + b; export default function double(n) { return n * 2; }\"));\nconsole.log(math.add(2, 3), math.default(4));\n",
+    "note": "The code runner is a single file, so these lessons turn module source text into a data: URL and load it with import(). The random comment gives every run a fresh copy, because browsers cache modules by URL. In a real project each module is its own .js file."
+  },
+  "beginner": [
+    "A **module** is a file with its own scope. Its variables stay private unless the file **exports** them.",
+    "`export const tax = 0.13;` and `export function total() {}` are **named exports**. A file may also have one **default export**: `export default class Cart {}`.",
+    "Another file **imports** what it needs: `import { tax, total } from \"./pricing.js\";` for named exports, `import Cart from \"./cart.js\";` for the default.",
+    "In a web page you load the entry file with `<script type=\"module\" src=\"app.js\"></script>`. Modules run in strict mode and are deferred automatically."
+  ],
+  "professional": [
+    "Imports are **live bindings**, not copies: if the exporting module changes an exported `let`, importers see the new value. Importers cannot assign to them.",
+    "A module runs **once**, the first time it is imported; every importer shares the same instance. That makes a module a natural home for shared services.",
+    "`import * as pricing from \"./pricing.js\"` gives a frozen **namespace** object. `import(\"./chart.js\")` loads a module on demand and returns a promise, which is how apps split code.",
+    "Prefer named exports in shared code: they are easier to search for, rename and tree-shake. Keep side effects (DOM changes, network calls) out of module top level where possible."
+  ],
+  "definitions": [
+    {
+      "term": "ES module",
+      "definition": "A JavaScript file with its own scope that shares values through import and export."
+    },
+    {
+      "term": "Named export",
+      "definition": "A value exported under its own name and imported with braces."
+    },
+    {
+      "term": "Default export",
+      "definition": "The single main value of a module, imported without braces under any name."
+    },
+    {
+      "term": "Live binding",
+      "definition": "An import that always reflects the exporting module's current value."
+    },
+    {
+      "term": "Dynamic import",
+      "definition": "import(path), which loads a module at runtime and returns a promise for its namespace."
+    }
+  ],
+  "visual": {
+    "object": "object-075",
+    "title": "Module dependency graph",
+    "caption": "See which modules import which, and the order in which they are evaluated."
+  },
+  "prediction": {
+    "code": "// counter.js\nexport let n = 0;\nexport const inc = () => n++;\n\n// app.js\nimport { n, inc } from \"./counter.js\";\ninc();\nconsole.log(n);\n",
+    "question": "What does app.js print?",
+    "options": [
+      "0",
+      "1",
+      "undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Imports are live bindings to the exporting module's variable, so app.js sees the updated value."
+  },
+  "debugging": "debug-091",
+  "scenario": {
+    "title": "Splitting a growing app",
+    "text": "A team's single 3,000-line script kept breaking because unrelated features shared global variables. Moving each feature into a module with explicit exports meant a file could only use what it imported, and a missing import became an immediate, clear error instead of a silent collision.",
+    "code": "// cart.js would contain: export function addItem(cart, item) { ... }\n// app.js would contain: import { addItem } from \"./cart.js\";\nfunction addItem(cart, item) { return [...cart, item]; }\nconsole.log(addItem([\"lamp\"], \"pen\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-091-1",
+      "typeLabel": "Concept",
+      "question": "How many default exports can a module have?",
+      "options": [
+        "None",
+        "One",
+        "Two",
+        "Unlimited"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It may have one.",
+        "Correct.",
+        "Only one.",
+        "Only one."
+      ]
+    },
+    {
+      "id": "q-091-2",
+      "typeLabel": "Identify the bug",
+      "question": "Why is formatPrice undefined?",
+      "options": [
+        "The file is missing",
+        "formatPrice is the default export but is imported with braces",
+        "Modules are strict",
+        "Wrong extension"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It loads.",
+        "Correct.",
+        "Unrelated.",
+        "Unrelated."
+      ],
+      "code": "// price.js\nexport default function formatPrice() {}\n// app.js\nimport { formatPrice } from \"./price.js\";"
+    },
+    {
+      "id": "q-091-3",
+      "typeLabel": "Concept",
+      "question": "What does import() return?",
+      "options": [
+        "The module",
+        "A promise for the module namespace",
+        "A URL",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is asynchronous.",
+        "Correct.",
+        "No.",
+        "It returns a promise."
+      ]
+    },
+    {
+      "id": "q-091-4",
+      "typeLabel": "Predict the output",
+      "question": "Both files import store.js and add an item. What does size() return?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They share one instance.",
+        "Correct: the module runs once.",
+        "Items were added.",
+        "It is valid."
+      ]
+    },
+    {
+      "id": "q-091-5",
+      "typeLabel": "Concept",
+      "question": "Which attribute loads a module in HTML?",
+      "options": [
+        "defer",
+        "type=\"module\"",
+        "async",
+        "src only"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not enough.",
+        "Correct.",
+        "Not enough.",
+        "Not enough."
+      ]
+    },
+    {
+      "id": "q-091-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which is easier to rename and search for across a project?",
+      "options": [
+        "Default exports everywhere",
+        "Named exports",
+        "Global variables",
+        "They are equal"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Each importer picks its own name.",
+        "Correct.",
+        "Worst.",
+        "Named exports keep one name."
+      ]
+    }
+  ],
+  "summary": [
+    "Modules have their own scope and share through export and import.",
+    "Named exports use braces; the default export does not.",
+    "Imports are live, read-only bindings; a module runs once.",
+    "import() loads code on demand."
+  ],
+  "relatedProject": "project-39",
+  "next": "lesson-092",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "ES modules",
+      "prompt": "Context: I am learning ES modules in JavaScript.\nTask: Explain ES modules using the departments of a company as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "ES modules drill",
+      "prompt": "Context: I have practised ES modules.\nTask: Give me five import and export pairs to check for mistakes.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "ES modules bug",
+      "prompt": "Context: My import is undefined but the file exports the function.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "ES modules practice",
+      "prompt": "Context: I finished the ES modules exercises.\nTask: Create three exercises on named exports, default exports and dynamic import.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "ES modules review",
+      "prompt": "Context: Here is my code that uses ES modules.\nTask: Review my module structure for unclear exports and top-level side effects.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-091",
+  "title": "ES module imports and exports",
+  "slug": "lesson-091-es-module-imports-and-exports",
+  "module": "M19",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Named and default exports",
+      "explanation": "A module can export several named values and one default.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "0.13 11.3",
+        "$28.24",
+        "[\"TAX\", \"default\", \"withTax\"]"
+      ],
+      "mistakes": [
+        "Importing a default export with braces: import { formatPrice } fails when it is the default."
+      ],
+      "challenge": "Add a named export DISCOUNT and use it.",
+      "concepts": [
+        "export",
+        "default export",
+        "namespace"
+      ],
+      "difficulty": "beginner",
+      "feature": "modules",
+      "appType": "shop",
+      "id": "ex-091-01",
+      "files": {
+        "js": "examples/ex-091-01-named-default.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Live bindings and read-only imports",
+      "explanation": "Importers see changes made inside the module, but cannot assign to the import.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "0",
+        "2",
+        "TypeError: imports are read-only",
+        "2"
+      ],
+      "mistakes": [
+        "Expecting an imported let to be a copy that never changes."
+      ],
+      "challenge": "Add a reset() export.",
+      "concepts": [
+        "live bindings",
+        "read-only"
+      ],
+      "difficulty": "intermediate",
+      "feature": "modules",
+      "appType": "counter widget",
+      "id": "ex-091-02",
+      "files": {
+        "js": "examples/ex-091-02-live-binding.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A module is evaluated once",
+      "explanation": "Every importer shares the same module instance, so module state is shared.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true 2 2",
+        "false"
+      ],
+      "mistakes": [
+        "Expecting each import to get its own copy of module state."
+      ],
+      "challenge": "Import storeUrl a third time and check size().",
+      "concepts": [
+        "module instance",
+        "singleton"
+      ],
+      "difficulty": "intermediate",
+      "feature": "modules",
+      "appType": "cart store",
+      "id": "ex-091-03",
+      "files": {
+        "js": "examples/ex-091-03-runs-once.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Loading modules on demand",
+      "explanation": "import() returns a promise, so heavy features can load only when needed.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "chart with 3 points",
+        "table with 2 rows",
+        "unknown view: map"
+      ],
+      "mistakes": [
+        "Forgetting that import() is asynchronous and using the result without await."
+      ],
+      "challenge": "Add a list view.",
+      "concepts": [
+        "dynamic import",
+        "code splitting"
+      ],
+      "difficulty": "advanced",
+      "feature": "modules",
+      "appType": "dashboard",
+      "id": "ex-091-04",
+      "files": {
+        "js": "examples/ex-091-04-dynamic.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-091-a",
+    "exercise-091-b",
+    "exercise-091-c"
+  ]
+}

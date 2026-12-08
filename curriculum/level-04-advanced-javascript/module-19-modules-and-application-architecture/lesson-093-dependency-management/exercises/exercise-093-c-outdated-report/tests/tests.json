@@ -1,0 +1,16 @@
+{
+  "exercise": "exercise-093-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the report",
+      "kind": "output",
+      "expect": [
+        "chart-lib: current 3.2.4, wanted 3.6.0, latest 4.1.0",
+        "date-tools: current 2.30.1, wanted 2.30.3, latest 2.31.0",
+        "icon-set: current 1.4.0, wanted 1.4.0, latest 1.5.0",
+        "2 package(s) can be updated without changing package.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-083",
+  "slug": "bearer-missing",
+  "lesson": "lesson-083",
+  "level": 4,
+  "category": "Request headers",
+  "title": "Always \"Sign in required\"",
+  "env": "worker",
+  "problem": "The account page sends the practice token but the API keeps answering 401 Sign in required.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Send the same headers to /echo and look at what arrives.",
+    "Compare the Authorization value with the format the API expects."
+  ],
+  "expected": "Plan: Pro",
+  "actual": "401 Sign in required...",
+  "hints": [
+    "What exact value does the API expect in the header?",
+    "Bearer tokens are sent as \"Bearer <token>\".",
+    "Add the Bearer prefix."
+  ],
+  "rootCause": "The Authorization header carried the bare token without the required \"Bearer \" scheme, so the API rejected it.",
+  "prevention": [
+    "Follow the API documentation's header format exactly.",
+    "Inspect requests with an echo endpoint or the browser's Network panel.",
+    "Keep header building in one helper."
+  ]
+}

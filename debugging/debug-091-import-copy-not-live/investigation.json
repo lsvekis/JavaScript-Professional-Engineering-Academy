@@ -1,0 +1,28 @@
+{
+  "id": "debug-091",
+  "slug": "import-copy-not-live",
+  "lesson": "lesson-091",
+  "level": 4,
+  "category": "Modules",
+  "title": "The theme never changes",
+  "env": "worker",
+  "problem": "A theme module exports the current theme and a toggle function. After toggling, the app still reports the old theme.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the value read before and after toggling.",
+    "Check where the theme value is read."
+  ],
+  "expected": "before: light\nafter: dark",
+  "actual": "before: light\nafter: light",
+  "hints": [
+    "Is savedTheme connected to the module?",
+    "Copying an import into a local variable takes a snapshot.",
+    "Read theme.current each time you need the current value."
+  ],
+  "rootCause": "The value was copied into a local constant. The module's live binding changed, but the copy kept the old string.",
+  "prevention": [
+    "Read imported values at the point of use, or expose a getter function.",
+    "Do not cache module state in local variables.",
+    "Prefer functions like getTheme() for values that change."
+  ]
+}

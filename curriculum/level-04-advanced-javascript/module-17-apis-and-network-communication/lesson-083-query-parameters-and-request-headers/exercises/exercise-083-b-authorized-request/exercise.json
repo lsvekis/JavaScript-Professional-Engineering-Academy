@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Load the profile with a token",
+  "objective": "Send an Authorization header.",
+  "instructions": [
+    "Complete `loadProfile(token)` with an `Authorization: Bearer <token>` header.",
+    "Return `Ada Park (Pro)` for a valid token and `Not signed in (401)` otherwise.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "demo-token, wrong",
+  "expectedOutput": "Ada Park (Pro)\nNot signed in (401)",
+  "hints": [
+    "fetch(url, { headers: { Authorization: \"Bearer \" + token } })",
+    "if (!res.ok) return \"Not signed in (\" + res.status + \")\";",
+    "const p = await res.json(); return p.name + \" (\" + p.plan + \")\";"
+  ],
+  "id": "exercise-083-b",
+  "dir": "exercises/exercise-083-b-authorized-request"
+}

@@ -1,0 +1,19 @@
+{
+  "investigation": "debug-092",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Works without a page",
+      "kind": "output",
+      "expect": [
+        "report: 90, 45"
+      ]
+    },
+    {
+      "name": "No DOM access in logic",
+      "kind": "check",
+      "code": "return !/document\\./.test(__jspa.source)",
+      "expectText": "the logic does not use document"
+    }
+  ]
+}

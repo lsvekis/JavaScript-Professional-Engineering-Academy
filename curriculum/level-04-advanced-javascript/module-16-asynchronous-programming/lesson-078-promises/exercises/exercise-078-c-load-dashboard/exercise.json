@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Load a dashboard in parallel",
+  "objective": "Combine several promises and handle partial failure.",
+  "instructions": [
+    "Write `loadDashboard()` using `Promise.allSettled`.",
+    "It resolves with `{ sales, visitors, alerts }`, using `null` for any part that failed.",
+    "Print the summary line (`n/a` for null) and press **Run Tests**."
+  ],
+  "sampleInput": "alerts fail",
+  "expectedOutput": "sales 1200 | visitors 350 | alerts n/a",
+  "hints": [
+    "const [s, v, a] = await Promise.allSettled([loadSales(), loadVisitors(), loadAlerts()]);",
+    "const val = (r) => (r.status === \"fulfilled\" ? r.value : null);",
+    "Use ?? \"n/a\" when printing."
+  ],
+  "id": "exercise-078-c",
+  "dir": "exercises/exercise-078-c-load-dashboard"
+}

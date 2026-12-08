@@ -1,0 +1,353 @@
+{
+  "number": 96,
+  "openingQuestion": "Charts, games and photo editors draw thousands of shapes and pixels. HTML elements would be far too slow for that. What do they draw on instead?",
+  "objective": "Draw with the Canvas 2D API: coordinates, shapes, paths, text and pixels; animate with requestAnimationFrame; and map mouse positions to canvas coordinates.",
+  "prerequisites": [
+    "lesson-055",
+    "lesson-080"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "canvas",
+    "graphics"
+  ],
+  "starter": {
+    "code": "const canvas = document.querySelector(\"#c\");\nconst ctx = canvas.getContext(\"2d\");\nctx.fillStyle = \"#2563eb\";\nctx.fillRect(20, 20, 80, 50);\nctx.strokeStyle = \"#dc2626\";\nctx.lineWidth = 4;\nctx.beginPath();\nctx.arc(150, 60, 30, 0, Math.PI * 2);\nctx.stroke();\nconsole.log(canvas.width + \"x\" + canvas.height);\n",
+    "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+    "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+    "note": "The preview shows the canvas. (0, 0) is the top-left corner; y grows downwards.",
+    "env": "dom"
+  },
+  "beginner": [
+    "A `<canvas>` element is a grid of pixels you draw on with JavaScript. `canvas.getContext(\"2d\")` gives you a **context** object with the drawing methods.",
+    "Coordinates start at the **top-left** corner (0, 0). x grows to the right and **y grows downwards**.",
+    "Rectangles are drawn directly (`fillRect`, `strokeRect`). Other shapes use a **path**: `beginPath()`, then `moveTo`, `lineTo` or `arc`, then `fill()` or `stroke()`.",
+    "Canvas does not remember shapes. To change the picture you clear it (`clearRect`) and draw everything again."
+  ],
+  "professional": [
+    "`width` and `height` attributes set the drawing resolution; CSS only stretches the element. For sharp drawing on high-density screens, multiply the size by `devicePixelRatio` and scale the context.",
+    "Animate with `requestAnimationFrame(callback)`: the browser calls you before the next repaint (usually 60 times a second) and pauses in hidden tabs. Move things by elapsed time, not by frame count.",
+    "Mouse events give page coordinates. Subtract `canvas.getBoundingClientRect()` (and scale if CSS resizes the canvas) to get canvas coordinates for hit testing.",
+    "`getImageData` and `putImageData` read and write raw RGBA pixels (4 bytes per pixel), the basis of image filters. Canvas content is not accessible to screen readers, so provide a text alternative."
+  ],
+  "definitions": [
+    {
+      "term": "Canvas",
+      "definition": "An HTML element that provides a bitmap surface for drawing with JavaScript."
+    },
+    {
+      "term": "Rendering context",
+      "definition": "The object returned by getContext that holds the drawing methods and current styles."
+    },
+    {
+      "term": "Path",
+      "definition": "A series of lines and curves built with beginPath, moveTo, lineTo and arc, then filled or stroked."
+    },
+    {
+      "term": "requestAnimationFrame",
+      "definition": "A browser function that runs a callback before the next repaint, used for smooth animation."
+    },
+    {
+      "term": "ImageData",
+      "definition": "An object holding the RGBA values of a rectangle of canvas pixels."
+    }
+  ],
+  "visual": {
+    "object": "object-076",
+    "title": "Canvas coordinate explorer",
+    "caption": "Move the pointer over a canvas and see page, element and canvas coordinates side by side."
+  },
+  "prediction": {
+    "code": "// canvas is 200 wide and 100 high\nctx.fillRect(0, 90, 200, 10);\n",
+    "question": "Where does the rectangle appear?",
+    "options": [
+      "Along the top edge",
+      "Along the bottom edge",
+      "Down the left side",
+      "In the centre"
+    ],
+    "answer": 1,
+    "explanation": "y grows downwards, so y = 90 to 100 is the bottom strip."
+  },
+  "debugging": "debug-096",
+  "scenario": {
+    "title": "A live sales chart",
+    "text": "A dashboard shows sales for the last hour as a line chart that updates every few seconds. Canvas keeps it fast: on each update the chart scales the new values to pixels, clears the canvas and redraws, and a hidden table provides the same numbers for screen readers.",
+    "code": "const scaleY = (v, max, h) => h - (v / max) * h;\nconsole.log(scaleY(50, 100, 120));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-096-1",
+      "typeLabel": "Concept",
+      "question": "Where is (0, 0) on a canvas?",
+      "options": [
+        "Centre",
+        "Bottom-left",
+        "Top-left",
+        "Bottom-right"
+      ],
+      "answer": 2,
+      "explanations": [
+        "No.",
+        "That is maths graphs.",
+        "Correct.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-096-2",
+      "typeLabel": "Concept",
+      "question": "How do you change a shape already drawn on a canvas?",
+      "options": [
+        "Edit its properties",
+        "Clear and redraw",
+        "Use the DOM",
+        "Call ctx.update()"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Canvas keeps no shapes.",
+        "Correct.",
+        "Shapes are pixels.",
+        "No such method."
+      ]
+    },
+    {
+      "id": "q-096-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why do all circles take the last colour?",
+      "options": [
+        "arc is wrong",
+        "beginPath is never called",
+        "fillStyle is ignored",
+        "The canvas is too small"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It works.",
+        "Correct.",
+        "It is used for the last fill.",
+        "Unrelated."
+      ],
+      "code": "for (const d of dots) { ctx.arc(d.x, 50, 10, 0, 7); ctx.fillStyle = d.color; ctx.fill(); }"
+    },
+    {
+      "id": "q-096-4",
+      "typeLabel": "Concept",
+      "question": "Why use requestAnimationFrame instead of setInterval for animation?",
+      "options": [
+        "It is shorter",
+        "It syncs with repaints and pauses in hidden tabs",
+        "It runs faster than the screen",
+        "It is required"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the point.",
+        "Correct.",
+        "It matches the display.",
+        "setInterval works but worse."
+      ]
+    },
+    {
+      "id": "q-096-5",
+      "typeLabel": "Predict the output",
+      "question": "How many bytes does getImageData return for a 2x2 area?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Per pixel.",
+        "No.",
+        "Correct: 4 pixels x RGBA.",
+        "No."
+      ],
+      "code": "ctx.getImageData(0, 0, 2, 2).data.length"
+    },
+    {
+      "id": "q-096-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Which keeps the speed constant on 60 Hz and 120 Hz screens?",
+      "options": [
+        "x += 2 each frame",
+        "x += speed * elapsedSeconds",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Twice as fast at 120 Hz.",
+        "Correct.",
+        "Only one.",
+        "One does."
+      ]
+    }
+  ],
+  "summary": [
+    "Canvas is a pixel surface drawn with a 2D context.",
+    "y grows downwards from the top-left corner.",
+    "Use paths for shapes and redraw everything each frame.",
+    "Animate with requestAnimationFrame and elapsed time."
+  ],
+  "relatedProject": "project-36",
+  "next": "lesson-097",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "the Canvas 2D API",
+      "prompt": "Context: I am learning the Canvas 2D API in JavaScript.\nTask: Explain canvas coordinates, paths and redrawing using a whiteboard as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "the Canvas 2D API drill",
+      "prompt": "Context: I have practised the Canvas 2D API.\nTask: Give me five canvas drawing snippets and ask what appears.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "the Canvas 2D API bug",
+      "prompt": "Context: My canvas animation runs at different speeds on different screens.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "the Canvas 2D API practice",
+      "prompt": "Context: I finished the the Canvas 2D API exercises.\nTask: Create three exercises on shapes, charts and hit testing.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "the Canvas 2D API review",
+      "prompt": "Context: Here is my code that uses the Canvas 2D API.\nTask: Review my canvas code for missing beginPath calls and frame-rate-dependent movement.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-096",
+  "title": "Canvas and graphical applications",
+  "slug": "lesson-096-canvas-and-graphical-applications",
+  "module": "M20",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Shapes, paths and text",
+      "explanation": "Rectangles directly, everything else through paths.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "pixel inside the triangle: 22 163 74",
+        "text width: true"
+      ],
+      "mistakes": [
+        "Forgetting beginPath(), so every new shape redraws all the earlier lines too."
+      ],
+      "challenge": "Draw a sun with arc().",
+      "concepts": [
+        "fillRect",
+        "paths",
+        "fillText"
+      ],
+      "difficulty": "beginner",
+      "feature": "canvas",
+      "appType": "drawing app",
+      "env": "dom",
+      "browserApi": "Canvas 2D",
+      "id": "ex-096-01",
+      "files": {
+        "js": "examples/ex-096-01-shapes.js",
+        "html": "examples/ex-096-01-shapes.html",
+        "css": "examples/ex-096-01-shapes.css"
+      }
+    },
+    {
+      "title": "A bar chart from data",
+      "explanation": "Scale data values to pixel heights and draw from the bottom up.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Toronto: x=20 height=17",
+        "Lisbon: x=80 height=80",
+        "Oslo: x=140 height=4"
+      ],
+      "mistakes": [
+        "Drawing bars from y=0, which makes them hang from the top."
+      ],
+      "challenge": "Label each bar with its value.",
+      "concepts": [
+        "scaling",
+        "data visualization"
+      ],
+      "difficulty": "intermediate",
+      "feature": "canvas",
+      "appType": "weather dashboard",
+      "env": "dom",
+      "browserApi": "Canvas 2D",
+      "id": "ex-096-02",
+      "files": {
+        "js": "examples/ex-096-02-bar-chart.js",
+        "html": "examples/ex-096-02-bar-chart.html",
+        "css": "examples/ex-096-02-bar-chart.css"
+      }
+    },
+    {
+      "title": "Animation with requestAnimationFrame",
+      "explanation": "Clear, update and draw each frame; move by elapsed time.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "frames drawn: 10",
+        "ball moved right: true"
+      ],
+      "mistakes": [
+        "Moving a fixed number of pixels per frame, so the speed depends on the screen's refresh rate."
+      ],
+      "challenge": "Make the ball bounce off the right edge.",
+      "concepts": [
+        "requestAnimationFrame",
+        "game loop"
+      ],
+      "difficulty": "intermediate",
+      "feature": "canvas",
+      "appType": "canvas game",
+      "env": "dom",
+      "browserApi": "requestAnimationFrame",
+      "id": "ex-096-03",
+      "files": {
+        "js": "examples/ex-096-03-animate.js",
+        "html": "examples/ex-096-03-animate.html",
+        "css": "examples/ex-096-03-animate.css"
+      }
+    },
+    {
+      "title": "Clicks in canvas coordinates",
+      "explanation": "Convert the event position with getBoundingClientRect, then test each shape.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "click at 30 30 -> blue",
+        "click at 150 70 -> red",
+        "click at 100 10 -> nothing"
+      ],
+      "mistakes": [
+        "Using event.clientX directly as a canvas coordinate."
+      ],
+      "challenge": "Highlight the shape that was clicked.",
+      "concepts": [
+        "hit testing",
+        "coordinates"
+      ],
+      "difficulty": "advanced",
+      "feature": "canvas",
+      "appType": "canvas game",
+      "env": "dom",
+      "browserApi": "Canvas 2D",
+      "id": "ex-096-04",
+      "files": {
+        "js": "examples/ex-096-04-hit-test.js",
+        "html": "examples/ex-096-04-hit-test.html",
+        "css": "examples/ex-096-04-hit-test.css"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-096-a",
+    "exercise-096-b",
+    "exercise-096-c"
+  ]
+}

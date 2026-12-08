@@ -1,0 +1,24 @@
+{
+  "exercise": "exercise-085-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints true false false",
+      "kind": "output",
+      "expect": [
+        "true false false"
+      ]
+    },
+    {
+      "name": "More cases",
+      "kind": "value",
+      "expr": "[shouldRetry({ status: 429 }, \"put\"), shouldRetry({ status: 422 }, \"GET\"), shouldRetry({ networkError: true }, \"DELETE\"), shouldRetry({ status: 500 }, \"POST\")]",
+      "expect": [
+        true,
+        false,
+        true,
+        false
+      ]
+    }
+  ]
+}

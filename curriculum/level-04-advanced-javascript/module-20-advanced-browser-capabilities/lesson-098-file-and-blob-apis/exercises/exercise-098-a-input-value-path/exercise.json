@@ -1,0 +1,32 @@
+{
+  "type": "A",
+  "title": "The file name is a fake path",
+  "objective": "Read files from input.files.",
+  "env": "dom",
+  "html": "<label>Choose a file <input type=\"file\" id=\"file\" accept=\".csv,text/csv\"></label>\n<p id=\"out\"></p>\n",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "You chose orders.csv",
+      "No file",
+      "You chose C:\\fakepath\\orders.csv (or an empty value)",
+      "It throws"
+    ],
+    "answer": 2,
+    "explanation": "input.value is not the file: browsers give a fake path (or nothing when files are set from script). The real File objects are in input.files."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Use `input.files[0]` and its `name` so the output is `You chose orders.csv (3 bytes)`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "orders.csv",
+  "expectedOutput": "You chose orders.csv (3 bytes)",
+  "hints": [
+    "Where are the File objects?",
+    "input.files is a list of File objects.",
+    "const file = input.files[0]; return file ? \"You chose \" + file.name + \" (\" + file.size + \" bytes)\" : \"No file\";"
+  ],
+  "id": "exercise-098-a",
+  "dir": "exercises/exercise-098-a-input-value-path"
+}

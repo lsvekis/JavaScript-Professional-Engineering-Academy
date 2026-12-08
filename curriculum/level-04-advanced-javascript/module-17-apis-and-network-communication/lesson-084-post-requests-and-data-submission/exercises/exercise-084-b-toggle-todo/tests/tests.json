@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-084-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both toggles",
+      "kind": "output",
+      "expect": [
+        "Read the fetch chapter: not done",
+        "Build the weather widget: done"
+      ]
+    },
+    {
+      "name": "Uses PATCH",
+      "kind": "check",
+      "code": "return /PATCH/.test(__jspa.source)",
+      "expectText": "method PATCH"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-079",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the real total",
+      "kind": "output",
+      "expect": [
+        "Total: $43.24"
+      ]
+    }
+  ]
+}

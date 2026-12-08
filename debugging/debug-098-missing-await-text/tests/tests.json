@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-098",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Counts the rows",
+      "kind": "output",
+      "expect": [
+        "rows: 2"
+      ]
+    }
+  ]
+}

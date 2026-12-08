@@ -1,0 +1,28 @@
+{
+  "id": "debug-090",
+  "slug": "reused-iterator",
+  "lesson": "lesson-090",
+  "level": 4,
+  "category": "Iterators",
+  "title": "The second report is empty",
+  "env": "worker",
+  "problem": "Two reports should both list the orders, but the second report always prints nothing.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the lines in each report.",
+    "Check what orders holds and how many times it can be read."
+  ],
+  "expected": "count: 3\ntotal: 60",
+  "actual": "count: 3\ntotal: 0",
+  "hints": [
+    "What is orders: an array or a generator object?",
+    "A generator object can be iterated only once; afterwards it is done.",
+    "Collect it into an array, or call loadOrders() again for each pass."
+  ],
+  "rootCause": "A generator object is a one-shot iterator. The first loop used it up, so the second loop received no values.",
+  "prevention": [
+    "Spread a generator into an array if you need several passes.",
+    "Or create a fresh generator for each pass.",
+    "Make reusable classes iterable with a Symbol.iterator generator method, which creates a new iterator each time."
+  ]
+}

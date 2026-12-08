@@ -1,0 +1,21 @@
+{
+  "type": "B",
+  "title": "Delete old cache versions",
+  "objective": "Write the activate step's cleanup logic.",
+  "env": "dom",
+  "html": "<p>Status: <strong id=\"status\">online</strong></p>\n<ul id=\"log\"></ul>\n",
+  "instructions": [
+    "Write `oldCaches(keys, current, prefix)`.",
+    "It must be pure (just filtering names), so a service worker's activate handler can use it with `caches.keys()`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five cache names",
+  "expectedOutput": "[\"notes-v1\", \"notes-v2\"]\n[]",
+  "hints": [
+    "Use filter.",
+    "k.startsWith(prefix) && k !== current",
+    "notes-images-v1 does not start with notes-v."
+  ],
+  "id": "exercise-099-b",
+  "dir": "exercises/exercise-099-b-cache-cleanup"
+}

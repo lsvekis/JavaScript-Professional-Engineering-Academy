@@ -1,0 +1,28 @@
+{
+  "id": "debug-086",
+  "slug": "for-in-copies-inherited",
+  "lesson": "lesson-086",
+  "level": 4,
+  "category": "Prototypes",
+  "title": "The saved settings contain defaults",
+  "env": "worker",
+  "problem": "Only the settings a user changed should be saved, but the saved object also contains every default.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the saved object with the user's own changes.",
+    "Check how the keys are collected."
+  ],
+  "expected": "{fontSize: 18}",
+  "actual": "{fontSize: 18, theme: \"light\", language: \"en\"}",
+  "hints": [
+    "Which keys does for...in visit?",
+    "It visits inherited enumerable keys too.",
+    "Use Object.keys, or check Object.hasOwn inside the loop."
+  ],
+  "rootCause": "for...in walks the whole prototype chain, so the inherited defaults were copied as if the user had set them.",
+  "prevention": [
+    "Use Object.keys or Object.entries for own properties.",
+    "Check Object.hasOwn when you must use for...in.",
+    "Test with an object that has a prototype."
+  ]
+}

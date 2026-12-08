@@ -1,0 +1,21 @@
+{
+  "exercise": "exercise-094-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints three shapes",
+      "kind": "output",
+      "expect": [
+        "circle area 12.57",
+        "square area 9",
+        "rect area 10"
+      ]
+    },
+    {
+      "name": "Unknown type",
+      "kind": "value",
+      "expr": "(() => { try { createShape({ type: \"hexagon\" }); } catch (e) { return e.name + \": \" + e.message; } })()",
+      "expect": "TypeError: Unknown shape: hexagon"
+    }
+  ]
+}

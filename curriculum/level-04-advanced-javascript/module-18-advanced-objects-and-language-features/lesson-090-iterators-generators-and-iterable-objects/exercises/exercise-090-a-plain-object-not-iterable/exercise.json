@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The scores cannot be looped",
+  "objective": "Make an object iterable.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "7 9 4",
+      "ana bo cy",
+      "TypeError",
+      "Nothing"
+    ],
+    "answer": 2,
+    "explanation": "Plain objects have no Symbol.iterator, so for...of throws a TypeError."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Add a `[Symbol.iterator]` generator method to `scores` that yields strings like `ana: 7` for each entry (not including the method itself).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three scores",
+  "expectedOutput": "ana: 7\nbo: 9\ncy: 4",
+  "hints": [
+    "Add *[Symbol.iterator]() { ... } to the object.",
+    "Symbol-keyed methods are not listed by Object.entries.",
+    "for (const [name, n] of Object.entries(this)) yield name + \": \" + n;"
+  ],
+  "id": "exercise-090-a",
+  "dir": "exercises/exercise-090-a-plain-object-not-iterable"
+}

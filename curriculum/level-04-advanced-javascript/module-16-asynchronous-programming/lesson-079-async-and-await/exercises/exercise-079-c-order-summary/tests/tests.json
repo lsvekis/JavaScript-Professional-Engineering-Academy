@@ -1,0 +1,25 @@
+{
+  "exercise": "exercise-079-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "3 items, $39.24"
+      ]
+    },
+    {
+      "name": "Works for one item",
+      "kind": "value",
+      "expr": "orderSummary([4])",
+      "expect": "1 items, $3.25"
+    },
+    {
+      "name": "Uses Promise.all",
+      "kind": "check",
+      "code": "return /Promise\\.all/.test(__jspa.source)",
+      "expectText": "Promise.all is used"
+    }
+  ]
+}

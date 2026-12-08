@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-082-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the name and the error",
+      "kind": "output",
+      "expect": [
+        "Ben Ito",
+        "HTTP 404: User 7 not found"
+      ]
+    },
+    {
+      "name": "Rejects for a bad request",
+      "kind": "value",
+      "expr": "getJSON(\"/weather\").then(() => \"resolved\", (e) => e.message)",
+      "expect": "HTTP 400: The city parameter is required."
+    }
+  ]
+}

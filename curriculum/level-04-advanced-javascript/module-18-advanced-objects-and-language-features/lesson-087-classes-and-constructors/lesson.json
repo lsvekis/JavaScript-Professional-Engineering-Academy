@@ -1,0 +1,340 @@
+{
+  "number": 87,
+  "openingQuestion": "You need fifty shopping-cart objects that all behave the same way. How do you write the behaviour once and stamp out as many as you need?",
+  "objective": "Define classes with constructors, methods, getters, setters and static members, and extend them with extends and super.",
+  "prerequisites": [
+    "lesson-086"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "classes",
+    "oop"
+  ],
+  "starter": {
+    "code": "class Counter {\n  constructor(start = 0) { this.value = start; }\n  increment() { this.value++; return this; }\n}\nconst c = new Counter(5);\nc.increment().increment();\nconsole.log(c.value);\nconsole.log(c instanceof Counter);\n",
+    "note": "new runs the constructor and links the object to Counter.prototype, where increment lives."
+  },
+  "beginner": [
+    "A **class** is a blueprint for objects. `new ClassName(args)` creates an **instance** and runs the `constructor` to set it up.",
+    "Inside the class, `this` refers to the instance being created or used. Store per-instance data with `this.name = value`.",
+    "**Methods** are written inside the class body without the `function` keyword. Every instance shares them.",
+    "`class Child extends Parent` builds on another class. In the child's constructor, call `super(args)` before using `this`."
+  ],
+  "professional": [
+    "A class is a cleaner syntax over prototypes: methods go on `ClassName.prototype`, and `extends` links the prototypes, exactly as in Lesson 86.",
+    "**Getters** (`get total()`) compute a value on read; **setters** (`set price(v)`) validate on write. They look like properties to the caller.",
+    "**Static** members (`static from(data)`) belong to the class itself, not to instances. Use them for factory functions and shared helpers.",
+    "Class bodies run in strict mode, and classes are not hoisted like functions: use them after the declaration. Calling a class without `new` throws a TypeError."
+  ],
+  "definitions": [
+    {
+      "term": "Class",
+      "definition": "A blueprint that defines the constructor and methods for a kind of object."
+    },
+    {
+      "term": "Instance",
+      "definition": "An object created from a class with new."
+    },
+    {
+      "term": "Constructor",
+      "definition": "The special method that runs when a new instance is created."
+    },
+    {
+      "term": "extends / super",
+      "definition": "extends makes a subclass; super calls the parent's constructor or methods."
+    },
+    {
+      "term": "Static member",
+      "definition": "A property or method on the class itself rather than on its instances."
+    }
+  ],
+  "visual": {
+    "object": "object-071",
+    "title": "Class instance explorer",
+    "caption": "Create instances, call methods and see which properties live on the instance and which on the prototype."
+  },
+  "prediction": {
+    "code": "class A { hi() { return \"A\"; } }\nclass B extends A { hi() { return super.hi() + \"B\"; } }\nconsole.log(new B().hi());\n",
+    "question": "What is printed?",
+    "options": [
+      "A",
+      "B",
+      "AB",
+      "BA"
+    ],
+    "answer": 2,
+    "explanation": "B.hi calls A.hi through super and appends B."
+  },
+  "debugging": "debug-087",
+  "scenario": {
+    "title": "Modelling a game's entities",
+    "text": "A small game has players, enemies and items. A base Entity class holds position and a move method; Player and Enemy extend it and add their own update rules. Shared behaviour is written once, and each subclass only describes what is different.",
+    "code": "class Entity { constructor(x) { this.x = x; } move(dx) { this.x += dx; return this; } }\nclass Player extends Entity {}\nconsole.log(new Player(1).move(2).x);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-087-1",
+      "typeLabel": "Concept",
+      "question": "What does new do?",
+      "options": [
+        "Copies the class",
+        "Creates an object, links it to the class prototype and runs the constructor",
+        "Calls a static method",
+        "Nothing special"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No copying happens.",
+        "Correct.",
+        "No.",
+        "It does a lot."
+      ]
+    },
+    {
+      "id": "q-087-2",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "It throws"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Methods live on the prototype.",
+        "Correct.",
+        "hasOwn returns a boolean.",
+        "It is valid."
+      ],
+      "code": "class A { m() {} }\nconsole.log(Object.hasOwn(new A(), \"m\"));"
+    },
+    {
+      "id": "q-087-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does this subclass throw a ReferenceError?",
+      "options": [
+        "extends is wrong",
+        "this is used before super()",
+        "The class is not hoisted",
+        "name is reserved"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is fine.",
+        "Correct.",
+        "Not the problem here.",
+        "It is not."
+      ],
+      "code": "class B extends A {\n  constructor(name) { this.name = name; super(); }\n}"
+    },
+    {
+      "id": "q-087-4",
+      "typeLabel": "Concept",
+      "question": "Where is a static method called?",
+      "options": [
+        "On instances",
+        "On the class itself",
+        "Only inside the constructor",
+        "On the prototype"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Instances do not see it.",
+        "Correct.",
+        "Anywhere, via the class.",
+        "It is on the class."
+      ]
+    },
+    {
+      "id": "q-087-5",
+      "typeLabel": "Concept",
+      "question": "What is a getter?",
+      "options": [
+        "A method called with ()",
+        "A property whose value is computed when read",
+        "A static field",
+        "A constructor"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Getters are read without ().",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-087-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Two subclasses each copy the parent's format code. Better?",
+      "options": [
+        "Keep the copies",
+        "Override only what differs and call super for the rest",
+        "Remove the subclasses",
+        "Use global functions"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Copies drift apart.",
+        "Correct.",
+        "They may be needed.",
+        "Loses structure."
+      ]
+    }
+  ],
+  "summary": [
+    "Classes define a constructor and shared methods.",
+    "new creates instances linked to the class prototype.",
+    "Getters, setters and static members shape a clean API.",
+    "extends and super reuse a parent's behaviour."
+  ],
+  "relatedProject": "project-39",
+  "next": "lesson-088",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "JavaScript classes",
+      "prompt": "Context: I am learning JavaScript classes in JavaScript.\nTask: Explain classes, instances, extends and super using cookie cutters as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "JavaScript classes drill",
+      "prompt": "Context: I have practised JavaScript classes.\nTask: Give me five class snippets to predict.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "JavaScript classes bug",
+      "prompt": "Context: My subclass throws 'Must call super constructor'.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "JavaScript classes practice",
+      "prompt": "Context: I finished the JavaScript classes exercises.\nTask: Create three exercises on getters, static methods and inheritance.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "JavaScript classes review",
+      "prompt": "Context: Here is my code that uses JavaScript classes.\nTask: Review my classes for duplicated logic and misuse of this.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-087",
+  "title": "Classes and constructors",
+  "slug": "lesson-087-classes-and-constructors",
+  "module": "M18",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A class with methods",
+      "explanation": "The constructor sets data; methods use this.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada 2 33.99",
+        "function false function"
+      ],
+      "mistakes": [
+        "Writing function inside the class body: methods have no function keyword."
+      ],
+      "challenge": "Add a remove(name) method.",
+      "concepts": [
+        "class",
+        "constructor",
+        "methods"
+      ],
+      "difficulty": "beginner",
+      "feature": "classes",
+      "appType": "shopping cart",
+      "id": "ex-087-01",
+      "files": {
+        "js": "examples/ex-087-01-basic-class.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Getters and setters",
+      "explanation": "A getter computes; a setter validates.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Gel pens ($3.25)",
+        "Gel pens ($3.50)",
+        "RangeError: Price must be a positive number"
+      ],
+      "mistakes": [
+        "Calling a getter with parentheses: pen.label(), which throws."
+      ],
+      "challenge": "Add a get isCheap that is true under $5.",
+      "concepts": [
+        "get",
+        "set",
+        "validation"
+      ],
+      "difficulty": "intermediate",
+      "feature": "classes",
+      "appType": "product catalogue",
+      "id": "ex-087-02",
+      "files": {
+        "js": "examples/ex-087-02-getters-setters.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Subclasses with extends and super",
+      "explanation": "The child adds to the parent instead of repeating it.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Circle with area 3.1",
+        "Rectangle with area 6.0 (2x3)",
+        "true"
+      ],
+      "mistakes": [
+        "Using this before super() in a subclass constructor, which throws a ReferenceError."
+      ],
+      "challenge": "Add a Square that extends Rect.",
+      "concepts": [
+        "extends",
+        "super",
+        "overriding"
+      ],
+      "difficulty": "intermediate",
+      "feature": "classes",
+      "appType": "drawing app",
+      "id": "ex-087-03",
+      "files": {
+        "js": "examples/ex-087-03-extends.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Static factories",
+      "explanation": "Static methods are called on the class and often build instances.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "-3°C, 4°C, 19°C",
+        "undefined"
+      ],
+      "mistakes": [
+        "Calling a static method on an instance."
+      ],
+      "challenge": "Add a static average(list).",
+      "concepts": [
+        "static",
+        "factory",
+        "toString"
+      ],
+      "difficulty": "advanced",
+      "feature": "classes",
+      "appType": "weather app",
+      "id": "ex-087-04",
+      "files": {
+        "js": "examples/ex-087-04-static.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-087-a",
+    "exercise-087-b",
+    "exercise-087-c"
+  ]
+}

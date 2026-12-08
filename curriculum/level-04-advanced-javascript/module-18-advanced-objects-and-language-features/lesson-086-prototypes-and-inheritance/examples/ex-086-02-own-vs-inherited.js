@@ -1,0 +1,11 @@
+const defaults = { theme: "light", size: "medium" };
+const settings = Object.create(defaults);
+settings.size = "large";
+console.log(settings.theme, settings.size);
+console.log("hasOwn theme:", Object.hasOwn(settings, "theme"));
+console.log("hasOwn size:", Object.hasOwn(settings, "size"));
+console.log("theme in settings:", "theme" in settings);
+console.log("keys:", Object.keys(settings));
+const all = [];
+for (const key in settings) all.push(key);
+console.log("for...in:", all);

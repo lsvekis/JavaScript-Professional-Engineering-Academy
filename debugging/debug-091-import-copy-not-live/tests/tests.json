@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-091",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Shows the new theme",
+      "kind": "output",
+      "expect": [
+        "before: light",
+        "after: dark"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-088-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "remaining: 1",
+        "Read (done), Write"
+      ]
+    },
+    {
+      "name": "all returns copies",
+      "kind": "value",
+      "expr": "(() => { const s = new TodoStore(); s.add(\"A\"); s.all[0].done = true; return s.remaining; })()",
+      "expect": 1
+    },
+    {
+      "name": "Missing id throws",
+      "kind": "value",
+      "expr": "(() => { try { new TodoStore().toggle(7); } catch (e) { return e.message; } })()",
+      "expect": "No todo 7"
+    }
+  ]
+}

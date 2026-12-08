@@ -1,0 +1,338 @@
+{
+  "number": 95,
+  "openingQuestion": "The code works, but every change takes a day and breaks something else. How do you improve its structure without changing what it does?",
+  "objective": "Refactor safely in small steps: protect behaviour with tests, extract functions, replace conditionals with data, remove duplication and separate logic from input and output.",
+  "prerequisites": [
+    "lesson-092",
+    "lesson-094"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "refactoring",
+    "architecture"
+  ],
+  "starter": {
+    "code": "// Before: one function does everything\nfunction report(o) { let t = 0; for (let i = 0; i < o.length; i++) { if (o[i].s == \"paid\") t = t + o[i].a; } console.log(\"Total paid: \" + t); }\nreport([{ s: \"paid\", a: 20 }, { s: \"open\", a: 5 }, { s: \"paid\", a: 7.5 }]);\n\n// After: named, pure and separated\nconst paidTotal = (orders) => orders.filter((o) => o.status === \"paid\").reduce((sum, o) => sum + o.amount, 0);\nconsole.log(\"Total paid: \" + paidTotal([{ status: \"paid\", amount: 20 }, { status: \"open\", amount: 5 }, { status: \"paid\", amount: 7.5 }]));\n",
+    "note": "Same output, clearer structure: that is refactoring."
+  },
+  "beginner": [
+    "**Refactoring** means changing the structure of code without changing its behaviour. The output stays the same; the code becomes easier to read and change.",
+    "Before refactoring, make sure you can tell if behaviour changed: write a few **tests** or record the current output for known inputs.",
+    "Work in **small steps** and run the tests after each one: rename a variable, extract a function, remove a duplicate.",
+    "Signs code needs refactoring (\"code smells\"): long functions, duplicated blocks, unclear names, deep nesting and functions that mix calculation with printing or DOM updates."
+  ],
+  "professional": [
+    "**Characterization tests** capture what the code does now, even odd behaviour, so a refactor cannot change it by accident. Fix bugs in a separate step.",
+    "Core moves: **extract function**, **rename**, **inline variable**, **replace conditional with lookup table or polymorphism**, **introduce parameter object**, **guard clauses** instead of nesting.",
+    "Separate **pure logic** from **effects** (I/O, DOM, network, time). The logic becomes testable, and the effects shrink to a thin outer layer.",
+    "Refactor when you are about to change the code anyway (\"make the change easy, then make the easy change\"). Never mix a refactor and a feature in one commit."
+  ],
+  "definitions": [
+    {
+      "term": "Refactoring",
+      "definition": "Improving code structure without changing its external behaviour."
+    },
+    {
+      "term": "Code smell",
+      "definition": "A surface sign that code may need restructuring, such as duplication or long functions."
+    },
+    {
+      "term": "Characterization test",
+      "definition": "A test that records what existing code currently does, to protect it during changes."
+    },
+    {
+      "term": "Extract function",
+      "definition": "Moving a block of code into a named function and calling it."
+    },
+    {
+      "term": "Guard clause",
+      "definition": "An early return for special cases that removes nesting from the main path."
+    }
+  ],
+  "visual": {
+    "object": "object-072",
+    "title": "Composition laboratory",
+    "caption": "Pull a tangled function apart into small parts and check that the output never changes."
+  },
+  "prediction": {
+    "code": "const a = (n) => n > 10 ? \"big\" : \"small\";\nconst b = (n) => { if (n >= 10) return \"big\"; return \"small\"; };\nconsole.log([5, 10, 15].every((n) => a(n) === b(n)));\n",
+    "question": "Is b a safe refactor of a?",
+    "options": [
+      "true: same behaviour",
+      "false: they differ at 10",
+      "It throws",
+      "true, but only for 5"
+    ],
+    "answer": 1,
+    "explanation": "At exactly 10, a returns small and b returns big. A boundary case caught the change."
+  },
+  "debugging": "debug-095",
+  "scenario": {
+    "title": "Changing the tax rules",
+    "text": "A team had to add a new tax rule to a 300-line checkout function. They first wrote characterization tests for twenty real orders, then extracted the tax calculation into its own pure function in small, tested steps. Adding the new rule became a two-line change with a clear test.",
+    "code": "const tax = (subtotal, region) => region === \"ON\" ? subtotal * 0.13 : subtotal * 0.05;\nconsole.log(tax(100, \"ON\"), tax(100, \"AB\"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-095-1",
+      "typeLabel": "Concept",
+      "question": "What does refactoring change?",
+      "options": [
+        "Behaviour",
+        "Structure, not behaviour",
+        "Both",
+        "Only names"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It should not.",
+        "Correct.",
+        "Behaviour stays.",
+        "Names are one kind of change."
+      ]
+    },
+    {
+      "id": "q-095-2",
+      "typeLabel": "Concept",
+      "question": "What should you have before refactoring?",
+      "options": [
+        "A new feature",
+        "Tests or recorded outputs that show behaviour",
+        "A new framework",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Keep features separate.",
+        "Correct.",
+        "Unneeded.",
+        "Risky."
+      ]
+    },
+    {
+      "id": "q-095-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why did the refactor change results?",
+      "options": [
+        "The table is sorted the wrong way, so the first match is the lowest band",
+        "for...of is wrong",
+        "Arrays are slow",
+        "Missing semicolon"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct.",
+        "It is fine.",
+        "No.",
+        "No."
+      ],
+      "code": "const BANDS = [[70, \"C\"], [80, \"B\"], [90, \"A\"]];"
+    },
+    {
+      "id": "q-095-4",
+      "typeLabel": "Concept",
+      "question": "What is a guard clause?",
+      "options": [
+        "A try/catch",
+        "An early return for a special case",
+        "A security feature",
+        "A loop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-095-5",
+      "typeLabel": "Concept",
+      "question": "Why separate pure logic from effects?",
+      "options": [
+        "It runs faster",
+        "Logic can be tested and reused without I/O",
+        "It is required by browsers",
+        "To use more files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not the reason.",
+        "Correct.",
+        "No.",
+        "Not a goal."
+      ]
+    },
+    {
+      "id": "q-095-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Best way to combine a refactor and a new feature?",
+      "options": [
+        "One big commit",
+        "Refactor first in its own commit, then add the feature",
+        "Feature first, never refactor",
+        "Skip tests"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Hard to review and revert.",
+        "Correct.",
+        "Code decays.",
+        "Risky."
+      ]
+    }
+  ],
+  "summary": [
+    "Refactoring improves structure without changing behaviour.",
+    "Protect behaviour with tests before you start.",
+    "Work in small steps: extract, rename, flatten, de-duplicate.",
+    "Separate pure logic from input and output."
+  ],
+  "relatedProject": "project-34",
+  "next": "lesson-096",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "refactoring and separation of concerns",
+      "prompt": "Context: I am learning refactoring and separation of concerns in JavaScript.\nTask: Explain refactoring using reorganizing a kitchen without changing the menu as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "refactoring and separation of concerns drill",
+      "prompt": "Context: I have practised refactoring and separation of concerns.\nTask: Give me five before and after snippets and ask whether behaviour changed.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "refactoring and separation of concerns bug",
+      "prompt": "Context: My refactor broke an edge case I did not notice.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "refactoring and separation of concerns practice",
+      "prompt": "Context: I finished the refactoring and separation of concerns exercises.\nTask: Create three exercises on extracting functions, guard clauses and lookup tables.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "refactoring and separation of concerns review",
+      "prompt": "Context: Here is my code that uses refactoring and separation of concerns.\nTask: Review this function and suggest a safe sequence of refactoring steps.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-095",
+  "title": "Refactoring and separation of concerns",
+  "slug": "lesson-095-refactoring-and-separation-of-concerns",
+  "module": "M19",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Pin the behaviour first",
+      "explanation": "A tiny test helper records what the old code does before anything changes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "recorded: [10, 20, 18, 35, 10]",
+        "refactor keeps behaviour: true"
+      ],
+      "mistakes": [
+        "Refactoring without any way to tell whether behaviour changed."
+      ],
+      "challenge": "Add a case with weight 5.5.",
+      "concepts": [
+        "characterization tests",
+        "lookup table"
+      ],
+      "difficulty": "beginner",
+      "feature": "refactoring",
+      "appType": "shipping calculator",
+      "id": "ex-095-01",
+      "files": {
+        "js": "examples/ex-095-01-characterize.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Guard clauses instead of nesting",
+      "explanation": "Handle special cases first and return; the main path stays flat.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "please sign in true",
+        "cart is empty true",
+        "account blocked true",
+        "ok true"
+      ],
+      "mistakes": [
+        "Reordering guard clauses and changing which message wins."
+      ],
+      "challenge": "Add a check for a cart total over 1000.",
+      "concepts": [
+        "guard clauses",
+        "nesting"
+      ],
+      "difficulty": "intermediate",
+      "feature": "refactoring",
+      "appType": "checkout",
+      "id": "ex-095-02",
+      "files": {
+        "js": "examples/ex-095-02-guard-clauses.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Extract functions and separate effects",
+      "explanation": "Calculation, formatting and output become three small parts.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Ada owes $32.29",
+        "Ben owes $13.00",
+        "Ada owes $32.29",
+        "Ben owes $13.00"
+      ],
+      "mistakes": [
+        "Extracting a function that still prints instead of returning."
+      ],
+      "challenge": "Write a quick test for applyBulkDiscount.",
+      "concepts": [
+        "extract function",
+        "pure functions"
+      ],
+      "difficulty": "intermediate",
+      "feature": "refactoring",
+      "appType": "invoicing",
+      "id": "ex-095-03",
+      "files": {
+        "js": "examples/ex-095-03-extract.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Remove duplication with a parameter",
+      "explanation": "Three near-identical functions become one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Gel pens, Notebook | Gel pens, Notebook",
+        "true true"
+      ],
+      "mistakes": [
+        "Removing duplication by adding many boolean flags instead of a clear parameter."
+      ],
+      "challenge": "Add a descending option.",
+      "concepts": [
+        "duplication",
+        "parameters"
+      ],
+      "difficulty": "advanced",
+      "feature": "refactoring",
+      "appType": "product table",
+      "id": "ex-095-04",
+      "files": {
+        "js": "examples/ex-095-04-duplication.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-095-a",
+    "exercise-095-b",
+    "exercise-095-c"
+  ]
+}

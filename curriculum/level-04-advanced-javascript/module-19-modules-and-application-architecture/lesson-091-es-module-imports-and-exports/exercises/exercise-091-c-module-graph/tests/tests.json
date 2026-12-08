@@ -1,0 +1,26 @@
+{
+  "exercise": "exercise-091-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both tags",
+      "kind": "output",
+      "expect": [
+        "29.99 USD = 26.99 EUR",
+        "10 USD = 1500 JPY"
+      ]
+    },
+    {
+      "name": "Unknown currency",
+      "kind": "value",
+      "expr": "import(priceUrl).then((m) => { try { m.default(1, \"XYZ\"); } catch (e) { return e.message; } })",
+      "expect": "Unknown currency XYZ"
+    },
+    {
+      "name": "The price module imports the currency module",
+      "kind": "check",
+      "code": "return /import\\s*\\{\\s*convert\\s*\\}\\s*from/.test(__jspa.source)",
+      "expectText": "import { convert } from \u2026 is used"
+    }
+  ]
+}

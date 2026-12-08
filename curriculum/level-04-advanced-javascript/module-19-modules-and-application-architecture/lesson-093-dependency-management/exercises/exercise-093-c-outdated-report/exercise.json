@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "An npm outdated report",
+  "objective": "Combine ranges, installed versions and the latest versions.",
+  "instructions": [
+    "Reuse a `satisfies` and a numeric `compare` function.",
+    "`wanted` is the highest available version that satisfies the range; `latest` is the highest available version.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three packages",
+  "expectedOutput": "chart-lib: current 3.2.4, wanted 3.6.0, latest 4.1.0\ndate-tools: current 2.30.1, wanted 2.30.3, latest 2.31.0\nicon-set: current 1.4.0, wanted 1.4.0, latest 1.5.0\n2 package(s) can be updated without changing package.json",
+  "hints": [
+    "Sort each available list with compare, then take the last match.",
+    "wanted = sorted.filter((v) => satisfies(v, range)).at(-1)",
+    "Count packages where compare(wanted, current) > 0."
+  ],
+  "id": "exercise-093-c",
+  "dir": "exercises/exercise-093-c-outdated-report"
+}

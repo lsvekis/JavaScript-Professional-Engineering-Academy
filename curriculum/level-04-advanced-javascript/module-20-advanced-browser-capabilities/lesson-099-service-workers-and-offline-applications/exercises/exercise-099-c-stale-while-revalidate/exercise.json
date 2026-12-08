@@ -1,0 +1,21 @@
+{
+  "type": "C",
+  "title": "Stale while revalidate",
+  "objective": "Answer from the cache instantly and refresh it in the background.",
+  "env": "dom",
+  "html": "<p>Status: <strong id=\"status\">online</strong></p>\n<ul id=\"log\"></ul>\n",
+  "instructions": [
+    "Write `staleWhileRevalidate(url)` using the cache stand-in.",
+    "The second call must answer from the cache with the old title, then the refresh brings the new title.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "todo 2",
+  "expectedOutput": "network: Build the weather widget\ncache: Build the weather widget\nrefreshed: Build the weather app",
+  "hints": [
+    "const hit = await cache.match(url);",
+    "const refresh = fetch(url).then(async (res) => { await cache.put(url, res.clone()); return res.json(); });",
+    "On a hit return { from: \"cache\", data: await hit.json(), refresh }."
+  ],
+  "id": "exercise-099-c",
+  "dir": "exercises/exercise-099-c-stale-while-revalidate"
+}

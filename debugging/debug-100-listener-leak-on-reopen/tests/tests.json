@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-100",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "One click counts once",
+      "kind": "output",
+      "expect": [
+        "likes after one click: 1"
+      ]
+    }
+  ]
+}

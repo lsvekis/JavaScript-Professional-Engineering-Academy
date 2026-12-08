@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The total function prints instead of returning",
+  "objective": "Keep logic free of output so it can be reused.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Your cart: $21.50",
+      "Total: $21.50 then Your cart: $NaN",
+      "Total: $21.50",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "cartTotal prints instead of returning, so it returns undefined and the UI shows NaN."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Make `cartTotal` a pure logic function that returns the number and prints nothing. Only `showTotal` prints.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "two items",
+  "expectedOutput": "Your cart: $21.50",
+  "hints": [
+    "Which function should talk to the user?",
+    "Only the UI function.",
+    "Replace the console.log in cartTotal with return total;"
+  ],
+  "id": "exercise-092-a",
+  "dir": "exercises/exercise-092-a-logic-touches-ui"
+}

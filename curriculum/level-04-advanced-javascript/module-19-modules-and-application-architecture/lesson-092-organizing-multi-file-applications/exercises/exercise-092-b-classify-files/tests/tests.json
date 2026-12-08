@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-092-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints four layers",
+      "kind": "output",
+      "expect": [
+        "api: Fetch products from the server",
+        "ui: Render the cart as HTML",
+        "logic: Calculate tax and discounts",
+        "state: Store the current state and notify subscribers"
+      ]
+    },
+    {
+      "name": "Click handler",
+      "kind": "value",
+      "expr": "layerFor(\"Handle a CLICK on the button\")",
+      "expect": "ui"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-078-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the summary",
+      "kind": "output",
+      "expect": [
+        "sales 1200 | visitors 350 | alerts n/a"
+      ]
+    },
+    {
+      "name": "Failed part is null",
+      "kind": "value",
+      "expr": "loadDashboard().then((d) => d.alerts)",
+      "expect": null
+    }
+  ]
+}

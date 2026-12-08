@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Refactor a sales report",
+  "objective": "Split a tangled function into tested parts without changing its output.",
+  "instructions": [
+    "Replace `report` with the three pure functions and a thin `report`.",
+    "Keep the output identical (run the starter first and note it).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "five sales",
+  "expectedOutput": "1. Ada: $1500 (bonus)\n2. Cy: $1500 (bonus)\n3. Ben: $1000 (bonus)",
+  "hints": [
+    "Ties keep their original order because sort is stable: Ada was totalled before Cy, so Ada stays first.",
+    "totalsByRep can use reduce into an object; rankReps sorts Object.entries by total descending.",
+    "formatRank(i, rep, total) => `${i + 1}. ${rep}: $${total}` + (total >= 1000 ? \" (bonus)\" : \"\")"
+  ],
+  "id": "exercise-095-c",
+  "dir": "exercises/exercise-095-c-refactor-report"
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-081-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints Created!",
+      "kind": "output",
+      "expect": [
+        "Created!"
+      ]
+    },
+    {
+      "name": "Uses res.ok",
+      "kind": "check",
+      "code": "return /\\.ok\\b/.test(__jspa.source)",
+      "expectText": "res.ok is used"
+    }
+  ]
+}

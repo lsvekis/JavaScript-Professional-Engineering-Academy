@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-087",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Counts three ticks",
+      "kind": "output",
+      "expect": [
+        "ticks: 3"
+      ]
+    }
+  ]
+}

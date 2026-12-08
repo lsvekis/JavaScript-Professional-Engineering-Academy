@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-083-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both parameters arrive",
+      "kind": "output",
+      "expect": [
+        "city=Oslo#north units=f"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A promise with a time limit",
+  "objective": "Create promises that resolve or reject.",
+  "instructions": [
+    "Complete `wait(ms)` and `withTimeout(promise, ms)`.",
+    "`withTimeout` can use `Promise.race` with a promise that rejects after `ms`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "fast 10 ms, slow 80 ms",
+  "expectedOutput": "fast\nTimed out after 30 ms",
+  "hints": [
+    "return new Promise((resolve) => setTimeout(resolve, ms));",
+    "const timer = new Promise((_, reject) => setTimeout(() => reject(new Error(...)), ms));",
+    "return Promise.race([promise, timer]);"
+  ],
+  "id": "exercise-078-b",
+  "dir": "exercises/exercise-078-b-timeout-promise"
+}

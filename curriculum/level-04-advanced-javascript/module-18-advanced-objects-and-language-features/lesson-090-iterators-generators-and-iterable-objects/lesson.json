@@ -1,0 +1,343 @@
+{
+  "number": 90,
+  "openingQuestion": "for...of works on arrays, strings, Maps and Sets. Could it work on your own objects too, or on a sequence that never ends?",
+  "objective": "Use the iteration protocol, make custom objects iterable with Symbol.iterator, and write generator functions for lazy and infinite sequences.",
+  "prerequisites": [
+    "lesson-087",
+    "lesson-049"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "iterators",
+    "generators"
+  ],
+  "starter": {
+    "code": "function* countdown(from) {\n  while (from > 0) yield from--;\n  return \"liftoff\";\n}\nconst it = countdown(2);\nconsole.log(it.next());\nconsole.log(it.next());\nconsole.log(it.next());\nconsole.log([...countdown(3)]);\n",
+    "note": "Each next() runs the generator until the next yield and pauses there."
+  },
+  "beginner": [
+    "An **iterator** is an object with a `next()` method that returns `{ value, done }` each time you call it.",
+    "An **iterable** is anything with a `[Symbol.iterator]()` method that returns an iterator. `for...of`, spread `[...x]` and destructuring all use it.",
+    "A **generator function** (`function*`) makes iterators easily: each `yield value` hands out one value and pauses until the next `next()` call.",
+    "Arrays, strings, Maps, Sets and `arguments` are built-in iterables. Plain objects are not, unless you add `Symbol.iterator`."
+  ],
+  "professional": [
+    "Generators are **lazy**: values are computed only when asked for. That makes infinite sequences and huge data sets practical, as long as the consumer stops (`break`, `take`).",
+    "A generator's `return value` is not included by `for...of` or spread; it appears only as the final `{ value, done: true }` from `next()`.",
+    "`yield*` delegates to another iterable, which is how you walk trees and combine sequences.",
+    "Small helpers (`take`, `map`, `filter` over iterables) build pipelines that process one item at a time without creating intermediate arrays."
+  ],
+  "definitions": [
+    {
+      "term": "Iterator",
+      "definition": "An object whose next() method returns { value, done } results one at a time."
+    },
+    {
+      "term": "Iterable",
+      "definition": "An object with a Symbol.iterator method that returns an iterator."
+    },
+    {
+      "term": "Generator function",
+      "definition": "A function* that can pause at each yield and resume on the next call to next()."
+    },
+    {
+      "term": "yield",
+      "definition": "Produces one value from a generator and pauses it."
+    },
+    {
+      "term": "Lazy evaluation",
+      "definition": "Computing values only when they are needed."
+    }
+  ],
+  "visual": {
+    "object": "object-074",
+    "title": "Generator execution explorer",
+    "caption": "Step through a generator one next() at a time and watch where it pauses."
+  },
+  "prediction": {
+    "code": "function* g() { yield 1; yield 2; return 3; }\nconsole.log([...g()]);\n",
+    "question": "What is printed?",
+    "options": [
+      "[1, 2, 3]",
+      "[1, 2]",
+      "[3]",
+      "[]"
+    ],
+    "answer": 1,
+    "explanation": "Spread stops when done is true and ignores the returned value 3."
+  },
+  "debugging": "debug-090",
+  "scenario": {
+    "title": "Paging through a large list",
+    "text": "A reporting page needs rows in batches of 50 from a list of 100,000 records. A generator that yields one batch at a time lets the page render the first batch immediately and ask for the next only when the user scrolls, instead of building every batch up front.",
+    "code": "function* batches(rows, size) { for (let i = 0; i < rows.length; i += size) yield rows.slice(i, i + size); }\nconst b = batches([1, 2, 3, 4, 5], 2);\nconsole.log(b.next().value, b.next().value);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-090-1",
+      "typeLabel": "Concept",
+      "question": "What does an iterator's next() return?",
+      "options": [
+        "The next value only",
+        "An object { value, done }",
+        "An array",
+        "A promise"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is wrapped.",
+        "Correct.",
+        "No.",
+        "Only async iterators do."
+      ]
+    },
+    {
+      "id": "q-090-2",
+      "typeLabel": "Concept",
+      "question": "What makes an object usable in for...of?",
+      "options": [
+        "A length property",
+        "A Symbol.iterator method",
+        "Being an object",
+        "A next property"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not enough.",
+        "Correct.",
+        "Plain objects are not iterable.",
+        "That makes it an iterator, not an iterable."
+      ]
+    },
+    {
+      "id": "q-090-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "1",
+        "2",
+        "undefined",
+        "{value: 1, done: false}"
+      ],
+      "answer": 3,
+      "explanations": [
+        "next returns an object.",
+        "No.",
+        "No.",
+        "Correct."
+      ],
+      "code": "function* g() { yield 1; }\nconsole.log(g().next());"
+    },
+    {
+      "id": "q-090-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the page freeze?",
+      "options": [
+        "yield is wrong",
+        "Spreading an infinite generator never finishes",
+        "Generators are slow",
+        "Missing return"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It is valid.",
+        "Correct: take a limited number.",
+        "Not the cause.",
+        "An infinite one never returns."
+      ],
+      "code": "function* forever() { let n = 0; while (true) yield n++; }\nconst all = [...forever()];"
+    },
+    {
+      "id": "q-090-5",
+      "typeLabel": "Concept",
+      "question": "What does yield* do?",
+      "options": [
+        "Yields a star",
+        "Delegates to another iterable, yielding each of its values",
+        "Ends the generator",
+        "Multiplies"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "That is return.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-090-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Filtering the first 3 matches from a million items. Better?",
+      "options": [
+        "items.filter(fn).slice(0, 3)",
+        "A lazy take(filter(items, fn), 3)",
+        "Both are the same",
+        "Neither works"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Checks every item.",
+        "Correct: stops after 3 matches.",
+        "Different work.",
+        "Both work."
+      ]
+    }
+  ],
+  "summary": [
+    "Iterators return { value, done } from next().",
+    "Symbol.iterator makes any object work with for...of and spread.",
+    "Generators pause at each yield and make iterators easy.",
+    "Lazy pipelines process only what is needed."
+  ],
+  "relatedProject": "project-33",
+  "next": "lesson-091",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "iterators and generators",
+      "prompt": "Context: I am learning iterators and generators in JavaScript.\nTask: Explain iterators and generators using a ticket dispenser as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "iterators and generators drill",
+      "prompt": "Context: I have practised iterators and generators.\nTask: Give me five generator snippets with next() calls to predict.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "iterators and generators bug",
+      "prompt": "Context: My generator spread never finishes.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "iterators and generators practice",
+      "prompt": "Context: I finished the iterators and generators exercises.\nTask: Create three exercises on Symbol.iterator, generators and lazy helpers.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "iterators and generators review",
+      "prompt": "Context: Here is my code that uses iterators and generators.\nTask: Review my data processing for places a lazy generator would help.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-090",
+  "title": "Iterators, generators and iterable objects",
+  "slug": "lesson-090-iterators-generators-and-iterable-objects",
+  "module": "M18",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "The protocol by hand",
+      "explanation": "for...of calls Symbol.iterator, then next() until done.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{value: \"a\", done: false}",
+        "{value: \"b\", done: false}",
+        "{value: undefined, done: true}",
+        "[1, 2, 3] 3"
+      ],
+      "mistakes": [
+        "Returning the values directly from next() instead of { value, done } objects."
+      ],
+      "challenge": "Make range count down when from > to.",
+      "concepts": [
+        "Symbol.iterator",
+        "iteration protocol"
+      ],
+      "difficulty": "beginner",
+      "feature": "iterators",
+      "appType": "language internals",
+      "id": "ex-090-01",
+      "files": {
+        "js": "examples/ex-090-01-manual-iterator.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "An iterable class with a generator",
+      "explanation": "A generator method is the easiest way to make a class iterable.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "play Intro",
+        "play Theme",
+        "play Outro",
+        "Theme > Outro > Intro",
+        "Intro [\"Theme\", \"Outro\"]"
+      ],
+      "mistakes": [
+        "Forgetting the * on the generator method."
+      ],
+      "challenge": "Add a *reversed() generator.",
+      "concepts": [
+        "generator methods",
+        "iterable classes"
+      ],
+      "difficulty": "intermediate",
+      "feature": "iterators",
+      "appType": "music player",
+      "id": "ex-090-02",
+      "files": {
+        "js": "examples/ex-090-02-generator-class.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Infinite sequences, taken lazily",
+      "explanation": "Nothing runs until a value is requested, so infinity is fine.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"ord-001\", \"ord-002\", \"ord-003\"]",
+        "u-002"
+      ],
+      "mistakes": [
+        "Spreading an infinite generator without take: the page freezes."
+      ],
+      "challenge": "Write a skip(iterable, n) helper.",
+      "concepts": [
+        "lazy evaluation",
+        "infinite sequences"
+      ],
+      "difficulty": "advanced",
+      "feature": "iterators",
+      "appType": "ID generator",
+      "id": "ex-090-03",
+      "files": {
+        "js": "examples/ex-090-03-infinite.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Walking a tree with yield*",
+      "explanation": "yield* hands over to another generator, which makes recursion simple.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Home",
+        "  Shop",
+        "    Lamps",
+        "    Pens",
+        "  About"
+      ],
+      "mistakes": [
+        "Writing yield walk(child) without the star, which yields the generator object itself."
+      ],
+      "challenge": "Yield only the leaf labels.",
+      "concepts": [
+        "yield*",
+        "recursion"
+      ],
+      "difficulty": "advanced",
+      "feature": "iterators",
+      "appType": "site navigation",
+      "id": "ex-090-04",
+      "files": {
+        "js": "examples/ex-090-04-yield-star.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-090-a",
+    "exercise-090-b",
+    "exercise-090-c"
+  ]
+}

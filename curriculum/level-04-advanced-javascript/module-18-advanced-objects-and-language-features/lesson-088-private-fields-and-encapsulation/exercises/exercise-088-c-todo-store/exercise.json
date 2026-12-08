@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "An encapsulated to-do store",
+  "objective": "Design a small public API over private state.",
+  "instructions": [
+    "Write `TodoStore` with the API above.",
+    "`all` must return copies, so changing them does not change the store.",
+    "Print `remaining: 1` and `Read (done), Write`. Press **Run Tests**."
+  ],
+  "sampleInput": "two todos, toggle 1",
+  "expectedOutput": "remaining: 1\nRead (done), Write",
+  "hints": [
+    "#todos = []; #nextId = 1;",
+    "get all() { return this.#todos.map((t) => ({ ...t })); }",
+    "Use this.#todos.find((t) => t.id === id) in toggle."
+  ],
+  "id": "exercise-088-c",
+  "dir": "exercises/exercise-088-c-todo-store"
+}

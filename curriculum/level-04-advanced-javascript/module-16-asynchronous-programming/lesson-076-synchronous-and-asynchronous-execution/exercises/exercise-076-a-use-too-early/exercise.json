@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The total is always zero",
+  "objective": "Use an asynchronously produced value at the right time.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Total: 42",
+      "Total: 0",
+      "Nothing",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The log runs straight away; the timer sets total 20 ms later."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Change the code so it prints `Total: 42`, using the value once it exists.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "Total: 42",
+  "hints": [
+    "Where is total set?",
+    "Code that needs total must run after it is set.",
+    "Move the console.log inside the timer callback."
+  ],
+  "id": "exercise-076-a",
+  "dir": "exercises/exercise-076-a-use-too-early"
+}

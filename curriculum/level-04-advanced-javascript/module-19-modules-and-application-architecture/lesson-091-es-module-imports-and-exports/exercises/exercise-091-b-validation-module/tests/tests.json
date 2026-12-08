@@ -1,0 +1,23 @@
+{
+  "exercise": "exercise-091-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints both results",
+      "kind": "output",
+      "expect": [
+        "[]",
+        "[\"name is required\", \"email is invalid\"]"
+      ]
+    },
+    {
+      "name": "isEmail is exported",
+      "kind": "value",
+      "expr": "[validation.isEmail(\"a@b.co\"), validation.isEmail(\"a@b\")]",
+      "expect": [
+        true,
+        false
+      ]
+    }
+  ]
+}

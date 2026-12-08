@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "A thermostat with limits",
+  "objective": "Keep an invariant with a private field and a setter.",
+  "instructions": [
+    "Write the Thermostat class.",
+    "All changes go through the setter's validation or clamp in up/down.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "29, up, up, 5",
+  "expectedOutput": "30\nTarget must be 10 to 30\n30",
+  "hints": [
+    "#target = 20;",
+    "set target(v) { if (!Number.isInteger(v) || v < 10 || v > 30) throw new RangeError(...); this.#target = v; }",
+    "up() { this.#target = Math.min(30, this.#target + 1); }"
+  ],
+  "id": "exercise-088-b",
+  "dir": "exercises/exercise-088-b-temperature-range"
+}

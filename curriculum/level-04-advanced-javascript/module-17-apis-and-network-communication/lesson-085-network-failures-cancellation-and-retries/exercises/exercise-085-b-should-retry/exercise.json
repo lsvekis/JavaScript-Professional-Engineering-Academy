@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Decide what to retry",
+  "objective": "Classify failures as temporary or permanent.",
+  "instructions": [
+    "Complete `shouldRetry(outcome, method)`.",
+    "Return true only for temporary failures (network error, 408, 429, 500 to 599) of idempotent methods (GET, PUT, DELETE).",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three outcomes",
+  "expectedOutput": "true false false",
+  "hints": [
+    "const idempotent = [\"GET\", \"PUT\", \"DELETE\"].includes(method.toUpperCase());",
+    "const temporary = outcome.networkError || [408, 429].includes(outcome.status) || outcome.status >= 500;",
+    "return idempotent && temporary;"
+  ],
+  "id": "exercise-085-b",
+  "dir": "exercises/exercise-085-b-should-retry"
+}

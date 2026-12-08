@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-094",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Only the open panel listens",
+      "kind": "output",
+      "expect": [
+        "panel updated: 3",
+        "listeners: 1"
+      ]
+    }
+  ]
+}

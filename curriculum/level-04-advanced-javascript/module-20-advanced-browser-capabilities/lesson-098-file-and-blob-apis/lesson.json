@@ -1,0 +1,354 @@
+{
+  "number": 98,
+  "openingQuestion": "A user drops a spreadsheet export onto your page. How does JavaScript read that file, check it, and offer a cleaned-up version to download, all without a server?",
+  "objective": "Work with File and Blob objects: read files from inputs, check type and size, read text and bytes, slice large files, and create downloads with object URLs.",
+  "prerequisites": [
+    "lesson-079",
+    "lesson-062"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "files",
+    "blobs"
+  ],
+  "starter": {
+    "code": "const file = new File([\"name,qty\\nlamp,2\\npen,10\\n\"], \"stock.csv\", { type: \"text/csv\" });\nconsole.log(file.name, file.type, file.size + \" bytes\");\nconst text = await file.text();\nconsole.log(text.trim().split(\"\\n\").length - 1, \"rows\");\n",
+    "html": "<label>Choose a file <input type=\"file\" id=\"file\" accept=\".csv,text/csv\"></label>\n<p id=\"out\"></p>\n",
+    "note": "The code runner cannot open your real files, so examples build File objects in code or place them in the file input. In your own browser, a person picks the file.",
+    "env": "dom"
+  },
+  "beginner": [
+    "A **Blob** is a chunk of raw data with a type (such as `text/csv` or `image/png`). A **File** is a Blob with a name and a last-modified date.",
+    "When someone picks files in `<input type=\"file\">`, `input.files` holds a list of File objects. Listen for the `change` event.",
+    "Read a file with promise methods: `await file.text()` for text, `await file.arrayBuffer()` for bytes. (The older `FileReader` does the same with events.)",
+    "You can create files in JavaScript too: `new Blob([text], { type })` and offer them as a download with a link."
+  ],
+  "professional": [
+    "Never trust a file: check `size` before reading, check the type and extension, and handle parsing errors. The `accept` attribute is only a hint to the file picker.",
+    "`blob.slice(start, end)` makes a cheap view of part of a file, so you can read a header or process a large file in chunks without loading all of it.",
+    "`URL.createObjectURL(blob)` gives a temporary URL for an image preview or a download link (`<a download=\"name.csv\">`). Call `URL.revokeObjectURL` when you are done to free memory.",
+    "Files never leave the device unless your code uploads them, which makes client-side processing a good privacy choice. For uploads, send the File in a `FormData` body."
+  ],
+  "definitions": [
+    {
+      "term": "Blob",
+      "definition": "An immutable chunk of raw data with a MIME type."
+    },
+    {
+      "term": "File",
+      "definition": "A Blob with a file name and last-modified date, usually chosen by the user."
+    },
+    {
+      "term": "MIME type",
+      "definition": "A label such as text/csv or image/png describing the format of data."
+    },
+    {
+      "term": "Object URL",
+      "definition": "A temporary blob: URL created with URL.createObjectURL that points at a Blob in memory."
+    },
+    {
+      "term": "Blob.slice",
+      "definition": "Creates a new Blob for a byte range of an existing one without copying it."
+    }
+  ],
+  "visual": {
+    "object": "object-079",
+    "title": "File processing laboratory",
+    "caption": "Inspect a file's name, type and size, read part of it, and build a download from the result."
+  },
+  "prediction": {
+    "code": "const blob = new Blob([\"héllo\"]);\nconsole.log(blob.size);\n",
+    "question": "What is printed?",
+    "options": [
+      "5",
+      "6",
+      "10",
+      "undefined"
+    ],
+    "answer": 1,
+    "explanation": "Blob size counts bytes. Text is stored as UTF-8, where é takes two bytes."
+  },
+  "debugging": "debug-098",
+  "scenario": {
+    "title": "A private CSV cleaner",
+    "text": "A finance team needs to remove duplicate rows from bank exports, but the files must not be uploaded anywhere. A small page reads the chosen file with the File API, cleans it in the browser and offers the result as a download, so the data never leaves the computer.",
+    "code": "const cleaned = new Blob([\"date,amount\\n\"], { type: \"text/csv\" });\nconsole.log(cleaned.type, cleaned.size);\n"
+  },
+  "quiz": [
+    {
+      "id": "q-098-1",
+      "typeLabel": "Concept",
+      "question": "Where are the files a person picked?",
+      "options": [
+        "input.value",
+        "input.files",
+        "document.files",
+        "window.files"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Only a fake path.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-098-2",
+      "typeLabel": "Concept",
+      "question": "What is a File?",
+      "options": [
+        "A path string",
+        "A Blob with a name and last-modified date",
+        "A URL",
+        "A DOM element"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-098-3",
+      "typeLabel": "Predict the output",
+      "question": "What is printed?",
+      "options": [
+        "10",
+        "4",
+        "6",
+        "0"
+      ],
+      "answer": 1,
+      "explanations": [
+        "slice makes a smaller blob.",
+        "Correct.",
+        "No.",
+        "No."
+      ],
+      "code": "console.log(new Blob([\"0123456789\"]).slice(2, 6).size);"
+    },
+    {
+      "id": "q-098-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why does memory keep growing as people export reports?",
+      "options": [
+        "Blobs are large",
+        "Object URLs are never revoked",
+        "fetch is used",
+        "download is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not by itself.",
+        "Correct.",
+        "Unrelated.",
+        "Unrelated."
+      ],
+      "code": "link.href = URL.createObjectURL(blob); // every export"
+    },
+    {
+      "id": "q-098-5",
+      "typeLabel": "Concept",
+      "question": "Does accept=\".csv\" guarantee a CSV file?",
+      "options": [
+        "Yes",
+        "No: it is only a hint to the picker",
+        "Only in Chrome",
+        "Only for drag and drop"
+      ],
+      "answer": 1,
+      "explanations": [
+        "People can choose all files.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-098-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Checking a 2 GB file's format. Better?",
+      "options": [
+        "await file.text() then inspect",
+        "await file.slice(0, 8).arrayBuffer()",
+        "Upload it first",
+        "Read it with FileReader as text"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Loads 2 GB.",
+        "Correct: read only the header.",
+        "Unnecessary.",
+        "Loads it all."
+      ]
+    }
+  ],
+  "summary": [
+    "Files are Blobs with names, read with text() and arrayBuffer().",
+    "Read input.files in a change handler.",
+    "Validate size and content before trusting a file.",
+    "Create downloads with Blob, object URLs and the download attribute."
+  ],
+  "relatedProject": "project-37",
+  "next": "lesson-099",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "the File and Blob APIs",
+      "prompt": "Context: I am learning the File and Blob APIs in JavaScript.\nTask: Explain Blobs, Files and object URLs using parcels and delivery labels as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "the File and Blob APIs drill",
+      "prompt": "Context: I have practised the File and Blob APIs.\nTask: Give me five File API snippets and ask what each prints.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "the File and Blob APIs bug",
+      "prompt": "Context: My file upload page reads huge files and freezes.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "the File and Blob APIs practice",
+      "prompt": "Context: I finished the the File and Blob APIs exercises.\nTask: Create three exercises on reading, validating and exporting files.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "the File and Blob APIs review",
+      "prompt": "Context: Here is my code that uses the File and Blob APIs.\nTask: Review my file handling for missing validation and leaked object URLs.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-098",
+  "title": "File and Blob APIs",
+  "slug": "lesson-098-file-and-blob-apis",
+  "module": "M20",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Reading a chosen file",
+      "explanation": "The change event gives you File objects; read them with text().",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "prices.csv: 3 rows",
+        "1 prices.csv"
+      ],
+      "mistakes": [
+        "Reading input.value, which is only a fake path, instead of input.files."
+      ],
+      "challenge": "Support choosing several files with the multiple attribute.",
+      "concepts": [
+        "input files",
+        "change event",
+        "file.text()"
+      ],
+      "difficulty": "beginner",
+      "feature": "files",
+      "appType": "CSV importer",
+      "env": "dom",
+      "browserApi": "File API",
+      "id": "ex-098-01",
+      "files": {
+        "js": "examples/ex-098-01-input-change.js",
+        "html": "examples/ex-098-01-input-change.html"
+      }
+    },
+    {
+      "title": "Checking files before reading",
+      "explanation": "Size and type checks come first; reading is the last step.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "data.csv: ok",
+        "huge.csv: too large (5000 bytes, max 1024)",
+        "photo.gif: not a CSV file",
+        "blank.csv: empty file"
+      ],
+      "mistakes": [
+        "Relying on the accept attribute: people can still pick any file."
+      ],
+      "challenge": "Also reject files whose first line has no comma.",
+      "concepts": [
+        "validation",
+        "file size",
+        "MIME type"
+      ],
+      "difficulty": "intermediate",
+      "feature": "files",
+      "appType": "upload form",
+      "env": "dom",
+      "browserApi": "File API",
+      "id": "ex-098-02",
+      "files": {
+        "js": "examples/ex-098-02-validate.js",
+        "html": "examples/ex-098-02-validate.html"
+      }
+    },
+    {
+      "title": "Bytes and slices",
+      "explanation": "Read just the first bytes to identify a format, without loading the whole file.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "PNG image",
+        "PDF document",
+        "unknown (68656c6c)",
+        "12 8"
+      ],
+      "mistakes": [
+        "Trusting a file's name or type: photo.png can contain anything."
+      ],
+      "challenge": "Add the JPEG signature ffd8ff.",
+      "concepts": [
+        "arrayBuffer",
+        "slice",
+        "magic numbers"
+      ],
+      "difficulty": "advanced",
+      "feature": "files",
+      "appType": "upload checker",
+      "env": "dom",
+      "browserApi": "Blob",
+      "id": "ex-098-03",
+      "files": {
+        "js": "examples/ex-098-03-bytes-slice.js",
+        "html": "examples/ex-098-03-bytes-slice.html"
+      }
+    },
+    {
+      "title": "Creating a download",
+      "explanation": "Build a Blob, point a link at it with an object URL, and set the download name.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "weather-report.csv text/csv 38 bytes",
+        "true",
+        "Lisbon,19"
+      ],
+      "mistakes": [
+        "Never revoking object URLs, which keeps the data in memory."
+      ],
+      "challenge": "Add a JSON download as well.",
+      "concepts": [
+        "Blob",
+        "createObjectURL",
+        "download attribute"
+      ],
+      "difficulty": "intermediate",
+      "feature": "files",
+      "appType": "report export",
+      "env": "dom",
+      "browserApi": "Blob",
+      "id": "ex-098-04",
+      "files": {
+        "js": "examples/ex-098-04-download.js",
+        "html": "examples/ex-098-04-download.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-098-a",
+    "exercise-098-b",
+    "exercise-098-c"
+  ]
+}

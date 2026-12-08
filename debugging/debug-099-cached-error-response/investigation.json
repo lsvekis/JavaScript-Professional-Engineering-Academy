@@ -1,0 +1,29 @@
+{
+  "id": "debug-099",
+  "slug": "cached-error-response",
+  "lesson": "lesson-099",
+  "level": 4,
+  "category": "Offline",
+  "title": "The product stays \"not found\" forever",
+  "env": "dom",
+  "html": "<p>Status: <strong id=\"status\">online</strong></p>\n<ul id=\"log\"></ul>\n",
+  "problem": "A product page briefly returned an error. Later the server works again, but the page keeps showing the error, because the error was cached.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Check which responses were stored in the cache.",
+    "Look at when cache.put is called."
+  ],
+  "expected": "first: error 404\nsecond: Notebook",
+  "actual": "first: error 404\nsecond: error 404",
+  "hints": [
+    "Which responses should be cached?",
+    "Only successful ones; an error is cached here too.",
+    "Add res.ok to the condition before cache.put."
+  ],
+  "rootCause": "The cache-first function stored every response, including the 404, so later requests were answered from the cached error.",
+  "prevention": [
+    "Only cache responses with res.ok.",
+    "Version and expire cached data.",
+    "Test the strategy with an error followed by a success."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "debug-077",
+  "slug": "wrong-timer-cleared",
+  "lesson": "lesson-077",
+  "level": 4,
+  "category": "Timers",
+  "title": "The toast message never disappears",
+  "env": "worker",
+  "problem": "Each notification should disappear after 40 ms, and a newer notification should replace the old one. The second hide timer never seems to run its cleanup correctly and both messages stay visible.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log the timer ids.",
+    "Check which id clearTimeout receives."
+  ],
+  "expected": "showing: Saved\nshowing: Sent\nvisible: none",
+  "actual": "showing: Saved\nshowing: Sent\nvisible: Sent",
+  "hints": [
+    "What value does hideTimer hold?",
+    "The id returned by setTimeout is never stored, so clearTimeout(undefined) cancels nothing.",
+    "Store the id: hideTimer = setTimeout(...). Then check visibility after the hide delay."
+  ],
+  "rootCause": "The hide timer's id was never stored, so clearTimeout had nothing to cancel and the status check ran before any hide delay had passed.",
+  "prevention": [
+    "Always keep the id when a timer may need cancelling.",
+    "Log ids when cancelling seems not to work.",
+    "Check state after the delay you are reasoning about."
+  ]
+}

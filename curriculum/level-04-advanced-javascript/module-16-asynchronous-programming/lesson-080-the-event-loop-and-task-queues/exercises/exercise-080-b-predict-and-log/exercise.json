@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Make the order match",
+  "objective": "Use tasks and microtasks deliberately.",
+  "instructions": [
+    "Rewrite the three logs so `third` comes from a `setTimeout` and `second` from a `.then`, while the output order is first, second, third.",
+    "Do not change the order of the three lines in your code: the timer line stays at the top.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "None",
+  "expectedOutput": "first\nsecond\nthird",
+  "hints": [
+    "setTimeout(() => console.log(\"third\"), 0);",
+    "Promise.resolve().then(() => console.log(\"second\"));",
+    "console.log(\"first\") stays synchronous."
+  ],
+  "id": "exercise-080-b",
+  "dir": "exercises/exercise-080-b-predict-and-log"
+}

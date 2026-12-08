@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-083",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Loads the plan",
+      "kind": "output",
+      "expect": [
+        "Plan: Pro"
+      ]
+    }
+  ]
+}

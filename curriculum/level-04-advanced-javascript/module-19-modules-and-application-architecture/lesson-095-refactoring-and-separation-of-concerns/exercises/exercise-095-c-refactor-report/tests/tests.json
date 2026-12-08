@@ -1,0 +1,29 @@
+{
+  "exercise": "exercise-095-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Output unchanged",
+      "kind": "output",
+      "expect": [
+        "1. Ada: $1500 (bonus)",
+        "2. Cy: $1500 (bonus)",
+        "3. Ben: $1000 (bonus)"
+      ]
+    },
+    {
+      "name": "totalsByRep is pure",
+      "kind": "value",
+      "expr": "totalsByRep([{ rep: \"X\", amount: 5 }, { rep: \"X\", amount: 7 }])",
+      "expect": {
+        "X": 12
+      }
+    },
+    {
+      "name": "formatRank without bonus",
+      "kind": "value",
+      "expr": "formatRank(3, \"Dee\", 999)",
+      "expect": "4. Dee: $999"
+    }
+  ]
+}

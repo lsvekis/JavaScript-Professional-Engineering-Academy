@@ -1,0 +1,20 @@
+{
+  "exercise": "exercise-078-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints fast, then the timeout",
+      "kind": "output",
+      "expect": [
+        "fast",
+        "Timed out after 30 ms"
+      ]
+    },
+    {
+      "name": "wait returns a promise",
+      "kind": "value",
+      "expr": "wait(1) instanceof Promise",
+      "expect": true
+    }
+  ]
+}

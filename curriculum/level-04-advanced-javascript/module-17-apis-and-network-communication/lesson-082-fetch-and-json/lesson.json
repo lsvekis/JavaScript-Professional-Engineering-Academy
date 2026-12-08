@@ -1,0 +1,339 @@
+{
+  "number": 82,
+  "openingQuestion": "fetch gave you a Response. How do you get usable data out of it, and what if the server sends an error or broken JSON?",
+  "objective": "Use fetch to load JSON, read response bodies with json() and text(), check res.ok, and write a reusable getJSON helper with clear errors.",
+  "prerequisites": [
+    "lesson-081"
+  ],
+  "estimatedMinutes": 45,
+  "skills": [
+    "http",
+    "fetch"
+  ],
+  "starter": {
+    "code": "const res = await fetch(\"https://api.example.com/products?category=home\");\nconst products = await res.json();\nfor (const p of products) console.log(p.name + \" - $\" + p.price);\n",
+    "note": "Requests to https://api.example.com are answered by the academy's practice API with fictional data, so they work offline and never reach a real server."
+  },
+  "beginner": [
+    "`fetch(url)` returns a promise for a **Response**. `await` it to get the response object.",
+    "The body is read separately: `await res.json()` parses JSON into objects and arrays; `await res.text()` gives the raw text.",
+    "fetch does **not** reject for 404 or 500. Check `res.ok` (or `res.status`) yourself before using the data.",
+    "fetch **does** reject (throws with await) when the request cannot be made at all, for example when the network is down."
+  ],
+  "professional": [
+    "Wrap the pattern once: `getJSON(url)` fetches, checks `res.ok`, reads the body, and throws an `Error` with the status and the server's message. Everything else stays short.",
+    "A body can only be read once. If you may need it twice (for logging and parsing), call `res.clone()` or read `text()` and parse it yourself with `JSON.parse` in a try/catch.",
+    "`res.json()` rejects with a `SyntaxError` when the server sends invalid JSON, which happens with error pages or proxies. Report that differently from HTTP errors.",
+    "Check the shape of the data you received (arrays, required fields) before rendering it: APIs change and fields can be missing."
+  ],
+  "definitions": [
+    {
+      "term": "fetch",
+      "definition": "The browser function that sends an HTTP request and returns a promise for the Response."
+    },
+    {
+      "term": "Response.json()",
+      "definition": "Reads the body and parses it as JSON, returning a promise."
+    },
+    {
+      "term": "Response.text()",
+      "definition": "Reads the body as a string, returning a promise."
+    },
+    {
+      "term": "res.ok",
+      "definition": "True when the status is between 200 and 299."
+    },
+    {
+      "term": "Body consumed",
+      "definition": "A response body can be read only once; a second read throws."
+    }
+  ],
+  "visual": {
+    "object": "object-064",
+    "title": "Fetch request inspector",
+    "caption": "Build a fetch call, send it to the practice API, and see the request and the parsed response side by side."
+  },
+  "prediction": {
+    "code": "const res = await fetch(\"https://api.example.com/text\");\nconst first = await res.text();\nconsole.log(first);\nconsole.log(res.bodyUsed);\n",
+    "question": "What is printed?",
+    "options": [
+      "Hello from the practice API, then false",
+      "Hello from the practice API, then true",
+      "[object Promise], then true",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "text() reads the body, after which bodyUsed is true and the body cannot be read again."
+  },
+  "debugging": "debug-082",
+  "scenario": {
+    "title": "A weather widget that fails gracefully",
+    "text": "A travel site shows the weather for each destination. When the weather service returns 404 for an unknown city or sends broken JSON, the widget shows \"Weather unavailable\" instead of crashing the whole page.",
+    "code": "const res = await fetch(\"https://api.example.com/weather?city=Oslo\");\nconst w = res.ok ? await res.json() : null;\nconsole.log(w ? w.city + \": \" + w.temp + \"°C\" : \"Weather unavailable\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-082-1",
+      "typeLabel": "Concept",
+      "question": "What does fetch resolve with?",
+      "options": [
+        "The JSON data",
+        "A Response object",
+        "A string",
+        "The status code"
+      ],
+      "answer": 1,
+      "explanations": [
+        "You must read the body.",
+        "Correct.",
+        "Use text().",
+        "That is a property."
+      ]
+    },
+    {
+      "id": "q-082-2",
+      "typeLabel": "Concept",
+      "question": "When does fetch reject?",
+      "options": [
+        "On any 4xx or 5xx status",
+        "When the request cannot be made at all, such as a network failure",
+        "Never",
+        "When the JSON is invalid"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Those resolve.",
+        "Correct.",
+        "It can.",
+        "That is res.json()."
+      ]
+    },
+    {
+      "id": "q-082-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is data a Promise?",
+      "options": [
+        "fetch failed",
+        "res.json() was not awaited",
+        "The URL is wrong",
+        "JSON is invalid"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It worked.",
+        "Correct.",
+        "Not the issue.",
+        "Not the issue."
+      ],
+      "code": "const data = res.json();"
+    },
+    {
+      "id": "q-082-4",
+      "typeLabel": "Predict the output",
+      "question": "What happens on the second read?",
+      "options": [
+        "Same text again",
+        "It rejects because the body was already used",
+        "Empty string",
+        "null"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Bodies are read once.",
+        "Correct.",
+        "No.",
+        "No."
+      ],
+      "code": "await res.text();\nawait res.text();"
+    },
+    {
+      "id": "q-082-5",
+      "typeLabel": "Concept",
+      "question": "What does res.json() do with invalid JSON?",
+      "options": [
+        "Returns null",
+        "Rejects with a SyntaxError",
+        "Returns the text",
+        "Fixes it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-082-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Ten functions call the same API. Which is better?",
+      "options": [
+        "Repeat fetch, status check and parsing in each",
+        "One getJSON helper that checks ok and throws clear errors",
+        "Skip the status check",
+        "Use XMLHttpRequest everywhere"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Duplicated logic drifts.",
+        "Correct.",
+        "Hides errors.",
+        "Older API, same problem."
+      ]
+    }
+  ],
+  "summary": [
+    "fetch resolves with a Response; read the body with json() or text().",
+    "fetch does not reject for error statuses, so check res.ok.",
+    "Invalid JSON makes res.json() reject with a SyntaxError.",
+    "A getJSON helper keeps fetch code short and errors clear."
+  ],
+  "relatedProject": "project-31",
+  "next": "lesson-083",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "fetch and JSON",
+      "prompt": "Context: I am learning fetch and JSON in JavaScript.\nTask: Explain fetch, Response objects and res.json() with a parcel delivery analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "fetch and JSON drill",
+      "prompt": "Context: I have practised fetch and JSON.\nTask: Give me five fetch snippets and ask what each prints, including error statuses.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "fetch and JSON bug",
+      "prompt": "Context: My page shows undefined when the API returns an error.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "fetch and JSON practice",
+      "prompt": "Context: I finished the fetch and JSON exercises.\nTask: Create three exercises on loading JSON and handling error responses.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "fetch and JSON review",
+      "prompt": "Context: Here is my code that uses fetch and JSON.\nTask: Review my fetch code for missing ok checks, double body reads and unclear error messages.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-082",
+  "title": "Fetch and JSON",
+  "slug": "lesson-082-fetch-and-json",
+  "module": "M17",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Loading a JSON list",
+      "explanation": "await the response, then await its JSON.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "true 3",
+        "Ada Park <ada@example.com> (admin)",
+        "Ben Ito <ben@example.com> (editor)",
+        "Cy Moreau <cy@example.com> (viewer)"
+      ],
+      "mistakes": [
+        "Forgetting the second await on res.json()."
+      ],
+      "challenge": "Print only the editors.",
+      "concepts": [
+        "fetch",
+        "json()"
+      ],
+      "difficulty": "beginner",
+      "feature": "fetch",
+      "appType": "team directory",
+      "id": "ex-082-01",
+      "files": {
+        "js": "examples/ex-082-01-json.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Errors are responses too",
+      "explanation": "A 404 resolves normally; check ok and read the error message from the body.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "rejected? false | ok: false | status: 404",
+        "server says: Product 42 not found"
+      ],
+      "mistakes": [
+        "Assuming fetch throws for 404 and only using try/catch."
+      ],
+      "challenge": "Show a friendly message when the status is 404.",
+      "concepts": [
+        "res.ok",
+        "error bodies"
+      ],
+      "difficulty": "beginner",
+      "feature": "fetch",
+      "appType": "product page",
+      "id": "ex-082-02",
+      "files": {
+        "js": "examples/ex-082-02-not-ok.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A reusable getJSON helper",
+      "explanation": "One helper turns every non-ok response into an Error with a useful message.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Lisbon 19°C Sunny",
+        "Error: 404 Not Found: No weather for Atlantis",
+        "Error: 400 Bad Request: The city parameter is required."
+      ],
+      "mistakes": [
+        "Copying the same fetch-check-parse code into every function."
+      ],
+      "challenge": "Add a units parameter to getJSON's callers.",
+      "concepts": [
+        "helpers",
+        "error messages"
+      ],
+      "difficulty": "intermediate",
+      "feature": "fetch",
+      "appType": "weather widget",
+      "id": "ex-082-03",
+      "files": {
+        "js": "examples/ex-082-03-get-json.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "When the body is not JSON",
+      "explanation": "res.json() rejects with a SyntaxError; reading text first lets you report it clearly.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{ok: true, data: {id: 4, name: \"Gel pens\", price: 3.25, category: \"office\", stock: 25}}",
+        "{ok: false, problem: \"SyntaxError in response from /broken-json\", preview: \"{\\\"name\\\": \\\"Lamp\\\", p\"}",
+        "SyntaxError in response from /text"
+      ],
+      "mistakes": [
+        "Assuming every 200 response contains valid JSON."
+      ],
+      "challenge": "Return the HTTP status along with the problem.",
+      "concepts": [
+        "JSON.parse",
+        "text()",
+        "SyntaxError"
+      ],
+      "difficulty": "advanced",
+      "feature": "fetch",
+      "appType": "API client",
+      "id": "ex-082-04",
+      "files": {
+        "js": "examples/ex-082-04-bad-json.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-082-a",
+    "exercise-082-b",
+    "exercise-082-c"
+  ]
+}

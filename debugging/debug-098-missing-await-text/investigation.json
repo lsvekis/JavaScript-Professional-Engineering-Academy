@@ -1,0 +1,29 @@
+{
+  "id": "debug-098",
+  "slug": "missing-await-text",
+  "lesson": "lesson-098",
+  "level": 4,
+  "category": "File API",
+  "title": "The importer finds no rows",
+  "env": "dom",
+  "html": "<label>Choose a file <input type=\"file\" id=\"file\" accept=\".csv,text/csv\"></label>\n<p id=\"out\"></p>\n",
+  "problem": "A CSV importer should count 2 rows in the chosen file, but it reports 0 and a strange value.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Log typeof text.",
+    "Check how the file is read."
+  ],
+  "expected": "rows: 2",
+  "actual": "rows: 0 ([object Promise])",
+  "hints": [
+    "What does file.text() return?",
+    "A promise for the text, not the text.",
+    "Make countRows async and await file.text()."
+  ],
+  "rootCause": "file.text() returns a promise. Without await, the code split the string \"[object Promise]\", which has no rows.",
+  "prevention": [
+    "Await text() and arrayBuffer().",
+    "Make file-reading functions async.",
+    "Log typeof when a value looks strange."
+  ]
+}

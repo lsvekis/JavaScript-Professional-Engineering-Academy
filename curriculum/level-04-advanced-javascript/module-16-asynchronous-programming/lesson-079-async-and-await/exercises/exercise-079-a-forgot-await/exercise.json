@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The price is [object Promise]",
+  "objective": "Await the value an async function returns.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Price: $24.99",
+      "Price: $[object Promise]",
+      "Price: $undefined",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "getPrice is async, so calling it gives a Promise; string concatenation turns it into [object Promise]."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix main so it prints `Price: $24.99`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "product 1",
+  "expectedOutput": "Price: $24.99",
+  "hints": [
+    "What does an async function return?",
+    "main is async, so it can await.",
+    "const price = await getPrice(1);"
+  ],
+  "id": "exercise-079-a",
+  "dir": "exercises/exercise-079-a-forgot-await"
+}

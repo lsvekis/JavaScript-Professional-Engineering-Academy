@@ -1,0 +1,339 @@
+{
+  "number": 84,
+  "openingQuestion": "Reading data is half the story. How does a form send a new order, a correction or a deletion to a server?",
+  "objective": "Send data with POST, PATCH and DELETE: serialise JSON bodies, set Content-Type, read 201 responses and Location headers, and show validation errors from 422 responses.",
+  "prerequisites": [
+    "lesson-083",
+    "lesson-061"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "http",
+    "post-requests"
+  ],
+  "starter": {
+    "code": "const res = await fetch(\"https://api.example.com/orders\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ items: [{ id: 2, qty: 3 }, { id: 4, qty: 1 }] })\n});\nconsole.log(res.status, res.headers.get(\"Location\"));\nconsole.log(await res.json());\n",
+    "note": "Requests to https://api.example.com are answered by the academy's practice API with fictional data, so they work offline and never reach a real server."
+  },
+  "beginner": [
+    "To send data, give fetch a second argument: `{ method: \"POST\", headers, body }`.",
+    "For JSON, the body must be a **string**: `JSON.stringify(data)`, plus the header `Content-Type: application/json` so the server knows how to read it.",
+    "A successful create usually returns **201 Created**, the new item in the body and its address in the **Location** header.",
+    "If the data is wrong, many APIs answer **400** or **422** with details about each field. Show those messages next to the form fields."
+  ],
+  "professional": [
+    "PATCH sends only the fields that change; PUT replaces the whole resource. DELETE usually returns 204 No Content, which has no body to parse.",
+    "Forms can be sent as `application/x-www-form-urlencoded` with `new URLSearchParams(new FormData(form))`, or converted to an object for JSON. Pick what the API documents.",
+    "Disable the submit button while a request is in flight and re-enable it in `finally`; double submissions create duplicate orders because POST is not idempotent.",
+    "Validate in the browser for quick feedback, but always handle server validation too: the server is the source of truth."
+  ],
+  "definitions": [
+    {
+      "term": "Request body",
+      "definition": "The data sent with a request, such as a JSON string."
+    },
+    {
+      "term": "JSON.stringify",
+      "definition": "Turns a JavaScript value into a JSON string for sending."
+    },
+    {
+      "term": "201 Created",
+      "definition": "The status for a successfully created resource, often with a Location header."
+    },
+    {
+      "term": "422 Unprocessable Content",
+      "definition": "The status for well-formed data that fails validation."
+    },
+    {
+      "term": "Idempotent",
+      "definition": "Safe to repeat: doing it twice has the same effect as once. POST is not idempotent."
+    }
+  ],
+  "visual": {
+    "object": "object-066",
+    "title": "JSON response validator",
+    "caption": "Send different request bodies and see which ones the server accepts, which fields fail validation and why."
+  },
+  "prediction": {
+    "code": "const body = JSON.stringify({ qty: 2, note: undefined });\nconsole.log(body);\n",
+    "question": "What is sent as the body?",
+    "options": [
+      "{\"qty\":2,\"note\":undefined}",
+      "{\"qty\":2}",
+      "{\"qty\":2,\"note\":null}",
+      "[object Object]"
+    ],
+    "answer": 1,
+    "explanation": "JSON has no undefined, so JSON.stringify leaves that property out."
+  },
+  "debugging": "debug-084",
+  "scenario": {
+    "title": "Preventing duplicate orders",
+    "text": "Customers on slow connections double-click Pay. The checkout disables the button while the POST is in flight, shows the server's validation messages on 422, and re-enables the button in finally, so a failed request can be retried without creating two orders.",
+    "code": "let sending = false;\nasync function pay() {\n  if (sending) return console.log(\"ignored double click\");\n  sending = true;\n  try { await new Promise((r) => setTimeout(r, 10)); console.log(\"paid once\"); } finally { sending = false; }\n}\npay(); pay();\n"
+  },
+  "quiz": [
+    {
+      "id": "q-084-1",
+      "typeLabel": "Concept",
+      "question": "What must a JSON request body be?",
+      "options": [
+        "An object",
+        "A string made with JSON.stringify",
+        "A Map",
+        "A FormData object"
+      ],
+      "answer": 1,
+      "explanations": [
+        "fetch would send [object Object].",
+        "Correct.",
+        "No.",
+        "That is form encoding."
+      ]
+    },
+    {
+      "id": "q-084-2",
+      "typeLabel": "Concept",
+      "question": "Which header tells the server the body is JSON?",
+      "options": [
+        "Accept: application/json",
+        "Content-Type: application/json",
+        "Authorization",
+        "Location"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That asks for JSON back.",
+        "Correct.",
+        "Credentials.",
+        "Response header."
+      ]
+    },
+    {
+      "id": "q-084-3",
+      "typeLabel": "Predict the output",
+      "question": "A DELETE returns 204. What does await res.text() give?",
+      "options": [
+        "\"\"",
+        "null",
+        "It throws",
+        "\"No Content\""
+      ],
+      "answer": 0,
+      "explanations": [
+        "Correct: an empty string.",
+        "text() gives a string.",
+        "Not for text().",
+        "That is statusText."
+      ]
+    },
+    {
+      "id": "q-084-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do two orders appear after a double-click?",
+      "options": [
+        "The server duplicates orders",
+        "The button stays enabled while the POST is in flight",
+        "JSON.stringify runs twice",
+        "201 is wrong"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It did what it was asked twice.",
+        "Correct.",
+        "Not the cause.",
+        "It is right."
+      ],
+      "code": "button.onclick = () => fetch(\"/orders\", { method: \"POST\", body });"
+    },
+    {
+      "id": "q-084-5",
+      "typeLabel": "Concept",
+      "question": "Which method changes some fields of an existing resource?",
+      "options": [
+        "GET",
+        "POST",
+        "PATCH",
+        "DELETE"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Reads.",
+        "Creates.",
+        "Correct.",
+        "Removes."
+      ]
+    },
+    {
+      "id": "q-084-6",
+      "typeLabel": "Compare two solutions",
+      "question": "The server answers 422 with per-field errors. What should the page do?",
+      "options": [
+        "Show \"Something went wrong\"",
+        "Show each message next to its field",
+        "Retry automatically",
+        "Ignore it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not helpful.",
+        "Correct.",
+        "It will fail again.",
+        "Data is lost."
+      ]
+    }
+  ],
+  "summary": [
+    "POST creates, PATCH changes, DELETE removes.",
+    "Send JSON as a string with Content-Type: application/json.",
+    "201 means created; read Location and the returned item.",
+    "Show 422 validation messages next to the fields."
+  ],
+  "relatedProject": "project-38",
+  "next": "lesson-085",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "POST requests",
+      "prompt": "Context: I am learning POST requests in JavaScript.\nTask: Explain POST, PATCH and DELETE with a library book request as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "POST requests drill",
+      "prompt": "Context: I have practised POST requests.\nTask: Give me five fetch calls that send data and ask which status each returns.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "POST requests bug",
+      "prompt": "Context: The API keeps saying my body is not JSON.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "POST requests practice",
+      "prompt": "Context: I finished the POST requests exercises.\nTask: Create three exercises on sending JSON, handling 422 and deleting.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "POST requests review",
+      "prompt": "Context: Here is my code that uses POST requests.\nTask: Review my form submission code for missing headers, double submits and hidden validation errors.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-084",
+  "title": "POST requests and data submission",
+  "slug": "lesson-084-post-requests-and-data-submission",
+  "module": "M17",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Creating an order",
+      "explanation": "Stringify the body, set the content type, and read the 201 response.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "{id: \"ord-1001\", total: 33.99, location: \"/orders/ord-1001\"}"
+      ],
+      "mistakes": [
+        "Sending the object itself as the body, which becomes \"[object Object]\"."
+      ],
+      "challenge": "Order product 3 twice and read the total.",
+      "concepts": [
+        "POST",
+        "JSON.stringify",
+        "201"
+      ],
+      "difficulty": "beginner",
+      "feature": "POST requests",
+      "appType": "checkout",
+      "id": "ex-084-01",
+      "files": {
+        "js": "examples/ex-084-01-post-json.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Showing validation errors",
+      "explanation": "A 422 response lists what is wrong with each field.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "  name: Name is required.",
+        "  message: Message must be at least 10 characters.",
+        "fix the form",
+        "thanks, Lin"
+      ],
+      "mistakes": [
+        "Showing a generic \"Something went wrong\" and hiding the field errors."
+      ],
+      "challenge": "Add the email field and send an invalid one.",
+      "concepts": [
+        "422",
+        "validation"
+      ],
+      "difficulty": "beginner",
+      "feature": "POST requests",
+      "appType": "feedback form",
+      "id": "ex-084-02",
+      "files": {
+        "js": "examples/ex-084-02-validation.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Updating and deleting",
+      "explanation": "PATCH sends changed fields; DELETE returns 204 with no body.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "200 Build the weather widget done: true",
+        "204 body: \"\"",
+        "after delete: 404"
+      ],
+      "mistakes": [
+        "Calling res.json() on a 204 response, which has no body."
+      ],
+      "challenge": "PATCH the title of todo 1.",
+      "concepts": [
+        "PATCH",
+        "DELETE",
+        "204"
+      ],
+      "difficulty": "intermediate",
+      "feature": "POST requests",
+      "appType": "task manager",
+      "id": "ex-084-03",
+      "files": {
+        "js": "examples/ex-084-03-patch-delete.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Sending a form",
+      "explanation": "URLSearchParams turns form fields into a urlencoded body; the content type is set for you.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "201 true",
+        "application/x-www-form-urlencoded;charset=UTF-8",
+        "name=Sam&message=Please+add+a+dark+mode+option."
+      ],
+      "mistakes": [
+        "Setting Content-Type to JSON while sending form-encoded data."
+      ],
+      "challenge": "Send the same data as JSON instead.",
+      "concepts": [
+        "URLSearchParams",
+        "form encoding"
+      ],
+      "difficulty": "advanced",
+      "feature": "POST requests",
+      "appType": "contact form",
+      "id": "ex-084-04",
+      "files": {
+        "js": "examples/ex-084-04-form-data.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-084-a",
+    "exercise-084-b",
+    "exercise-084-c"
+  ]
+}

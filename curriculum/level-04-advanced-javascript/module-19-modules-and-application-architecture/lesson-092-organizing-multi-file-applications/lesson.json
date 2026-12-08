@@ -1,0 +1,335 @@
+{
+  "number": 92,
+  "openingQuestion": "You have split your app into modules, but now there are thirty files. How do you decide what goes where, so that next month you can still find things?",
+  "objective": "Organize a multi-file application into layers (data, logic, state, UI, services), give each module one responsibility, and keep dependencies pointing one way.",
+  "prerequisites": [
+    "lesson-091",
+    "lesson-075"
+  ],
+  "estimatedMinutes": 50,
+  "skills": [
+    "architecture",
+    "modules"
+  ],
+  "starter": {
+    "code": "// A typical layout for a small app:\nconst layout = {\n  \"src/main.js\": \"starts the app, wires everything together\",\n  \"src/api/products.js\": \"talks to the server\",\n  \"src/logic/cart.js\": \"pure rules: totals, discounts\",\n  \"src/state/store.js\": \"holds and updates app state\",\n  \"src/ui/render-cart.js\": \"turns state into HTML\"\n};\nfor (const [file, job] of Object.entries(layout)) console.log(file.padEnd(22) + job);\n",
+    "note": "Each file has one job, described in a few words."
+  },
+  "beginner": [
+    "Group files by **responsibility**. Common layers are: **api/services** (talking to servers), **logic** (rules and calculations), **state** (the app's data), **ui** (DOM and rendering) and one **entry** file (`main.js`) that wires them together.",
+    "A module should have **one job** you can describe in a sentence. If the description needs \"and\" several times, split it.",
+    "Logic modules should not touch the DOM or the network. Pure functions are easy to test and reuse.",
+    "Name files after what they contain (`cart-totals.js`, `format-date.js`) rather than `utils.js` or `helpers2.js`."
+  ],
+  "professional": [
+    "Keep dependencies pointing **inward**: UI may import logic, logic never imports UI. Then logic can be tested without a browser and the UI can change freely.",
+    "**Circular imports** (a imports b, b imports a) are a design smell. They can give `undefined` or \"cannot access before initialization\" errors at startup; extract the shared part into a third module.",
+    "A feature folder (`features/cart/{api,logic,ui}.js`) scales better than one giant folder per layer once an app has many features.",
+    "An `index.js` that re-exports a folder's public pieces (a \"barrel\") gives a clean import path, but do not let it hide a tangle of dependencies."
+  ],
+  "definitions": [
+    {
+      "term": "Layer",
+      "definition": "A group of modules with the same kind of responsibility, such as UI or data access."
+    },
+    {
+      "term": "Single responsibility",
+      "definition": "The idea that a module should have one reason to change."
+    },
+    {
+      "term": "Entry point",
+      "definition": "The module that starts the application and connects the other parts."
+    },
+    {
+      "term": "Circular dependency",
+      "definition": "Two or more modules that import each other, directly or indirectly."
+    },
+    {
+      "term": "Barrel file",
+      "definition": "An index module that re-exports the public parts of a folder."
+    }
+  ],
+  "visual": {
+    "object": "object-075",
+    "title": "Module dependency graph",
+    "caption": "Draw the imports between modules and spot arrows that point the wrong way or form a cycle."
+  },
+  "prediction": {
+    "code": "// Which import breaks the layer rule \"logic never imports ui\"?\nconst imports = { \"ui/list.js\": [\"logic/sort.js\"], \"logic/sort.js\": [\"ui/icons.js\"] };\nconsole.log(Object.keys(imports)[1] + \" -> \" + imports[\"logic/sort.js\"][0]);\n",
+    "question": "Which dependency points the wrong way?",
+    "options": [
+      "ui/list.js -> logic/sort.js",
+      "logic/sort.js -> ui/icons.js",
+      "Both",
+      "Neither"
+    ],
+    "answer": 1,
+    "explanation": "UI may use logic, but logic importing UI ties the rules to the interface."
+  },
+  "debugging": "debug-092",
+  "scenario": {
+    "title": "Onboarding a new developer",
+    "text": "A new developer needs to change how discounts work. In a well-organized project they open logic/discounts.js, read three small pure functions and their tests, and make the change without touching rendering or network code. In the old single-file version, the same rule appeared in four places.",
+    "code": "// logic/discounts.js (exported from that module in a real project)\nconst applyDiscount = (total, pct) => Math.round(total * (100 - pct)) / 100;\nconsole.log(applyDiscount(80, 25));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-092-1",
+      "typeLabel": "Concept",
+      "question": "Which layer should contain tax calculations?",
+      "options": [
+        "ui",
+        "api",
+        "logic",
+        "main"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Rendering only.",
+        "Server calls only.",
+        "Correct.",
+        "Wiring only."
+      ]
+    },
+    {
+      "id": "q-092-2",
+      "typeLabel": "Concept",
+      "question": "Which direction should dependencies point?",
+      "options": [
+        "Logic imports UI",
+        "UI imports logic",
+        "Everything imports everything",
+        "No imports"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Backwards.",
+        "Correct.",
+        "Tangled.",
+        "Unrealistic."
+      ]
+    },
+    {
+      "id": "q-092-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why is a value undefined at startup?",
+      "options": [
+        "Missing semicolon",
+        "Two modules import each other in a cycle",
+        "Wrong file name",
+        "Strict mode"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: break the cycle with a third module.",
+        "That would fail to load.",
+        "Unrelated."
+      ],
+      "code": "// a.js\nimport { b } from \"./b.js\"; export const a = b + 1;\n// b.js\nimport { a } from \"./a.js\"; export const b = a + 1;"
+    },
+    {
+      "id": "q-092-4",
+      "typeLabel": "Concept",
+      "question": "What does main.js usually do?",
+      "options": [
+        "All the logic",
+        "Starts the app and wires modules together",
+        "Only CSS",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It should stay small.",
+        "Correct.",
+        "No.",
+        "It is the entry point."
+      ]
+    },
+    {
+      "id": "q-092-5",
+      "typeLabel": "Concept",
+      "question": "A file named utils.js keeps growing. Better?",
+      "options": [
+        "Keep adding",
+        "Split it into files named after what they do",
+        "Rename it utils2.js",
+        "Delete it"
+      ],
+      "answer": 1,
+      "explanations": [
+        "It becomes a junk drawer.",
+        "Correct.",
+        "Same problem.",
+        "Code is needed."
+      ]
+    },
+    {
+      "id": "q-092-6",
+      "typeLabel": "Compare two solutions",
+      "question": "A large app with many features. Which structure keeps related code together?",
+      "options": [
+        "One folder per layer only",
+        "Feature folders with layers inside",
+        "Everything in src/",
+        "Random"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Spreads features out.",
+        "Correct.",
+        "Unorganized.",
+        "No."
+      ]
+    }
+  ],
+  "summary": [
+    "Give each module one responsibility.",
+    "Organize by layers or features with a small entry point.",
+    "Keep dependencies pointing from UI toward logic.",
+    "Avoid circular imports by extracting shared code."
+  ],
+  "relatedProject": "project-40",
+  "next": "lesson-093",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "organizing multi-file applications",
+      "prompt": "Context: I am learning organizing multi-file applications in JavaScript.\nTask: Explain app layers using a restaurant (waiters, kitchen, pantry) as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "organizing multi-file applications drill",
+      "prompt": "Context: I have practised organizing multi-file applications.\nTask: Give me five module descriptions and ask which layer each belongs to.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "organizing multi-file applications bug",
+      "prompt": "Context: My modules import each other and something is undefined at startup.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "organizing multi-file applications practice",
+      "prompt": "Context: I finished the organizing multi-file applications exercises.\nTask: Create three exercises on layering and dependency direction.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "organizing multi-file applications review",
+      "prompt": "Context: Here is my code that uses organizing multi-file applications.\nTask: Review my project's folder structure and imports.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-092",
+  "title": "Organizing multi-file applications",
+  "slug": "lesson-092-organizing-multi-file-applications",
+  "module": "M19",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "One feature in layers",
+      "explanation": "Each part does one job; main wires them together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "Items: 1 | Total: $24.99",
+        "Items: 2 | Total: $33.99",
+        "Items: 2 | Total: $30.59"
+      ],
+      "mistakes": [
+        "Putting discount rules inside the render function, where they cannot be tested on their own."
+      ],
+      "challenge": "Add a removeItem update.",
+      "concepts": [
+        "layers",
+        "separation of concerns"
+      ],
+      "difficulty": "beginner",
+      "feature": "architecture",
+      "appType": "shopping cart",
+      "id": "ex-092-01",
+      "files": {
+        "js": "examples/ex-092-01-layers.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Checking dependency direction",
+      "explanation": "A small script can enforce that inner layers never import outer ones.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "wrong direction: logic/cart.js -> ui/format.js",
+        "checked 4 files"
+      ],
+      "mistakes": [
+        "Letting logic import UI helpers for convenience."
+      ],
+      "challenge": "Add api/products.js importing ui/toast.js and check it.",
+      "concepts": [
+        "dependency rules",
+        "layers"
+      ],
+      "difficulty": "intermediate",
+      "feature": "architecture",
+      "appType": "code review tool",
+      "id": "ex-092-02",
+      "files": {
+        "js": "examples/ex-092-02-dependency-direction.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Finding a circular dependency",
+      "explanation": "A depth-first search over the import graph finds cycles.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "cart.js -> pricing.js -> user.js -> cart.js",
+        "null"
+      ],
+      "mistakes": [
+        "Ignoring cycles until a value is undefined at startup."
+      ],
+      "challenge": "Add a second cycle and see which one is found first.",
+      "concepts": [
+        "circular dependencies",
+        "graphs"
+      ],
+      "difficulty": "advanced",
+      "feature": "architecture",
+      "appType": "build tool",
+      "id": "ex-092-03",
+      "files": {
+        "js": "examples/ex-092-03-find-cycle.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Layers or feature folders",
+      "explanation": "The same files grouped two ways; feature folders keep related code together.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "cart: features/cart/api.js, features/cart/logic.js, features/cart/ui.js",
+        "user: features/user/api.js, features/user/logic.js, features/user/ui.js"
+      ],
+      "mistakes": [
+        "Spreading one feature across many distant folders in a large app."
+      ],
+      "challenge": "Add a shared/ folder for code used by both features.",
+      "concepts": [
+        "feature folders",
+        "project structure"
+      ],
+      "difficulty": "intermediate",
+      "feature": "architecture",
+      "appType": "project setup",
+      "id": "ex-092-04",
+      "files": {
+        "js": "examples/ex-092-04-feature-folders.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-092-a",
+    "exercise-092-b",
+    "exercise-092-c"
+  ]
+}

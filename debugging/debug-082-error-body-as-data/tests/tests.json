@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-082",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports the missing user",
+      "kind": "output",
+      "expect": [
+        "Could not load user 5 (404)"
+      ]
+    }
+  ]
+}

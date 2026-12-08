@@ -1,0 +1,28 @@
+{
+  "id": "debug-084",
+  "slug": "double-stringify",
+  "lesson": "lesson-084",
+  "level": 4,
+  "category": "Request bodies",
+  "title": "An order needs at least one item?",
+  "env": "worker",
+  "problem": "The checkout sends a cart with two items, but the API answers that the order has no items.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Send the same body to /echo and print what arrives.",
+    "Look at the quotes in the body."
+  ],
+  "expected": "201 ord-1001",
+  "actual": "422 An order needs at least one item.",
+  "hints": [
+    "What is JSON.stringify of a string?",
+    "The cart was stringified twice, so the server parses a string, not an object.",
+    "Stringify the object exactly once."
+  ],
+  "rootCause": "The body was stringified twice, so the server received a JSON string containing JSON instead of an object with items.",
+  "prevention": [
+    "Stringify once, right where the body is built.",
+    "Echo the request to see exactly what is sent.",
+    "Name variables by type: payloadJson versus payload."
+  ]
+}

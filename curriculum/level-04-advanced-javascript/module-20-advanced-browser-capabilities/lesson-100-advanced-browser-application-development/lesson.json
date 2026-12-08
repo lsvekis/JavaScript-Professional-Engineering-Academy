@@ -1,0 +1,348 @@
+{
+  "number": 100,
+  "openingQuestion": "You can now fetch data, draw, use workers, files and caches. How do professionals combine all of that into an app that stays fast, robust and usable on every device?",
+  "objective": "Combine browser capabilities into a robust app: feature detection and progressive enhancement, debounced and cancellable requests, performance measurement, global error handling and cleanup.",
+  "prerequisites": [
+    "lesson-085",
+    "lesson-096",
+    "lesson-097",
+    "lesson-099"
+  ],
+  "estimatedMinutes": 60,
+  "skills": [
+    "browser-apps",
+    "performance"
+  ],
+  "starter": {
+    "code": "const features = {\n  fetch: \"fetch\" in window,\n  workers: typeof Worker === \"function\",\n  canvas: !!document.createElement(\"canvas\").getContext,\n  serviceWorker: \"serviceWorker\" in navigator,\n  clipboard: !!(navigator.clipboard && navigator.clipboard.writeText)\n};\nfor (const [name, ok] of Object.entries(features)) console.log((ok ? \"yes \" : \"no  \") + name);\n",
+    "html": "<input id=\"q\" placeholder=\"Search products\" aria-label=\"Search products\">\n<p id=\"status\" role=\"status\"></p>\n<ul id=\"results\"></ul>\n",
+    "note": "Feature detection checks what this browser (here, the sandboxed preview) supports before using it.",
+    "env": "dom"
+  },
+  "beginner": [
+    "**Feature detection** checks whether the browser supports something before using it: `if (\"serviceWorker\" in navigator) ...`. Never guess from the browser's name.",
+    "**Progressive enhancement**: the core task works with basic features, and better features are added where available.",
+    "A search box should not send a request on every key press. **Debouncing** waits until typing pauses, and an **AbortController** cancels requests that are no longer needed.",
+    "Keep users informed: show loading, empty and error states in the page (and in an element with `role=\"status\"` for screen readers)."
+  ],
+  "professional": [
+    "Measure, do not guess: `performance.now()`, `performance.mark()` and `performance.measure()` time your own code; the browser's Performance panel shows long tasks that block input.",
+    "Handle the unexpected globally: `window.addEventListener(\"error\")` and `\"unhandledrejection\"` catch what local code missed, so you can log it and show a friendly message.",
+    "Every listener, timer, observer, worker and request you start should have a matching cleanup (`removeEventListener`, `clearTimeout`, `terminate`, `abort`). An `AbortSignal` passed to `addEventListener` removes many listeners at once.",
+    "Guard against race conditions: when responses can arrive out of order, cancel the old request or ignore stale results, so the screen always matches the latest input."
+  ],
+  "definitions": [
+    {
+      "term": "Feature detection",
+      "definition": "Checking whether a capability exists before using it."
+    },
+    {
+      "term": "Progressive enhancement",
+      "definition": "Building a working core experience first and adding richer features where supported."
+    },
+    {
+      "term": "Debounce",
+      "definition": "Delaying an action until input has paused for a set time."
+    },
+    {
+      "term": "Race condition",
+      "definition": "A bug where the result depends on the order in which asynchronous work finishes."
+    },
+    {
+      "term": "Cleanup",
+      "definition": "Releasing listeners, timers, workers and requests when they are no longer needed."
+    }
+  ],
+  "visual": {
+    "object": "object-077",
+    "title": "Animation frame visualizer",
+    "caption": "See frames, long tasks and idle time on a timeline, and how moving work off the main thread changes it."
+  },
+  "prediction": {
+    "code": "const c = new AbortController();\nbutton.addEventListener(\"click\", () => console.log(\"hi\"), { signal: c.signal });\nc.abort();\nbutton.click();\n",
+    "question": "What is printed?",
+    "options": [
+      "hi",
+      "Nothing",
+      "AbortError",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Aborting the signal removed the listener, so the click does nothing."
+  },
+  "debugging": "debug-100",
+  "scenario": {
+    "title": "Shipping a dashboard",
+    "text": "Before launching a dashboard that combines live data, a chart and offline support, the team checks feature support, debounces filters, cancels outdated requests, measures the slowest render, reports global errors, and cleans up when users switch views. The same checklist becomes the release review for every new feature.",
+    "code": "const checklist = [\"feature detection\", \"debounce\", \"abort\", \"measure\", \"errors\", \"cleanup\"];\nconsole.log(checklist.length + \" checks\");\n"
+  },
+  "quiz": [
+    {
+      "id": "q-100-1",
+      "typeLabel": "Concept",
+      "question": "How should you decide whether to use a browser feature?",
+      "options": [
+        "Check the browser name",
+        "Feature detection",
+        "Always use it",
+        "Never use new features"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Unreliable.",
+        "Correct.",
+        "It may not exist.",
+        "Too cautious."
+      ]
+    },
+    {
+      "id": "q-100-2",
+      "typeLabel": "Concept",
+      "question": "What does debouncing a search input do?",
+      "options": [
+        "Sends a request per key",
+        "Waits until typing pauses before searching",
+        "Caches results",
+        "Cancels all searches"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is the problem.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-100-3",
+      "typeLabel": "Identify the bug",
+      "question": "Why does the list sometimes show results for an older term?",
+      "options": [
+        "fetch is slow",
+        "Responses arrive out of order and nothing cancels or ignores stale ones",
+        "The API is wrong",
+        "innerHTML"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Speed varies.",
+        "Correct.",
+        "It answers correctly.",
+        "Unrelated."
+      ]
+    },
+    {
+      "id": "q-100-4",
+      "typeLabel": "Concept",
+      "question": "Which event catches promise rejections nobody handled?",
+      "options": [
+        "error",
+        "unhandledrejection",
+        "rejectionhandled",
+        "abort"
+      ],
+      "answer": 1,
+      "explanations": [
+        "That is for thrown errors.",
+        "Correct.",
+        "Fires when handled later.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-100-5",
+      "typeLabel": "Predict the output",
+      "question": "How many requests are sent?",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": 1,
+      "explanations": [
+        "They are debounced.",
+        "Correct.",
+        "One is sent.",
+        "No."
+      ],
+      "code": "for (const t of [\"l\", \"la\", \"lam\", \"lamp\"]) debouncedSearch(t); // all within 10 ms"
+    },
+    {
+      "id": "q-100-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Closing a view with three listeners and a request. Simplest cleanup?",
+      "options": [
+        "Remove each manually",
+        "One AbortController signal passed to all of them",
+        "Reload the page",
+        "Leave them"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Works but easy to forget one.",
+        "Correct.",
+        "Heavy-handed.",
+        "Leaks."
+      ]
+    }
+  ],
+  "summary": [
+    "Detect features and enhance progressively.",
+    "Debounce input and cancel outdated requests.",
+    "Measure performance and handle errors globally.",
+    "Clean up listeners, timers, workers and requests."
+  ],
+  "relatedProject": "project-40",
+  "next": "lesson-101",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "building robust browser applications",
+      "prompt": "Context: I am learning building robust browser applications in JavaScript.\nTask: Explain progressive enhancement, debouncing and cleanup using running a small shop as the analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "building robust browser applications drill",
+      "prompt": "Context: I have practised building robust browser applications.\nTask: Give me five app scenarios and ask which technique each needs.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "building robust browser applications bug",
+      "prompt": "Context: My search shows results for the wrong term sometimes.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "building robust browser applications practice",
+      "prompt": "Context: I finished the building robust browser applications exercises.\nTask: Create three exercises combining debouncing, cancellation and error handling.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "building robust browser applications review",
+      "prompt": "Context: Here is my code that uses building robust browser applications.\nTask: Review my app for race conditions, missing cleanup and missing error states.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-100",
+  "title": "Advanced browser application development",
+  "slug": "lesson-100-advanced-browser-application-development",
+  "module": "M20",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "A debounced, cancellable search",
+      "explanation": "Wait for typing to pause, cancel the previous request and render the latest results.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "requests sent: 1",
+        "1 results for lamp | Desk lamp"
+      ],
+      "mistakes": [
+        "Sending a request on every keystroke and rendering whichever response arrives last."
+      ],
+      "challenge": "Show 'Type at least 2 letters' for short terms.",
+      "concepts": [
+        "debounce",
+        "AbortController",
+        "status messages"
+      ],
+      "difficulty": "beginner",
+      "feature": "browser apps",
+      "appType": "real-time search",
+      "env": "dom",
+      "browserApi": "Fetch, AbortController",
+      "id": "ex-100-01",
+      "files": {
+        "js": "examples/ex-100-01-debounce-abort.js",
+        "html": "examples/ex-100-01-debounce-abort.html"
+      }
+    },
+    {
+      "title": "Measuring with the Performance API",
+      "explanation": "Mark and measure your own code to find what is slow.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "measures: slow, fast",
+        "fast is quicker: true",
+        "entries after clearing: 0"
+      ],
+      "mistakes": [
+        "Optimising code without measuring which part is slow."
+      ],
+      "challenge": "Measure a DOM update of 1,000 list items.",
+      "concepts": [
+        "performance.mark",
+        "performance.measure"
+      ],
+      "difficulty": "intermediate",
+      "feature": "browser apps",
+      "appType": "performance tuning",
+      "env": "dom",
+      "browserApi": "Performance",
+      "id": "ex-100-02",
+      "files": {
+        "js": "examples/ex-100-02-measure.js",
+        "html": "examples/ex-100-02-measure.html"
+      }
+    },
+    {
+      "title": "Global error handling",
+      "explanation": "A last line of defence that logs problems and tells the user.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "[\"error: Chart failed to draw\", \"promise: Sync server unavailable\"]",
+        "false"
+      ],
+      "mistakes": [
+        "Relying on global handlers instead of handling expected errors where they happen."
+      ],
+      "challenge": "Send the reports to the practice API's /echo endpoint.",
+      "concepts": [
+        "error event",
+        "unhandledrejection"
+      ],
+      "difficulty": "advanced",
+      "feature": "browser apps",
+      "appType": "monitoring",
+      "env": "dom",
+      "browserApi": "Window events",
+      "id": "ex-100-03",
+      "files": {
+        "js": "examples/ex-100-03-global-errors.js",
+        "html": "examples/ex-100-03-global-errors.html"
+      }
+    },
+    {
+      "title": "One signal to clean up everything",
+      "explanation": "An AbortController removes listeners and cancels requests when a view closes.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "clicks counted: 2",
+        "request: AbortError"
+      ],
+      "mistakes": [
+        "Closing a view but leaving its listeners and requests running."
+      ],
+      "challenge": "Add a setInterval that is also cleared on close.",
+      "concepts": [
+        "AbortSignal",
+        "cleanup"
+      ],
+      "difficulty": "advanced",
+      "feature": "browser apps",
+      "appType": "single-page app",
+      "env": "dom",
+      "browserApi": "AbortController",
+      "id": "ex-100-04",
+      "files": {
+        "js": "examples/ex-100-04-cleanup.js",
+        "html": "examples/ex-100-04-cleanup.html"
+      }
+    }
+  ],
+  "exercises": [
+    "exercise-100-a",
+    "exercise-100-b",
+    "exercise-100-c"
+  ]
+}

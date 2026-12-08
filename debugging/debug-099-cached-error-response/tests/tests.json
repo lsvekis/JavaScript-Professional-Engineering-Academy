@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-099",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Errors are not cached",
+      "kind": "output",
+      "expect": [
+        "first: error 404",
+        "second: Notebook"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-097",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Each answer matches its request",
+      "kind": "output",
+      "expect": [
+        "sum: 5050, double: 42"
+      ]
+    }
+  ]
+}

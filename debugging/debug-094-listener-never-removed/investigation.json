@@ -1,0 +1,28 @@
+{
+  "id": "debug-094",
+  "slug": "listener-never-removed",
+  "lesson": "lesson-094",
+  "level": 4,
+  "category": "Patterns",
+  "title": "Closed panels still update",
+  "env": "worker",
+  "problem": "A panel subscribes to store changes when it opens and should stop when it closes. After opening and closing it twice, each change is handled three times.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Count the update lines for the final change.",
+    "Check what close() does with the subscription."
+  ],
+  "expected": "panel updated: 3\nlisteners: 1",
+  "actual": "panel updated: 3 (three times)\nlisteners: 3",
+  "hints": [
+    "What does subscribe return?",
+    "An unsubscribe function, which close() never calls.",
+    "Keep the returned function and call it in close()."
+  ],
+  "rootCause": "The panel ignored the unsubscribe function returned by subscribe, so every closed panel kept its listener.",
+  "prevention": [
+    "Always keep and call the unsubscribe function.",
+    "Pair every subscribe with cleanup in close or destroy.",
+    "Count listeners in tests."
+  ]
+}

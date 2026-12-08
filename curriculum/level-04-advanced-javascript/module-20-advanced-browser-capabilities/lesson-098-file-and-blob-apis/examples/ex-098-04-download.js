@@ -1,0 +1,11 @@
+const rows = [["city", "temp"], ["Toronto", 4], ["Lisbon", 19], ["Oslo", -3]];
+const csv = rows.map((r) => r.join(",")).join("\n") + "\n";
+const blob = new Blob([csv], { type: "text/csv" });
+const url = URL.createObjectURL(blob);
+const link = document.querySelector("#save");
+link.href = url;
+link.download = "weather-report.csv";
+console.log(link.download, blob.type, blob.size + " bytes");
+console.log(url.startsWith("blob:"));
+console.log((await (await fetch(url)).text()).split("\n")[2]);
+URL.revokeObjectURL(url);

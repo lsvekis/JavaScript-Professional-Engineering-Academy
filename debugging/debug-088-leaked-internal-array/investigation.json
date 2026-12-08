@@ -1,0 +1,28 @@
+{
+  "id": "debug-088",
+  "slug": "leaked-internal-array",
+  "lesson": "lesson-088",
+  "level": 4,
+  "category": "Encapsulation",
+  "title": "The team grew past its limit",
+  "env": "worker",
+  "problem": "A team allows at most 3 members, but after one caller edits the members list the team has 5.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Find the line that changes the list from outside.",
+    "Check what the members getter returns."
+  ],
+  "expected": "3 members, add blocked: Team is full",
+  "actual": "5 members, add blocked: Team is full",
+  "hints": [
+    "The field is private, so how did it change?",
+    "The getter hands out the real array.",
+    "Return a copy: [...this.#members]."
+  ],
+  "rootCause": "The getter returned the private array by reference, so outside code could push into it and skip the join rule.",
+  "prevention": [
+    "Return copies or frozen arrays from getters.",
+    "Keep every change behind a method that enforces the rules.",
+    "Test that changing returned data does not change the object."
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "number": 85,
+  "openingQuestion": "Trains go through tunnels, servers restart and users type faster than responses arrive. How does an app stay correct when requests fail, hang or arrive out of order?",
+  "objective": "Handle network failures, cancel requests with AbortController, add timeouts, retry temporary failures with backoff, and ignore stale responses.",
+  "prerequisites": [
+    "lesson-084",
+    "lesson-080"
+  ],
+  "estimatedMinutes": 55,
+  "skills": [
+    "http",
+    "resilience"
+  ],
+  "starter": {
+    "code": "const controller = new AbortController();\nsetTimeout(() => controller.abort(), 50);\ntry {\n  await fetch(\"https://api.example.com/slow?ms=1000\", { signal: controller.signal });\n} catch (e) {\n  console.log(e.name + \": the request was cancelled\");\n}\n",
+    "note": "Requests to https://api.example.com are answered by the academy's practice API with fictional data, so they work offline and never reach a real server. /slow waits before answering, /flaky fails a few times first and /network-error always fails."
+  },
+  "beginner": [
+    "Requests can fail in different ways: the network is down (fetch **rejects** with a TypeError), the server answers with an error status (fetch **resolves**, `res.ok` is false), or the answer takes too long.",
+    "An **AbortController** cancels a request: pass `controller.signal` to fetch and call `controller.abort()`. The fetch then rejects with an `AbortError`.",
+    "A **timeout** is an abort after a delay: start a timer that calls `abort()`, and clear it when the response arrives.",
+    "Some failures are temporary (503 Service Unavailable, network blips). **Retrying** a few times, waiting a little longer each time, often succeeds."
+  ],
+  "professional": [
+    "Retry only what is safe and temporary: network errors, 408, 429 and 5xx, and only idempotent requests (GET, PUT, DELETE) unless the API supports idempotency keys for POST. Never retry 400, 401, 404 or 422.",
+    "Exponential backoff (100, 200, 400 ms...) with a little random jitter avoids hammering a struggling server; respect a Retry-After header when present.",
+    "Race conditions: when a user types quickly, an older search can answer after a newer one. Abort the previous request, or keep a request counter and ignore stale responses.",
+    "`AbortSignal.timeout(ms)` and `AbortSignal.any([...])` build timeout signals directly in modern browsers; the manual controller-plus-timer version shown here works everywhere."
+  ],
+  "definitions": [
+    {
+      "term": "AbortController",
+      "definition": "An object whose signal can cancel fetch requests and other async work."
+    },
+    {
+      "term": "AbortError",
+      "definition": "The error a cancelled fetch rejects with."
+    },
+    {
+      "term": "Timeout",
+      "definition": "Giving up on an operation after a set time."
+    },
+    {
+      "term": "Retry with backoff",
+      "definition": "Trying a failed operation again after increasing delays."
+    },
+    {
+      "term": "Race condition",
+      "definition": "A bug where the result depends on which of several async operations finishes first."
+    }
+  ],
+  "visual": {
+    "object": "object-069",
+    "title": "Retry and backoff explorer",
+    "caption": "Send a request to a flaky endpoint and watch each attempt, the waits between them and the final outcome."
+  },
+  "prediction": {
+    "code": "const c = new AbortController();\nc.abort();\ntry {\n  await fetch(\"https://api.example.com/users\", { signal: c.signal });\n  console.log(\"loaded\");\n} catch (e) {\n  console.log(e.name);\n}\n",
+    "question": "What is printed?",
+    "options": [
+      "loaded",
+      "AbortError",
+      "TypeError",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The signal is already aborted, so fetch rejects immediately with an AbortError."
+  },
+  "debugging": "debug-085",
+  "scenario": {
+    "title": "A delivery app on the move",
+    "text": "A courier app syncs deliveries while drivers pass through tunnels. GET requests time out after five seconds and retry with backoff, confirmations are sent with an idempotency key so a retried POST cannot record a delivery twice, and stale screens are refreshed only with the latest response.",
+    "code": "const delays = [1, 2, 3].map((n) => 100 * 2 ** (n - 1));\nconsole.log(\"backoff ms:\", delays.join(\", \"));\n"
+  },
+  "quiz": [
+    {
+      "id": "q-085-1",
+      "typeLabel": "Concept",
+      "question": "What happens to fetch when the network is unavailable?",
+      "options": [
+        "It resolves with status 0",
+        "It rejects with a TypeError",
+        "It retries forever",
+        "It returns null"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Not in fetch.",
+        "Correct.",
+        "No.",
+        "No."
+      ]
+    },
+    {
+      "id": "q-085-2",
+      "typeLabel": "Concept",
+      "question": "How do you cancel a fetch?",
+      "options": [
+        "fetch.cancel()",
+        "Pass an AbortController's signal and call abort()",
+        "Throw an error",
+        "Close the tab"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Does not exist.",
+        "Correct.",
+        "Does not stop the request.",
+        "Not a solution."
+      ]
+    },
+    {
+      "id": "q-085-3",
+      "typeLabel": "Concept",
+      "question": "Which response should be retried?",
+      "options": [
+        "404 Not Found",
+        "422 Unprocessable Content",
+        "503 Service Unavailable",
+        "401 Unauthorized"
+      ],
+      "answer": 2,
+      "explanations": [
+        "Will not change.",
+        "The data is wrong.",
+        "Correct: temporary.",
+        "Needs new credentials."
+      ]
+    },
+    {
+      "id": "q-085-4",
+      "typeLabel": "Identify the bug",
+      "question": "Why do all requests after the first fail with AbortError?",
+      "options": [
+        "The server blocks them",
+        "One AbortController is reused after being aborted",
+        "fetch is slow",
+        "The signal is missing"
+      ],
+      "answer": 1,
+      "explanations": [
+        "No.",
+        "Correct: create one per request.",
+        "No.",
+        "It is there."
+      ],
+      "code": "const c = new AbortController();\nfunction load(u) { c.abort(); return fetch(u, { signal: c.signal }); }"
+    },
+    {
+      "id": "q-085-5",
+      "typeLabel": "Predict the output",
+      "question": "With base 100 ms and exponential backoff, what is the third wait?",
+      "options": [
+        "100",
+        "200",
+        "300",
+        "400"
+      ],
+      "answer": 3,
+      "explanations": [
+        "First.",
+        "Second.",
+        "That is linear.",
+        "Correct."
+      ]
+    },
+    {
+      "id": "q-085-6",
+      "typeLabel": "Compare two solutions",
+      "question": "Search results sometimes show an older term. Which fix is right?",
+      "options": [
+        "Make the server faster",
+        "Abort the previous request or ignore responses that are not the latest",
+        "Add a longer debounce only",
+        "Retry every search"
+      ],
+      "answer": 1,
+      "explanations": [
+        "Does not remove the race.",
+        "Correct.",
+        "Reduces it but does not remove it.",
+        "Makes it worse."
+      ]
+    }
+  ],
+  "summary": [
+    "Network errors reject; error statuses resolve with ok false.",
+    "AbortController cancels requests and builds timeouts.",
+    "Retry only temporary failures of idempotent requests, with backoff.",
+    "Abort or ignore stale responses to avoid race conditions."
+  ],
+  "relatedProject": "project-35",
+  "next": "lesson-086",
+  "prompts": [
+    {
+      "category": "Concept explanation",
+      "title": "network failures, cancellation and retries",
+      "prompt": "Context: I am learning network failures, cancellation and retries in JavaScript.\nTask: Explain timeouts, retries with backoff and AbortController with a phone call analogy.\nConstraints: Beginner-friendly language, short runnable examples, no libraries.\nExpected behaviour: I can explain the idea in my own words and predict small programs.\nTesting: Finish with three quick questions for me to answer."
+    },
+    {
+      "category": "Code prediction",
+      "title": "network failures, cancellation and retries drill",
+      "prompt": "Context: I have practised network failures, cancellation and retries.\nTask: Give me five failure scenarios and ask whether each should be retried.\nConstraints: Wait for my answer before revealing each result.\nExpected behaviour: Each question has exactly one correct output.\nTesting: Explain any I miss with a step-by-step trace."
+    },
+    {
+      "category": "Debugging",
+      "title": "network failures, cancellation and retries bug",
+      "prompt": "Context: My search sometimes shows results for an old search term.\nTask: Help me find the cause with questions instead of giving me the fix.\nConstraints: Do not rewrite my program.\nExpected behaviour: I locate and fix the bug myself.\nTesting: Suggest the console.log lines that would reveal the problem."
+    },
+    {
+      "category": "Exercise generation",
+      "title": "network failures, cancellation and retries practice",
+      "prompt": "Context: I finished the network failures, cancellation and retries exercises.\nTask: Create three exercises on AbortController, timeouts and retry logic.\nConstraints: Fictional data and exact expected output.\nExpected behaviour: Each exercise has tests I can run.\nTesting: Put the solutions in a separate hidden section."
+    },
+    {
+      "category": "Code review",
+      "title": "network failures, cancellation and retries review",
+      "prompt": "Context: Here is my code that uses network failures, cancellation and retries.\nTask: Review my network code for missing timeouts, unsafe retries and race conditions.\nConstraints: Explain each suggestion briefly and keep behaviour identical.\nExpected behaviour: The code is clearer and has no hidden mutation or edge-case bug.\nTesting: List the changes in order of importance."
+    }
+  ],
+  "id": "lesson-085",
+  "title": "Network failures, cancellation and retries",
+  "slug": "lesson-085-network-failures-cancellation-and-retries",
+  "module": "M17",
+  "level": 4,
+  "version": "1.0.0",
+  "examples": [
+    {
+      "title": "Three kinds of failure",
+      "explanation": "A network failure rejects; an error status resolves; each needs its own handling.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "ok 200",
+        "server answered 503",
+        "request failed: TypeError (Failed to fetch)"
+      ],
+      "mistakes": [
+        "Handling only one of the failure types."
+      ],
+      "challenge": "Add a 404 path and decide how the user should be told.",
+      "concepts": [
+        "network errors",
+        "status errors"
+      ],
+      "difficulty": "beginner",
+      "feature": "resilience",
+      "appType": "status page",
+      "id": "ex-085-01",
+      "files": {
+        "js": "examples/ex-085-01-kinds.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "A request with a timeout",
+      "explanation": "Abort after a limit, and clear the timer when the response arrives in time.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "fast: 200",
+        "slow: Timed out after 50 ms"
+      ],
+      "mistakes": [
+        "Forgetting to clear the timer, which aborts nothing but keeps a timer alive."
+      ],
+      "challenge": "Use 30 ms as the limit for the fast request.",
+      "concepts": [
+        "AbortController",
+        "timeouts"
+      ],
+      "difficulty": "intermediate",
+      "feature": "resilience",
+      "appType": "API client",
+      "id": "ex-085-02",
+      "files": {
+        "js": "examples/ex-085-02-timeout.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Retrying with backoff",
+      "explanation": "Retry temporary failures with growing waits; give up after a limit.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "attempt 1 got 503, waiting 10 ms",
+        "attempt 2 got 503, waiting 20 ms",
+        "{status: 200, attempts: 3}",
+        "{status: 404, attempts: 1}"
+      ],
+      "mistakes": [
+        "Retrying 404 or 422, which will never succeed."
+      ],
+      "challenge": "Set fails=5 and see the retry limit stop it.",
+      "concepts": [
+        "retries",
+        "exponential backoff"
+      ],
+      "difficulty": "intermediate",
+      "feature": "resilience",
+      "appType": "sync service",
+      "id": "ex-085-03",
+      "files": {
+        "js": "examples/ex-085-03-retry.js"
+      },
+      "env": "worker"
+    },
+    {
+      "title": "Ignoring stale search results",
+      "explanation": "Abort the previous search when a new one starts, so an old answer can never overwrite a newer one.",
+      "sampleInput": "None",
+      "expectedOutput": [
+        "p: cancelled | pe: cancelled | pen: Gel pens"
+      ],
+      "mistakes": [
+        "Letting every response update the page, so a slow old result replaces the newest one."
+      ],
+      "challenge": "Remove the abort and see which result is shown last.",
+      "concepts": [
+        "race conditions",
+        "AbortController"
+      ],
+      "difficulty": "advanced",
+      "feature": "resilience",
+      "appType": "live search",
+      "id": "ex-085-04",
+      "files": {
+        "js": "examples/ex-085-04-stale.js"
+      },
+      "env": "worker"
+    }
+  ],
+  "exercises": [
+    "exercise-085-a",
+    "exercise-085-b",
+    "exercise-085-c"
+  ]
+}

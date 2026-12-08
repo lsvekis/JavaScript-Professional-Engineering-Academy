@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A resilient getJSON",
+  "objective": "Combine timeouts, retries and error reporting.",
+  "instructions": [
+    "Write `resilientGet(path, { retries, timeout })` as described.",
+    "Print the attempt number from the first call's JSON, then the two error messages.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three paths",
+  "expectedOutput": "attempt 2\nGave up after 3 attempts\nHTTP 404",
+  "hints": [
+    "Loop for attempt = 1..retries + 1.",
+    "Inside: an AbortController, setTimeout(() => c.abort(), timeout), and clearTimeout in finally.",
+    "if (res.status === 503 || network error) continue after waiting; else if (!res.ok) throw new Error(\"HTTP \" + res.status);"
+  ],
+  "id": "exercise-085-c",
+  "dir": "exercises/exercise-085-c-resilient-get"
+}

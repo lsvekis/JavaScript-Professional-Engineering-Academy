@@ -1,0 +1,1372 @@
+{
+ "when": "2026-12-07T19:19:46.025Z",
+ "pages": 273,
+ "failed": 0,
+ "results": [
+  {
+   "page": "assessments/diagnostic/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-01-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-02-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-03-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-04-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-05-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-06-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-07-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-08-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-09-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-10-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-11-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-12-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-13-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-14-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-15-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-16-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-17-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-18-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-19-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "assessments/module-20-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "coverage/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "debugging/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "examples/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "exercises/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "glossary/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "help/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "learn/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-001-what-is-javascript/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-002-first-javascript-program/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-003-statements-expressions-and-comments/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-004-using-the-console-and-understanding-output/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-005-reading-errors-and-developing-a-programming-mindset/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-006-variables-with-let-and-const/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-007-strings-and-template-literals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-008-numbers-and-mathematical-operations/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-009-booleans-null-and-undefined/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-010-type-conversion-and-type-checking/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-011-comparison-operators/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-012-logical-operators/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-013-if-else-if-and-else/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-014-switch-statements-and-conditional-expressions/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-015-building-decision-making-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-016-for-loops/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-017-while-and-do-while-loops/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-018-break-and-continue/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-019-nested-loops-and-patterns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-020-solving-problems-with-iteration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-021-function-declarations-and-expressions/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-022-parameters-and-arguments/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-023-return-values/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-024-arrow-functions/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-025-combining-functions-into-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-026-creating-and-accessing-arrays/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-027-adding-and-removing-elements/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-028-searching-and-sorting-arrays/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-029-iterating-over-collections/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-030-building-collection-based-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-031-foreach-and-iteration/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-032-map-and-transformations/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-033-filter-and-selection/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-034-reduce-and-aggregation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-035-combining-array-methods-into-processing-pipelines/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-036-creating-javascript-objects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-037-properties-methods-and-dynamic-keys/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-038-nested-objects-and-arrays/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-039-object-copying-and-reference-behavior/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-040-modeling-real-world-information/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-041-destructuring/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-042-spread-and-rest-syntax/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-043-optional-chaining/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-044-nullish-coalescing-and-default-values/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-045-sets-maps-and-modern-collection-patterns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-046-global-function-and-block-scope/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-047-lexical-environments/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-048-closures/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-049-hoisting-and-the-temporal-dead-zone/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-050-understanding-execution-contexts/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-051-understanding-the-dom-tree/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-052-selecting-elements/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-053-reading-and-changing-content/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-054-creating-and-removing-elements/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-055-updating-styles-attributes-and-classes/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-056-event-listeners/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-057-event-objects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-058-event-bubbling-and-capturing/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-059-event-delegation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-060-building-interactive-components/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-061-reading-form-values/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-062-input-events-and-form-submission/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-063-native-browser-validation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-064-custom-validation-rules/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-065-accessible-form-feedback/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-066-understanding-application-state/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-067-rendering-interfaces-from-state/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-068-local-storage-and-session-storage/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-069-json-serialization/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-070-indexeddb-fundamentals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-071-separating-data-logic-and-presentation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-072-reusable-ui-components/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-073-state-driven-rendering/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-074-filtering-searching-and-pagination/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-075-building-maintainable-browser-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-076-synchronous-and-asynchronous-execution/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-077-callbacks-and-timers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-078-promises/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-079-async-and-await/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-080-the-event-loop-and-task-queues/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-081-http-fundamentals/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-082-fetch-and-json/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-083-query-parameters-and-request-headers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-084-post-requests-and-data-submission/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-085-network-failures-cancellation-and-retries/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-086-prototypes-and-inheritance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-087-classes-and-constructors/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-088-private-fields-and-encapsulation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-089-composition-versus-inheritance/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-090-iterators-generators-and-iterable-objects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-091-es-module-imports-and-exports/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-092-organizing-multi-file-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-093-dependency-management/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-094-design-patterns-and-reusable-services/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-095-refactoring-and-separation-of-concerns/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-096-canvas-and-graphical-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-097-web-workers/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-098-file-and-blob-apis/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-099-service-workers-and-offline-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "lessons/lesson-100-advanced-browser-application-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-01-foundations/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-02-core-development/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-03-interactive-web-applications/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-04-advanced-javascript/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-05-professional-engineering/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "levels/level-06-application-mastery/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-01-discovering-javascript/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-02-variables-values-and-types/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-03-decisions-and-logic/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-04-repetition-and-problem-solving/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-05-functions-and-reusable-logic/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-06-arrays-and-collections/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-07-functional-array-processing/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-08-objects-and-structured-data/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-09-modern-javascript-syntax/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-10-scope-and-javascript-behavior/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-11-the-document-object-model/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-12-events-and-interaction/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-13-forms-and-validation/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-14-state-and-persistence/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-15-interactive-application-architecture/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-16-asynchronous-programming/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-17-apis-and-network-communication/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-18-advanced-objects-and-language-features/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-19-modules-and-application-architecture/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "modules/module-20-advanced-browser-capabilities/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/001-variable-value-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/002-data-type-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/003-string-manipulation-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/004-template-literal-builder/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/005-mathematical-expression-evaluator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/006-type-conversion-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/007-equality-comparison-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/008-logical-operator-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/009-conditional-decision-tree/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/010-switch-statement-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/011-for-loop-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/012-while-loop-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/013-nested-loop-pattern-builder/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/014-function-argument-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/015-function-return-value-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/016-array-operation-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/017-array-indexing-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/018-array-sorting-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/019-array-search-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/020-map-transformation-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/021-filter-selection-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/022-reduce-accumulator-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/023-data-pipeline-builder/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/024-object-property-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/025-nested-object-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/026-reference-versus-value-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/027-shallow-versus-deep-copy-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/028-destructuring-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/029-spread-and-rest-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/030-optional-chaining-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/031-set-operations-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/032-map-collection-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/033-scope-chain-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/034-closure-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/035-hoisting-and-temporal-dead-zone-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/036-dom-tree-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/037-css-selector-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/038-element-creation-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/039-dom-update-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/040-event-listener-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/041-event-propagation-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/042-event-delegation-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/043-form-data-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/044-input-validation-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/045-application-state-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/046-state-to-interface-rendering-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/047-local-storage-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/048-json-serialization-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/049-indexeddb-data-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/050-dynamic-list-rendering-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/051-search-and-filter-interface/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/052-pagination-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/053-component-lifecycle-model/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/054-accessible-interaction-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/055-responsive-application-preview/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/056-call-stack-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/057-callback-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/058-promise-state-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/059-promise-chaining-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/060-async-await-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/061-event-loop-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/062-microtask-and-task-queue-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/063-promise-combinator-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/064-fetch-request-inspector/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/065-http-response-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/066-json-response-validator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/067-network-failure-simulator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/068-request-cancellation-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/069-retry-and-backoff-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/070-prototype-chain-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/071-class-instance-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/072-composition-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/073-iterator-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/074-generator-execution-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/075-module-dependency-graph/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/076-canvas-coordinate-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/077-animation-frame-visualizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/078-web-worker-communication-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/079-file-processing-laboratory/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/080-offline-cache-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "objects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "playground/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "portfolio/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "presenter/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-01-interactive-tip-calculator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-02-temperature-conversion-studio/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-03-personal-budget-calculator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-04-grade-and-assessment-calculator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-05-unit-conversion-toolkit/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-06-number-guessing-game/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-07-password-strength-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-08-interactive-quiz-game/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-09-shopping-cart-price-calculator/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-10-personal-finance-toolkit/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-11-contact-management-system/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-12-product-catalogue-explorer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-13-student-performance-analyzer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-14-expense-categorization-engine/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-15-inventory-management-system/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-16-recipe-and-ingredient-organizer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-17-subscription-cost-analyzer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-18-sales-data-processing-engine/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-19-survey-results-analyzer/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-20-business-data-analytics-toolkit/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-21-interactive-to-do-list/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-22-personal-notes-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-23-expense-tracking-dashboard/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-24-interactive-form-builder/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-25-kanban-task-board/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-26-flashcard-learning-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-27-habit-tracking-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-28-interactive-shopping-cart/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-29-personal-productivity-dashboard/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "projects/project-30-personal-workspace-application/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "prompts/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "reference/",
+   "ok": true,
+   "errs": []
+  },
+  {
+   "page": "visualizer/",
+   "ok": true,
+   "errs": []
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Own and inherited keys",
+  "objective": "Separate own properties from inherited ones.",
+  "instructions": [
+    "Complete `splitKeys(obj)`.",
+    "Loop with `for...in`; put keys that are own properties in `own`, the rest in `inherited`.",
+    "A key that is both own and on the prototype counts once, as own. Press **Run Tests**."
+  ],
+  "sampleInput": "shirt",
+  "expectedOutput": "{own: [\"size\", \"price\"], inherited: [\"color\"]}",
+  "hints": [
+    "for (const key in obj) visits own keys first, then inherited ones.",
+    "Shadowed keys appear only once.",
+    "Object.hasOwn(obj, key) ? own.push(key) : inherited.push(key)"
+  ],
+  "id": "exercise-086-b",
+  "dir": "exercises/exercise-086-b-own-keys"
+}

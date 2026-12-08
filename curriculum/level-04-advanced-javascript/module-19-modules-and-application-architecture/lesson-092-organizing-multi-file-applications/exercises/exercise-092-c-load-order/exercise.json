@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A module load order",
+  "objective": "Order modules so every dependency loads first.",
+  "instructions": [
+    "Write `loadOrder(graph)` with a depth-first search.",
+    "Add a file to the result after all its imports have been added.",
+    "Detect cycles with a set of files currently being visited. Press **Run Tests**."
+  ],
+  "sampleInput": "five modules",
+  "expectedOutput": "logic.js, format.js, ui.js, api.js, main.js",
+  "hints": [
+    "Keep done (Set) and visiting (Set) plus a result array.",
+    "visit(file, path): if visiting has file, throw with [...path, file].",
+    "After visiting all imports, push file and mark it done."
+  ],
+  "id": "exercise-092-c",
+  "dir": "exercises/exercise-092-c-load-order"
+}

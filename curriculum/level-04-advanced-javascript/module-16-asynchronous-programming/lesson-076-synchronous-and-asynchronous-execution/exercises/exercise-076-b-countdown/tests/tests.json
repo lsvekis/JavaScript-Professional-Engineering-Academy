@@ -1,0 +1,22 @@
+{
+  "exercise": "exercise-076-b",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the countdown in order",
+      "kind": "output",
+      "expect": [
+        "3",
+        "2",
+        "1",
+        "Lift off!"
+      ]
+    },
+    {
+      "name": "Uses setTimeout",
+      "kind": "check",
+      "code": "return /setTimeout/.test(__jspa.source)",
+      "expectText": "setTimeout is used"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-077-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports the payment error",
+      "kind": "output",
+      "expect": [
+        "Failed: Card limit is $30"
+      ]
+    },
+    {
+      "name": "checkout is a function",
+      "kind": "value",
+      "expr": "typeof checkout",
+      "expect": "function"
+    }
+  ]
+}

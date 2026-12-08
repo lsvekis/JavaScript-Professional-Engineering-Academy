@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-086",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Saves only the change",
+      "kind": "output",
+      "expect": [
+        "{fontSize: 18}"
+      ]
+    }
+  ]
+}

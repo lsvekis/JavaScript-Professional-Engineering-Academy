@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-080-c",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints the trace",
+      "kind": "output",
+      "expect": [
+        "sync, async start, micro, async end, task"
+      ]
+    },
+    {
+      "name": "trace holds five entries",
+      "kind": "value",
+      "expr": "trace.length",
+      "expect": 5
+    }
+  ]
+}

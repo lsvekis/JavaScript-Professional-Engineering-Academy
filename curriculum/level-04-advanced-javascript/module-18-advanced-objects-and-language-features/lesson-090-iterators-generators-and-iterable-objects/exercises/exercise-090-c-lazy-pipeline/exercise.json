@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A lazy data pipeline",
+  "objective": "Combine generator helpers into a pipeline.",
+  "instructions": [
+    "Write the four generators.",
+    "Build the pipeline `take(filter(map(naturals(), square), isEven), 4)`.",
+    "Count reads by incrementing a counter inside `naturals`. Print the array, then `read <n> numbers`. Press **Run Tests**."
+  ],
+  "sampleInput": "infinite naturals",
+  "expectedOutput": "[4, 16, 36, 64]\nread 8 numbers",
+  "hints": [
+    "function* map(it, fn) { for (const x of it) yield fn(x); }",
+    "take must stop BEFORE asking for one more value: return as soon as it has n items.",
+    "let reads = 0; function* naturals() { for (let n = 1; ; n++) { reads++; yield n; } }"
+  ],
+  "id": "exercise-090-c",
+  "dir": "exercises/exercise-090-c-lazy-pipeline"
+}

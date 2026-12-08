@@ -1,0 +1,13 @@
+{
+  "investigation": "debug-093",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Reports the missing package",
+      "kind": "output",
+      "expect": [
+        "missing in production: date-tools"
+      ]
+    }
+  ]
+}

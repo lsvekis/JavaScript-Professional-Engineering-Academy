@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-084-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 201 created",
+      "kind": "output",
+      "expect": [
+        "201 created"
+      ]
+    }
+  ]
+}

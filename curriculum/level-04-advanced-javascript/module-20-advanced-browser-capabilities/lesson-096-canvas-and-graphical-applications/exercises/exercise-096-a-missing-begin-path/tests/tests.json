@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-096-a",
+  "runtime": "dom",
+  "tests": [
+    {
+      "name": "Each dot keeps its colour",
+      "kind": "output",
+      "expect": [
+        "37,99,235 | 220,38,38"
+      ]
+    },
+    {
+      "name": "Green in the middle",
+      "kind": "value",
+      "expr": "colorAt(100)",
+      "expect": "22,163,74"
+    }
+  ]
+}

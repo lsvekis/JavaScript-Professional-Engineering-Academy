@@ -1,0 +1,28 @@
+{
+  "id": "debug-087",
+  "slug": "lost-this-callback",
+  "lesson": "lesson-087",
+  "level": 4,
+  "category": "Classes",
+  "title": "The timer never counts",
+  "env": "worker",
+  "problem": "A stopwatch class should count three ticks, but the count stays at 0 and an error appears.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Read the error message.",
+    "Look at how tick is passed to setTimeout."
+  ],
+  "expected": "ticks: 3",
+  "actual": "Uncaught TypeError … then ticks: 0",
+  "hints": [
+    "What is this when setTimeout calls tick?",
+    "The method was passed on its own, so it lost its instance.",
+    "Wrap it in an arrow function or use this.tick.bind(this)."
+  ],
+  "rootCause": "Passing this.tick as a callback detaches the method from its instance, so this is undefined when the timer calls it.",
+  "prevention": [
+    "Pass arrow functions that call the method.",
+    "Or bind methods in the constructor.",
+    "Watch for methods passed to timers and event listeners."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "B",
+  "title": "Describe a request",
+  "objective": "Read URL parts with the URL API.",
+  "instructions": [
+    "Complete `describeRequest(method, address)`.",
+    "Use `url.pathname`, `url.host` and the parameter names from `url.searchParams.keys()`.",
+    "With no parameters, print `(0 params)`. Press **Run Tests**."
+  ],
+  "sampleInput": "two addresses",
+  "expectedOutput": "GET /products (2 params: category, sort) on api.example.com\nDELETE /todos/3 (0 params) on api.example.com",
+  "hints": [
+    "const url = new URL(address);",
+    "const names = [...url.searchParams.keys()];",
+    "names.length ? \"(\" + names.length + \" params: \" + names.join(\", \") + \")\" : \"(0 params)\""
+  ],
+  "id": "exercise-081-b",
+  "dir": "exercises/exercise-081-b-describe-url"
+}

@@ -1,0 +1,21 @@
+{
+  "investigation": "debug-077",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Hidden after the delay",
+      "kind": "output",
+      "expect": [
+        "showing: Saved",
+        "showing: Sent",
+        "visible: none"
+      ]
+    },
+    {
+      "name": "Stores the timer id",
+      "kind": "check",
+      "code": "return /hideTimer\\s*=\\s*setTimeout/.test(__jspa.source)",
+      "expectText": "hideTimer = setTimeout(...)"
+    }
+  ]
+}

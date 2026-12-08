@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "A search client with pages",
+  "objective": "Combine parameters, headers and pagination.",
+  "instructions": [
+    "Write `search(term, page)` building the URL with searchParams (`q`, `limit=2`, `page`).",
+    "Return the product names, the page and the total number of pages from `X-Total-Count`.",
+    "Loop over all pages for the term `o`, print one line per page, and press **Run Tests**."
+  ],
+  "sampleInput": "term o",
+  "expectedOutput": "page 1/2: Notebook, Water bottle\npage 2/2: Plant pot",
+  "hints": [
+    "Which products contain o? Check the list in the practice API.",
+    "pages = Math.ceil(Number(res.headers.get(\"X-Total-Count\")) / 2)",
+    "Loop while page <= pages."
+  ],
+  "id": "exercise-083-c",
+  "dir": "exercises/exercise-083-c-search-client"
+}

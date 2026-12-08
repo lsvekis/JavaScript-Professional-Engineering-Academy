@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-095",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Original order kept",
+      "kind": "output",
+      "expect": [
+        "as entered: Pens, Lamp, Mug",
+        "by price: Pens, Mug, Lamp"
+      ]
+    }
+  ]
+}

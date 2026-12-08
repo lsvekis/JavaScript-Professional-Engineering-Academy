@@ -1,0 +1,14 @@
+{
+  "investigation": "debug-090",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Both reports have data",
+      "kind": "output",
+      "expect": [
+        "count: 3",
+        "total: 60"
+      ]
+    }
+  ]
+}

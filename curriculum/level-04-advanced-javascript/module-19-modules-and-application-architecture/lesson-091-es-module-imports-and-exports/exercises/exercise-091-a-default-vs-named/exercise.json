@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "The formatter is undefined",
+  "objective": "Match the import to the kind of export.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "2026-12-02 Wed",
+      "TypeError",
+      "undefined Wed",
+      "SyntaxError"
+    ],
+    "answer": 1,
+    "explanation": "formatDate is the default export, so the namespace has it under default, not formatDate. Calling undefined throws a TypeError."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Read the default export correctly (rename `default` to `formatDate` in the destructuring) so the output is `2026-12-02 Wed`.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "2 December 2026",
+  "expectedOutput": "2026-12-02 Wed",
+  "hints": [
+    "Log Object.keys(dates).",
+    "The default export is stored under the name default.",
+    "const { default: formatDate, WEEKDAYS } = dates;"
+  ],
+  "id": "exercise-091-a",
+  "dir": "exercises/exercise-091-a-default-vs-named"
+}

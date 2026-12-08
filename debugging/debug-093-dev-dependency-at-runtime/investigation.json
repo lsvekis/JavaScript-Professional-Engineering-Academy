@@ -1,0 +1,28 @@
+{
+  "id": "debug-093",
+  "slug": "dev-dependency-at-runtime",
+  "lesson": "lesson-093",
+  "level": 4,
+  "category": "Dependencies",
+  "title": "Production is missing a package",
+  "env": "worker",
+  "problem": "A deployment script installs only runtime dependencies. The checker should report which packages production will be missing, but it says everything is fine.",
+  "reproduce": [
+    "Press **Run Code**.",
+    "Compare the packages the app imports with the ones installed in production.",
+    "Check which lists the checker reads."
+  ],
+  "expected": "missing in production: date-tools",
+  "actual": "missing in production: none",
+  "hints": [
+    "Which packages does a production install include?",
+    "Only dependencies, not devDependencies.",
+    "Check against pkg.dependencies alone (and then move date-tools into dependencies)."
+  ],
+  "rootCause": "The checker merged devDependencies into the production list, hiding that the app imports date-tools at runtime while it is only a devDependency.",
+  "prevention": [
+    "Put every package the running app imports in dependencies.",
+    "Keep devDependencies for build and test tools.",
+    "Test a production install (npm ci --omit=dev) before deploying."
+  ]
+}

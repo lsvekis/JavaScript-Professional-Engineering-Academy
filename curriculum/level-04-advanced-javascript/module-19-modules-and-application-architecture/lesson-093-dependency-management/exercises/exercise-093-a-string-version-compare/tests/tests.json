@@ -1,0 +1,13 @@
+{
+  "exercise": "exercise-093-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Finds 1.10.0",
+      "kind": "output",
+      "expect": [
+        "newest: 1.10.0"
+      ]
+    }
+  ]
+}

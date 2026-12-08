@@ -1,0 +1,19 @@
+{
+  "exercise": "exercise-088-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Prints 5",
+      "kind": "output",
+      "expect": [
+        "5"
+      ]
+    },
+    {
+      "name": "Uses a private field",
+      "kind": "check",
+      "code": "return /#points/.test(__jspa.source)",
+      "expectText": "#points is used"
+    }
+  ]
+}

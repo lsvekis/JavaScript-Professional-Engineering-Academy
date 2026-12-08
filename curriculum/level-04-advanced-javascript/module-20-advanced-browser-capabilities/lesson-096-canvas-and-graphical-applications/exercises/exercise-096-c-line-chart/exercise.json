@@ -1,0 +1,22 @@
+{
+  "type": "C",
+  "title": "A line chart with points",
+  "objective": "Scale data into canvas coordinates and draw a chart.",
+  "env": "dom",
+  "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+  "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+  "instructions": [
+    "Write `toPoints` (pure: no drawing) and a `drawChart(ctx, points)` function.",
+    "Use `padding = 10` on the 200x120 canvas and round x and y to whole numbers.",
+    "Print the points with `console.log(points.map((p) => p.x + \",\" + p.y).join(\" \"))`. Press **Run Tests**."
+  ],
+  "sampleInput": "[3, 8, 5, 10, 6]",
+  "expectedOutput": "10,80 55,30 100,60 145,10 190,50",
+  "hints": [
+    "step = (width - 2 * padding) / (values.length - 1)",
+    "y = height - padding - (v / max) * (height - 2 * padding)",
+    "moveTo the first point, lineTo the rest, stroke; then an arc per point."
+  ],
+  "id": "exercise-096-c",
+  "dir": "exercises/exercise-096-c-line-chart"
+}

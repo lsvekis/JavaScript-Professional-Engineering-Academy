@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "Every search after the first is cancelled",
+  "objective": "Create a fresh AbortController per request.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "lamp: 1 results, mug: 1 results",
+      "lamp: AbortError, mug: AbortError",
+      "lamp: 1 results, mug: AbortError",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "The single controller is aborted before the first request, and an aborted signal stays aborted forever."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Keep cancelling the previous request, but give each request its own controller.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "lamp, mug",
+  "expectedOutput": "lamp: 1 results\nmug: 1 results",
+  "hints": [
+    "Can an aborted signal be reused?",
+    "No. Abort the previous controller, then create a new one.",
+    "let current = null; current?.abort(); current = new AbortController();"
+  ],
+  "id": "exercise-085-a",
+  "dir": "exercises/exercise-085-a-reused-controller"
+}

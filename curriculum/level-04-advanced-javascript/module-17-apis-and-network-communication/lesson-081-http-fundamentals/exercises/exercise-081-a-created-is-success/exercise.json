@@ -1,0 +1,30 @@
+{
+  "type": "A",
+  "title": "A new todo is reported as an error",
+  "objective": "Use res.ok to detect success.",
+  "prediction": {
+    "question": "What does the starter print?",
+    "options": [
+      "Created!",
+      "Error: status 201",
+      "Error: status 200",
+      "It throws"
+    ],
+    "answer": 1,
+    "explanation": "Creating a resource returns 201 Created, which the check treats as an error."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Fix the success check so any 2xx status counts as success.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "POST /todos",
+  "expectedOutput": "Created!",
+  "hints": [
+    "Which statuses mean success?",
+    "All of 200 to 299.",
+    "Use if (!res.ok)."
+  ],
+  "id": "exercise-081-a",
+  "dir": "exercises/exercise-081-a-created-is-success"
+}

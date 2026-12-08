@@ -1,0 +1,33 @@
+{
+  "type": "A",
+  "title": "Every circle turns red",
+  "objective": "Start a new path for each shape.",
+  "env": "dom",
+  "html": "<canvas id=\"c\" width=\"200\" height=\"120\"></canvas>\n",
+  "css": "canvas { border: 1px solid #94a3b8; background: #fff; }\n",
+  "prediction": {
+    "question": "What colour is the first dot at the end?",
+    "options": [
+      "Blue",
+      "Red",
+      "Green",
+      "Transparent"
+    ],
+    "answer": 1,
+    "explanation": "Without beginPath the path keeps growing, so the last fill paints all the circles red."
+  },
+  "instructions": [
+    "Predict, then run.",
+    "Start a new path for each dot so every dot keeps its own colour.",
+    "Press **Run Tests**."
+  ],
+  "sampleInput": "three dots",
+  "expectedOutput": "37,99,235 | 220,38,38",
+  "hints": [
+    "Look at the preview: are the colours right?",
+    "One path is reused for every circle.",
+    "Call ctx.beginPath() at the start of each loop iteration."
+  ],
+  "id": "exercise-096-a",
+  "dir": "exercises/exercise-096-a-missing-begin-path"
+}

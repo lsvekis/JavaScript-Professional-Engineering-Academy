@@ -1,0 +1,15 @@
+{
+  "exercise": "exercise-077-a",
+  "runtime": "worker",
+  "tests": [
+    {
+      "name": "Exactly three checks",
+      "kind": "output",
+      "expect": [
+        "checking messages (1)",
+        "checking messages (2)",
+        "checking messages (3)"
+      ]
+    }
+  ]
+}

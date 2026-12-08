@@ -1,0 +1,19 @@
+{
+  "type": "C",
+  "title": "Layered settings",
+  "objective": "Use a prototype chain for layered defaults.",
+  "instructions": [
+    "Create the three layers with `Object.create`.",
+    "Write `describe(settings)` that finds, for each key of appDefaults, the layer that owns it by walking `Object.getPrototypeOf`.",
+    "Print `describe(userSettings)`. Press **Run Tests**."
+  ],
+  "sampleInput": "three layers",
+  "expectedOutput": "theme=light (app), fontSize=18 (user), language=fr (team)",
+  "hints": [
+    "Keep a list of [object, label] pairs, or a Map from layer to label.",
+    "Start at settings and move up with Object.getPrototypeOf until Object.hasOwn is true.",
+    "Join the parts with \", \"."
+  ],
+  "id": "exercise-086-c",
+  "dir": "exercises/exercise-086-c-defaults-chain"
+}
